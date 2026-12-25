@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
         public List<string> MultiSheetFileNames = [];
 
         public int CurrentSheetIndex { get; set; }
-        private ToolPath toolPath_0;
+        private ToolPath toolPath;
         [NonSerialized]
         private long toolPathGeometryRevision;
 
@@ -214,11 +214,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         public ToolPath ToolPath
         {
-            get => toolPath_0;
+            get => toolPath;
             set
             {
-                toolPath_0 = value;
-                toolPath_0.ParentCamCanvas = this;
+                toolPath = value;
+                toolPath.ParentCamCanvas = this;
                 MarkToolPathCurrent();
             }
         }
@@ -325,8 +325,8 @@ namespace SteelsFab.CadCam.CAM.Canvases
             PartsCollection = [];
             PartsCollection.CollectionChanged += Method52;
             ActivePartsCollection = [];
-            toolPath_0 = new ToolPath(this);
-            ToolPath = toolPath_0;
+            toolPath = new ToolPath(this);
+            ToolPath = toolPath;
             StockSheetId = -1;
             IsStockSheetQtyUpdated = false;
             CurrentInstance = this;
@@ -667,11 +667,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     CloseShapeTool closeShapeTool = closedShapeInnerObjects[num2];
                     for (int num3 = 0; num3 < drawObjects.Count; num3++)
                     {
-                        IDrawObject drawObject2 = drawObjects[num3];
-                        if (drawObject2.Id != drawObject.Id && closeShapeTool.BoundingArea > ((CAMShapeTool)drawObject2).CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea && closeShapeTool.IsPointInside(((CAMShapeTool)drawObject2).CenterOfGravityPoint))
+                        IDrawObject otherDrawObject = drawObjects[num3];
+                        if (otherDrawObject.Id != drawObject.Id && closeShapeTool.BoundingArea > ((CAMShapeTool)otherDrawObject).CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea && closeShapeTool.IsPointInside(((CAMShapeTool)otherDrawObject).CenterOfGravityPoint))
                         {
-                            ((CAMShapeTool)drawObject2).ShapeIndex = shapeIndex;
-                            ((CAMShapeTool)drawObject2).HoleIndex = holeIndex;
+                            ((CAMShapeTool)otherDrawObject).ShapeIndex = shapeIndex;
+                            ((CAMShapeTool)otherDrawObject).HoleIndex = holeIndex;
                         }
                     }
                 }
@@ -946,14 +946,14 @@ namespace SteelsFab.CadCam.CAM.Canvases
         protected override void RotateShapesOnKeyPress(bool isReverseRotate)
         {
             double num = isReverseRotate ? (0.0 - Common.RotationAngle) : Common.RotationAngle;
-            UnitPoint unitPoint_0 = MCommandHelper.ManualNestingMovingCamShapeData.Offset;
-            UnitPoint unitPoint_1 = MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset;
+            UnitPoint unitPoint = MCommandHelper.ManualNestingMovingCamShapeData.Offset;
+            UnitPoint otherUnitPoint = MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset;
             if (ManualNesting.CurrentShape is { } currentShape
                 && ManualNesting.CurrentShapeOffsetted is { } currentShapeOffsetted
                 && ManualNesting.CurrentShapeShadow is { } currentShapeShadow)
             {
-                CanvasCommandHelper.MoveExceptOuter(currentShapeShadow, unitPoint_1);
-                CanvasCommandHelper.MoveExceptOuter(currentShape, unitPoint_0);
+                CanvasCommandHelper.MoveExceptOuter(currentShapeShadow, otherUnitPoint);
+                CanvasCommandHelper.MoveExceptOuter(currentShape, unitPoint);
                 List<CAMShapeTool> list = [currentShapeShadow];
                 currentShape.UpdateMeasurementsAndLocation();
                 currentShapeOffsetted.UpdateMeasurementsAndLocation();
@@ -975,11 +975,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 {
                     MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
                     {
-                        CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_0);
+                        CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint);
                     });
                     MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
                     {
-                        CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, unitPoint_1);
+                        CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, otherUnitPoint);
                     });
                     if (command == CommonEnums.ECommandType.Copy)
                     {

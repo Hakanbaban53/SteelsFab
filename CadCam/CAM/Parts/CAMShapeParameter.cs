@@ -96,21 +96,21 @@ namespace SteelsFab.CadCam.CAM.Parts
                 {
                     continue;
                 }
-                CloseShapeTool closeShapeTool2 = cloneParameter.ClosedShapeInnerObjects[num];
+                CloseShapeTool closeShape = cloneParameter.ClosedShapeInnerObjects[num];
                 List<CloseShapeTool> list = [];
                 for (int num2 = 0; num2 < closeShapeTool.CloseShapeParam.MarkingMappingShapes.Count; num2++)
                 {
-                    CloseShapeTool closeShapeTool_0 = closeShapeTool.CloseShapeParam.MarkingMappingShapes[num2];
-                    if (closeShapeTool_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
+                    CloseShapeTool otherCloseShape = closeShapeTool.CloseShapeParam.MarkingMappingShapes[num2];
+                    if (otherCloseShape.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        list.AddRange([.. cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal))]);
+                        list.AddRange([.. cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(otherCloseShape.FamilyId, StringComparison.Ordinal))]);
                     }
-                    else if (closeShapeTool_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking)
+                    else if (otherCloseShape.OperationMode.Mode == CommonEnums.EOperationMode.Marking)
                     {
-                        list.AddRange([.. cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal))]);
+                        list.AddRange([.. cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(otherCloseShape.FamilyId, StringComparison.Ordinal))]);
                     }
                 }
-                closeShapeTool2.CloseShapeParam.MarkingMappingShapes = list;
+                closeShape.CloseShapeParam.MarkingMappingShapes = list;
             }
             CloseShapeTool outerLayer = RequireClosedShapeOuterLayer();
             if (outerLayer.TopBevelCloseShape is { } topBevel)
@@ -123,15 +123,15 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
             for (int num3 = 0; num3 < ClosedShapeInnerObjects.Count; num3++)
             {
-                CloseShapeTool closeShapeTool3 = ClosedShapeInnerObjects[num3];
+                CloseShapeTool thirdCloseShape = ClosedShapeInnerObjects[num3];
                 CloseShapeTool firstCloseShape = cloneParameter.ClosedShapeInnerObjects[num3];
-                if (closeShapeTool3.TopBevelCloseShape != null)
+                if (thirdCloseShape.TopBevelCloseShape != null)
                 {
-                    Method0(BevelCuttingType.Top, firstCloseShape, closeShapeTool3.TopBevelCloseShape);
+                    Method0(BevelCuttingType.Top, firstCloseShape, thirdCloseShape.TopBevelCloseShape);
                 }
-                if (closeShapeTool3.BottomBevelCloseShape != null)
+                if (thirdCloseShape.BottomBevelCloseShape != null)
                 {
-                    Method0(BevelCuttingType.Bottom, firstCloseShape, closeShapeTool3.BottomBevelCloseShape);
+                    Method0(BevelCuttingType.Bottom, firstCloseShape, thirdCloseShape.BottomBevelCloseShape);
                 }
             }
             return cloneParameter;

@@ -384,8 +384,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 VertexSnapPoint item = new(this, Arc3Param.P1);
                 list.Add(item);
-                VertexSnapPoint item2 = new(this, Arc3Param.P3);
-                list.Add(item2);
+                VertexSnapPoint vertexSnapPoint = new(this, Arc3Param.P3);
+                list.Add(vertexSnapPoint);
             }
             if (snapPointSettings.CenterSnapPointEnable)
             {
@@ -403,16 +403,16 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         double double_ = ConversionHelper.DegressToRadians(num);
                         UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_, Arc3Param.Radius, roundToWhole: false);
-                        QuadrantSnapPoint item4 = new(this, unitPoint_);
-                        list.Add(item4);
+                        QuadrantSnapPoint quadrantSnapPoint = new(this, unitPoint_);
+                        list.Add(quadrantSnapPoint);
                     }
                     num2 = -90;
                     for (num = arcBisectorAngle - -90.0; num > Arc3Param.StartAngle; num += num2)
                     {
                         double angle = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, angle, Arc3Param.Radius, roundToWhole: false);
-                        QuadrantSnapPoint item5 = new(this, unitPoint_2);
-                        list.Add(item5);
+                        UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, angle, Arc3Param.Radius, roundToWhole: false);
+                        QuadrantSnapPoint otherQuadrantSnapPoint = new(this, otherUnitPoint);
+                        list.Add(otherQuadrantSnapPoint);
                     }
                 }
                 if (snapPointSettings.MidPointSnapPointEnable)
@@ -454,8 +454,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (snapPointSettings.MidPointSnapPointEnable)
             {
-                VertexSnapPoint item7 = new(this, Arc3Param.ArcCenter);
-                list.Add(item7);
+                VertexSnapPoint otherVertexSnapPoint = new(this, Arc3Param.ArcCenter);
+                list.Add(otherVertexSnapPoint);
             }
             return list;
         }

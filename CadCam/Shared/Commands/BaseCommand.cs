@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private bool bool_1 = true;
         // Assigned by the canvas before the command runs.
-        private CommonCanvas wpfcommonCanvas_0 = null!;
+        private CommonCanvas commonCanvas = null!;
 
-        private CommandEnums.CommandStatus commandStatus_0;
+        private CommandEnums.CommandStatus commandStatus;
 
-        private CommandEnums.CommandStatusExtended commandStatusExtended_0;
+        private CommandEnums.CommandStatusExtended commandStatusExtended;
 
         private UnitPoint unitPoint_0;
 
@@ -37,20 +37,20 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public virtual CommonCanvas CurrentCanvas
         {
-            get => wpfcommonCanvas_0;
-            set => wpfcommonCanvas_0 = value;
+            get => commonCanvas;
+            set => commonCanvas = value;
         }
 
         public virtual CommandEnums.CommandStatus CurrentOperationStatus
         {
-            get => commandStatus_0;
-            set => commandStatus_0 = value;
+            get => commandStatus;
+            set => commandStatus = value;
         }
 
         public virtual CommandEnums.CommandStatusExtended CurrentCommandStatusExtended
         {
-            get => commandStatusExtended_0;
-            set => commandStatusExtended_0 = value;
+            get => commandStatusExtended;
+            set => commandStatusExtended = value;
         }
 
         public virtual UnitPoint MousePoint

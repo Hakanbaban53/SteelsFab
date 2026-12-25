@@ -54,27 +54,27 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         return;
                     }
-                    List<CloseShapeTool> list2 = [];
-                    list2 = (flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, ienumerable_) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, ienumerable_);
+                    List<CloseShapeTool> closeShapes = [];
+                    closeShapes = (flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, ienumerable_) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, ienumerable_);
                     List<IDrawObject> drawObjects = list[1];
                     Method2(drawObjects);
                     flag = true;
-                    List<CloseShapeTool> ienumerable_2 = Method6(drawObjects);
-                    if (ienumerable_2.IsNullOrEmpty())
+                    List<CloseShapeTool> otherCloseShapes = Method6(drawObjects);
+                    if (otherCloseShapes.IsNullOrEmpty())
                     {
                         return;
                     }
                     if (flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection)
                     {
-                        List<CloseShapeTool> collection = CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Negetive, ienumerable_2);
-                        list2.AddRange(collection);
+                        List<CloseShapeTool> collection = CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Negetive, otherCloseShapes);
+                        closeShapes.AddRange(collection);
                     }
                     else
                     {
-                        List<CloseShapeTool> collection2 = CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, ienumerable_2);
-                        list2.AddRange(collection2);
+                        List<CloseShapeTool> collection2 = CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, otherCloseShapes);
+                        closeShapes.AddRange(collection2);
                     }
-                    PerformManualCutOnEachElligibleShapes(list2, dictionary_);
+                    PerformManualCutOnEachElligibleShapes(closeShapes, dictionary_);
                 }
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -94,9 +94,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
-            List<List<IDrawObject>> list3 = [list, list2];
-            List<List<IDrawObject>> result = list3;
+            List<IDrawObject> drawObjects = [];
+            List<List<IDrawObject>> otherDrawObjects = [list, drawObjects];
+            List<List<IDrawObject>> result = otherDrawObjects;
             List<CloseShapeTool> closedShapeInnerObjects = camShape.CAMShapeParam.ClosedShapeInnerObjects;
             foreach (CloseShapeTool item in closedShapeInnerObjects)
             {
@@ -109,20 +109,20 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                List<List<IDrawObject>>? list4 = Method3(flyCutAxisOption_0, item.CloseShapeParam.DrawingObjects);
-                if (!list4.IsNullOrEmpty())
+                List<List<IDrawObject>>? thirdDrawObjects = Method3(flyCutAxisOption_0, item.CloseShapeParam.DrawingObjects);
+                if (!thirdDrawObjects.IsNullOrEmpty())
                 {
-                    List<IDrawObject>? list5 = list4.FirstOrDefault();
-                    if (list5 != null)
+                    List<IDrawObject>? fourthDrawObjects = thirdDrawObjects.FirstOrDefault();
+                    if (fourthDrawObjects != null)
                     {
-                        list.AddRange(list5);
+                        list.AddRange(fourthDrawObjects);
                     }
-                    List<IDrawObject>? list6 = (list4.Count > 1) ? list4[1] : null;
+                    List<IDrawObject>? list6 = (thirdDrawObjects.Count > 1) ? thirdDrawObjects[1] : null;
                     if (list6 != null)
                     {
-                        list2.AddRange(list6);
+                        drawObjects.AddRange(list6);
                     }
-                    dictionary_0.Add(item, [.. (list5 ?? throw new UnreachableException("list5 has no value.")).Union(list6 ?? throw new UnreachableException("list6 has no value."))]);
+                    dictionary_0.Add(item, [.. (fourthDrawObjects ?? throw new UnreachableException("list5 has no value.")).Union(list6 ?? throw new UnreachableException("list6 has no value."))]);
                 }
             }
             return result;
@@ -145,9 +145,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
-            List<List<IDrawObject>> list3 = [list, list2];
-            List<List<IDrawObject>> result = list3;
+            List<IDrawObject> drawObjects = [];
+            List<List<IDrawObject>> otherDrawObjects = [list, drawObjects];
+            List<List<IDrawObject>> result = otherDrawObjects;
             switch (flyCutAxisOption)
             {
                 case CommonEnums.FlyCutAxisOption.XAxisCuttingDirection:
@@ -166,12 +166,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                                                                             where ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 90.0)
                                                                             orderby lineTool_1.LineParam.StartPoint.Y
                                                                             select lineTool_1;
-                        list2.AddRange(iorderedEnumerable_3);
+                        drawObjects.AddRange(iorderedEnumerable_3);
                         IOrderedEnumerable<LineTool> collection4 = from lineTool_1 in enumerable
                                                                    where !iorderedEnumerable_3.Contains(lineTool_1) && ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 270.0)
                                                                    orderby lineTool_1.LineParam.StartPoint.Y descending
                                                                    select lineTool_1;
-                        list2.AddRange(collection4);
+                        drawObjects.AddRange(collection4);
                         break;
                     }
                 case CommonEnums.FlyCutAxisOption.YAxisCuttingDirection:
@@ -190,12 +190,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                                                                             where ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 0.0)
                                                                             orderby lineTool_1.LineParam.StartPoint.X
                                                                             select lineTool_1;
-                        list2.AddRange(iorderedEnumerable_1);
+                        drawObjects.AddRange(iorderedEnumerable_1);
                         IOrderedEnumerable<LineTool> collection2 = from lineTool_1 in enumerable
                                                                    where !iorderedEnumerable_1.Contains(lineTool_1) && ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 180.0)
                                                                    orderby lineTool_1.LineParam.StartPoint.X descending
                                                                    select lineTool_1;
-                        list2.AddRange(collection2);
+                        drawObjects.AddRange(collection2);
                         break;
                     }
                 case CommonEnums.FlyCutAxisOption.Cancel:
@@ -205,42 +205,42 @@ namespace SteelsFab.CadCam.CAM.Commands
             return result;
         }
 
-        private static List<CloseShapeTool> Method6(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> Method6(List<IDrawObject> drawObjects)
         {
             List<CloseShapeTool> list = [];
             try
             {
-                for (int i = 0; i < list_0.Count; i++)
+                for (int i = 0; i < drawObjects.Count; i++)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
-                    LineTool lineTool = (LineTool)list_0[i];
-                    LineTool line = (LineTool)list_0[nextIndex];
+                    int nextIndex = ShapeHelper.GetNextIndex(i, drawObjects.Count);
+                    LineTool lineTool = (LineTool)drawObjects[i];
+                    LineTool line = (LineTool)drawObjects[nextIndex];
                     bool flag = ShapeHelper.IsObjectsConnected(lineTool, line, bool0: false, bool1: true);
                     int num = i + 1;
-                    List<IDrawObject> list2 = [];
+                    List<IDrawObject> otherDrawObjects = [];
                     while (flag && lineTool.LineParam.Angle.EqualsInPrecision(line.LineParam.Angle, 0.1))
                     {
-                        list2.Add(lineTool);
+                        otherDrawObjects.Add(lineTool);
                         lineTool = line;
                         num++;
-                        if (num < list_0.Count)
+                        if (num < drawObjects.Count)
                         {
-                            line = (LineTool)list_0[num];
+                            line = (LineTool)drawObjects[num];
                             if (!(flag = ShapeHelper.IsObjectsConnected(lineTool, line, bool0: false, bool1: true)))
                             {
-                                list2.Add(lineTool);
+                                otherDrawObjects.Add(lineTool);
                                 i = num - 1;
                                 break;
                             }
                             continue;
                         }
-                        list2.Add(lineTool);
+                        otherDrawObjects.Add(lineTool);
                         i = num - 1;
                         break;
                     }
-                    if (!list2.IsNullOrEmpty())
+                    if (!otherDrawObjects.IsNullOrEmpty())
                     {
-                        CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, list2)
+                        CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, otherDrawObjects)
                             ?? throw new InvalidOperationException("A fly-cut contour must contain drawing objects.");
                         closeShapeTool.UpdateLocation();
                         closeShapeTool.UpdateMeasurementsAndLocation();
@@ -311,20 +311,20 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 @class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
                 CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
-                List<IUndoRedoBase> list2 = [new UndoRedoCutEdgeNotCutEdge(cAMShapeTool_.UniqueID, closeShapeTool_.Id, list)];
-                List<IUndoRedoBase> list3 = list2;
-                if (list3 != null)
+                List<IUndoRedoBase> undoRedoBases = [new UndoRedoCutEdgeNotCutEdge(cAMShapeTool_.UniqueID, closeShapeTool_.Id, list)];
+                List<IUndoRedoBase> otherUndoRedoBases = undoRedoBases;
+                if (otherUndoRedoBases != null)
                 {
-                    if (list3.Count == 1)
+                    if (otherUndoRedoBases.Count == 1)
                     {
                         wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCutEdgeNotCutEdge(cAMShapeTool_.UniqueID, closeShapeTool_.Id, list));
                     }
-                    else if (list3.Count > 1)
+                    else if (otherUndoRedoBases.Count > 1)
                     {
                         CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                        for (int i = 0; i < list3.Count; i++)
+                        for (int i = 0; i < otherUndoRedoBases.Count; i++)
                         {
-                            IUndoRedoBase undoRedoBase = list3[i];
+                            IUndoRedoBase undoRedoBase = otherUndoRedoBases[i];
                             if (undoRedoBase != null)
                             {
                                 wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBase);

@@ -49,12 +49,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     double num9 = (Math.PI * 2.0) - num4;
                     while (num9 > num7 && list.Count != num5)
                     {
-                        UnitPoint item2 = new()
+                        UnitPoint unitPoint = new()
                         {
                             X = (Math.Cos(num9) * radius) + xWhole,
                             Y = (Math.Sin(num9) * radius) + yWhole
                         };
-                        list.Add(item2);
+                        list.Add(unitPoint);
                         num9 -= num4;
                     }
                 }
@@ -63,12 +63,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     double num10 = num6 - num4;
                     while (num10 > num7 && list.Count != num5)
                     {
-                        UnitPoint item3 = new()
+                        UnitPoint otherUnitPoint = new()
                         {
                             X = (Math.Cos(num10) * radius) + xWhole,
                             Y = (Math.Sin(num10) * radius) + yWhole
                         };
-                        list.Add(item3);
+                        list.Add(otherUnitPoint);
                         num10 -= num4;
                     }
                 }
@@ -81,12 +81,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         break;
                     }
-                    UnitPoint item4 = new()
+                    UnitPoint thirdUnitPoint = new()
                     {
                         X = (Math.Cos(num11) * radius) + xWhole,
                         Y = (Math.Sin(num11) * radius) + yWhole
                     };
-                    list.Add(item4);
+                    list.Add(thirdUnitPoint);
                 }
                 for (double num12 = num4; num12 < num7; num12 += num4)
                 {
@@ -94,12 +94,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         break;
                     }
-                    UnitPoint item5 = new()
+                    UnitPoint fourthUnitPoint = new()
                     {
                         X = (Math.Cos(num12) * radius) + xWhole,
                         Y = (Math.Sin(num12) * radius) + yWhole
                     };
-                    list.Add(item5);
+                    list.Add(fourthUnitPoint);
                 }
             }
             else

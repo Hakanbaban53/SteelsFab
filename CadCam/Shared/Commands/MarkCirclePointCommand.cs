@@ -75,9 +75,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                 foreach (Tuple<string, List<IDrawObject>> item in noHoles)
                 {
                     string string_0 = item.Item1;
-                    foreach (IDrawObject item2 in item.Item2)
+                    foreach (IDrawObject drawObject in item.Item2)
                     {
-                        if (item2 is not CloseShapeTool markedCloseShape || !markedCloseShape.IsCircle)
+                        if (drawObject is not CloseShapeTool markedCloseShape || !markedCloseShape.IsCircle)
                         {
                             continue;
                         }
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 dictionary.Add(string_0,
                                 [
                                     new() {
-                                        ParentCloseShapeId = item2.Id,
+                                        ParentCloseShapeId = drawObject.Id,
                                         MarkedCloseShape = markedCloseShape
                                     }
                                 ]);
@@ -136,12 +136,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     return false;
                 }
                 Dictionary<string, List<IDrawObject>> dictionary2 = [];
-                foreach (IDrawObject item3 in elligibleMarkingCadObjects)
+                foreach (IDrawObject otherDrawObject in elligibleMarkingCadObjects)
                 {
-                    List<IDrawObject>? drawObjects = AddMark(item3);
+                    List<IDrawObject>? drawObjects = AddMark(otherDrawObject);
                     if (drawObjects != null)
                     {
-                        dictionary2.Add(item3.Id, drawObjects);
+                        dictionary2.Add(otherDrawObject.Id, drawObjects);
                     }
                 }
                 if (dictionary2.Count != 0)

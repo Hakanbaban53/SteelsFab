@@ -282,42 +282,42 @@ namespace SteelsFab.CadCam.CAM.Parts
                     }
                     if (list.Any(idrawObject_0 => idrawObject_0 is ArcTool))
                     {
-                        List<ArcTool> list_1 = [.. list.Where(idrawObject_0 => idrawObject_0 is ArcTool).OfType<ArcTool>()];
-                        List<IDrawObject> list2 = [];
-                        foreach (ArcTool item2 in list_1)
+                        List<ArcTool> arcs = [.. list.Where(idrawObject_0 => idrawObject_0 is ArcTool).OfType<ArcTool>()];
+                        List<IDrawObject> drawObjects = [];
+                        foreach (ArcTool arc in arcs)
                         {
-                            IReadOnlyList<ArcTool> list3 = ArcHelper.BreakArcAtBisectionalAngle(item2);
-                            if (!list3.IsNullOrEmpty())
+                            IReadOnlyList<ArcTool> otherArcs = ArcHelper.BreakArcAtBisectionalAngle(arc);
+                            if (!otherArcs.IsNullOrEmpty())
                             {
-                                list2.AddRange(list3);
+                                drawObjects.AddRange(otherArcs);
                             }
                         }
-                        if (!list2.IsNullOrEmpty())
+                        if (!drawObjects.IsNullOrEmpty())
                         {
-                            _ = item.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => list_1.Any(arcTool_0 => arcTool_0.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal)));
-                            item.CloseShapeParam.DrawingObjects.AddRange(list2);
+                            _ = item.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => arcs.Any(arcTool_0 => arcTool_0.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal)));
+                            item.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
                         }
                     }
                     if (!list.Any(idrawObject_0 => idrawObject_0 is CurveTool))
                     {
                         continue;
                     }
-                    List<CurveTool> list_2 = [.. list.Where(idrawObject_0 => idrawObject_0 is CurveTool).OfType<CurveTool>()];
-                    List<IDrawObject> list4 = [];
-                    foreach (CurveTool item3 in list_2)
+                    List<CurveTool> curves = [.. list.Where(idrawObject_0 => idrawObject_0 is CurveTool).OfType<CurveTool>()];
+                    List<IDrawObject> otherDrawObjects = [];
+                    foreach (CurveTool curve in curves)
                     {
-                        List<CurveTool>? list5 = ArcHelper.BreakCurveAtBisectionalAngle(item3);
-                        if (!list5.IsNullOrEmpty())
+                        List<CurveTool>? otherCurves = ArcHelper.BreakCurveAtBisectionalAngle(curve);
+                        if (!otherCurves.IsNullOrEmpty())
                         {
-                            list4.AddRange(list5);
+                            otherDrawObjects.AddRange(otherCurves);
                         }
                     }
-                    if (list4.IsNullOrEmpty())
+                    if (otherDrawObjects.IsNullOrEmpty())
                     {
                         continue;
                     }
-                    _ = item.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => list_2.Any(curveTool_0 => curveTool_0.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal)));
-                    item.CloseShapeParam.DrawingObjects.AddRange(list4);
+                    _ = item.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => curves.Any(curveTool_0 => curveTool_0.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal)));
+                    item.CloseShapeParam.DrawingObjects.AddRange(otherDrawObjects);
                 }
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
@@ -703,17 +703,17 @@ namespace SteelsFab.CadCam.CAM.Parts
                 if (i == 0 && LeadHelper.HasMicroJoint(drawObject))
                 {
                     int num = list.Count - 1;
-                    IDrawObject drawObject2 = list[num];
-                    while (LeadHelper.HasMicroJoint(drawObject2))
+                    IDrawObject otherDrawObject = list[num];
+                    while (LeadHelper.HasMicroJoint(otherDrawObject))
                     {
-                        drawObjects.Add(drawObject2);
+                        drawObjects.Add(otherDrawObject);
                         list.RemoveAt(num);
                         num--;
                         if (num == 0 || list.Count == 0)
                         {
                             break;
                         }
-                        drawObject2 = list[num];
+                        otherDrawObject = list[num];
                     }
                     drawObjects.Reverse();
                 }
@@ -765,10 +765,10 @@ namespace SteelsFab.CadCam.CAM.Parts
             double double_ = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
             double num2 = LineHelper.LineAngleR(unitPoint, secondUnitPoint, 0.0);
-            UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint, num2 + num + Math.PI, double_, roundToWhole: false);
-            UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, num2 - num + Math.PI, double_, roundToWhole: false);
-            context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(unitPoint_2));
-            context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(unitPoint_3));
+            UnitPoint point = HitUtil.LineEndpointFloating(unitPoint, num2 + num + Math.PI, double_, roundToWhole: false);
+            UnitPoint otherPoint = HitUtil.LineEndpointFloating(unitPoint, num2 - num + Math.PI, double_, roundToWhole: false);
+            context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(point));
+            context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(otherPoint));
         }
 
         public void SetDirtyFlagOn()
@@ -815,11 +815,11 @@ namespace SteelsFab.CadCam.CAM.Parts
             return CAMShapeParam.RequireClosedShapeOuterLayer().GetEnvelope();
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint, ref IDrawObject? drawObject, ref double double0, bool bool0 = true)
+        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint, ref IDrawObject? drawObject, ref double lineAngle, bool bool0 = true)
         {
             ArgumentNullException.ThrowIfNull(icanvas0);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();
-            UnitPoint result = Smethod1(outerLayer.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+            UnitPoint result = Smethod1(outerLayer.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
             if (!result.IsEmpty)
             {
                 drawObject = outerLayer;
@@ -829,7 +829,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 if (outerLayer.TopBevelCloseShape is { } topBevel)
                 {
-                    result = Smethod1(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = topBevel;
@@ -838,7 +838,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 if (outerLayer.BottomBevelCloseShape is { } bottomBevel)
                 {
-                    result = Smethod1(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = bottomBevel;
@@ -852,7 +852,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
             foreach (CloseShapeTool closedShapeInnerObject in CAMShapeParam.ClosedShapeInnerObjects)
             {
-                result = Smethod1(closedShapeInnerObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                result = Smethod1(closedShapeInnerObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                 if (result.IsEmpty)
                 {
                     if (!bool0)
@@ -861,7 +861,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                     }
                     if (closedShapeInnerObject.TopBevelCloseShape != null)
                     {
-                        result = Smethod1(closedShapeInnerObject.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                        result = Smethod1(closedShapeInnerObject.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                         if (!result.IsEmpty)
                         {
                             drawObject = closedShapeInnerObject.TopBevelCloseShape;
@@ -870,7 +870,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                     }
                     if (closedShapeInnerObject.BottomBevelCloseShape != null)
                     {
-                        result = Smethod1(closedShapeInnerObject.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                        result = Smethod1(closedShapeInnerObject.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                         if (!result.IsEmpty)
                         {
                             drawObject = closedShapeInnerObject.BottomBevelCloseShape;
@@ -884,7 +884,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
             foreach (CloseShapeTool markingShape in CAMShapeParam.MarkingShapes)
             {
-                result = Smethod1(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                result = Smethod1(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                 if (!result.IsEmpty)
                 {
                     drawObject = markingShape;
@@ -893,7 +893,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
             foreach (CloseShapeTool openShape in CAMShapeParam.OpenShapes)
             {
-                result = Smethod1(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                result = Smethod1(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                 if (!result.IsEmpty)
                 {
                     drawObject = openShape;
@@ -902,7 +902,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
             foreach (IDrawObject commonCutObject in CAMShapeParam.CommonCutObjects)
             {
-                result = Smethod1(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                result = Smethod1(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                 if (!result.IsEmpty)
                 {
                     drawObject = commonCutObject;
@@ -912,11 +912,11 @@ namespace SteelsFab.CadCam.CAM.Parts
             return UnitPoint.Empty;
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint, ref IDrawObject? drawObject, ref double double0, ref int int0, bool bool0 = true)
+        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint, ref IDrawObject? drawObject, ref double lineAngle, ref int int0, bool bool0 = true)
         {
             ArgumentNullException.ThrowIfNull(icanvas0);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();
-            UnitPoint result = Smethod1(outerLayer.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+            UnitPoint result = Smethod1(outerLayer.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
             if (!result.IsEmpty)
             {
                 drawObject = outerLayer;
@@ -926,7 +926,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 if (outerLayer.TopBevelCloseShape is { } topBevel)
                 {
-                    result = Smethod1(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = topBevel;
@@ -935,7 +935,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 if (outerLayer.BottomBevelCloseShape is { } bottomBevel)
                 {
-                    result = Smethod1(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = bottomBevel;
@@ -950,14 +950,14 @@ namespace SteelsFab.CadCam.CAM.Parts
                 if (num < CAMShapeParam.ClosedShapeInnerObjects.Count)
                 {
                     closeShapeTool = CAMShapeParam.ClosedShapeInnerObjects[num];
-                    result = Smethod1(closeShapeTool.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(closeShapeTool.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (result.IsEmpty)
                     {
                         if (bool0)
                         {
                             if (closeShapeTool.TopBevelCloseShape != null)
                             {
-                                result = Smethod1(closeShapeTool.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                                result = Smethod1(closeShapeTool.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                                 if (!result.IsEmpty)
                                 {
                                     int0 = num;
@@ -967,7 +967,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                             }
                             if (closeShapeTool.BottomBevelCloseShape != null)
                             {
-                                result = Smethod1(closeShapeTool.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                                result = Smethod1(closeShapeTool.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                                 if (!result.IsEmpty)
                                 {
                                     break;
@@ -983,7 +983,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (CloseShapeTool markingShape in CAMShapeParam.MarkingShapes)
                 {
-                    result = Smethod1(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = markingShape;
@@ -992,7 +992,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (CloseShapeTool openShape in CAMShapeParam.OpenShapes)
                 {
-                    result = Smethod1(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = openShape;
@@ -1001,7 +1001,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (IDrawObject commonCutObject in CAMShapeParam.CommonCutObjects)
                 {
-                    result = Smethod1(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = commonCutObject;
@@ -1015,11 +1015,11 @@ namespace SteelsFab.CadCam.CAM.Parts
             return result;
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint, ref IDrawObject? firstDrawObject, ref IDrawObject? secondDrawObject, ref double double0, ref int int0, ref BevelCuttingType bevelCuttingType0, bool bool0 = true, bool bool1 = false)
+        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint, ref IDrawObject? firstDrawObject, ref IDrawObject? secondDrawObject, ref double lineAngle, ref int int0, ref BevelCuttingType bevelCuttingType0, bool bool0 = true, bool bool1 = false)
         {
             ArgumentNullException.ThrowIfNull(icanvas0);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();
-            UnitPoint result = Smethod2(outerLayer, unitPoint, icanvas0, ref double0, bool1);
+            UnitPoint result = Smethod2(outerLayer, unitPoint, icanvas0, ref lineAngle, bool1);
             if (!result.IsEmpty)
             {
                 firstDrawObject = outerLayer;
@@ -1029,7 +1029,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 if (outerLayer.TopBevelCloseShape is { } topBevel)
                 {
-                    result = Smethod1(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         secondDrawObject = outerLayer;
@@ -1040,7 +1040,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 if (outerLayer.BottomBevelCloseShape is { } bottomBevel)
                 {
-                    result = Smethod1(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         secondDrawObject = outerLayer;
@@ -1057,14 +1057,14 @@ namespace SteelsFab.CadCam.CAM.Parts
                 if (num < CAMShapeParam.ClosedShapeInnerObjects.Count)
                 {
                     closeShapeTool = CAMShapeParam.ClosedShapeInnerObjects[num];
-                    result = Smethod2(closeShapeTool, unitPoint, icanvas0, ref double0, bool1);
+                    result = Smethod2(closeShapeTool, unitPoint, icanvas0, ref lineAngle, bool1);
                     if (result.IsEmpty)
                     {
                         if (bool0)
                         {
                             if (closeShapeTool.TopBevelCloseShape != null)
                             {
-                                result = Smethod1(closeShapeTool.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                                result = Smethod1(closeShapeTool.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                                 if (!result.IsEmpty)
                                 {
                                     int0 = num;
@@ -1076,7 +1076,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                             }
                             if (closeShapeTool.BottomBevelCloseShape != null)
                             {
-                                result = Smethod1(closeShapeTool.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                                result = Smethod1(closeShapeTool.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                                 if (!result.IsEmpty)
                                 {
                                     break;
@@ -1092,7 +1092,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (CloseShapeTool markingShape in CAMShapeParam.MarkingShapes)
                 {
-                    result = Smethod1(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         firstDrawObject = markingShape;
@@ -1101,7 +1101,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (CloseShapeTool openShape in CAMShapeParam.OpenShapes)
                 {
-                    result = Smethod1(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         firstDrawObject = openShape;
@@ -1110,7 +1110,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (IDrawObject commonCutObject in CAMShapeParam.CommonCutObjects)
                 {
-                    result = Smethod1(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref double0);
+                    result = Smethod1(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         firstDrawObject = commonCutObject;
@@ -1126,7 +1126,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return result;
         }
 
-        private static UnitPoint Smethod1(UnitPoint[]? unitPoints, UnitPoint unitPoint, ICanvas canvas, ref double double_0)
+        private static UnitPoint Smethod1(UnitPoint[]? unitPoints, UnitPoint unitPoint, ICanvas canvas, ref double lineAngle)
         {
             if (unitPoints == null)
             {
@@ -1152,18 +1152,18 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 return UnitPoint.Empty;
             }
-            double_0 = LineHelper.LineAngle(unitPoints[num3], unitPoints[num3 + 1]);
+            lineAngle = LineHelper.LineAngle(unitPoints[num3], unitPoints[num3 + 1]);
             return LineHelper.NearestPointOnLine(unitPoints[num3], unitPoints[num3 + 1], unitPoint, bool0: false);
         }
 
-        private static UnitPoint Smethod2(CloseShapeTool closeShape, UnitPoint unitPoint, ICanvas canvas, ref double double_0, bool bool_0 = false)
+        private static UnitPoint Smethod2(CloseShapeTool closeShape, UnitPoint unitPoint, ICanvas canvas, ref double lineAngle, bool bool_0 = false)
         {
             double num = canvas.CoOrdinateSys.GetHitWidth();
             if (num > 3.0)
             {
                 num = 3.0;
             }
-            return closeShape.GetExactPointOnShapeBorder(unitPoint, isAllPoints: true, ref double_0, num, bool_0);
+            return closeShape.GetExactPointOnShapeBorder(unitPoint, isAllPoints: true, ref lineAngle, num, bool_0);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -1320,30 +1320,30 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
             if (!CAMShapeParam.MarkingShapes.IsNullOrEmpty())
             {
-                List<IDrawObject> list2 = [.. CAMShapeParam.MarkingShapes.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
-                list2.ForEach(idrawObject_0 =>
+                List<IDrawObject> drawObjects = [.. CAMShapeParam.MarkingShapes.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
+                drawObjects.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 });
-                list.AddRange(list2);
+                list.AddRange(drawObjects);
             }
             if (!CAMShapeParam.OpenShapes.IsNullOrEmpty())
             {
-                List<IDrawObject> list3 = [.. CAMShapeParam.OpenShapes.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
-                list3.ForEach(idrawObject_0 =>
+                List<IDrawObject> otherDrawObjects = [.. CAMShapeParam.OpenShapes.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
+                otherDrawObjects.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
                 });
-                list.AddRange(list3);
+                list.AddRange(otherDrawObjects);
             }
             if (!CAMShapeParam.CommonCutObjects.IsNullOrEmpty())
             {
-                List<IDrawObject> list4 = [.. CAMShapeParam.CommonCutObjects];
-                list4.ForEach(idrawObject_0 =>
+                List<IDrawObject> thirdDrawObjects = [.. CAMShapeParam.CommonCutObjects];
+                thirdDrawObjects.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                 });
-                list.AddRange(list4);
+                list.AddRange(thirdDrawObjects);
             }
             return list;
         }
@@ -1419,37 +1419,37 @@ namespace SteelsFab.CadCam.CAM.Parts
                 return null;
             }
             CloseShapeTool closeShapeTool = bool1 ? (CloseShapeTool)outer.Clone() : outer;
-            CloseShapeTool? closeShapeTool2 = closeShapeTool.Offset(offsetBy, isInsideOffset, bool1);
-            if (closeShapeTool2 == null)
+            CloseShapeTool? closeShape = closeShapeTool.Offset(offsetBy, isInsideOffset, bool1);
+            if (closeShape == null)
             {
                 return null;
             }
             double double_1 = offsetBy * 2.0;
             int int_0 = CAMShapeParam.ClosedShapeInnerObjects.Count;
-            List<CloseShapeTool> list_0 = bool1 ? [.. CAMShapeParam.ClosedShapeInnerObjects.Select(closeShapeTool3 => (CloseShapeTool)closeShapeTool3.Clone())] : CAMShapeParam.ClosedShapeInnerObjects;
-            List<CloseShapeTool> list = [closeShapeTool2];
-            List<CloseShapeTool> list2 = list;
+            List<CloseShapeTool> closeShapes = bool1 ? [.. CAMShapeParam.ClosedShapeInnerObjects.Select(closeShapeTool3 => (CloseShapeTool)closeShapeTool3.Clone())] : CAMShapeParam.ClosedShapeInnerObjects;
+            List<CloseShapeTool> list = [closeShape];
+            List<CloseShapeTool> otherCloseShapes = list;
             isInsideOffset = !isInsideOffset;
-            CloseShapeTool?[] closeShapeTool_0 = new CloseShapeTool?[int_0];
+            CloseShapeTool?[] thirdCloseShapes = new CloseShapeTool?[int_0];
             _ = Parallel.For(0, int_0, num =>
             {
-                CloseShapeTool closeShapeTool3 = list_0[num];
-                RectangleF boundingBox = closeShapeTool3.BoundingBox;
+                CloseShapeTool otherCloseShape = closeShapes[num];
+                RectangleF boundingBox = otherCloseShape.BoundingBox;
                 if (!boundingBox.Height.LessOrEqualsInPrecision(double_1, 0.001) && !boundingBox.Width.LessOrEqualsInPrecision(double_1, 0.001))
                 {
-                    closeShapeTool3.IsOuterShape = Data == null && int_0 > 1 && closeShapeTool3.IsOuterShape;
-                    CloseShapeTool? closeShapeTool4 = closeShapeTool3.Offset(offsetBy, isInsideOffset);
-                    if (closeShapeTool4 != null)
+                    otherCloseShape.IsOuterShape = Data == null && int_0 > 1 && otherCloseShape.IsOuterShape;
+                    CloseShapeTool? thirdCloseShape = otherCloseShape.Offset(offsetBy, isInsideOffset);
+                    if (thirdCloseShape != null)
                     {
-                        closeShapeTool_0[num] = closeShapeTool4;
+                        thirdCloseShapes[num] = thirdCloseShape;
                     }
                 }
             });
-            list2.AddRange(closeShapeTool_0.OfType<CloseShapeTool>());
-            List<CloseShapeTool> list3 = CAMShapeParam.MarkingShapes;
-            if (bool1 && !list3.IsNullOrEmpty())
+            otherCloseShapes.AddRange(thirdCloseShapes.OfType<CloseShapeTool>());
+            List<CloseShapeTool> fourthCloseShapes = CAMShapeParam.MarkingShapes;
+            if (bool1 && !fourthCloseShapes.IsNullOrEmpty())
             {
-                list3 = [.. list3.Select(closeShapeTool3 => (CloseShapeTool)closeShapeTool3.Clone())];
+                fourthCloseShapes = [.. fourthCloseShapes.Select(closeShapeTool3 => (CloseShapeTool)closeShapeTool3.Clone())];
             }
             List<CloseShapeTool> list4 = CAMShapeParam.OpenShapes;
             if (bool1 && !list4.IsNullOrEmpty())
@@ -1461,7 +1461,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 drawObjects = [.. drawObjects.Select(drawObject => drawObject.Clone())];
             }
-            CAMShapeTool? cAMShapeTool = CreateCAMShape(list2, list3, list4, drawObjects);
+            CAMShapeTool? cAMShapeTool = CreateCAMShape(otherCloseShapes, fourthCloseShapes, list4, drawObjects);
             if (cAMShapeTool == null)
             {
                 return null;
@@ -1485,14 +1485,14 @@ namespace SteelsFab.CadCam.CAM.Parts
             bool isInsideOffset2 = !isInsideOffset;
             for (int i = 0; i < CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
-                CloseShapeTool closeShapeTool2 = CAMShapeParam.ClosedShapeInnerObjects[i];
-                if (closeShapeTool2.BoundingBox.Height.LessOrEqualsInPrecision(offsetBy * 2.0, 0.001) || closeShapeTool2.BoundingBox.Width.LessOrEqualsInPrecision(offsetBy * 2.0, 0.001))
+                CloseShapeTool otherCloseShape = CAMShapeParam.ClosedShapeInnerObjects[i];
+                if (otherCloseShape.BoundingBox.Height.LessOrEqualsInPrecision(offsetBy * 2.0, 0.001) || otherCloseShape.BoundingBox.Width.LessOrEqualsInPrecision(offsetBy * 2.0, 0.001))
                 {
                     continue;
                 }
-                closeShapeTool2.IsOuterShape = Data == null && CAMShapeParam.ClosedShapeInnerObjects.Count > 1 && CAMShapeParam.ClosedShapeInnerObjects[i].IsOuterShape;
-                CloseShapeTool closeShape2 = (CloseShapeTool)closeShapeTool2.Clone();
-                if (closeShapeTool2.Offset(offsetBy, isInsideOffset2, closeShape2, canResolveLoops: false) is CloseShapeTool offsetInnerShape)
+                otherCloseShape.IsOuterShape = Data == null && CAMShapeParam.ClosedShapeInnerObjects.Count > 1 && CAMShapeParam.ClosedShapeInnerObjects[i].IsOuterShape;
+                CloseShapeTool thirdCloseShape = (CloseShapeTool)otherCloseShape.Clone();
+                if (otherCloseShape.Offset(offsetBy, isInsideOffset2, thirdCloseShape, canResolveLoops: false) is CloseShapeTool offsetInnerShape)
                 {
                     CAMShapeTool cAMShapeTool = new(offsetInnerShape.CloseShapeParam.DrawingObjects);
                     if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
@@ -1513,10 +1513,10 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 return null;
             }
-            List<CloseShapeTool> list2 = [outerLayer];
-            List<CloseShapeTool> list3 = list2;
-            list3.AddRange([.. cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects]);
-            CAMShapeTool? cAMShapeTool3 = CreateCAMShapeV2(list3, cAMShapeTool2.CAMShapeParam.MarkingShapes, cAMShapeTool2.CAMShapeParam.OpenShapes, cAMShapeTool2.CAMShapeParam.CommonCutObjects);
+            List<CloseShapeTool> closeShapes = [outerLayer];
+            List<CloseShapeTool> otherCloseShapes = closeShapes;
+            otherCloseShapes.AddRange([.. cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects]);
+            CAMShapeTool? cAMShapeTool3 = CreateCAMShapeV2(otherCloseShapes, cAMShapeTool2.CAMShapeParam.MarkingShapes, cAMShapeTool2.CAMShapeParam.OpenShapes, cAMShapeTool2.CAMShapeParam.CommonCutObjects);
             return cAMShapeTool3 != null ? camShape : (IDrawObject?)null;
         }
 

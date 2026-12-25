@@ -7,47 +7,47 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
     internal class UcRotateInputControlBase : UcDrawingInputControlBase
     {
-        private UnitPointProperty? unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty;
 
-        private DoubleProperty? doubleProperty_0;
+        private DoubleProperty? doubleProperty;
 
         public UnitPointProperty ReferencePoint
         {
-            get => unitPointProperty_0 ?? throw new UnreachableException("ReferencePoint has no value.");
+            get => unitPointProperty ?? throw new UnreachableException("ReferencePoint has no value.");
             protected set
             {
-                unitPointProperty_0 = value;
+                unitPointProperty = value;
                 OnPropertyChanged(nameof(ReferencePoint));
             }
         }
 
         public DoubleProperty Angle
         {
-            get => doubleProperty_0 ?? throw new UnreachableException("Angle has no value.");
+            get => doubleProperty ?? throw new UnreachableException("Angle has no value.");
             protected set
             {
-                doubleProperty_0 = value;
+                doubleProperty = value;
                 OnPropertyChanged(nameof(Angle));
             }
         }
 
         protected void CreateOrResetProperties(TextBox referencePointXTextBox, TextBox referencePointYTextBox, TextBox angleTextBox)
         {
-            if (unitPointProperty_0 == null)
+            if (unitPointProperty == null)
             {
                 ReferencePoint = new UnitPointProperty(referencePointXTextBox, referencePointYTextBox);
             }
             else
             {
-                unitPointProperty_0.ResetStatus();
+                unitPointProperty.ResetStatus();
             }
-            if (doubleProperty_0 == null)
+            if (doubleProperty == null)
             {
                 Angle = new DoubleProperty(angleTextBox);
             }
             else
             {
-                doubleProperty_0.ResetStatus();
+                doubleProperty.ResetStatus();
             }
         }
 

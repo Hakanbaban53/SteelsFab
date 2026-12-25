@@ -383,18 +383,18 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpoint(p1, p2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
             ArgumentNullException.ThrowIfNull(circle);
-            _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
+            _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             double thirdYWhole = (double_2 < double_4) ? double_2 : double_4;
             double num3 = (double_2 < double_4) ? double_ : double_3;
             double fourthYWhole = ((line.Y1 > line.Y2) ? line.Y1 : line.Y2) + 1.0;
-            UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, num3, thirdYWhole, num3, fourthYWhole);
-            return !unitPoint3.IsEmpty ? unitPoint3.YWhole - thirdYWhole : 0.0;
+            UnitPoint thirdUnitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, num3, thirdYWhole, num3, fourthYWhole);
+            return !thirdUnitPoint.IsEmpty ? thirdUnitPoint.YWhole - thirdYWhole : 0.0;
         }
 
         public static CollisionStatus LineCircleIntersectionOnly(LightLineParameter fixedLine, CircleParameter movingCircle)
@@ -904,22 +904,22 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpoint(ip1, ip2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
             ArgumentNullException.ThrowIfNull(curve);
-            _ = CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
+            _ = CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             double ty = (double_2 > double_4) ? double_2 : double_4;
             double tx = (double_2 > double_4) ? double_ : double_3;
             if (IsPointOnCurveExtended(curve, ref tx, ref ty, CommonConstants.IntersectionTestTolerance))
             {
                 double fourthYWhole = ((line.Y1 < line.Y2) ? line.Y1 : line.Y2) - 1.0;
-                UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, tx, ty, tx, fourthYWhole);
-                if (!unitPoint3.IsEmpty)
+                UnitPoint thirdUnitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, tx, ty, tx, fourthYWhole);
+                if (!thirdUnitPoint.IsEmpty)
                 {
-                    return ty - unitPoint3.YWhole;
+                    return ty - thirdUnitPoint.YWhole;
                 }
             }
             return 0.0;
@@ -1288,8 +1288,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 return !unitPoint.IsEmpty ? double_6 - unitPoint.YWhole : 0.0;
             }
             double double_10 = ((line.Y1 < line.Y2) ? line.Y1 : line.Y2) - 1.0;
-            UnitPoint unitPoint2 = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, double_7, double_8, double_7, double_10);
-            return !unitPoint2.IsEmpty ? double_8 - unitPoint2.YWhole : 0.0;
+            UnitPoint otherUnitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, double_7, double_8, double_7, double_10);
+            return !otherUnitPoint.IsEmpty ? double_8 - otherUnitPoint.YWhole : 0.0;
         }
 
         public static CollisionStatus CircleLineIntersectionOnly(CircleParameter fixedCircle, LightLineParameter movingLine)
@@ -1396,12 +1396,12 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(p1, p2);
             double num = LineHelper.LineAngleR(p1, p2, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
-            if (CircleHelper.CircleLineIntersects(fixedCircle.CenterPoint.XWhole, fixedCircle.CenterPoint.YWhole, fixedCircle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4) == 0)
+            if (CircleHelper.CircleLineIntersects(fixedCircle.CenterPoint.XWhole, fixedCircle.CenterPoint.YWhole, fixedCircle.Radius, unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4) == 0)
             {
                 return 0.0;
             }
@@ -2001,14 +2001,14 @@ namespace SteelsFab.CadCam.Shared.Core
                         ArgumentNullException.ThrowIfNull(second);
                         CircleParameter circle2 = new(new UnitPoint(second.CX, second.CY), second.Radius);
                         _ = CircleLineIntersectionExtended(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-                        UnitPoint unitPoint_2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
-                        UnitPoint unitPoint_3 = (PointHelper.Distance(first.X1, first.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2);
-                        UnitPoint unitPoint2 = (PointHelper.Distance(second.X1, second.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2);
-                        double num4 = PointHelper.Distance(unitPoint_3, unitPoint2);
-                        double num5 = PointHelper.Distance(unitPoint_3, iP);
-                        double num6 = PointHelper.Distance(unitPoint2, iP);
+                        UnitPoint firstUnitPoint = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+                        UnitPoint otherFirstUnitPoint = (PointHelper.Distance(first.X1, first.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2);
+                        UnitPoint otherUnitPoint = (PointHelper.Distance(second.X1, second.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2);
+                        double num4 = PointHelper.Distance(otherFirstUnitPoint, otherUnitPoint);
+                        double num5 = PointHelper.Distance(otherFirstUnitPoint, iP);
+                        double num6 = PointHelper.Distance(otherUnitPoint, iP);
                         double num7 = PointHelper.Distance(unitPoint_, iP);
-                        double num8 = PointHelper.Distance(unitPoint_2, iP);
+                        double num8 = PointHelper.Distance(firstUnitPoint, iP);
                         if (num7 < num5 && num8 < num6)
                         {
                             return num7 < tolerance && num8 < tolerance;
@@ -2020,11 +2020,11 @@ namespace SteelsFab.CadCam.Shared.Core
                             double num11 = (num10 < num9) ? num10 : num9;
                             return num11 - tolerance <= tolerance;
                         }
-                        UnitPoint unitPoint_4 = (PointHelper.Distance(first.X1, first.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2);
-                        UnitPoint unitPoint3 = (PointHelper.Distance(second.X1, second.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2);
-                        double num12 = PointHelper.Distance(unitPoint_4, unitPoint3);
-                        double num13 = PointHelper.Distance(unitPoint_4, iP2);
-                        double num14 = PointHelper.Distance(unitPoint3, iP2);
+                        UnitPoint thirdFirstUnitPoint = (PointHelper.Distance(first.X1, first.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2);
+                        UnitPoint thirdUnitPoint = (PointHelper.Distance(second.X1, second.Y1, iP2.XWhole, iP2.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP2.XWhole, iP2.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2);
+                        double num12 = PointHelper.Distance(thirdFirstUnitPoint, thirdUnitPoint);
+                        double num13 = PointHelper.Distance(thirdFirstUnitPoint, iP2);
+                        double num14 = PointHelper.Distance(thirdUnitPoint, iP2);
                         if (num7 < num13 && num8 < num14)
                         {
                             return num7 < tolerance && num8 < tolerance;
@@ -2071,11 +2071,11 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             ArgumentNullException.ThrowIfNull(first);
             UnitPoint unitPoint = first.Points.First();
-            UnitPoint unitPoint2 = first.Points.Last();
+            UnitPoint otherUnitPoint = first.Points.Last();
             ArgumentNullException.ThrowIfNull(second);
-            UnitPoint unitPoint3 = second.Points.First();
-            UnitPoint unitPoint4 = second.Points.Last();
-            return (unitPoint.IsConnected(pointToCheck, tolerance) || unitPoint2.IsConnected(pointToCheck, tolerance)) && (unitPoint3.IsConnected(pointToCheck, tolerance) || unitPoint4.IsConnected(pointToCheck, tolerance));
+            UnitPoint thirdUnitPoint = second.Points.First();
+            UnitPoint fourthUnitPoint = second.Points.Last();
+            return (unitPoint.IsConnected(pointToCheck, tolerance) || otherUnitPoint.IsConnected(pointToCheck, tolerance)) && (thirdUnitPoint.IsConnected(pointToCheck, tolerance) || fourthUnitPoint.IsConnected(pointToCheck, tolerance));
         }
 
         public static IntersectionResult CloseShapeLineSegmentsIntersectExtended(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref double double5, ref double double6, ref double double7, ref double double8, ref double double9)
@@ -2265,21 +2265,21 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
             ArgumentNullException.ThrowIfNull(curve);
-            _ = CircleHelper.CircleLineIntersects(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
+            _ = CircleHelper.CircleLineIntersects(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             UnitPoint secondUnitPoint = (double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
             if (ArcHelper.IsPointInCurve(curve.CenterPoint, curve.Radius, curve.StartAngle, curve.EndAngle, secondUnitPoint, 1.0, curve.Direction))
             {
                 double double_5 = ((line.StartPoint.YWhole > line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) + 1.0;
-                UnitPoint unitPoint4 = LineHelper.LinesIntersectPoint(line.StartPoint, line.EndPoint, secondUnitPoint, new UnitPoint(secondUnitPoint.XWhole, double_5));
-                if (!unitPoint4.IsEmpty)
+                UnitPoint thirdUnitPoint = LineHelper.LinesIntersectPoint(line.StartPoint, line.EndPoint, secondUnitPoint, new UnitPoint(secondUnitPoint.XWhole, double_5));
+                if (!thirdUnitPoint.IsEmpty)
                 {
-                    return unitPoint4.YWhole - secondUnitPoint.YWhole;
+                    return thirdUnitPoint.YWhole - secondUnitPoint.YWhole;
                 }
             }
             return 0.0;
@@ -2400,17 +2400,17 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
             ArgumentNullException.ThrowIfNull(circle);
-            _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
+            _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             UnitPoint unitPoint_ = (double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
             double double_5 = ((line.StartPoint.YWhole > line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) + 1.0;
-            UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(line.StartPoint, line.EndPoint, unitPoint_, new UnitPoint(unitPoint_.XWhole, double_5));
-            return !unitPoint3.IsEmpty ? unitPoint3.YWhole - unitPoint_.YWhole : 0.0;
+            UnitPoint thirdUnitPoint = LineHelper.LinesIntersectPoint(line.StartPoint, line.EndPoint, unitPoint_, new UnitPoint(unitPoint_.XWhole, double_5));
+            return !thirdUnitPoint.IsEmpty ? thirdUnitPoint.YWhole - unitPoint_.YWhole : 0.0;
         }
 
         public static CollisionStatus LineLineIntersection(LineParameter fixedLine, LineParameter movingLine, double extraDistance)
@@ -3017,14 +3017,14 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(second);
             CircleParameter circle2 = new(second.CenterPoint, second.Radius);
             _ = CircleLineIntersection(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-            UnitPoint unitPoint_2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
-            UnitPoint unitPoint_3 = (PointHelper.Distance(first.StartPoint, iP) < PointHelper.Distance(first.EndPoint, iP)) ? first.StartPoint : first.EndPoint;
-            UnitPoint unitPoint2 = (PointHelper.Distance(second.StartPoint, iP) < PointHelper.Distance(second.EndPoint, iP)) ? second.StartPoint : second.EndPoint;
-            double num3 = PointHelper.Distance(unitPoint_3, unitPoint2);
-            double num4 = PointHelper.Distance(unitPoint_3, iP);
-            double num5 = PointHelper.Distance(unitPoint2, iP);
+            UnitPoint firstUnitPoint = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+            UnitPoint otherFirstUnitPoint = (PointHelper.Distance(first.StartPoint, iP) < PointHelper.Distance(first.EndPoint, iP)) ? first.StartPoint : first.EndPoint;
+            UnitPoint otherUnitPoint = (PointHelper.Distance(second.StartPoint, iP) < PointHelper.Distance(second.EndPoint, iP)) ? second.StartPoint : second.EndPoint;
+            double num3 = PointHelper.Distance(otherFirstUnitPoint, otherUnitPoint);
+            double num4 = PointHelper.Distance(otherFirstUnitPoint, iP);
+            double num5 = PointHelper.Distance(otherUnitPoint, iP);
             double num6 = PointHelper.Distance(unitPoint_, iP);
-            double num7 = PointHelper.Distance(unitPoint_2, iP);
+            double num7 = PointHelper.Distance(firstUnitPoint, iP);
             if (num6 < num4 && num7 < num5)
             {
                 return num6 < tolerance && num7 < tolerance;
@@ -3035,11 +3035,11 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return num9 <= tolerance;
             }
-            UnitPoint unitPoint_4 = (PointHelper.Distance(first.StartPoint, iP2) < PointHelper.Distance(first.EndPoint, iP2)) ? first.StartPoint : first.EndPoint;
-            UnitPoint unitPoint3 = (PointHelper.Distance(second.StartPoint, iP2) < PointHelper.Distance(second.EndPoint, iP2)) ? second.StartPoint : second.EndPoint;
-            double num10 = PointHelper.Distance(unitPoint_4, unitPoint3);
-            double num11 = PointHelper.Distance(unitPoint_4, iP2);
-            double num12 = PointHelper.Distance(unitPoint3, iP2);
+            UnitPoint thirdFirstUnitPoint = (PointHelper.Distance(first.StartPoint, iP2) < PointHelper.Distance(first.EndPoint, iP2)) ? first.StartPoint : first.EndPoint;
+            UnitPoint thirdUnitPoint = (PointHelper.Distance(second.StartPoint, iP2) < PointHelper.Distance(second.EndPoint, iP2)) ? second.StartPoint : second.EndPoint;
+            double num10 = PointHelper.Distance(thirdFirstUnitPoint, thirdUnitPoint);
+            double num11 = PointHelper.Distance(thirdFirstUnitPoint, iP2);
+            double num12 = PointHelper.Distance(thirdUnitPoint, iP2);
             if (num6 < num11 && num7 < num12)
             {
                 return num6 < tolerance && num7 < tolerance;

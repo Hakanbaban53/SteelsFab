@@ -135,18 +135,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (item.OperationMode == CommonEnums.EOperationMode.Marking)
                     {
-                        List<LXDEntity> list2 = [];
-                        Method5(list2, item.LeadInPoint);
+                        List<LXDEntity> lxdEntities = [];
+                        Method5(lxdEntities, item.LeadInPoint);
                         CloseShapeTool? markingCloseShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects);
                         if (markingCloseShapeTool is null)
                         {
                             continue;
                         }
-                        markingCloseShapeTool.GetLXDEntity(list2, unitPoint);
-                        Method4(list2, streamWriter, bool_4: true);
+                        markingCloseShapeTool.GetLXDEntity(lxdEntities, unitPoint);
+                        Method4(lxdEntities, streamWriter, bool_4: true);
                         continue;
                     }
-                    List<LXDEntity> list3 = [];
+                    List<LXDEntity> otherLxdEntities = [];
                     if (item.LeadInObject is { } leadInObject && leadInObject.ShapeParam.Bevel is { } leadInBevel)
                     {
                         double cAxisStartAngle = leadInBevel.CAxisStartAngle;
@@ -162,17 +162,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         text = Smethod0(text, bool_, type);
                     }
-                    Method5(list3, item.LeadInPoint);
+                    Method5(otherLxdEntities, item.LeadInPoint);
                     if (item.IsLeadInAsArcSelected)
                     {
                         if (item.LeadInObject is ArcTool arcTool)
                         {
-                            AddArc(list3, arcTool.ArcParam);
+                            AddArc(otherLxdEntities, arcTool.ArcParam);
                         }
                     }
                     else
                     {
-                        Method5(list3, unitPoint);
+                        Method5(otherLxdEntities, unitPoint);
                     }
                     CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects);
                     if (closeShapeTool is null)
@@ -186,7 +186,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             num = bevel.CAxisEndAngle;
                         }
-                        drawingObjects[index].GetLXDEntity(list3, unitPoint);
+                        drawingObjects[index].GetLXDEntity(otherLxdEntities, unitPoint);
                     }
                     text = string.Empty;
                     if (item.LeadOutObject is { } leadOutObject && leadOutObject.ShapeParam.Bevel is { } leadOutBevel)
@@ -208,14 +208,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         if (item.LeadOutObject is ArcTool arcTool2)
                         {
-                            AddArc(list3, arcTool2.ArcParam);
+                            AddArc(otherLxdEntities, arcTool2.ArcParam);
                         }
                     }
                     else
                     {
-                        Method5(list3, item.LeadOutPoint);
+                        Method5(otherLxdEntities, item.LeadOutPoint);
                     }
-                    Method4(list3, streamWriter);
+                    Method4(otherLxdEntities, streamWriter);
                 }
                 streamWriter.WriteLine("</Entities></LXDDocument>");
                 streamWriter.Close();

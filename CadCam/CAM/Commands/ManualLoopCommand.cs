@@ -335,13 +335,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             double num3 = PointHelper.Distance(endPoint, unitPoint);
             if (num2 < num3)
             {
-                IDrawObject idrawObject_2 = drawingObjects[num];
-                _ = Smethod1(idrawObject_2);
+                IDrawObject drawObject = drawingObjects[num];
+                _ = Smethod1(drawObject);
                 return num;
             }
             int nextIndex = ShapeHelper.GetNextIndex(int_0, drawingObjects.Count);
-            IDrawObject idrawObject_3 = drawingObjects[nextIndex];
-            return Smethod1(idrawObject_3) ? nextIndex : int_0;
+            IDrawObject otherDrawObject = drawingObjects[nextIndex];
+            return Smethod1(otherDrawObject) ? nextIndex : int_0;
         }
 
         private static bool Smethod1(IDrawObject drawObject)

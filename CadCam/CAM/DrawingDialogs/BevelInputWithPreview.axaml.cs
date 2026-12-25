@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class BevelInputWithPreview : UserControl
     {
-        private readonly Configuration configuration_0;
+        private readonly Configuration configuration;
 
         private bool bool_0;
 
@@ -38,9 +38,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private readonly CamCanvas wpfcommonCanvas_0;
 
-        private Task? task_0;
+        private Task? task;
 
-        private readonly DispatcherTimer timer_0 = new() { Interval = TimeSpan.FromMilliseconds(1200) };
+        private readonly DispatcherTimer dispatcherTimer = new() { Interval = TimeSpan.FromMilliseconds(1200) };
         private bool closePending;
         private bool applying;
 
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             double thickness, List<string> edgeIds, BevelCuttingSequence? cuttingSequence)
         {
             wpfcommonCanvas_0 = canvas;
-            configuration_0 = canvas.ConfigurationSettings;
+            configuration = canvas.ConfigurationSettings;
             BevelOffsetInput = input;
             double_0 = thickness;
             InitializeComponent();
@@ -96,7 +96,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             try
             {
                 InitializeCuttingSequence(cuttingSequence);
-                Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds, configuration_0.CuttingOffset);
+                Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds, configuration.CuttingOffset);
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 }
                 _ = Method10();
                 Method11(bool_7: true);
-                timer_0.Start();
+                dispatcherTimer.Start();
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
@@ -264,17 +264,17 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         internal bool TryClose()
         {
-            timer_0.Stop();
+            dispatcherTimer.Stop();
             closePending = true;
-            return task_0 is not { IsCompleted: false };
+            return task is not { IsCompleted: false };
         }
 
         internal async Task ReleasePreview()
         {
             _ = TryClose();
-            if (task_0 != null)
+            if (task != null)
             {
-                await task_0.ConfigureAwait(true);
+                await task.ConfigureAwait(true);
             }
 
             Preview3DBevelHelper.Dispose();
@@ -346,7 +346,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             bool_0 = true;
             bool_1 = true;
             bool_2 = true;
-            ucBevelCuttingSequence.Configuration = configuration_0;
+            ucBevelCuttingSequence.Configuration = configuration;
             BevelCuttingSequence? sequence = cuttingSequence ?? wpfcommonCanvas_0.CuttingSequence;
             if (sequence != null)
             {
@@ -474,9 +474,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void Method11(bool bool_7 = false)
         {
-            if (!closePending && (task_0 == null || task_0.IsCompleted))
+            if (!closePending && (task == null || task.IsCompleted))
             {
-                task_0 = RefreshPreview(bool_7);
+                task = RefreshPreview(bool_7);
             }
         }
 
@@ -624,13 +624,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void Method21()
         {
-            timer_0.Tick += Timer0Tick;
+            dispatcherTimer.Tick += Timer0Tick;
         }
 
         private void Method22()
         {
-            timer_0.Stop();
-            timer_0.Start();
+            dispatcherTimer.Stop();
+            dispatcherTimer.Start();
         }
 
         private void Timer0Tick(object? sender, EventArgs e)

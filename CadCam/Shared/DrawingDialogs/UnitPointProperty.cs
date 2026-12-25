@@ -10,28 +10,28 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class UnitPointProperty : INotifyPropertyChanged
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
-        private PointStatus pointStatus_0;
+        private PointStatus pointStatus;
         private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public UnitPoint Point
         {
-            get => unitPoint_0;
+            get => unitPoint;
             private set
             {
-                unitPoint_0 = value;
+                unitPoint = value;
                 OnPropertyChanged("Point");
             }
         }
 
         public PointStatus Status
         {
-            get => pointStatus_0;
-            [MemberNotNull(nameof(pointStatus_0))]
+            get => pointStatus;
+            [MemberNotNull(nameof(pointStatus))]
             private set
             {
-                pointStatus_0 = value;
+                pointStatus = value;
                 OnPropertyChanged("Status");
             }
         }

@@ -35,32 +35,32 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                 list_1[i] = list_1[i].Normalize();
             }
             UnitPoint unitPoint = new(double.PositiveInfinity, double.PositiveInfinity);
-            UnitPoint unitPoint2 = new(double.NegativeInfinity, double.NegativeInfinity);
+            UnitPoint otherUnitPoint = new(double.NegativeInfinity, double.NegativeInfinity);
             int num = 0;
             int num2 = 0;
             int num3 = 0;
             int num4 = 0;
             for (int j = 0; j < unitPoints.Count; j++)
             {
-                UnitPoint unitPoint3 = unitPoints[j];
-                if (unitPoint3.XWhole < unitPoint.XWhole)
+                UnitPoint thirdUnitPoint = unitPoints[j];
+                if (thirdUnitPoint.XWhole < unitPoint.XWhole)
                 {
-                    unitPoint.XWhole = unitPoint3.XWhole;
+                    unitPoint.XWhole = thirdUnitPoint.XWhole;
                     num = j;
                 }
-                if (unitPoint3.XWhole > unitPoint2.XWhole)
+                if (thirdUnitPoint.XWhole > otherUnitPoint.XWhole)
                 {
-                    unitPoint2.XWhole = unitPoint3.XWhole;
+                    otherUnitPoint.XWhole = thirdUnitPoint.XWhole;
                     num2 = j;
                 }
-                if (unitPoint3.YWhole < unitPoint.YWhole)
+                if (thirdUnitPoint.YWhole < unitPoint.YWhole)
                 {
-                    unitPoint.YWhole = unitPoint3.YWhole;
+                    unitPoint.YWhole = thirdUnitPoint.YWhole;
                     num4 = j;
                 }
-                if (unitPoint3.YWhole > unitPoint2.YWhole)
+                if (thirdUnitPoint.YWhole > otherUnitPoint.YWhole)
                 {
-                    unitPoint2.YWhole = unitPoint3.YWhole;
+                    otherUnitPoint.YWhole = thirdUnitPoint.YWhole;
                     num3 = j;
                 }
             }
@@ -157,14 +157,14 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
         {
             UnitPoint item = IntersectLines(unitPoint_0, unitPoint_1, thirdUnitPoint, fourthUnitPoint);
             UnitPoint unitPoint = IntersectLines(unitPoint_2, unitPoint_3, thirdUnitPoint, fourthUnitPoint);
-            UnitPoint unitPoint2 = IntersectLines(firstUnitPoint, secondUnitPoint, unitPoint_0, unitPoint_1);
+            UnitPoint otherUnitPoint = IntersectLines(firstUnitPoint, secondUnitPoint, unitPoint_0, unitPoint_1);
             UnitPoint item2 = IntersectLines(firstUnitPoint, secondUnitPoint, unitPoint_2, unitPoint_3);
             double num = item.Distance(unitPoint);
-            double distance = item.Distance(unitPoint2);
+            double distance = item.Distance(otherUnitPoint);
             double num3 = num * distance;
             if (num3 < double_0)
             {
-                list_0 = [item, unitPoint2, item2, unitPoint];
+                list_0 = [item, otherUnitPoint, item2, unitPoint];
                 double_0 = num3;
             }
         }

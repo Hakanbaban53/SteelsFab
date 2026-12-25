@@ -6,22 +6,22 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal static class CAngleProcessor
     {
-        public static bool Process(IList<List<CAngleData>> list0)
+        public static bool Process(IList<List<CAngleData>> cAngleDatas)
         {
-            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(cAngleDatas);
             bool result = false;
-            for (int i = 0; i < list0.Count; i++)
+            for (int i = 0; i < cAngleDatas.Count; i++)
             {
-                List<CAngleData> list_1 = list0[i];
-                List<CAngleData> value = ProcessForward(list_1, out bool bool_);
+                List<CAngleData> otherCAngleDatas = cAngleDatas[i];
+                List<CAngleData> value = ProcessForward(otherCAngleDatas, out bool bool_);
                 if (bool_)
                 {
-                    value = ProcessBackward(list_1, out bool_);
+                    value = ProcessBackward(otherCAngleDatas, out bool_);
                 }
                 if (!bool_)
                 {
                     result = true;
-                    list0[i] = value;
+                    cAngleDatas[i] = value;
                 }
             }
             return result;

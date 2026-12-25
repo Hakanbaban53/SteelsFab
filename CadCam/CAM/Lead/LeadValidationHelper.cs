@@ -42,26 +42,26 @@ namespace SteelsFab.CadCam.CAM.Lead
                     flag3 = HasLeadInOutLength(leadPoint.LeadOutRadius);
                 }
             }
-            bool flag5;
+            bool isLeadPointValid;
             if (bool0)
             {
-                flag5 = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
-                if (flag5 && flag)
+                isLeadPointValid = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                if (isLeadPointValid && flag)
                 {
-                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
+                    isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
             else
             {
                 bool flag7;
                 bool flag6 = !(flag7 = leadPoint is BevelCloseShapeLeadPoint or BevelLeadPoint) && leadPoint.DrawObjects.First().BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
-                flag5 = !flag4 || flag6 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
-                if (flag5 && flag3 && !flag7 && leadPoint.DrawObjects.Last().BevelOperationMode != CommonEnums.BevelOperationMode.Bevel)
+                isLeadPointValid = !flag4 || flag6 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                if (isLeadPointValid && flag3 && !flag7 && leadPoint.DrawObjects.Last().BevelOperationMode != CommonEnums.BevelOperationMode.Bevel)
                 {
-                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
+                    isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
-            return (_ = (!flag5) ? IsCommonCutLeadTouchingInnerContour(leadPoint) : flag5) && !CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
+            return (_ = (!isLeadPointValid) ? IsCommonCutLeadTouchingInnerContour(leadPoint) : isLeadPointValid) && !CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
         public static bool HasLeadInOutLength(double double0)
@@ -502,8 +502,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                             continue;
                         }
                         LightCurveParameter first = (LightCurveParameter)lstShapeParameter;
-                        CurveParameter curveParameter2 = (CurveParameter)leadShapeParameter;
-                        LightCurveParameter second = new(curveParameter2.CenterPoint.XWhole, curveParameter2.CenterPoint.YWhole, curveParameter2.Radius, curveParameter2.StartPoint.XWhole, curveParameter2.StartPoint.YWhole, curveParameter2.EndPoint.XWhole, curveParameter2.EndPoint.YWhole, curveParameter2.StartAngle, curveParameter2.EndAngle, curveParameter2.Direction);
+                        CurveParameter otherCurveParameter = (CurveParameter)leadShapeParameter;
+                        LightCurveParameter second = new(otherCurveParameter.CenterPoint.XWhole, otherCurveParameter.CenterPoint.YWhole, otherCurveParameter.Radius, otherCurveParameter.StartPoint.XWhole, otherCurveParameter.StartPoint.YWhole, otherCurveParameter.EndPoint.XWhole, otherCurveParameter.EndPoint.YWhole, otherCurveParameter.StartAngle, otherCurveParameter.EndAngle, otherCurveParameter.Direction);
                         UnitPoint iP3 = UnitPoint.Null;
                         UnitPoint iP4 = UnitPoint.Null;
                         UnitPoint ciP = UnitPoint.Null;
@@ -548,8 +548,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             continue;
                         }
-                        LineParameter lineParameter2 = (LineParameter)leadShapeParameter;
-                        LightLineParameter line2 = new(lineParameter2.StartPoint.XWhole, lineParameter2.StartPoint.YWhole, lineParameter2.EndPoint.XWhole, lineParameter2.EndPoint.YWhole);
+                        LineParameter otherLineParameter = (LineParameter)leadShapeParameter;
+                        LightLineParameter line2 = new(otherLineParameter.StartPoint.XWhole, otherLineParameter.StartPoint.YWhole, otherLineParameter.EndPoint.XWhole, otherLineParameter.EndPoint.YWhole);
                         LightCurveParameter curve2 = (LightCurveParameter)lstShapeParameter2;
                         UnitPoint iP5 = UnitPoint.Null;
                         UnitPoint iP6 = UnitPoint.Null;

@@ -250,8 +250,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 num3 = 90.0;
             }
             double dimensionTailLineLength = GetDimensionTailLineLength();
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool0: false);
-            List<UnitPoint> unitPoints = [unitPoint2, MousePoint, unitPoint];
+            UnitPoint otherUnitPoint = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool0: false);
+            List<UnitPoint> unitPoints = [otherUnitPoint, MousePoint, unitPoint];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(unitPoints));
             list.Add(polyLine);
             IDrawObject arrow = GetArrow(unitPoint, MousePoint);
@@ -318,29 +318,29 @@ namespace SteelsFab.CadCam.Shared.Core
                     double num6 = Math.Abs(startAngle - endAngle) % 360.0;
                     if (num6 != 0.0)
                     {
-                        CurveParameter curveParameter2 = new(centerPoint, num, startAngle, endAngle)
+                        CurveParameter otherCurveParameter = new(centerPoint, num, startAngle, endAngle)
                         {
                             Direction = (eArc3PDirection != CommonEnums.EArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.EArc3PDirection.kCW
                         };
-                        CurveTool curve = CurveTool.GetCurve(curveParameter2);
+                        CurveTool curve = CurveTool.GetCurve(otherCurveParameter);
                         list.Add(curve);
                     }
                 }
             }
             string dimensionText = $"{'Ø'} {Math.Round(num.RoundToSmallPrecision() * 2.0, 4)}";
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint = unitPoint2;
+            UnitPoint startPoint = otherUnitPoint;
             if (num3 == 0.0)
             {
-                startPoint = new UnitPoint(unitPoint2.X + (dimensionTextBoundingBox.Height / 2.0), unitPoint2.Y + (dimensionTextBoundingBox.Height / 2.0));
+                startPoint = new UnitPoint(otherUnitPoint.X + (dimensionTextBoundingBox.Height / 2.0), otherUnitPoint.Y + (dimensionTextBoundingBox.Height / 2.0));
             }
             else if (num3 == 90.0)
             {
-                startPoint = new UnitPoint(unitPoint2.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint2.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
+                startPoint = new UnitPoint(otherUnitPoint.X - (dimensionTextBoundingBox.Width / 2.0), otherUnitPoint.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
             }
             else if (num3 == 180.0)
             {
-                startPoint = new UnitPoint(unitPoint2.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), unitPoint2.Y + (dimensionTextBoundingBox.Height / 2.0));
+                startPoint = new UnitPoint(otherUnitPoint.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), otherUnitPoint.Y + (dimensionTextBoundingBox.Height / 2.0));
             }
             IDrawObject dimensionText2 = GetDimensionText(startPoint, dimensionText);
             if (dimensionText2 != null)

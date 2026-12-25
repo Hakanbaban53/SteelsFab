@@ -9,13 +9,13 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal static class ExplodeHelper
     {
-        public static List<IDrawObject> ExplodeObjects(IList<IDrawObject> list0, bool bool0 = false)
+        public static List<IDrawObject> ExplodeObjects(IList<IDrawObject> drawObjects, bool bool0 = false)
         {
             List<IDrawObject> list = [];
-            System.ArgumentNullException.ThrowIfNull(list0);
-            for (int i = 0; i < list0.Count; i++)
+            System.ArgumentNullException.ThrowIfNull(drawObjects);
+            for (int i = 0; i < drawObjects.Count; i++)
             {
-                IDrawObject drawObject = list0[i];
+                IDrawObject drawObject = drawObjects[i];
                 if (drawObject is PolygonTool polygonTool)
                 {
                     list.AddRange(Smethod0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
@@ -35,9 +35,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 else if (drawObject is SplineTool splineTool)
                 {
                     PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splineTool.SplineParam.SplinePoints]);
-                    List<IDrawObject> list2 = [polyLine];
-                    List<IDrawObject> list_1 = CorrectContourCommand.CorrectShapesForCam(list2);
-                    list.AddRange(ExplodeObjects(list_1));
+                    List<IDrawObject> otherDrawObjects = [polyLine];
+                    List<IDrawObject> thirdDrawObjects = CorrectContourCommand.CorrectShapesForCam(otherDrawObjects);
+                    list.AddRange(ExplodeObjects(thirdDrawObjects));
                 }
                 else if (drawObject is JoinTool { IsDxfHatch: false })
                 {
@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         list.Add(drawObject);
                     }
-                    list0.RemoveAt(i);
+                    drawObjects.RemoveAt(i);
                     i--;
                 }
             }
@@ -109,12 +109,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod1(IReadOnlyList<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod1(IReadOnlyList<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < drawObjects.Count; i++)
             {
-                IDrawObject drawObject = list_0[i];
+                IDrawObject drawObject = drawObjects[i];
                 if (drawObject is LineTool)
                 {
                     list.Add(drawObject);
@@ -138,8 +138,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 else if (drawObject is SplineTool splineTool)
                 {
                     PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splineTool.SplineParam.SplinePoints]);
-                    List<IDrawObject> list2 = [polyLine];
-                    List<IDrawObject> collection = CorrectContourCommand.CorrectShapesForCam(list2);
+                    List<IDrawObject> otherDrawObjects = [polyLine];
+                    List<IDrawObject> collection = CorrectContourCommand.CorrectShapesForCam(otherDrawObjects);
                     list.AddRange(collection);
                 }
                 else if (drawObject is JoinTool { IsDxfHatch: false })

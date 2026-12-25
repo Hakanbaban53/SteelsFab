@@ -7,12 +7,12 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class NewLeadPointManuallyInput : NewLeadPointInput
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         public UnitPoint MousePoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public NewLeadPointManuallyInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? list1, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1, Configuration configuration1, UnitPoint unitPoint1)

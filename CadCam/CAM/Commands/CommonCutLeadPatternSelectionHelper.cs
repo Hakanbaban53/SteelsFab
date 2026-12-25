@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static readonly List<PatternPath> candidatePaths = [];
 
-        private static Guid guid_0;
+        private static Guid guid;
 
         private static List<CloseShapeTool> outerContours = [];
 
@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public static void SetNewLeadGroupId()
         {
-            guid_0 = Guid.NewGuid();
+            guid = Guid.NewGuid();
         }
 
         public static void ClearCommonCutPattern()
@@ -351,7 +351,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static PatternPath? Smethod17(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections, List<PatternPath> patternPaths)
+        private static PatternPath? Smethod17(IDrawObject edge, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections, List<PatternPath> patternPaths)
         {
             if (patternPaths.Count < 2)
             {
@@ -374,12 +374,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         List<PatternEdge> patternEdges = [];
                         PatternEdge? @class = null;
-                        UnitPoint unitPoint_ = Smethod19(idrawObject_1, commonCutLeadGuideArrowDirections);
-                        foreach (IDrawObject item3 in list)
+                        UnitPoint unitPoint_ = Smethod19(edge, commonCutLeadGuideArrowDirections);
+                        foreach (IDrawObject drawObject in list)
                         {
-                            if (!(item3.Id == patternEdge.Geometry.Id))
+                            if (!(drawObject.Id == patternEdge.Geometry.Id))
                             {
-                                @class = Smethod22(unitPoint_, item3);
+                                @class = Smethod22(unitPoint_, drawObject);
                                 if (@class != null)
                                 {
                                     patternEdges.Add(@class);
@@ -598,10 +598,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static bool Smethod27(PatternPath class781_0, PatternEdge class780_0, List<PatternEdge> list_6, List<PatternPath> patternPaths)
+        private static bool Smethod27(PatternPath class781_0, PatternEdge class780_0, List<PatternEdge> patternEdges, List<PatternPath> patternPaths)
         {
             UnitPoint unitPoint_ = Smethod19(class780_0.Geometry, class780_0.Direction);
-            foreach (PatternEdge item in list_6)
+            foreach (PatternEdge item in patternEdges)
             {
                 if (item.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                 {
@@ -612,7 +612,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                List<PatternEdge> list2 = [];
+                List<PatternEdge> otherPatternEdges = [];
                 PatternEdge? @class = null;
                 foreach (IDrawObject drawObject in list)
                 {
@@ -621,12 +621,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                         @class = Smethod22(unitPoint_, drawObject);
                         if (@class != null)
                         {
-                            list2.Add(@class);
+                            otherPatternEdges.Add(@class);
                             unitPoint_ = Smethod19(@class.Geometry, @class.Direction);
                         }
                     }
                 }
-                foreach (PatternEdge class780_1 in list2)
+                foreach (PatternEdge class780_1 in otherPatternEdges)
                 {
                     if (!Smethod30(class780_1, patternPaths) && !Smethod13(class780_1.Geometry) && !class781_0.Edges.Any(class2 => class2.Geometry.Id == class780_1.Geometry.Id))
                     {
@@ -695,7 +695,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             pattern.LeadObjects.Add(new LeadObjectDetail
             {
-                LeadGroupId = guid_0,
+                LeadGroupId = guid,
                 LeadObject = edge,
                 LeadDirectionGuideArrow = guide
             });

@@ -126,8 +126,8 @@ namespace SteelsFab.CadCam.Shared.Core
             RotationAngle -= degree;
             DisplayBoundingRectangle.RotateShape(degree, referencePoint);
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(DisplayBoundingRectangle.GetRectangle());
-            UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(FixedBoundingRectangle);
-            UnitPoint offset = unitPoint - unitPoint2;
+            UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(FixedBoundingRectangle);
+            UnitPoint offset = unitPoint - otherUnitPoint;
             MoveFixedBoundingRectangle(offset);
         }
 

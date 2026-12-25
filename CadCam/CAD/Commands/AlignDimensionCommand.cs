@@ -192,13 +192,13 @@ namespace SteelsFab.CadCam.CAD.Commands
         private void SetLocalMembers(DimensionInputParameter dimensionInputParam)
         {
             UnitPoint unitPoint = new(dimensionInputParam.Xs, dimensionInputParam.Ys);
-            UnitPoint unitPoint2 = new(dimensionInputParam.Xe, dimensionInputParam.Ye);
-            UnitPoint unitPoint3 = new(dimensionInputParam.XLocationPoint, dimensionInputParam.YLocationPoint);
-            textPoint = unitPoint3;
+            UnitPoint otherSecondPoint = new(dimensionInputParam.Xe, dimensionInputParam.Ye);
+            UnitPoint otherTextPoint = new(dimensionInputParam.XLocationPoint, dimensionInputParam.YLocationPoint);
+            textPoint = otherTextPoint;
             firstPoint = unitPoint;
             firstObject = GetDrawingObjectToMeasure(unitPoint, CurrentCanvas);
-            secondPoint = unitPoint2;
-            secondObject = GetDrawingObjectToMeasure(unitPoint2, CurrentCanvas);
+            secondPoint = otherSecondPoint;
+            secondObject = GetDrawingObjectToMeasure(otherSecondPoint, CurrentCanvas);
         }
 
         public void UpdateDimensionToolAndParameter()
@@ -234,8 +234,8 @@ namespace SteelsFab.CadCam.CAD.Commands
         protected override bool TryRefreshPicks(DimensionInputParameter input)
         {
             UnitPoint unitPoint = new(input.Xs, input.Ys);
-            UnitPoint unitPoint2 = new(input.Xe, input.Ye);
-            UnitPoint unitPoint3 = new(input.XLocationPoint, input.YLocationPoint);
+            UnitPoint otherSecondPoint = new(input.Xe, input.Ye);
+            UnitPoint otherTextPoint = new(input.XLocationPoint, input.YLocationPoint);
             bool result = false;
             if (IsPointChanged(firstPoint, unitPoint))
             {
@@ -243,15 +243,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                 firstObject = GetDrawingObjectToMeasure(unitPoint, CurrentCanvas);
                 result = true;
             }
-            if (IsPointChanged(secondPoint, unitPoint2))
+            if (IsPointChanged(secondPoint, otherSecondPoint))
             {
-                secondPoint = unitPoint2;
-                secondObject = GetDrawingObjectToMeasure(unitPoint2, CurrentCanvas);
+                secondPoint = otherSecondPoint;
+                secondObject = GetDrawingObjectToMeasure(otherSecondPoint, CurrentCanvas);
                 result = true;
             }
-            if (IsPointChanged(textPoint, unitPoint3))
+            if (IsPointChanged(textPoint, otherTextPoint))
             {
-                textPoint = unitPoint3;
+                textPoint = otherTextPoint;
                 result = true;
             }
             return result;

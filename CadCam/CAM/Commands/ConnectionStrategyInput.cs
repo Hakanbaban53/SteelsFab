@@ -8,7 +8,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ConnectionStrategyInput
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         private UnitPoint unitPoint_1;
 
@@ -36,8 +36,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public UnitPoint Point1
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public UnitPoint Point2

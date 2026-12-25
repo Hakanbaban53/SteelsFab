@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.CAD.Commands
         private List<IDrawObject> list_0 = [];
 
 
-        private CopyAsArrayByOptionCadInputParam? copyAsArrayByOptionCadInputParam_0;
+        private CopyAsArrayByOptionCadInputParam? copyAsArrayByOptionCadInputParam;
 
         private CopyArrayInput? options;
 
-        private CopyAsArrayByOptionCadInputParam InputParam => copyAsArrayByOptionCadInputParam_0 ?? throw new UnreachableException("copyAsArrayByOptionCadInputParam_0 has no value.");
+        private CopyAsArrayByOptionCadInputParam InputParam => copyAsArrayByOptionCadInputParam ?? throw new UnreachableException("copyAsArrayByOptionCadInputParam_0 has no value.");
 
         private CopyArrayInput Options => options ?? throw new UnreachableException("options has no value.");
 
@@ -32,15 +32,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (!optionsOpen && CanExecute())
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                copyAsArrayByOptionCadInputParam_0 = new CopyAsArrayByOptionCadInputParam();
-                options = new CopyArrayInput(copyAsArrayByOptionCadInputParam_0);
+                copyAsArrayByOptionCadInputParam = new CopyAsArrayByOptionCadInputParam();
+                options = new CopyArrayInput(copyAsArrayByOptionCadInputParam);
                 OptionsCompletion = ShowOptions();
             }
         }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (optionsOpen || copyAsArrayByOptionCadInputParam_0?.IsPcikCenterPoint != true || !CanExecute())
+            if (optionsOpen || copyAsArrayByOptionCadInputParam?.IsPcikCenterPoint != true || !CanExecute())
             {
                 return;
             }
@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             list_0 = [];
         }
 
-        private void Method4(List<IDrawObject> list_2)
+        private void Method4(List<IDrawObject> drawObjects)
         {
             decimal d = 360.0m;
             decimal d2 = InputParam.PartsQty;
@@ -187,40 +187,40 @@ namespace SteelsFab.CadCam.CAD.Commands
                         continue;
                     }
                     List<IDrawObject> list = [];
-                    for (int j = 0; j < list_2.Count; j++)
+                    for (int j = 0; j < drawObjects.Count; j++)
                     {
-                        IDrawObject drawObject = list_2[j];
-                        IDrawObject drawObject2 = drawObject.Clone();
-                        drawObject2.IsSelected = false;
-                        drawObject2.RotateShape(i * num2, unitPoint);
-                        list.Add(drawObject2);
+                        IDrawObject drawObject = drawObjects[j];
+                        IDrawObject otherDrawObject = drawObject.Clone();
+                        otherDrawObject.IsSelected = false;
+                        otherDrawObject.RotateShape(i * num2, unitPoint);
+                        list.Add(otherDrawObject);
                     }
                     list_0.AddRange(list);
                     list.Clear();
                 }
                 return;
             }
-            UnitPoint unitPoint2 = new(RectangleHelper.GetBoundingRectangle(list_2).Location);
+            UnitPoint otherUnitPoint = new(RectangleHelper.GetBoundingRectangle(drawObjects).Location);
             for (int l = 0; l < InputParam.PartsQty; l++)
             {
                 if (l == 0)
                 {
                     continue;
                 }
-                List<IDrawObject> list4 = [];
-                UnitPoint firstUnitPoint = new(unitPoint2.X, unitPoint2.Y);
+                List<IDrawObject> otherDrawObjects = [];
+                UnitPoint firstUnitPoint = new(otherUnitPoint.X, otherUnitPoint.Y);
                 UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, unitPoint, l * num2);
-                UnitPoint offSet = rotatedPoint - unitPoint2;
-                for (int m = 0; m < list_2.Count; m++)
+                UnitPoint offSet = rotatedPoint - otherUnitPoint;
+                for (int m = 0; m < drawObjects.Count; m++)
                 {
-                    IDrawObject drawObject3 = list_2[m];
-                    IDrawObject drawObject4 = drawObject3.Clone();
-                    drawObject4.IsSelected = false;
-                    drawObject4.Move(offSet);
-                    list4.Add(drawObject4);
+                    IDrawObject thirdDrawObject = drawObjects[m];
+                    IDrawObject fourthDrawObject = thirdDrawObject.Clone();
+                    fourthDrawObject.IsSelected = false;
+                    fourthDrawObject.Move(offSet);
+                    otherDrawObjects.Add(fourthDrawObject);
                 }
-                list_0.AddRange(list4);
-                list4.Clear();
+                list_0.AddRange(otherDrawObjects);
+                otherDrawObjects.Clear();
             }
         }
 
@@ -240,11 +240,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                     for (int k = 0; k < drawObjects.Count; k++)
                     {
                         IDrawObject drawObject = drawObjects[k];
-                        IDrawObject drawObject2 = drawObject.Clone();
+                        IDrawObject otherDrawObject = drawObject.Clone();
                         UnitPoint offSet = new(j * horizontalDistanceBetweenParts, i * verticalDistanceBetweenParts);
-                        drawObject2.Move(offSet);
-                        drawObject2.IsSelected = false;
-                        list.Add(drawObject2);
+                        otherDrawObject.Move(offSet);
+                        otherDrawObject.IsSelected = false;
+                        list.Add(otherDrawObject);
                     }
                     list_0.AddRange(list);
                     list.Clear();

@@ -62,16 +62,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 Collection<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
                 for (int j = 0; j < temporaryTrackPoints.Count; j++)
                 {
-                    ISnapPoint isnapPoint_0 = temporaryTrackPoints[j];
-                    if (isnapPoint_0 != null && !list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
+                    ISnapPoint otherSnapPoint = temporaryTrackPoints[j];
+                    if (otherSnapPoint != null && !list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(otherSnapPoint.SnapPoint)))
                     {
-                        isnapPoint_0.IsAcquired = false;
-                        if (SnapPoint != null && isnapPoint_0.SnapPoint.EqualsInPrecision4(SnapPoint.SnapPoint))
+                        otherSnapPoint.IsAcquired = false;
+                        if (SnapPoint != null && otherSnapPoint.SnapPoint.EqualsInPrecision4(SnapPoint.SnapPoint))
                         {
-                            isnapPoint_0.IsAcquired = SnapPoint.IsAcquired;
+                            otherSnapPoint.IsAcquired = SnapPoint.IsAcquired;
                         }
-                        action0(isnapPoint_0);
-                        list.Add(isnapPoint_0);
+                        action0(otherSnapPoint);
+                        list.Add(otherSnapPoint);
                     }
                 }
             }

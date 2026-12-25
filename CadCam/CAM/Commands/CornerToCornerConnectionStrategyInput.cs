@@ -4,14 +4,14 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class CornerToCornerConnectionStrategyInput : CornerToEdgeConnectionStrategyInput
     {
-        private UnitPoint unitPoint_3;
+        private UnitPoint unitPoint;
 
         private UnitPoint unitPoint_4;
 
         public new UnitPoint CornerConnectingPoint1
         {
-            get => unitPoint_3;
-            set => unitPoint_3 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public UnitPoint CornerConnectingPoint2

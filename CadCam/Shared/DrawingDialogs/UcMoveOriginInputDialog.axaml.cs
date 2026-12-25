@@ -9,7 +9,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private bool bool_0;
 
-        private readonly OriginDetails? originDetails_0;
+        private readonly OriginDetails? originDetails;
 
         public UcMoveOriginInputDialog()
         {
@@ -19,12 +19,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public UcMoveOriginInputDialog(OriginDetails originDetails1) : this()
         {
-            originDetails_0 = originDetails1;
+            originDetails = originDetails1;
         }
 
         private void UserControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            DataContext = originDetails_0;
+            DataContext = originDetails;
             Method0();
             FocusControl(txtXShift);
             bool_0 = true;
@@ -48,14 +48,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void OnPickOiriginPointClick(object sender, RoutedEventArgs e)
         {
-            if (originDetails_0 == null)
+            if (originDetails == null)
             {
                 return;
             }
-            originDetails_0.PickOriginPoint = true;
+            originDetails.PickOriginPoint = true;
             if (!AcceptDialog())
             {
-                originDetails_0.PickOriginPoint = false;
+                originDetails.PickOriginPoint = false;
             }
         }
 
@@ -78,20 +78,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void Method0()
         {
-            if (txtXShift != null && txtYShift != null && originDetails_0 != null)
+            if (txtXShift != null && txtYShift != null && originDetails != null)
             {
-                txtXShift.Text = (originDetails_0.NewOriginPoint.X - originDetails_0.CurrentOriginPoint.X).ToString(System.Globalization.CultureInfo.CurrentCulture);
-                txtYShift.Text = (originDetails_0.NewOriginPoint.Y - originDetails_0.CurrentOriginPoint.Y).ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtXShift.Text = (originDetails.NewOriginPoint.X - originDetails.CurrentOriginPoint.X).ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtYShift.Text = (originDetails.NewOriginPoint.Y - originDetails.CurrentOriginPoint.Y).ToString(System.Globalization.CultureInfo.CurrentCulture);
             }
         }
 
         private void Method_1()
         {
-            if (originDetails_0 != null && txtXShift?.Text is { } xShift && txtYShift?.Text is { } yShift)
+            if (originDetails != null && txtXShift?.Text is { } xShift && txtYShift?.Text is { } yShift)
             {
                 double num = xShift.Trim().ConvertToDoubleSafe();
                 double num2 = yShift.Trim().ConvertToDoubleSafe();
-                originDetails_0.NewOriginPoint = new UnitPoint(originDetails_0.CurrentOriginPoint.X + num, originDetails_0.CurrentOriginPoint.Y + num2);
+                originDetails.NewOriginPoint = new UnitPoint(originDetails.CurrentOriginPoint.X + num, originDetails.CurrentOriginPoint.Y + num2);
             }
         }
     }

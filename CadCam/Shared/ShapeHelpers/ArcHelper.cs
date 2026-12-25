@@ -541,14 +541,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 CutEdgeNotCutEdgeInfo = curveTool0.CurveParam.CutEdgeNotCutEdgeInfo.Clone()
             };
             CurveTool curve = CurveTool.GetCurve(curveParameter);
-            CurveParameter curveParameter2 = new(curveTool0.CurveParam.CenterPoint, curveTool0.CurveParam.Radius, num, curveTool0.CurveParam.EndAngle)
+            CurveParameter otherCurveParameter = new(curveTool0.CurveParam.CenterPoint, curveTool0.CurveParam.Radius, num, curveTool0.CurveParam.EndAngle)
             {
                 Bevel = BevelShapeHelper.CloneBevelParameters(curveTool0.CurveParam.Bevel),
                 Direction = curveTool0.CurveParam.Direction,
                 IsLastCut = curveTool0.CurveParam.IsLastCut,
                 CutEdgeNotCutEdgeInfo = curveTool0.CurveParam.CutEdgeNotCutEdgeInfo.Clone()
             };
-            CurveTool curve2 = CurveTool.GetCurve(curveParameter2);
+            CurveTool curve2 = CurveTool.GetCurve(otherCurveParameter);
             ShapeHelper.CopyFamilyId(curveTool0, curve);
             ShapeHelper.CopyFamilyId(curveTool0, curve2);
             List<CurveTool> list = [curve, curve2];

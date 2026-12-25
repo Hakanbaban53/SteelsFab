@@ -76,9 +76,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                 foreach (Tuple<string, List<IDrawObject>> item in noHoles)
                 {
                     string string_0 = item.Item1;
-                    foreach (IDrawObject item2 in item.Item2)
+                    foreach (IDrawObject otherDrawObject in item.Item2)
                     {
-                        if (item2 is not CloseShapeTool { IsCircle: not false } closeShapeTool)
+                        if (otherDrawObject is not CloseShapeTool { IsCircle: not false } closeShapeTool)
                         {
                             continue;
                         }
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 dictionary.Add(string_0,
                                 [
                                     new() {
-                                        ParentCloseShapeId = item2.Id,
+                                        ParentCloseShapeId = otherDrawObject.Id,
                                         CrossMarkedCloseShape = crossMarkedCloseShape
                                     }
                                 ]);
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 _ = dictionary.TryGetValue(string_0, out value);
                                 (value ?? throw new UnreachableException("value has no value.")).Add(new MappedData
                                 {
-                                    ParentCloseShapeId = item2.Id,
+                                    ParentCloseShapeId = otherDrawObject.Id,
                                     CrossMarkedCloseShape = crossMarkedCloseShape
                                 });
                             }
@@ -136,10 +136,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                     return false;
                 }
                 Dictionary<string, List<IDrawObject>> dictionary2 = [];
-                foreach (IDrawObject item3 in elligibleMarkingCadObjects)
+                foreach (IDrawObject thirdDrawObject in elligibleMarkingCadObjects)
                 {
-                    List<IDrawObject> drawObjects = AddMark(item3);
-                    dictionary2.Add(item3.Id, drawObjects);
+                    List<IDrawObject> drawObjects = AddMark(thirdDrawObject);
+                    dictionary2.Add(thirdDrawObject.Id, drawObjects);
                 }
                 if (dictionary2.Count != 0)
                 {

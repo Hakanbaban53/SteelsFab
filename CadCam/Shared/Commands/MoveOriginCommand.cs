@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class MoveOriginCommand : BaseCommand
     {
-        private List<CloseShapeTool>? list_0;
+        private List<CloseShapeTool>? closeShapes;
 
         private OriginDetails? OriginDetails { get; set; }
 
@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public List<CloseShapeTool>? GetSheetCloseShapes()
         {
-            return list_0;
+            return closeShapes;
         }
 
         public override void ShowCommandStatus()
@@ -80,7 +80,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 if (OriginDetails.PickOriginPoint)
                 {
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                    list_0 = Method_1();
+                    closeShapes = Method_1();
                     ShowCommandStatus();
                     return;
                 }
@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         private void Method3()
         {
             OriginDetails = null;
-            list_0 = null;
+            closeShapes = null;
             CurrentCanvas?.ClearSuggestedSnapPoint();
         }
     }

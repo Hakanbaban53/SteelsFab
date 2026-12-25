@@ -4,14 +4,14 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class TrimOperationData
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         public LineTool? ReferenceShape { get; set; }
 
         public UnitPoint ReferencePoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public Dictionary<LineTool, UnitPoint> OriginalLines { get; set; }

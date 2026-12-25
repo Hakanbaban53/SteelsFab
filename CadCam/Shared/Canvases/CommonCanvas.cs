@@ -514,9 +514,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
             });
         }
 
-        public void SetStatusBarMessage(string string4, string string5)
+        public void SetStatusBarMessage(string firstEmpty, string secondEmpty)
         {
-            string5 = (string5 == "IDLE_MODE") ? string.Empty : string5;
+            secondEmpty = (secondEmpty == "IDLE_MODE") ? string.Empty : secondEmpty;
             if (this is CamCanvas camCanvas)
             {
                 CamCanvas? wPFCamCanvas = camCanvas;
@@ -528,7 +528,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                         string text = string.Format(CultureInfo.CurrentCulture, "{0}: {1}%", GetStatusBarMessage("REMNANT_SHEET_AREA"), remnantSheetArea);
                         if (!string.IsNullOrEmpty(text))
                         {
-                            string5 = string.IsNullOrEmpty(string5.Trim()) ? text : $"{string5} | {text}";
+                            secondEmpty = string.IsNullOrEmpty(secondEmpty.Trim()) ? text : $"{secondEmpty} | {text}";
                         }
                     }
                 }
@@ -537,10 +537,10 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 if (OperationStatus != null)
                 {
-                    string4 = string.Empty;
-                    string5 = (!string.IsNullOrEmpty(string4)) ? $"{string4} : {string5}" : string5;
-                    string5 ??= string.Empty;
-                    OperationStatus(string5.Trim());
+                    firstEmpty = string.Empty;
+                    secondEmpty = (!string.IsNullOrEmpty(firstEmpty)) ? $"{firstEmpty} : {secondEmpty}" : secondEmpty;
+                    secondEmpty ??= string.Empty;
+                    OperationStatus(secondEmpty.Trim());
                 }
             });
         }
@@ -1309,8 +1309,8 @@ namespace SteelsFab.CadCam.Shared.Canvases
                         ChangeStartPoint = false,
                         Point = objectForCorrectContour3.EndPoint
                     };
-                    ObjectForCorrectContour item2 = objectForCorrectContour4;
-                    list.Add(item2);
+                    ObjectForCorrectContour otherObjectForCorrectContour = objectForCorrectContour4;
+                    list.Add(otherObjectForCorrectContour);
                 }
             }
             return list;
@@ -1370,9 +1370,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     return;
                 }
                 bool flag = false;
-                foreach (MeetShapesPair item2 in meetShapesPairs)
+                foreach (MeetShapesPair otherMeetShapesPair in meetShapesPairs)
                 {
-                    if (!Method13(item2.First, item2.Second))
+                    if (!Method13(otherMeetShapesPair.First, otherMeetShapesPair.Second))
                     {
                         flag = true;
                     }
@@ -1605,47 +1605,47 @@ namespace SteelsFab.CadCam.Shared.Canvases
         private static bool Smethod7(ObjectForCorrectContour firstObjectForCorrectContour, ObjectForCorrectContour secondObjectForCorrectContour)
         {
             if (firstObjectForCorrectContour.Shape.ShapeParam is not LineParameter lineParameter
-                || secondObjectForCorrectContour.Shape.ShapeParam is not LineParameter lineParameter2)
+                || secondObjectForCorrectContour.Shape.ShapeParam is not LineParameter otherLineParameter)
             {
                 return false;
             }
-            LineParameter lineParameter3 = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
-            LineParameter lineParameter4 = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint);
-            UnitPoint unitPoint = new(lineParameter3.StartPoint);
-            UnitPoint unitPoint_ = new(lineParameter3.EndPoint);
-            UnitPoint unitPoint_2 = new(lineParameter4.StartPoint);
-            UnitPoint unitPoint_3 = new(lineParameter4.EndPoint);
-            UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
+            LineParameter thirdLineParameter = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
+            LineParameter fourthLineParameter = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(otherLineParameter.EndPoint, otherLineParameter.StartPoint) : new LineParameter(otherLineParameter.StartPoint, otherLineParameter.EndPoint);
+            UnitPoint unitPoint = new(thirdLineParameter.StartPoint);
+            UnitPoint unitPoint_ = new(thirdLineParameter.EndPoint);
+            UnitPoint otherUnitPoint = new(fourthLineParameter.StartPoint);
+            UnitPoint thirdUnitPoint = new(fourthLineParameter.EndPoint);
+            UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint);
             if (intersectionPoint == UnitPoint.Empty)
             {
-                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: true);
+                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: true);
                 if (apparentIntersectPoint == UnitPoint.Empty)
                 {
                     return false;
                 }
-                lineParameter3.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
-                lineParameter4.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
+                thirdLineParameter.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
+                fourthLineParameter.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
             }
             else
             {
-                lineParameter3.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
-                lineParameter4.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
+                thirdLineParameter.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
+                fourthLineParameter.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
             }
             if (firstObjectForCorrectContour.ChangeStartPoint)
             {
-                lineParameter.StartPoint = lineParameter3.EndPoint;
+                lineParameter.StartPoint = thirdLineParameter.EndPoint;
             }
             else
             {
-                lineParameter.EndPoint = lineParameter3.EndPoint;
+                lineParameter.EndPoint = thirdLineParameter.EndPoint;
             }
             if (secondObjectForCorrectContour.ChangeStartPoint)
             {
-                lineParameter2.StartPoint = lineParameter4.EndPoint;
+                otherLineParameter.StartPoint = fourthLineParameter.EndPoint;
             }
             else
             {
-                lineParameter2.EndPoint = lineParameter4.EndPoint;
+                otherLineParameter.EndPoint = fourthLineParameter.EndPoint;
             }
             return true;
         }
@@ -1660,51 +1660,51 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 return false;
             }
             LineParameter lineParameter = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]) : new LineParameter(polyLineParameter.Points[^1], polyLineParameter.Points[^2]);
-            LineParameter lineParameter2 = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]) : new LineParameter(polyLineParameter2.Points[^1], polyLineParameter2.Points[^2]);
-            LineParameter lineParameter3 = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
-            LineParameter lineParameter4 = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint);
-            UnitPoint unitPoint = new(lineParameter3.StartPoint);
-            UnitPoint unitPoint_ = new(lineParameter3.EndPoint);
-            UnitPoint unitPoint_2 = new(lineParameter4.StartPoint);
-            UnitPoint unitPoint_3 = new(lineParameter4.EndPoint);
-            UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
+            LineParameter otherLineParameter = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(polyLineParameter2.Points[0], polyLineParameter2.Points[1]) : new LineParameter(polyLineParameter2.Points[^1], polyLineParameter2.Points[^2]);
+            LineParameter thirdLineParameter = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
+            LineParameter fourthLineParameter = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(otherLineParameter.EndPoint, otherLineParameter.StartPoint) : new LineParameter(otherLineParameter.StartPoint, otherLineParameter.EndPoint);
+            UnitPoint unitPoint = new(thirdLineParameter.StartPoint);
+            UnitPoint unitPoint_ = new(thirdLineParameter.EndPoint);
+            UnitPoint otherUnitPoint = new(fourthLineParameter.StartPoint);
+            UnitPoint thirdUnitPoint = new(fourthLineParameter.EndPoint);
+            UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint);
             if (intersectionPoint == UnitPoint.Empty)
             {
-                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: true);
+                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: true);
                 if (apparentIntersectPoint == UnitPoint.Empty)
                 {
                     return false;
                 }
-                lineParameter3.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
-                lineParameter4.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
+                thirdLineParameter.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
+                fourthLineParameter.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
             }
             else
             {
-                lineParameter3.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
-                lineParameter4.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
+                thirdLineParameter.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
+                fourthLineParameter.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
             }
             UnitPoint[] points = polyLineParameter.Points;
             if (firstObjectForCorrectContour.ChangeStartPoint)
             {
                 ref UnitPoint reference = ref points[0];
-                reference = lineParameter3.EndPoint;
+                reference = thirdLineParameter.EndPoint;
             }
             else
             {
                 ref UnitPoint reference2 = ref points[^1];
-                reference2 = lineParameter3.EndPoint;
+                reference2 = thirdLineParameter.EndPoint;
             }
             polyLineParameter.Points = points;
             UnitPoint[] points2 = polyLineParameter2.Points;
             if (secondObjectForCorrectContour.ChangeStartPoint)
             {
                 ref UnitPoint reference3 = ref points2[0];
-                reference3 = lineParameter4.EndPoint;
+                reference3 = fourthLineParameter.EndPoint;
             }
             else
             {
                 ref UnitPoint reference4 = ref points2[^1];
-                reference4 = lineParameter4.EndPoint;
+                reference4 = fourthLineParameter.EndPoint;
             }
             polyLineParameter2.Points = points2;
             return true;
@@ -1718,47 +1718,47 @@ namespace SteelsFab.CadCam.Shared.Canvases
             {
                 return false;
             }
-            LineParameter lineParameter2 = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]) : new LineParameter(polyLineParameter.Points[^1], polyLineParameter.Points[^2]);
-            LineParameter lineParameter3 = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
-            LineParameter lineParameter4 = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter2.EndPoint, lineParameter2.StartPoint) : new LineParameter(lineParameter2.StartPoint, lineParameter2.EndPoint);
-            UnitPoint unitPoint = new(lineParameter3.StartPoint);
-            UnitPoint unitPoint_ = new(lineParameter3.EndPoint);
-            UnitPoint unitPoint_2 = new(lineParameter4.StartPoint);
-            UnitPoint unitPoint_3 = new(lineParameter4.EndPoint);
-            UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
+            LineParameter otherLineParameter = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(polyLineParameter.Points[0], polyLineParameter.Points[1]) : new LineParameter(polyLineParameter.Points[^1], polyLineParameter.Points[^2]);
+            LineParameter thirdLineParameter = firstObjectForCorrectContour.ChangeStartPoint ? new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint) : new LineParameter(lineParameter.StartPoint, lineParameter.EndPoint);
+            LineParameter fourthLineParameter = secondObjectForCorrectContour.ChangeStartPoint ? new LineParameter(otherLineParameter.EndPoint, otherLineParameter.StartPoint) : new LineParameter(otherLineParameter.StartPoint, otherLineParameter.EndPoint);
+            UnitPoint unitPoint = new(thirdLineParameter.StartPoint);
+            UnitPoint unitPoint_ = new(thirdLineParameter.EndPoint);
+            UnitPoint otherUnitPoint = new(fourthLineParameter.StartPoint);
+            UnitPoint thirdUnitPoint = new(fourthLineParameter.EndPoint);
+            UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint);
             if (intersectionPoint == UnitPoint.Empty)
             {
-                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: true);
+                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: true);
                 if (apparentIntersectPoint == UnitPoint.Empty)
                 {
                     return false;
                 }
-                lineParameter3.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
-                lineParameter4.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
+                thirdLineParameter.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
+                fourthLineParameter.ExtendLineToPoint(apparentIntersectPoint, extendToStartPoint: false);
             }
             else
             {
-                lineParameter3.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
-                lineParameter4.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
+                thirdLineParameter.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
+                fourthLineParameter.AdjustEndPointsToInsterSection(intersectionPoint, extendToStartPoint: false);
             }
             if (firstObjectForCorrectContour.ChangeStartPoint)
             {
-                lineParameter.StartPoint = lineParameter3.EndPoint;
+                lineParameter.StartPoint = thirdLineParameter.EndPoint;
             }
             else
             {
-                lineParameter.EndPoint = lineParameter3.EndPoint;
+                lineParameter.EndPoint = thirdLineParameter.EndPoint;
             }
             UnitPoint[] points = polyLineParameter.Points;
             if (secondObjectForCorrectContour.ChangeStartPoint)
             {
                 ref UnitPoint reference = ref points[0];
-                reference = lineParameter4.EndPoint;
+                reference = fourthLineParameter.EndPoint;
             }
             else
             {
                 ref UnitPoint reference2 = ref points[polyLineParameter.Points.Length - 1];
-                reference2 = lineParameter4.EndPoint;
+                reference2 = fourthLineParameter.EndPoint;
             }
             polyLineParameter.Points = points;
             return true;

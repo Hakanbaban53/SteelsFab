@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class PointStatus : INotifyPropertyChanged
     {
-        private CommandEnums.InputPropertyStatus inputPropertyStatus_0;
+        private CommandEnums.InputPropertyStatus inputPropertyStatus;
 
         private CommandEnums.InputPropertyStatus inputPropertyStatus_1;
 
@@ -15,10 +15,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public CommandEnums.InputPropertyStatus XStatus
         {
-            get => inputPropertyStatus_0;
+            get => inputPropertyStatus;
             set
             {
-                inputPropertyStatus_0 = value;
+                inputPropertyStatus = value;
                 OnPropertyChanged("XStatus");
             }
         }

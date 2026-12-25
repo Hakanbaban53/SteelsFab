@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class StockSheetSelection : UserControl
     {
-        private StockManager stockManager_0;
+        private StockManager stockManager;
 
         private bool bool_0;
         private bool isExporting;
@@ -46,7 +46,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         public StockSheetSelection()
         {
             StockManager.ReInit();
-            stockManager_0 = StockManager.Current;
+            stockManager = StockManager.Current;
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetselection");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 column.Header = TextFor((string)column.Header);
             }
 
-            grdSheets.ItemsSource = stockManager_0.StockSheetInfos;
+            grdSheets.ItemsSource = stockManager.StockSheetInfos;
             UpdateActions();
         }
 
@@ -154,7 +154,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 isExporting = true;
                 busyIndicator.IsVisible = true;
                 StockWorkspace.IsEnabled = false;
-                System.Collections.ObjectModel.Collection<StockSheetInfo> entries = stockManager_0.StockSheetInfos;
+                System.Collections.ObjectModel.Collection<StockSheetInfo> entries = stockManager.StockSheetInfos;
                 bool? saved = await export(Method_1(configuration),
                     path => Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers))).ConfigureAwait(true);
                 if (saved == null)
@@ -190,8 +190,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             StockSheetInfo sheet = new() { MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit };
             if (await EditStockSheet(sheet, creating: true).ConfigureAwait(true))
             {
-                stockManager_0.AddStockSheet(sheet);
-                stockManager_0.Save();
+                stockManager.AddStockSheet(sheet);
+                stockManager.Save();
                 Method_12();
             }
             _ = grdSheets.Focus();
@@ -204,11 +204,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 StockSheetInfo sheet = (StockSheetInfo)selected.Clone();
                 if (await EditStockSheet(sheet, creating: false).ConfigureAwait(true))
                 {
-                    int index = stockManager_0.StockSheetInfos.IndexOf(selected);
+                    int index = stockManager.StockSheetInfos.IndexOf(selected);
                     if (index >= 0)
                     {
-                        stockManager_0.StockSheetInfos[index] = sheet;
-                        stockManager_0.Save();
+                        stockManager.StockSheetInfos[index] = sheet;
+                        stockManager.Save();
                         Method_12();
                     }
                 }
@@ -239,10 +239,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             if (grdSheets.SelectedItem is StockSheetInfo stockSheetInfo)
             {
                 _ = stockSheetInfo.Delete();
-                _ = stockManager_0.StockSheetInfos.Remove(stockSheetInfo);
-                stockManager_0.Save();
+                _ = stockManager.StockSheetInfos.Remove(stockSheetInfo);
+                stockManager.Save();
                 Method_12();
-                if (stockManager_0.StockSheetInfos.Count > 0)
+                if (stockManager.StockSheetInfos.Count > 0)
                 {
                     grdSheets.SelectedIndex = 0;
                 }
@@ -396,7 +396,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             btnSave.IsEnabled = bool_0;
             btnOK.IsEnabled = SelectedStockSheetInfo is { IsBlocked: false, Quantity: > 0 };
             NoPreviewMessage.IsVisible = !hasSelection;
-            EmptyStockMessage.IsVisible = stockManager_0.StockSheetInfos.Count == 0;
+            EmptyStockMessage.IsVisible = stockManager.StockSheetInfos.Count == 0;
             btnExportExcel.IsEnabled = !EmptyStockMessage.IsVisible;
         }
 
@@ -441,11 +441,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private async Task<bool> SaveSheetChanges(StockSheetInfo sheet)
         {
-            if (!stockManager_0.StockSheetInfos.Contains(sheet))
+            if (!stockManager.StockSheetInfos.Contains(sheet))
             {
                 return false;
             }
-            stockManager_0.Save();
+            stockManager.Save();
             _ = await PresentMessage(CommonFunction.GetUIMessage("SHEET_INFO_SAVED"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(true);
             return true;
         }
@@ -557,18 +557,18 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
                     UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
                     List<CloseShapeTool> closeShapes = [];
-                    item.TextMarkToolParam.TextMarkCloseShapes.ForEach(closeShapeTool_0 =>
+                    item.TextMarkToolParam.TextMarkCloseShapes.ForEach(closeShape =>
                     {
-                        closeShapes.Add((CloseShapeTool)closeShapeTool_0.Clone());
+                        closeShapes.Add((CloseShapeTool)closeShape.Clone());
                     });
-                    foreach (CloseShapeTool item2 in closeShapes)
+                    foreach (CloseShapeTool otherCloseShape in closeShapes)
                     {
-                        MirrorHelper.MirrorCloseShape(axisForFlip, item2, eFlipType);
-                        item2.UpdateMeasurementsAndLocation();
+                        MirrorHelper.MirrorCloseShape(axisForFlip, otherCloseShape, eFlipType);
+                        otherCloseShape.UpdateMeasurementsAndLocation();
                     }
                     RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(closeShapes.Cast<IDrawObject>().ToList());
-                    UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
-                    UnitPoint offSet = unitPoint2 - unitPoint;
+                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
+                    UnitPoint offSet = otherUnitPoint - unitPoint;
                     foreach (CloseShapeTool textMarkCloseShape2 in item.TextMarkToolParam.TextMarkCloseShapes)
                     {
                         MirrorHelper.MirrorCloseShapeForHorizontal(textMarkCloseShape2, unitPoint);
@@ -611,8 +611,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private void Method_12()
         {
             StockManager.ReInit();
-            stockManager_0 = StockManager.Current;
-            grdSheets.ItemsSource = stockManager_0.StockSheetInfos;
+            stockManager = StockManager.Current;
+            grdSheets.ItemsSource = stockManager.StockSheetInfos;
             UpdateActions();
         }
     }

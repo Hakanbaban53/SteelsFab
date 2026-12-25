@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         }
 
         public bool IsRotateWithMouse { get; set; } = bool4;
-        private UnitPoint unitPoint_1;
+        private UnitPoint unitPoint;
         private EventHandler? eventHandler_0;
 
         private double double_1;
@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private bool bool_3;
 
-        private List<RotationState>? list_0;
+        private List<RotationState>? rotationStates;
 
         private List<CAMShapeTool>? list_1;
 
@@ -228,9 +228,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 CAMShapeTool camShape = list[i];
                 RotationState? class2090_0 = null;
-                if (!list_0.IsNullOrEmpty())
+                if (!rotationStates.IsNullOrEmpty())
                 {
-                    class2090_0 = list_0.FirstOrDefault(@class => @class.String_0 == camShape.UniqueID);
+                    class2090_0 = rotationStates.FirstOrDefault(@class => @class.String_0 == camShape.UniqueID);
                 }
                 if (class2090_0 != null && !class2090_0.Dictionary_0.IsNullOrEmpty())
                 {
@@ -273,9 +273,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return false;
             }
             RotationState? @class = null;
-            if (list_0 != null)
+            if (rotationStates != null)
             {
-                @class = list_0.FirstOrDefault(class2090_0 => class2090_0.String_0 == camShape.UniqueID);
+                @class = rotationStates.FirstOrDefault(class2090_0 => class2090_0.String_0 == camShape.UniqueID);
             }
             if (@class == null)
             {
@@ -312,7 +312,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void Method15(CamCanvas? camCanvas, List<CAMShapeTool> camShapes)
         {
-            list_0 = [];
+            rotationStates = [];
             if (camCanvas == null || camShapes == null)
             {
                 return;
@@ -327,17 +327,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 Func<LeadPoint, bool>? func = null;
                 CAMShapeTool camShape = enumerator.Current;
-                func = leadPoint_0 => leadPoint_0.CamShape == camShape;
+                func = leadPoint => leadPoint.CamShape == camShape;
                 List<LeadPoint> list = [.. toolPath.Where(func)];
                 if (list == null || list.Count == 0)
                 {
                     break;
                 }
                 Dictionary<int, LeadPoint> dictionary = [];
-                foreach (LeadPoint item2 in list)
+                foreach (LeadPoint otherLeadPoint in list)
                 {
-                    int key = toolPath.IndexOf(item2);
-                    dictionary.Add(key, (LeadPoint)item2.Clone());
+                    int key = toolPath.IndexOf(otherLeadPoint);
+                    dictionary.Add(key, (LeadPoint)otherLeadPoint.Clone());
                 }
                 RotationState @class = new()
                 {
@@ -346,7 +346,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     Dictionary_0 = dictionary
                 };
                 RotationState item = @class;
-                list_0.Add(item);
+                rotationStates.Add(item);
             }
         }
 
@@ -357,8 +357,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
                 if (list != null && list.Count != 0)
                 {
-                    unitPoint_1 = RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangle(list));
-                    CreateGuideLine(unitPoint_1, MousePoint);
+                    unitPoint = RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangle(list));
+                    CreateGuideLine(unitPoint, MousePoint);
                 }
             }
         }

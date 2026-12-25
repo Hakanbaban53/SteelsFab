@@ -513,18 +513,18 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return;
             }
-            UnitPoint unitPoint2 = dimensionOwnerDetail.Points.Last();
-            if (unitPoint2.IsEmpty)
+            UnitPoint otherUnitPoint = dimensionOwnerDetail.Points.Last();
+            if (otherUnitPoint.IsEmpty)
             {
                 return;
             }
-            UnitPoint unitPoint3 = dimensionOwnerDetail2.Points.First();
-            if (unitPoint3.IsEmpty)
+            UnitPoint thirdUnitPoint = dimensionOwnerDetail2.Points.First();
+            if (thirdUnitPoint.IsEmpty)
             {
                 return;
             }
-            UnitPoint unitPoint4 = dimensionOwnerDetail2.Points.Last();
-            if (unitPoint4.IsEmpty)
+            UnitPoint fourthUnitPoint = dimensionOwnerDetail2.Points.Last();
+            if (fourthUnitPoint.IsEmpty)
             {
                 return;
             }
@@ -536,21 +536,21 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     unitPoint = PointHelper.GetRotatedPoint(unitPoint, referencePoint, degree);
                     dimensionOwnerDetail.Points[0] = unitPoint;
-                    unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                    dimensionOwnerDetail.Points[^1] = unitPoint2;
+                    otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
+                    dimensionOwnerDetail.Points[^1] = otherUnitPoint;
                 }
                 if (flag2)
                 {
-                    unitPoint3 = PointHelper.GetRotatedPoint(unitPoint3, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[0] = unitPoint3;
-                    unitPoint4 = PointHelper.GetRotatedPoint(unitPoint4, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[^1] = unitPoint4;
+                    thirdUnitPoint = PointHelper.GetRotatedPoint(thirdUnitPoint, referencePoint, degree);
+                    dimensionOwnerDetail2.Points[0] = thirdUnitPoint;
+                    fourthUnitPoint = PointHelper.GetRotatedPoint(fourthUnitPoint, referencePoint, degree);
+                    dimensionOwnerDetail2.Points[^1] = fourthUnitPoint;
                 }
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                DimensionObjects = GetAngularDimensionObjects(unitPoint, unitPoint2, unitPoint3, unitPoint4);
+                DimensionObjects = GetAngularDimensionObjects(unitPoint, otherUnitPoint, thirdUnitPoint, fourthUnitPoint);
             }
         }
 
@@ -715,36 +715,36 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Direction = CommonEnums.EArc3PDirection.kCCW
             };
-            CurveParameter curveParameter2 = curveParameter;
-            AngularArcCenterPoint = curveParameter2.ArcCenter;
-            bool flag = IsDimensionLineRequired(tuple.Item1.Number, curveParameter2.StartPoint, startPoint1, endPoint1, startPoint2, endPoint2);
-            bool isDimensionLineRequired = IsDimensionLineRequired(tuple.Item2.Number, curveParameter2.EndPoint, startPoint1, endPoint1, startPoint2, endPoint2);
+            CurveParameter otherCurveParameter = curveParameter;
+            AngularArcCenterPoint = otherCurveParameter.ArcCenter;
+            bool flag = IsDimensionLineRequired(tuple.Item1.Number, otherCurveParameter.StartPoint, startPoint1, endPoint1, startPoint2, endPoint2);
+            bool isDimensionLineRequired = IsDimensionLineRequired(tuple.Item2.Number, otherCurveParameter.EndPoint, startPoint1, endPoint1, startPoint2, endPoint2);
             if (flag)
             {
-                list.Add(GetDimensionLine(tuple.Item1.IsOppositeLine, tuple.Item1.Number, dimensionCurveRadius, curveParameter2.StartPoint, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2));
+                list.Add(GetDimensionLine(tuple.Item1.IsOppositeLine, tuple.Item1.Number, dimensionCurveRadius, otherCurveParameter.StartPoint, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2));
             }
             if (isDimensionLineRequired)
             {
-                list.Add(GetDimensionLine(tuple.Item2.IsOppositeLine, tuple.Item2.Number, dimensionCurveRadius, curveParameter2.EndPoint, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2));
+                list.Add(GetDimensionLine(tuple.Item2.IsOppositeLine, tuple.Item2.Number, dimensionCurveRadius, otherCurveParameter.EndPoint, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2));
             }
             string dimensionText = GetDimensionText(tuple.Item1.Angle, tuple.Item2.Angle);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint3 = new(curveParameter2.ArcCenter.X - (dimensionTextBoundingBox.Width / 2.0), curveParameter2.ArcCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
-            if (ArcHelper.GetCurveLenght(curveParameter2) < dimensionTextBoundingBox.Width + (2.0 * GetMinBirdgeLineLength()))
+            UnitPoint startPoint3 = new(otherCurveParameter.ArcCenter.X - (dimensionTextBoundingBox.Width / 2.0), otherCurveParameter.ArcCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
+            if (ArcHelper.GetCurveLenght(otherCurveParameter) < dimensionTextBoundingBox.Width + (2.0 * GetMinBirdgeLineLength()))
             {
                 double arcSweepAngle = ArcHelper.GetArcSweepAngle(dimensionCurveRadius, GetMinBirdgeLineLength());
-                double startAngle = curveParameter2.StartAngle - arcSweepAngle;
-                CurveParameter curveParameter3 = new(curveParameter2.CenterPoint, curveParameter2.Radius, startAngle, curveParameter2.StartAngle)
+                double startAngle = otherCurveParameter.StartAngle - arcSweepAngle;
+                CurveParameter thirdCurveParameter = new(otherCurveParameter.CenterPoint, otherCurveParameter.Radius, startAngle, otherCurveParameter.StartAngle)
                 {
-                    Direction = curveParameter2.Direction
+                    Direction = otherCurveParameter.Direction
                 };
-                CurveTool curve = CurveTool.GetCurve(curveParameter3);
-                double endAngle = curveParameter2.EndAngle + arcSweepAngle;
-                CurveParameter curveParameter4 = new(curveParameter2.CenterPoint, curveParameter2.Radius, curveParameter2.EndAngle, endAngle)
+                CurveTool curve = CurveTool.GetCurve(thirdCurveParameter);
+                double endAngle = otherCurveParameter.EndAngle + arcSweepAngle;
+                CurveParameter fourthCurveParameter = new(otherCurveParameter.CenterPoint, otherCurveParameter.Radius, otherCurveParameter.EndAngle, endAngle)
                 {
-                    Direction = curveParameter2.Direction
+                    Direction = otherCurveParameter.Direction
                 };
-                CurveTool curve2 = CurveTool.GetCurve(curveParameter4);
+                CurveTool curve2 = CurveTool.GetCurve(fourthCurveParameter);
                 list.Add(curve);
                 list.Add(curve2);
                 LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
@@ -791,17 +791,17 @@ namespace SteelsFab.CadCam.Shared.Core
             else
             {
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dimensionCurveRadius, dimensionTextBoundingBox.Width + (4.0 * CommonConstants.MMScan));
-                double lineAngle = LineHelper.LineAngle(intersectionPoint, curveParameter2.ArcCenter);
+                double lineAngle = LineHelper.LineAngle(intersectionPoint, otherCurveParameter.ArcCenter);
                 double endAngle2 = lineAngle - (arcSweepAngle2 / 2.0);
-                CurveParameter curveParameter5 = new(curveParameter2.CenterPoint, curveParameter2.Radius, curveParameter2.StartAngle, endAngle2)
+                CurveParameter curveParameter5 = new(otherCurveParameter.CenterPoint, otherCurveParameter.Radius, otherCurveParameter.StartAngle, endAngle2)
                 {
-                    Direction = curveParameter2.Direction
+                    Direction = otherCurveParameter.Direction
                 };
                 CurveTool curve3 = CurveTool.GetCurve(curveParameter5);
                 double startAngle2 = lineAngle + (arcSweepAngle2 / 2.0);
-                CurveParameter curveParameter6 = new(curveParameter2.CenterPoint, curveParameter2.Radius, startAngle2, curveParameter2.EndAngle)
+                CurveParameter curveParameter6 = new(otherCurveParameter.CenterPoint, otherCurveParameter.Radius, startAngle2, otherCurveParameter.EndAngle)
                 {
-                    Direction = curveParameter2.Direction
+                    Direction = otherCurveParameter.Direction
                 };
                 CurveTool curve4 = CurveTool.GetCurve(curveParameter6);
                 list.Add(curve3);
@@ -899,8 +899,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     continue;
                 }
                 LineData item = source[0];
-                LineData item2 = source[^1];
-                return Tuple.Create(item2, item);
+                LineData otherLineData = source[^1];
+                return Tuple.Create(otherLineData, item);
             }
             return Tuple.Create(lineData, lineData2);
         }

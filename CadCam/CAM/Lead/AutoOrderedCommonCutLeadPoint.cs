@@ -146,23 +146,23 @@ namespace SteelsFab.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject_0;
             OriginalSideCloseShape = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput_0.OriginalSideCloseShape);
-            List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId(), bool0: true);
-            ShapeHelper.ConnectShapes(ref list_1);
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_1, [CommonEnums.EOperationMode.Loop]);
+            List<IDrawObject> drawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId(), bool0: true);
+            ShapeHelper.ConnectShapes(ref drawObjects);
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(drawObjects, [CommonEnums.EOperationMode.Loop]);
             if (closeShapeTool.IsOuterShape)
             {
                 if (direction == CommonEnums.EArc3PDirection.kCCW)
                 {
-                    ShapeHelper.ReverseShapes(ref list_1);
+                    ShapeHelper.ReverseShapes(ref drawObjects);
                 }
             }
             else if (direction == CommonEnums.EArc3PDirection.kCW)
             {
-                ShapeHelper.ReverseShapes(ref list_1);
+                ShapeHelper.ReverseShapes(ref drawObjects);
             }
             IDrawObject? drawObject = null;
             UnitPoint unitPoint = UnitPoint.Empty;
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in drawObjects)
             {
                 switch (item)
                 {
@@ -205,12 +205,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (!(lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint.EqualsInPrecision4(unitPoint) && !lineTool.LineParam.EndPoint.EqualsInPrecision4(unitPoint))
                     {
                         flag = true;
-                        IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineTool.LineParam.StartPoint, unitPoint));
-                        drawObject2.OperationMode.Mode = drawObject.OperationMode.Mode;
-                        list.Add(drawObject2);
-                        IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, lineTool.LineParam.EndPoint));
-                        drawObject3.OperationMode.Mode = drawObject.OperationMode.Mode;
-                        list.Add(drawObject3);
+                        IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineTool.LineParam.StartPoint, unitPoint));
+                        shape.OperationMode.Mode = drawObject.OperationMode.Mode;
+                        list.Add(shape);
+                        IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, lineTool.LineParam.EndPoint));
+                        otherShape.OperationMode.Mode = drawObject.OperationMode.Mode;
+                        list.Add(otherShape);
                     }
                     else if (!(flag3 = lineTool.LineParam.StartPoint.EqualsInPrecision4(unitPoint)))
                     {
@@ -219,62 +219,62 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
-                    CurveTool curveTool2 = (CurveTool)drawObject;
-                    if (!curveTool2.CurveParam.StartPoint.EqualsInPrecision4(unitPoint) && !curveTool2.CurveParam.EndPoint.EqualsInPrecision4(unitPoint))
+                    CurveTool otherCurve = (CurveTool)drawObject;
+                    if (!otherCurve.CurveParam.StartPoint.EqualsInPrecision4(unitPoint) && !otherCurve.CurveParam.EndPoint.EqualsInPrecision4(unitPoint))
                     {
                         flag = true;
-                        CurveParameter shapeParam = new(curveTool2.CurveParam.CenterPoint, curveTool2.CurveParam.Radius, curveTool2.CurveParam.StartPoint, unitPoint, curveTool2.CurveParam.Direction);
-                        IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
-                        drawObject4.OperationMode.Mode = drawObject.OperationMode.Mode;
-                        list.Add(drawObject4);
-                        CurveParameter shapeParam2 = new(curveTool2.CurveParam.CenterPoint, curveTool2.CurveParam.Radius, unitPoint, curveTool2.CurveParam.EndPoint, curveTool2.CurveParam.Direction);
-                        IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2);
-                        drawObject5.OperationMode.Mode = drawObject.OperationMode.Mode;
-                        list.Add(drawObject5);
+                        CurveParameter shapeParam = new(otherCurve.CurveParam.CenterPoint, otherCurve.CurveParam.Radius, otherCurve.CurveParam.StartPoint, unitPoint, otherCurve.CurveParam.Direction);
+                        IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
+                        thirdShape.OperationMode.Mode = drawObject.OperationMode.Mode;
+                        list.Add(thirdShape);
+                        CurveParameter shapeParam2 = new(otherCurve.CurveParam.CenterPoint, otherCurve.CurveParam.Radius, unitPoint, otherCurve.CurveParam.EndPoint, otherCurve.CurveParam.Direction);
+                        IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2);
+                        fourthShape.OperationMode.Mode = drawObject.OperationMode.Mode;
+                        list.Add(fourthShape);
                     }
-                    else if (!(flag3 = curveTool2.CurveParam.StartPoint.EqualsInPrecision4(unitPoint)))
+                    else if (!(flag3 = otherCurve.CurveParam.StartPoint.EqualsInPrecision4(unitPoint)))
                     {
-                        flag4 = curveTool2.CurveParam.EndPoint.EqualsInPrecision4(unitPoint);
+                        flag4 = otherCurve.CurveParam.EndPoint.EqualsInPrecision4(unitPoint);
                     }
                 }
                 bool flag2 = flag3 || flag4;
-                int num = list_1.IndexOf(drawObject);
+                int num = drawObjects.IndexOf(drawObject);
                 if (num < 0)
                 {
                     throw new LeadPointFailedException();
                 }
-                List<IDrawObject> list2 = [];
+                List<IDrawObject> otherDrawObjects = [];
                 if (flag)
                 {
-                    list2.Add(list.Last());
-                    if (num != list_1.Count - 1)
+                    otherDrawObjects.Add(list.Last());
+                    if (num != drawObjects.Count - 1)
                     {
-                        list2.AddRange(list_1.Skip(num + 1));
+                        otherDrawObjects.AddRange(drawObjects.Skip(num + 1));
                     }
                     if (num > 0)
                     {
-                        list2.AddRange(list_1.Take(num));
+                        otherDrawObjects.AddRange(drawObjects.Take(num));
                     }
-                    list2.Add(list.First());
+                    otherDrawObjects.Add(list.First());
                 }
                 else
                 {
                     if (flag4)
                     {
-                        num = ShapeHelper.GetNextIndex(num, list_1.Count);
-                        drawObject = list_1[num];
+                        num = ShapeHelper.GetNextIndex(num, drawObjects.Count);
+                        drawObject = drawObjects[num];
                     }
-                    list2.Add(drawObject);
-                    if (num != list_1.Count - 1)
+                    otherDrawObjects.Add(drawObject);
+                    if (num != drawObjects.Count - 1)
                     {
-                        list2.AddRange(list_1.Skip(num + 1));
+                        otherDrawObjects.AddRange(drawObjects.Skip(num + 1));
                     }
                     if (num > 0)
                     {
-                        list2.AddRange(list_1.Take(num));
+                        otherDrawObjects.AddRange(drawObjects.Take(num));
                     }
                 }
-                DrawObjects = list2;
+                DrawObjects = otherDrawObjects;
                 double double_ = LeadFormulas.Smethod_6(newLeadPointInput_0.Configuration, isOuterLead: true);
                 if (closeShapeTool.IsOuterShape)
                 {
@@ -455,16 +455,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ShapeHelper.ReverseShapes(ref list_);
             }
             IDrawObject idrawObject_ = list_.First();
-            IDrawObject idrawObject_2 = list_.Last();
+            IDrawObject otherDrawObject = list_.Last();
             RemoveLoopsContaining(idrawObject_, list_);
-            RemoveLoopsContaining(idrawObject_2, list_);
+            RemoveLoopsContaining(otherDrawObject, list_);
             leadPoint.DrawObjects = list_;
             if (!CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, leadPoint.DrawObjects))
             {
                 return false;
             }
             IDrawObject drawObject = leadPoint.DrawObjects.First();
-            IDrawObject drawObject2 = leadPoint.DrawObjects.Last();
+            IDrawObject thirdDrawObject = leadPoint.DrawObjects.Last();
             switch (drawObject)
             {
                 default:
@@ -472,7 +472,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;
                         leadPoint.LiPointOnShape = lineParameter.StartPoint;
                         leadPoint.LeadInPoint = lineParameter.StartPoint;
-                        leadPoint.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
+                        leadPoint.LeadOutPoint = thirdDrawObject.GetPolylinePoints(isAllPoints: false).Last();
                         leadPoint.LoPointOnShape = leadPoint.LeadOutPoint;
                         return true;
                     }
@@ -481,7 +481,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         CurveTool curveTool = curve;
                         leadPoint.LiPointOnShape = curveTool.CurveParam.StartPoint;
                         leadPoint.LeadInPoint = curveTool.CurveParam.StartPoint;
-                        leadPoint.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
+                        leadPoint.LeadOutPoint = thirdDrawObject.GetPolylinePoints(isAllPoints: false).Last();
                         leadPoint.LoPointOnShape = leadPoint.LeadOutPoint;
                         return true;
                     }
@@ -533,13 +533,13 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryPlaceSliceLeads(bool bool_0, LeadPoint leadPoint, double double_0, List<IDrawObject>? list_0 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
-            ShapeHelper.ConnectShapes(ref list_1);
-            IDrawObject idrawObject_ = list_1.First();
-            IDrawObject idrawObject_2 = list_1.Last();
-            RemoveLoopsContaining(idrawObject_, list_1);
-            RemoveLoopsContaining(idrawObject_2, list_1);
-            leadPoint.DrawObjects = list_1;
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
+            ShapeHelper.ConnectShapes(ref otherDrawObjects);
+            IDrawObject idrawObject_ = otherDrawObjects.First();
+            IDrawObject otherDrawObject = otherDrawObjects.Last();
+            RemoveLoopsContaining(idrawObject_, otherDrawObjects);
+            RemoveLoopsContaining(otherDrawObject, otherDrawObjects);
+            leadPoint.DrawObjects = otherDrawObjects;
             bool flag = IsConnectedToAnyShape(bool_0: true, leadPoint.DrawObjects.FirstOrDefault(), list_0);
             bool isConnectedToAnyShape = IsConnectedToAnyShape(bool_0: false, leadPoint.DrawObjects.LastOrDefault(), list_0);
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint.DrawObjects.FirstOrDefault());
@@ -549,57 +549,57 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             IDrawObject drawObject = leadPoint.DrawObjects.First();
-            IDrawObject drawObject2 = leadPoint.DrawObjects.Last();
+            IDrawObject thirdDrawObject = leadPoint.DrawObjects.Last();
             Configuration configuration = Configuration.GetConfiguration();
             bool bool_1 = drawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && flag;
-            bool bool_2 = drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
-            return TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, bool_0, flag, bool_1) && TryPlaceSliceLeadOut(BevelCuttingType.Side, drawObject2, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_2);
+            bool bool_2 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
+            return TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, bool_0, flag, bool_1) && TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_2);
         }
 
-        private bool TryRestoreSliceLeads(bool bool_0, LeadPoint leadPoint, double double_0, List<IDrawObject>? list_0 = null)
+        private bool TryRestoreSliceLeads(bool bool_0, LeadPoint leadPoint, double double_0, List<IDrawObject>? drawObjects = null)
         {
-            List<IDrawObject> list_1 = leadPoint.DrawObjects.CloneWithSameId();
-            List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(list_1, bool0: true);
-            ShapeHelper.ConnectShapes(ref list_2);
+            List<IDrawObject> otherDrawObjects = leadPoint.DrawObjects.CloneWithSameId();
+            List<IDrawObject> thirdDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherDrawObjects, bool0: true);
+            ShapeHelper.ConnectShapes(ref thirdDrawObjects);
             if (leadPoint.LeadCuttingDirection.ManualCuttingDirection != leadPoint.CuttingDirection)
             {
-                ShapeHelper.ReverseShapes(ref list_2);
+                ShapeHelper.ReverseShapes(ref thirdDrawObjects);
             }
-            IDrawObject drawObject = list_2.First();
-            IDrawObject drawObject2 = list_2.Last();
-            RemoveLoopsContaining(drawObject, list_2);
-            RemoveLoopsContaining(drawObject2, list_2);
-            bool flag = IsConnectedToAnyShape(bool_0: true, drawObject, list_0);
-            bool isConnectedToAnyShape = IsConnectedToAnyShape(bool_0: false, drawObject2, list_0);
+            IDrawObject drawObject = thirdDrawObjects.First();
+            IDrawObject otherDrawObject = thirdDrawObjects.Last();
+            RemoveLoopsContaining(drawObject, thirdDrawObjects);
+            RemoveLoopsContaining(otherDrawObject, thirdDrawObjects);
+            bool flag = IsConnectedToAnyShape(bool_0: true, drawObject, drawObjects);
+            bool isConnectedToAnyShape = IsConnectedToAnyShape(bool_0: false, otherDrawObject, drawObjects);
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
-            OriginalLoPointOnShape = ShapeHelper.GetEndPoint(drawObject2);
-            if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, list_2))
+            OriginalLoPointOnShape = ShapeHelper.GetEndPoint(otherDrawObject);
+            if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, thirdDrawObjects))
             {
                 return false;
             }
-            IDrawObject drawObject3 = drawObject;
-            IDrawObject drawObject4 = drawObject2;
+            IDrawObject thirdDrawObject = drawObject;
+            IDrawObject fourthDrawObject = otherDrawObject;
             Configuration configuration = Configuration.GetConfiguration();
-            bool bool_1 = drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && flag;
-            bool bool_2 = drawObject4.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
-            return TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject3, leadPoint, configuration, bool_0, flag, bool_1) && TryPlaceSliceLeadOut(BevelCuttingType.Side, drawObject4, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_2);
+            bool bool_1 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && flag;
+            bool bool_2 = fourthDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
+            return TryPlaceSliceLeadIn(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, bool_0, flag, bool_1) && TryPlaceSliceLeadOut(BevelCuttingType.Side, fourthDrawObject, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_2);
         }
 
         private bool TryMoveSliceLeads(bool bool_0, bool bool_1, LeadPoint leadPoint, List<IDrawObject>? list_0 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
-            ShapeHelper.ConnectShapes(ref list_1);
-            _ = ShapeHelper.GetDirection(list_1, [CommonEnums.EOperationMode.Loop]);
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
+            ShapeHelper.ConnectShapes(ref otherDrawObjects);
+            _ = ShapeHelper.GetDirection(otherDrawObjects, [CommonEnums.EOperationMode.Loop]);
             if (leadPoint.LeadCuttingDirection.ManualCuttingDirection != leadPoint.CuttingDirection)
             {
-                ShapeHelper.ReverseShapes(ref list_1);
+                ShapeHelper.ReverseShapes(ref otherDrawObjects);
             }
-            IDrawObject idrawObject_ = list_1.First();
-            IDrawObject idrawObject_2 = list_1.Last();
-            RemoveLoopsContaining(idrawObject_, list_1);
-            RemoveLoopsContaining(idrawObject_2, list_1);
-            leadPoint.DrawObjects = list_1;
+            IDrawObject idrawObject_ = otherDrawObjects.First();
+            IDrawObject otherDrawObject = otherDrawObjects.Last();
+            RemoveLoopsContaining(idrawObject_, otherDrawObjects);
+            RemoveLoopsContaining(otherDrawObject, otherDrawObjects);
+            leadPoint.DrawObjects = otherDrawObjects;
             bool flag = false;
             bool isConnectedToAnyShape = false;
             if (bool_0)
@@ -610,17 +610,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint.DrawObjects.FirstOrDefault());
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(leadPoint.DrawObjects.LastOrDefault());
             IDrawObject drawObject = leadPoint.DrawObjects.First();
-            IDrawObject drawObject2 = leadPoint.DrawObjects.Last();
+            IDrawObject thirdDrawObject = leadPoint.DrawObjects.Last();
             Configuration configuration = Configuration.GetConfiguration();
             bool bool_2 = drawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && flag;
-            bool bool_3 = drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
+            bool bool_3 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
             if (bool_1)
             {
                 if (!TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, bool_0, flag, bool_2))
                 {
                     return false;
                 }
-                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, drawObject2, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_3))
+                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_3))
                 {
                     return false;
                 }
@@ -631,7 +631,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                if (!TryPlaceMovedSliceLeadOut(BevelCuttingType.Side, drawObject2, leadPoint, configuration, bool_0, isConnectedToAnyShape))
+                if (!TryPlaceMovedSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, bool_0, isConnectedToAnyShape))
                 {
                     return false;
                 }
@@ -642,18 +642,18 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryReverseSliceLeads(bool bool_0, bool bool_1, LeadPoint leadPoint, double double_0, List<IDrawObject>? list_0 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
-            ShapeHelper.ConnectShapes(ref list_1);
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_1, [CommonEnums.EOperationMode.Loop]);
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
+            ShapeHelper.ConnectShapes(ref otherDrawObjects);
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(otherDrawObjects, [CommonEnums.EOperationMode.Loop]);
             if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
-                ShapeHelper.ReverseShapes(ref list_1);
+                ShapeHelper.ReverseShapes(ref otherDrawObjects);
             }
-            IDrawObject idrawObject_ = list_1.First();
-            IDrawObject idrawObject_2 = list_1.Last();
-            RemoveLoopsContaining(idrawObject_, list_1);
-            RemoveLoopsContaining(idrawObject_2, list_1);
-            leadPoint.DrawObjects = list_1;
+            IDrawObject idrawObject_ = otherDrawObjects.First();
+            IDrawObject otherDrawObject = otherDrawObjects.Last();
+            RemoveLoopsContaining(idrawObject_, otherDrawObjects);
+            RemoveLoopsContaining(otherDrawObject, otherDrawObjects);
+            leadPoint.DrawObjects = otherDrawObjects;
             bool flag = false;
             bool isConnectedToAnyShape = false;
             if (bool_0)
@@ -668,17 +668,17 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             IDrawObject drawObject = leadPoint.DrawObjects.First();
-            IDrawObject drawObject2 = leadPoint.DrawObjects.Last();
+            IDrawObject thirdDrawObject = leadPoint.DrawObjects.Last();
             Configuration configuration = Configuration.GetConfiguration();
             bool bool_2 = drawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && flag;
-            bool bool_3 = drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
+            bool bool_3 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
             if (bool_1)
             {
                 if (!TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, bool_0, flag, bool_2))
                 {
                     return false;
                 }
-                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, drawObject2, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_3))
+                if (!TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, bool_0, isConnectedToAnyShape, bool_3))
                 {
                     return false;
                 }
@@ -689,7 +689,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                if (!TryPlaceReversedSliceLeadOut(BevelCuttingType.Side, drawObject2, leadPoint, configuration, bool_0, isConnectedToAnyShape))
+                if (!TryPlaceReversedSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, bool_0, isConnectedToAnyShape))
                 {
                     return false;
                 }

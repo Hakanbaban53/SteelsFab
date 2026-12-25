@@ -4,7 +4,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class RectangleWithWidthHeight
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         [LocCategory("Size")]
         [LocalizedDisplayName("Height")]
@@ -21,8 +21,8 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDisplayName("StartPoint")]
         public UnitPoint StartPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public RectangleWithWidthHeight()

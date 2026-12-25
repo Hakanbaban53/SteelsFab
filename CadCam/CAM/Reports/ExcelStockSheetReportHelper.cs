@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.CAM.Reports
     {
         private ExcelCellCursor class2230_0 = new(0, 0);
 
-        private readonly DoubleValue doubleValue_0 = 24.0;
+        private readonly DoubleValue doubleValue = 24.0;
 
         private readonly DoubleValue doubleValue_1 = 21.0;
 
@@ -606,7 +606,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:12"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };

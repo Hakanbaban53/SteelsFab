@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class CuttingPathStrategyCommand(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode1) : BaseCommand
     {
 
-        private readonly CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0 = cuttingPathStragtegyMode1;
+        private readonly CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode = cuttingPathStragtegyMode1;
 
         public override void Execute()
         {
@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode_0);
+                wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode);
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }, (wPFCamCanvas, sheetInfo_0, int_0) =>
             {
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 });
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
-                wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode_0);
+                wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode);
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
             LeadHelper.ShowLeadDistortionWarning(CurrentCanvas);

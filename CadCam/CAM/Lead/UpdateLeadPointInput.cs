@@ -7,14 +7,14 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class UpdateLeadPointInput : LeadPointInput
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         public LeadPoint? OldLeadPoint { get; set; }
 
         public UnitPoint MousePoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public Configuration Configuration { get; set; }

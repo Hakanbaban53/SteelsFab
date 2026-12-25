@@ -46,27 +46,27 @@ namespace SteelsFab.CadCam.CAM.Rendering
             CloseShapeTool closedShapeOuterLayer = CamShape.CAMShapeParam.RequireClosedShapeOuterLayer();
             List<IDrawObject> list = [];
             List<IDrawObject> drawObjects = [];
-            List<IDrawObject>? list3 = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
-            if (list3 != null && list3.Count > 0)
+            List<IDrawObject>? bevelContourObjects = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
+            if (bevelContourObjects != null && bevelContourObjects.Count > 0)
             {
-                list.AddRange(list3);
+                list.AddRange(bevelContourObjects);
             }
-            List<IDrawObject>? list4 = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.TopBevelCloseShape);
-            if (list4 != null && list4.Count > 0)
+            List<IDrawObject>? otherBevelContourObjects = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.TopBevelCloseShape);
+            if (otherBevelContourObjects != null && otherBevelContourObjects.Count > 0)
             {
-                drawObjects.AddRange(list4);
+                drawObjects.AddRange(otherBevelContourObjects);
             }
             foreach (CloseShapeTool closedShapeInnerObject in CamShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                List<IDrawObject>? list5 = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeInnerObject, closedShapeInnerObject.BottomBevelCloseShape);
-                if (list5 != null && list5.Count > 0)
+                List<IDrawObject>? thirdBevelContourObjects = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeInnerObject, closedShapeInnerObject.BottomBevelCloseShape);
+                if (thirdBevelContourObjects != null && thirdBevelContourObjects.Count > 0)
                 {
-                    list.AddRange(list5);
+                    list.AddRange(thirdBevelContourObjects);
                 }
-                List<IDrawObject>? list6 = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeInnerObject, closedShapeInnerObject.TopBevelCloseShape);
-                if (list6 != null && list6.Count > 0)
+                List<IDrawObject>? fourthBevelContourObjects = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeInnerObject, closedShapeInnerObject.TopBevelCloseShape);
+                if (fourthBevelContourObjects != null && fourthBevelContourObjects.Count > 0)
                 {
-                    drawObjects.AddRange(list6);
+                    drawObjects.AddRange(fourthBevelContourObjects);
                 }
             }
             BottomBevel = CreateGeometry(list, _retainFigures);
@@ -117,9 +117,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
         private void CreatePaths()
         {
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
-            List<IDrawObject> list3 = [];
-            List<IDrawObject> list4 = [];
+            List<IDrawObject> objects = [];
+            List<IDrawObject> otherObjects = [];
+            List<IDrawObject> thirdObjects = [];
             CAMShapeTool camShape = CamShape;
             if (camShape.CAMShapeParam.ClosedShapeOuterLayer == null)
             {
@@ -130,10 +130,10 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 switch (drawingObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode)
                 {
                     case CommonEnums.CutEdgeNotCutEdgeMode.CutEdge:
-                        list2.Add(drawingObject);
+                        objects.Add(drawingObject);
                         continue;
                     case CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge:
-                        list3.Add(drawingObject);
+                        otherObjects.Add(drawingObject);
                         continue;
                     case CommonEnums.CutEdgeNotCutEdgeMode.None:
                     default:
@@ -151,10 +151,10 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     switch (drawingObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode)
                     {
                         case CommonEnums.CutEdgeNotCutEdgeMode.CutEdge:
-                            list2.Add(drawingObject2);
+                            objects.Add(drawingObject2);
                             continue;
                         case CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge:
-                            list3.Add(drawingObject2);
+                            otherObjects.Add(drawingObject2);
                             continue;
                         case CommonEnums.CutEdgeNotCutEdgeMode.None:
                         default:
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 List<IDrawObject>? drawObjects = Method24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
                 if (drawObjects != null && drawObjects.Count != 0)
                 {
-                    list4.AddRange(drawObjects);
+                    thirdObjects.AddRange(drawObjects);
                 }
                 if (camShape.CAMShapeParam.ClosedShapeInnerObjects.Count > 0)
                 {
@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     {
                         if (Method24(innerContour) is { Count: > 0 } arrows)
                         {
-                            list4.AddRange(arrows);
+                            thirdObjects.AddRange(arrows);
                         }
                     }
                 }
@@ -195,9 +195,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 (OpenShapeHelper.GetOpenShapesForPointTool(camShape.CAMShapeParam.OpenShapes) ?? [])
                     .SelectMany(shape => shape.CloseShapeParam.DrawingObjects), _retainFigures);
             Microjoint = CreateGeometry(list, _retainFigures);
-            CutEdge = CreateGeometry(list2, _retainFigures);
-            NoCutEdge = CreateGeometry(list3, _retainFigures);
-            MicroJointArrows = CreateGeometry(list4, _retainFigures);
+            CutEdge = CreateGeometry(objects, _retainFigures);
+            NoCutEdge = CreateGeometry(otherObjects, _retainFigures);
+            MicroJointArrows = CreateGeometry(thirdObjects, _retainFigures);
         }
 
 
@@ -523,10 +523,10 @@ namespace SteelsFab.CadCam.CAM.Rendering
                             vertices.Add(ToContourPoint(pointsData.Points[0]));
                             vertices.Add(ToContourPoint(pointsData2.Points[0]));
                         }
-                        List<Point> list3 = [.. from unitPoint_0 in pointsData2.Points.Skip(count).Take(count2)
+                        List<Point> points = [.. from unitPoint_0 in pointsData2.Points.Skip(count).Take(count2)
                                              select ToContourPoint(unitPoint_0)];
-                        list3.Reverse();
-                        vertices.AddRange(list3);
+                        points.Reverse();
+                        vertices.AddRange(points);
                         vertices.Add(vertices[0]);
                         Geometry item = CreateFace(vertices);
                         list.Add(item);
@@ -546,9 +546,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     else if (secondPointsDatas[num2].ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
                     {
                         vertices.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
-                        List<Point> list4 = [.. secondPointsDatas[num2].Points.Select(ToContourPoint)];
-                        list4.Reverse();
-                        vertices.AddRange(list4);
+                        List<Point> otherPoints = [.. secondPointsDatas[num2].Points.Select(ToContourPoint)];
+                        otherPoints.Reverse();
+                        vertices.AddRange(otherPoints);
                         num++;
                     }
                 }
@@ -563,9 +563,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     }
                     else
                     {
-                        List<Point> list6 = [.. secondPointsDatas[num3].Points.Select(ToContourPoint)];
-                        list6.Reverse();
-                        vertices.AddRange(list6);
+                        List<Point> thirdPoints = [.. secondPointsDatas[num3].Points.Select(ToContourPoint)];
+                        thirdPoints.Reverse();
+                        vertices.AddRange(thirdPoints);
                     }
                 }
                 vertices.Add(vertices[0]);
@@ -619,52 +619,52 @@ namespace SteelsFab.CadCam.CAM.Rendering
         private static List<IDrawObject>? Method24(CloseShapeTool closeShape)
         {
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [.. closeShape.CloseShapeParam.DrawingObjects];
+            List<IDrawObject> drawObjects = [.. closeShape.CloseShapeParam.DrawingObjects];
             if (!closeShape.CloseShapeParam.DrawingObjects.Any(LeadHelper.HasMicroJoint))
             {
                 return null;
             }
-            for (int i = 0; i < list2.Count; i++)
+            for (int i = 0; i < drawObjects.Count; i++)
             {
-                IDrawObject drawObject = list2[i];
-                List<IDrawObject> list3 = [];
+                IDrawObject drawObject = drawObjects[i];
+                List<IDrawObject> otherDrawObjects = [];
                 if (i == 0 && LeadHelper.HasMicroJoint(drawObject) && !drawObject.ShapeParam.HasBevel())
                 {
-                    int num = list2.Count - 1;
-                    IDrawObject drawObject2 = list2[num];
-                    while (LeadHelper.HasMicroJoint(drawObject2))
+                    int num = drawObjects.Count - 1;
+                    IDrawObject otherDrawObject = drawObjects[num];
+                    while (LeadHelper.HasMicroJoint(otherDrawObject))
                     {
-                        list3.Add(drawObject2);
-                        list2.RemoveAt(num);
+                        otherDrawObjects.Add(otherDrawObject);
+                        drawObjects.RemoveAt(num);
                         num--;
-                        if (num == 0 || list2.Count == 0)
+                        if (num == 0 || drawObjects.Count == 0)
                         {
                             break;
                         }
-                        drawObject2 = list2[num];
+                        otherDrawObject = drawObjects[num];
                     }
-                    list3.Reverse();
+                    otherDrawObjects.Reverse();
                 }
                 while (LeadHelper.HasMicroJoint(drawObject) && !drawObject.ShapeParam.HasBevel())
                 {
-                    list3.Add(drawObject);
+                    otherDrawObjects.Add(drawObject);
                     i++;
-                    if (i >= list2.Count)
+                    if (i >= drawObjects.Count)
                     {
                         break;
                     }
-                    drawObject = list2[i];
+                    drawObject = drawObjects[i];
                 }
-                if (list3.Count == 0)
+                if (otherDrawObjects.Count == 0)
                 {
                     continue;
                 }
-                UnitPoint[] polylinePoints = list3.First().GetPolylinePoints(isAllPoints: false);
+                UnitPoint[] polylinePoints = otherDrawObjects.First().GetPolylinePoints(isAllPoints: false);
                 UnitPoint unitPoint = polylinePoints[0];
                 UnitPoint unitPoint_ = polylinePoints[1];
-                if (list3.Count > 1)
+                if (otherDrawObjects.Count > 1)
                 {
-                    UnitPoint[] polylinePoints2 = list3[1].GetPolylinePoints(isAllPoints: false);
+                    UnitPoint[] polylinePoints2 = otherDrawObjects[1].GetPolylinePoints(isAllPoints: false);
                     if (polylinePoints2.First().EqualsInPrecision4(unitPoint) || polylinePoints2.Last().EqualsInPrecision4(unitPoint))
                     {
                         unitPoint = polylinePoints.Last();
@@ -672,12 +672,12 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     }
                 }
                 list.AddRange(CreateMicroJointArrowLines(unitPoint, unitPoint_));
-                polylinePoints = list3.Last().GetPolylinePoints(isAllPoints: false);
+                polylinePoints = otherDrawObjects.Last().GetPolylinePoints(isAllPoints: false);
                 unitPoint = polylinePoints.Last();
                 unitPoint_ = polylinePoints[^2];
-                if (list3.Count > 1)
+                if (otherDrawObjects.Count > 1)
                 {
-                    UnitPoint[] polylinePoints3 = list3[^2].GetPolylinePoints(isAllPoints: false);
+                    UnitPoint[] polylinePoints3 = otherDrawObjects[^2].GetPolylinePoints(isAllPoints: false);
                     if (polylinePoints3.First().EqualsInPrecision4(unitPoint) || polylinePoints3.Last().EqualsInPrecision4(unitPoint))
                     {
                         unitPoint = polylinePoints[0];

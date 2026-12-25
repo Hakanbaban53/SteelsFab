@@ -85,9 +85,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (num < drawingObjects.Count)
                 {
                     IDrawObject drawObject = drawingObjects[num];
-                    IDrawObject drawObject2 = drawingObjects2[num];
+                    IDrawObject otherDrawObject = drawingObjects2[num];
                     UnitPoint[] points = drawObject.ShapeParam.Points;
-                    UnitPoint[] points2 = drawObject2.ShapeParam.Points;
+                    UnitPoint[] points2 = otherDrawObject.ShapeParam.Points;
                     if (points.Length != points2.Length)
                     {
                         break;
@@ -95,8 +95,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     for (int i = 0; i < points.Length; i++)
                     {
                         UnitPoint unitPoint = points[i];
-                        UnitPoint unitPoint2 = points2[i];
-                        if (!(Math.Abs(unitPoint.YWhole - unitPoint2.YWhole) <= tolerance) || Math.Abs(unitPoint.XWhole - unitPoint2.XWhole) > tolerance)
+                        UnitPoint otherUnitPoint = points2[i];
+                        if (!(Math.Abs(unitPoint.YWhole - otherUnitPoint.YWhole) <= tolerance) || Math.Abs(unitPoint.XWhole - otherUnitPoint.XWhole) > tolerance)
                         {
                             return false;
                         }
@@ -137,9 +137,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (num < drawingObjects.Count)
                 {
                     IDrawObject drawObject = drawingObjects[num];
-                    IDrawObject drawObject2 = drawingObjects2[num];
+                    IDrawObject otherDrawObject = drawingObjects2[num];
                     UnitPoint[] points = drawObject.ShapeParam.Points;
-                    UnitPoint[] points2 = drawObject2.ShapeParam.Points;
+                    UnitPoint[] points2 = otherDrawObject.ShapeParam.Points;
                     if (points.Length != points2.Length)
                     {
                         break;
@@ -147,8 +147,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     for (int i = 0; i < points.Length; i++)
                     {
                         UnitPoint unitPoint = points[i];
-                        UnitPoint unitPoint2 = points2[i];
-                        if (!(Math.Abs(unitPoint.XWhole - unitPoint2.XWhole) <= tolerance) || Math.Abs(unitPoint.YWhole - unitPoint2.YWhole) > tolerance)
+                        UnitPoint otherUnitPoint = points2[i];
+                        if (!(Math.Abs(unitPoint.XWhole - otherUnitPoint.XWhole) <= tolerance) || Math.Abs(unitPoint.YWhole - otherUnitPoint.YWhole) > tolerance)
                         {
                             return false;
                         }

@@ -22,12 +22,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
     {
         public class DummyUsedSheetInfo
         {
-            private RectangleF rectangleF_0;
+            private RectangleF rectangleF;
 
             public RectangleF SheetRectangle
             {
-                get => rectangleF_0;
-                set => rectangleF_0 = value;
+                get => rectangleF;
+                set => rectangleF = value;
             }
 
             public List<CloseShapeTool> ReusableCloseShapes { get; set; } = [];
@@ -329,16 +329,16 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
             List<UsedPortionTool> list = [.. from usedPortionTool_0 in camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
                                           select (UsedPortionTool)usedPortionTool_0.Clone()];
-            List<RemnantHelper.RemnantCandidate>? list_0 = RemnantHelper.Smethod19(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, list);
-            if (list_0 != null && list_0.Count != 0)
+            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.Smethod19(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, list);
+            if (remnantCandidates != null && remnantCandidates.Count != 0)
             {
                 List<IDrawObject> drawObjects = [.. camCanvas.GetCamShapes().SelectMany(camShape => camShape.GetDrawingObjects())];
                 List<CloseShapeTool> reusableCloseShapes = [];
                 List<StockUsedSheetInfo> latestStockUsedSheetInfos = [];
-                for (int num = 0; num < list_0.Count; num++)
+                for (int num = 0; num < remnantCandidates.Count; num++)
                 {
-                    RemnantHelper.RemnantCandidate @class = list_0[num];
-                    List<RemnantHelper.RemnantCandidate>? list4 = Smethod8(@class, list_0);
+                    RemnantHelper.RemnantCandidate @class = remnantCandidates[num];
+                    List<RemnantHelper.RemnantCandidate>? otherRemnantCandidates = Smethod8(@class, remnantCandidates);
                     List<CloseShapeTool> closeShapes = @class.List_0;
                     CloseShapeTool closeShapeTool_ = @class.CloseShapeTool_0;
                     if (closeShapes == null || closeShapeTool_ == null)
@@ -346,16 +346,16 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         continue;
                     }
                     RectangleF boundingBox = closeShapeTool_.BoundingBox;
-                    List<UsedPortionTool> list5 = [];
-                    List<UsedPortionTool>? list6 = Smethod10(closeShapes, drawObjects);
-                    if (list6 != null)
+                    List<UsedPortionTool> usedPortions = [];
+                    List<UsedPortionTool>? otherUsedPortions = Smethod10(closeShapes, drawObjects);
+                    if (otherUsedPortions != null)
                     {
-                        list5.AddRange(list6);
+                        usedPortions.AddRange(otherUsedPortions);
                     }
                     StockUsedSheetInfo stockUsedSheetInfo = new()
                     {
                         MeasurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit,
-                        UsedPortionInfo = CreateUsedPortionInfo(list5),
+                        UsedPortionInfo = CreateUsedPortionInfo(usedPortions),
                         Height = boundingBox.Height.Round(2),
                         Width = boundingBox.Width.Round(2),
                         RemainingSheetBoundingBox = boundingBox
@@ -363,11 +363,11 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
                     latestStockUsedSheetInfos.Add(stockUsedSheetInfo2);
                     reusableCloseShapes.Add(closeShapeTool_);
-                    if (list4 != null && list4.Count > 0)
+                    if (otherRemnantCandidates != null && otherRemnantCandidates.Count > 0)
                     {
-                        list4.ForEach(class2260_0 =>
+                        otherRemnantCandidates.ForEach(class2260_0 =>
                         {
-                            _ = list_0.Remove(class2260_0);
+                            _ = remnantCandidates.Remove(class2260_0);
                         });
                     }
                     if (camCanvas.RemanantMarkingTexts.IsNullOrEmpty())
@@ -399,10 +399,10 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     SKRect bounds = remaining.TightBounds;
                     RectangleF rectangleF2 = new(bounds.Left, -bounds.Bottom, bounds.Width, bounds.Height);
                     UnitPoint unitPoint = new UnitPoint(0.0, 0.0) - new UnitPoint(rectangleF2.Left.RoundToThreePrecision(), rectangleF2.Top.RoundToThreePrecision());
-                    List<UsedPortionTool> list7 = [.. list];
-                    for (int num2 = 0; num2 < list7.Count; num2++)
+                    List<UsedPortionTool> thirdUsedPortions = [.. list];
+                    for (int num2 = 0; num2 < thirdUsedPortions.Count; num2++)
                     {
-                        UsedPortionTool usedPortionTool = list7[num2];
+                        UsedPortionTool usedPortionTool = thirdUsedPortions[num2];
                         if (usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.FirstOrDefault() is not PolyLineTool polyLineTool)
                         {
                             continue;
@@ -430,21 +430,21 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         }
                         if (count > polylinePoints.Count && polylinePoints.Count > 1)
                         {
-                            UnitPoint unitPoint2 = polylinePoints.First();
-                            UnitPoint unitPoint3 = polylinePoints.Last();
-                            if (unitPoint2.X > unitPoint3.X)
+                            UnitPoint otherUnitPoint = polylinePoints.First();
+                            UnitPoint thirdUnitPoint = polylinePoints.Last();
+                            if (otherUnitPoint.X > thirdUnitPoint.X)
                             {
                                 polylinePoints.Reverse();
-                                unitPoint2 = polylinePoints.First();
-                                unitPoint3 = polylinePoints.Last();
+                                otherUnitPoint = polylinePoints.First();
+                                thirdUnitPoint = polylinePoints.Last();
                             }
-                            if (!unitPoint2.X.EqualsInPrecision4(0.0))
+                            if (!otherUnitPoint.X.EqualsInPrecision4(0.0))
                             {
-                                polylinePoints.Insert(0, new UnitPoint(0.0, unitPoint2.YWhole));
+                                polylinePoints.Insert(0, new UnitPoint(0.0, otherUnitPoint.YWhole));
                             }
-                            if (!unitPoint3.X.EqualsInPrecision4(0.0))
+                            if (!thirdUnitPoint.X.EqualsInPrecision4(0.0))
                             {
-                                polylinePoints.Add(new UnitPoint(0.0, unitPoint3.YWhole));
+                                polylinePoints.Add(new UnitPoint(0.0, thirdUnitPoint.YWhole));
                             }
                             polylinePoints.Add(polylinePoints.First());
                         }
@@ -452,14 +452,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         double num4 = 1.0 * CommonConstants.MMScan;
                         if (usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer().BoundingBox.Area() < num4)
                         {
-                            list7.RemoveAt(num2);
+                            thirdUsedPortions.RemoveAt(num2);
                             num2--;
                         }
                     }
                     StockUsedSheetInfo stockUsedSheetInfo3 = new()
                     {
                         MeasurementUnit = camCanvas.ConfigurationSettings.MeasurementUnit,
-                        UsedPortionInfo = CreateUsedPortionInfo(list7),
+                        UsedPortionInfo = CreateUsedPortionInfo(thirdUsedPortions),
                         Height = Math.Round(bounds.Height, 2),
                         Width = Math.Round(bounds.Width, 2)
                     };
@@ -505,7 +505,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return null;
         }
 
-        internal static List<UsedPortionTool>? Smethod10(List<CloseShapeTool> closeShapes, List<IDrawObject>? list_1)
+        internal static List<UsedPortionTool>? Smethod10(List<CloseShapeTool> closeShapes, List<IDrawObject>? drawObjects)
         {
             List<UsedPortionTool> list = [];
             double num = 1.0 * CommonConstants.MMScan;
@@ -525,10 +525,10 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 UsedPortionTool usedPortionTool = new();
                 usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item;
-                List<IDrawObject>? list2 = Smethod2(list_1, item);
-                if (list2 != null)
+                List<IDrawObject>? otherDrawObjects = Smethod2(drawObjects, item);
+                if (otherDrawObjects != null)
                 {
-                    usedPortionTool.UsedIDrawObjs.AddRange(list2);
+                    usedPortionTool.UsedIDrawObjs.AddRange(otherDrawObjects);
                 }
                 usedPortionTool.UpdateShapeLocation();
                 list.Add(usedPortionTool);

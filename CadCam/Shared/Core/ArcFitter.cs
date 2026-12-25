@@ -6,12 +6,12 @@ using System.Linq;
 
 internal class ArcFitter
 {
-    internal static List<IDrawObject> Smethod_0(List<IDrawObject> list_0)
+    internal static List<IDrawObject> Smethod_0(List<IDrawObject> drawObjects)
     {
         List<IDrawObject> list = [];
         List<UnitPoint> unitPoints = [];
-        List<IDrawObject> list3 = [];
-        foreach (IDrawObject item in list_0)
+        List<IDrawObject> otherDrawObjects = [];
+        foreach (IDrawObject item in drawObjects)
         {
             if (item.ObjectType is not CommonEnums.EShape.PolyLine and not CommonEnums.EShape.Spline and not CommonEnums.EShape.Ellipse)
             {
@@ -19,11 +19,11 @@ internal class ArcFitter
             }
             else
             {
-                list3.Add(item);
+                otherDrawObjects.Add(item);
             }
         }
         list.AddRange(Smethod1(unitPoints));
-        foreach (IDrawObject drawObject in list3)
+        foreach (IDrawObject drawObject in otherDrawObjects)
         {
             unitPoints = [.. drawObject.GetPolylinePoints(isAllPoints: false)];
             list.AddRange(Smethod1(unitPoints));
@@ -60,18 +60,18 @@ internal class ArcFitter
         {
             int i = num + 1;
             UnitPoint unitPoint = unitPoints[num];
-            UnitPoint unitPoint2 = unitPoints[i];
-            while (i < unitPoints.Count - 1 && unitPoint.EqualsInPrecision4(unitPoint2))
+            UnitPoint otherUnitPoint = unitPoints[i];
+            while (i < unitPoints.Count - 1 && unitPoint.EqualsInPrecision4(otherUnitPoint))
             {
                 i++;
-                unitPoint2 = unitPoints[i];
+                otherUnitPoint = unitPoints[i];
             }
             int num2 = i + 1;
             UnitPoint empty;
             if (num2 < unitPoints.Count)
             {
                 empty = unitPoints[num2];
-                while (num2 < unitPoints.Count && unitPoint2.EqualsInPrecision4(empty))
+                while (num2 < unitPoints.Count && otherUnitPoint.EqualsInPrecision4(empty))
                 {
                     num2++;
                     if (num2 == unitPoints.Count)
@@ -80,7 +80,7 @@ internal class ArcFitter
                     }
                     empty = unitPoints[num2];
                 }
-                ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(unitPoint, unitPoint2, empty, checkStraightLine: true);
+                ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(unitPoint, otherUnitPoint, empty, checkStraightLine: true);
                 if (validArcParamFromThreePoints != null)
                 {
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromThreePoints);
@@ -90,20 +90,20 @@ internal class ArcFitter
                 else
                 {
                     int index = (num > 0) ? (num - 1) : 0;
-                    UnitPoint unitPoint3 = unitPoints[index];
-                    empty = unitPoint2;
-                    unitPoint2 = unitPoint;
-                    unitPoint = unitPoint3;
-                    validArcParamFromThreePoints = GetValidArcParamFromPreviousPoints(unitPoint, unitPoint2, empty);
+                    UnitPoint thirdUnitPoint = unitPoints[index];
+                    empty = otherUnitPoint;
+                    otherUnitPoint = unitPoint;
+                    unitPoint = thirdUnitPoint;
+                    validArcParamFromThreePoints = GetValidArcParamFromPreviousPoints(unitPoint, otherUnitPoint, empty);
                     if (validArcParamFromThreePoints != null)
                     {
-                        IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromThreePoints);
-                        list.Add(item2);
+                        IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromThreePoints);
+                        list.Add(shape);
                         num = i - 1;
                     }
                     else
                     {
-                        list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint2, empty)));
+                        list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(otherUnitPoint, empty)));
                         if (num2 == unitPoints.Count - 1)
                         {
                             for (; i < num2; i++)
@@ -124,17 +124,17 @@ internal class ArcFitter
                     num = 0;
                 }
                 unitPoint = unitPoints[num];
-                unitPoint2 = unitPoints[i];
+                otherUnitPoint = unitPoints[i];
                 empty = unitPoints[num2];
-                ArcParameter? validArcParamFromPreviousPoints = GetValidArcParamFromPreviousPoints(unitPoint, unitPoint2, empty);
+                ArcParameter? validArcParamFromPreviousPoints = GetValidArcParamFromPreviousPoints(unitPoint, otherUnitPoint, empty);
                 if (validArcParamFromPreviousPoints != null)
                 {
-                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromPreviousPoints);
-                    list.Add(item3);
+                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, validArcParamFromPreviousPoints);
+                    list.Add(drawObject);
                 }
                 else
                 {
-                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint2, empty)));
+                    list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(otherUnitPoint, empty)));
                 }
                 num = num2 - 1;
             }

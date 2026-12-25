@@ -5,7 +5,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ExtendBevelObjectDetail
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         private UnitPoint unitPoint_1;
 
@@ -15,8 +15,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public UnitPoint FixedPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public UnitPoint MovingPoint

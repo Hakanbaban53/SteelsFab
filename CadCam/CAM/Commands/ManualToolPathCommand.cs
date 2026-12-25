@@ -68,8 +68,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                LeadPoint leadPoint2 = wPFCamCanvas.ToolPath[num];
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.RequireOriginalDrawObject(), cAMShapeTool_, unitPoint, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint);
+                LeadPoint otherLeadPoint = wPFCamCanvas.ToolPath[num];
+                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(otherLeadPoint.RequireOriginalDrawObject(), cAMShapeTool_, unitPoint, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, otherLeadPoint, unitPoint);
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             wPFCamCanvas.DoInvalidate();
@@ -136,22 +136,22 @@ namespace SteelsFab.CadCam.CAM.Commands
                     newLeadPointInput.NestedShapes = currentCamShapes;
                     CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                     newLeadPointInput.TargetShape = closedShapeOuterLayer;
-                    LeadPoint? leadPoint2 = null;
+                    LeadPoint? otherLeadPoint = null;
                     if (num2 == 0)
                     {
-                        leadPoint2 = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLeadAt(newLeadPointInput, unitPoint);
-                        leadPoint2 ??= LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
+                        otherLeadPoint = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLeadAt(newLeadPointInput, unitPoint);
+                        otherLeadPoint ??= LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
                     }
                     else
                     {
-                        leadPoint2 = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
+                        otherLeadPoint = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
                     }
-                    if (leadPoint2 == null)
+                    if (otherLeadPoint == null)
                     {
                         break;
                     }
-                    leadPoint2.SetLeadObject();
-                    list.Add(leadPoint2);
+                    otherLeadPoint.SetLeadObject();
+                    list.Add(otherLeadPoint);
                     num2++;
                 }
                 return false;

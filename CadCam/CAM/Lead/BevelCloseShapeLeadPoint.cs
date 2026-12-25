@@ -247,8 +247,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         BevelType = newLeadPointInput_0.BevelType,
                         LeadLocationStrategy = newLeadPointInput_0.LeadLocationStrategy
                     };
-                    NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                    if (LeadPointFactory.CreateBevelLead(newLeadPointInput_1, closeShapeTool) is not BevelLeadPoint bevelLeadPoint)
+                    NewLeadPointInput otherNewLeadPointInput = newLeadPointInput;
+                    if (LeadPointFactory.CreateBevelLead(otherNewLeadPointInput, closeShapeTool) is not BevelLeadPoint bevelLeadPoint)
                     {
                         break;
                     }
@@ -278,8 +278,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 OriginalSideCloseShape = updateLeadPointInput_0.OriginalSideCloseShape,
                 BevelType = updateLeadPointInput_0.BevelType
             };
-            UpdateLeadPointInput updateLeadPointInput_1 = updateLeadPointInput;
-            if (LeadPointFactory.RecreateBevelLead(updateLeadPointInput_1, closeShapeTool, bool_0) is not BevelLeadPoint bevelLeadPoint)
+            UpdateLeadPointInput otherUpdateLeadPointInput = updateLeadPointInput;
+            if (LeadPointFactory.RecreateBevelLead(otherUpdateLeadPointInput, closeShapeTool, bool_0) is not BevelLeadPoint bevelLeadPoint)
             {
                 return false;
             }
@@ -350,20 +350,20 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                         {
-                            CurveTool idrawObject_3 = curve;
-                            CurveTool? curveTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_3) as CurveTool;
-                            CurveTool? curveTool2 = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_3) as CurveTool;
+                            CurveTool otherDrawObject = curve;
+                            CurveTool? curveTool = ShapeHelper.CloneDrawingObjectWithSameId(otherDrawObject) as CurveTool;
+                            CurveTool? otherCurve = ShapeHelper.CloneDrawingObjectWithSameId(otherDrawObject) as CurveTool;
                             (curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam.EndPoint = unitPoint;
-                            (curveTool2 ?? throw new UnreachableException("curveTool2 has no value.")).CurveParam.StartPoint = unitPoint;
+                            (otherCurve ?? throw new UnreachableException("curveTool2 has no value.")).CurveParam.StartPoint = unitPoint;
                             list.Add(curveTool);
-                            list.Add(curveTool2);
+                            list.Add(otherCurve);
                             break;
                         }
                     case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                         {
-                            Arc3Tool idrawObject_2 = arc3;
-                            Arc3Tool? arc3Tool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_2) as Arc3Tool;
-                            Arc3Tool? arc3Tool2 = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_2) as Arc3Tool;
+                            Arc3Tool thirdDrawObject = arc3;
+                            Arc3Tool? arc3Tool = ShapeHelper.CloneDrawingObjectWithSameId(thirdDrawObject) as Arc3Tool;
+                            Arc3Tool? arc3Tool2 = ShapeHelper.CloneDrawingObjectWithSameId(thirdDrawObject) as Arc3Tool;
                             (arc3Tool ?? throw new UnreachableException("arc3Tool has no value.")).Arc3Param.P1 = unitPoint;
                             (arc3Tool2 ?? throw new UnreachableException("arc3Tool2 has no value.")).Arc3Param.P3 = unitPoint;
                             list.Add(arc3Tool);
@@ -372,9 +372,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     case { ObjectType: CommonEnums.EShape.Line }:
                         {
-                            LineTool? idrawObject_4 = drawObject as LineTool;
-                            LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
-                            LineTool? line = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
+                            LineTool? fourthDrawObject = drawObject as LineTool;
+                            LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(fourthDrawObject) as LineTool;
+                            LineTool? line = ShapeHelper.CloneDrawingObjectWithSameId(fourthDrawObject) as LineTool;
                             (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.EndPoint = unitPoint;
                             (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint = unitPoint;
                             list.Add(lineTool);
@@ -385,11 +385,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             CircleTool circleTool = circle;
                             double lineAngle = LineHelper.LineAngle(circleTool.CircleParam.CenterPoint, unitPoint);
-                            List<IDrawObject>? list4 = CircleHelper.ConvertCircleToCurves(circleTool, IsOuterLead, 2, lineAngle);
-                            if (list4 != null && list4.Count > 0)
+                            List<IDrawObject>? drawObjects = CircleHelper.ConvertCircleToCurves(circleTool, IsOuterLead, 2, lineAngle);
+                            if (drawObjects != null && drawObjects.Count > 0)
                             {
-                                list4.Reverse();
-                                list.AddRange(list4);
+                                drawObjects.Reverse();
+                                list.AddRange(drawObjects);
                             }
                             break;
                         }
@@ -429,10 +429,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 CutEdgeNotCutEdgeInfo = ellipseParam.CutEdgeNotCutEdgeInfo.Clone()
                             };
                             EllipseTool ellipse2 = EllipseTool.GetEllipse(ellipseParameter2);
-                            List<IDrawObject> list2 = [ellipse, ellipse2];
-                            List<IDrawObject> list3 = list2;
-                            list3.Reverse();
-                            list.AddRange(list3);
+                            List<IDrawObject> otherDrawObjects = [ellipse, ellipse2];
+                            List<IDrawObject> thirdDrawObjects = otherDrawObjects;
+                            thirdDrawObjects.Reverse();
+                            list.AddRange(thirdDrawObjects);
                             break;
                         }
                     default:
@@ -471,48 +471,48 @@ namespace SteelsFab.CadCam.CAM.Lead
             return CollectDrawObjects([.. LeadPointsObjectsCollection], [.. BevelLeadPoints.OfType<LeadPoint>()]);
         }
 
-        private static List<IDrawObject> CollectDrawObjects(List<List<IDrawObject>> list_0, List<LeadPoint> leadPoints)
+        private static List<IDrawObject> CollectDrawObjects(List<List<IDrawObject>> drawObjects, List<LeadPoint> leadPoints)
         {
-            List<IDrawObject> list_2 = [];
-            if (list_0 != null && list_0.Count != 0)
+            List<IDrawObject> otherDrawObjects = [];
+            if (drawObjects != null && drawObjects.Count != 0)
             {
-                if (list_0.Count == leadPoints.Count)
+                if (drawObjects.Count == leadPoints.Count)
                 {
                     leadPoints.ForEach(leadPoint_0 =>
                     {
-                        list_2.AddRange([.. leadPoint_0.DrawObjects]);
+                        otherDrawObjects.AddRange([.. leadPoint_0.DrawObjects]);
                     });
-                    return list_2;
+                    return otherDrawObjects;
                 }
-                List<List<IDrawObject>> list = [.. list_0];
+                List<List<IDrawObject>> list = [.. drawObjects];
                 for (int num = 0; num < list.Count; num++)
                 {
-                    List<IDrawObject> list2 = list[num];
-                    if (list2 != null && list2.Count != 0)
+                    List<IDrawObject> thirdDrawObjects = list[num];
+                    if (thirdDrawObjects != null && thirdDrawObjects.Count != 0)
                     {
-                        IDrawObject? drawObject = list2.FirstOrDefault(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting);
-                        drawObject ??= list2.FirstOrDefault();
+                        IDrawObject? drawObject = thirdDrawObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting);
+                        drawObject ??= thirdDrawObjects.FirstOrDefault();
                         LeadPoint? leadPoint = LeadHelper.FindLeadPointOfShape(drawObject, leadPoints);
                         if (leadPoint != null)
                         {
-                            list_2.AddRange([.. leadPoint.DrawObjects]);
+                            otherDrawObjects.AddRange([.. leadPoint.DrawObjects]);
                             _ = leadPoints.Remove(leadPoint);
                         }
                         else
                         {
-                            list_2.AddRange(list2);
+                            otherDrawObjects.AddRange(thirdDrawObjects);
                         }
                         list.RemoveAt(num);
                         num--;
                     }
                 }
-                return list_2;
+                return otherDrawObjects;
             }
             leadPoints.ForEach(leadPoint_0 =>
             {
-                list_2.AddRange([.. leadPoint_0.DrawObjects]);
+                otherDrawObjects.AddRange([.. leadPoint_0.DrawObjects]);
             });
-            return list_2;
+            return otherDrawObjects;
         }
 
         public override IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointIDrawObjs()

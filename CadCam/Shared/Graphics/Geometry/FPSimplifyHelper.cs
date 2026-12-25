@@ -37,13 +37,13 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 
         public static PolyLineTool Simplify(List<IDrawObject> drawObjects, float float0)
         {
-            Vertices vertices_0 = [];
+            Vertices otherVertices = [];
             System.ArgumentNullException.ThrowIfNull(drawObjects);
             drawObjects.ForEach(drawObject =>
             {
-                vertices_0.AddRange(drawObject.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)));
+                otherVertices.AddRange(drawObject.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)));
             });
-            Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(vertices_0, float0);
+            Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(otherVertices, float0);
             return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y))]);
         }
 

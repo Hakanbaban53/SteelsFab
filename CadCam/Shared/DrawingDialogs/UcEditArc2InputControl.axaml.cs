@@ -150,10 +150,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         double x = PointHelper.Distance(arc3Parameter.P1, arc3Parameter.P3) / 2.0;
                         double double_ = Math.Sqrt(Math.Pow(Radius.Value, 2.0) - Math.Pow(x, 2.0));
                         UnitPoint unitPoint_ = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num + 90.0), double_, roundToWhole: false);
-                        UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num - 90.0), double_, roundToWhole: false);
-                        UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_2, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, roundToWhole: false);
-                        UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_3, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, roundToWhole: false);
+                        UnitPoint start = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num + 90.0), double_, roundToWhole: false);
+                        UnitPoint otherStart = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num - 90.0), double_, roundToWhole: false);
+                        UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, roundToWhole: false);
+                        UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, roundToWhole: false);
                         List<UnitPoint> list = [arc3Parameter.P1, unitPoint, arc3Parameter.P3, arc3Parameter.P1];
                         CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
                         if (direction == arc3Parameter.Direction)
@@ -162,9 +162,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         else
                         {
-                            List<UnitPoint> unitPoints = [arc3Parameter.P1, unitPoint2, arc3Parameter.P3, arc3Parameter.P1];
+                            List<UnitPoint> unitPoints = [arc3Parameter.P1, otherUnitPoint, arc3Parameter.P3, arc3Parameter.P1];
                             direction = ShapeHelper.GetDirection(unitPoints);
-                            mousePoint = (direction != arc3Parameter.Direction) ? unitPoint : unitPoint2;
+                            mousePoint = (direction != arc3Parameter.Direction) ? unitPoint : otherUnitPoint;
                         }
                         Radius.SetValue(Radius.Value);
                     }

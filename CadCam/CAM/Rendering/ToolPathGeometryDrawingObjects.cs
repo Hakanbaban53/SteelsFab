@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal class ToolPathGeometryDrawingObjects
     {
-        private IReadOnlyList<IDrawObject> list_0;
+        private IReadOnlyList<IDrawObject> drawObjects;
 
         private IReadOnlyList<IDrawObject> list_1;
 
@@ -25,10 +25,10 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public IReadOnlyList<IDrawObject> ToolPathGeometry
         {
-            get => list_0;
+            get => drawObjects;
             set
             {
-                list_0 = value;
+                drawObjects = value;
                 screenPaths = null;
             }
         }
@@ -85,7 +85,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public ToolPathGeometryDrawingObjects()
         {
-            list_0 = [];
+            drawObjects = [];
             list_1 = [];
             list_2 = [];
             list_3 = [];

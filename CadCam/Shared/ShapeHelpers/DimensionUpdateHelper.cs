@@ -17,17 +17,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             public required string String_1 { get; set; }
         }
 
-        private static readonly List<FlippedDimensionState> list_0 = [];
+        private static readonly List<FlippedDimensionState> flippedDimensionStates = [];
 
         public static double AxisForFlip { get; internal set; } = -1.0;
-        private static UnitPoint unitPoint_0;
+        private static UnitPoint unitPoint;
         private static UnitPoint unitPoint_1;
         private static UnitPoint unitPoint_2;
 
         public static UnitPoint OffsetPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public static UnitPoint ReferencePoint
@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return;
             }
-            FlippedDimensionState? @class = list_0.FirstOrDefault(class1254_0 => class1254_0.String_0 == firstDrawObject.Id);
+            FlippedDimensionState? @class = flippedDimensionStates.FirstOrDefault(class1254_0 => class1254_0.String_0 == firstDrawObject.Id);
             if (@class != null)
             {
                 ArgumentNullException.ThrowIfNull(secondDrawObject);
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                 String_1 = string.Empty
                             };
                             FlippedDimensionState item = class2;
-                            list_0.Add(item);
+                            flippedDimensionStates.Add(item);
                         }
                     }
                     else if (drawObjects.Exists(drawObject => drawObject.Id == dimension.DimensionParam.AssociatedIDrawObjects.First()))
@@ -98,8 +98,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             String_0 = dimension.DimensionParam.AssociatedIDrawObjects.First(),
                             String_1 = string.Empty
                         };
-                        FlippedDimensionState item2 = class3;
-                        list_0.Add(item2);
+                        FlippedDimensionState flippedDimensionState = class3;
+                        flippedDimensionStates.Add(flippedDimensionState);
                     }
                 }
                 else
@@ -111,8 +111,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         String_0 = firstDrawObject.Id,
                         String_1 = secondDrawObject.Id
                     };
-                    FlippedDimensionState item3 = class4;
-                    list_0.Add(item3);
+                    FlippedDimensionState otherFlippedDimensionState = class4;
+                    flippedDimensionStates.Add(otherFlippedDimensionState);
                 }
             }
         }
@@ -129,22 +129,22 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     String_1 = secondDrawObjects[i].Id
                 };
                 FlippedDimensionState item = @class;
-                list_0.Add(item);
+                flippedDimensionStates.Add(item);
             }
         }
 
         public static void UpdateCloneObjectsInMapping(IReadOnlyList<IDrawObject> drawObjects)
         {
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < flippedDimensionStates.Count; i++)
             {
                 ArgumentNullException.ThrowIfNull(drawObjects);
-                list_0[i].String_1 = drawObjects[i].Id;
+                flippedDimensionStates[i].String_1 = drawObjects[i].Id;
             }
         }
 
         public static void UpdateAssociatedDrawingObjectIds(DataModel dataModel0, IReadOnlyList<IDrawObject> drawObjects)
         {
-            if (drawObjects == null || drawObjects.Count == 0 || list_0.Count == 0)
+            if (drawObjects == null || drawObjects.Count == 0 || flippedDimensionStates.Count == 0)
             {
                 return;
             }
@@ -154,9 +154,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return;
             }
-            for (int num = 0; num < list_0.Count; num++)
+            for (int num = 0; num < flippedDimensionStates.Count; num++)
             {
-                string string_0 = list_0[num].String_1;
+                string string_0 = flippedDimensionStates[num].String_1;
                 string id = drawObjects[num].Id;
                 List<DimensionTool> dimensions = [.. list.Where(dimension => dimension.DimensionParam.AssociatedIDrawObjects.Any(text => text == string_0))];
                 if (dimensions == null || dimensions.Count <= 0)
@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static void ClearOriginalCloneObjectMapping()
         {
-            list_0.Clear();
+            flippedDimensionStates.Clear();
         }
 
         public static IReadOnlyList<IDrawObject> GetIDrawObjectsFromCamShape(IReadOnlyList<IDrawObject> drawObjects)

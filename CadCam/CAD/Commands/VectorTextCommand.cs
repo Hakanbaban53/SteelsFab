@@ -58,38 +58,38 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(vectorTextParam1);
             double num = vectorTextParam1.FontHeight / 5.0;
-            double num2 = 0.0;
+            double right = 0.0;
             int num3 = 0;
             char[] array = (vectorTextParam1.Text ?? throw new UnreachableException("Text has no value.")).ToCharArray();
-            UnitPoint unitPoint_3 = default;
+            UnitPoint offSet = default;
             foreach (char c in array)
             {
                 double fontHeight = vectorTextParam1.FontHeight;
-                List<IDrawObject> list2 = vectorTextParam1.IsContinuousDrawing ? Smethod0(c, fontHeight) : Smethod1(c, fontHeight);
-                if (list2.Count != 0 || c == ' ')
+                List<IDrawObject> drawObjects = vectorTextParam1.IsContinuousDrawing ? Smethod0(c, fontHeight) : Smethod1(c, fontHeight);
+                if (drawObjects.Count != 0 || c == ' ')
                 {
-                    list2.ForEach(idrawObject_0 =>
+                    drawObjects.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.IsSelected = false;
                     });
-                    RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2);
-                    ref UnitPoint reference = ref unitPoint_3;
+                    RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects);
+                    ref UnitPoint reference = ref offSet;
                     reference = new UnitPoint(0.0, referencePoint.YWhole);
                     if (num3 == 0)
                     {
-                        unitPoint_3 = referencePoint;
+                        offSet = referencePoint;
                     }
                     else
                     {
-                        unitPoint_3 += new UnitPoint(num2 + num, 0.0);
+                        offSet += new UnitPoint(right + num, 0.0);
                     }
-                    list2.ForEach(idrawObject_0 =>
+                    drawObjects.ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.Move(unitPoint_3);
+                        idrawObject_0.Move(offSet);
                     });
-                    boundingRectangle.Offset(unitPoint_3.XWhole, unitPoint_3.YWhole);
-                    list.AddRange(list2);
-                    num2 = boundingRectangle.Right;
+                    boundingRectangle.Offset(offSet.XWhole, offSet.YWhole);
+                    list.AddRange(drawObjects);
+                    right = boundingRectangle.Right;
                     num3++;
                 }
             }
@@ -106,10 +106,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 double scaleY = GeometryMath.SafeRatio(vectorTextParam1.FontHeight, boundingRectangle2.Height);
                 polyLines = [.. ScaleCommand.ScaleShapes(polyLines, new UnitPoint(boundingRectangle2.Location), double_, scaleY).Cast<PolyLineTool>()];
                 list = [.. polyLines.Cast<IDrawObject>()];
-                UnitPoint unitPoint_4 = unitPoint - new UnitPoint(boundingRectangle2.Location);
+                UnitPoint otherOffSet = unitPoint - new UnitPoint(boundingRectangle2.Location);
                 list.ForEach(idrawObject_0 =>
                 {
-                    idrawObject_0.Move(unitPoint_4);
+                    idrawObject_0.Move(otherOffSet);
                 });
             }
             if (vectorTextParam1.FontAngle != 0.0)
@@ -119,9 +119,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                     idrawObject_0.RotateShape(vectorTextParam1.FontAngle, referencePoint);
                 });
             }
-            List<IDrawObject> list4 = ArcFitter.Smethod_0(list);
-            AssignMarkGroupToText(list4);
-            return list4;
+            List<IDrawObject> otherDrawObjects = ArcFitter.Smethod_0(list);
+            AssignMarkGroupToText(otherDrawObjects);
+            return otherDrawObjects;
         }
 
         public static void AssignMarkGroupToText(IReadOnlyList<IDrawObject>? drawObjects)
@@ -182,8 +182,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                     UnitPoint a2 = Smethod4(arcParam.EndPoint, fontHeight);
                     UnitPoint c = Smethod4(arcParam.CenterPoint, fontHeight);
                     double r = arcParam.Radius * fontHeight;
-                    ArcTool item2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
-                    list.Add(item2);
+                    ArcTool shape = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
+                    list.Add(shape);
                 }
                 else if (drawObject is CurveTool curve)
                 {
@@ -192,8 +192,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                     UnitPoint endPoint = Smethod4(curveParam.EndPoint, fontHeight);
                     UnitPoint centerPoint = Smethod4(curveParam.CenterPoint, fontHeight);
                     double radius = curveParam.Radius * fontHeight;
-                    IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(centerPoint, radius, startPoint, endPoint, curveParam.Direction));
-                    list.Add(item3);
+                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(centerPoint, radius, startPoint, endPoint, curveParam.Direction));
+                    list.Add(otherShape);
                 }
             }
             return list;

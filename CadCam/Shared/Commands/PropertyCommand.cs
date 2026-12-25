@@ -111,17 +111,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        internal async Task UpdateProperties(CadCanvas cadCanvas, IEnumerable<IDrawObject> ienumerable_0)
+        internal async Task UpdateProperties(CadCanvas cadCanvas, IEnumerable<IDrawObject> drawObjects)
         {
-            IEnumerable<IDrawObject> enumerable = ienumerable_0.Where(shape => shape.CanEditInCad);
+            IEnumerable<IDrawObject> enumerable = drawObjects.Where(shape => shape.CanEditInCad);
             if (!enumerable.Any())
             {
                 return;
             }
             List<IDrawObject> list = [.. enumerable.Where(drawObject => drawObject is CompositeDimensionTool)];
-            List<IDrawObject> ienumerable_1 = [.. enumerable.Except(list)];
-            bool flag = ienumerable_1.IsNullOrEmpty() && !list.IsNullOrEmpty();
-            bool flag2 = !ienumerable_1.IsNullOrEmpty() && list.IsNullOrEmpty();
+            List<IDrawObject> otherDrawObjects = [.. enumerable.Except(list)];
+            bool flag = otherDrawObjects.IsNullOrEmpty() && !list.IsNullOrEmpty();
+            bool flag2 = !otherDrawObjects.IsNullOrEmpty() && list.IsNullOrEmpty();
             if (!enumerable.IsNullOrEmpty())
             {
                 if (!flag && !flag2)

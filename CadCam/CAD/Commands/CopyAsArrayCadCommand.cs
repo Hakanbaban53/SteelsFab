@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private UnitPoint unitPoint_2;
 
-        private LineTool? lineTool_1;
+        private LineTool? line;
 
         public override void Execute()
         {
@@ -166,10 +166,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 unitPoint_1 = MousePoint;
                 unitPoint_2 = MousePoint;
-                lineTool_1 = LineTool.GetLine(new LineParameter(unitPoint_1, MousePoint));
-                lineTool_1.Id = CommonConstants.ReferenceLineId;
-                lineTool_1.IsSelected = false;
-                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, lineTool_1);
+                line = LineTool.GetLine(new LineParameter(unitPoint_1, MousePoint));
+                line.Id = CommonConstants.ReferenceLineId;
+                line.IsSelected = false;
+                CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.BackgroundLayer, line);
                 CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInited;
             }
             else
@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     return;
                 }
-                CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(lineTool_1);
+                CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(line);
                 List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
                 list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -203,11 +203,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 if (CurrentCanvas.CanDrawStraight)
                 {
-                    MousePoint = CanvasCommandHelper.GetAngleSnapPoints((lineTool_1 ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.StartPoint, MousePoint);
+                    MousePoint = CanvasCommandHelper.GetAngleSnapPoints((line ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.StartPoint, MousePoint);
                 }
                 UnitPoint unitPoint_ = MousePoint - unitPoint_2;
                 Method3(list_0, unitPoint_, isCopyAsArrayObject: true);
-                (lineTool_1 ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.EndPoint = MousePoint;
+                (line ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.EndPoint = MousePoint;
                 unitPoint_2 = MousePoint;
                 CurrentCanvas.DoInvalidate();
             }
@@ -259,7 +259,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (dialogInputV != null)
             {
                 UnitPoint unitPoint = MousePoint = new UnitPoint(0.0, 0.0);
-                CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(lineTool_1);
+                CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(line);
                 List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
                 list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 list_0.Clear();

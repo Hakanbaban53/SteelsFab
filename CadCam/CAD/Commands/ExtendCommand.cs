@@ -110,21 +110,21 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 target.UpdateInRTreeDirect();
                 List<IDrawObject> drawObjects = [];
-                IDrawObject drawObject2 = target.Clone();
-                drawObject2.Id = target.Id;
-                drawObjects.Add(drawObject2);
+                IDrawObject otherDrawObject = target.Clone();
+                otherDrawObject.Id = target.Id;
+                drawObjects.Add(otherDrawObject);
                 UndoRedoAdd item = new(CurrentCanvas.DataModel.ActiveLayer, drawObjects);
-                UndoRedoRemove item2 = new(CurrentCanvas.DataModel.ActiveLayer, list);
-                List<IUndoRedoBase> list3 = [item, item2];
-                List<IUndoRedoBase> list4 = list3;
+                UndoRedoRemove undoRedoRemove = new(CurrentCanvas.DataModel.ActiveLayer, list);
+                List<IUndoRedoBase> undoRedoBases = [item, undoRedoRemove];
+                List<IUndoRedoBase> otherUndoRedoBases = undoRedoBases;
                 if (idrawObject_1 != null && idrawObject_0 != null)
                 {
                     UndoRedoAdd undoRedoAdd = new(CurrentCanvas.DataModel.ActiveLayer, [idrawObject_0]);
-                    UndoRedoRemove item4 = new(CurrentCanvas.DataModel.ActiveLayer, [idrawObject_1]);
-                    list4.Add(undoRedoAdd);
-                    list4.Add(item4);
+                    UndoRedoRemove otherUndoRedoRemove = new(CurrentCanvas.DataModel.ActiveLayer, [idrawObject_1]);
+                    otherUndoRedoBases.Add(undoRedoAdd);
+                    otherUndoRedoBases.Add(otherUndoRedoRemove);
                 }
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBunch(list4));
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBunch(otherUndoRedoBases));
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             CurrentCanvas.DoInvalidate();
@@ -168,8 +168,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                         continue;
                     case { ObjectType: CommonEnums.EShape.Polygon }:
                         {
-                            List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(drawObject.GetPolyLine());
-                            list2.ForEach(drawObjects.Add);
+                            List<LineTool> otherLines = PolylineHelper.DividePolyLineToLines(drawObject.GetPolyLine());
+                            otherLines.ForEach(drawObjects.Add);
                             continue;
                         }
                     default:
@@ -459,9 +459,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 for (int num6 = 1; num6 < list2.Count; num6++)
                 {
                     double startAngle = list2[num6];
-                    CurveTool curveTool2 = (CurveTool)curveTool.Clone();
-                    curveTool2.CurveParam.StartAngle = startAngle;
-                    if (ArcHelper.GetCurveLenght(curveTool.CurveParam) > ArcHelper.GetCurveLenght(curveTool2.CurveParam))
+                    CurveTool otherCurve = (CurveTool)curveTool.Clone();
+                    otherCurve.CurveParam.StartAngle = startAngle;
+                    if (ArcHelper.GetCurveLenght(curveTool.CurveParam) > ArcHelper.GetCurveLenght(otherCurve.CurveParam))
                     {
                         curveTool.CurveParam.StartAngle = startAngle;
                     }
@@ -471,19 +471,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else
             {
-                CurveTool curveTool3 = (CurveTool)curveTool_0.Clone();
-                curveTool3.CurveParam.EndAngle = list2[0];
+                CurveTool thirdCurve = (CurveTool)curveTool_0.Clone();
+                thirdCurve.CurveParam.EndAngle = list2[0];
                 for (int num7 = 1; num7 < list2.Count; num7++)
                 {
                     double endAngle = list2[num7];
-                    CurveTool curveTool4 = (CurveTool)curveTool3.Clone();
-                    curveTool4.CurveParam.EndAngle = endAngle;
-                    if (ArcHelper.GetCurveLenght(curveTool3.CurveParam) > ArcHelper.GetCurveLenght(curveTool4.CurveParam))
+                    CurveTool fourthCurve = (CurveTool)thirdCurve.Clone();
+                    fourthCurve.CurveParam.EndAngle = endAngle;
+                    if (ArcHelper.GetCurveLenght(thirdCurve.CurveParam) > ArcHelper.GetCurveLenght(fourthCurve.CurveParam))
                     {
-                        curveTool3.CurveParam.EndAngle = endAngle;
+                        thirdCurve.CurveParam.EndAngle = endAngle;
                     }
                 }
-                curveTool_0.CurveParam.EndAngle = curveTool3.CurveParam.EndAngle;
+                curveTool_0.CurveParam.EndAngle = thirdCurve.CurveParam.EndAngle;
                 curveTool_0.CurveParam.UpdatePointFromRAndPoints();
             }
             return true;
@@ -496,27 +496,27 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (objectInLineCurveForm.FirstOrDefault() is LineTool firstLine && Method4(firstLine))
             {
                 UnitPoint unitPoint = polyLine.PolyLineParam.Points[0];
-                UnitPoint unitPoint2 = firstLine.LineParam.StartPoint;
+                UnitPoint otherUnitPoint = firstLine.LineParam.StartPoint;
                 UnitPoint endPoint = firstLine.LineParam.EndPoint;
-                if (PointHelper.Distance(unitPoint, unitPoint2) < PointHelper.Distance(unitPoint, endPoint))
+                if (PointHelper.Distance(unitPoint, otherUnitPoint) < PointHelper.Distance(unitPoint, endPoint))
                 {
-                    unitPoint2 = endPoint;
+                    otherUnitPoint = endPoint;
                 }
-                polyLine.PolyLineParam.Points[0] = unitPoint2;
-                polyLine.PolyLineParam.SetPoint(0, unitPoint2);
+                polyLine.PolyLineParam.Points[0] = otherUnitPoint;
+                polyLine.PolyLineParam.SetPoint(0, otherUnitPoint);
                 return true;
             }
             if (objectInLineCurveForm.LastOrDefault() is LineTool lastLine && Method4(lastLine))
             {
                 UnitPoint firstUnitPoint = polyLine.PolyLineParam.Points.Last();
                 UnitPoint startPoint = lastLine.LineParam.StartPoint;
-                UnitPoint unitPoint4 = lastLine.LineParam.EndPoint;
-                if (PointHelper.Distance(firstUnitPoint, startPoint) > PointHelper.Distance(firstUnitPoint, unitPoint4))
+                UnitPoint thirdUnitPoint = lastLine.LineParam.EndPoint;
+                if (PointHelper.Distance(firstUnitPoint, startPoint) > PointHelper.Distance(firstUnitPoint, thirdUnitPoint))
                 {
-                    unitPoint4 = startPoint;
+                    thirdUnitPoint = startPoint;
                 }
-                polyLine.PolyLineParam.Points[^1] = unitPoint4;
-                polyLine.PolyLineParam.SetPoint(polyLine.PolyLineParam.PolylinePoints.Count - 1, unitPoint4);
+                polyLine.PolyLineParam.Points[^1] = thirdUnitPoint;
+                polyLine.PolyLineParam.SetPoint(polyLine.PolyLineParam.PolylinePoints.Count - 1, thirdUnitPoint);
                 return true;
             }
             return false;

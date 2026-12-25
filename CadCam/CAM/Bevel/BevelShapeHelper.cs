@@ -199,16 +199,16 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     return false;
                 }
                 double num = 0.0;
-                double num2 = 0.0;
+                double topHeight = 0.0;
                 switch (bevelType)
                 {
                     case BevelCuttingType.Top:
                         num = bevel.TopAngle;
-                        num2 = bevel.TopHeight;
+                        topHeight = bevel.TopHeight;
                         break;
                     case BevelCuttingType.Bottom:
                         num = bevel.BottomAngle;
-                        num2 = bevel.BottomHeight;
+                        topHeight = bevel.BottomHeight;
                         break;
                     case BevelCuttingType.Side:
                     default:
@@ -234,13 +234,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     switch (bevelType)
                     {
                         case BevelCuttingType.Top:
-                            if (num != drawingObject.ShapeParam.Bevel.TopAngle || num2 != drawingObject.ShapeParam.Bevel.TopHeight)
+                            if (num != drawingObject.ShapeParam.Bevel.TopAngle || topHeight != drawingObject.ShapeParam.Bevel.TopHeight)
                             {
                                 return false;
                             }
                             break;
                         case BevelCuttingType.Bottom:
-                            if (num != drawingObject.ShapeParam.Bevel.BottomAngle || num2 != drawingObject.ShapeParam.Bevel.BottomHeight)
+                            if (num != drawingObject.ShapeParam.Bevel.BottomAngle || topHeight != drawingObject.ShapeParam.Bevel.BottomHeight)
                             {
                                 return false;
                             }
@@ -304,22 +304,22 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         if (sideHeight != 0.0 || sideHeight2 <= 0.0)
                         {
-                            double num2 = 0.0;
+                            double topHeight = 0.0;
                             switch (bevelType)
                             {
                                 case BevelCuttingType.Top:
-                                    num2 = drawingObject.ShapeParam.Bevel.TopHeight;
+                                    topHeight = drawingObject.ShapeParam.Bevel.TopHeight;
                                     break;
                                 case BevelCuttingType.Bottom:
-                                    num2 = drawingObject.ShapeParam.Bevel.BottomHeight;
+                                    topHeight = drawingObject.ShapeParam.Bevel.BottomHeight;
                                     break;
                                 case BevelCuttingType.Side:
                                 default:
                                     break;
                             }
-                            if (!(num > 0.0) || num2 != 0.0)
+                            if (!(num > 0.0) || topHeight != 0.0)
                             {
-                                if (num == 0.0 && !(num2 <= 0.0))
+                                if (num == 0.0 && !(topHeight <= 0.0))
                                 {
                                     return false;
                                 }
@@ -388,17 +388,17 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             break;
                     }
                     double sideHeight = firstBevel.SideHeight;
-                    double num2 = 0.0;
-                    double num3 = 0.0;
+                    double bottomHeight = 0.0;
+                    double topHeight = 0.0;
                     switch (bevelCuttingType)
                     {
                         case BevelCuttingType.Top:
-                            num2 = nextBevel.BottomHeight;
-                            num3 = nextBevel.TopHeight;
+                            bottomHeight = nextBevel.BottomHeight;
+                            topHeight = nextBevel.TopHeight;
                             break;
                         case BevelCuttingType.Bottom:
-                            num2 = nextBevel.TopHeight;
-                            num3 = nextBevel.BottomHeight;
+                            bottomHeight = nextBevel.TopHeight;
+                            topHeight = nextBevel.BottomHeight;
                             break;
                         case BevelCuttingType.Side:
                         default:
@@ -407,9 +407,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     double sideHeight2 = nextBevel.SideHeight;
                     if (sideHeight != 0.0 || !(sideHeight2 > 0.0) || num != 0.0)
                     {
-                        if (!(sideHeight > 0.0) || sideHeight2 != 0.0 || num2 != 0.0)
+                        if (!(sideHeight > 0.0) || sideHeight2 != 0.0 || bottomHeight != 0.0)
                         {
-                            if (sideHeight == 0.0 && sideHeight2 == 0.0 && num3 == 0.0 && (num != 0.0 || num2 != 0.0))
+                            if (sideHeight == 0.0 && sideHeight2 == 0.0 && topHeight == 0.0 && (num != 0.0 || bottomHeight != 0.0))
                             {
                                 return false;
                             }
@@ -656,8 +656,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     while (enumerator.MoveNext())
                     {
                         Func<IDrawObject, bool>? func = null;
-                        IDrawObject idrawObject_0 = enumerator.Current;
-                        func = drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId;
+                        IDrawObject otherDrawObject = enumerator.Current;
+                        func = drawObject2 => drawObject2.FamilyId == otherDrawObject.FamilyId;
                         IDrawObject? drawObject = source.FirstOrDefault(func);
                         if (drawObject != null)
                         {
@@ -727,27 +727,27 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     double num = 0.0;
                     double num2 = 0.0;
-                    double num3 = 0.0;
+                    double topAngle = 0.0;
                     double num4 = 0.0;
                     switch (bevelCuttingType)
                     {
                         case BevelCuttingType.Top:
                             num = firstDrawObject.ShapeParam.Bevel.TopAngle;
                             num2 = firstDrawObject.ShapeParam.Bevel.TopHeight;
-                            num3 = secondDrawObject.ShapeParam.Bevel.TopAngle;
+                            topAngle = secondDrawObject.ShapeParam.Bevel.TopAngle;
                             num4 = secondDrawObject.ShapeParam.Bevel.TopHeight;
                             break;
                         case BevelCuttingType.Bottom:
                             num = firstDrawObject.ShapeParam.Bevel.BottomAngle;
                             num2 = firstDrawObject.ShapeParam.Bevel.BottomHeight;
-                            num3 = secondDrawObject.ShapeParam.Bevel.BottomAngle;
+                            topAngle = secondDrawObject.ShapeParam.Bevel.BottomAngle;
                             num4 = secondDrawObject.ShapeParam.Bevel.BottomHeight;
                             break;
                         case BevelCuttingType.Side:
                         default:
                             break;
                     }
-                    bool flag = num == num3;
+                    bool flag = num == topAngle;
                     bool flag2 = num2 == num4;
                     return flag && flag2;
                 }
@@ -959,51 +959,51 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     return list;
                 }
                 List<CloseShapeTool> closeShapes = [];
-                List<List<IDrawObject>> list3 = [];
-                List<IDrawObject> list4 = [];
+                List<List<IDrawObject>> drawObjects = [];
+                List<IDrawObject> otherDrawObjects = [];
                 for (int i = 0; i < drawingObjects.Count - 1; i++)
                 {
                     IDrawObject firstDrawObject = drawingObjects[i];
-                    if (!list4.Exists(drawObject3 => drawObject3 == firstDrawObject))
+                    if (!otherDrawObjects.Exists(drawObject3 => drawObject3 == firstDrawObject))
                     {
-                        list4.Add(firstDrawObject);
+                        otherDrawObjects.Add(firstDrawObject);
                     }
                     int nextIndex = ShapeHelper.GetNextIndex(i, drawingObjects.Count);
-                    IDrawObject idrawObject_1 = drawingObjects[nextIndex];
-                    if (!ShapeHelper.IsObjectsConnected(firstDrawObject, idrawObject_1, CommonConstants.MeetTolerance))
+                    IDrawObject secondDrawObject = drawingObjects[nextIndex];
+                    if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, CommonConstants.MeetTolerance))
                     {
-                        list3.Add([.. list4]);
-                        list4.Clear();
-                        if (!list4.Exists(drawObject3 => drawObject3 == idrawObject_1))
+                        drawObjects.Add([.. otherDrawObjects]);
+                        otherDrawObjects.Clear();
+                        if (!otherDrawObjects.Exists(drawObject3 => drawObject3 == secondDrawObject))
                         {
-                            list4.Add(idrawObject_1);
+                            otherDrawObjects.Add(secondDrawObject);
                         }
                     }
-                    else if (!list4.Exists(drawObject3 => drawObject3 == idrawObject_1))
+                    else if (!otherDrawObjects.Exists(drawObject3 => drawObject3 == secondDrawObject))
                     {
-                        list4.Add(idrawObject_1);
+                        otherDrawObjects.Add(secondDrawObject);
                     }
                     if (nextIndex == drawingObjects.Count - 1)
                     {
-                        list3.Add([.. list4]);
+                        drawObjects.Add([.. otherDrawObjects]);
                     }
                 }
-                int num = list3.Count - 1;
-                for (int index = 0; index < list3.Count; index++)
+                int num = drawObjects.Count - 1;
+                for (int index = 0; index < drawObjects.Count; index++)
                 {
-                    int nextIndex2 = ShapeHelper.GetNextIndex(num, list3.Count);
+                    int nextIndex2 = ShapeHelper.GetNextIndex(num, drawObjects.Count);
                     if (num != nextIndex2)
                     {
-                        List<IDrawObject> list5 = list3[num];
-                        List<IDrawObject> list6 = list3[nextIndex2];
-                        IDrawObject? drawObject = list5.LastOrDefault();
-                        IDrawObject? drawObject2 = list6.FirstOrDefault();
-                        if (drawObject != null && drawObject2 != null && ShapeHelper.IsObjectsConnected(drawObject, drawObject2, CommonConstants.MeetTolerance))
+                        List<IDrawObject> thirdDrawObjects = drawObjects[num];
+                        List<IDrawObject> fourthDrawObjects = drawObjects[nextIndex2];
+                        IDrawObject? drawObject = thirdDrawObjects.LastOrDefault();
+                        IDrawObject? otherSecondDrawObject = fourthDrawObjects.FirstOrDefault();
+                        if (drawObject != null && otherSecondDrawObject != null && ShapeHelper.IsObjectsConnected(drawObject, otherSecondDrawObject, CommonConstants.MeetTolerance))
                         {
-                            list5.AddRange(list6);
-                            _ = list3.Remove(list6);
+                            thirdDrawObjects.AddRange(fourthDrawObjects);
+                            _ = drawObjects.Remove(fourthDrawObjects);
                             index = -1;
-                            num = list3.Count - 1;
+                            num = drawObjects.Count - 1;
                         }
                         else
                         {
@@ -1012,7 +1012,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     }
                 }
                 {
-                    foreach (List<IDrawObject> item3 in list3)
+                    foreach (List<IDrawObject> item3 in drawObjects)
                     {
                         CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. item3])
                             ?? throw new InvalidOperationException("A connected shape group must not be empty.");
@@ -1032,28 +1032,28 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             List<IDrawObject> list = [];
             CAMShapeParameter cAMShapeParam = camShape.CAMShapeParam;
-            List<IDrawObject>? list2 = Smethod16(BevelCuttingType.Top, cAMShapeParam.ClosedShapeOuterLayer);
-            if (list2 != null)
+            List<IDrawObject>? drawObjects = Smethod16(BevelCuttingType.Top, cAMShapeParam.ClosedShapeOuterLayer);
+            if (drawObjects != null)
             {
-                list.AddRange(list2);
+                list.AddRange(drawObjects);
             }
-            List<IDrawObject>? list3 = Smethod16(BevelCuttingType.Bottom, cAMShapeParam.ClosedShapeOuterLayer);
-            if (list3 != null)
+            List<IDrawObject>? otherDrawObjects = Smethod16(BevelCuttingType.Bottom, cAMShapeParam.ClosedShapeOuterLayer);
+            if (otherDrawObjects != null)
             {
-                list.AddRange(list3);
+                list.AddRange(otherDrawObjects);
             }
             for (int i = 0; i < cAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
                 CloseShapeTool closeShapeTool_ = cAMShapeParam.ClosedShapeInnerObjects[i];
-                List<IDrawObject>? list4 = Smethod16(BevelCuttingType.Top, closeShapeTool_);
-                if (list4 != null)
+                List<IDrawObject>? thirdDrawObjects = Smethod16(BevelCuttingType.Top, closeShapeTool_);
+                if (thirdDrawObjects != null)
                 {
-                    list.AddRange(list4);
+                    list.AddRange(thirdDrawObjects);
                 }
-                List<IDrawObject>? list5 = Smethod16(BevelCuttingType.Bottom, closeShapeTool_);
-                if (list5 != null)
+                List<IDrawObject>? fourthDrawObjects = Smethod16(BevelCuttingType.Bottom, closeShapeTool_);
+                if (fourthDrawObjects != null)
                 {
-                    list.AddRange(list5);
+                    list.AddRange(fourthDrawObjects);
                 }
             }
             return list;

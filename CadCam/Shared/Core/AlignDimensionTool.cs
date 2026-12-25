@@ -92,8 +92,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             AlignDimensionParameter? alignDimensionParameter = DimensionParameter as AlignDimensionParameter;
             UnitPoint unitPoint = UnitPoint.Empty;
-            UnitPoint unitPoint2 = UnitPoint.Empty;
-            UnitPoint unitPoint3 = UnitPoint.Empty;
+            UnitPoint otherUnitPoint = UnitPoint.Empty;
+            UnitPoint thirdUnitPoint = UnitPoint.Empty;
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.NoOwner)
             {
                 if (DimensionParameter.DimensionOwnerDetails.Count == 1)
@@ -104,8 +104,8 @@ namespace SteelsFab.CadCam.Shared.Core
                         return null;
                     }
                     unitPoint = dimensionOwnerDetail.Points.First();
-                    unitPoint2 = dimensionOwnerDetail.Points.Last();
-                    unitPoint3 = DimensionParameter.MousePoint;
+                    otherUnitPoint = dimensionOwnerDetail.Points.Last();
+                    thirdUnitPoint = DimensionParameter.MousePoint;
                 }
                 else if (DimensionParameter.DimensionOwnerDetails.Count == 2)
                 {
@@ -120,17 +120,17 @@ namespace SteelsFab.CadCam.Shared.Core
                         return null;
                     }
                     unitPoint = dimensionOwnerDetail2.Points.First();
-                    unitPoint2 = dimensionOwnerDetail3.Points.First();
-                    unitPoint3 = DimensionParameter.MousePoint;
+                    otherUnitPoint = dimensionOwnerDetail3.Points.First();
+                    thirdUnitPoint = DimensionParameter.MousePoint;
                 }
-                if (!unitPoint.IsEmpty && !unitPoint2.IsEmpty && !unitPoint3.IsEmpty)
+                if (!unitPoint.IsEmpty && !otherUnitPoint.IsEmpty && !thirdUnitPoint.IsEmpty)
                 {
                     AlignedDimension alignedDimension = new()
                     {
                         FirstReferencePoint = new Vector2(unitPoint.XWhole, unitPoint.YWhole),
-                        SecondReferencePoint = new Vector2(unitPoint2.XWhole, unitPoint2.YWhole)
+                        SecondReferencePoint = new Vector2(otherUnitPoint.XWhole, otherUnitPoint.YWhole)
                     };
-                    alignedDimension.SetDxfDefinitionPoint(new Vector3(unitPoint3.XWhole, unitPoint3.YWhole, 0.0));
+                    alignedDimension.SetDxfDefinitionPoint(new Vector3(thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, 0.0));
                     alignedDimension.Block = dimensionBlock;
                     alignedDimension.SetDxfStep(1, new Vector3((alignDimensionParameter ?? throw new UnreachableException("alignDimensionParameter has no value.")).Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
                     alignedDimension.SetDxfStep(2, new Vector3(alignDimensionParameter.Step2point.XWhole, alignDimensionParameter.Step2point.YWhole, 0.0));
@@ -149,7 +149,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         return null;
                     }
                     unitPoint = dimensionOwnerDetail4.Points.First();
-                    unitPoint2 = dimensionOwnerDetail4.Points.Last();
+                    otherUnitPoint = dimensionOwnerDetail4.Points.Last();
                 }
                 else if (DimensionParameter.DimensionOwnerDetails.Count == 2)
                 {
@@ -164,15 +164,15 @@ namespace SteelsFab.CadCam.Shared.Core
                         return null;
                     }
                     unitPoint = dimensionOwnerDetail5.Points.First();
-                    unitPoint2 = dimensionOwnerDetail6.Points.First();
+                    otherUnitPoint = dimensionOwnerDetail6.Points.First();
                 }
-                unitPoint3 = DimensionParameter.MousePoint;
+                thirdUnitPoint = DimensionParameter.MousePoint;
                 AlignedDimension alignedDimension2 = new()
                 {
                     FirstReferencePoint = new Vector2(unitPoint.XWhole, unitPoint.YWhole),
-                    SecondReferencePoint = new Vector2(unitPoint2.XWhole, unitPoint2.YWhole)
+                    SecondReferencePoint = new Vector2(otherUnitPoint.XWhole, otherUnitPoint.YWhole)
                 };
-                alignedDimension2.SetDxfDefinitionPoint(new Vector3(unitPoint3.XWhole, unitPoint3.YWhole, 0.0));
+                alignedDimension2.SetDxfDefinitionPoint(new Vector3(thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, 0.0));
                 alignedDimension2.Block = dimensionBlock;
                 alignedDimension2.SetDxfStep(1, new Vector3((alignDimensionParameter ?? throw new UnreachableException("alignDimensionParameter has no value.")).Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
                 alignedDimension2.SetDxfStep(2, new Vector3(alignDimensionParameter.Step2point.XWhole, alignDimensionParameter.Step2point.YWhole, 0.0));
@@ -186,14 +186,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (dimensionOwnerDetail8 != null && !dimensionOwnerDetail8.Points.IsNullOrEmpty())
                 {
                     unitPoint = dimensionOwnerDetail7.Points.First();
-                    unitPoint2 = dimensionOwnerDetail8.Points.First();
-                    unitPoint3 = DimensionParameter.MousePoint;
+                    otherUnitPoint = dimensionOwnerDetail8.Points.First();
+                    thirdUnitPoint = DimensionParameter.MousePoint;
                     AlignedDimension alignedDimension3 = new()
                     {
                         FirstReferencePoint = new Vector2(unitPoint.XWhole, unitPoint.YWhole),
-                        SecondReferencePoint = new Vector2(unitPoint2.XWhole, unitPoint2.YWhole)
+                        SecondReferencePoint = new Vector2(otherUnitPoint.XWhole, otherUnitPoint.YWhole)
                     };
-                    alignedDimension3.SetDxfDefinitionPoint(new Vector3(unitPoint3.XWhole, unitPoint3.YWhole, 0.0));
+                    alignedDimension3.SetDxfDefinitionPoint(new Vector3(thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, 0.0));
                     alignedDimension3.Block = dimensionBlock;
                     alignedDimension3.SetDxfStep(1, new Vector3((alignDimensionParameter ?? throw new UnreachableException("alignDimensionParameter has no value.")).Step1point.XWhole, alignDimensionParameter.Step1point.YWhole, 0.0));
                     alignedDimension3.SetDxfStep(2, new Vector3(alignDimensionParameter.Step2point.XWhole, alignDimensionParameter.Step2point.YWhole, 0.0));

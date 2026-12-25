@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.CAM.Connections
 
         private sealed class ConnectionCandidate
         {
-            private UnitPoint unitPoint_0;
+            private UnitPoint unitPoint;
 
             public int Index { get; set; }
 
@@ -28,8 +28,8 @@ namespace SteelsFab.CadCam.CAM.Connections
 
             public UnitPoint UnitPoint_0
             {
-                get => unitPoint_0;
-                set => unitPoint_0 = value;
+                get => unitPoint;
+                set => unitPoint = value;
             }
         }
 

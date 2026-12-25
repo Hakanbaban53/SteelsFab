@@ -155,33 +155,33 @@ namespace SteelsFab.CadCam.CAD.Commands
         private async Task<bool> Method7(LineParameter firstLine, LineParameter secondLine)
         {
             LineParameter lineParameter = (LineParameter)firstLine.CloneParameter();
-            LineParameter lineParameter2 = (LineParameter)secondLine.CloneParameter();
+            LineParameter otherLineParameter = (LineParameter)secondLine.CloneParameter();
             LineTool line = LineTool.GetLine((LineParameter)lineParameter.CloneParameter());
-            LineTool line2 = LineTool.GetLine((LineParameter)lineParameter2.CloneParameter());
+            LineTool line2 = LineTool.GetLine((LineParameter)otherLineParameter.CloneParameter());
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();
-            double num2 = PointHelper.Distance(lineParameter2.StartPoint, lineParameter2.EndPoint).RoundToThreePrecision();
+            double num2 = PointHelper.Distance(otherLineParameter.StartPoint, otherLineParameter.EndPoint).RoundToThreePrecision();
             double double_ = LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
-            double double_2 = LineHelper.LineAngle(lineParameter2.EndPoint, lineParameter2.StartPoint);
+            double double_2 = LineHelper.LineAngle(otherLineParameter.EndPoint, otherLineParameter.StartPoint);
             double double_3 = LineHelper.LineAngle(lineParameter.EndPoint, lineParameter.StartPoint);
-            double double_4 = LineHelper.LineAngle(lineParameter2.StartPoint, lineParameter2.EndPoint);
+            double double_4 = LineHelper.LineAngle(otherLineParameter.StartPoint, otherLineParameter.EndPoint);
             UnitPoint unitPoint = new(lineParameter.StartPoint);
-            UnitPoint unitPoint2 = new(lineParameter.EndPoint);
-            UnitPoint unitPoint3 = new(lineParameter2.StartPoint);
-            UnitPoint unitPoint_ = new(lineParameter2.EndPoint);
+            UnitPoint otherUnitPoint = new(lineParameter.EndPoint);
+            UnitPoint thirdUnitPoint = new(otherLineParameter.StartPoint);
+            UnitPoint unitPoint_ = new(otherLineParameter.EndPoint);
             UnitPoint secondUnitPoint;
-            if (!unitPoint.IsEqual(unitPoint3) && !unitPoint.IsEqual(unitPoint_))
+            if (!unitPoint.IsEqual(thirdUnitPoint) && !unitPoint.IsEqual(unitPoint_))
             {
-                if (!unitPoint2.IsEqual(unitPoint3) && !unitPoint2.IsEqual(unitPoint_))
+                if (!otherUnitPoint.IsEqual(thirdUnitPoint) && !otherUnitPoint.IsEqual(unitPoint_))
                 {
-                    if (!unitPoint.EqualsInPrecision(unitPoint3, 0.001) && !unitPoint2.EqualsInPrecision(unitPoint3, 0.001) && !unitPoint_.EqualsInPrecision(unitPoint, 0.001) && !unitPoint_.EqualsInPrecision(unitPoint2, 0.001))
+                    if (!unitPoint.EqualsInPrecision(thirdUnitPoint, 0.001) && !otherUnitPoint.EqualsInPrecision(thirdUnitPoint, 0.001) && !unitPoint_.EqualsInPrecision(unitPoint, 0.001) && !unitPoint_.EqualsInPrecision(otherUnitPoint, 0.001))
                     {
                         return false;
                     }
-                    secondUnitPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint2, unitPoint3, unitPoint_, bool0: true, bool1: true);
+                    secondUnitPoint = LineHelper.LinesIntersectPoint(unitPoint, otherUnitPoint, thirdUnitPoint, unitPoint_, bool0: true, bool1: true);
                 }
                 else
                 {
-                    secondUnitPoint = unitPoint2;
+                    secondUnitPoint = otherUnitPoint;
                 }
             }
             else
@@ -192,15 +192,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return false;
             }
-            bool flag = PointHelper.Distance(unitPoint2, secondUnitPoint) > PointHelper.Distance(unitPoint, secondUnitPoint);
-            bool flag2 = PointHelper.Distance(unitPoint3, secondUnitPoint) > PointHelper.Distance(unitPoint_, secondUnitPoint);
+            bool flag = PointHelper.Distance(otherUnitPoint, secondUnitPoint) > PointHelper.Distance(unitPoint, secondUnitPoint);
+            bool flag2 = PointHelper.Distance(thirdUnitPoint, secondUnitPoint) > PointHelper.Distance(unitPoint_, secondUnitPoint);
             roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(true);
             if (roundCornerLinesInputValues_0 == null)
             {
                 return false;
             }
             double radius = roundCornerLinesInputValues_0.Radius;
-            double num3 = LineHelper.AngleBetweenTwoLines(secondUnitPoint, (!flag) ? lineParameter.StartPoint : lineParameter.EndPoint, secondUnitPoint, (!flag2) ? lineParameter2.EndPoint : lineParameter2.StartPoint);
+            double num3 = LineHelper.AngleBetweenTwoLines(secondUnitPoint, (!flag) ? lineParameter.StartPoint : lineParameter.EndPoint, secondUnitPoint, (!flag2) ? otherLineParameter.EndPoint : otherLineParameter.StartPoint);
             double num4 = 180.0 - num3;
             double double_5 = Math.Abs(radius / Math.Sin(ConversionHelper.DegressToRadians(num3 / 2.0)));
             double num5 = num - radius;
@@ -219,13 +219,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 if (!flag2)
                 {
-                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, roundToWhole: false);
-                    line2.RotateShape(90.0, lineParameter2.StartPoint);
+                    otherLineParameter.StartPoint = HitUtil.LineEndpointFloating(otherLineParameter.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, roundToWhole: false);
+                    line2.RotateShape(90.0, otherLineParameter.StartPoint);
                 }
                 else
                 {
-                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, roundToWhole: false);
-                    line2.RotateShape(90.0, lineParameter2.EndPoint);
+                    otherLineParameter.EndPoint = HitUtil.LineEndpointFloating(otherLineParameter.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, roundToWhole: false);
+                    line2.RotateShape(90.0, otherLineParameter.EndPoint);
                 }
                 UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
                 if (apparentIntersectPoint == UnitPoint.Empty)
@@ -258,16 +258,16 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                     if (!flag2)
                     {
-                        lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, roundToWhole: false);
+                        otherLineParameter.StartPoint = HitUtil.LineEndpointFloating(otherLineParameter.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, roundToWhole: false);
                     }
                     else
                     {
-                        lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, roundToWhole: false);
+                        otherLineParameter.EndPoint = HitUtil.LineEndpointFloating(otherLineParameter.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, roundToWhole: false);
                     }
                     firstLine.StartPoint = lineParameter.StartPoint;
                     firstLine.EndPoint = lineParameter.EndPoint;
-                    secondLine.StartPoint = lineParameter2.StartPoint;
-                    secondLine.EndPoint = lineParameter2.EndPoint;
+                    secondLine.StartPoint = otherLineParameter.StartPoint;
+                    secondLine.EndPoint = otherLineParameter.EndPoint;
                     CommandParam.RoundCornerArc = roundCornerArc;
                     return true;
                 }
@@ -340,43 +340,43 @@ namespace SteelsFab.CadCam.CAD.Commands
                 iP = iP2;
             }
             UnitPoint unitPoint = iP;
-            UnitPoint unitPoint2 = Method11(arcTool_0, line);
-            if (ShapeHelper.IsStartPoint(arcTool_0, unitPoint2))
+            UnitPoint otherUnitPoint = Method11(arcTool_0, line);
+            if (ShapeHelper.IsStartPoint(arcTool_0, otherUnitPoint))
             {
                 UnitPoint startPoint = Method13(arcTool_0, unitPoint);
-                UnitPoint unitPoint4 = Method15(line, unitPoint, radius);
-                ArcTool arc = ArcTool.GetArc(new ArcParameter(unitPoint, radius, startPoint, unitPoint4, CommonEnums.EArc3PDirection.kCCW));
+                UnitPoint thirdUnitPoint = Method15(line, unitPoint, radius);
+                ArcTool arc = ArcTool.GetArc(new ArcParameter(unitPoint, radius, startPoint, thirdUnitPoint, CommonEnums.EArc3PDirection.kCCW));
                 if (flag)
                 {
-                    arc = ArcTool.GetArc(new ArcParameter(unitPoint, radius, unitPoint4, startPoint, CommonEnums.EArc3PDirection.kCCW));
+                    arc = ArcTool.GetArc(new ArcParameter(unitPoint, radius, thirdUnitPoint, startPoint, CommonEnums.EArc3PDirection.kCCW));
                 }
                 arcTool_0.ArcParam.StartPoint = startPoint;
-                if (ShapeHelper.IsStartPoint(line, unitPoint2))
+                if (ShapeHelper.IsStartPoint(line, otherUnitPoint))
                 {
-                    line.LineParam.StartPoint = unitPoint4;
+                    line.LineParam.StartPoint = thirdUnitPoint;
                 }
                 else
                 {
-                    line.LineParam.EndPoint = unitPoint4;
+                    line.LineParam.EndPoint = thirdUnitPoint;
                 }
                 CommandParam.RoundCornerArc = arc;
             }
             else
             {
-                UnitPoint unitPoint5 = Method15(line, unitPoint, radius);
+                UnitPoint fourthUnitPoint = Method15(line, unitPoint, radius);
                 UnitPoint endPoint = Method13(arcTool_0, unitPoint);
-                ArcTool arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, radius, unitPoint5, endPoint, CommonEnums.EArc3PDirection.kCCW));
+                ArcTool arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, radius, fourthUnitPoint, endPoint, CommonEnums.EArc3PDirection.kCCW));
                 if (flag)
                 {
-                    arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, radius, endPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW));
+                    arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, radius, endPoint, fourthUnitPoint, CommonEnums.EArc3PDirection.kCCW));
                 }
-                if (ShapeHelper.IsStartPoint(line, unitPoint2))
+                if (ShapeHelper.IsStartPoint(line, otherUnitPoint))
                 {
-                    line.LineParam.StartPoint = unitPoint5;
+                    line.LineParam.StartPoint = fourthUnitPoint;
                 }
                 else
                 {
-                    line.LineParam.EndPoint = unitPoint5;
+                    line.LineParam.EndPoint = fourthUnitPoint;
                 }
                 arcTool_0.ArcParam.EndPoint = endPoint;
                 CommandParam.RoundCornerArc = arc2;

@@ -1143,15 +1143,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void Method40(Grid grid, bool controlPressed)
         {
-            Tuple<Grid, Border, UcPartPreview>? tuple_0 = Method63(grid);
-            if (tuple_0 == null)
+            Tuple<Grid, Border, UcPartPreview>? otherTuple = Method63(grid);
+            if (otherTuple == null)
             {
                 return;
             }
             SelectedPartsCollection ??= [];
             if (controlPressed)
             {
-                Tuple<Grid, Border, UcPartPreview>? tuple = SelectedPartsCollection.FirstOrDefault(tuple2 => tuple2.Item1.Name == tuple_0.Item1.Name);
+                Tuple<Grid, Border, UcPartPreview>? tuple = SelectedPartsCollection.FirstOrDefault(tuple2 => tuple2.Item1.Name == otherTuple.Item1.Name);
                 if (tuple != null)
                 {
                     tuple.Item2.Classes.Set("selected", false);
@@ -1161,13 +1161,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             else
             {
-                if (SelectedPartsCollection.Count > 1 && SelectedPartsCollection.Exists(tuple2 => tuple2.Item1.Name == tuple_0.Item1.Name))
+                if (SelectedPartsCollection.Count > 1 && SelectedPartsCollection.Exists(tuple2 => tuple2.Item1.Name == otherTuple.Item1.Name))
                 {
                     return;
                 }
                 Method43();
             }
-            Method42(tuple_0);
+            Method42(otherTuple);
         }
 
         private void Method42(Tuple<Grid, Border, UcPartPreview> tuple)
@@ -1545,7 +1545,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             bool flag = true;
             List<IPartInfo> list = [];
-            List<IPartInfo> list2 = [];
+            List<IPartInfo> partInfos = [];
             foreach (object child in gridPartsContainer.Children)
             {
                 if (child is not Grid || child is not Grid grid || !Method56(grid))
@@ -1561,8 +1561,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     continue;
                 }
-                IPartInfo ipartInfo_0 = tuple.Item3.PartInfo;
-                if (ipartInfo_0 != null && !SelectedPartsCollection.Exists(tuple_0 => tuple_0.Item3.PartInfo == ipartInfo_0))
+                IPartInfo otherPartInfo = tuple.Item3.PartInfo;
+                if (otherPartInfo != null && !SelectedPartsCollection.Exists(tuple_0 => tuple_0.Item3.PartInfo == otherPartInfo))
                 {
                     if (flag)
                     {
@@ -1570,27 +1570,27 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     }
                     else
                     {
-                        list2.Add(tuple.Item3.PartInfo);
+                        partInfos.Add(tuple.Item3.PartInfo);
                     }
                 }
             }
-            if ((list != null && list.Count != 0) || (list2 != null && list2.Count != 0))
+            if ((list != null && list.Count != 0) || (partInfos != null && partInfos.Count != 0))
             {
-                List<IPartInfo> list_0 = [];
+                List<IPartInfo> otherPartInfos = [];
                 if (list != null && list.Count > 0)
                 {
-                    list_0.AddRange(list);
+                    otherPartInfos.AddRange(list);
                 }
                 SelectedPartsCollection.ForEach(tuple_0 =>
                 {
-                    list_0.Add(tuple_0.Item3.PartInfo);
+                    otherPartInfos.Add(tuple_0.Item3.PartInfo);
                 });
-                if (list2 != null && list2.Count > 0)
+                if (partInfos != null && partInfos.Count > 0)
                 {
-                    list_0.AddRange(list2);
+                    otherPartInfos.AddRange(partInfos);
                 }
-                _ = list_0.RemoveAll(partInfo => partInfo == null);
-                Method16(list_0);
+                _ = otherPartInfos.RemoveAll(partInfo => partInfo == null);
+                Method16(otherPartInfos);
             }
         }
 
@@ -1640,13 +1640,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 for (int_2 = int_0 + 1; int_2 <= int_1; int_2++)
                 {
                     int int_3 = int_2 - 1;
-                    List<Control> list2 = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_3)];
-                    if (list2 != null && list2.Count != 0)
+                    List<Control> firstControls = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_3)];
+                    if (firstControls != null && firstControls.Count != 0)
                     {
-                        List<Control> list3 = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_2)];
-                        if (list3 != null && list3.Count != 0)
+                        List<Control> secondControls = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_2)];
+                        if (secondControls != null && secondControls.Count != 0)
                         {
-                            Method51(int_3, count, list2, list3);
+                            Method51(int_3, count, firstControls, secondControls);
                         }
                     }
                 }
@@ -1657,21 +1657,21 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 for (int_4 = int_0 - 1; int_4 >= int_1; int_4--)
                 {
                     int int_5 = int_4 + 1;
-                    List<Control> list4 = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_5)];
-                    if (list4 != null && list4.Count != 0)
+                    List<Control> controls = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_5)];
+                    if (controls != null && controls.Count != 0)
                     {
-                        List<Control> list5 = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_4)];
-                        if (list5 != null && list5.Count != 0)
+                        List<Control> otherSecondControls = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_4)];
+                        if (otherSecondControls != null && otherSecondControls.Count != 0)
                         {
-                            Method51(int_5, count, list4, list5);
+                            Method51(int_5, count, controls, otherSecondControls);
                         }
                     }
                 }
             }
-            List<Control> list6 = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_1)];
-            if (list6 != null && list6.Count != 0)
+            List<Control> otherFirstControls = [.. source.Where(uielement_0 => Grid.GetColumn(uielement_0) == int_1)];
+            if (otherFirstControls != null && otherFirstControls.Count != 0)
             {
-                Method51(int_1, count, list6, list);
+                Method51(int_1, count, otherFirstControls, list);
             }
         }
 
@@ -1790,13 +1790,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 for (int_2 = int_0 + 1; int_2 <= int_1; int_2++)
                 {
                     int int_3 = int_2 - 1;
-                    List<Control> list2 = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_3)];
-                    if (list2 != null && list2.Count != 0)
+                    List<Control> firstControls = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_3)];
+                    if (firstControls != null && firstControls.Count != 0)
                     {
-                        List<Control> list3 = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_2)];
-                        if (list3 != null && list3.Count != 0)
+                        List<Control> secondControls = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_2)];
+                        if (secondControls != null && secondControls.Count != 0)
                         {
-                            Method53(int_3, count, list2, list3);
+                            Method53(int_3, count, firstControls, secondControls);
                         }
                     }
                 }
@@ -1807,21 +1807,21 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 for (int_4 = int_0 - 1; int_4 >= int_1; int_4--)
                 {
                     int int_5 = int_4 + 1;
-                    List<Control> list4 = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_5)];
-                    if (list4 != null && list4.Count != 0)
+                    List<Control> controls = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_5)];
+                    if (controls != null && controls.Count != 0)
                     {
-                        List<Control> list5 = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_4)];
-                        if (list5 != null && list5.Count != 0)
+                        List<Control> otherSecondControls = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_4)];
+                        if (otherSecondControls != null && otherSecondControls.Count != 0)
                         {
-                            Method53(int_5, count, list4, list5);
+                            Method53(int_5, count, controls, otherSecondControls);
                         }
                     }
                 }
             }
-            List<Control> list6 = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_1)];
-            if (list6 != null && list6.Count != 0)
+            List<Control> otherFirstControls = [.. source.Where(uielement_0 => Grid.GetRow(uielement_0) == int_1)];
+            if (otherFirstControls != null && otherFirstControls.Count != 0)
             {
-                Method53(int_1, count, list6, list);
+                Method53(int_1, count, otherFirstControls, list);
             }
         }
 

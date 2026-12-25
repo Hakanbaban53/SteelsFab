@@ -167,12 +167,12 @@ namespace SteelsFab.CadCam.Shared.Commands
         private void Method_1()
         {
             bool flag = false;
-            bool flag2 = false;
+            bool isBevelEdgeSelectionModeOn = false;
             if (CurrentCanvas is CamCanvas wPFCamCanvas)
             {
-                flag2 = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
+                isBevelEdgeSelectionModeOn = wPFCamCanvas.IsBevelEdgeSelectionModeOn;
             }
-            if (!flag2)
+            if (!isBevelEdgeSelectionModeOn)
             {
                 if (CurrentCanvas is CadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && CurrentCanvas.InputModifiers != KeyModifiers.Control)
                 {
@@ -521,9 +521,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (flag && num > 0)
             {
-                foreach (IDrawObject item2 in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject drawobject in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
                 {
-                    CurrentCanvas.DataModel.AddObjectToSelectedList(item2);
+                    CurrentCanvas.DataModel.AddObjectToSelectedList(drawobject);
                 }
             }
             if (!flag && !flag2 && num == 1 && CurrentCanvas.DataModel.SelectedCount == 1 &&
@@ -535,9 +535,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (!flag && !flag2 && num > 0)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
-                foreach (IDrawObject item3 in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject drawObject in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
                 {
-                    CurrentCanvas.DataModel.AddObjectToSelectedList(item3);
+                    CurrentCanvas.DataModel.AddObjectToSelectedList(drawObject);
                 }
             }
             if (!flag && !flag2 && num == 0 && flag3)

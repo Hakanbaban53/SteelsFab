@@ -80,19 +80,19 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CloseShapeTool closeShape = class2134_0.CloseShapeTool_0;
                 int num = class2134_0.Int32_0;
                 List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-                List<IDrawObject> list4 = closeShape.CloseShapeParam.DrawingObjects;
-                if (!MicroJointHelper.HasMicroJoint(list4))
+                List<IDrawObject> drawObjects = closeShape.CloseShapeParam.DrawingObjects;
+                if (!MicroJointHelper.HasMicroJoint(drawObjects))
                 {
                     continue;
                 }
-                List<IDrawObject> list5 = [];
+                List<IDrawObject> otherDrawObjects = [];
                 int num2 = num;
-                IDrawObject drawObject = list4[num];
+                IDrawObject drawObject = drawObjects[num];
                 if (MicroJointHelper.IsMicroJointUsedForBevel(drawObject))
                 {
                     return;
                 }
-                list5.Add(drawObject);
+                otherDrawObjects.Add(drawObject);
                 int num3 = -1;
                 bool flag = true;
                 while (flag)
@@ -100,10 +100,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num3 != -1)
                     {
                         num = num3;
-                        list5.Insert(0, list4[num3]);
+                        otherDrawObjects.Insert(0, drawObjects[num3]);
                     }
-                    num3 = ShapeHelper.GetPreviousIndex(num, list4.Count);
-                    if (list4[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
+                    num3 = ShapeHelper.GetPreviousIndex(num, drawObjects.Count);
+                    if (drawObjects[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         flag = false;
                     }
@@ -116,38 +116,38 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num3 != -1)
                     {
                         num = num3;
-                        list5.Add(list4[num3]);
+                        otherDrawObjects.Add(drawObjects[num3]);
                     }
-                    num3 = ShapeHelper.GetNextIndex(num, list4.Count);
-                    if (list4[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
+                    num3 = ShapeHelper.GetNextIndex(num, drawObjects.Count);
+                    if (drawObjects[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         flag = false;
                     }
                 }
-                if (list5 != null && list5.Count > 0)
+                if (otherDrawObjects != null && otherDrawObjects.Count > 0)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(list4.IndexOf(list5.Last()), list4.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(drawObjects.IndexOf(otherDrawObjects.Last()), drawObjects.Count);
                     if (nextIndex != -1)
                     {
-                        IDrawObject drawObject2 = list4[nextIndex];
-                        if (drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
+                        IDrawObject otherDrawObject = drawObjects[nextIndex];
+                        if (otherDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                         {
-                            list5.Add(drawObject2);
+                            otherDrawObjects.Add(otherDrawObject);
                         }
                     }
                 }
-                _ = (list5 ?? throw new UnreachableException("list5 has no value.")).RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
-                if (list5.Count > 0 && !MicroJointHelper.HasMicroJoint(list5))
+                _ = (otherDrawObjects ?? throw new UnreachableException("list5 has no value.")).RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
+                if (otherDrawObjects.Count > 0 && !MicroJointHelper.HasMicroJoint(otherDrawObjects))
                 {
-                    list5.Clear();
+                    otherDrawObjects.Clear();
                 }
-                foreach (IDrawObject item2 in list5)
+                foreach (IDrawObject thirdDrawObject in otherDrawObjects)
                 {
-                    int int_ = list4.IndexOf(item2);
-                    list4 = MicroJointHelper.DeleteMicroJoints(list4, closeShape.IsOuterShape, int_);
+                    int int_ = drawObjects.IndexOf(thirdDrawObject);
+                    drawObjects = MicroJointHelper.DeleteMicroJoints(drawObjects, closeShape.IsOuterShape, int_);
                 }
-                microJointDeletions.Add(new MicroJointDeletion(item, closeShape, list4, list_));
-                if (list5.Count != 0)
+                microJointDeletions.Add(new MicroJointDeletion(item, closeShape, drawObjects, list_));
+                if (otherDrawObjects.Count != 0)
                 {
                     item.InvalidateOverlayGeometry();
                     item.SetDirtyFlagOn();

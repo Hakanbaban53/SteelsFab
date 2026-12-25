@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class EditNodeCommand : BaseCommand
     {
-        private UnitPoint unitPoint_1 = UnitPoint.Empty;
+        private UnitPoint unitPoint = UnitPoint.Empty;
 
         public EditNodeCommand()
         {
@@ -37,20 +37,20 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CurrentCanvas.NewDrawingObject is { } drawingObject)
             {
-                drawingObject.OnMouseMove(CurrentCanvas, unitPoint_1);
+                drawingObject.OnMouseMove(CurrentCanvas, unitPoint);
             }
         }
 
         private void Method0()
         {
-            if (!unitPoint_1.IsNaN)
+            if (!unitPoint.IsNaN)
             {
                 if (CurrentCanvas.NewDrawingObject is not { } drawingObject)
                 {
                     return;
                 }
                 UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(drawingObject.ShapeParam, drawingObject.PointToEdit);
-                CurrentCanvas.DataModel.SetUndoRedoEditedNode(drawingObject.Id, drawingObject.PointToEdit, unitPoint_1, pointToEdit);
+                CurrentCanvas.DataModel.SetUndoRedoEditedNode(drawingObject.Id, drawingObject.PointToEdit, unitPoint, pointToEdit);
             }
         }
 
@@ -61,9 +61,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             int pointToEdit = drawingObject.PointToEdit;
-            if (unitPoint_1.IsEmpty)
+            if (unitPoint.IsEmpty)
             {
-                unitPoint_1 = UndoRedoHelper.GetPointToEdit(drawingObject.ShapeParam, pointToEdit);
+                unitPoint = UndoRedoHelper.GetPointToEdit(drawingObject.ShapeParam, pointToEdit);
             }
             drawingObject.OnMouseMove(CurrentCanvas, MousePoint);
             if (CurrentCanvas.DataModel.ObjectToEdit is { } editedObject)

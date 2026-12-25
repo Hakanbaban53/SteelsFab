@@ -91,9 +91,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                             edgeIds.Add(drawObject2.Id);
                         });
                         int_1 = 0;
-                        IDrawObject idrawObject_0 = SelectedEdges.Last();
+                        IDrawObject otherDrawObject = SelectedEdges.Last();
                         CloseShapeTool? closeShapeTool = null;
-                        closeShapeTool = (!(cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
+                        closeShapeTool = (!(cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == otherDrawObject.Id)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShape => closeShape.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.Id == otherDrawObject.Id)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                         if (closeShapeTool != null)
                         {
                             closeShapeCuttingSequence = closeShapeTool.CloseShapeCuttingSequence;
@@ -197,15 +197,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                             CloseShapeTool key = item.Key;
                             List<IDrawObject> drawObjects = key.CloseShapeParam.DrawingObjects.CloneWithSameId();
                             CloseShapeTool? closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(key.TopBevelCloseShape);
-                            CloseShapeTool? closeShapeTool_2 = ShapeHelper.CloneCloseShapeWithSameId(key.BottomBevelCloseShape);
-                            foreach (IDrawObject item2 in item.Value)
+                            CloseShapeTool? otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(key.BottomBevelCloseShape);
+                            foreach (IDrawObject thirdDrawObject in item.Value)
                             {
-                                Method4(item2, ibevel_);
+                                Method4(thirdDrawObject, ibevel_);
                             }
                             Method5(ibevel_, item.Value, key.CloseShapeParam.DrawingObjects);
                             if (bool_3)
                             {
-                                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(cAMShapeTool.UniqueID, key.Id, closeShapeTool_, closeShapeTool_2, drawObjects));
+                                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(cAMShapeTool.UniqueID, key.Id, closeShapeTool_, otherCloseShape, drawObjects));
                             }
                             if (int_0 is 0 or 2)
                             {

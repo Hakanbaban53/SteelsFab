@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class ClearToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode1) : BaseCommand
     {
 
-        private readonly CommonEnums.SheetOperationMode sheetOperationMode_0 = sheetOperationMode1;
+        private readonly CommonEnums.SheetOperationMode sheetOperationMode = sheetOperationMode1;
 
         public override void Execute()
         {
@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
 
                 CurrentCanvas.DisableMouseMove();
-                if (sheetOperationMode_0 == CommonEnums.SheetOperationMode.Selected)
+                if (sheetOperationMode == CommonEnums.SheetOperationMode.Selected)
                 {
                     Method_1();
                 }

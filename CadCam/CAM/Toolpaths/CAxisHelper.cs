@@ -18,11 +18,11 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
 
         private static bool bool_1;
 
-        private static CAMShapeTool? camshapeTool_0;
+        private static CAMShapeTool? camShape;
 
-        public static List<IDrawObject> CalculateCAxis(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool isOuterShape, CommonEnums.ERotationDirection eRotationDirection0, ref bool isReversed, bool hasPartialBevel = false, bool bool5 = true)
+        public static List<IDrawObject> CalculateCAxis(List<IDrawObject> drawObjects, BevelCuttingType bevelCuttingType0, bool isOuterShape, CommonEnums.ERotationDirection eRotationDirection0, ref bool isReversed, bool hasPartialBevel = false, bool bool5 = true)
         {
-            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(drawObjects);
             bool flag = false;
             if (isOuterShape && eRotationDirection0 == CommonEnums.ERotationDirection.CCW)
             {
@@ -35,13 +35,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             isOuterShape = eRotationDirection0 == CommonEnums.ERotationDirection.CW;
             if (hasPartialBevel)
             {
-                return CalculateCAxisForEdges(list0, bevelCuttingType0, isOuterShape, ref isReversed, bool5);
+                return CalculateCAxisForEdges(drawObjects, bevelCuttingType0, isOuterShape, ref isReversed, bool5);
             }
             double num = 0.0;
             double num2 = 0.0;
             double num3 = 0.0;
-            double num4 = 0.0;
-            double num5 = 0.0;
+            double startAngle = 0.0;
+            double endAngle = 0.0;
             bool flag2 = true;
             bool flag3 = true;
             bool flag4 = false;
@@ -53,17 +53,17 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             int num7 = isOuterShape ? 2 : 3;
             num = (num7 != 2) ? 0.0 : 360.0;
             CommonEnums.EArc3PDirection eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
-            list0 = Smethod25(isOuterShape, list0);
-            list0 = Smethod26(list0);
+            drawObjects = Smethod25(isOuterShape, drawObjects);
+            drawObjects = Smethod26(drawObjects);
             List<IDrawObject> list = [];
             bool flag5 = true;
-            list = Smethod6(list0);
-            List<IDrawObject> list2 = [];
-            IDrawObject drawObject = list0[0];
+            list = Smethod6(drawObjects);
+            List<IDrawObject> otherDrawObjects = [];
+            IDrawObject drawObject = drawObjects[0];
             int num8 = 0;
-            for (; num8 < list0.Count; num8++)
+            for (; num8 < drawObjects.Count; num8++)
             {
-                IDrawObject edge = list0[num8];
+                IDrawObject edge = drawObjects[num8];
                 if (!flag5 || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
                 {
                     switch (edge.ObjectType)
@@ -72,8 +72,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             {
                                 flag4 = false;
                                 CurveTool curveTool = (CurveTool)edge;
-                                num4 = curveTool.CurveParam.StartAngle;
-                                num5 = curveTool.CurveParam.EndAngle;
+                                startAngle = curveTool.CurveParam.StartAngle;
+                                endAngle = curveTool.CurveParam.EndAngle;
                                 eArc3PDirection = curveTool.CurveParam.Direction;
                                 break;
                             }
@@ -81,29 +81,29 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             {
                                 flag4 = true;
                                 double angle = ((LineTool)edge).LineParam.Angle;
-                                num4 = angle;
-                                num5 = angle;
-                                num4 += 180 - (num6 * 180);
-                                num5 += 180 - (num6 * 180);
-                                if (num4 >= 359.9)
+                                startAngle = angle;
+                                endAngle = angle;
+                                startAngle += 180 - (num6 * 180);
+                                endAngle += 180 - (num6 * 180);
+                                if (startAngle >= 359.9)
                                 {
-                                    num4 -= 360.0;
+                                    startAngle -= 360.0;
                                 }
-                                num5 = num4;
+                                endAngle = startAngle;
                                 break;
                             }
                         case CommonEnums.EShape.Circle:
                             flag4 = false;
-                            num4 = 0.0;
-                            num5 = 360.0;
+                            startAngle = 0.0;
+                            endAngle = 360.0;
                             eArc3PDirection = (eRotationDirection0 != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                             break;
                         case CommonEnums.EShape.Arc:
                             {
                                 flag4 = false;
                                 ArcTool arcTool = (ArcTool)edge;
-                                num4 = arcTool.ArcParam.StartAngle;
-                                num5 = arcTool.ArcParam.EndAngle;
+                                startAngle = arcTool.ArcParam.StartAngle;
+                                endAngle = arcTool.ArcParam.EndAngle;
                                 eArc3PDirection = arcTool.ArcParam.Direction;
                                 break;
                             }
@@ -139,20 +139,20 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             switch (eArc3PDirection)
                             {
                                 case CommonEnums.EArc3PDirection.kCW:
-                                    if (num5 > num4)
+                                    if (endAngle > startAngle)
                                     {
-                                        num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                        startAngle = ((startAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                     }
-                                    num4 += 90 - (num6 * 180);
-                                    num5 += 90 - (num6 * 180);
+                                    startAngle += 90 - (num6 * 180);
+                                    endAngle += 90 - (num6 * 180);
                                     break;
                                 case CommonEnums.EArc3PDirection.kCCW:
-                                    if (num5 < num4)
+                                    if (endAngle < startAngle)
                                     {
-                                        num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                        endAngle = ((endAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                     }
-                                    num4 += 270 - (num6 * 180);
-                                    num5 += 270 - (num6 * 180);
+                                    startAngle += 270 - (num6 * 180);
+                                    endAngle += 270 - (num6 * 180);
                                     break;
                                 default:
                                     break;
@@ -163,82 +163,82 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             switch (eArc3PDirection)
                             {
                                 case CommonEnums.EArc3PDirection.kCW:
-                                    if (num5 > num4)
+                                    if (endAngle > startAngle)
                                     {
-                                        num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                        startAngle = ((startAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                     }
-                                    num4 += 90 - (num6 * 180);
-                                    num5 += 90 - (num6 * 180);
+                                    startAngle += 90 - (num6 * 180);
+                                    endAngle += 90 - (num6 * 180);
                                     break;
                                 case CommonEnums.EArc3PDirection.kCCW:
-                                    if (num5 < num4)
+                                    if (endAngle < startAngle)
                                     {
-                                        num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                        endAngle = ((endAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                     }
-                                    num4 -= 90 - (num6 * 180);
-                                    num5 -= 90 - (num6 * 180);
+                                    startAngle -= 90 - (num6 * 180);
+                                    endAngle -= 90 - (num6 * 180);
                                     break;
                                 default:
                                     break;
                             }
                         }
-                        if (num4 < 0.0 && num5 < 0.0)
+                        if (startAngle < 0.0 && endAngle < 0.0)
                         {
-                            num4 += 360.0;
-                            num5 += 360.0;
+                            startAngle += 360.0;
+                            endAngle += 360.0;
                         }
-                        if ((num4 >= 360.0 && num5 >= 360.0) || (num4 >= 267.0 && num5 >= 450.0) || (num4 >= 450.0 && num5 >= 267.0))
+                        if ((startAngle >= 360.0 && endAngle >= 360.0) || (startAngle >= 267.0 && endAngle >= 450.0) || (startAngle >= 450.0 && endAngle >= 267.0))
                         {
-                            num4 -= 360.0;
-                            num5 -= 360.0;
+                            startAngle -= 360.0;
+                            endAngle -= 360.0;
                         }
                     }
-                    num2 = num4.Round(1);
-                    num3 = num5.Round(1);
-                    num5 -= num4;
-                    double value = num4 - num;
-                    double value2 = num4 + 360.0 - num;
-                    double value3 = num4 - 360.0 - num;
+                    num2 = startAngle.Round(1);
+                    num3 = endAngle.Round(1);
+                    endAngle -= startAngle;
+                    double value = startAngle - num;
+                    double value2 = startAngle + 360.0 - num;
+                    double value3 = startAngle - 360.0 - num;
                     if (Math.Abs(value) <= Math.Abs(value2) && Math.Abs(value) <= Math.Abs(value3))
                     {
-                        num = num4;
+                        num = startAngle;
                     }
                     else if (Math.Abs(value2) <= Math.Abs(value) && Math.Abs(value2) <= Math.Abs(value3))
                     {
-                        num = num4 + 360.0;
+                        num = startAngle + 360.0;
                     }
                     else if (Math.Abs(value3) <= Math.Abs(value) && Math.Abs(value3) <= Math.Abs(value2))
                     {
-                        num = num4 - 360.0;
+                        num = startAngle - 360.0;
                     }
-                    num4 = num;
-                    if (list0.Count == 1)
+                    startAngle = num;
+                    if (drawObjects.Count == 1)
                     {
-                        if (num4 >= -90.0 && num4 <= 450.0 && num5 >= -90.0 && num5 <= 450.0)
+                        if (startAngle >= -90.0 && startAngle <= 450.0 && endAngle >= -90.0 && endAngle <= 450.0)
                         {
-                            num2 = num4;
+                            num2 = startAngle;
                         }
                     }
                     else
                     {
-                        num2 = num4;
+                        num2 = startAngle;
                     }
-                    num = num4 + num5;
-                    num5 = num;
-                    if (list0.Count == 1)
+                    num = startAngle + endAngle;
+                    endAngle = num;
+                    if (drawObjects.Count == 1)
                     {
-                        if (num4 >= -90.0 && num4 <= 450.0 && num5 >= -90.0 && num5 <= 450.0)
+                        if (startAngle >= -90.0 && startAngle <= 450.0 && endAngle >= -90.0 && endAngle <= 450.0)
                         {
-                            num3 = num5;
-                            num2 = num4;
+                            num3 = endAngle;
+                            num2 = startAngle;
                         }
                     }
                     else
                     {
-                        num3 = num5;
+                        num3 = endAngle;
                     }
                     bool flag6;
-                    if ((flag6 = Smethod2(num2, num3)) && !flag4 && !list2.Exists(idrawObject_0 => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)
+                    if ((flag6 = Smethod2(num2, num3)) && !flag4 && !otherDrawObjects.Exists(idrawObject_0 => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)
                     {
                         switch (edge.ObjectType)
                         {
@@ -248,9 +248,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                     List<CurveTool>? curves = ArcHelper.BreakCurveAtBisectionalAngle(curve);
                                     if (curves != null)
                                     {
-                                        list0.InsertRange(num8, curves);
-                                        _ = list0.Remove(curve);
-                                        list2.AddRange(curves);
+                                        drawObjects.InsertRange(num8, curves);
+                                        _ = drawObjects.Remove(curve);
+                                        otherDrawObjects.AddRange(curves);
                                         num8 = -1;
                                         num = (num7 != 2) ? 0.0 : 360.0;
                                         if (drawObject == edge)
@@ -267,9 +267,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                     IReadOnlyList<ArcTool>? arcs = ArcHelper.BreakArcAtBisectionalAngle(arcTool2);
                                     if (arcs != null)
                                     {
-                                        list0.InsertRange(num8, arcs);
-                                        _ = list0.Remove(arcTool2);
-                                        list2.AddRange(arcs);
+                                        drawObjects.InsertRange(num8, arcs);
+                                        _ = drawObjects.Remove(arcTool2);
+                                        otherDrawObjects.AddRange(arcs);
                                         num8 = -1;
                                         num = (num7 != 2) ? 0.0 : 360.0;
                                         if (drawObject == edge)
@@ -312,7 +312,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
                         edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
                         isReversed = true;
-                        return list0;
+                        return drawObjects;
                     }
                     if (bool5 && flag6)
                     {
@@ -320,16 +320,16 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         {
                             flag2 = false;
                         }
-                        else if (list0[0] == drawObject)
+                        else if (drawObjects[0] == drawObject)
                         {
                             isReversed = true;
-                            return list0;
+                            return drawObjects;
                         }
                         if (flag3)
                         {
                             num = (num7 != 2) ? 0.0 : 360.0;
-                            List<IDrawObject> list5 = Smethod4(list0);
-                            list0 = list5;
+                            List<IDrawObject> thirdDrawObjects = Smethod4(drawObjects);
+                            drawObjects = thirdDrawObjects;
                             num8 = -1;
                             continue;
                         }
@@ -340,31 +340,31 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             if (flag5)
             {
-                SetCAxisForIngoredObjects(list0, list);
+                SetCAxisForIngoredObjects(drawObjects, list);
             }
-            return list0;
+            return drawObjects;
         }
 
-        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool isOuterShape, ref bool isReversed, bool bool4 = true, double double0 = -1.0)
+        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> drawObjects, BevelCuttingType bevelCuttingType0, bool isOuterShape, ref bool isReversed, bool bool4 = true, double double0 = -1.0)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            list0 = Smethod25(isOuterShape, list0);
-            list0 = Smethod26(list0);
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            drawObjects = Smethod25(isOuterShape, drawObjects);
+            drawObjects = Smethod26(drawObjects);
             bool flag = true;
             List<IDrawObject> list = [];
-            list = Smethod6(list0);
-            IDrawObject drawObject = list0[0];
+            list = Smethod6(drawObjects);
+            IDrawObject drawObject = drawObjects[0];
             bool flag2 = false;
             bool flag3 = false;
             CommonEnums.EArc3PDirection eArc3PDirection_ = (!isOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             double double_1 = isOuterShape ? 360.0 : 0.0;
-            List<IDrawObject> list2 = [];
+            List<IDrawObject> otherDrawObjects = [];
             int num = 0;
-            for (; num < list0.Count; num++)
+            for (; num < drawObjects.Count; num++)
             {
                 bool bool_5 = false;
                 bool bool_6 = false;
-                IDrawObject edge = list0[num];
+                IDrawObject edge = drawObjects[num];
                 if (!flag || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
                 {
                     CommonEnums.EArc3PDirection eArc3PDirection_2 = CommonEnums.EArc3PDirection.kCW;
@@ -404,7 +404,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         default:
                             break;
                     }
-                    if (!Smethod0(edge, bevelCuttingType0, eArc3PDirection_, eArc3PDirection_2, bool4, list2, ref double_1, ref bool_5, ref bool_6, double0))
+                    if (!Smethod0(edge, bevelCuttingType0, eArc3PDirection_, eArc3PDirection_2, bool4, otherDrawObjects, ref double_1, ref bool_5, ref bool_6, double0))
                     {
                         if (bool_6)
                         {
@@ -416,9 +416,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                         List<CurveTool>? curves = ArcHelper.BreakCurveAtBisectionalAngle(curveTool);
                                         if (curves != null)
                                         {
-                                            list0.InsertRange(num, curves);
-                                            _ = list0.Remove(curveTool);
-                                            list2.AddRange(curves);
+                                            drawObjects.InsertRange(num, curves);
+                                            _ = drawObjects.Remove(curveTool);
+                                            otherDrawObjects.AddRange(curves);
                                         }
                                         break;
                                     }
@@ -428,9 +428,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                         IReadOnlyList<ArcTool>? arcs = ArcHelper.BreakArcAtBisectionalAngle(arcTool);
                                         if (arcs != null)
                                         {
-                                            list0.InsertRange(num, arcs);
-                                            _ = list0.Remove(arcTool);
-                                            list2.AddRange(arcs);
+                                            drawObjects.InsertRange(num, arcs);
+                                            _ = drawObjects.Remove(arcTool);
+                                            otherDrawObjects.AddRange(arcs);
                                         }
                                         break;
                                     }
@@ -470,7 +470,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         if (!bool4 && bool_5)
                         {
                             isReversed = true;
-                            return list0;
+                            return drawObjects;
                         }
                         if (bool_5)
                         {
@@ -480,10 +480,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             }
                             else
                             {
-                                if (list0[0] == drawObject)
+                                if (drawObjects[0] == drawObject)
                                 {
                                     isReversed = true;
-                                    return list0;
+                                    return drawObjects;
                                 }
                                 if (bool_6 && !flag2)
                                 {
@@ -492,8 +492,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             }
                             if (flag2)
                             {
-                                List<IDrawObject> list5 = Smethod4(list0);
-                                list0 = list5;
+                                List<IDrawObject> thirdDrawObjects = Smethod4(drawObjects);
+                                drawObjects = thirdDrawObjects;
                                 num = -1;
                             }
                         }
@@ -502,9 +502,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             if (flag)
             {
-                SetCAxisForIngoredObjects(list0, list);
+                SetCAxisForIngoredObjects(drawObjects, list);
             }
-            return list0;
+            return drawObjects;
         }
 
         private static bool Smethod0(IDrawObject edge, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EArc3PDirection eArc3PDirection_1, bool bool_2, List<IDrawObject> drawObjects, ref double double_0, ref bool bool_3, ref bool bool_4, double double_1 = -1.0)
@@ -512,8 +512,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             bool_2 = true;
             double num = 0.0;
             double num2 = 0.0;
-            double num3 = 0.0;
-            double num4 = 0.0;
+            double startAngle = 0.0;
+            double endAngle = 0.0;
             bool flag = false;
             int num5 = (bevelCuttingType != BevelCuttingType.Top) ? 1 : 0;
             if (double_1 != -1.0)
@@ -526,8 +526,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         flag = false;
                         CurveTool curveTool = (CurveTool)edge;
-                        num3 = curveTool.CurveParam.StartAngle;
-                        num4 = curveTool.CurveParam.EndAngle;
+                        startAngle = curveTool.CurveParam.StartAngle;
+                        endAngle = curveTool.CurveParam.EndAngle;
                         eArc3PDirection_1 = curveTool.CurveParam.Direction;
                         break;
                     }
@@ -535,23 +535,23 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         flag = true;
                         double angle = ((LineTool)edge).LineParam.Angle;
-                        num3 = angle;
-                        num4 = angle;
-                        num3 += 180 - (num5 * 180);
-                        num4 += 180 - (num5 * 180);
-                        if (num3 >= 359.9)
+                        startAngle = angle;
+                        endAngle = angle;
+                        startAngle += 180 - (num5 * 180);
+                        endAngle += 180 - (num5 * 180);
+                        if (startAngle >= 359.9)
                         {
-                            num3 -= 360.0;
+                            startAngle -= 360.0;
                         }
-                        num4 = num3;
+                        endAngle = startAngle;
                         break;
                     }
                 case CommonEnums.EShape.Arc:
                     {
                         flag = false;
                         ArcTool arcTool = (ArcTool)edge;
-                        num3 = arcTool.ArcParam.StartAngle;
-                        num4 = arcTool.ArcParam.EndAngle;
+                        startAngle = arcTool.ArcParam.StartAngle;
+                        endAngle = arcTool.ArcParam.EndAngle;
                         eArc3PDirection_1 = arcTool.ArcParam.Direction;
                         break;
                     }
@@ -582,20 +582,20 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     switch (eArc3PDirection_1)
                     {
                         case CommonEnums.EArc3PDirection.kCW:
-                            if (num4 > num3)
+                            if (endAngle > startAngle)
                             {
-                                num3 = ((num3 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                startAngle = ((startAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 += 90 - (num5 * 180);
-                            num4 += 90 - (num5 * 180);
+                            startAngle += 90 - (num5 * 180);
+                            endAngle += 90 - (num5 * 180);
                             break;
                         case CommonEnums.EArc3PDirection.kCCW:
-                            if (num4 < num3)
+                            if (endAngle < startAngle)
                             {
-                                num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                endAngle = ((endAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 += 270 - (num5 * 180);
-                            num4 += 270 - (num5 * 180);
+                            startAngle += 270 - (num5 * 180);
+                            endAngle += 270 - (num5 * 180);
                             break;
                         default:
                             break;
@@ -606,65 +606,65 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     switch (eArc3PDirection_1)
                     {
                         case CommonEnums.EArc3PDirection.kCW:
-                            if (num4 > num3)
+                            if (endAngle > startAngle)
                             {
-                                num3 = ((num3 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                startAngle = ((startAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 += 90 - (num5 * 180);
-                            num4 += 90 - (num5 * 180);
+                            startAngle += 90 - (num5 * 180);
+                            endAngle += 90 - (num5 * 180);
                             break;
                         case CommonEnums.EArc3PDirection.kCCW:
-                            if (num4 < num3)
+                            if (endAngle < startAngle)
                             {
-                                num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                endAngle = ((endAngle * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 -= 90 - (num5 * 180);
-                            num4 -= 90 - (num5 * 180);
+                            startAngle -= 90 - (num5 * 180);
+                            endAngle -= 90 - (num5 * 180);
                             break;
                         default:
                             break;
                     }
                 }
-                if (num3 < 0.0 && num4 < 0.0)
+                if (startAngle < 0.0 && endAngle < 0.0)
                 {
-                    num3 += 360.0;
-                    num4 += 360.0;
+                    startAngle += 360.0;
+                    endAngle += 360.0;
                 }
-                if ((num3 >= 360.0 && num4 >= 360.0) || (num3 >= 267.0 && num4 >= 450.0) || (num3 >= 450.0 && num4 >= 267.0))
+                if ((startAngle >= 360.0 && endAngle >= 360.0) || (startAngle >= 267.0 && endAngle >= 450.0) || (startAngle >= 450.0 && endAngle >= 267.0))
                 {
-                    num3 -= 360.0;
-                    num4 -= 360.0;
+                    startAngle -= 360.0;
+                    endAngle -= 360.0;
                 }
             }
-            num = num3.Round(1);
-            num2 = num4.Round(1);
-            num4 -= num3;
-            double value = num3 - double_0;
-            double value2 = num3 + 360.0 - double_0;
-            double value3 = num3 - 360.0 - double_0;
+            num = startAngle.Round(1);
+            num2 = endAngle.Round(1);
+            endAngle -= startAngle;
+            double value = startAngle - double_0;
+            double value2 = startAngle + 360.0 - double_0;
+            double value3 = startAngle - 360.0 - double_0;
             if (Math.Abs(value) <= Math.Abs(value2) && Math.Abs(value) <= Math.Abs(value3))
             {
-                double_0 = num3;
+                double_0 = startAngle;
             }
             else if (Math.Abs(value2) <= Math.Abs(value) && Math.Abs(value2) <= Math.Abs(value3))
             {
-                double_0 = num3 + 360.0;
+                double_0 = startAngle + 360.0;
             }
             else if (Math.Abs(value3) <= Math.Abs(value) && Math.Abs(value3) <= Math.Abs(value2))
             {
-                double_0 = num3 - 360.0;
+                double_0 = startAngle - 360.0;
             }
-            num3 = double_0;
-            if (num3 >= -90.0 && num3 <= 450.0 && num3 + num4 >= -90.0 && num3 + num4 <= 450.0)
+            startAngle = double_0;
+            if (startAngle >= -90.0 && startAngle <= 450.0 && startAngle + endAngle >= -90.0 && startAngle + endAngle <= 450.0)
             {
-                num = num3;
+                num = startAngle;
             }
-            double_0 = num3 + num4;
-            num4 = double_0;
-            if (num3 >= -90.0 && num3 <= 450.0 && num4 >= -90.0 && num4 <= 450.0)
+            double_0 = startAngle + endAngle;
+            endAngle = double_0;
+            if (startAngle >= -90.0 && startAngle <= 450.0 && endAngle >= -90.0 && endAngle <= 450.0)
             {
-                num2 = num4;
-                num = num3;
+                num2 = endAngle;
+                num = startAngle;
             }
             bool flag2 = Smethod2(num, num2);
             if (bool_2 && flag2)
@@ -777,7 +777,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
 
         public static void SetInvalidShape(CAMShapeTool? camshapeTool1)
         {
-            camshapeTool_0 ??= camshapeTool1;
+            camShape ??= camshapeTool1;
         }
 
         public static void ShowInvalidCAxisWarningMessage(CommonCanvas canvas)
@@ -788,8 +788,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
 
             bool_1 = false;
-            CAMShapeTool? shape = camshapeTool_0;
-            camshapeTool_0 = null;
+            CAMShapeTool? shape = camShape;
+            camShape = null;
             ArgumentNullException.ThrowIfNull(canvas);
             bool fillShape = canvas.ConfigurationSettings.IsFillPartsWithColor;
             if (canvas.PresentInvalidCAxisWarning is { } present)
@@ -1030,16 +1030,16 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return result;
         }
 
-        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType, IReadOnlyList<IDrawObject> list_0, CommonEnums.ERotationDirection eRotationDirection, bool isOuterShape, bool bool_3)
+        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType, IReadOnlyList<IDrawObject> drawObjects, CommonEnums.ERotationDirection eRotationDirection, bool isOuterShape, bool bool_3)
         {
-            List<IDrawObject> list_1 = list_0.CloneWithSameId();
-            ShapeHelper.ReverseShapes(ref list_1);
+            List<IDrawObject> otherDrawObjects = drawObjects.CloneWithSameId();
+            ShapeHelper.ReverseShapes(ref otherDrawObjects);
             BevelVGroove bevelVGroove = new()
             {
                 IsTemp = true
             };
             BevelVGroove currentBevel = bevelVGroove;
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in otherDrawObjects)
             {
                 if (item.ShapeParam.Bevel != null)
                 {
@@ -1069,7 +1069,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 }
             }
             bool isReversed = false;
-            List<IDrawObject> result = CalculateCAxis(list_1, bevelCuttingType, isOuterShape, eRotationDirection, ref isReversed, hasPartialBevel: false, bool_3);
+            List<IDrawObject> result = CalculateCAxis(otherDrawObjects, bevelCuttingType, isOuterShape, eRotationDirection, ref isReversed, hasPartialBevel: false, bool_3);
             SetCAxisStatus(bool2: false);
             if (isReversed)
             {
@@ -1079,38 +1079,38 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return result;
         }
 
-        private static List<IDrawObject>? Smethod12(IReadOnlyList<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
+        private static List<IDrawObject>? Smethod12(IReadOnlyList<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects, List<IDrawObject> thirdDrawObjects)
         {
-            List<List<IDrawObject>>? list = Smethod14(list_1, Smethod15);
-            List<List<IDrawObject>>? list2 = Smethod14(list_2, Smethod15);
-            List<IDrawObject> list_3 = list_0.CloneWithSameId();
+            List<List<IDrawObject>>? list = Smethod14(secondDrawObjects, Smethod15);
+            List<List<IDrawObject>>? drawObjects = Smethod14(thirdDrawObjects, Smethod15);
+            List<IDrawObject> otherDrawObjects = firstDrawObjects.CloneWithSameId();
             BevelVGroove bevelVGroove = new()
             {
                 IsTemp = true
             };
             BevelVGroove currentBevel = bevelVGroove;
-            for (int i = 0; i < list_3.Count; i++)
+            for (int i = 0; i < otherDrawObjects.Count; i++)
             {
-                IDrawObject drawObject = list_3[i];
+                IDrawObject drawObject = otherDrawObjects[i];
                 if (drawObject != null && drawObject.ShapeParam.Bevel == null)
                 {
                     drawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(currentBevel);
                 }
             }
-            List<List<IDrawObject>>? list3 = Smethod14(list_3, Smethod16);
-            if (list3 == null)
+            List<List<IDrawObject>>? fourthDrawObjects = Smethod14(otherDrawObjects, Smethod16);
+            if (fourthDrawObjects == null)
             {
                 return null;
             }
             int num = 0;
             while (true)
             {
-                if (num < list3.Count)
+                if (num < fourthDrawObjects.Count)
                 {
-                    List<IDrawObject> source = list3[num];
-                    IDrawObject? idrawObject_0 = source.FirstOrDefault();
-                    int num2 = idrawObject_0 == null ? -1 : list_3.IndexOf(idrawObject_0);
-                    if (idrawObject_0 == null || num2 < 0)
+                    List<IDrawObject> source = fourthDrawObjects[num];
+                    IDrawObject? otherDrawObject = source.FirstOrDefault();
+                    int num2 = otherDrawObject == null ? -1 : otherDrawObjects.IndexOf(otherDrawObject);
+                    if (otherDrawObject == null || num2 < 0)
                     {
                         break;
                     }
@@ -1118,7 +1118,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     for (int j = 0; j < (list ?? throw new UnreachableException("list has no value.")).Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
-                        if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_0.FamilyId))
+                        if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == otherDrawObject.FamilyId))
                         {
                             list4 = list5;
                             break;
@@ -1129,27 +1129,27 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         List<IDrawObject> list6 = [];
                         for (int num3 = 0; num3 < list4.Count; num3++)
                         {
-                            IDrawObject idrawObject_1 = list4[num3];
-                            if (idrawObject_1 != null)
+                            IDrawObject thirdDrawObject = list4[num3];
+                            if (thirdDrawObject != null)
                             {
-                                IDrawObject? drawObject2 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
-                                if (drawObject2 != null)
+                                IDrawObject? fourthDrawObject = otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6.FamilyId == thirdDrawObject.FamilyId);
+                                if (fourthDrawObject != null)
                                 {
-                                    list6.Add(drawObject2);
+                                    list6.Add(fourthDrawObject);
                                 }
                             }
                         }
-                        list_3.InsertRange(num2, list4);
+                        otherDrawObjects.InsertRange(num2, list4);
                         list6.ForEach(item =>
                         {
-                            _ = list_3.Remove(item);
+                            _ = otherDrawObjects.Remove(item);
                         });
                         _ = list.Remove(list4);
                     }
                     num++;
                     continue;
                 }
-                List<List<IDrawObject>>? list7 = Smethod14(list_3, Smethod17);
+                List<List<IDrawObject>>? list7 = Smethod14(otherDrawObjects, Smethod17);
                 if (list7 == null)
                 {
                     return null;
@@ -1161,15 +1161,15 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         List<IDrawObject> source2 = list7[num4];
                         IDrawObject? idrawObject_2 = source2.FirstOrDefault();
-                        int num5 = idrawObject_2 == null ? -1 : list_3.IndexOf(idrawObject_2);
+                        int num5 = idrawObject_2 == null ? -1 : otherDrawObjects.IndexOf(idrawObject_2);
                         if (idrawObject_2 == null || num5 < 0)
                         {
                             break;
                         }
                         List<IDrawObject>? list8 = null;
-                        for (int num6 = 0; num6 < (list2 ?? throw new UnreachableException("list2 has no value.")).Count; num6++)
+                        for (int num6 = 0; num6 < (drawObjects ?? throw new UnreachableException("list2 has no value.")).Count; num6++)
                         {
-                            List<IDrawObject> list9 = list2[num6];
+                            List<IDrawObject> list9 = drawObjects[num6];
                             if (list9 != null && list9.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_2.FamilyId))
                             {
                                 list8 = list9;
@@ -1184,34 +1184,34 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                 IDrawObject idrawObject_3 = list8[num7];
                                 if (idrawObject_3 != null)
                                 {
-                                    IDrawObject? drawObject3 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
+                                    IDrawObject? drawObject3 = otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
                                     if (drawObject3 != null)
                                     {
                                         list10.Add(drawObject3);
                                     }
                                 }
                             }
-                            list_3.InsertRange(num5, list8);
+                            otherDrawObjects.InsertRange(num5, list8);
                             list10.ForEach(item =>
                             {
-                                _ = list_3.Remove(item);
+                                _ = otherDrawObjects.Remove(item);
                             });
-                            _ = list2.Remove(list8);
+                            _ = drawObjects.Remove(list8);
                         }
                         num4++;
                         continue;
                     }
-                    foreach (IDrawObject idrawObject_4 in list_3)
+                    foreach (IDrawObject idrawObject_4 in otherDrawObjects)
                     {
                         if (idrawObject_4.ShapeParam.Bevel != null && !idrawObject_4.ShapeParam.Bevel.IsTemp)
                         {
                             continue;
                         }
-                        IDrawObject? drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
-                        drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        IDrawObject? drawObject4 = secondDrawObjects.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        drawObject4 ??= thirdDrawObjects.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
-                            IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(idrawObject_4, list_3);
+                            IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(idrawObject_4, otherDrawObjects);
                             if (previousNonLoopShape == null)
                             {
                                 continue;
@@ -1229,22 +1229,22 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         }
                         idrawObject_4.ShapeParam.Bevel = bevel;
                     }
-                    return list_3;
+                    return otherDrawObjects;
                 }
                 return null;
             }
             return null;
         }
 
-        private static List<IDrawObject>? Smethod13(IReadOnlyList<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
+        private static List<IDrawObject>? Smethod13(IReadOnlyList<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects, List<IDrawObject> thirdDrawObjects)
         {
-            List<IDrawObject> list_3 = list_1.CloneWithSameId();
-            ShapeHelper.ReverseShapes(ref list_3);
-            List<List<IDrawObject>>? list = Smethod14(list_3, Smethod15);
-            List<IDrawObject> list_4 = list_2.CloneWithSameId();
-            ShapeHelper.ReverseShapes(ref list_4);
-            List<List<IDrawObject>>? list2 = Smethod14(list_4, Smethod15);
-            List<IDrawObject> list_5 = list_0.CloneWithSameId();
+            List<IDrawObject> drawObjects = secondDrawObjects.CloneWithSameId();
+            ShapeHelper.ReverseShapes(ref drawObjects);
+            List<List<IDrawObject>>? list = Smethod14(drawObjects, Smethod15);
+            List<IDrawObject> otherDrawObjects = thirdDrawObjects.CloneWithSameId();
+            ShapeHelper.ReverseShapes(ref otherDrawObjects);
+            List<List<IDrawObject>>? fourthDrawObjects = Smethod14(otherDrawObjects, Smethod15);
+            List<IDrawObject> list_5 = firstDrawObjects.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_5);
             BevelVGroove bevelVGroove = new()
             {
@@ -1270,9 +1270,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 if (num < list3.Count)
                 {
                     List<IDrawObject> source = list3[num];
-                    IDrawObject? idrawObject_0 = source.FirstOrDefault();
-                    int num2 = idrawObject_0 == null ? -1 : list_5.IndexOf(idrawObject_0);
-                    if (idrawObject_0 == null || num2 < 0)
+                    IDrawObject? otherDrawObject = source.FirstOrDefault();
+                    int num2 = otherDrawObject == null ? -1 : list_5.IndexOf(otherDrawObject);
+                    if (otherDrawObject == null || num2 < 0)
                     {
                         break;
                     }
@@ -1280,7 +1280,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     for (int j = 0; j < (list ?? throw new UnreachableException("list has no value.")).Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
-                        if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_0.FamilyId))
+                        if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == otherDrawObject.FamilyId))
                         {
                             list4 = list5;
                             break;
@@ -1291,13 +1291,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         List<IDrawObject> list6 = [];
                         for (int num3 = 0; num3 < list4.Count; num3++)
                         {
-                            IDrawObject idrawObject_1 = list4[num3];
-                            if (idrawObject_1 != null)
+                            IDrawObject thirdDrawObject = list4[num3];
+                            if (thirdDrawObject != null)
                             {
-                                IDrawObject? drawObject2 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
-                                if (drawObject2 != null)
+                                IDrawObject? fourthDrawObject = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == thirdDrawObject.FamilyId);
+                                if (fourthDrawObject != null)
                                 {
-                                    list6.Add(drawObject2);
+                                    list6.Add(fourthDrawObject);
                                 }
                             }
                         }
@@ -1329,9 +1329,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             break;
                         }
                         List<IDrawObject>? list8 = null;
-                        for (int num6 = 0; num6 < (list2 ?? throw new UnreachableException("list2 has no value.")).Count; num6++)
+                        for (int num6 = 0; num6 < (fourthDrawObjects ?? throw new UnreachableException("list2 has no value.")).Count; num6++)
                         {
-                            List<IDrawObject> list9 = list2[num6];
+                            List<IDrawObject> list9 = fourthDrawObjects[num6];
                             if (list9 != null && list9.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_2.FamilyId))
                             {
                                 list8 = list9;
@@ -1358,7 +1358,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             {
                                 _ = list_5.Remove(item);
                             });
-                            _ = list2.Remove(list8);
+                            _ = fourthDrawObjects.Remove(list8);
                         }
                         num4++;
                         continue;
@@ -1369,8 +1369,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         {
                             continue;
                         }
-                        IDrawObject? drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
-                        drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        IDrawObject? drawObject4 = secondDrawObjects.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        drawObject4 ??= thirdDrawObjects.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
                             IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(idrawObject_4, list_5);
@@ -1398,38 +1398,38 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return null;
         }
 
-        private static List<List<IDrawObject>>? Smethod14(List<IDrawObject> list_0, Func<IDrawObject, bool> func_21)
+        private static List<List<IDrawObject>>? Smethod14(List<IDrawObject> drawObjects, Func<IDrawObject, bool> func_21)
         {
-            if (list_0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            if (list_0.Count == 1)
+            if (drawObjects.Count == 1)
             {
-                List<List<IDrawObject>> list = [[.. list_0]];
+                List<List<IDrawObject>> list = [[.. drawObjects]];
                 return list;
             }
             _ = new List<CloseShapeTool>();
-            List<List<IDrawObject>> list2 = [];
-            List<IDrawObject> list3 = [];
-            foreach (IDrawObject item in list_0)
+            List<List<IDrawObject>> otherDrawObjects = [];
+            List<IDrawObject> thirdDrawObjects = [];
+            foreach (IDrawObject item in drawObjects)
             {
                 if (func_21(item))
                 {
-                    list3.Add(item);
+                    thirdDrawObjects.Add(item);
                 }
-                else if (list3.Count > 0)
+                else if (thirdDrawObjects.Count > 0)
                 {
-                    list2.Add([.. list3]);
-                    list3.Clear();
+                    otherDrawObjects.Add([.. thirdDrawObjects]);
+                    thirdDrawObjects.Clear();
                 }
             }
-            if (list3.Count > 0)
+            if (thirdDrawObjects.Count > 0)
             {
-                list2.Add([.. list3]);
-                list3.Clear();
+                otherDrawObjects.Add([.. thirdDrawObjects]);
+                thirdDrawObjects.Clear();
             }
-            return list2;
+            return otherDrawObjects;
         }
 
         private static bool Smethod15(IDrawObject drawObject)
@@ -1486,14 +1486,14 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return closeShapes;
         }
 
-        public static List<CloseShapeTool>? GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? list0, CloseShapeTool? closeShape, CommonEnums.ERotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<CloseShapeTool>? GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? drawObjects, CloseShapeTool? closeShape, CommonEnums.ERotationDirection eRotationDirection0, bool bool2, bool bool3)
         {
-            if (list0 == null)
+            if (drawObjects == null)
             {
                 return null;
             }
-            bool flag = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            bool flag = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
+            bool flag2 = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
             if (!flag && !flag2)
             {
                 return null;
@@ -1504,73 +1504,73 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 bool_4 = false;
             }
-            if (!flag3 && list0.Count > 1 && bool3)
+            if (!flag3 && drawObjects.Count > 1 && bool3)
             {
                 bool_4 = false;
             }
             List<IDrawObject>? list = null;
-            List<IDrawObject>? list2 = null;
-            List<IDrawObject>? list3 = null;
-            List<IDrawObject>? list4 = null;
+            List<IDrawObject>? otherDrawObjects = null;
+            List<IDrawObject>? thirdDrawObjects = null;
+            List<IDrawObject>? fourthDrawObjects = null;
             if (flag)
             {
                 ArgumentNullException.ThrowIfNull(closeShape);
-                list = Smethod22(list0, closeShape, BevelCuttingType.Top, bool_2: true);
+                list = Smethod22(drawObjects, closeShape, BevelCuttingType.Top, bool_2: true);
                 if (list == null)
                 {
                     return null;
                 }
-                list3 = Smethod18(BevelCuttingType.Top, list, eRotationDirection0, bool2, bool_4);
-                if (list3 == null)
+                thirdDrawObjects = Smethod18(BevelCuttingType.Top, list, eRotationDirection0, bool2, bool_4);
+                if (thirdDrawObjects == null)
                 {
                     return null;
                 }
                 if (!flag3)
                 {
-                    List<CloseShapeTool> list5 = Smethod24(list3, list0);
-                    list5?.ForEach(closeShapeTool =>
+                    List<CloseShapeTool> closeShapes = Smethod24(thirdDrawObjects, drawObjects);
+                    closeShapes?.ForEach(closeShapeTool =>
                     {
                         closeShapeTool.IsOuterShape = !bool2;
                     });
-                    return list5;
+                    return closeShapes;
                 }
             }
             if (flag2)
             {
                 ArgumentNullException.ThrowIfNull(closeShape);
-                list2 = Smethod22(list0, closeShape, BevelCuttingType.Bottom, bool_2: true);
-                if (list2 == null)
+                otherDrawObjects = Smethod22(drawObjects, closeShape, BevelCuttingType.Bottom, bool_2: true);
+                if (otherDrawObjects == null)
                 {
                     return null;
                 }
-                list4 = Smethod18(BevelCuttingType.Bottom, list2, eRotationDirection0, bool2, bool_4);
-                if (list4 == null)
+                fourthDrawObjects = Smethod18(BevelCuttingType.Bottom, otherDrawObjects, eRotationDirection0, bool2, bool_4);
+                if (fourthDrawObjects == null)
                 {
                     return null;
                 }
                 if (!flag3)
                 {
-                    List<CloseShapeTool> list6 = Smethod24(list4, list0);
-                    list6?.ForEach(closeShapeTool =>
+                    List<CloseShapeTool> otherCloseShapes = Smethod24(fourthDrawObjects, drawObjects);
+                    otherCloseShapes?.ForEach(closeShapeTool =>
                     {
                         closeShapeTool.IsOuterShape = !bool2;
                     });
-                    return list6;
+                    return otherCloseShapes;
                 }
             }
-            if (list3 != null && list4 != null)
+            if (thirdDrawObjects != null && fourthDrawObjects != null)
             {
-                List<IDrawObject>? list7 = Smethod12(list0, list3, list4);
-                if (list7 == null)
+                List<IDrawObject>? firstDrawObjects = Smethod12(drawObjects, thirdDrawObjects, fourthDrawObjects);
+                if (firstDrawObjects == null)
                 {
                     return null;
                 }
-                List<CloseShapeTool> list8 = Smethod24(list7, list0);
-                list8?.ForEach(closeShapeTool =>
+                List<CloseShapeTool> thirdCloseShapes = Smethod24(firstDrawObjects, drawObjects);
+                thirdCloseShapes?.ForEach(closeShapeTool =>
                 {
                     closeShapeTool.IsOuterShape = !bool2;
                 });
-                return list8;
+                return thirdCloseShapes;
             }
             return null;
         }
@@ -1580,22 +1580,22 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return Smethod9(bevelCuttingType, drawObjects, eRotationDirection, !bool_2, bool_3);
         }
 
-        private static List<IDrawObject>? Smethod19(List<IDrawObject> list_0, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, bool bool_2 = false)
+        private static List<IDrawObject>? Smethod19(List<IDrawObject> drawObjects, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, bool bool_2 = false)
         {
-            if (list_0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            List<IDrawObject> list_1 = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> otherDrawObjects = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(otherDrawObjects, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
             if (bool_2)
             {
-                int num = list_1.FindIndex(drawObject3 => drawObject3.FamilyId == list_0.First().FamilyId);
+                int num = otherDrawObjects.FindIndex(drawObject3 => drawObject3.FamilyId == drawObjects.First().FamilyId);
                 if (num >= 0)
                 {
-                    List<IDrawObject> list = [.. list_1.Skip(num)];
-                    list.AddRange(list_1.Take(num));
-                    list_1 = list;
+                    List<IDrawObject> list = [.. otherDrawObjects.Skip(num)];
+                    list.AddRange(otherDrawObjects.Take(num));
+                    otherDrawObjects = list;
                 }
             }
             BevelVGroove bevelVGroove = new()
@@ -1603,7 +1603,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 IsTemp = true
             };
             BevelVGroove currentBevel = bevelVGroove;
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in otherDrawObjects)
             {
                 if (item.ShapeParam.Bevel == null)
                 {
@@ -1626,91 +1626,91 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         break;
                 }
             }
-            List<List<IDrawObject>> loops = LoopHelper.GetLoops(list_0);
+            List<List<IDrawObject>> loops = LoopHelper.GetLoops(drawObjects);
             if (!loops.IsNullOrEmpty())
             {
-                _ = list_0.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
+                _ = drawObjects.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
             }
-            List<List<IDrawObject>> loops2 = LoopHelper.GetLoops(list_1);
+            List<List<IDrawObject>> loops2 = LoopHelper.GetLoops(otherDrawObjects);
             if (!loops2.IsNullOrEmpty())
             {
-                _ = list_1.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
+                _ = otherDrawObjects.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
             }
-            for (int num2 = 0; num2 < list_1.Count; num2++)
+            for (int num2 = 0; num2 < otherDrawObjects.Count; num2++)
             {
-                IDrawObject gparam_ = list_1[num2];
-                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(gparam_, list_0, Smethod21);
+                IDrawObject gparam_ = otherDrawObjects[num2];
+                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(gparam_, drawObjects, Smethod21);
                 if (tuple != null)
                 {
-                    list_1[num2] = tuple.Item2;
-                    list_0.RemoveAt(tuple.Item1);
+                    otherDrawObjects[num2] = tuple.Item2;
+                    drawObjects.RemoveAt(tuple.Item1);
                 }
             }
-            for (int num3 = 0; num3 < list_1.Count; num3++)
+            for (int num3 = 0; num3 < otherDrawObjects.Count; num3++)
             {
-                IDrawObject drawObject = list_1[num3];
+                IDrawObject drawObject = otherDrawObjects[num3];
                 if (drawObject != null && drawObject.ShapeParam.Bevel != null && drawObject.ShapeParam.Bevel.IsTemp && drawObject.ShapeParam.IsGeneratedObject())
                 {
-                    list_1.RemoveAt(num3);
+                    otherDrawObjects.RemoveAt(num3);
                     num3--;
                 }
             }
-            IEnumerable<IDrawObject> enumerable = list_0.Where(drawObject3 => drawObject3.ShapeParam.IsGeneratedObject());
+            IEnumerable<IDrawObject> enumerable = drawObjects.Where(drawObject3 => drawObject3.ShapeParam.IsGeneratedObject());
             if (!enumerable.IsNullOrEmpty())
             {
-                foreach (IDrawObject item2 in enumerable)
+                foreach (IDrawObject otherDrawObject in enumerable)
                 {
-                    if (item2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
+                    if (otherDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                     {
                         continue;
                     }
-                    List<int> list2 = ShapeHelper.GetConnectedShapeIndices(item2, list_1);
-                    if (list2.IsNullOrEmpty())
+                    List<int> connectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(otherDrawObject, otherDrawObjects);
+                    if (connectedShapeIndices.IsNullOrEmpty())
                     {
                         continue;
                     }
-                    int num4 = list2.First();
-                    IDrawObject firstDrawObject = list_1[num4];
+                    int num4 = connectedShapeIndices.First();
+                    IDrawObject firstDrawObject = otherDrawObjects[num4];
                     if (firstDrawObject != null)
                     {
                         int num5 = -1;
-                        num5 = (!ShapeHelper.IsObjectsConnected(firstDrawObject, item2, bool0: true)) ? ShapeHelper.GetNextIndex(num4, list_1.Count) : num4;
+                        num5 = (!ShapeHelper.IsObjectsConnected(firstDrawObject, otherDrawObject, bool0: true)) ? ShapeHelper.GetNextIndex(num4, otherDrawObjects.Count) : num4;
                         if (num5 >= 0)
                         {
-                            list_1.Insert(num5, item2);
+                            otherDrawObjects.Insert(num5, otherDrawObject);
                         }
                     }
                 }
             }
             if (!loops.IsNullOrEmpty())
             {
-                foreach (List<IDrawObject> item3 in loops)
+                foreach (List<IDrawObject> thirdDrawObjects in loops)
                 {
-                    IDrawObject idrawObject_ = item3.First();
-                    IDrawObject idrawObject_2 = item3.Last();
-                    List<int> list3 = ShapeHelper.GetConnectedShapeIndices(idrawObject_, list_1);
-                    if (list3.IsNullOrEmpty())
+                    IDrawObject idrawObject_ = thirdDrawObjects.First();
+                    IDrawObject thirdDrawObject = thirdDrawObjects.Last();
+                    List<int> otherConnectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(idrawObject_, otherDrawObjects);
+                    if (otherConnectedShapeIndices.IsNullOrEmpty())
                     {
-                        list3 = ShapeHelper.GetConnectedShapeIndices(idrawObject_2, list_1);
-                        if (!list3.IsNullOrEmpty())
+                        otherConnectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(thirdDrawObject, otherDrawObjects);
+                        if (!otherConnectedShapeIndices.IsNullOrEmpty())
                         {
-                            list_1.InsertRange(list3.First(), item3);
+                            otherDrawObjects.InsertRange(otherConnectedShapeIndices.First(), thirdDrawObjects);
                         }
                         continue;
                     }
-                    int num6 = list3.First();
+                    int num6 = otherConnectedShapeIndices.First();
                     if (num6 == 0)
                     {
-                        num6 = list_1.Count - 1;
+                        num6 = otherDrawObjects.Count - 1;
                     }
-                    int nextIndex = ShapeHelper.GetNextIndex(num6, list_1.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(num6, otherDrawObjects.Count);
                     if (nextIndex >= 0)
                     {
-                        list_1.InsertRange(nextIndex, item3);
+                        otherDrawObjects.InsertRange(nextIndex, thirdDrawObjects);
                     }
                 }
             }
-            return list_1;
+            return otherDrawObjects;
         }
 
         private static bool Smethod21(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
@@ -1718,92 +1718,92 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return firstDrawObject.Id == secondDrawObject.Id || firstDrawObject.FamilyId == secondDrawObject.FamilyId;
         }
 
-        private static List<IDrawObject>? Smethod22(List<IDrawObject> list_0, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, bool bool_2 = false)
+        private static List<IDrawObject>? Smethod22(List<IDrawObject> drawObjects, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, bool bool_2 = false)
         {
-            if (list_0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            List<IDrawObject> list_1 = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+            List<IDrawObject> otherDrawObjects = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(otherDrawObjects, (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
             if (bool_2)
             {
-                IDrawObject? idrawObject_0 = null;
+                IDrawObject? otherDrawObject = null;
                 List<IDrawObject> list = [];
-                for (int i = 0; i < list_0.Count; i++)
+                for (int i = 0; i < drawObjects.Count; i++)
                 {
-                    IDrawObject idrawObject_1 = list_0[i];
-                    if (idrawObject_1 == null)
+                    IDrawObject thirdDrawObject = drawObjects[i];
+                    if (thirdDrawObject == null)
                     {
                         continue;
                     }
-                    int num = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == idrawObject_1.FamilyId);
+                    int num = otherDrawObjects.FindIndex(drawObject2 => drawObject2.FamilyId == thirdDrawObject.FamilyId);
                     if (num < 0)
                     {
-                        (list ?? throw new UnreachableException("list has no value.")).Add(ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1));
+                        (list ?? throw new UnreachableException("list has no value.")).Add(ShapeHelper.CloneDrawingObjectWithSameId(thirdDrawObject));
                         continue;
                     }
-                    idrawObject_0 = idrawObject_1;
+                    otherDrawObject = thirdDrawObject;
                     if (list != null && list.Count > 0)
                     {
-                        list_1.InsertRange(num, list);
+                        otherDrawObjects.InsertRange(num, list);
                         list.Clear();
                     }
                 }
-                if (idrawObject_0 == null)
+                if (otherDrawObject == null)
                 {
                     if (list != null && list.Count > 0)
                     {
-                        list_1.InsertRange(0, list);
+                        otherDrawObjects.InsertRange(0, list);
                         list.Clear();
                     }
                 }
                 else if (list != null && list.Count > 0)
                 {
-                    int num2 = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId);
+                    int num2 = otherDrawObjects.FindIndex(drawObject2 => drawObject2.FamilyId == otherDrawObject.FamilyId);
                     if (num2 != -1)
                     {
-                        int nextIndex = ShapeHelper.GetNextIndex(num2, list_1.Count);
+                        int nextIndex = ShapeHelper.GetNextIndex(num2, otherDrawObjects.Count);
                         if (nextIndex != -1)
                         {
-                            list_1.InsertRange(nextIndex, list);
+                            otherDrawObjects.InsertRange(nextIndex, list);
                             list.Clear();
                         }
                     }
                 }
-                if (idrawObject_0 != null && list != null && list.Count > 0)
+                if (otherDrawObject != null && list != null && list.Count > 0)
                 {
-                    int num3 = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId);
+                    int num3 = otherDrawObjects.FindIndex(drawObject2 => drawObject2.FamilyId == otherDrawObject.FamilyId);
                     if (num3 != -1)
                     {
-                        int nextIndex2 = ShapeHelper.GetNextIndex(num3, list_1.Count);
+                        int nextIndex2 = ShapeHelper.GetNextIndex(num3, otherDrawObjects.Count);
                         if (nextIndex2 != -1)
                         {
-                            list_1.InsertRange(nextIndex2, list);
+                            otherDrawObjects.InsertRange(nextIndex2, list);
                             list.Clear();
                         }
                     }
                 }
-                int num4 = list_1.FindIndex(drawObject2 => drawObject2.FamilyId == list_0.First().FamilyId);
+                int num4 = otherDrawObjects.FindIndex(drawObject2 => drawObject2.FamilyId == drawObjects.First().FamilyId);
                 if (num4 != -1)
                 {
-                    List<IDrawObject> list2 = [.. list_1.Skip(num4)];
-                    list2.AddRange(list_1.Take(num4));
-                    list_1 = list2;
+                    List<IDrawObject> thirdDrawObjects = [.. otherDrawObjects.Skip(num4)];
+                    thirdDrawObjects.AddRange(otherDrawObjects.Take(num4));
+                    otherDrawObjects = thirdDrawObjects;
                 }
             }
-            bool flag = LoopHelper.HasLoops(list_1);
-            List<List<IDrawObject>>? list3 = null;
+            bool flag = LoopHelper.HasLoops(otherDrawObjects);
+            List<List<IDrawObject>>? loops = null;
             if (flag)
             {
-                list3 = LoopHelper.GetLoops(list_1);
+                loops = LoopHelper.GetLoops(otherDrawObjects);
             }
             BevelVGroove bevelVGroove = new()
             {
                 IsTemp = true
             };
             BevelVGroove currentBevel = bevelVGroove;
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in otherDrawObjects)
             {
                 if (item.ShapeParam.Bevel == null)
                 {
@@ -1826,122 +1826,122 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         break;
                 }
             }
-            using (List<IDrawObject>.Enumerator enumerator = list_1.ToList().GetEnumerator())
+            using (List<IDrawObject>.Enumerator enumerator = otherDrawObjects.ToList().GetEnumerator())
             {
                 while (enumerator.MoveNext())
                 {
                     Func<IDrawObject, bool>? func = null;
-                    IDrawObject idrawObject_2 = enumerator.Current;
-                    List<IDrawObject> source = list_0;
-                    func = drawObject2 => drawObject2.Id == idrawObject_2.Id || drawObject2.FamilyId == idrawObject_2.FamilyId;
+                    IDrawObject fourthDrawObject = enumerator.Current;
+                    List<IDrawObject> source = drawObjects;
+                    func = drawObject2 => drawObject2.Id == fourthDrawObject.Id || drawObject2.FamilyId == fourthDrawObject.FamilyId;
                     IDrawObject? drawObject = source.FirstOrDefault(func);
                     if (drawObject == null)
                     {
                         continue;
                     }
-                    List<List<IDrawObject>>? list4 = null;
+                    List<List<IDrawObject>>? connectedLoops = null;
                     if (flag)
                     {
-                        list4 = LoopHelper.GetConnectedLoops(list3, idrawObject_2);
+                        connectedLoops = LoopHelper.GetConnectedLoops(loops, fourthDrawObject);
                     }
-                    int num5 = list_1.IndexOf(idrawObject_2);
-                    if (num5 != -1)
+                    int fourthDrawObjectIndex = otherDrawObjects.IndexOf(fourthDrawObject);
+                    if (fourthDrawObjectIndex != -1)
                     {
-                        list_1[num5] = drawObject;
+                        otherDrawObjects[fourthDrawObjectIndex] = drawObject;
                     }
-                    if (list4 == null)
+                    if (connectedLoops == null)
                     {
                         continue;
                     }
-                    foreach (List<IDrawObject> item2 in list4)
+                    foreach (List<IDrawObject> fourthDrawObjects in connectedLoops)
                     {
-                        item2.ForEach(item =>
+                        fourthDrawObjects.ForEach(item =>
                         {
-                            _ = list_1.Remove(item);
+                            _ = otherDrawObjects.Remove(item);
                         });
-                        _ = (list3 ?? throw new UnreachableException("list3 has no value.")).Remove(item2);
+                        _ = (loops ?? throw new UnreachableException("list3 has no value.")).Remove(fourthDrawObjects);
                     }
                 }
             }
-            return list_1;
+            return otherDrawObjects;
         }
 
-        private static List<CloseShapeTool> Smethod23(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> Smethod23(List<IDrawObject> drawObjects)
         {
-            if (list_0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return [];
             }
-            if (list_0.Count == 1)
+            if (drawObjects.Count == 1)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0])
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. drawObjects])
                     ?? throw new InvalidOperationException("A non-empty cutting shape list must produce a close shape.");
                 List<CloseShapeTool> list = [item];
                 return list;
             }
-            ShapeHelper.ConvertArcToCurve(list_0, bool0: true);
-            ShapeHelper.ArrangeShapesInStartEndFormat(ref list_0);
+            ShapeHelper.ConvertArcToCurve(drawObjects, bool0: true);
+            ShapeHelper.ArrangeShapesInStartEndFormat(ref drawObjects);
             List<CloseShapeTool> closeShapes = [];
-            List<List<IDrawObject>> list3 = [];
-            List<IDrawObject> list4 = [];
-            foreach (IDrawObject item3 in list_0)
+            List<List<IDrawObject>> otherDrawObjects = [];
+            List<IDrawObject> thirdDrawObjects = [];
+            foreach (IDrawObject drawObject in drawObjects)
             {
-                if (item3.ShapeParam.Bevel != null && !item3.ShapeParam.Bevel.IsTemp)
+                if (drawObject.ShapeParam.Bevel != null && !drawObject.ShapeParam.Bevel.IsTemp)
                 {
-                    list4.Add(item3);
+                    thirdDrawObjects.Add(drawObject);
                 }
-                else if (list4.Count > 0)
+                else if (thirdDrawObjects.Count > 0)
                 {
-                    list3.Add([.. list4]);
-                    list4.Clear();
+                    otherDrawObjects.Add([.. thirdDrawObjects]);
+                    thirdDrawObjects.Clear();
                 }
             }
-            if (list4.Count > 0)
+            if (thirdDrawObjects.Count > 0)
             {
-                list3.Add([.. list4]);
-                list4.Clear();
+                otherDrawObjects.Add([.. thirdDrawObjects]);
+                thirdDrawObjects.Clear();
             }
-            for (int i = 0; i < list3.Count; i++)
+            for (int i = 0; i < otherDrawObjects.Count; i++)
             {
-                List<IDrawObject> list_1 = list3[i];
-                for (int j = 0; j < list_1.Count; j++)
+                List<IDrawObject> fourthDrawObjects = otherDrawObjects[i];
+                for (int j = 0; j < fourthDrawObjects.Count; j++)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(j, list_1.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(j, fourthDrawObjects.Count);
                     if (nextIndex == 0)
                     {
                         break;
                     }
-                    IDrawObject idrawObject_ = list_1[j];
-                    IDrawObject secondDrawObject = list_1[nextIndex];
+                    IDrawObject idrawObject_ = fourthDrawObjects[j];
+                    IDrawObject secondDrawObject = fourthDrawObjects[nextIndex];
                     if (!ShapeHelper.IsObjectsConnected(idrawObject_, secondDrawObject, bool0: false, bool1: true))
                     {
-                        List<IDrawObject> list5 = [.. list_1.Skip(nextIndex)];
+                        List<IDrawObject> list5 = [.. fourthDrawObjects.Skip(nextIndex)];
                         list5.ForEach(item3 =>
                         {
-                            _ = list_1.Remove(item3);
+                            _ = fourthDrawObjects.Remove(item3);
                         });
-                        int num = list3.IndexOf(list_1);
+                        int num = otherDrawObjects.IndexOf(fourthDrawObjects);
                         int num2 = num + 1;
-                        if (num2 >= list3.Count)
+                        if (num2 >= otherDrawObjects.Count)
                         {
-                            list3.Add(list5);
+                            otherDrawObjects.Add(list5);
                         }
                         else
                         {
-                            list3.Insert(num2, list5);
+                            otherDrawObjects.Insert(num2, list5);
                         }
                         break;
                     }
                 }
             }
-            for (int num3 = 0; num3 < list3.Count; num3++)
+            for (int num3 = 0; num3 < otherDrawObjects.Count; num3++)
             {
-                List<IDrawObject> list6 = list3[num3];
+                List<IDrawObject> list6 = otherDrawObjects[num3];
                 UnitPoint startPoint = ShapeHelper.GetStartPoint(list6.First());
                 UnitPoint endPoint = ShapeHelper.GetEndPoint(list6.Last());
-                for (int num4 = num3 + 1; num4 < list3.Count; num4++)
+                for (int num4 = num3 + 1; num4 < otherDrawObjects.Count; num4++)
                 {
-                    List<IDrawObject> list7 = list3[num4];
+                    List<IDrawObject> list7 = otherDrawObjects[num4];
                     UnitPoint startPoint2 = ShapeHelper.GetStartPoint(list7.First());
                     UnitPoint endPoint2 = ShapeHelper.GetEndPoint(list7.Last());
                     if (!endPoint.IsConnected(startPoint2, CommonConstants.MeetTolerance))
@@ -1949,19 +1949,19 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         if (startPoint.IsConnected(endPoint2, CommonConstants.MeetTolerance))
                         {
                             list6.InsertRange(0, list7);
-                            list3.RemoveAt(num4);
+                            otherDrawObjects.RemoveAt(num4);
                             num3--;
                             break;
                         }
                         continue;
                     }
                     list6.AddRange(list7);
-                    list3.RemoveAt(num4);
+                    otherDrawObjects.RemoveAt(num4);
                     num3--;
                     break;
                 }
             }
-            foreach (List<IDrawObject> item4 in list3)
+            foreach (List<IDrawObject> item4 in otherDrawObjects)
             {
                 CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. item4])
                     ?? throw new InvalidOperationException("A connected cutting shape group must not be empty.");
@@ -1970,78 +1970,78 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return closeShapes;
         }
 
-        private static List<CloseShapeTool> Smethod24(List<IDrawObject> list_0, List<IDrawObject> list_1)
+        private static List<CloseShapeTool> Smethod24(List<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects)
         {
-            if (list_0.IsNullOrEmpty())
+            if (firstDrawObjects.IsNullOrEmpty())
             {
                 return [];
             }
-            if (list_0.Count == 1)
+            if (firstDrawObjects.Count == 1)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0])
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. firstDrawObjects])
                     ?? throw new InvalidOperationException("A non-empty cutting shape list must produce a close shape.");
                 List<CloseShapeTool> list = [item];
                 return list;
             }
             List<CloseShapeTool> closeShapes = [];
-            List<List<IDrawObject>> list3 = [];
-            List<IDrawObject> list4 = [];
-            foreach (IDrawObject idrawObject_0 in list_0)
+            List<List<IDrawObject>> drawObjects = [];
+            List<IDrawObject> otherDrawObjects = [];
+            foreach (IDrawObject otherDrawObject in firstDrawObjects)
             {
                 bool flag;
-                if (!(flag = !(idrawObject_0.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).IsTemp) && idrawObject_0.ShapeParam.Bevel.IsTemp && list_1.Exists(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId))
+                if (!(flag = !(otherDrawObject.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).IsTemp) && otherDrawObject.ShapeParam.Bevel.IsTemp && secondDrawObjects.Exists(drawObject => drawObject.FamilyId == otherDrawObject.FamilyId))
                 {
                     flag = true;
                 }
                 if (flag)
                 {
-                    list4.Add(idrawObject_0);
+                    otherDrawObjects.Add(otherDrawObject);
                 }
-                else if (list4.Count > 0)
+                else if (otherDrawObjects.Count > 0)
                 {
-                    list3.Add([.. list4]);
-                    list4.Clear();
+                    drawObjects.Add([.. otherDrawObjects]);
+                    otherDrawObjects.Clear();
                 }
             }
-            if (list4.Count > 0)
+            if (otherDrawObjects.Count > 0)
             {
-                list3.Add([.. list4]);
-                list4.Clear();
+                drawObjects.Add([.. otherDrawObjects]);
+                otherDrawObjects.Clear();
             }
-            for (int num = 0; num < list3.Count; num++)
+            for (int num = 0; num < drawObjects.Count; num++)
             {
-                List<IDrawObject> list_2 = list3[num];
-                for (int index = 0; index < list_2.Count; index++)
+                List<IDrawObject> thirdDrawObjects = drawObjects[num];
+                for (int index = 0; index < thirdDrawObjects.Count; index++)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(index, list_2.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(index, thirdDrawObjects.Count);
                     if (nextIndex == 0)
                     {
                         break;
                     }
-                    IDrawObject firstDrawObject = list_2[index];
-                    IDrawObject secondDrawObject = list_2[nextIndex];
+                    IDrawObject firstDrawObject = thirdDrawObjects[index];
+                    IDrawObject secondDrawObject = thirdDrawObjects[nextIndex];
                     if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: false, bool1: true))
                     {
-                        List<IDrawObject> list5 = [.. list_2.Skip(nextIndex)];
-                        list5.ForEach(item3 =>
+                        List<IDrawObject> fourthDrawObjects = [.. thirdDrawObjects.Skip(nextIndex)];
+                        fourthDrawObjects.ForEach(item3 =>
                         {
-                            _ = list_2.Remove(item3);
+                            _ = thirdDrawObjects.Remove(item3);
                         });
-                        int num3 = list3.IndexOf(list_2);
-                        int num4 = num3 + 1;
-                        if (num4 >= list3.Count)
+                        int thirdDrawObjectsIndex = drawObjects.IndexOf(thirdDrawObjects);
+                        int num4 = thirdDrawObjectsIndex + 1;
+                        if (num4 >= drawObjects.Count)
                         {
-                            list3.Add(list5);
+                            drawObjects.Add(fourthDrawObjects);
                         }
                         else
                         {
-                            list3.Insert(num4, list5);
+                            drawObjects.Insert(num4, fourthDrawObjects);
                         }
                         break;
                     }
                 }
             }
-            foreach (List<IDrawObject> item3 in list3)
+            foreach (List<IDrawObject> item3 in drawObjects)
             {
                 CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. item3])
                     ?? throw new InvalidOperationException("A connected cutting shape group must not be empty.");
@@ -2050,40 +2050,40 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return closeShapes;
         }
 
-        private static List<IDrawObject> Smethod25(bool isOuterShape, List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod25(bool isOuterShape, List<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
-            if (list_0.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc))
+            if (drawObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc))
             {
-                for (int num = 0; num < list_0.Count; num++)
+                for (int num = 0; num < drawObjects.Count; num++)
                 {
-                    IDrawObject drawObject = list_0[num];
+                    IDrawObject drawObject = drawObjects[num];
                     if (drawObject.ObjectType != CommonEnums.EShape.Circle)
                     {
                         list.Add(drawObject);
                         continue;
                     }
-                    IReadOnlyList<IDrawObject>? list2 = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, isOuterShape, 2);
-                    if (list2 != null && list2.Count == 2)
+                    IReadOnlyList<IDrawObject>? otherDrawObjects = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, isOuterShape, 2);
+                    if (otherDrawObjects != null && otherDrawObjects.Count == 2)
                     {
-                        list.AddRange(list2);
+                        list.AddRange(otherDrawObjects);
                     }
                 }
             }
             else
             {
-                for (int index = 0; index < list_0.Count; index++)
+                for (int index = 0; index < drawObjects.Count; index++)
                 {
-                    IDrawObject drawObject2 = list_0[index];
-                    if (drawObject2.ObjectType != CommonEnums.EShape.Circle)
+                    IDrawObject otherDrawObject = drawObjects[index];
+                    if (otherDrawObject.ObjectType != CommonEnums.EShape.Circle)
                     {
-                        list.Add(drawObject2);
+                        list.Add(otherDrawObject);
                         continue;
                     }
-                    List<IDrawObject>? list3 = CircleHelper.ConvertCircleToCurves(drawObject2 as CircleTool, isOuterShape, 2);
-                    if (list3 != null && list3.Count == 2)
+                    List<IDrawObject>? thirdDrawObjects = CircleHelper.ConvertCircleToCurves(otherDrawObject as CircleTool, isOuterShape, 2);
+                    if (thirdDrawObjects != null && thirdDrawObjects.Count == 2)
                     {
-                        list.AddRange(list3);
+                        list.AddRange(thirdDrawObjects);
                     }
                 }
             }

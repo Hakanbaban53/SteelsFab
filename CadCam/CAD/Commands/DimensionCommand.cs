@@ -164,10 +164,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommonEnums.DimensionType.Vertical:
                         case CommonEnums.DimensionType.Align:
                             {
-                                IDrawObject? drawObject3 = FindPickedObject(unitPoint);
-                                if (drawObject3 != null)
+                                IDrawObject? pickedObject = FindPickedObject(unitPoint);
+                                if (pickedObject != null)
                                 {
-                                    firstObjectId = drawObject3.Id;
+                                    firstObjectId = pickedObject.Id;
                                 }
                                 if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                                 {
@@ -179,16 +179,16 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                         case CommonEnums.DimensionType.Angular:
                             {
-                                IDrawObject? drawObject2 = FindPickedObject(unitPoint);
-                                if (drawObject2 != null)
+                                IDrawObject? otherPickedObject = FindPickedObject(unitPoint);
+                                if (otherPickedObject != null)
                                 {
-                                    firstObjectId = drawObject2.Id;
+                                    firstObjectId = otherPickedObject.Id;
                                     double hitWidth = CurrentCanvas.MCoOrdinateSystem.GetHitWidth();
-                                    drawObject2 = AngularDimensionHelper.GetLineObjectFromIdrawObject(drawObject2, unitPoint, hitWidth);
-                                    if (drawObject2 != null)
+                                    otherPickedObject = AngularDimensionHelper.GetLineObjectFromIdrawObject(otherPickedObject, unitPoint, hitWidth);
+                                    if (otherPickedObject != null)
                                     {
-                                        drawObject2 = ShapeHelper.CloneDrawingObjectWithSameId(drawObject2);
-                                        CommandParam.Object1 = drawObject2;
+                                        otherPickedObject = ShapeHelper.CloneDrawingObjectWithSameId(otherPickedObject);
+                                        CommandParam.Object1 = otherPickedObject;
                                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                                     }
                                 }
@@ -225,10 +225,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommonEnums.DimensionType.Vertical:
                         case CommonEnums.DimensionType.Align:
                             {
-                                IDrawObject? drawObject5 = FindPickedObject(unitPoint);
-                                if (drawObject5 != null)
+                                IDrawObject? thirdPickedObject = FindPickedObject(unitPoint);
+                                if (thirdPickedObject != null)
                                 {
-                                    secondObjectId = drawObject5.Id;
+                                    secondObjectId = thirdPickedObject.Id;
                                 }
                                 if (CurrentCanvas.SnapPoint != null)
                                 {
@@ -240,15 +240,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                         case CommonEnums.DimensionType.Angular:
                             {
-                                IDrawObject? drawObject4 = FindPickedObject(unitPoint);
-                                if (drawObject4 != null)
+                                IDrawObject? fourthPickedObject = FindPickedObject(unitPoint);
+                                if (fourthPickedObject != null)
                                 {
-                                    secondObjectId = drawObject4.Id;
-                                    drawObject4 = AngularDimensionHelper.GetLineObjectFromIdrawObject(drawObject4, unitPoint, CurrentCanvas.MCoOrdinateSystem.GetHitWidth());
-                                    if (drawObject4 != null)
+                                    secondObjectId = fourthPickedObject.Id;
+                                    fourthPickedObject = AngularDimensionHelper.GetLineObjectFromIdrawObject(fourthPickedObject, unitPoint, CurrentCanvas.MCoOrdinateSystem.GetHitWidth());
+                                    if (fourthPickedObject != null)
                                     {
-                                        drawObject4 = ShapeHelper.CloneDrawingObjectWithSameId(drawObject4);
-                                        CommandParam.Object2 = drawObject4;
+                                        fourthPickedObject = ShapeHelper.CloneDrawingObjectWithSameId(fourthPickedObject);
+                                        CommandParam.Object2 = fourthPickedObject;
                                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                                     }
                                 }
@@ -342,18 +342,18 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.DimensionType.Vertical:
                 case CommonEnums.DimensionType.Align:
                     {
-                        IDrawObject? drawObject3 = CreateBetweenPoints(unitPoint);
-                        if (drawObject3 == null)
+                        IDrawObject? newDrawingObject = CreateBetweenPoints(unitPoint);
+                        if (newDrawingObject == null)
                         {
                             return;
                         }
-                        CurrentCanvas.NewDrawingObject = drawObject3;
+                        CurrentCanvas.NewDrawingObject = newDrawingObject;
                         break;
                     }
                 case CommonEnums.DimensionType.Angular:
                     {
-                        IDrawObject? drawObject2 = CreateFromObjects(unitPoint);
-                        if (drawObject2 == null)
+                        IDrawObject? otherNewDrawingObject = CreateFromObjects(unitPoint);
+                        if (otherNewDrawingObject == null)
                         {
                             _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
                             CurrentCanvas.SetCommand(new DimensionCommand(CommandEnums.CommandType.DimensionAngular));
@@ -361,7 +361,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                             SetCurrentCommandStatusInitially();
                             return;
                         }
-                        CurrentCanvas.NewDrawingObject = drawObject2;
+                        CurrentCanvas.NewDrawingObject = otherNewDrawingObject;
                         break;
                     }
                 case CommonEnums.DimensionType.Diameter:

@@ -4,14 +4,14 @@ namespace SteelsFab.CadCam.CAM.Connections
 {
     internal class ConnectingLineDetails
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         public required LineTool Line { get; set; }
 
         public UnitPoint MidPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
     }
 }

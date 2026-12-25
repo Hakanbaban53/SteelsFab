@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     internal partial class DrawingProperties : UserControl
     {
 
-        private UcPropertyGridControlBase? ucPropertyGridControlBase_0;
+        private UcPropertyGridControlBase? ucPropertyGridControlBase;
 
         private readonly IEnumerable<IDrawObject>? selectedIDrawObjects;
 
@@ -164,9 +164,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     Method7(keyValuePair_);
                 }
             }
-            if (ucPropertyGridControlBase_0 != null)
+            if (ucPropertyGridControlBase != null)
             {
-                UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(ucPropertyGridControlBase_0.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
+                UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(ucPropertyGridControlBase.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
                 Method7(keyValuePair_);
             }
         }
@@ -225,7 +225,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public bool IsValid()
         {
-            if (ucPropertyGridControlBase_0 is UcTextToolsInputShapeDialog text && !text.ValidateInput())
+            if (ucPropertyGridControlBase is UcTextToolsInputShapeDialog text && !text.ValidateInput())
             {
                 return false;
             }
@@ -378,7 +378,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             List<IShapeParameter> list = [.. keyValuePair_0.Value.ObjectList.Select(dObj => dObj.ShapeParam)];
             DetachDimensionControls();
-            ucPropertyGridControlBase_0 = null;
+            ucPropertyGridControlBase = null;
             CurrentControl = null;
             try
             {
@@ -390,11 +390,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 if (value.ShapeType.Equals(CommonEnums.EShape.Text.ToString(), StringComparison.Ordinal))
                 {
                     List<TextParameter> selectedObjectShapeParamList = [.. list.Cast<TextParameter>()];
-                    ucPropertyGridControlBase_0 = GetTextPropertyControlWithMatchedValues(selectedObjectShapeParamList, value.MatchedObjectParameter);
-                    if (ucPropertyGridControlBase_0 != null)
+                    ucPropertyGridControlBase = GetTextPropertyControlWithMatchedValues(selectedObjectShapeParamList, value.MatchedObjectParameter);
+                    if (ucPropertyGridControlBase != null)
                     {
                         gridContainer.Children.Clear();
-                        gridContainer.Children.Add(ucPropertyGridControlBase_0);
+                        gridContainer.Children.Add(ucPropertyGridControlBase);
                     }
                     return;
                 }
@@ -440,23 +440,23 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommonEnums.DimensionType.Angular:
                     {
-                        IDrawObject idrawObject_4 = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new AngularDimensionCommand(bool_4: true, idrawObject_4.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        IDrawObject drawObject = drawingItem.ObjectList.First();
+                        CurrentCanvas.SetCommand(new AngularDimensionCommand(bool_4: true, drawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
                 case CommonEnums.DimensionType.Align:
                     {
-                        IDrawObject idrawObject_3 = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, idrawObject_3.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        IDrawObject otherDrawObject = drawingItem.ObjectList.First();
+                        CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, otherDrawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
                 case CommonEnums.DimensionType.Diameter:
                 case CommonEnums.DimensionType.Radius:
                     {
-                        IDrawObject idrawObject_2 = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, idrawObject_2.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        IDrawObject thirdDrawObject = drawingItem.ObjectList.First();
+                        CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, thirdDrawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
@@ -525,10 +525,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void Method14()
         {
-            if (ucPropertyGridControlBase_0 != null)
+            if (ucPropertyGridControlBase != null)
             {
-                TextToolInputDataParameter textToolInputData = ((UcTextToolsInputShapeDialog)ucPropertyGridControlBase_0).TextToolInputData;
-                UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(ucPropertyGridControlBase_0.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = textToolInputData;
+                TextToolInputDataParameter textToolInputData = ((UcTextToolsInputShapeDialog)ucPropertyGridControlBase).TextToolInputData;
+                UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(ucPropertyGridControlBase.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = textToolInputData;
             }
             else
             {

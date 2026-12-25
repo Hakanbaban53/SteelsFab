@@ -9,11 +9,11 @@ namespace SteelsFab.CadCam.CAM.Nesting
 {
     internal static class ManualNesting
     {
-        private static UnitPoint unitPoint_0 = UnitPoint.Empty;
+        private static UnitPoint unitPoint = UnitPoint.Empty;
 
-        private static CommonCanvas? wpfcommonCanvas_0;
+        private static CommonCanvas? commonCanvas;
 
-        private static RectangleLight? rectangleLight_0;
+        private static RectangleLight? rectangleLight;
 
         public static CAMShapeTool? CurrentShape { get; set; }
 
@@ -42,18 +42,18 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         public static UnitPoint ShapeLastPosition
         {
-            get => unitPoint_0; set => unitPoint_0 = value;
+            get => unitPoint; set => unitPoint = value;
         }
 
         public static RectangleLight SheetRectangle
         {
             get
             {
-                if (rectangleLight_0 == null)
+                if (rectangleLight == null)
                 {
-                    SetSheetRectange(wpfcommonCanvas_0 ?? throw new InvalidOperationException("Manual nesting has no canvas."));
+                    SetSheetRectange(commonCanvas ?? throw new InvalidOperationException("Manual nesting has no canvas."));
                 }
-                return rectangleLight_0 ?? throw new InvalidOperationException("Manual nesting could not create a sheet rectangle.");
+                return rectangleLight ?? throw new InvalidOperationException("Manual nesting could not create a sheet rectangle.");
             }
         }
 
@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
             {
                 wpfcommonCanvas1.SetCommand(CommonEnums.ECommandType.ManualNesting);
             }
-            wpfcommonCanvas_0 = wpfcommonCanvas1;
+            commonCanvas = wpfcommonCanvas1;
         }
 
         public static void SetSheetRectange(CommonCanvas wpfcommonCanvas1)
@@ -76,12 +76,12 @@ namespace SteelsFab.CadCam.CAM.Nesting
             double double_ = wpfcommonCanvas1.CanvasRect.Y + wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
             double double_2 = wpfcommonCanvas1.CanvasRect.Width - wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin - wpfcommonCanvas1.ConfigurationSettings.SheetRightMargin;
             double double_3 = wpfcommonCanvas1.CanvasRect.Height - wpfcommonCanvas1.ConfigurationSettings.SheetBottomMargin - wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
-            rectangleLight_0 = RectangleLight.New(num, double_, double_2, double_3);
+            rectangleLight = RectangleLight.New(num, double_, double_2, double_3);
         }
 
         public static void ClearAll()
         {
-            unitPoint_0 = UnitPoint.Empty;
+            unitPoint = UnitPoint.Empty;
             PartFile = string.Empty;
             CurrentShape = null;
             CurrentShapeShadow = null;

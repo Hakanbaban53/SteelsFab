@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
     {
-        private HashSet<IDrawObject> hashSet_0 = [];
+        private HashSet<IDrawObject> drawObjects = [];
 
         public override void Draw()
         {
@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
 
             Pen pen = new(colors.GetBrush(colors.DrawingColor), strokeWidth);
-            foreach (IDrawObject item in hashSet_0)
+            foreach (IDrawObject item in drawObjects)
             {
                 CanvasObjectDrawing.Draw(context, item, pen);
             }
@@ -47,14 +47,14 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 return;
             }
             RemoveGeometry(objectToDelete);
-            _ = hashSet_0.Remove(objectToDelete);
+            _ = drawObjects.Remove(objectToDelete);
         }
 
         public override void Clear()
         {
             ClearGeometry();
             layerToDraw.ClearSelectedObjects();
-            hashSet_0 = [];
+            drawObjects = [];
         }
 
         private void Method2(ICanvasLayer canvasLayer)
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 }
                 else
                 {
-                    _ = hashSet_0.Add(item);
+                    _ = drawObjects.Add(item);
                 }
             }
         }
@@ -99,9 +99,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
             CamCanvas canvas = (CamCanvas)DrawingCanvas;
             CamGeometry.DrawLayer(renderTargetD2D_0, GetGeometrySnapshot(), strokeWidth,
                 (context, shapes) => DrawParts(context, shapes, canvas.ConfigurationSettings, colors, strokeWidth));
-            if (hashSet_0.Count != 0)
+            if (drawObjects.Count != 0)
             {
-                renderTargetD2D_0.DrawAvaloniaLayer(CanvasObjectDrawing.Record(hashSet_0, colors.GetBrush(colors.DrawingColor), strokeWidth), strokeWidth);
+                renderTargetD2D_0.DrawAvaloniaLayer(CanvasObjectDrawing.Record(drawObjects, colors.GetBrush(colors.DrawingColor), strokeWidth), strokeWidth);
             }
 
             canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(renderTargetD2D_0, colors, strokeWidth,

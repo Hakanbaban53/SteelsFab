@@ -122,10 +122,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (dimensionOwnerDetail3 != null && !dimensionOwnerDetail3.Points.IsNullOrEmpty())
                 {
                     UnitPoint unitPoint = dimensionOwnerDetail2.Points.First();
-                    UnitPoint unitPoint2 = dimensionOwnerDetail2.Points.Last();
-                    UnitPoint unitPoint3 = dimensionOwnerDetail3.Points.First();
-                    UnitPoint unitPoint4 = dimensionOwnerDetail3.Points.Last();
-                    Angular2LineDimension angular2LineDimension2 = new(new Vector2(unitPoint.XWhole, unitPoint.YWhole), new Vector2(unitPoint2.XWhole, unitPoint2.YWhole), new Vector2(unitPoint3.XWhole, unitPoint3.YWhole), new Vector2(unitPoint4.XWhole, unitPoint4.YWhole), 1.0, DimensionStyle.Default);
+                    UnitPoint otherUnitPoint = dimensionOwnerDetail2.Points.Last();
+                    UnitPoint thirdUnitPoint = dimensionOwnerDetail3.Points.First();
+                    UnitPoint fourthUnitPoint = dimensionOwnerDetail3.Points.Last();
+                    Angular2LineDimension angular2LineDimension2 = new(new Vector2(unitPoint.XWhole, unitPoint.YWhole), new Vector2(otherUnitPoint.XWhole, otherUnitPoint.YWhole), new Vector2(thirdUnitPoint.XWhole, thirdUnitPoint.YWhole), new Vector2(fourthUnitPoint.XWhole, fourthUnitPoint.YWhole), 1.0, DimensionStyle.Default);
                     angular2LineDimension2.SetDimensionLinePosition(new Vector2(DimensionParameter.MousePoint.XWhole, DimensionParameter.MousePoint.YWhole));
                     angular2LineDimension2.Block = dimensionBlock;
                     angular2LineDimension2.SetDxfStep(1, new Vector3((angularDimensionParameter ?? throw new UnreachableException("angularDimensionParameter has no value.")).Step1point.XWhole, angularDimensionParameter.Step1point.YWhole, 0.0));

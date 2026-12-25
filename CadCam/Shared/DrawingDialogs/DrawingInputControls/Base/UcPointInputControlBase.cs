@@ -7,27 +7,27 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
     internal class UcPointInputControlBase : UcDrawingInputControlBase
     {
-        private UnitPointProperty? unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty;
 
         public UnitPointProperty CenterPoint
         {
-            get => unitPointProperty_0 ?? throw new UnreachableException("CenterPoint has no value.");
+            get => unitPointProperty ?? throw new UnreachableException("CenterPoint has no value.");
             protected set
             {
-                unitPointProperty_0 = value;
+                unitPointProperty = value;
                 OnPropertyChanged(nameof(CenterPoint));
             }
         }
 
         protected void CreateOrResetProperties(TextBox centerPointXTextBox, TextBox centerPointYTextBox)
         {
-            if (unitPointProperty_0 == null)
+            if (unitPointProperty == null)
             {
                 CenterPoint = new UnitPointProperty(centerPointXTextBox, centerPointYTextBox);
             }
             else
             {
-                unitPointProperty_0.ResetStatus();
+                unitPointProperty.ResetStatus();
             }
         }
 

@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
         private double double_0;
 
         public bool IsPairCreated { get; set; }
-        private SizeF sizeF_0;
+        private SizeF sizeF;
 
         public RectangleF BoundingRect => Shapes.Count > 0 ? RectangleHelper.GetBoundingRectangle(Shapes) : new RectangleF(0.0, 0.0, 0.0, 0.0);
 
@@ -33,8 +33,8 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         public SizeF ArrayOffset
         {
-            get => sizeF_0;
-            set => sizeF_0 = value;
+            get => sizeF;
+            set => sizeF = value;
         }
 
         public NestingShapeGroup(List<CAMShapeTool> list1)
@@ -45,12 +45,12 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         private double Method0()
         {
-            double double_0 = 0.0;
+            double area = 0.0;
             Shapes.ForEach(camShape =>
             {
-                double_0 += camShape.Area();
+                area += camShape.Area();
             });
-            return double_0;
+            return area;
         }
 
         public NestingShapeGroup(CAMShapeTool camshapeTool0, int int1)

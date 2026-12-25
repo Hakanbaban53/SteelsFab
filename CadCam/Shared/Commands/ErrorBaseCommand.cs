@@ -85,7 +85,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private class EdgeIntersection
         {
-            private UnitPoint unitPoint_0;
+            private UnitPoint unitPoint;
 
             public QuadrantDrawingObject QuadrantDrawingObject_0 { get; set; }
 
@@ -93,8 +93,8 @@ namespace SteelsFab.CadCam.Shared.Commands
 
             public UnitPoint UnitPoint_0
             {
-                get => unitPoint_0;
-                set => unitPoint_0 = value;
+                get => unitPoint;
+                set => unitPoint = value;
             }
 
             public EdgeIntersection(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, UnitPoint unitPoint_1)
@@ -371,9 +371,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                     case CommonEnums.EShape.Polygon:
                         {
-                            List<UnitPoint> list2 = [.. sourceDrawingObject.GetPolylinePoints(isAllPoints: true)];
-                            list2.Add(new UnitPoint(list2[0]));
-                            List<IDrawObject> lines2 = PolyLineTool.GetLines(list2);
+                            List<UnitPoint> unitPoints = [.. sourceDrawingObject.GetPolylinePoints(isAllPoints: true)];
+                            unitPoints.Add(new UnitPoint(unitPoints[0]));
+                            List<IDrawObject> lines2 = PolyLineTool.GetLines(unitPoints);
                             lines2.ForEach(drawObject2 =>
                             {
                                 drawObject2.SetProperties(sourceDrawingObject);
@@ -416,9 +416,9 @@ namespace SteelsFab.CadCam.Shared.Commands
 
                 if (polylinePoints2[0] == polylinePoints2[^1])
                 {
-                    List<UnitPoint> list3 = [.. polylinePoints2.Take(polylinePoints2.Length - 1).Distinct()];
-                    list3.Add(polylinePoints2[0]);
-                    polylinePoints2 = [.. list3];
+                    List<UnitPoint> otherUnitPoints = [.. polylinePoints2.Take(polylinePoints2.Length - 1).Distinct()];
+                    otherUnitPoints.Add(polylinePoints2[0]);
+                    polylinePoints2 = [.. otherUnitPoints];
                 }
                 else
                 {
@@ -677,10 +677,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
             }
-            List<IntersectionErrorToolData> list = [.. (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Values.Where(intersectionErrorToolData_0 => intersectionErrorToolData_0.ShapesToCheck.Contains(quadrantDrawingObject.DrawingObject))];
-            foreach (IntersectionErrorToolData item3 in list)
+            List<IntersectionErrorToolData> list = [.. (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Values.Where(intersectionErrorToolData => intersectionErrorToolData.ShapesToCheck.Contains(quadrantDrawingObject.DrawingObject))];
+            foreach (IntersectionErrorToolData otherIntersectionErrorToolData in list)
             {
-                foreach (UnitPoint intersectionPoint in item3.IntersectionPoints)
+                foreach (UnitPoint intersectionPoint in otherIntersectionErrorToolData.IntersectionPoints)
                 {
                     for (int num = 0; num < dictionary_3.Count; num++)
                     {
@@ -729,13 +729,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static List<MultipleParentErrorToolData>? Method11(List<CloseShapeTool>? list_0)
+        private static List<MultipleParentErrorToolData>? Method11(List<CloseShapeTool>? closeShapes)
         {
-            if (list_0.IsNullOrEmpty())
+            if (closeShapes.IsNullOrEmpty())
             {
                 return null;
             }
-            List<CloseShapeTool> list = [.. list_0.OrderBy(closeShapeTool_0 => closeShapeTool_0.Area())];
+            List<CloseShapeTool> list = [.. closeShapes.OrderBy(closeShapeTool_0 => closeShapeTool_0.Area())];
             for (int num = 0; num < list.Count; num++)
             {
                 for (int index = num + 1; index < list.Count; index++)
@@ -743,13 +743,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                     _ = list[index].IsIntersectWithAndSetParent(list[num]);
                 }
             }
-            List<CloseShapeTool> list2 = [.. list.Where(closeShapeTool_0 => closeShapeTool_0.mlstParentObjects.Count > 1)];
-            if (list2.IsNullOrEmpty())
+            List<CloseShapeTool> otherCloseShapes = [.. list.Where(closeShapeTool_0 => closeShapeTool_0.mlstParentObjects.Count > 1)];
+            if (otherCloseShapes.IsNullOrEmpty())
             {
                 return null;
             }
             List<MultipleParentErrorToolData> multipleParentErrorToolDatas = [];
-            foreach (CloseShapeTool item in list2)
+            foreach (CloseShapeTool item in otherCloseShapes)
             {
                 multipleParentErrorToolDatas.Add(new MultipleParentErrorToolData([.. item.CloseShapeParam.DrawingObjects]));
             }
@@ -788,16 +788,16 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             IDrawObject drawingObject = intersectionData.TargetQuadrantDrawingObject.DrawingObject;
             UnitPoint unitPoint = drawingObject.ShapeParam.Points.First();
-            UnitPoint unitPoint2 = drawingObject.ShapeParam.Points.Last();
+            UnitPoint otherUnitPoint = drawingObject.ShapeParam.Points.Last();
             IDrawObject drawingObject2 = intersectionData.IntersectingQuadrantDrawingObject.DrawingObject;
-            UnitPoint unitPoint3 = drawingObject2.ShapeParam.Points.First();
-            UnitPoint unitPoint4 = drawingObject2.ShapeParam.Points.Last();
+            UnitPoint thirdUnitPoint = drawingObject2.ShapeParam.Points.First();
+            UnitPoint fourthUnitPoint = drawingObject2.ShapeParam.Points.Last();
             List<UnitPoint> intersectionPoints = intersectionData.IntersectionResultData.IntersectionPoints;
             List<UnitPoint> list = [];
             for (int i = 0; i < intersectionPoints.Count; i++)
             {
                 UnitPoint item = intersectionPoints[i];
-                if (!item.IsEmpty && ((!unitPoint.IsConnected(item, double_2) && !unitPoint2.IsConnected(item, double_2)) || (!unitPoint3.IsConnected(item, double_2) && !unitPoint4.IsConnected(item, double_2))))
+                if (!item.IsEmpty && ((!unitPoint.IsConnected(item, double_2) && !otherUnitPoint.IsConnected(item, double_2)) || (!thirdUnitPoint.IsConnected(item, double_2) && !fourthUnitPoint.IsConnected(item, double_2))))
                 {
                     list.Add(item);
                 }
@@ -898,29 +898,29 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
                 UnitPoint unitPoint = polyPointsToCheck.First();
-                UnitPoint unitPoint2 = polyPointsToCheck.Last();
-                UnitPoint unitPoint3 = polyPointsToCheck2.First();
-                UnitPoint unitPoint4 = polyPointsToCheck2.Last();
+                UnitPoint otherUnitPoint = polyPointsToCheck.Last();
+                UnitPoint thirdUnitPoint = polyPointsToCheck2.First();
+                UnitPoint fourthUnitPoint = polyPointsToCheck2.Last();
                 int result = 0;
-                if (unitPoint.IsConnected(unitPoint3, double_2))
+                if (unitPoint.IsConnected(thirdUnitPoint, double_2))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     result = 1;
                 }
-                if (unitPoint.IsConnected(unitPoint4, double_2))
+                if (unitPoint.IsConnected(fourthUnitPoint, double_2))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
                     result = 1;
                 }
-                if (unitPoint2.IsConnected(unitPoint3, double_2))
+                if (otherUnitPoint.IsConnected(thirdUnitPoint, double_2))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     result = 2;
                 }
-                if (unitPoint2.IsConnected(unitPoint4, double_2))
+                if (otherUnitPoint.IsConnected(fourthUnitPoint, double_2))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
@@ -937,10 +937,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (objectType is not CommonEnums.EShape.Circle and not CommonEnums.EShape.Ellipse)
             {
                 UnitPoint unitPoint = unitPoints.First();
-                UnitPoint unitPoint2 = unitPoints.Last();
-                UnitPoint unitPoint3 = (quadrantDrawingObject.PolyPoints ?? throw new UnreachableException("PolyPoints has no value.")).First();
-                UnitPoint unitPoint4 = quadrantDrawingObject.PolyPoints.Last();
-                return (unitPoint.IsConnected(unitPoint3, overlappingTolerance) && unitPoint.IsConnected(unitPoint4, overlappingTolerance)) || (unitPoint2.IsConnected(unitPoint3, overlappingTolerance) && unitPoint2.IsConnected(unitPoint4, overlappingTolerance)) || (unitPoint3.IsConnected(unitPoint, overlappingTolerance) && unitPoint3.IsConnected(unitPoint2, overlappingTolerance)) || (unitPoint4.IsConnected(unitPoint, overlappingTolerance) && unitPoint4.IsConnected(unitPoint2, overlappingTolerance));
+                UnitPoint otherUnitPoint = unitPoints.Last();
+                UnitPoint thirdUnitPoint = (quadrantDrawingObject.PolyPoints ?? throw new UnreachableException("PolyPoints has no value.")).First();
+                UnitPoint fourthUnitPoint = quadrantDrawingObject.PolyPoints.Last();
+                return (unitPoint.IsConnected(thirdUnitPoint, overlappingTolerance) && unitPoint.IsConnected(fourthUnitPoint, overlappingTolerance)) || (otherUnitPoint.IsConnected(thirdUnitPoint, overlappingTolerance) && otherUnitPoint.IsConnected(fourthUnitPoint, overlappingTolerance)) || (thirdUnitPoint.IsConnected(unitPoint, overlappingTolerance) && thirdUnitPoint.IsConnected(otherUnitPoint, overlappingTolerance)) || (fourthUnitPoint.IsConnected(unitPoint, overlappingTolerance) && fourthUnitPoint.IsConnected(otherUnitPoint, overlappingTolerance));
             }
             return false;
         }

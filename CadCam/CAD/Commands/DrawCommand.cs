@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class DrawCommand : BaseCommand
     {
-        private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
+        private UcDrawingInputControlBase? ucDrawingInputControlBase;
 
         private bool bool_3 = true;
 
@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         public DrawCommand(UcDrawingInputControlBase? ucDrawingInputControlBase1)
         {
             CaptureSnapPoint = true;
-            ucDrawingInputControlBase_0 = ucDrawingInputControlBase1;
+            ucDrawingInputControlBase = ucDrawingInputControlBase1;
         }
 
         public override void Execute()
@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void Cancel()
         {
-            ucDrawingInputControlBase_0 = null;
+            ucDrawingInputControlBase = null;
             // SetCommand calls Cancel on the previous command as part of the
             // transition. Keep this operation idempotent so the second call does
             // not clear the dirty flag that the first call set for the new objects.
@@ -680,9 +680,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         if (CurrentCanvas.NewDrawingObject == null)
                         {
-                            if (ucDrawingInputControlBase_0 != null)
+                            if (ucDrawingInputControlBase != null)
                             {
-                                MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                                MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                             }
                             CurrentCanvas.DoInvalidate();
                             return;
@@ -693,18 +693,18 @@ namespace SteelsFab.CadCam.CAD.Commands
                         {
                             MousePoint = CanvasCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
                         }
-                        if (ucDrawingInputControlBase_0 != null)
+                        if (ucDrawingInputControlBase != null)
                         {
-                            MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                            MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         }
                         break;
                     }
                 case CommonEnums.EShape.Polygon:
                     if (CurrentCanvas.NewDrawingObject == null)
                     {
-                        if (ucDrawingInputControlBase_0 != null)
+                        if (ucDrawingInputControlBase != null)
                         {
-                            MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                            MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         }
                         CurrentCanvas.DoInvalidate();
                         return;
@@ -713,9 +713,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
                     }
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.RectangleUsingHeightWidth:
@@ -735,9 +735,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.EShape.Point:
                 case CommonEnums.EShape.Oval:
                 case CommonEnums.EShape.RadiusSlot:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
@@ -760,7 +760,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             Method2();
             CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
-            ucDrawingInputControlBase_0?.SynchronizeFromDrawingObject(CurrentCanvas.NewDrawingObject);
+            ucDrawingInputControlBase?.SynchronizeFromDrawingObject(CurrentCanvas.NewDrawingObject);
             CurrentCanvas.DoInvalidate();
         }
 
@@ -776,7 +776,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             else if (bool_4)
             {
                 bool_4 = false;
-                CurrentCanvas.SetCommand(new DrawCommand(ucDrawingInputControlBase_0));
+                CurrentCanvas.SetCommand(new DrawCommand(ucDrawingInputControlBase));
                 CurrentCanvas.CurrentCommand.Execute();
             }
         }
@@ -801,10 +801,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             switch (CurrentCanvas.CurrentShape)
             {
                 case CommonEnums.EShape.Polygon:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        UnitPoint mousePoint3 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
-                        if (!ucDrawingInputControlBase_0.CanStartOnMouseLeftButtonDown())
+                        UnitPoint mousePoint3 = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        if (!ucDrawingInputControlBase.CanStartOnMouseLeftButtonDown())
                         {
                             break;
                         }
@@ -812,7 +812,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         int polygonSides = CurrentCanvas.Other1 is int sideCount
                             ? sideCount : throw new InvalidOperationException("Polygon side count is not available.");
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(mousePoint3, 0.0, polygonSides));
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint3, CurrentCanvas.NewDrawingObject);
+                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint3, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
@@ -828,12 +828,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CompleteFirstClick();
                     break;
                 case CommonEnums.EShape.Arc2:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        UnitPoint mousePoint2 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        UnitPoint mousePoint2 = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint2);
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint2, CurrentCanvas.NewDrawingObject);
+                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint2, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
@@ -883,16 +883,16 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CompleteFirstClick();
                     break;
                 case CommonEnums.EShape.Point:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        UnitPoint mousePoint4 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        UnitPoint mousePoint4 = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint4);
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.DoInvalidate();
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         CurrentCanvas.NewDrawingObject = null;
                         bool_4 = true;
-                        ucDrawingInputControlBase_0.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
+                        ucDrawingInputControlBase.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     }
                     else
                     {
@@ -912,12 +912,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.EShape.Arc3:
                 case CommonEnums.EShape.Spline:
                 case CommonEnums.EShape.Oval:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        UnitPoint mousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        UnitPoint mousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint);
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint, CurrentCanvas.NewDrawingObject);
+                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
@@ -944,84 +944,84 @@ namespace SteelsFab.CadCam.CAD.Commands
             switch (CurrentCanvas.CurrentShape)
             {
                 case CommonEnums.EShape.Point:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Oval:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.RadiusSlot:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Spline:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Circle:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Rectangle:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Ellipse:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Polygon:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (key == Key.Enter && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnMouseLeftButtonDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (key == Key.Enter && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase.CanStartOnMouseLeftButtonDown())
                         {
                             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                         }
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
@@ -1032,10 +1032,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.EShape.PolyLine:
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanStartOnKeyDown())
                         {
                             Method6();
                         }
@@ -1068,56 +1068,56 @@ namespace SteelsFab.CadCam.CAD.Commands
             switch (CurrentCanvas.CurrentShape)
             {
                 case CommonEnums.EShape.Oval:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                         {
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.Spline:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                         {
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.Circle:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                         {
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.Rectangle:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                         {
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.Ellipse:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                         {
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         if (CurrentCommandStatusExtended is CommandEnums.CommandStatusExtended.Step2 or CommandEnums.CommandStatusExtended.Step3)
                         {
-                            ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                            ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         }
                     }
                     break;
@@ -1126,7 +1126,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         UnitPoint[] polylinePoints = CurrentCanvas.NewDrawingObject.GetPolylinePoints(isAllPoints: false);
                         UnitPoint unitPoint_ = polylinePoints[^2];
-                        if (ucDrawingInputControlBase_0 != null)
+                        if (ucDrawingInputControlBase != null)
                         {
                             if (CurrentCanvas.CanDrawStraight)
                             {
@@ -1136,7 +1136,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                             {
                                 MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                             }
-                            MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                            MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         }
                         else
                         {
@@ -1156,25 +1156,25 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         MousePoint = CanvasCommandHelper.GetAngleSnapPoints(GuideLine.LineParam.StartPoint, MousePoint);
                     }
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                         {
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.Arc:
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                         {
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
-                        MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     break;
                 case CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
@@ -1207,15 +1207,15 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
                     break;
                 case CommonEnums.EDrawObjectMouseDown.DoneRepeat:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         Method0(CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                         _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
-                        ucDrawingInputControlBase_0.OnCompleteAndRepeate(CurrentCommandStatusExtended);
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        ucDrawingInputControlBase.OnCompleteAndRepeate(CurrentCommandStatusExtended);
+                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.ClearSnapPoint();
                         CurrentCanvas.DoInvalidate();
                     }
@@ -1234,29 +1234,29 @@ namespace SteelsFab.CadCam.CAD.Commands
                     switch (CurrentCanvas.CurrentShape)
                     {
                         case CommonEnums.EShape.Spline:
-                            if (ucDrawingInputControlBase_0 != null)
+                            if (ucDrawingInputControlBase != null)
                             {
-                                ucDrawingInputControlBase_0.OnContinue(CurrentCommandStatusExtended);
-                                ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                                ucDrawingInputControlBase.OnContinue(CurrentCommandStatusExtended);
+                                ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                             }
                             break;
                         case CommonEnums.EShape.Arc2:
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                            if (ucDrawingInputControlBase_0 != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
+                            if (ucDrawingInputControlBase != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
                             {
-                                ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                                ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                             }
                             break;
                         case CommonEnums.EShape.Arc3:
-                            if (ucDrawingInputControlBase_0 != null && (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3))
+                            if (ucDrawingInputControlBase != null && (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3))
                             {
-                                ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                                ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                             }
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                             break;
                         case CommonEnums.EShape.Arc:
                             {
-                                ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                                ucDrawingInputControlBase?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                                 if (CurrentCanvas.NewDrawingObject is not ArcTool arcTool)
                                 {
                                     break;
@@ -1272,12 +1272,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                                     default:
                                         break;
                                 }
-                                ucDrawingInputControlBase_0?.OnContinue(CurrentCommandStatusExtended);
+                                ucDrawingInputControlBase?.OnContinue(CurrentCommandStatusExtended);
                                 break;
                             }
                         case CommonEnums.EShape.Ellipse:
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                            ucDrawingInputControlBase_0?.OnContinue(CurrentCommandStatusExtended);
+                            ucDrawingInputControlBase?.OnContinue(CurrentCommandStatusExtended);
                             break;
                         case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                             CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
@@ -1317,7 +1317,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                     Method21();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
+                    ucDrawingInputControlBase?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     bool_4 = true;
                     break;
                 default:
@@ -1330,28 +1330,28 @@ namespace SteelsFab.CadCam.CAD.Commands
             switch (CurrentCanvas.CurrentShape)
             {
                 case CommonEnums.EShape.Spline:
-                    if (ucDrawingInputControlBase_0 == null)
+                    if (ucDrawingInputControlBase == null)
                     {
                         break;
                     }
-                    ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                    if (ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
+                    ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                    if (ucDrawingInputControlBase.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                     {
                         Method6();
                     }
-                    else if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() && CurrentCanvas.NewDrawingObject is SplineTool splineTool)
+                    else if (ucDrawingInputControlBase.CanCompleteOnKeyDown() && CurrentCanvas.NewDrawingObject is SplineTool splineTool)
                     {
                         splineTool.OnKeyDown(CurrentCanvas, Key.Enter);
                         Method21();
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                        ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
+                        ucDrawingInputControlBase?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     }
                     break;
                 case CommonEnums.EShape.Circle:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
-                        if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
+                        if (ucDrawingInputControlBase.CanCompleteOnKeyDown())
                         {
                             Method6();
                         }
@@ -1359,20 +1359,20 @@ namespace SteelsFab.CadCam.CAD.Commands
                     break;
                 case CommonEnums.EShape.Rectangle:
                 case CommonEnums.EShape.Oval:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
-                        if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
+                        if (ucDrawingInputControlBase.CanCompleteOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Ellipse:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() || ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanCompleteOnKeyDown() || ucDrawingInputControlBase.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                         {
                             Method6();
                         }
@@ -1380,34 +1380,34 @@ namespace SteelsFab.CadCam.CAD.Commands
                     break;
                 case CommonEnums.EShape.Line:
                 case CommonEnums.EShape.PolyLine:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
-                        if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
+                        if (ucDrawingInputControlBase.CanCompleteOnKeyDown())
                         {
                             Method6();
                             break;
                         }
                         Method21();
-                        ucDrawingInputControlBase_0 = null;
+                        ucDrawingInputControlBase = null;
                         CurrentCanvas.SetCommand(new SelectCommand());
                     }
                     break;
                 case CommonEnums.EShape.Polygon:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
-                        if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
+                        if (ucDrawingInputControlBase.CanCompleteOnKeyDown())
                         {
                             Method6();
                         }
                     }
                     break;
                 case CommonEnums.EShape.Arc2:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
-                        if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() || ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, key);
+                        if (ucDrawingInputControlBase.CanCompleteOnKeyDown() || ucDrawingInputControlBase.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                         {
                             Method6();
                         }
@@ -1415,10 +1415,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                     break;
                 case CommonEnums.EShape.Arc:
                 case CommonEnums.EShape.Arc3:
-                    if (ucDrawingInputControlBase_0 != null)
+                    if (ucDrawingInputControlBase != null)
                     {
-                        ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
-                        if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() || ucDrawingInputControlBase_0.CanContinueOnKeyDown(CurrentCommandStatusExtended))
+                        ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject, Key.Enter);
+                        if (ucDrawingInputControlBase.CanCompleteOnKeyDown() || ucDrawingInputControlBase.CanContinueOnKeyDown(CurrentCommandStatusExtended))
                         {
                             Method6();
                         }
@@ -1520,9 +1520,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private async Task DrawRadiusSlot()
         {
-            if (ucDrawingInputControlBase_0 != null)
+            if (ucDrawingInputControlBase != null)
             {
-                MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
             CadCanvas canvas = (CadCanvas)CurrentCanvas;
@@ -1573,7 +1573,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.NewDrawingObject = null;
             CurrentCanvas.ClearSnapPoint();
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
+            ucDrawingInputControlBase?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
             bool_4 = true;
         }
 

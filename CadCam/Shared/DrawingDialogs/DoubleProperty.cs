@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private double double_0;
 
-        private CommandEnums.InputPropertyStatus inputPropertyStatus_0;
+        private CommandEnums.InputPropertyStatus inputPropertyStatus;
         private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public double Value
@@ -26,10 +26,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public CommandEnums.InputPropertyStatus Status
         {
-            get => inputPropertyStatus_0;
+            get => inputPropertyStatus;
             private set
             {
-                inputPropertyStatus_0 = value;
+                inputPropertyStatus = value;
                 OnPropertyChanged("Status");
             }
         }

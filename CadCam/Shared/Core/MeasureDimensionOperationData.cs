@@ -2,15 +2,15 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class MeasureDimensionOperationData
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         private UnitPoint unitPoint_1;
 
         [LocalizedDisplayName("Point1")]
         public UnitPoint Point1
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         [LocalizedDisplayName("Point2")]

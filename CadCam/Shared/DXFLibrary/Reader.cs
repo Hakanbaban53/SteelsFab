@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         private Stream? stream_0;
 
-        private TextReader? streamReader_0;
+        private TextReader? textReader;
         private bool leaveOpen;
         private CancellationToken readCancellation;
 
@@ -122,14 +122,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             {
                 return false;
             }
-            streamReader_0 ??= OpenGroupReader(stream_0 ?? throw new InvalidOperationException());
+            textReader ??= OpenGroupReader(stream_0 ?? throw new InvalidOperationException());
             list_0.Clear();
             entityAttributes.Clear();
             entityAttributeOffset = 0;
             while (list_0.Count < int_0)
             {
                 readCancellation.ThrowIfCancellationRequested();
-                string? code = streamReader_0.ReadLine();
+                string? code = textReader.ReadLine();
                 if (code == null)
                 {
                     break;
@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
 
                 readCancellation.ThrowIfCancellationRequested();
-                string? value = streamReader_0.ReadLine();
+                string? value = textReader.ReadLine();
                 if (value == null)
                 {
                     break;
@@ -347,9 +347,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         public void CloseFile()
         {
             bool_0 = true;
-            TextReader? groupReader = streamReader_0;
+            TextReader? groupReader = textReader;
             Stream? input = stream_0;
-            streamReader_0 = null;
+            textReader = null;
             stream_0 = null;
             try
             {

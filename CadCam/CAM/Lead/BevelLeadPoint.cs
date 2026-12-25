@@ -989,12 +989,12 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryPlaceOuterContourLead(NewLeadPointInput newLeadPointInput, CloseShapeTool closeShape, LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool bool_0, Func<bool>? warnIntersectionAction, bool canUseAlternativeLeadSettings)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
-            ShapeHelper.ConnectShapes(ref list_1);
-            CloseShapeTool? closeShapeTool = CreateContourWithShapes(closeShape, ref list_1);
-            CloseShapeTool? contourWithShapes = CreateContourWithShapes(closeShape, ref list_1);
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
+            ShapeHelper.ConnectShapes(ref otherDrawObjects);
+            CloseShapeTool? closeShapeTool = CreateContourWithShapes(closeShape, ref otherDrawObjects);
+            CloseShapeTool? contourWithShapes = CreateContourWithShapes(closeShape, ref otherDrawObjects);
             leadPoint.DrawObjects.Clear();
-            leadPoint.DrawObjects.AddRange(list_1);
+            leadPoint.DrawObjects.AddRange(otherDrawObjects);
             bool bool_2 = false;
             Configuration configuration = Configuration.GetConfiguration();
             bool flag = false;
@@ -1003,17 +1003,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (newLeadPointInput.LeadLocationStrategy != CuttingOrderHelper.GetDefaultLeadLocation())
                 {
-                    list = CuttingOrderHelper.ArrangeObjectsByLeadLocation(newLeadPointInput.LeadLocationStrategy, list_1);
+                    list = CuttingOrderHelper.ArrangeObjectsByLeadLocation(newLeadPointInput.LeadLocationStrategy, otherDrawObjects);
                 }
                 else
                 {
-                    list = CuttingOrderHelper.GetRightBottomObjects(list_1);
+                    list = CuttingOrderHelper.GetRightBottomObjects(otherDrawObjects);
                     list = [.. list.Where(idrawObject_0 => !LeadHelper.HasMicroJoint(idrawObject_0))];
                 }
             }
             if (list.Count == 0)
             {
-                list = list_1;
+                list = otherDrawObjects;
             }
             if (isInnerCloseShape)
             {
@@ -1022,7 +1022,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     IDrawObject item = list[num];
                     int int_ = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(item);
                     bool bevelInnerCloseShapeLeadPointUsingFormulas;
-                    if (!(bevelInnerCloseShapeLeadPointUsingFormulas = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPointUsingFormulas(newLeadPointInput.BevelType, list_1, int_, contourWithShapes, closeShapeTool, camShapes, configuration, ref leadPoint, ref bool_0, ref bool_2)))
+                    if (!(bevelInnerCloseShapeLeadPointUsingFormulas = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPointUsingFormulas(newLeadPointInput.BevelType, otherDrawObjects, int_, contourWithShapes, closeShapeTool, camShapes, configuration, ref leadPoint, ref bool_0, ref bool_2)))
                     {
                         if (bool_2 && num == list.Count - 1 && warnIntersectionAction != null)
                         {
@@ -1039,10 +1039,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 for (int num2 = 0; num2 < list.Count; num2++)
                 {
-                    IDrawObject item2 = list[num2];
-                    int int_2 = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(item2);
+                    IDrawObject otherDrawObject = list[num2];
+                    int otherDrawObjectIndex = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(otherDrawObject);
                     bool bevelInnerCloseShapeLeadPoint;
-                    if (!(bevelInnerCloseShapeLeadPoint = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(newLeadPointInput.BevelType, list_1, int_2, contourWithShapes, closeShapeTool, camShapes, configuration, ref leadPoint, ref bool_0, ref bool_2, canUseAlternativeLeadSettings, UnitPoint.Empty)))
+                    if (!(bevelInnerCloseShapeLeadPoint = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(newLeadPointInput.BevelType, otherDrawObjects, otherDrawObjectIndex, contourWithShapes, closeShapeTool, camShapes, configuration, ref leadPoint, ref bool_0, ref bool_2, canUseAlternativeLeadSettings, UnitPoint.Empty)))
                     {
                         if (bool_2 && num2 == list.Count - 1 && warnIntersectionAction != null)
                         {
@@ -1065,7 +1065,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     IDrawObject drawObject = list[num3];
                     int drawObjectIndex = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(drawObject);
                     bool bevelOuterCloseShapeLeadPoint;
-                    if (!(bevelOuterCloseShapeLeadPoint = LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(newLeadPointInput.BevelType, list_1, drawObjectIndex, contourWithShapes, closeShapeTool, camShapes, ref leadPoint, ref bool_0, ref bool_2, canUseAlternativeLeadSettings, flag)) && !LeadPartCheckState.bool_3)
+                    if (!(bevelOuterCloseShapeLeadPoint = LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(newLeadPointInput.BevelType, otherDrawObjects, drawObjectIndex, contourWithShapes, closeShapeTool, camShapes, ref leadPoint, ref bool_0, ref bool_2, canUseAlternativeLeadSettings, flag)) && !LeadPartCheckState.bool_3)
                     {
                         if (drawObject.ObjectType == CommonEnums.EShape.Curve && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop && !drawObject.ShapeParam.IsGeneratedObject())
                         {
@@ -1097,12 +1097,12 @@ namespace SteelsFab.CadCam.CAM.Lead
         private bool TryUpdateOuterContourLead(UpdateLeadPointInput updateLeadPointInput, CloseShapeTool closeShape, LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool canUseAlternativeLeadSettings, bool bool_2)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
-            List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
-            ShapeHelper.ConnectShapes(ref list_1);
-            CloseShapeTool? closeShapeTool_1 = CreateContourWithShapes(closeShape, ref list_1);
-            CloseShapeTool? closeShapeTool_2 = CreateContourWithShapes(closeShape, ref list_1);
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
+            ShapeHelper.ConnectShapes(ref otherDrawObjects);
+            CloseShapeTool? contourWithShapes = CreateContourWithShapes(closeShape, ref otherDrawObjects);
+            CloseShapeTool? otherContourWithShapes = CreateContourWithShapes(closeShape, ref otherDrawObjects);
             leadPoint.DrawObjects.Clear();
-            leadPoint.DrawObjects.AddRange(list_1);
+            leadPoint.DrawObjects.AddRange(otherDrawObjects);
             bool bool_3 = false;
             Configuration configuration = Configuration.GetConfiguration();
             bool bool_4 = false;
@@ -1119,22 +1119,22 @@ namespace SteelsFab.CadCam.CAM.Lead
                         flag2 = false;
                     }
                 }
-                if (flag2 && (flag = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPointUsingFormulas(updateLeadPointInput.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, camShapes, configuration, ref leadPoint, ref isAllowedToValidate, ref bool_3)))
+                if (flag2 && (flag = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPointUsingFormulas(updateLeadPointInput.BevelType, otherDrawObjects, int_, otherContourWithShapes, contourWithShapes, camShapes, configuration, ref leadPoint, ref isAllowedToValidate, ref bool_3)))
                 {
                     return flag;
                 }
-                if (flag = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(updateLeadPointInput.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, camShapes, configuration, ref leadPoint, ref isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings, updateLeadPointInput.MousePoint))
+                if (flag = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(updateLeadPointInput.BevelType, otherDrawObjects, int_, otherContourWithShapes, contourWithShapes, camShapes, configuration, ref leadPoint, ref isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings, updateLeadPointInput.MousePoint))
                 {
                     return flag;
                 }
             }
             else
             {
-                bool flag3;
-                flag3 = LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput.BevelType, list_1, int_, closeShapeTool_2, closeShapeTool_1, camShapes, ref leadPoint, ref isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings, bool_4, onMove: bool_2);
-                if (flag3)
+                bool bevelOuterCloseShapeLeadPoint;
+                bevelOuterCloseShapeLeadPoint = LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput.BevelType, otherDrawObjects, int_, otherContourWithShapes, contourWithShapes, camShapes, ref leadPoint, ref isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings, bool_4, onMove: bool_2);
+                if (bevelOuterCloseShapeLeadPoint)
                 {
-                    return flag3;
+                    return bevelOuterCloseShapeLeadPoint;
                 }
             }
             return false;
@@ -1142,18 +1142,18 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private bool TryMoveOuterContourLead(UpdateLeadPointInput updateLeadPointInput, CloseShapeTool closeShape, LeadPoint leadPoint, ref bool isAllowedToValidate)
         {
-            List<IDrawObject> list_1 = leadPoint.DrawObjects.CloneWithSameId();
-            List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(list_1);
-            ShapeHelper.ConnectShapes(ref list_2);
-            CloseShapeTool? closeShapeTool_1 = CreateContourWithShapes(closeShape, ref list_2);
-            CloseShapeTool? closeShapeTool_2 = CreateContourWithShapes(closeShape, ref list_2);
+            List<IDrawObject> drawObjects = leadPoint.DrawObjects.CloneWithSameId();
+            List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
+            ShapeHelper.ConnectShapes(ref otherDrawObjects);
+            CloseShapeTool? contourWithShapes = CreateContourWithShapes(closeShape, ref otherDrawObjects);
+            CloseShapeTool? otherContourWithShapes = CreateContourWithShapes(closeShape, ref otherDrawObjects);
             bool useAlternativeSettings = false;
             bool bool_3 = false;
             bool isBisectPoint = false;
             int int_ = 0;
             return isInnerCloseShape
-                ? LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(updateLeadPointInput, list_2, closeShapeTool_1, closeShapeTool_2, ref useAlternativeSettings, ref leadPoint, ref isAllowedToValidate)
-                : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput, list_2, int_, closeShapeTool_1, closeShapeTool_2, ref leadPoint, ref isAllowedToValidate, ref bool_3, useAlternativeSettings, isBisectPoint);
+                ? LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(updateLeadPointInput, otherDrawObjects, contourWithShapes, otherContourWithShapes, ref useAlternativeSettings, ref leadPoint, ref isAllowedToValidate)
+                : LeadStrategyHelper.GetBevelOuterCloseShapeLeadPoint(updateLeadPointInput, otherDrawObjects, int_, contourWithShapes, otherContourWithShapes, ref leadPoint, ref isAllowedToValidate, ref bool_3, useAlternativeSettings, isBisectPoint);
         }
 
         private static CloseShapeTool CreateContourWithShapes(CloseShapeTool closeShape, ref List<IDrawObject> drawObjects)

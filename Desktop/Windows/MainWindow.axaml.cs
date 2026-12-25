@@ -3384,10 +3384,10 @@ namespace SteelsFab.Desktop.Windows
                     while (enumerator.MoveNext())
                     {
                         Func<IDrawObject, bool>? func = null;
-                        CAMShapeTool camshapeTool_0 = enumerator.Current;
-                        IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data!.ToString(), camCanvas);
+                        CAMShapeTool current = enumerator.Current;
+                        IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(current.Data!.ToString(), camCanvas);
                         List<IDrawObject> drawingObjects = camCanvas.DataModel.DrawingObjects;
-                        func = idrawObject_0 => idrawObject_0.Id == camshapeTool_0.Id;
+                        func = idrawObject_0 => idrawObject_0.Id == current.Id;
                         int quantity = drawingObjects.Count(func);
                         partInfoFromData?.UpdateNestedPartQuantity(quantity, sheetRepeatCount);
                     }
@@ -3404,12 +3404,12 @@ namespace SteelsFab.Desktop.Windows
                 int sheetRepeatCount2 = ucSheetInfo_1.SheetRepeatCount - sheetInfo_.ReplicationCount;
                 List<CAMShapeTool>? allCamShapes = sheetInfo_.GetAllCamShapes();
                 List<CAMShapeTool> list2 = [.. allCamShapes!.Distinct(new CAMShapeIDComparer())];
-                using (List<CAMShapeTool>.Enumerator enumerator2 = list2.GetEnumerator())
+                using (List<CAMShapeTool>.Enumerator otherEnumerator = list2.GetEnumerator())
                 {
-                    while (enumerator2.MoveNext())
+                    while (otherEnumerator.MoveNext())
                     {
                         Func<CAMShapeTool, bool>? func2 = null;
-                        CAMShapeTool camshapeTool_1 = enumerator2.Current;
+                        CAMShapeTool camshapeTool_1 = otherEnumerator.Current;
                         IPartInfo? partInfoFromData2 = PartPanelHelper.GetPartInfoFromData(camshapeTool_1.Data!.ToString(), camCanvas);
                         func2 = cAMShapeTool => cAMShapeTool.Id == camshapeTool_1.Id;
                         int quantity2 = allCamShapes!.Count(func2);
@@ -5740,7 +5740,7 @@ namespace SteelsFab.Desktop.Windows
             CancelActiveCommand();
         }
 
-        private void ShowSheetStockSummary(string string_1, string? string_2, string? materialTypeName, string string_4)
+        private void ShowSheetStockSummary(string machineType, string? string_2, string? materialTypeName, string string_4)
         {
             string text = FindText("Machine");
             string text2 = FindText("Material");
@@ -5750,9 +5750,9 @@ namespace SteelsFab.Desktop.Windows
             {
                 string_4 = thickness.ToString(CultureInfo.CurrentUICulture.NumberFormat) + " " + CamPanelUnit;
             }
-            CamJobSummary = string.Join(" · ", new[] { string_1, string_2, materialTypeName, string_4 }
+            CamJobSummary = string.Join(" · ", new[] { machineType, string_2, materialTypeName, string_4 }
                 .Where(value => !string.IsNullOrWhiteSpace(value)));
-            SheetInfoToopTip = "  " + text + ": " + string_1 + Environment.NewLine + "  " + text2 + ": " + string_2 + Environment.NewLine + "  " + text3 + ": " + materialTypeName + Environment.NewLine + "  " + text4 + ": " + string_4;
+            SheetInfoToopTip = "  " + text + ": " + machineType + Environment.NewLine + "  " + text2 + ": " + string_2 + Environment.NewLine + "  " + text3 + ": " + materialTypeName + Environment.NewLine + "  " + text4 + ": " + string_4;
         }
 
         private void ShowStockDetails(List<SheetStockDetails> selectedStock)
@@ -5767,20 +5767,20 @@ namespace SteelsFab.Desktop.Windows
                     string? materialName = sheetStockDetails.MaterialName;
                     string string_ = sheetStockDetails.MaterialThicknessName.ToString(CultureInfo.CurrentCulture);
                     string? materialTypeName = sheetStockDetails.MaterialTypeName;
-                    string string_2;
+                    string machineType;
                     if (sheetStockDetails.MachineName == null)
                     {
                         MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
                         string machineId = MaterialMasterDataProvider.GetMachineId(sheetStockDetails.MaterialId);
                         int machineId2 = Convert.ToInt32(machineId, CultureInfo.CurrentCulture);
-                        string_2 = MachineMasterDataProvider.GetMachineType(machineId2);
+                        machineType = MachineMasterDataProvider.GetMachineType(machineId2);
                         sheetStockDetails.MachineId = machineId2;
                     }
                     else
                     {
-                        string_2 = sheetStockDetails.MachineName;
+                        machineType = sheetStockDetails.MachineName;
                     }
-                    ShowSheetStockSummary(string_2, materialName, materialTypeName, string_);
+                    ShowSheetStockSummary(machineType, materialName, materialTypeName, string_);
                     Configuration configuration = Configuration.GetConfiguration();
                     configuration.MaterialId = sheetStockDetails.MaterialId;
                     configuration.MaterialThicknessId = sheetStockDetails.MaterialThicknessId;

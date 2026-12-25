@@ -821,9 +821,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                                                 if (nextEdge.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                                 {
                                                     LineParameter lineParameter = (LineParameter)previousEdge.ShapeParam;
-                                                    LineParameter lineParameter2 = (LineParameter)edge.ShapeParam;
-                                                    LineParameter lineParameter3 = (LineParameter)nextEdge.ShapeParam;
-                                                    if (!lineParameter2.Angle.EqualsInPrecision4(lineParameter.Angle) && !lineParameter2.Angle.EqualsInPrecision4(lineParameter3.Angle))
+                                                    LineParameter otherLineParameter = (LineParameter)edge.ShapeParam;
+                                                    LineParameter thirdLineParameter = (LineParameter)nextEdge.ShapeParam;
+                                                    if (!otherLineParameter.Angle.EqualsInPrecision4(lineParameter.Angle) && !otherLineParameter.Angle.EqualsInPrecision4(thirdLineParameter.Angle))
                                                     {
                                                         heightControlCode = "78";
                                                     }
@@ -1303,10 +1303,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                                                 IDrawObject followingEdge = leadPointDrawingBasedOnCuttingDirection[m + 1];
                                                 if (followingEdge.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                                 {
-                                                    LineParameter lineParameter4 = (LineParameter)priorEdge.ShapeParam;
+                                                    LineParameter fourthLineParameter = (LineParameter)priorEdge.ShapeParam;
                                                     LineParameter lineParameter5 = (LineParameter)currentEdge.ShapeParam;
                                                     LineParameter lineParameter6 = (LineParameter)followingEdge.ShapeParam;
-                                                    if (!lineParameter5.Angle.EqualsInPrecision4(lineParameter4.Angle) && !lineParameter5.Angle.EqualsInPrecision4(lineParameter6.Angle))
+                                                    if (!lineParameter5.Angle.EqualsInPrecision4(fourthLineParameter.Angle) && !lineParameter5.Angle.EqualsInPrecision4(lineParameter6.Angle))
                                                     {
                                                         contourHeightCode = "78";
                                                     }
@@ -1358,8 +1358,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 case CurveTool curve2 when curve2.ObjectType == CommonEnums.EShape.Curve:
                                     {
-                                        CurveTool curveTool2 = curve2;
-                                        if (!IsSamePoint(curveTool2.CurveParam.StartPoint, originPoint))
+                                        CurveTool otherEdge = curve2;
+                                        if (!IsSamePoint(otherEdge.CurveParam.StartPoint, originPoint))
                                         {
                                             if (priorEdge == null && m == 0)
                                             {
@@ -1369,7 +1369,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                                 {
                                                     writtenAzimuth = previousEndAzimuth;
                                                 }
-                                                _ = leadBody.AppendLine(FormatMove(curveTool2.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
+                                                _ = leadBody.AppendLine(FormatMove(otherEdge.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
                                                 if (!string.IsNullOrEmpty(contourHeightCode) && configuration.BevelSetting.HeightControl)
                                                 {
                                                     _ = leadBody.AppendLine(contourHeightCode);
@@ -1413,7 +1413,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                                 {
                                                     _ = leadBody.AppendLine(middleLoopOnCode);
                                                 }
-                                                _ = leadBody.AppendLine(FormatMove(curveTool2.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
+                                                _ = leadBody.AppendLine(FormatMove(otherEdge.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
                                                 if (inMiddleLoop)
                                                 {
                                                     _ = leadBody.AppendLine(middleLoopOffCode);
@@ -1459,14 +1459,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                                             X = originPoint.XWhole,
                                             Y = originPoint.YWhole
                                         };
-                                        turnLine = FormatStationaryTransitionChange(curveTool2, writtenAzimuth, azimuth);
-                                        axes = FormatEdgeTransition(curveTool2, endAzimuth);
+                                        turnLine = FormatStationaryTransitionChange(otherEdge, writtenAzimuth, azimuth);
+                                        axes = FormatEdgeTransition(otherEdge, endAzimuth);
                                         _ = AppendMoveLine(ref leadBody, turnLine);
-                                        if (inMiddleLoop = IsInMiddleLoop(curveTool2, middleLoopObjects, hasMiddleLoop))
+                                        if (inMiddleLoop = IsInMiddleLoop(otherEdge, middleLoopObjects, hasMiddleLoop))
                                         {
                                             _ = leadBody.AppendLine(middleLoopOnCode);
                                         }
-                                        _ = leadBody.AppendLine(FormatMove(curveTool2.CurveParam.EndPoint, ref originPoint, ref positionX, ref positionY) + FormatOffset(curveTool2.CurveParam.CenterPoint, ref contourCurveStart) + ((curveTool2.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + axes);
+                                        _ = leadBody.AppendLine(FormatMove(otherEdge.CurveParam.EndPoint, ref originPoint, ref positionX, ref positionY) + FormatOffset(otherEdge.CurveParam.CenterPoint, ref contourCurveStart) + ((otherEdge.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + axes);
                                         writtenAzimuth = endAzimuth;
                                         if (inMiddleLoop)
                                         {
@@ -1477,10 +1477,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     }
                                 case CircleTool circle2 when circle2.ObjectType == CommonEnums.EShape.Circle:
                                     {
-                                        CircleTool circleTool2 = circle2;
+                                        CircleTool thirdEdge = circle2;
                                         contourStart = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
-                                        turnLine = FormatStationaryTransitionChange(circleTool2, writtenAzimuth, azimuth);
-                                        axes = FormatTransition(circleTool2.ShapeParam.Bevel, endAzimuth);
+                                        turnLine = FormatStationaryTransitionChange(thirdEdge, writtenAzimuth, azimuth);
+                                        axes = FormatTransition(thirdEdge.ShapeParam.Bevel, endAzimuth);
                                         if (AppendMoveLine(ref leadBody, turnLine))
                                         {
                                             writtenAzimuth = endAzimuth;
@@ -1491,10 +1491,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                                             X = originPoint.XWhole,
                                             Y = originPoint.YWhole
                                         };
-                                        turnLine = FormatStationaryTransitionChange(circleTool2, writtenAzimuth, azimuth);
-                                        axes = FormatEdgeTransition(circleTool2, endAzimuth);
+                                        turnLine = FormatStationaryTransitionChange(thirdEdge, writtenAzimuth, azimuth);
+                                        axes = FormatEdgeTransition(thirdEdge, endAzimuth);
                                         _ = AppendMoveLine(ref leadBody, turnLine);
-                                        _ = leadBody.AppendLine(FormatOffset(samePoint, ref samePoint) + FormatOffset(circleTool2.CircleParam.CenterPoint, ref originPoint) + ((leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + axes);
+                                        _ = leadBody.AppendLine(FormatOffset(samePoint, ref samePoint) + FormatOffset(thirdEdge.CircleParam.CenterPoint, ref originPoint) + ((leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + axes);
                                         writtenAzimuth = endAzimuth;
                                         originPoint = contourCircleStart;
                                         continue;
@@ -2031,8 +2031,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             case CurveTool curve3 when curve3.ObjectType == CommonEnums.EShape.Curve:
                                 {
-                                    CurveTool curveTool3 = curve3;
-                                    if (!IsSamePoint(curveTool3.CurveParam.StartPoint, originPoint))
+                                    CurveTool fourthEdge = curve3;
+                                    if (!IsSamePoint(fourthEdge.CurveParam.StartPoint, originPoint))
                                     {
                                         if (bevelPreviousEdge == null && edgeIndex == 0)
                                         {
@@ -2042,7 +2042,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                             {
                                                 bevelWrittenAzimuth = bevelPreviousEndAzimuth;
                                             }
-                                            _ = leadBody.AppendLine(FormatMove(curveTool3.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
+                                            _ = leadBody.AppendLine(FormatMove(fourthEdge.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
                                             if (!string.IsNullOrEmpty(bevelHeightCode) && configuration.BevelSetting.HeightControl)
                                             {
                                                 _ = leadBody.AppendLine(bevelHeightCode);
@@ -2074,7 +2074,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                             {
                                                 _ = leadBody.AppendLine(middleLoopOnCode);
                                             }
-                                            _ = leadBody.AppendLine(FormatMove(curveTool3.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
+                                            _ = leadBody.AppendLine(FormatMove(fourthEdge.CurveParam.StartPoint, ref originPoint, ref positionX, ref positionY) + axes);
                                             if (bevelInMiddleLoop)
                                             {
                                                 _ = leadBody.AppendLine(middleLoopOffCode);
@@ -2104,14 +2104,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                                         X = originPoint.XWhole,
                                         Y = originPoint.YWhole
                                     };
-                                    bevelTurnLine = FormatStationaryBevelChange(curveTool3, bevelWrittenAzimuth, azimuth, bevelCuttingType);
-                                    axes = FormatEdgeBevel(curveTool3, bevelEndAzimuth, bevelCuttingType);
+                                    bevelTurnLine = FormatStationaryBevelChange(fourthEdge, bevelWrittenAzimuth, azimuth, bevelCuttingType);
+                                    axes = FormatEdgeBevel(fourthEdge, bevelEndAzimuth, bevelCuttingType);
                                     _ = AppendMoveLine(ref leadBody, bevelTurnLine);
-                                    if (bevelInMiddleLoop = IsInMiddleLoop(curveTool3, middleLoopObjects2, bevelHasMiddleLoop))
+                                    if (bevelInMiddleLoop = IsInMiddleLoop(fourthEdge, middleLoopObjects2, bevelHasMiddleLoop))
                                     {
                                         _ = leadBody.AppendLine(middleLoopOnCode);
                                     }
-                                    _ = leadBody.AppendLine(FormatMove(curveTool3.CurveParam.EndPoint, ref originPoint, ref positionX, ref positionY) + FormatOffset(curveTool3.CurveParam.CenterPoint, ref bevelCurveStart) + ((curveTool3.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + axes);
+                                    _ = leadBody.AppendLine(FormatMove(fourthEdge.CurveParam.EndPoint, ref originPoint, ref positionX, ref positionY) + FormatOffset(fourthEdge.CurveParam.CenterPoint, ref bevelCurveStart) + ((fourthEdge.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + axes);
                                     bevelWrittenAzimuth = bevelEndAzimuth;
                                     if (bevelInMiddleLoop)
                                     {
@@ -2636,7 +2636,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             _ = new List<Dictionary<int, double>>();
             List<List<CAngleData>> list = [];
-            List<string> list2 = [.. lines];
+            List<string> otherLines = [.. lines];
             for (int i = 0; i < lines.Count; i++)
             {
                 string text = lines[i];
@@ -2700,18 +2700,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         if (angle.IsChanged)
                         {
-                            ApplyCAngle(list2, angle);
+                            ApplyCAngle(otherLines, angle);
                         }
                     }
                     if (item.Count > 1 && item[0].EndAngle != item[1].StartAngle)
                     {
                         item[0].StartAngle = item[1].StartAngle;
                         item[0].EndAngle = item[0].StartAngle;
-                        ApplyCAngle(list2, item[0]);
+                        ApplyCAngle(otherLines, item[0]);
                     }
                 }
             }
-            return list2;
+            return otherLines;
         }
 
         private static void ApplyCAngle(List<string> lines, CAngleData angle)

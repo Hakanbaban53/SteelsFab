@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 num = 3.0;
             }
 
-            bool flag2 = false;
+            bool canDeleteLoopsFromCloseShape = false;
             SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
             if (leadPointBasedOnLeadDrawingObjects == null)
             {
@@ -194,9 +194,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
                     closeShapeTool = class2.CloseShapeTool_0;
-                    flag2 = LoopHelper.CanDeleteLoopsFromCloseShape(closeShapeTool);
+                    canDeleteLoopsFromCloseShape = LoopHelper.CanDeleteLoopsFromCloseShape(closeShapeTool);
                 }
-                if (flag && flag2)
+                if (flag && canDeleteLoopsFromCloseShape)
                 {
                     bool flag3;
                     if (!(flag3 = Method2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint)))
@@ -216,10 +216,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
                     bool flag4 = false;
-                    CloseShapeTool? closeShapeTool2 = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
-                    List<IDrawObject> drawingObjects = (closeShapeTool2 ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
-                    CloseShapeTool? topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
-                    CloseShapeTool? bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
+                    CloseShapeTool? closeShape = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
+                    List<IDrawObject> drawingObjects = (closeShape ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
+                    CloseShapeTool? topBevelCloseShape = closeShape.TopBevelCloseShape;
+                    CloseShapeTool? bottomBevelCloseShape = closeShape.BottomBevelCloseShape;
                     Method5(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."));
                     _ = (class2 ?? throw new UnreachableException("class2 has no value.")).Int32_0;
                     CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
@@ -270,8 +270,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CAMShapeTool? camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
                         CloseShapeTool closedShapeOuterLayer = (camShape ?? throw new UnreachableException("camShape has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer();
-                        CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
-                        List<IDrawObject> drawingObjects2 = closeShapeTool3.CloseShapeParam.DrawingObjects;
+                        CloseShapeTool otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
+                        List<IDrawObject> drawingObjects2 = otherCloseShape.CloseShapeParam.DrawingObjects;
                         string uniqueID = camShape.UniqueID;
                         string id = closedShapeOuterLayer.Id;
                         foreach (IDrawObject item in list_)
@@ -330,9 +330,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (selectedLeadPoint.IsOuterCloseShapeLead && LeadPoint.HasSideAndBevelTransition(closeShapeTool))
                     {
                         IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
-                        IDrawObject? idrawObject_1 = ShapeHelper.GetNextNonLoopShape(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
+                        IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         bool flag = (previousNonLoopShape ?? throw new UnreachableException("idrawObject_0 has no value.")).ShapeParam.HasBevel() || (previousNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
-                        bool flag2 = (idrawObject_1 ?? throw new UnreachableException("idrawObject_1 has no value.")).ShapeParam.HasBevel() || (idrawObject_1.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
+                        bool flag2 = (nextNonLoopShape ?? throw new UnreachableException("idrawObject_1 has no value.")).ShapeParam.HasBevel() || (nextNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
                         if (flag || flag2)
                         {
                             CloseShapeTool closedShapeOuterLayer = selectedLeadPoint.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();
@@ -341,17 +341,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                             CloseShapeTool closeShape = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
                             _ = closeShape.CloseShapeParam.DrawingObjects;
                             List<IDrawObject> list = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
-                            IDrawObject? idrawObject_2 = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == previousNonLoopShape.FamilyId);
-                            IDrawObject? drawObject = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == idrawObject_1.FamilyId);
+                            IDrawObject? otherDrawObject = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == previousNonLoopShape.FamilyId);
+                            IDrawObject? drawObject = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == nextNonLoopShape.FamilyId);
                             drawObjects = [];
-                            if (idrawObject_2 != null)
+                            if (otherDrawObject != null)
                             {
-                                IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(idrawObject_2, list, bool_0: false);
-                                while (drawObject != drawObject2 && drawObject2 != null)
+                                IDrawObject? otherNextNonLoopShape = ShapeHelper.GetNextNonLoopShape(otherDrawObject, list, bool_0: false);
+                                while (drawObject != otherNextNonLoopShape && otherNextNonLoopShape != null)
                                 {
-                                    drawObjects.Add(drawObject2);
-                                    _ = list.Remove(drawObject2);
-                                    drawObject2 = ShapeHelper.GetNextNonLoopShape(idrawObject_2, list, bool_0: false);
+                                    drawObjects.Add(otherNextNonLoopShape);
+                                    _ = list.Remove(otherNextNonLoopShape);
+                                    otherNextNonLoopShape = ShapeHelper.GetNextNonLoopShape(otherDrawObject, list, bool_0: false);
                                 }
                             }
                         }

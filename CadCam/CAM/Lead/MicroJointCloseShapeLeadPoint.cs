@@ -301,17 +301,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             for (int i = 0; i < drawObjects.Count; i++)
             {
                 bool flag = false;
-                IDrawObject drawObject2 = drawObjects[i];
-                if (drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
+                IDrawObject otherDrawObject = drawObjects[i];
+                if (otherDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
                     continue;
                 }
-                UnitPoint[] polylinePoints = drawObject2.GetPolylinePoints(isAllPoints: true);
+                UnitPoint[] polylinePoints = otherDrawObject.GetPolylinePoints(isAllPoints: true);
                 for (int j = 0; j < polylinePoints.Length - 1; j++)
                 {
                     if (LineHelper.IsFloatingPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, pointTolerance))
                     {
-                        drawObject = drawObject2;
+                        drawObject = otherDrawObject;
                         flag = true;
                         break;
                     }
@@ -377,12 +377,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return closeShapeTool;
             }
-            List<IDrawObject> list_1 = [];
+            List<IDrawObject> drawObjects = [];
             list_0.ForEach(list_2 =>
             {
-                list_1.AddRange(list_2.CloneWithSameId());
+                drawObjects.AddRange(list_2.CloneWithSameId());
             });
-            return CreateCuttingContour(list_1, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
+            return CreateCuttingContour(drawObjects, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
         }
 
         private static CloseShapeTool CreateCuttingContour(List<IDrawObject> drawObjects, CloseShapeCuttingSequence? closeShapeCuttingSequence, bool bool_0)

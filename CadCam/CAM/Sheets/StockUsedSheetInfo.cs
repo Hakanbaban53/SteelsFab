@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal class StockUsedSheetInfo : StockSheetInfo, ICloneable
     {
-        private RectangleF rectangleF_0;
+        private RectangleF rectangleF;
 
         public StockUsedPortionInfo? UsedPortionInfo { get; set; }
 
@@ -20,8 +20,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public RectangleF RemainingSheetBoundingBox
         {
-            get => rectangleF_0;
-            set => rectangleF_0 = value;
+            get => rectangleF;
+            set => rectangleF = value;
         }
 
         public List<RemnantTextMarkInfo>? RemnantMarkingTexts { get; set; }
@@ -93,14 +93,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
             {
                 RectangleF boundingRect = item.GetBoundingRect();
                 boundingRect.Inflate(0.5, 0.5);
-                foreach (IDrawObject item2 in list)
+                foreach (IDrawObject drawObject in list)
                 {
-                    if (item != item2)
+                    if (item != drawObject)
                     {
-                        RectangleF boundingRect2 = item2.GetBoundingRect();
+                        RectangleF boundingRect2 = drawObject.GetBoundingRect();
                         if (boundingRect.ContainsIn4Precision(boundingRect2))
                         {
-                            drawObjects.Add(item2);
+                            drawObjects.Add(drawObject);
                         }
                     }
                 }

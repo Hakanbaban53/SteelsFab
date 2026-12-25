@@ -88,36 +88,36 @@ namespace SteelsFab.CadCam.CAM.Commands
             wpfcommonCanvas0.DoInvalidate();
         }
 
-        public static bool CheckLinesAreParallelBasedOnGapDifference(LineTool precedingLine, LineTool lineTool1)
+        public static bool CheckLinesAreParallelBasedOnGapDifference(LineTool precedingLine, LineTool line)
         {
             ArgumentNullException.ThrowIfNull(precedingLine);
-            ArgumentNullException.ThrowIfNull(lineTool1);
-            if (!(precedingLine.LineParam.Angle.Round(1) % 180.0).EqualsInPrecision(lineTool1.LineParam.Angle.Round(1) % 180.0, 0.1))
+            ArgumentNullException.ThrowIfNull(line);
+            if (!(precedingLine.LineParam.Angle.Round(1) % 180.0).EqualsInPrecision(line.LineParam.Angle.Round(1) % 180.0, 0.1))
             {
                 return false;
             }
-            if (precedingLine.LineParam.Angle % 180.0 == lineTool1.LineParam.Angle % 180.0)
+            if (precedingLine.LineParam.Angle % 180.0 == line.LineParam.Angle % 180.0)
             {
                 return true;
             }
             LineTool lineTool = (LineTool)precedingLine.Clone();
-            LineTool lineTool2 = (LineTool)lineTool1.Clone();
-            if (lineTool.LineParam.Length > lineTool2.LineParam.Length)
+            LineTool otherLine = (LineTool)line.Clone();
+            if (lineTool.LineParam.Length > otherLine.LineParam.Length)
             {
-                (lineTool2, lineTool) = (lineTool, lineTool2);
+                (otherLine, lineTool) = (lineTool, otherLine);
             }
             int num = Smethod11(lineTool);
-            int num2 = Smethod11(lineTool2);
+            int num2 = Smethod11(otherLine);
             if (num != num2)
             {
-                lineTool2.RotateShape(180.0, lineTool2.LineParam.StartPoint);
+                otherLine.RotateShape(180.0, otherLine.LineParam.StartPoint);
             }
-            UnitPoint offSet = lineTool2.LineParam.StartPoint - lineTool.LineParam.StartPoint;
+            UnitPoint offSet = otherLine.LineParam.StartPoint - lineTool.LineParam.StartPoint;
             lineTool.Move(offSet);
-            UnitPoint unitPoint_ = lineTool2.LineParam.EndPoint;
-            if (lineTool.LineParam.Length != lineTool2.LineParam.Length)
+            UnitPoint unitPoint_ = otherLine.LineParam.EndPoint;
+            if (lineTool.LineParam.Length != otherLine.LineParam.Length)
             {
-                unitPoint_ = HitUtil.LineEndpointFloating(lineTool2.LineParam.StartPoint, ConversionHelper.DegressToRadians(lineTool2.LineParam.Angle), lineTool.LineParam.Length, roundToWhole: false);
+                unitPoint_ = HitUtil.LineEndpointFloating(otherLine.LineParam.StartPoint, ConversionHelper.DegressToRadians(otherLine.LineParam.Angle), lineTool.LineParam.Length, roundToWhole: false);
             }
             return PointHelper.Distance(unitPoint_, lineTool.LineParam.EndPoint) <= 0.001;
         }

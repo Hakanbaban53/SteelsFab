@@ -44,8 +44,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     ArcTool arcTool = (ArcTool)secondDrawObject;
                     double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, unitPoint);
-                    UnitPoint unitPoint5 = FindNearestRadialPoint(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
-                    return !arcTool.PointInObject(canvas, unitPoint5) ? UnitPoint.Empty : unitPoint5;
+                    UnitPoint nearestRadialPoint = FindNearestRadialPoint(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
+                    return !arcTool.PointInObject(canvas, nearestRadialPoint) ? UnitPoint.Empty : nearestRadialPoint;
                 }
                 if (secondDrawObject is not Arc3Tool arc3Tool)
                 {
@@ -64,14 +64,14 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.Rectangle)
                     {
                         RectangleTool rectangleTool = (RectangleTool)secondDrawObject;
-                        List<UnitPoint> list_2 = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
-                        return Smethod25(list_2, unitPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
+                        List<UnitPoint> unitPoints = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
+                        return Smethod25(unitPoints, unitPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
                     }
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.PolyLine)
                     {
                         PolyLineTool polyLineTool = (PolyLineTool)secondDrawObject;
-                        List<UnitPoint> list_3 = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
-                        return Smethod25(list_3, unitPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
+                        List<UnitPoint> otherUnitPoints = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
+                        return Smethod25(otherUnitPoints, unitPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
                     }
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.Ellipse)
                     {
@@ -82,8 +82,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     return UnitPoint.Empty;
                 }
                 double double_3 = LineHelper.LineAngle(arc3Tool.Arc3Param.CenterPoint, unitPoint);
-                UnitPoint unitPoint6 = FindNearestRadialPoint(double_3, arc3Tool.Arc3Param.Radius, arc3Tool.Arc3Param.CenterPoint, endPoint);
-                return !arc3Tool.PointInObject(canvas, unitPoint6) ? UnitPoint.Empty : unitPoint6;
+                UnitPoint otherNearestRadialPoint = FindNearestRadialPoint(double_3, arc3Tool.Arc3Param.Radius, arc3Tool.Arc3Param.CenterPoint, endPoint);
+                return !arc3Tool.PointInObject(canvas, otherNearestRadialPoint) ? UnitPoint.Empty : otherNearestRadialPoint;
             }
             return UnitPoint.Empty;
         }
@@ -108,22 +108,22 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = (ArcTool)secondDrawObject;
-                    UnitPoint unitPoint2 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: false);
-                    UnitPoint unitPoint3 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: true);
-                    return PointHelper.Distance(mousePoint, unitPoint2).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, unitPoint3))
-                        ? unitPoint2
-                        : unitPoint3;
+                    UnitPoint secondUnitPoint = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: false);
+                    UnitPoint otherSecondUnitPoint = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: true);
+                    return PointHelper.Distance(mousePoint, secondUnitPoint).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, otherSecondUnitPoint))
+                        ? secondUnitPoint
+                        : otherSecondUnitPoint;
                 }
                 if (secondDrawObject is not Arc3Tool arc3Tool)
                 {
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.Circle)
                     {
                         CircleTool circleTool = (CircleTool)secondDrawObject;
-                        UnitPoint unitPoint4 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: false);
-                        UnitPoint unitPoint5 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: true);
-                        return PointHelper.Distance(mousePoint, unitPoint4).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, unitPoint5))
-                            ? unitPoint4
-                            : unitPoint5;
+                        UnitPoint thirdSecondUnitPoint = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: false);
+                        UnitPoint fourthSecondUnitPoint = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: true);
+                        return PointHelper.Distance(mousePoint, thirdSecondUnitPoint).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, fourthSecondUnitPoint))
+                            ? thirdSecondUnitPoint
+                            : fourthSecondUnitPoint;
                     }
                     if (secondDrawObject.ObjectType == CommonEnums.EShape.Ellipse)
                     {
@@ -159,8 +159,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 ArcTool arcTool = (ArcTool)secondDrawObject;
                 double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, endPoint);
-                UnitPoint unitPoint2 = FindNearestRadialPoint(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
-                return !arcTool.PointInObject(canvas, unitPoint2) ? UnitPoint.Empty : unitPoint2;
+                UnitPoint nearestRadialPoint = FindNearestRadialPoint(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
+                return !arcTool.PointInObject(canvas, nearestRadialPoint) ? UnitPoint.Empty : nearestRadialPoint;
             }
             if (secondDrawObject is not Arc3Tool arc3Tool)
             {
@@ -179,14 +179,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Rectangle)
                 {
                     RectangleTool rectangleTool = (RectangleTool)secondDrawObject;
-                    List<UnitPoint> list_2 = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
-                    return Smethod25(list_2, endPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
+                    List<UnitPoint> unitPoints = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
+                    return Smethod25(unitPoints, endPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
                 }
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.PolyLine)
                 {
                     PolyLineTool polyLineTool = (PolyLineTool)secondDrawObject;
-                    List<UnitPoint> list_3 = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
-                    return Smethod25(list_3, endPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
+                    List<UnitPoint> otherUnitPoints = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
+                    return Smethod25(otherUnitPoints, endPoint, endPoint, canvas.CoOrdinateSys.GetHitWidth());
                 }
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Ellipse)
                 {
@@ -197,8 +197,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 return UnitPoint.Empty;
             }
             double double_3 = LineHelper.LineAngle(arc3Tool.Arc3Param.CenterPoint, endPoint);
-            UnitPoint unitPoint3 = FindNearestRadialPoint(double_3, arc3Tool.Arc3Param.Radius, arc3Tool.Arc3Param.CenterPoint, endPoint);
-            return !arc3Tool.PointInObject(canvas, unitPoint3) ? UnitPoint.Empty : unitPoint3;
+            UnitPoint otherNearestRadialPoint = FindNearestRadialPoint(double_3, arc3Tool.Arc3Param.Radius, arc3Tool.Arc3Param.CenterPoint, endPoint);
+            return !arc3Tool.PointInObject(canvas, otherNearestRadialPoint) ? UnitPoint.Empty : otherNearestRadialPoint;
         }
 
         internal static LineParameter? GetLineParameter(IDrawObject drawing)
@@ -248,30 +248,30 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (firstLine != null && secondArc != null)
                     {
-                        List<UnitPoint>? list_2 = Smethod28(firstLine, secondArc);
-                        list_2 = Smethod42(canvas, drawObject, list_2);
-                        list_2 = Smethod42(canvas, item, list_2);
-                        if (list_2 != null && list_2.Count != 0)
+                        List<UnitPoint>? unitPoints = Smethod28(firstLine, secondArc);
+                        unitPoints = Smethod42(canvas, drawObject, unitPoints);
+                        unitPoints = Smethod42(canvas, item, unitPoints);
+                        if (unitPoints != null && unitPoints.Count != 0)
                         {
-                            list.AddRange(list_2);
+                            list.AddRange(unitPoints);
                         }
                     }
                     else if (firstLine != null && item.ObjectType == CommonEnums.EShape.Circle)
                     {
-                        List<UnitPoint>? list_3 = Smethod29(firstLine, (CircleTool)item);
-                        list_3 = Smethod42(canvas, drawObject, list_3);
-                        if (list_3 != null && list_3.Count != 0)
+                        List<UnitPoint>? otherUnitPoints = Smethod29(firstLine, (CircleTool)item);
+                        otherUnitPoints = Smethod42(canvas, drawObject, otherUnitPoints);
+                        if (otherUnitPoints != null && otherUnitPoints.Count != 0)
                         {
-                            list.AddRange(list_3);
+                            list.AddRange(otherUnitPoints);
                         }
                     }
                     else if (firstLine != null && (item.ObjectType == CommonEnums.EShape.Rectangle || item.ObjectType == CommonEnums.EShape.Polygon || item.ObjectType == CommonEnums.EShape.PolyLine))
                     {
-                        List<UnitPoint>? list_4 = Smethod30(firstLine, item.GetPolyLine());
-                        list_4 = Smethod42(canvas, drawObject, list_4);
-                        if (list_4 != null && list_4.Count != 0)
+                        List<UnitPoint>? thirdUnitPoints = Smethod30(firstLine, item.GetPolyLine());
+                        thirdUnitPoints = Smethod42(canvas, drawObject, thirdUnitPoints);
+                        if (thirdUnitPoints != null && thirdUnitPoints.Count != 0)
                         {
-                            list.AddRange(list_4);
+                            list.AddRange(thirdUnitPoints);
                         }
                     }
                     else if (firstLine != null && item.ObjectType == CommonEnums.EShape.Ellipse)
@@ -292,12 +292,12 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (drawObject.ObjectType == CommonEnums.EShape.Arc && item.ObjectType == CommonEnums.EShape.Arc)
                     {
-                        List<UnitPoint>? list_5 = Smethod31((ArcTool)drawObject, (ArcTool)item);
-                        list_5 = Smethod42(canvas, drawObject, list_5);
-                        list_5 = Smethod42(canvas, item, list_5);
-                        if (list_5 != null && list_5.Count != 0)
+                        List<UnitPoint>? fourthUnitPoints = Smethod31((ArcTool)drawObject, (ArcTool)item);
+                        fourthUnitPoints = Smethod42(canvas, drawObject, fourthUnitPoints);
+                        fourthUnitPoints = Smethod42(canvas, item, fourthUnitPoints);
+                        if (fourthUnitPoints != null && fourthUnitPoints.Count != 0)
                         {
-                            list.AddRange(list_5);
+                            list.AddRange(fourthUnitPoints);
                         }
                     }
                     else if (drawObject.ObjectType == CommonEnums.EShape.Arc && secondLine != null)
@@ -677,10 +677,10 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int i = 0; i < unitPoints.Count; i++)
             {
                 int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
-                UnitPoint unitPoint_2 = unitPoints[i];
-                UnitPoint unitPoint_3 = unitPoints[nextIndex];
-                UnitPoint unitPoint = LineHelper.NearestPointOnLine(unitPoint_2, unitPoint_3, thirdUnitPoint, bool0: false);
-                if (LineHelper.IsPointInLine(unitPoint_2, unitPoint_3, unitPoint, pointTolerance))
+                UnitPoint otherUnitPoint = unitPoints[i];
+                UnitPoint fourthUnitPoint = unitPoints[nextIndex];
+                UnitPoint unitPoint = LineHelper.NearestPointOnLine(otherUnitPoint, fourthUnitPoint, thirdUnitPoint, bool0: false);
+                if (LineHelper.IsPointInLine(otherUnitPoint, fourthUnitPoint, unitPoint, pointTolerance))
                 {
                     list.Add(unitPoint);
                 }
@@ -920,11 +920,11 @@ namespace SteelsFab.CadCam.Shared.Core
         private static List<UnitPoint> Smethod41(PolyLineTool firstPolyLine, PolyLineTool secondPolyLine)
         {
             List<UnitPoint> list = [];
-            List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(firstPolyLine);
-            List<LineTool> list3 = PolylineHelper.DividePolyLineToLines(secondPolyLine);
-            foreach (LineTool item in list2)
+            List<LineTool> lines = PolylineHelper.DividePolyLineToLines(firstPolyLine);
+            List<LineTool> otherLines = PolylineHelper.DividePolyLineToLines(secondPolyLine);
+            foreach (LineTool item in lines)
             {
-                foreach (LineTool line in list3)
+                foreach (LineTool line in otherLines)
                 {
                     UnitPoint iP = UnitPoint.Empty;
                     int num = IntersectionHelper.LineLineIntersection(item.LineParam, line.LineParam, CommonConstants.IntersectionTestTolerance, ref iP);

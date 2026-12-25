@@ -345,8 +345,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 VertexSnapPoint item = new(this, ArcParam.StartPoint);
                 list.Add(item);
-                VertexSnapPoint item2 = new(this, ArcParam.EndPoint);
-                list.Add(item2);
+                VertexSnapPoint vertexSnapPoint = new(this, ArcParam.EndPoint);
+                list.Add(vertexSnapPoint);
             }
             if (snapPointSettings.CenterSnapPointEnable)
             {
@@ -364,16 +364,16 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         double double_ = ConversionHelper.DegressToRadians(num);
                         UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, double_, ArcParam.Radius, roundToWhole: false);
-                        QuadrantSnapPoint item4 = new(this, unitPoint_);
-                        list.Add(item4);
+                        QuadrantSnapPoint quadrantSnapPoint = new(this, unitPoint_);
+                        list.Add(quadrantSnapPoint);
                     }
                     num2 = -90;
                     for (num = arcBisectorAngle - -90.0; num > ArcParam.StartAngle; num += num2)
                     {
                         double angle = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, angle, ArcParam.Radius, roundToWhole: false);
-                        QuadrantSnapPoint item5 = new(this, unitPoint_2);
-                        list.Add(item5);
+                        UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, angle, ArcParam.Radius, roundToWhole: false);
+                        QuadrantSnapPoint otherQuadrantSnapPoint = new(this, otherUnitPoint);
+                        list.Add(otherQuadrantSnapPoint);
                     }
                 }
                 if (snapPointSettings.MidPointSnapPointEnable)
@@ -415,8 +415,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (snapPointSettings.MidPointSnapPointEnable)
             {
-                VertexSnapPoint item7 = new(this, ArcParam.ArcCenter);
-                list.Add(item7);
+                VertexSnapPoint otherVertexSnapPoint = new(this, ArcParam.ArcCenter);
+                list.Add(otherVertexSnapPoint);
             }
             return list;
         }
@@ -429,8 +429,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 VertexSnapPoint item = new(this, ArcParam.StartPoint);
                 list.Add(item);
-                VertexSnapPoint item2 = new(this, ArcParam.EndPoint);
-                list.Add(item2);
+                VertexSnapPoint vertexSnapPoint = new(this, ArcParam.EndPoint);
+                list.Add(vertexSnapPoint);
                 ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             }
             if (snapPointSettings.CenterSnapPointEnable)
@@ -443,8 +443,8 @@ namespace SteelsFab.CadCam.Shared.Core
             if (snapPointSettings.MidPointSnapPointEnable)
             {
                 list = [];
-                VertexSnapPoint item4 = new(this, ArcParam.ArcCenter);
-                list.Add(item4);
+                VertexSnapPoint otherVertexSnapPoint = new(this, ArcParam.ArcCenter);
+                list.Add(otherVertexSnapPoint);
                 ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
             }
         }

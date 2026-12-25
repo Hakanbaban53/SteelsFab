@@ -84,19 +84,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (CurrentCanvas.InputModifiers == KeyModifiers.Shift)
             {
-                foreach (LineTool item2 in lines.Where(lineTool_0 => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
+                foreach (LineTool line in lines.Where(lineTool_0 => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
                 {
-                    trimOperationArgs.Data.OriginalLines.Add(item2, unitPoint);
+                    trimOperationArgs.Data.OriginalLines.Add(line, unitPoint);
                 }
                 return true;
             }
             if (CurrentCanvas.InputModifiers == KeyModifiers.Control)
             {
-                foreach (LineTool item3 in lines)
+                foreach (LineTool otherLine in lines)
                 {
-                    if (!trimOperationArgs.Data.OriginalLines.TryAdd(item3, unitPoint))
+                    if (!trimOperationArgs.Data.OriginalLines.TryAdd(otherLine, unitPoint))
                     {
-                        _ = trimOperationArgs.Data.OriginalLines.Remove(item3);
+                        _ = trimOperationArgs.Data.OriginalLines.Remove(otherLine);
                     }
                 }
                 return true;
@@ -135,23 +135,23 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 LineTool key = originalLine.Key;
                 UnitPoint value = originalLine.Value;
-                LineParameter lineParameter2 = key.LineParam;
-                UnitPoint unitPoint = new(lineParameter2.StartPoint);
-                UnitPoint unitPoint_ = new(lineParameter2.EndPoint);
-                UnitPoint unitPoint_2 = new(lineParameter.StartPoint);
-                UnitPoint unitPoint_3 = new(lineParameter.EndPoint);
-                UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
+                LineParameter otherLineParameter = key.LineParam;
+                UnitPoint unitPoint = new(otherLineParameter.StartPoint);
+                UnitPoint unitPoint_ = new(otherLineParameter.EndPoint);
+                UnitPoint otherUnitPoint = new(lineParameter.StartPoint);
+                UnitPoint thirdUnitPoint = new(lineParameter.EndPoint);
+                UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint);
                 if (intersectionPoint == UnitPoint.Empty)
                 {
-                    UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: false);
+                    UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, otherUnitPoint, thirdUnitPoint, bool0: true, bool1: false);
                     if (!(apparentIntersectPoint == UnitPoint.Empty))
                     {
-                        lineParameter2.ExtendLineToPoint(apparentIntersectPoint);
+                        otherLineParameter.ExtendLineToPoint(apparentIntersectPoint);
                     }
                 }
                 else
                 {
-                    lineParameter2.AdjustEndPointsToInsterSection(value, intersectionPoint);
+                    otherLineParameter.AdjustEndPointsToInsterSection(value, intersectionPoint);
                 }
             }
         }

@@ -129,10 +129,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     int nextIndex2 = ShapeHelper.GetNextIndex(list.IndexOf(drawObjects.Last()), list.Count);
                     if (nextIndex2 != -1)
                     {
-                        IDrawObject drawObject2 = list[nextIndex2];
-                        if (MicroJointHelper.IsValidObjectToGenerateMicroJoint(drawObject2))
+                        IDrawObject otherDrawObject = list[nextIndex2];
+                        if (MicroJointHelper.IsValidObjectToGenerateMicroJoint(otherDrawObject))
                         {
-                            drawObjects.Add(drawObject2);
+                            drawObjects.Add(otherDrawObject);
                         }
                     }
                 }

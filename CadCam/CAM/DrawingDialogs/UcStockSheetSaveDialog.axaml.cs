@@ -181,18 +181,18 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
                     UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
                     List<CloseShapeTool> closeShapes = [];
-                    item.TextMarkToolParam.TextMarkCloseShapes.ForEach(closeShapeTool_0 =>
+                    item.TextMarkToolParam.TextMarkCloseShapes.ForEach(closeShape =>
                     {
-                        closeShapes.Add((CloseShapeTool)closeShapeTool_0.Clone());
+                        closeShapes.Add((CloseShapeTool)closeShape.Clone());
                     });
-                    foreach (CloseShapeTool item2 in closeShapes)
+                    foreach (CloseShapeTool otherCloseShape in closeShapes)
                     {
-                        MirrorHelper.MirrorCloseShape(axisForFlip, item2, eFlipType);
-                        item2.UpdateMeasurementsAndLocation();
+                        MirrorHelper.MirrorCloseShape(axisForFlip, otherCloseShape, eFlipType);
+                        otherCloseShape.UpdateMeasurementsAndLocation();
                     }
                     RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(closeShapes.Cast<IDrawObject>().ToList());
-                    UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
-                    UnitPoint offSet = unitPoint2 - unitPoint;
+                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
+                    UnitPoint offSet = otherUnitPoint - unitPoint;
                     foreach (CloseShapeTool textMarkCloseShape2 in item.TextMarkToolParam.TextMarkCloseShapes)
                     {
                         MirrorHelper.MirrorCloseShapeForHorizontal(textMarkCloseShape2, unitPoint);

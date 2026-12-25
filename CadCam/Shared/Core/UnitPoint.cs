@@ -337,10 +337,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true) <= double0;
         }
 
-        public readonly bool IsConnected(UnitPoint unitPoint, double arrangeTolerance, ref double double1)
+        public readonly bool IsConnected(UnitPoint unitPoint, double arrangeTolerance, ref double distance)
         {
-            double1 = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true);
-            return double1 <= arrangeTolerance;
+            distance = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true);
+            return distance <= arrangeTolerance;
         }
 
         public static bool IsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double correctionTolerance)
@@ -430,20 +430,20 @@ namespace SteelsFab.CadCam.Shared.Core
             return new UnitPoint(YWhole, 0.0 - XWhole);
         }
 
-        public readonly double DistanceToLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public readonly double DistanceToLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            double num = unitPoint1.Difference(unitPoint0).SquaredLength();
+            double num = secondUnitPoint.Difference(firstUnitPoint).SquaredLength();
             if (!double.IsFinite(num) || num <= double.Epsilon)
             {
-                return Distance(unitPoint0);
+                return Distance(firstUnitPoint);
             }
 
-            double double_ = (((XWhole - unitPoint0.XWhole) * (unitPoint1.XWhole - unitPoint0.XWhole)) + ((YWhole - unitPoint0.YWhole) * (unitPoint1.YWhole - unitPoint0.YWhole))) / num;
-            UnitPoint unitPoint_2 = unitPoint1.Difference(unitPoint0);
-            unitPoint_2.Scale(double_);
-            UnitPoint unitPoint_3 = unitPoint0.Clone();
-            _ = unitPoint_3.Add(unitPoint_2);
-            return Distance(unitPoint_3);
+            double double_ = (((XWhole - firstUnitPoint.XWhole) * (secondUnitPoint.XWhole - firstUnitPoint.XWhole)) + ((YWhole - firstUnitPoint.YWhole) * (secondUnitPoint.YWhole - firstUnitPoint.YWhole))) / num;
+            UnitPoint unitPoint = secondUnitPoint.Difference(firstUnitPoint);
+            unitPoint.Scale(double_);
+            UnitPoint otherUnitPoint = firstUnitPoint.Clone();
+            _ = otherUnitPoint.Add(unitPoint);
+            return Distance(otherUnitPoint);
         }
 
         public readonly bool Equals(UnitPoint other)

@@ -442,10 +442,10 @@ namespace SteelsFab.CadCam.Shared.Core
                     return;
                 }
                 List<IDrawObject> list = [];
-                List<IDrawObject> list2 = [];
-                List<IDrawObject> list3 = [];
-                List<IDrawObject> list4 = [];
-                List<IDrawObject> list5 = [];
+                List<IDrawObject> drawObjects = [];
+                List<IDrawObject> otherDrawObjects = [];
+                List<IDrawObject> thirdDrawObjects = [];
+                List<IDrawObject> fourthDrawObjects = [];
                 List<IDrawObject> list6 = [];
                 List<IDrawObject> list7 = [];
                 List<IDrawObject> list8 = [];
@@ -461,16 +461,16 @@ namespace SteelsFab.CadCam.Shared.Core
                                 list.Add(lstObjShape);
                                 break;
                             case CommonEnums.CanvasLayers.BackgroundLayer:
-                                list2.Add(lstObjShape);
+                                drawObjects.Add(lstObjShape);
                                 break;
                             case CommonEnums.CanvasLayers.InformerLayer:
-                                list3.Add(lstObjShape);
+                                otherDrawObjects.Add(lstObjShape);
                                 break;
                             case CommonEnums.CanvasLayers.InActiveLayer:
-                                list4.Add(lstObjShape);
+                                thirdDrawObjects.Add(lstObjShape);
                                 break;
                             case CommonEnums.CanvasLayers.SnapPointLayer:
-                                list5.Add(lstObjShape);
+                                fourthDrawObjects.Add(lstObjShape);
                                 break;
                             case CommonEnums.CanvasLayers.CrossHairLinesLayer:
                                 list6.Add(lstObjShape);
@@ -490,10 +490,10 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
                 ICanvasLayer? canvasLayer = Method0(list);
-                ICanvasLayer? canvasLayer2 = Method0(list2);
-                _ = Method0(list3);
-                ICanvasLayer? canvasLayer3 = Method0(list4);
-                _ = Method0(list5);
+                ICanvasLayer? canvasLayer2 = Method0(drawObjects);
+                _ = Method0(otherDrawObjects);
+                ICanvasLayer? canvasLayer3 = Method0(thirdDrawObjects);
+                _ = Method0(fourthDrawObjects);
                 _ = Method0(list6);
                 ICanvasLayer? canvasLayer4 = Method0(list7);
                 ICanvasLayer? canvasLayer5 = Method0(list8);
@@ -506,11 +506,11 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     if (canvasLayer3 != null)
                     {
-                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer3, list4));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer3, thirdDrawObjects));
                     }
                     if (canvasLayer2 != null)
                     {
-                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer2, list2));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer2, drawObjects));
                     }
                     if (canvasLayer4 != null)
                     {

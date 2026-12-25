@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private class LeadPointEditInput
         {
-            private UnitPoint unitPoint_0;
+            private UnitPoint unitPoint;
 
             private UnitPoint unitPoint_1;
 
@@ -27,8 +27,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             [LocalizedDisplayName("LeadPointOnShape")]
             public UnitPoint UnitPoint_0
             {
-                get => unitPoint_0;
-                set => unitPoint_0 = value;
+                get => unitPoint;
+                set => unitPoint = value;
             }
 
             [LocalizedDisplayName("OtherLeadPoint")]
@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             private double double_0;
 
             private double double_1;
-            private UnitPoint unitPoint_0;
+            private UnitPoint unitPoint;
 
             [LocalizedDisplayName("IsLeadIn")]
             [ReadOnly(true)]
@@ -58,8 +58,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             [ReadOnly(true)]
             public UnitPoint UnitPoint_0
             {
-                get => unitPoint_0;
-                set => unitPoint_0 = value;
+                get => unitPoint;
+                set => unitPoint = value;
             }
 
             [LocalizedDisplayName("Radius")]
@@ -219,24 +219,24 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag2 = (defaultLeadSettings.IsInnerLeadInAsArcSelected ? defaultLeadSettings.InnerLeadInArcLength : defaultLeadSettings.InnerLeadInLength) > 0.0;
             bool flag3 = (defaultLeadSettings.IsOuterLeadOutAsArcSelected ? defaultLeadSettings.OuterLeadOutArcLength : defaultLeadSettings.OuterLeadOutLength) > 0.0;
             bool flag4 = (defaultLeadSettings.IsOuterLeadInAsArcSelected ? defaultLeadSettings.OuterLeadInArcLength : defaultLeadSettings.OuterLeadInLength) > 0.0;
-            bool flag5;
+            bool isLeadPointValid;
             if (bool_4)
             {
-                flag5 = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
-                if (flag5 && flag)
+                isLeadPointValid = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                if (isLeadPointValid && flag)
                 {
-                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
+                    isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
             else
             {
-                flag5 = !flag4 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
-                if (flag5 && flag3)
+                isLeadPointValid = !flag4 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                if (isLeadPointValid && flag3)
                 {
-                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
+                    isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
-            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
+            return isLeadPointValid && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
         private void Method4()

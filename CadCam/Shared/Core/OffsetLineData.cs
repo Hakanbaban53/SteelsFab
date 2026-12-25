@@ -2,7 +2,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class OffsetLineData
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         public LineTool? Line { get; set; }
 
@@ -10,8 +10,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public UnitPoint OffsetSide
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
     }
 }

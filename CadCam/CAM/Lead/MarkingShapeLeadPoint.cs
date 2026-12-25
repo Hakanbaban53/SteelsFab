@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             leadPoint.DrawObjects = list_;
             IDrawObject drawObject = leadPoint.DrawObjects.First();
-            IDrawObject drawObject2 = leadPoint.DrawObjects.Last();
+            IDrawObject otherDrawObject = leadPoint.DrawObjects.Last();
             switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Curve:
@@ -161,11 +161,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     PlaceMarkingLeadOnEllipse(drawObject, leadPoint, configuration);
                     break;
             }
-            switch (drawObject2.ObjectType)
+            switch (otherDrawObject.ObjectType)
             {
                 case CommonEnums.EShape.Line:
                 case CommonEnums.EShape.Curve:
-                    leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(drawObject2);
+                    leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(otherDrawObject);
                     leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
                     return true;
                 case CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
@@ -208,7 +208,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ShapeHelper.ReverseShapes(ref drawObjects);
             }
             IDrawObject drawObject = drawObjects.First();
-            IDrawObject drawObject2 = drawObjects.Last();
+            IDrawObject otherDrawObject = drawObjects.Last();
             switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Curve:
@@ -249,11 +249,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     PlaceMarkingLeadOnEllipse(drawObject, leadPoint, configuration);
                     break;
             }
-            switch (drawObject2.ObjectType)
+            switch (otherDrawObject.ObjectType)
             {
                 case CommonEnums.EShape.Line:
                 case CommonEnums.EShape.Curve:
-                    leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(drawObject2);
+                    leadPoint.LoPointOnShape = ShapeHelper.GetEndPoint(otherDrawObject);
                     leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
                     return true;
                 case CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or

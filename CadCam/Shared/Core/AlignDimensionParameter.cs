@@ -531,7 +531,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             UnitPoint unitPoint = UnitPoint.Empty;
-            UnitPoint unitPoint2 = UnitPoint.Empty;
+            UnitPoint otherUnitPoint = UnitPoint.Empty;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
                 if ((DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).Count == 1)
@@ -547,19 +547,19 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         return;
                     }
-                    unitPoint2 = dimensionOwnerDetail2.Points.Last();
-                    if (unitPoint2.IsEmpty)
+                    otherUnitPoint = dimensionOwnerDetail2.Points.Last();
+                    if (otherUnitPoint.IsEmpty)
                     {
                         return;
                     }
                     unitPoint = PointHelper.GetRotatedPoint(unitPoint, referencePoint, degree);
                     dimensionOwnerDetail2.Points[0] = unitPoint;
-                    unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[^1] = unitPoint2;
+                    otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
+                    dimensionOwnerDetail2.Points[^1] = otherUnitPoint;
                     if (!IsNullOrEmpty(dimensionOwnerDetail))
                     {
                         dimensionOwnerDetail.Points[0] = unitPoint;
-                        dimensionOwnerDetail.Points[dimensionOwnerDetail2.Points.Count - 1] = unitPoint2;
+                        dimensionOwnerDetail.Points[dimensionOwnerDetail2.Points.Count - 1] = otherUnitPoint;
                     }
                 }
                 else if (DimensionOwnerDetails.Count == 2)
@@ -602,24 +602,24 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             return;
                         }
-                        unitPoint2 = dimensionOwnerDetail6.Points.First();
-                        if (unitPoint2.IsEmpty)
+                        otherUnitPoint = dimensionOwnerDetail6.Points.First();
+                        if (otherUnitPoint.IsEmpty)
                         {
                             return;
                         }
                     }
                     else
                     {
-                        unitPoint2 = dimensionOwnerDetail6.Points.First();
-                        if (unitPoint2.IsEmpty)
+                        otherUnitPoint = dimensionOwnerDetail6.Points.First();
+                        if (otherUnitPoint.IsEmpty)
                         {
                             return;
                         }
-                        unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                        dimensionOwnerDetail6.Points[0] = unitPoint2;
+                        otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
+                        dimensionOwnerDetail6.Points[0] = otherUnitPoint;
                         if (!IsNullOrEmpty(dimensionOwnerDetail5))
                         {
-                            dimensionOwnerDetail5.Points[0] = unitPoint2;
+                            dimensionOwnerDetail5.Points[0] = otherUnitPoint;
                         }
                     }
                 }
@@ -627,7 +627,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                DimensionObjects = GetAlignDimensionObjects(unitPoint, unitPoint2);
+                DimensionObjects = GetAlignDimensionObjects(unitPoint, otherUnitPoint);
                 return;
             }
             bool flag = false;
@@ -665,16 +665,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                unitPoint2 = dimensionOwnerDetail10.Points.First();
-                if (unitPoint2.IsEmpty)
+                otherUnitPoint = dimensionOwnerDetail10.Points.First();
+                if (otherUnitPoint.IsEmpty)
                 {
                     return;
                 }
             }
             else
             {
-                unitPoint2 = dimensionOwnerDetail10.Points.First();
-                if (unitPoint2.IsEmpty)
+                otherUnitPoint = dimensionOwnerDetail10.Points.First();
+                if (otherUnitPoint.IsEmpty)
                 {
                     return;
                 }
@@ -695,18 +695,18 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (flag2)
             {
-                unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                dimensionOwnerDetail10.Points[0] = unitPoint2;
+                otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
+                dimensionOwnerDetail10.Points[0] = otherUnitPoint;
                 if (!IsNullOrEmpty(dimensionOwnerDetail9))
                 {
-                    dimensionOwnerDetail9.Points[0] = unitPoint2;
+                    dimensionOwnerDetail9.Points[0] = otherUnitPoint;
                 }
             }
             MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
             Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
             Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
             Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-            DimensionObjects = GetAlignDimensionObjects(unitPoint, unitPoint2);
+            DimensionObjects = GetAlignDimensionObjects(unitPoint, otherUnitPoint);
         }
 
         private List<IDrawObject> GetAlignDimensionObjects(UnitPoint startPoint, UnitPoint endPoint)
@@ -718,22 +718,22 @@ namespace SteelsFab.CadCam.Shared.Core
             int num3 = num.GreaterThanInP4(num2) ? (-90) : 90;
             double double_ = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - num2))) * PointHelper.Distance(startPoint, MousePoint);
             UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), double_, roundToWhole: false);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), double_, roundToWhole: false);
-            double num4 = LineHelper.LineAngle(unitPoint, unitPoint2);
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
+            UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), double_, roundToWhole: false);
+            double num4 = LineHelper.LineAngle(unitPoint, otherUnitPoint);
+            UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, otherUnitPoint);
             string dimensionText = GetDimensionText(startPoint, endPoint);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
             UnitPoint startPoint2 = new(unitPoint_.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint_.Y + (dimensionTextBoundingBox.Height / 2.0));
-            double double_2 = (dimensionTextBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
-            UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4 + 180.0), double_2, bool0: false);
-            UnitPoint anotherPoint = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4), double_2, bool0: false);
+            double offsetBy = (dimensionTextBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
+            UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4 + 180.0), offsetBy, bool0: false);
+            UnitPoint anotherPoint = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4), offsetBy, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
-            if (PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength))
+            if (PointHelper.Distance(unitPoint, otherUnitPoint) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength))
             {
-                unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), minBirdgeLineLength, bool0: false);
-                anotherPoint = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4), minBirdgeLineLength, bool0: false);
+                thirdUnitPoint = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), minBirdgeLineLength, bool0: false);
+                anotherPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(num4), minBirdgeLineLength, bool0: false);
                 double num5 = 0.0;
-                double num6 = LineHelper.LineAngle(unitPoint, unitPoint3);
+                double num6 = LineHelper.LineAngle(unitPoint, thirdUnitPoint);
                 if (num6 is not 0.0 and not 180.0)
                 {
                     if (num6 is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
@@ -753,8 +753,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     num5 = 90.0;
                 }
                 double dimensionTailLineLength = GetDimensionTailLineLength();
-                UnitPoint p = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(num5), dimensionTailLineLength, bool0: false);
-                list.Add(LineTool.GetLine(new LineParameter(unitPoint3, p)));
+                UnitPoint p = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(num5), dimensionTailLineLength, bool0: false);
+                list.Add(LineTool.GetLine(new LineParameter(thirdUnitPoint, p)));
                 if (num5 == 0.0)
                 {
                     startPoint2 = new UnitPoint(p.X + (dimensionTextBoundingBox.Height / 2.0), p.Y + (dimensionTextBoundingBox.Height / 2.0));
@@ -768,14 +768,14 @@ namespace SteelsFab.CadCam.Shared.Core
                     startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width / 2.0), p.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
                 }
             }
-            List<UnitPoint> list2 = [startPoint, unitPoint, unitPoint3];
-            PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list2));
-            List<UnitPoint> list3 = [endPoint, unitPoint2, anotherPoint];
-            PolyLineTool polyLine2 = PolyLineTool.GetPolyLine(new PolyLineParameter(list3));
+            List<UnitPoint> points = [startPoint, unitPoint, thirdUnitPoint];
+            PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(points));
+            List<UnitPoint> unitPoints = [endPoint, otherUnitPoint, anotherPoint];
+            PolyLineTool polyLine2 = PolyLineTool.GetPolyLine(new PolyLineParameter(unitPoints));
             list.Add(polyLine);
             list.Add(polyLine2);
-            IDrawObject arrow = GetArrow(unitPoint, unitPoint3);
-            IDrawObject arrow2 = GetArrow(unitPoint2, anotherPoint);
+            IDrawObject arrow = GetArrow(unitPoint, thirdUnitPoint);
+            IDrawObject arrow2 = GetArrow(otherUnitPoint, anotherPoint);
             list.Add(arrow);
             list.Add(arrow2);
             IDrawObject dimensionText2 = GetDimensionText(startPoint2, dimensionText);

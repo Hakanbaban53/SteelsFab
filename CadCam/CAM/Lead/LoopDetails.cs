@@ -5,7 +5,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LoopDetails
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         public IDrawObject? FirstLoopObject { get; set; }
 
@@ -19,8 +19,8 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public UnitPoint MeetPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
     }
 }

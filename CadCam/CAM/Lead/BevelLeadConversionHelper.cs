@@ -598,21 +598,21 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint.IsLeadInAsArcSelected = true;
                         LineTool? lineTool = secondDrawObject as LineTool;
                         double leadChord = LeadConversionHelper.MeasureLeadChord(firstDrawObject);
-                        double num4 = 3.0 * num;
-                        double num5 = 6.28 * num4;
+                        double offsetBy = 3.0 * num;
+                        double num5 = 6.28 * offsetBy;
                         if (leadChord > num5)
                         {
                             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(secondDrawObject, leadPoint.Type);
-                            leadChord = (num4 * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
+                            leadChord = (offsetBy * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                         }
                         double num6 = LineHelper.LineAngle((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                        double num7 = leadChord / (Math.PI * 2.0 * num4) * 360.0;
-                        UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(num6 + 90.0), num4, bool0: false);
+                        double num7 = leadChord / (Math.PI * 2.0 * offsetBy) * 360.0;
+                        UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(num6 + 90.0), offsetBy, bool0: false);
                         double num8 = LineHelper.LineAngle(unitPoint, leadPoint.LiloPointOnShape);
-                        if (leadChord != 0.0 && num4 != 0.0)
+                        if (leadChord != 0.0 && offsetBy != 0.0)
                         {
                             double num9 = num8 - num7;
-                            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, num4, num9, bool0: true);
+                            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, offsetBy, num9, bool0: true);
                             leadPoint.LeadInArcCenterPoint = unitPoint;
                         }
                         else

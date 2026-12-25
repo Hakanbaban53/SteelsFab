@@ -103,7 +103,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return part.ParentParts ?? throw new InvalidOperationException("The part is not made of other parts.");
         }
 
-        public static bool IsValidConnectedPartForNesting(ConnectedPartInfo connectedPartInfo0, ref bool bool0)
+        public static bool IsValidConnectedPartForNesting(ConnectedPartInfo connectedPartInfo0, ref bool exclude)
         {
             bool flag = true;
             ArgumentNullException.ThrowIfNull(connectedPartInfo0);
@@ -122,7 +122,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                         continue;
                     }
                     flag = false;
-                    bool0 = key.Exclude;
+                    exclude = key.Exclude;
                     break;
                 }
                 flag = false;
@@ -131,7 +131,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return flag;
         }
 
-        public static bool IsValidCommonCutPartForNesting(CommonCutPartInfo commonCutPartInfo0, ref bool bool0)
+        public static bool IsValidCommonCutPartForNesting(CommonCutPartInfo commonCutPartInfo0, ref bool exclude)
         {
             bool flag = true;
             ArgumentNullException.ThrowIfNull(commonCutPartInfo0);
@@ -150,7 +150,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                         continue;
                     }
                     flag = false;
-                    bool0 = key.Exclude;
+                    exclude = key.Exclude;
                     break;
                 }
                 flag = false;
@@ -159,7 +159,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return flag;
         }
 
-        public static bool IsValidGroupPartForNesting(GroupedPartInfo groupedPartInfo0, ref bool bool0)
+        public static bool IsValidGroupPartForNesting(GroupedPartInfo groupedPartInfo0, ref bool exclude)
         {
             bool flag = true;
             ArgumentNullException.ThrowIfNull(groupedPartInfo0);
@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                         continue;
                     }
                     flag = false;
-                    bool0 = key.Exclude;
+                    exclude = key.Exclude;
                     break;
                 }
                 flag = false;
@@ -580,43 +580,43 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 else if (partInfo is ConnectedPartInfo)
                 {
-                    List<IDrawObject> list2 = [];
+                    List<IDrawObject> lstObjects = [];
                     empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(path));
                     if (partInfo.Part is CAMShapeTool)
                     {
                         ((CAMShapeTool)partInfo.Part).Data = empty;
                     }
-                    list2.Add(partInfo.RequirePart());
-                    _ = DrawingFileFormats.ForPath(path).Save(list2, empty);
+                    lstObjects.Add(partInfo.RequirePart());
+                    _ = DrawingFileFormats.ForPath(path).Save(lstObjects, empty);
                 }
                 else
                 {
-                    List<IDrawObject> list3 = [];
+                    List<IDrawObject> drawObjects = [];
                     CAMShapeTool cAMShapeTool = (CAMShapeTool)partInfo.RequirePart();
                     empty = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueTmpStandardPartFileName(Path.GetExtension(path)));
                     if (partInfo is SinglePartInfo { RealPart: CAMShapeTool original })
                     {
                         CAMShapeTool copy = (CAMShapeTool)original.Clone();
                         copy.Data = empty;
-                        list3.AddRange(copy.GetDrawingObjects());
+                        drawObjects.AddRange(copy.GetDrawingObjects());
                     }
                     else if (partInfo.ParentParts == null)
                     {
                         IDrawObject? drawObject = cAMShapeTool.Offset(double0 / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone());
                         if (drawObject != null)
                         {
-                            list3.AddRange(((CAMShapeTool)drawObject).GetDrawingObjects());
+                            drawObjects.AddRange(((CAMShapeTool)drawObject).GetDrawingObjects());
                         }
                         else
                         {
-                            list3.AddRange(cAMShapeTool.GetDrawingObjects());
+                            drawObjects.AddRange(cAMShapeTool.GetDrawingObjects());
                         }
                     }
                     else
                     {
-                        list3.AddRange(cAMShapeTool.GetDrawingObjects());
+                        drawObjects.AddRange(cAMShapeTool.GetDrawingObjects());
                     }
-                    _ = DrawingFileFormats.ForPath(path).Save(list3, empty);
+                    _ = DrawingFileFormats.ForPath(path).Save(drawObjects, empty);
                 }
                 partInfo.Data = empty;
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
@@ -642,24 +642,24 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         public static List<ConnectedPartInfo> GetConnectedPartInfoFromSinglePart(CamCanvas wpfcamCanvas0, SinglePartInfo singlePartInfo0)
         {
-            List<ConnectedPartInfo> list_0 = [];
+            List<ConnectedPartInfo> connectedPartInfos = [];
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            List<ConnectedPartInfo> list_1 = [.. wpfcamCanvas0.PartsCollection.OfType<ConnectedPartInfo>()];
-            list_0 = [.. list_1.Where(connectedPartInfo_0 => connectedPartInfo_0.RequireParentParts().Any(keyValuePair_0 => keyValuePair_0.Key is SinglePartInfo && keyValuePair_0.Key.RequirePart().Id == singlePartInfo0.RequirePart().Id))];
-            list_0.ForEach(connectedPartInfo_0 =>
+            List<ConnectedPartInfo> otherConnectedPartInfos = [.. wpfcamCanvas0.PartsCollection.OfType<ConnectedPartInfo>()];
+            connectedPartInfos = [.. otherConnectedPartInfos.Where(connectedPartInfo_0 => connectedPartInfo_0.RequireParentParts().Any(keyValuePair_0 => keyValuePair_0.Key is SinglePartInfo && keyValuePair_0.Key.RequirePart().Id == singlePartInfo0.RequirePart().Id))];
+            connectedPartInfos.ForEach(connectedPartInfo_0 =>
             {
-                _ = list_1.Remove(connectedPartInfo_0);
+                _ = otherConnectedPartInfos.Remove(connectedPartInfo_0);
             });
             int int_0;
-            for (int_0 = 0; int_0 < list_0.Count; int_0++)
+            for (int_0 = 0; int_0 < connectedPartInfos.Count; int_0++)
             {
-                List<ConnectedPartInfo> list = [.. list_1.Where(connectedPartInfo_0 => connectedPartInfo_0.RequireParentParts().Any(keyValuePair_0 => keyValuePair_0.Key.RequirePart().Id == list_0[int_0].RequirePart().Id))];
+                List<ConnectedPartInfo> list = [.. otherConnectedPartInfos.Where(connectedPartInfo_0 => connectedPartInfo_0.RequireParentParts().Any(keyValuePair_0 => keyValuePair_0.Key.RequirePart().Id == connectedPartInfos[int_0].RequirePart().Id))];
                 if (list != null && list.Count != 0)
                 {
-                    list_0.AddRange(list);
+                    connectedPartInfos.AddRange(list);
                 }
             }
-            return list_0;
+            return connectedPartInfos;
         }
 
     }

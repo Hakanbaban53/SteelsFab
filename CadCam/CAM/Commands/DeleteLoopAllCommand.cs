@@ -189,16 +189,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             ToolPath toolPath = camCanvas.ToolPath;
             CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
             LeadPoint? leadPoint = toolPath.FindLeadPoint(closedShapeOuterLayer);
-            LeadPoint? leadPoint2 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.TopBevelCloseShape, BevelCuttingType.Top);
-            LeadPoint? leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.BottomBevelCloseShape, BevelCuttingType.Bottom);
-            if (leadPoint == null && leadPoint2 == null && leadPoint3 == null)
+            LeadPoint? leadPointByCloseShapeID = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.TopBevelCloseShape, BevelCuttingType.Top);
+            LeadPoint? otherLeadPointByCloseShapeID = toolPath.FindLeadPointByCloseShapeID(closedShapeOuterLayer.BottomBevelCloseShape, BevelCuttingType.Bottom);
+            if (leadPoint == null && leadPointByCloseShapeID == null && otherLeadPointByCloseShapeID == null)
             {
                 Method_1(camCanvas, camShape);
                 return;
             }
-            LeadPoint? leadPoint4 = LeadHelper.CloneLeadPoint(leadPoint);
-            LeadPoint? leadPoint5 = LeadHelper.CloneLeadPoint(leadPoint2);
-            LeadPoint? leadPoint6 = LeadHelper.CloneLeadPoint(leadPoint3);
+            LeadPoint? otherLeadPoint = LeadHelper.CloneLeadPoint(leadPoint);
+            LeadPoint? thirdLeadPoint = LeadHelper.CloneLeadPoint(leadPointByCloseShapeID);
+            LeadPoint? fourthLeadPoint = LeadHelper.CloneLeadPoint(otherLeadPointByCloseShapeID);
             bool flag = true;
             bool flag2 = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer);
             bool flag3 = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer.TopBevelCloseShape);
@@ -210,33 +210,33 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag5 = true;
             bool flag6 = false;
             CloseShapeTool? closeShapeTool_ = null;
-            CloseShapeTool? closeShapeTool_2 = null;
-            CloseShapeTool? closeShapeTool_3 = null;
-            if (leadPoint4 != null)
+            CloseShapeTool? bevelContour = null;
+            CloseShapeTool? otherBevelContour = null;
+            if (otherLeadPoint != null)
             {
-                if (leadPoint4 is LastCutCloseShapeLeadPoint)
+                if (otherLeadPoint is LastCutCloseShapeLeadPoint)
                 {
                     flag6 = true;
-                    closeShapeTool_ = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Side);
-                    closeShapeTool_2 = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Top);
-                    closeShapeTool_3 = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Bottom);
+                    closeShapeTool_ = LeadHelper.GetBevelContour(otherLeadPoint, BevelCuttingType.Side);
+                    bevelContour = LeadHelper.GetBevelContour(otherLeadPoint, BevelCuttingType.Top);
+                    otherBevelContour = LeadHelper.GetBevelContour(otherLeadPoint, BevelCuttingType.Bottom);
                 }
                 else
                 {
-                    closeShapeTool_ = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Side);
+                    closeShapeTool_ = LeadHelper.GetBevelContour(otherLeadPoint, BevelCuttingType.Side);
                 }
             }
-            if (leadPoint5 != null && !flag6)
+            if (thirdLeadPoint != null && !flag6)
             {
-                closeShapeTool_2 = LeadHelper.GetBevelContour(leadPoint5, BevelCuttingType.Top);
+                bevelContour = LeadHelper.GetBevelContour(thirdLeadPoint, BevelCuttingType.Top);
             }
-            if (leadPoint6 != null && !flag6)
+            if (fourthLeadPoint != null && !flag6)
             {
-                closeShapeTool_3 = LeadHelper.GetBevelContour(leadPoint6, BevelCuttingType.Bottom);
+                otherBevelContour = LeadHelper.GetBevelContour(fourthLeadPoint, BevelCuttingType.Bottom);
             }
             bool flag7 = LoopHelper.CanDeleteLoopsFromCloseShape(closeShapeTool_);
-            bool flag8 = LoopHelper.CanDeleteLoopsFromCloseShape(closeShapeTool_2);
-            bool flag9 = LoopHelper.CanDeleteLoopsFromCloseShape(closeShapeTool_3);
+            bool flag8 = LoopHelper.CanDeleteLoopsFromCloseShape(bevelContour);
+            bool flag9 = LoopHelper.CanDeleteLoopsFromCloseShape(otherBevelContour);
             if (!flag7 && !flag8 && !flag9)
             {
                 flag5 = false;
@@ -252,70 +252,70 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag12 = false;
                 if (flag7)
                 {
-                    if (leadPoint4 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
+                    if (otherLeadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
                     {
                         foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints)
                         {
                             if (!lastCutEdgeLeadPoint.HasLastCut)
                             {
-                                CloseShapeTool? closeShapeTool_4 = null;
-                                if (Method6(lastCutEdgeLeadPoint, ref closeShapeTool_4))
+                                CloseShapeTool? closeShape = null;
+                                if (Method6(lastCutEdgeLeadPoint, ref closeShape))
                                 {
                                     flag10 = true;
-                                    LoopHelper.UpdateLeadDrawing(lastCutEdgeLeadPoint, closeShapeTool_4, lastCutEdgeLeadPoint.Type);
+                                    LoopHelper.UpdateLeadDrawing(lastCutEdgeLeadPoint, closeShape, lastCutEdgeLeadPoint.Type);
                                 }
                             }
                         }
                     }
-                    else if (leadPoint4 is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
+                    else if (otherLeadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
                     {
                         foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                         {
-                            CloseShapeTool? closeShapeTool_5 = null;
-                            if (Method6(microJointLeadPoint, ref closeShapeTool_5))
+                            CloseShapeTool? otherCloseShape = null;
+                            if (Method6(microJointLeadPoint, ref otherCloseShape))
                             {
                                 flag10 = true;
-                                LoopHelper.UpdateLeadDrawing(microJointLeadPoint, closeShapeTool_5, microJointLeadPoint.Type);
+                                LoopHelper.UpdateLeadDrawing(microJointLeadPoint, otherCloseShape, microJointLeadPoint.Type);
                             }
                         }
                     }
-                    else if (leadPoint4 is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
+                    else if (otherLeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
                     {
                         foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints)
                         {
-                            CloseShapeTool? closeShapeTool_6 = null;
-                            if (Method6(cutEdgeNotCutEdgeLeadPoint, ref closeShapeTool_6))
+                            CloseShapeTool? thirdCloseShape = null;
+                            if (Method6(cutEdgeNotCutEdgeLeadPoint, ref thirdCloseShape))
                             {
                                 flag10 = true;
-                                LoopHelper.UpdateLeadDrawing(cutEdgeNotCutEdgeLeadPoint, closeShapeTool_6, cutEdgeNotCutEdgeLeadPoint.Type);
+                                LoopHelper.UpdateLeadDrawing(cutEdgeNotCutEdgeLeadPoint, thirdCloseShape, cutEdgeNotCutEdgeLeadPoint.Type);
                             }
                         }
                     }
-                    else if (leadPoint4 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
+                    else if (otherLeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                     {
                         foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints)
                         {
-                            CloseShapeTool? closeShapeTool_7 = null;
-                            if (Method6(autoOrderedCommonCutLeadPoint, ref closeShapeTool_7))
+                            CloseShapeTool? fourthCloseShape = null;
+                            if (Method6(autoOrderedCommonCutLeadPoint, ref fourthCloseShape))
                             {
                                 flag10 = true;
-                                LoopHelper.UpdateLeadDrawing(autoOrderedCommonCutLeadPoint, closeShapeTool_7, autoOrderedCommonCutLeadPoint.Type);
+                                LoopHelper.UpdateLeadDrawing(autoOrderedCommonCutLeadPoint, fourthCloseShape, autoOrderedCommonCutLeadPoint.Type);
                             }
                         }
                     }
                     else
                     {
                         CloseShapeTool? closeShapeTool_8 = null;
-                        if (Method6(leadPoint4, ref closeShapeTool_8))
+                        if (Method6(otherLeadPoint, ref closeShapeTool_8))
                         {
                             flag10 = true;
-                            LoopHelper.UpdateLeadDrawing(leadPoint4, closeShapeTool_8, leadPoint4.Type);
+                            LoopHelper.UpdateLeadDrawing(otherLeadPoint, closeShapeTool_8, otherLeadPoint.Type);
                         }
                     }
                 }
                 if (!flag7 && flag6 && (flag8 || flag8))
                 {
-                    LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint2 = leadPoint4 as LastCutCloseShapeLeadPoint;
+                    LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint2 = otherLeadPoint as LastCutCloseShapeLeadPoint;
                     foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint2 in (lastCutCloseShapeLeadPoint2 ?? throw new UnreachableException("lastCutCloseShapeLeadPoint2 has no value.")).LastCutEdgeLeadPoints)
                     {
                         if (!lastCutEdgeLeadPoint2.HasLastCut)
@@ -331,12 +331,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (flag8 && !flag6)
                 {
-                    BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = leadPoint5 as BevelCloseShapeLeadPoint;
+                    BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = thirdLeadPoint as BevelCloseShapeLeadPoint;
                     foreach (BevelLeadPoint item in (bevelCloseShapeLeadPoint ?? throw new UnreachableException("bevelCloseShapeLeadPoint has no value.")).BevelLeadPoints.ToList())
                     {
-                        CloseShapeTool? closeShapeTool_10 = null;
+                        CloseShapeTool? firstCloseShape = null;
                         bool flag13;
-                        if ((flag13 = Method6(item, ref closeShapeTool_10)) && (closeShapeTool_10 ?? throw new UnreachableException("closeShapeTool_10 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
+                        if ((flag13 = Method6(item, ref firstCloseShape)) && (firstCloseShape ?? throw new UnreachableException("closeShapeTool_10 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
                             _ = bevelCloseShapeLeadPoint.BevelLeadPoints.Remove(item);
                             flag11 = true;
@@ -344,19 +344,19 @@ namespace SteelsFab.CadCam.CAM.Commands
                         else if (flag13)
                         {
                             flag11 = true;
-                            LoopHelper.UpdateLeadDrawing(item, closeShapeTool_10 ?? throw new UnreachableException("closeShapeTool_10 has no value."), item.Type);
+                            LoopHelper.UpdateLeadDrawing(item, firstCloseShape ?? throw new UnreachableException("closeShapeTool_10 has no value."), item.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(bevelCloseShapeLeadPoint);
                 }
                 if (flag9 && !flag6)
                 {
-                    BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint2 = leadPoint6 as BevelCloseShapeLeadPoint;
+                    BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint2 = fourthLeadPoint as BevelCloseShapeLeadPoint;
                     foreach (BevelLeadPoint bevelLeadPoint in (bevelCloseShapeLeadPoint2 ?? throw new UnreachableException("bevelCloseShapeLeadPoint2 has no value.")).BevelLeadPoints.ToList())
                     {
-                        CloseShapeTool? closeShapeTool_11 = null;
+                        CloseShapeTool? otherFirstCloseShape = null;
                         bool flag14;
-                        if ((flag14 = Method6(bevelLeadPoint, ref closeShapeTool_11, bevelLeadPoint.Type, closedShapeOuterLayer)) && (closeShapeTool_11 ?? throw new UnreachableException("closeShapeTool_11 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
+                        if ((flag14 = Method6(bevelLeadPoint, ref otherFirstCloseShape, bevelLeadPoint.Type, closedShapeOuterLayer)) && (otherFirstCloseShape ?? throw new UnreachableException("closeShapeTool_11 has no value.")).CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
                             _ = bevelCloseShapeLeadPoint2.BevelLeadPoints.Remove(bevelLeadPoint);
                             flag12 = true;
@@ -364,7 +364,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         else if (flag14)
                         {
                             flag12 = true;
-                            LoopHelper.UpdateLeadDrawing(bevelLeadPoint, closeShapeTool_11 ?? throw new UnreachableException("closeShapeTool_11 has no value."), bevelLeadPoint.Type);
+                            LoopHelper.UpdateLeadDrawing(bevelLeadPoint, otherFirstCloseShape ?? throw new UnreachableException("closeShapeTool_11 has no value."), bevelLeadPoint.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(bevelCloseShapeLeadPoint2);
@@ -383,17 +383,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (flag10 && leadPoint != null)
                 {
                     int int_ = toolPath.IndexOf(leadPoint);
-                    LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, leadPoint, leadPoint4, int_);
+                    LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, leadPoint, otherLeadPoint, int_);
                 }
-                if (flag11 && leadPoint2 != null)
+                if (flag11 && leadPointByCloseShapeID != null)
                 {
-                    int int_2 = toolPath.IndexOf(leadPoint2);
-                    LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, leadPoint2, leadPoint5, int_2);
+                    int leadPointByCloseShapeIDIndex = toolPath.IndexOf(leadPointByCloseShapeID);
+                    LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, leadPointByCloseShapeID, thirdLeadPoint, leadPointByCloseShapeIDIndex);
                 }
-                if (flag12 && leadPoint3 != null)
+                if (flag12 && otherLeadPointByCloseShapeID != null)
                 {
-                    int int_3 = toolPath.IndexOf(leadPoint3);
-                    LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, leadPoint3, leadPoint6, int_3);
+                    int otherLeadPointByCloseShapeIDIndex = toolPath.IndexOf(otherLeadPointByCloseShapeID);
+                    LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, otherLeadPointByCloseShapeID, fourthLeadPoint, otherLeadPointByCloseShapeIDIndex);
                 }
             }
             if (flag)

@@ -385,15 +385,15 @@ namespace SteelsFab.CadCam.Shared.Core
         public override UnitPoint GetCenterPoint()
         {
             double num = 0.0;
-            double num2 = 0.0;
+            double y = 0.0;
             UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: false);
             int num3 = polylinePoints.Length - 1;
             for (int i = 0; i < num3; i++)
             {
                 num += polylinePoints[i].X;
-                num2 += polylinePoints[i].Y;
+                y += polylinePoints[i].Y;
             }
-            return new UnitPoint(num / num3, num2 / num3);
+            return new UnitPoint(num / num3, y / num3);
         }
 
         internal override Entity GetDXFEntity()
@@ -504,10 +504,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 for (int j = 0; j < snapPoints.Count; j++)
                 {
-                    ISnapPoint isnapPoint_0 = snapPoints[j];
-                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
+                    ISnapPoint otherSnapPoint = snapPoints[j];
+                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(otherSnapPoint.SnapPoint)))
                     {
-                        list.Add(isnapPoint_0);
+                        list.Add(otherSnapPoint);
                     }
                 }
             }
@@ -532,10 +532,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 for (int j = 0; j < snapPoints.Count; j++)
                 {
-                    ISnapPoint isnapPoint_0 = snapPoints[j];
-                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
+                    ISnapPoint otherSnapPoint = snapPoints[j];
+                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(otherSnapPoint.SnapPoint)))
                     {
-                        list.Add(isnapPoint_0);
+                        list.Add(otherSnapPoint);
                     }
                 }
             }
@@ -702,7 +702,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
                 return new Vertex(unitPoint.X, unitPoint.Y, string_0);
             }
-            UnitPoint unitPoint2 = drawObject.ShapeParam.Points.Last();
+            UnitPoint otherUnitPoint = drawObject.ShapeParam.Points.Last();
             switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
@@ -722,13 +722,13 @@ namespace SteelsFab.CadCam.Shared.Core
                     CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
                     CommonEnums.EShape.TextMark:
                 default:
-                    return new Vertex(unitPoint2.X, unitPoint2.Y, string_0);
+                    return new Vertex(otherUnitPoint.X, otherUnitPoint.Y, string_0);
                 case CommonEnums.EShape.Arc:
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
                     {
                         double double_ = Method10(drawObject);
-                        return new Vertex(unitPoint2.X, unitPoint2.Y, string_0, Method9(double_));
+                        return new Vertex(otherUnitPoint.X, otherUnitPoint.Y, string_0, Method9(double_));
                     }
             }
         }

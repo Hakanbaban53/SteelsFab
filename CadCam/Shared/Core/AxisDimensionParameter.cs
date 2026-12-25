@@ -527,7 +527,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             UnitPoint unitPoint = UnitPoint.Empty;
-            UnitPoint unitPoint2 = UnitPoint.Empty;
+            UnitPoint otherUnitPoint = UnitPoint.Empty;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
                 if ((DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).Count == 1)
@@ -543,19 +543,19 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         return;
                     }
-                    unitPoint2 = dimensionOwnerDetail2.Points.Last();
-                    if (unitPoint2.IsEmpty)
+                    otherUnitPoint = dimensionOwnerDetail2.Points.Last();
+                    if (otherUnitPoint.IsEmpty)
                     {
                         return;
                     }
                     unitPoint = PointHelper.GetRotatedPoint(unitPoint, referencePoint, degree);
                     dimensionOwnerDetail2.Points[0] = unitPoint;
-                    unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[^1] = unitPoint2;
+                    otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
+                    dimensionOwnerDetail2.Points[^1] = otherUnitPoint;
                     if (!IsNullOrEmpty(dimensionOwnerDetail))
                     {
                         dimensionOwnerDetail.Points[0] = unitPoint;
-                        dimensionOwnerDetail.Points[dimensionOwnerDetail2.Points.Count - 1] = unitPoint2;
+                        dimensionOwnerDetail.Points[dimensionOwnerDetail2.Points.Count - 1] = otherUnitPoint;
                     }
                 }
                 else if (DimensionOwnerDetails.Count == 2)
@@ -598,24 +598,24 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             return;
                         }
-                        unitPoint2 = dimensionOwnerDetail6.Points.First();
-                        if (unitPoint2.IsEmpty)
+                        otherUnitPoint = dimensionOwnerDetail6.Points.First();
+                        if (otherUnitPoint.IsEmpty)
                         {
                             return;
                         }
                     }
                     else
                     {
-                        unitPoint2 = dimensionOwnerDetail6.Points.First();
-                        if (unitPoint2.IsEmpty)
+                        otherUnitPoint = dimensionOwnerDetail6.Points.First();
+                        if (otherUnitPoint.IsEmpty)
                         {
                             return;
                         }
-                        unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                        dimensionOwnerDetail6.Points[0] = unitPoint2;
+                        otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
+                        dimensionOwnerDetail6.Points[0] = otherUnitPoint;
                         if (!IsNullOrEmpty(dimensionOwnerDetail5))
                         {
-                            dimensionOwnerDetail5.Points[0] = unitPoint2;
+                            dimensionOwnerDetail5.Points[0] = otherUnitPoint;
                         }
                     }
                 }
@@ -623,7 +623,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                DimensionObjects = GetAxisDimensionObjects(unitPoint, unitPoint2);
+                DimensionObjects = GetAxisDimensionObjects(unitPoint, otherUnitPoint);
                 return;
             }
             bool flag = false;
@@ -661,16 +661,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                unitPoint2 = dimensionOwnerDetail10.Points.First();
-                if (unitPoint2.IsEmpty)
+                otherUnitPoint = dimensionOwnerDetail10.Points.First();
+                if (otherUnitPoint.IsEmpty)
                 {
                     return;
                 }
             }
             else
             {
-                unitPoint2 = dimensionOwnerDetail10.Points.First();
-                if (unitPoint2.IsEmpty)
+                otherUnitPoint = dimensionOwnerDetail10.Points.First();
+                if (otherUnitPoint.IsEmpty)
                 {
                     return;
                 }
@@ -691,18 +691,18 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (flag2)
             {
-                unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                dimensionOwnerDetail10.Points[0] = unitPoint2;
+                otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
+                dimensionOwnerDetail10.Points[0] = otherUnitPoint;
                 if (!IsNullOrEmpty(dimensionOwnerDetail9))
                 {
-                    dimensionOwnerDetail9.Points[0] = unitPoint2;
+                    dimensionOwnerDetail9.Points[0] = otherUnitPoint;
                 }
             }
             MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
             Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
             Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
             Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-            DimensionObjects = GetAxisDimensionObjects(unitPoint, unitPoint2);
+            DimensionObjects = GetAxisDimensionObjects(unitPoint, otherUnitPoint);
         }
 
         public override void AddOffset(UnitPoint offset)

@@ -109,19 +109,19 @@ namespace SteelsFab.CadCam.Shared.Commands
             return dialog.ShowForSave(owner) ? dialog.GetFilePath() : null;
         }
 
-        private static RectangleF Method2(List<IDrawObject> list_0)
+        private static RectangleF Method2(List<IDrawObject> drawObjects)
         {
-            RectangleF rectangleF = RectangleHelper.GetFullBoundingRectangle(list_0);
+            RectangleF rectangleF = RectangleHelper.GetFullBoundingRectangle(drawObjects);
             try
             {
-                List<CAMShapeTool> list = [.. list_0.OfType<CAMShapeTool>()];
+                List<CAMShapeTool> list = [.. drawObjects.OfType<CAMShapeTool>()];
                 foreach (CAMShapeTool item in list)
                 {
                     CAMShapeTool cAMShapeTool = item;
                     if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape is { } bottomBevel)
                     {
-                        List<IDrawObject> list2 = [bottomBevel];
-                        RectangleF fullBoundingRectangle = RectangleHelper.GetFullBoundingRectangle(list2);
+                        List<IDrawObject> otherDrawObjects = [bottomBevel];
+                        RectangleF fullBoundingRectangle = RectangleHelper.GetFullBoundingRectangle(otherDrawObjects);
                         rectangleF = RectangleF.Union(rectangleF, fullBoundingRectangle);
                     }
                 }

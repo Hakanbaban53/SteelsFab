@@ -22,16 +22,16 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public static readonly string DefaultESSIOutputDirectory = ApplicationPaths.DefaultOutputDirectory("ESSI");
 
-        private static readonly ResourceManager resourceManager_0 = CustomResourceManager.CResourceManager();
+        private static readonly ResourceManager resourceManager = CustomResourceManager.CResourceManager();
 
         public static string GetUIMessage(string string0)
         {
-            return resourceManager_0.GetString(string0, Thread.CurrentThread.CurrentUICulture) ?? throw new MissingManifestResourceException(string0);
+            return resourceManager.GetString(string0, Thread.CurrentThread.CurrentUICulture) ?? throw new MissingManifestResourceException(string0);
         }
 
         public static string? GetUIMessageByCurrentSettingLanguage(string string0)
         {
-            return resourceManager_0.GetString(string0, GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage));
+            return resourceManager.GetString(string0, GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage));
         }
 
         internal static CultureInfo GetInterfaceCulture(CommonEnums.ELanguare language)
@@ -83,9 +83,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 flag3 = true;
                 ArgumentNullException.ThrowIfNull(icollection0);
-                foreach (IDrawObject item2 in icollection0)
+                foreach (IDrawObject drawobject in icollection0)
                 {
-                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(item2);
+                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(drawobject);
                 }
             }
             if (!flag && !flag2 && num > 0)
@@ -93,9 +93,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                 flag3 = true;
                 ArgumentNullException.ThrowIfNull(icollection0);
                 wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
-                foreach (IDrawObject item3 in icollection0)
+                foreach (IDrawObject drawObject in icollection0)
                 {
-                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(item3);
+                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(drawObject);
                 }
             }
             if (!flag && !flag2 && num == 0 && flag4)
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string exportDirectoryPath, ref string string1, ref string? outputFilePrefix)
+        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string exportDirectoryPath, ref string outputDirectory, ref string? outputFilePrefix)
         {
             CommonEnums.FileExtension extension = outputFileType0 switch
             {
@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return false;
             }
 
-            string1 = Path.GetDirectoryName(fileName) ?? throw new UnreachableException("A saved file has no directory.");
+            outputDirectory = Path.GetDirectoryName(fileName) ?? throw new UnreachableException("A saved file has no directory.");
             outputFilePrefix += Path.GetFileNameWithoutExtension(fileName);
             return true;
         }

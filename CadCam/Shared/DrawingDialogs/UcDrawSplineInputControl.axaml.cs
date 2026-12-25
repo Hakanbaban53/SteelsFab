@@ -128,8 +128,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 if (splineParameter.ControlPoints.Count > drawingObject.PointToDraw)
                 {
                     UnitPoint unitPoint = splineParameter.ControlPoints.ElementAtOrDefault(drawingObject.PointToDraw);
-                    UnitPoint unitPoint2 = splineParameter.ControlPoints.ElementAtOrDefault(drawingObject.PointToDraw - 1);
-                    if (unitPoint2 != unitPoint)
+                    UnitPoint otherUnitPoint = splineParameter.ControlPoints.ElementAtOrDefault(drawingObject.PointToDraw - 1);
+                    if (otherUnitPoint != unitPoint)
                     {
                         splineParameter.ControlPoints[drawingObject.PointToDraw - 1] = unitPoint;
                     }

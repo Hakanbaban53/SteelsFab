@@ -36,13 +36,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
 
                 double num = 0.0;
-                double num2 = 0.0;
+                double y = 0.0;
                 for (int i = 0; i < PolyLineParam.Points.Length; i++)
                 {
                     num += PolyLineParam.Points[i].X;
-                    num2 += PolyLineParam.Points[i].Y;
+                    y += PolyLineParam.Points[i].Y;
                 }
-                return new UnitPoint(num / PolyLineParam.Points.Length, num2 / PolyLineParam.Points.Length);
+                return new UnitPoint(num / PolyLineParam.Points.Length, y / PolyLineParam.Points.Length);
             }
         }
 
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public override UnitPoint GetCenterPoint()
         {
             double num = 0.0;
-            double num2 = 0.0;
+            double y = 0.0;
             UnitPoint[] points = PolyLineParam.Points;
             if (points.Length == 0)
             {
@@ -181,9 +181,9 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int i = 0; i < points.Length; i++)
             {
                 num += points[i].X;
-                num2 += points[i].Y;
+                y += points[i].Y;
             }
-            return new UnitPoint(num / points.Length, num2 / points.Length);
+            return new UnitPoint(num / points.Length, y / points.Length);
         }
 
         internal override Entity GetDXFEntity()
@@ -428,14 +428,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 for (int j = 0; j < unitPoints.Count - 1; j++)
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(j, unitPoints.Count);
-                    UnitPoint unitPoint_2 = LineHelper.LineMidpoint(unitPoints[j], unitPoints[nextIndex]);
+                    UnitPoint otherUnitPoint = LineHelper.LineMidpoint(unitPoints[j], unitPoints[nextIndex]);
                     if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
                     {
-                        list.Add(new MidPointSnapPoint(this, unitPoint_2));
+                        list.Add(new MidPointSnapPoint(this, otherUnitPoint));
                     }
                     else
                     {
-                        list.Add(new VertexSnapPoint(this, unitPoint_2));
+                        list.Add(new VertexSnapPoint(this, otherUnitPoint));
                     }
                 }
             }

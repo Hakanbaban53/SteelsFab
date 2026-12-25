@@ -7,28 +7,28 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
     internal class UcEllipseInputControlBase : UcDrawingInputControlBase
     {
-        private UnitPointProperty? unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty;
 
-        private DoubleProperty? doubleProperty_0;
+        private DoubleProperty? doubleProperty;
 
         private DoubleProperty? doubleProperty_1;
 
         public UnitPointProperty CenterPoint
         {
-            get => unitPointProperty_0 ?? throw new UnreachableException("CenterPoint has no value.");
+            get => unitPointProperty ?? throw new UnreachableException("CenterPoint has no value.");
             protected set
             {
-                unitPointProperty_0 = value;
+                unitPointProperty = value;
                 OnPropertyChanged(nameof(CenterPoint));
             }
         }
 
         public DoubleProperty XRadius
         {
-            get => doubleProperty_0 ?? throw new UnreachableException("XRadius has no value.");
+            get => doubleProperty ?? throw new UnreachableException("XRadius has no value.");
             protected set
             {
-                doubleProperty_0 = value;
+                doubleProperty = value;
                 OnPropertyChanged(nameof(XRadius));
             }
         }
@@ -45,21 +45,21 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         protected void CreateOrResetProperties(TextBox centerPointXTextBox, TextBox centerPointYTextBox, TextBox xRadiusTextBox, TextBox yRadiusTextBox)
         {
-            if (unitPointProperty_0 == null)
+            if (unitPointProperty == null)
             {
                 CenterPoint = new UnitPointProperty(centerPointXTextBox, centerPointYTextBox);
             }
             else
             {
-                unitPointProperty_0.ResetStatus();
+                unitPointProperty.ResetStatus();
             }
-            if (doubleProperty_0 == null)
+            if (doubleProperty == null)
             {
                 XRadius = new DoubleProperty(xRadiusTextBox);
             }
             else
             {
-                doubleProperty_0.ResetStatus();
+                doubleProperty.ResetStatus();
             }
             if (doubleProperty_1 == null)
             {

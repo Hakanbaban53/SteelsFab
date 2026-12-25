@@ -253,31 +253,31 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static List<IDrawObject> Method8(CAMShapeTool camShape, List<LineTool> lines, UnitPoint boundingBoxCenter)
         {
-            List<IDrawObject> list_3 = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-            List<IDrawObject> list = [.. list_3.Where(idrawObject_0 => lines.Any(line => line.FamilyId == idrawObject_0.FamilyId))];
+            List<IDrawObject> drawObjects = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
+            List<IDrawObject> list = [.. drawObjects.Where(idrawObject_0 => lines.Any(line => line.FamilyId == idrawObject_0.FamilyId))];
             List<int> source = [.. from idrawObject_0 in list
-                                select list_3.IndexOf(idrawObject_0) into int_0
+                                select drawObjects.IndexOf(idrawObject_0) into int_0
                                 orderby int_0
                                 select int_0];
             if (source.Count == 0)
             {
-                return [.. list_3];
+                return [.. drawObjects];
             }
-            List<IDrawObject> collection = [.. list_3.Take(source[0])];
-            List<IDrawObject> list2 = [.. list_3.Skip(source[^1] + 1)];
-            list2.AddRange(collection);
-            List<IDrawObject> list_4 = [.. list_3];
-            list2.ForEach(idrawObject_0 =>
+            List<IDrawObject> collection = [.. drawObjects.Take(source[0])];
+            List<IDrawObject> otherDrawObjects = [.. drawObjects.Skip(source[^1] + 1)];
+            otherDrawObjects.AddRange(collection);
+            List<IDrawObject> thirdDrawObjects = [.. drawObjects];
+            otherDrawObjects.ForEach(idrawObject_0 =>
             {
-                _ = list_4.Remove(idrawObject_0);
+                _ = thirdDrawObjects.Remove(idrawObject_0);
             });
             list.ForEach(idrawObject_0 =>
             {
-                _ = list_4.Remove(idrawObject_0);
+                _ = thirdDrawObjects.Remove(idrawObject_0);
             });
-            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2);
+            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(otherDrawObjects);
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-            return unitPoint.IsConnected(boundingBoxCenter) ? list2 : list_4;
+            return unitPoint.IsConnected(boundingBoxCenter) ? otherDrawObjects : thirdDrawObjects;
         }
 
         private void ConnectGroup(List<CAMShapeTool> list_2, NestingTaskContext taskContext)

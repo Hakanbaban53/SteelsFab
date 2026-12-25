@@ -91,21 +91,21 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 list.AddRange(value);
             }
-            if (snapPointSettings.MidPointSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.MidPointSnapPoint, out List<ISnapPoint>? value1))
+            if (snapPointSettings.MidPointSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.MidPointSnapPoint, out List<ISnapPoint>? snapPoints))
             {
-                list.AddRange(value1);
+                list.AddRange(snapPoints);
             }
-            if (snapPointSettings.CenterSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.CenterSnapPoint, out List<ISnapPoint>? value2))
+            if (snapPointSettings.CenterSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.CenterSnapPoint, out List<ISnapPoint>? otherSnapPoints))
             {
-                list.AddRange(value2);
+                list.AddRange(otherSnapPoints);
             }
-            if (snapPointSettings.QuadrantSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.QuadrantSnapPoint, out List<ISnapPoint>? value3))
+            if (snapPointSettings.QuadrantSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.QuadrantSnapPoint, out List<ISnapPoint>? thirdSnapPoints))
             {
-                list.AddRange(value3);
+                list.AddRange(thirdSnapPoints);
             }
-            if (snapPointSettings.DivisionSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.DivisionSnapPoint, out List<ISnapPoint>? value4))
+            if (snapPointSettings.DivisionSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.DivisionSnapPoint, out List<ISnapPoint>? fourthSnapPoints))
             {
-                list.AddRange(value4);
+                list.AddRange(fourthSnapPoints);
             }
             if (snapPointSettings.NodeSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.NodeSnapPoint, out List<ISnapPoint>? value5))
             {

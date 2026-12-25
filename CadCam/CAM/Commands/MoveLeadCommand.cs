@@ -218,16 +218,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num3 != -1)
                     {
                         leadPoint.RequireCamShape().UpdateMeasurementsAndLocation();
-                        UnitPoint unitPoint_2 = LeadHelper.MapPointBetweenParts(camShape, leadPoint.RequireCamShape(), centerOfGravityPoint, unitPoint_1, unitPoint, secondUnitPoint, thirdUnitPoint, fourthUnitPoint, num);
+                        UnitPoint otherUnitPoint = LeadHelper.MapPointBetweenParts(camShape, leadPoint.RequireCamShape(), centerOfGravityPoint, unitPoint_1, unitPoint, secondUnitPoint, thirdUnitPoint, fourthUnitPoint, num);
                         if (drawObject is CloseShapeTool)
                         {
-                            _ = Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.OriginalDrawObject, unitPoint_2, bool_3, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
+                            _ = Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.OriginalDrawObject, otherUnitPoint, bool_3, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
                         }
                         if (list != null)
                         {
                             List<CloseShapeTool>? list_ = ShapeHelper.ApplyRotationToInnerContours(leadPoint.RequireCamShape(), list, BevelCuttingType.Side);
                             CloseShapeTool? closeShape = leadPoint.OriginalDrawObject as CloseShapeTool;
-                            Method7(camCanvas, toolPath, list_, closeShape, unitPoint_2, leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
+                            Method7(camCanvas, toolPath, list_, closeShape, otherUnitPoint, leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
                             ShapeHelper.ResetRotationAngles(list_);
                         }
                     }
@@ -239,8 +239,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             List<AutoOrderedCommonCutCloseShapeLeadPoint> source = [.. toolPath.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>()];
-            List<AutoOrderedCommonCutCloseShapeLeadPoint> list3 = [.. source.Where(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut)];
-            if (list3 != null && list3.Count > 0)
+            List<AutoOrderedCommonCutCloseShapeLeadPoint> autoOrderedCommonCutCloseShapeLeadPoints = [.. source.Where(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut)];
+            if (autoOrderedCommonCutCloseShapeLeadPoints != null && autoOrderedCommonCutCloseShapeLeadPoints.Count > 0)
             {
                 if (bool_3)
                 {
@@ -248,11 +248,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (!bool_3)
                 {
-                    Method5(camCanvas, list3, camShape, drawObject, unitPoint_1, leadPointValidityInput, bool_4);
+                    Method5(camCanvas, autoOrderedCommonCutCloseShapeLeadPoints, camShape, drawObject, unitPoint_1, leadPointValidityInput, bool_4);
                 }
             }
-            List<AutoOrderedCommonCutCloseShapeLeadPoint> list4 = [.. source.Where(autoOrderedCommonCutCloseShapeLeadPoint_0 => !autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut)];
-            if (list4 == null || list4.Count <= 0)
+            List<AutoOrderedCommonCutCloseShapeLeadPoint> otherAutoOrderedCommonCutCloseShapeLeadPoints = [.. source.Where(autoOrderedCommonCutCloseShapeLeadPoint_0 => !autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut)];
+            if (otherAutoOrderedCommonCutCloseShapeLeadPoints == null || otherAutoOrderedCommonCutCloseShapeLeadPoints.Count <= 0)
             {
                 return;
             }
@@ -264,22 +264,22 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            List<List<AutoOrderedCommonCutCloseShapeLeadPoint>> list5 = [.. from autoOrderedCommonCutCloseShapeLeadPoint_0 in list4
+            List<List<AutoOrderedCommonCutCloseShapeLeadPoint>> thirdAutoOrderedCommonCutCloseShapeLeadPoints = [.. from autoOrderedCommonCutCloseShapeLeadPoint_0 in otherAutoOrderedCommonCutCloseShapeLeadPoints
                                                                          group autoOrderedCommonCutCloseShapeLeadPoint_0 by autoOrderedCommonCutCloseShapeLeadPoint_0.RequireCamShape().CommoncutGroupId into igrouping_0
                                                                          select igrouping_0.ToList()];
-            List<AutoOrderedCommonCutCloseShapeLeadPoint>? list6 = list5.FirstOrDefault(list8 => list8?.Exists(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape == camShape) ?? false);
-            if (list6 != null && list6.Count > 0)
+            List<AutoOrderedCommonCutCloseShapeLeadPoint>? fourthAutoOrderedCommonCutCloseShapeLeadPoints = thirdAutoOrderedCommonCutCloseShapeLeadPoints.FirstOrDefault(list8 => list8?.Exists(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape == camShape) ?? false);
+            if (fourthAutoOrderedCommonCutCloseShapeLeadPoints != null && fourthAutoOrderedCommonCutCloseShapeLeadPoints.Count > 0)
             {
-                AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = list6.FirstOrDefault(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape == camShape);
+                AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = fourthAutoOrderedCommonCutCloseShapeLeadPoints.FirstOrDefault(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape == camShape);
                 if (autoOrderedCommonCutCloseShapeLeadPoint != null && !bool_3)
                 {
                     _ = Method2(camCanvas, autoOrderedCommonCutCloseShapeLeadPoint.RequireCamShape(), autoOrderedCommonCutCloseShapeLeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_1, bool_3: false, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
-                    _ = list5.Remove(list6);
+                    _ = thirdAutoOrderedCommonCutCloseShapeLeadPoints.Remove(fourthAutoOrderedCommonCutCloseShapeLeadPoints);
                 }
             }
-            for (int num4 = 0; num4 < list5.Count; num4++)
+            for (int num4 = 0; num4 < thirdAutoOrderedCommonCutCloseShapeLeadPoints.Count; num4++)
             {
-                List<AutoOrderedCommonCutCloseShapeLeadPoint> list7 = list5[num4];
+                List<AutoOrderedCommonCutCloseShapeLeadPoint> list7 = thirdAutoOrderedCommonCutCloseShapeLeadPoints[num4];
                 if (list7 == null || list7.Count == 0)
                 {
                     continue;
@@ -323,10 +323,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             CloseShapeTool? closeShapeTool = null;
             AutoOrderedCommonCutLeadPoint? autoOrderedCommonCutLeadPoint = null;
             Tuple<UnitPoint, UnitPoint, UnitPoint, UnitPoint>? tuple = null;
-            List<AutoOrderedCommonCutCloseShapeLeadPoint>? list2 = list.FirstOrDefault(list7 => list7?.Exists(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.RequireCamShape().CommoncutGroupId == camShape.CommoncutGroupId) ?? false);
-            if (list2 != null && list2.Count > 0)
+            List<AutoOrderedCommonCutCloseShapeLeadPoint>? autoOrderedCommonCutCloseShapeLeadPoints = list.FirstOrDefault(list7 => list7?.Exists(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.RequireCamShape().CommoncutGroupId == camShape.CommoncutGroupId) ?? false);
+            if (autoOrderedCommonCutCloseShapeLeadPoints != null && autoOrderedCommonCutCloseShapeLeadPoints.Count > 0)
             {
-                AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = list2.FirstOrDefault(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.RequireCamShape().CommoncutGroupId == camShape.CommoncutGroupId);
+                AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = autoOrderedCommonCutCloseShapeLeadPoints.FirstOrDefault(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.RequireCamShape().CommoncutGroupId == camShape.CommoncutGroupId);
                 if (autoOrderedCommonCutCloseShapeLeadPoint != null)
                 {
                     AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint2 = autoOrderedCommonCutCloseShapeLeadPoint;
@@ -337,9 +337,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        CloseShapeTool? closeShapeTool2 = autoOrderedCommonCutLeadPoint2.OriginalSideCloseShape;
-                        closeShapeTool2 ??= autoOrderedCommonCutLeadPoint2.OriginalDrawObject as CloseShapeTool;
-                        if (closeShapeTool2 == null || !closeShapeTool2.PointInObject(camCanvas, unitPoint_1) || MicroJointHelper.HasMicroJoint(closeShapeTool2))
+                        CloseShapeTool? closeShape = autoOrderedCommonCutLeadPoint2.OriginalSideCloseShape;
+                        closeShape ??= autoOrderedCommonCutLeadPoint2.OriginalDrawObject as CloseShapeTool;
+                        if (closeShape == null || !closeShape.PointInObject(camCanvas, unitPoint_1) || MicroJointHelper.HasMicroJoint(closeShape))
                         {
                             continue;
                         }
@@ -379,9 +379,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 continue;
                             }
-                            CloseShapeTool? closeShapeTool3 = autoOrderedCommonCutLeadPoint3.OriginalSideCloseShape;
-                            closeShapeTool3 ??= autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool;
-                            if (closeShapeTool3 == null || !ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool3))
+                            CloseShapeTool? otherCloseShape = autoOrderedCommonCutLeadPoint3.OriginalSideCloseShape;
+                            otherCloseShape ??= autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool;
+                            if (otherCloseShape == null || !ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(otherCloseShape))
                             {
                                 continue;
                             }
@@ -392,8 +392,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                             }
                             for (int num5 = 0; num5 < autoOrderedCommonCutLeadPoint3.DrawObjects.Count; num5++)
                             {
-                                IDrawObject drawObject2 = autoOrderedCommonCutLeadPoint3.DrawObjects[num5];
-                                if (drawObject2 != null && drawObject2.PointInObject(camCanvas, unitPoint) && drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
+                                IDrawObject otherDrawObject = autoOrderedCommonCutLeadPoint3.DrawObjects[num5];
+                                if (otherDrawObject != null && otherDrawObject.PointInObject(camCanvas, unitPoint) && otherDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && otherDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                                 {
                                     list4.Add(Tuple.Create(autoOrderedCommonCutLeadPoint3, unitPoint, num4));
                                     break;
@@ -405,17 +405,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         return;
                     }
-                    _ = list.Remove(list2);
+                    _ = list.Remove(autoOrderedCommonCutCloseShapeLeadPoints);
                 }
             }
             for (int num6 = 0; num6 < list.Count; num6++)
             {
-                List<AutoOrderedCommonCutCloseShapeLeadPoint> list5 = list[num6];
-                if (list5 == null || list5.Count == 0)
+                List<AutoOrderedCommonCutCloseShapeLeadPoint> otherAutoOrderedCommonCutCloseShapeLeadPoints = list[num6];
+                if (otherAutoOrderedCommonCutCloseShapeLeadPoints == null || otherAutoOrderedCommonCutCloseShapeLeadPoints.Count == 0)
                 {
                     continue;
                 }
-                AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint3 = list5.FirstOrDefault();
+                AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint3 = otherAutoOrderedCommonCutCloseShapeLeadPoints.FirstOrDefault();
                 if (autoOrderedCommonCutCloseShapeLeadPoint3 == null)
                 {
                     continue;
@@ -437,9 +437,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    CloseShapeTool? closeShapeTool4 = autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape;
-                    closeShapeTool4 ??= autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool;
-                    if (closeShapeTool4 == null || !ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool4))
+                    CloseShapeTool? thirdCloseShape = autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape;
+                    thirdCloseShape ??= autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool;
+                    if (thirdCloseShape == null || !ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(thirdCloseShape))
                     {
                         continue;
                     }
@@ -450,8 +450,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     for (int num8 = 0; num8 < autoOrderedCommonCutLeadPoint4.DrawObjects.Count; num8++)
                     {
-                        IDrawObject drawObject3 = autoOrderedCommonCutLeadPoint4.DrawObjects[num8];
-                        if (drawObject3 != null && drawObject3.PointInObject(camCanvas, point) && drawObject3.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && drawObject3.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
+                        IDrawObject thirdDrawObject = autoOrderedCommonCutLeadPoint4.DrawObjects[num8];
+                        if (thirdDrawObject != null && thirdDrawObject.PointInObject(camCanvas, point) && thirdDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommonCutConsider && thirdDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                         {
                             list6.Add(Tuple.Create(autoOrderedCommonCutLeadPoint4, point, num7));
                             break;
@@ -465,7 +465,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static void Method6(CamCanvas camCanvas, CAMShapeTool camShape, IDrawObject drawObject, UnitPoint centerOfGravityPoint, UnitPoint firstUnitPoint, UnitPoint unitPoint_3, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint, double double_0, LeadPointValidityInput leadPointValidityInput, bool bool_3)
+        private static void Method6(CamCanvas camCanvas, CAMShapeTool camShape, IDrawObject drawObject, UnitPoint centerOfGravityPoint, UnitPoint firstUnitPoint, UnitPoint unitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint, double double_0, LeadPointValidityInput leadPointValidityInput, bool bool_3)
         {
             ToolPath toolPath = camCanvas.ToolPath;
             List<CloseShapeTool>? list = null;
@@ -490,16 +490,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (Method8(leadPoint) && (!(leadPoint.RequireCamShape().UniqueID != camShape.UniqueID) || !(leadPoint.RequireCamShape().Id != camShape.Id) || !(Convert.ToString(leadPoint.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camShape.Data, CultureInfo.CurrentCulture))) && (!bool_3 || ShapeHelper.HasSameRotation(camShape, leadPoint.CamShape)) && !(leadPoint.RequireOriginalDrawObject().FamilyId != drawObject.FamilyId))
                 {
                     leadPoint.RequireCamShape().UpdateMeasurementsAndLocation();
-                    UnitPoint unitPoint_7 = LeadHelper.MapPointBetweenParts(camShape, leadPoint.RequireCamShape(), centerOfGravityPoint, firstUnitPoint, unitPoint_3, secondUnitPoint, thirdUnitPoint, fourthUnitPoint, double_0);
+                    UnitPoint otherUnitPoint = LeadHelper.MapPointBetweenParts(camShape, leadPoint.RequireCamShape(), centerOfGravityPoint, firstUnitPoint, unitPoint, secondUnitPoint, thirdUnitPoint, fourthUnitPoint, double_0);
                     if (drawObject is CloseShapeTool)
                     {
-                        _ = Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), unitPoint_7, bool_3: true, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
+                        _ = Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), otherUnitPoint, bool_3: true, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
                     }
                     if (list != null)
                     {
                         List<CloseShapeTool>? list_ = ShapeHelper.ApplyRotationToInnerContours(leadPoint.RequireCamShape(), list, BevelCuttingType.Side);
                         CloseShapeTool? closeShapeTool_ = leadPoint.OriginalDrawObject as CloseShapeTool;
-                        Method7(camCanvas, toolPath, list_, closeShapeTool_, unitPoint_7, leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
+                        Method7(camCanvas, toolPath, list_, closeShapeTool_, otherUnitPoint, leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
                         ShapeHelper.ResetRotationAngles(list_);
                     }
                 }
@@ -520,8 +520,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             UnitPoint unitPoint = closeShapeTool.CenterOfGravityPoint - closeShape.CenterOfGravityPoint;
-            UnitPoint unitPoint_2 = unitPoint_1 + unitPoint;
-            if (!Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), unitPoint_2, bool_4, ref isCheckIntersectionWithOtherShapes) || closeShapes == null || closeShapes.Count == 0)
+            UnitPoint otherUnitPoint = unitPoint_1 + unitPoint;
+            if (!Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), otherUnitPoint, bool_4, ref isCheckIntersectionWithOtherShapes) || closeShapes == null || closeShapes.Count == 0)
             {
                 return;
             }
@@ -541,8 +541,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         firstUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, closeShape.CenterOfGravityPoint, 0.0 - closeShapeTool.RotationAngle);
                     }
                     unitPoint = closeShapeTool.CenterOfGravityPoint - closeShape.CenterOfGravityPoint;
-                    unitPoint_2 = firstUnitPoint + unitPoint;
-                    _ = Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), unitPoint_2, bool_3: true, ref isCheckIntersectionWithOtherShapes);
+                    otherUnitPoint = firstUnitPoint + unitPoint;
+                    _ = Method2(camCanvas, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), otherUnitPoint, bool_3: true, ref isCheckIntersectionWithOtherShapes);
                 }
             }
         }
@@ -581,17 +581,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             closeShape.UpdateMeasurementsAndLocation();
             UnitPoint centerOfGravityPoint = closeShape.CenterOfGravityPoint;
             UnitPoint item = UnitPoint.Empty;
-            UnitPoint item2 = UnitPoint.Empty;
-            UnitPoint item3 = UnitPoint.Empty;
-            UnitPoint item4 = UnitPoint.Empty;
+            UnitPoint unitPoint = UnitPoint.Empty;
+            UnitPoint otherUnitPoint = UnitPoint.Empty;
+            UnitPoint thirdUnitPoint = UnitPoint.Empty;
             double num;
             if (rotationAngle != 0.0)
             {
                 num = rotationAngle;
                 item = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.FirstRotation - num);
-                item2 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.SecondRotation - num);
-                item3 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.ThirdRotation - num);
-                item4 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.FourthRotation - num);
+                unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.SecondRotation - num);
+                otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.ThirdRotation - num);
+                thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.FourthRotation - num);
             }
             else
             {
@@ -601,36 +601,36 @@ namespace SteelsFab.CadCam.CAM.Commands
                     case 1:
                         _ = configuration.FirstRotation;
                         item = firstUnitPoint;
-                        item2 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.FirstRotation);
-                        item3 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.FirstRotation);
-                        item4 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.FirstRotation);
+                        unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.FirstRotation);
+                        otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.FirstRotation);
+                        thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.FirstRotation);
                         break;
                     case 2:
                         _ = configuration.SecondRotation;
                         item = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FirstRotation - configuration.SecondRotation);
-                        item2 = firstUnitPoint;
-                        item3 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.SecondRotation);
-                        item4 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.SecondRotation);
+                        unitPoint = firstUnitPoint;
+                        otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.SecondRotation);
+                        thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.SecondRotation);
                         break;
                     case 3:
                         _ = configuration.ThirdRotation;
                         item = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FirstRotation - configuration.ThirdRotation);
-                        item2 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.ThirdRotation);
-                        item3 = firstUnitPoint;
-                        item4 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.ThirdRotation);
+                        unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.ThirdRotation);
+                        otherUnitPoint = firstUnitPoint;
+                        thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.ThirdRotation);
                         break;
                     case 4:
                         _ = configuration.FourthRotation;
                         item = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FirstRotation - configuration.FourthRotation);
-                        item2 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
-                        item3 = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
-                        item4 = firstUnitPoint;
+                        unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
+                        otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
+                        thirdUnitPoint = firstUnitPoint;
                         break;
                     default:
                         break;
                 }
             }
-            return Tuple.Create(item, item2, item3, item4);
+            return Tuple.Create(item, unitPoint, otherUnitPoint, thirdUnitPoint);
         }
 
     }

@@ -17,10 +17,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcSheetInfo : UserControl
     {
-        private SizeF sizeF_0;
-        private readonly CamCanvas? wpfcamCanvas_0;
+        private SizeF sizeF;
+        private readonly CamCanvas? camCanvas;
         private int lastRepeatCount;
-        private StockSheetInfo? stockSheetInfo_0;
+        private StockSheetInfo? stockSheetInfo;
 
         private string? sheetName;
         public new string Name { get => sheetName ?? throw new UnreachableException("Name has no value."); set => sheetName = value; }
@@ -44,12 +44,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public SizeF SheetSize
         {
-            get => sizeF_0;
+            get => sizeF;
             set
             {
-                sizeF_0 = new SizeF(value.Width.Round(2), value.Height.Round(2));
-                txtSheetWidth.Text = sizeF_0.Width.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                txtSheetHeight.Text = sizeF_0.Height.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                sizeF = new SizeF(value.Width.Round(2), value.Height.Round(2));
+                txtSheetWidth.Text = sizeF.Width.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtSheetHeight.Text = sizeF.Height.ToString(System.Globalization.CultureInfo.CurrentCulture);
             }
         }
 
@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public UcSheetInfo(string string1, ref CamCanvas wpfcamCanvas1) : this()
         {
-            wpfcamCanvas_0 = wpfcamCanvas1;
+            camCanvas = wpfcamCanvas1;
             Name = string1;
             Method2(string1);
         }
@@ -85,10 +85,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
             try
             {
-                if (wpfcamCanvas_0 != null && string.Equals(wpfcamCanvas_0.CurrentSheetName, sheetName, StringComparison.Ordinal))
+                if (camCanvas != null && string.Equals(camCanvas.CurrentSheetName, sheetName, StringComparison.Ordinal))
                 {
-                    SheetInfo sheet = SheetHelper.GetSheetForPreview(wpfcamCanvas_0, SheetSize);
-                    Configuration settings = wpfcamCanvas_0.ConfigurationSettings;
+                    SheetInfo sheet = SheetHelper.GetSheetForPreview(camCanvas, SheetSize);
+                    Configuration settings = camCanvas.ConfigurationSettings;
                     ShowSheetPreview(sheet, settings, settings.SheetPosition == CommonEnums.SheetPosition.Type2);
                 }
                 else if (!string.IsNullOrEmpty(sheetName) && SheetHelper.LoadSheet(sheetName, out SheetInfo? sheet))
@@ -144,7 +144,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void OnMethod0(object sender, DragEventArgs e)
         {
-            if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
+            if (camCanvas?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
             {
                 SheetDragEnter?.Invoke(this);
                 Sheet_DragOver(sender, e);
@@ -153,7 +153,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void Sheet_DragOver(object sender, DragEventArgs e)
         {
-            if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
+            if (camCanvas?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
             {
                 e.DragEffects = DragDropEffects.Link;
                 e.Handled = true;
@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void OnMethod1(object sender, DragEventArgs e)
         {
-            if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
+            if (camCanvas?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
             {
                 SheetDragDrop?.Invoke(this);
                 Sheet_DragOver(sender, e);
@@ -197,7 +197,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             string? proposed = txtRepeatCount.Text;
             bool valid = int.TryParse(proposed, out int repeatCount) && repeatCount >= 0;
-            bool exceedsStock = valid && stockSheetInfo_0 != null && repeatCount - lastRepeatCount > stockSheetInfo_0.Quantity;
+            bool exceedsStock = valid && stockSheetInfo != null && repeatCount - lastRepeatCount > stockSheetInfo.Quantity;
             if (!valid || exceedsStock)
             {
                 // Let TextBox finish its current edit before restoring the displayed value.
@@ -211,7 +211,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     txtRepeatCount.Text = lastRepeatCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
                     if (exceedsStock)
                     {
-                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Cam.AvailableStockQuantity"), (stockSheetInfo_0 ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).Quantity));
+                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Cam.AvailableStockQuantity"), (stockSheetInfo ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).Quantity));
                     }
                 });
                 return;
@@ -232,18 +232,18 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 int replicationCount = sheetInfo_.ReplicationCount;
                 SheetSize = new SizeF(sheetSize.Width, sheetSize.Height);
                 txtRepeatCount.Text = replicationCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                stockSheetInfo_0 = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
-                if (stockSheetInfo_0 is StockUsedSheetInfo)
+                stockSheetInfo = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
+                if (stockSheetInfo is StockUsedSheetInfo)
                 {
                     ToolTip.SetTip(this, Localization.LocalizedText.Get("Cam.UsedStockSheet"));
                 }
-                else if (stockSheetInfo_0 != null)
+                else if (stockSheetInfo != null)
                 {
                     ToolTip.SetTip(this, Localization.LocalizedText.Get("Cam.StockSheet"));
                 }
                 else
                 {
-                    stockSheetInfo_0 = null;
+                    stockSheetInfo = null;
                 }
                 Method5();
             }
@@ -264,7 +264,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             if (!double.TryParse(txtSheetWidth.Text, out double width) || !(width > 0.0) || double.IsInfinity(width) ||
                 !double.TryParse(txtSheetHeight.Text, out double height) || !(height > 0.0) || double.IsInfinity(height))
             {
-                SheetSize = sizeF_0;
+                SheetSize = sizeF;
                 return;
             }
             double num = width.RoundToThreePrecision();
@@ -279,15 +279,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 sheetInfo_.SheetSize = new System.Drawing.SizeF((float)SheetSize.Width, (float)SheetSize.Height);
                 _ = SheetHelper.SaveSheet(sheetInfo_);
-                if (wpfcamCanvas_0?.SelectedPanel == this)
+                if (camCanvas?.SelectedPanel == this)
                 {
-                    wpfcamCanvas_0.ConfigurationSettings.SheetHeight = sheetHeight;
-                    wpfcamCanvas_0.ConfigurationSettings.SheetWidth = num;
-                    wpfcamCanvas_0.ConfigurationSettings.PipeDiameter = (sheetHeight / Math.PI).RoundToThreePrecision();
-                    Configuration.Save(wpfcamCanvas_0.ConfigurationSettings);
+                    camCanvas.ConfigurationSettings.SheetHeight = sheetHeight;
+                    camCanvas.ConfigurationSettings.SheetWidth = num;
+                    camCanvas.ConfigurationSettings.PipeDiameter = (sheetHeight / Math.PI).RoundToThreePrecision();
+                    Configuration.Save(camCanvas.ConfigurationSettings);
                     Configuration.ReadAndUpdateLastJobConfig();
-                    wpfcamCanvas_0.UpdateConfiguration();
-                    ManualNesting.SetSheetRectange(wpfcamCanvas_0);
+                    camCanvas.UpdateConfiguration();
+                    ManualNesting.SetSheetRectange(camCanvas);
                 }
                 SetStaticSheetImage();
             }
@@ -305,11 +305,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public void UpdateSheetSize(double double0, double double1, bool bool1 = true)
         {
-            sizeF_0 = new SizeF(double0.Round(2), double1.Round(2));
+            sizeF = new SizeF(double0.Round(2), double1.Round(2));
             if (bool1)
             {
-                txtSheetWidth.Text = sizeF_0.Width.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                txtSheetHeight.Text = sizeF_0.Height.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtSheetWidth.Text = sizeF.Width.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtSheetHeight.Text = sizeF.Height.ToString(System.Globalization.CultureInfo.CurrentCulture);
             }
         }
 

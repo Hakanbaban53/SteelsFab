@@ -115,17 +115,17 @@ namespace SteelsFab.CadCam.Shared.Core
         public static RectangleF GetRect(CurveParameter curveParam)
         {
             double num;
-            double num2;
+            double xWhole;
             ArgumentNullException.ThrowIfNull(curveParam);
             if (curveParam.StartPoint.XWhole < curveParam.EndPoint.XWhole)
             {
                 num = curveParam.StartPoint.XWhole;
-                num2 = curveParam.EndPoint.XWhole;
+                xWhole = curveParam.EndPoint.XWhole;
             }
             else
             {
                 num = curveParam.EndPoint.XWhole;
-                num2 = curveParam.StartPoint.XWhole;
+                xWhole = curveParam.StartPoint.XWhole;
             }
 
             double num3;
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (curveParam.IsAngleOnCurve(0.0, 0.1))
             {
-                num2 = curveParam.CenterPoint.XWhole + curveParam.Radius;
+                xWhole = curveParam.CenterPoint.XWhole + curveParam.Radius;
             }
             if (curveParam.IsAngleOnCurve(180.0, 0.1))
             {
@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 num3 = curveParam.CenterPoint.YWhole - curveParam.Radius;
             }
-            return new RectangleF(num, num3, num2 - num, num4 - num3);
+            return new RectangleF(num, num3, xWhole - num, num4 - num3);
         }
 
         public static RectangleF GetRect(UnitPoint unitPoint, double firstRadius, double secondRadius)
@@ -260,16 +260,16 @@ namespace SteelsFab.CadCam.Shared.Core
         internal static Envelope GetEnvelope(CurveParameter curveParam)
         {
             double num;
-            double num2;
+            double xWhole;
             if (curveParam.StartPoint.XWhole < curveParam.EndPoint.XWhole)
             {
                 num = curveParam.StartPoint.XWhole;
-                num2 = curveParam.EndPoint.XWhole;
+                xWhole = curveParam.EndPoint.XWhole;
             }
             else
             {
                 num = curveParam.EndPoint.XWhole;
-                num2 = curveParam.StartPoint.XWhole;
+                xWhole = curveParam.StartPoint.XWhole;
             }
 
             double num3;
@@ -286,7 +286,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (curveParam.IsAngleOnCurve(0.0, 0.1))
             {
-                num2 = curveParam.CenterPoint.XWhole + curveParam.Radius;
+                xWhole = curveParam.CenterPoint.XWhole + curveParam.Radius;
             }
             if (curveParam.IsAngleOnCurve(180.0, 0.1))
             {
@@ -300,7 +300,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 num3 = curveParam.CenterPoint.YWhole - curveParam.Radius;
             }
-            return GetEnvelope(num, num3, num2, num4);
+            return GetEnvelope(num, num3, xWhole, num4);
         }
 
         internal static Envelope Smethod_4(IList<UnitPoint> unitPoints)

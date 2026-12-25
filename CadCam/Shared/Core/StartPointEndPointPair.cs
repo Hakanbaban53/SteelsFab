@@ -2,14 +2,14 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class StartPointEndPointPair
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         private UnitPoint unitPoint_1;
 
         public UnitPoint StartPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public UnitPoint EndPoint

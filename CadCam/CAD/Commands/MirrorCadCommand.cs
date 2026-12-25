@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class MirrorCadCommand : BaseCommand
     {
-        private List<IDrawObject> list_0 = [];
+        private List<IDrawObject> drawObjects = [];
 
         private List<IDrawObject> list_1 = [];
 
@@ -23,12 +23,12 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private bool confirming;
 
-        private readonly CommonEnums.EFlipType eFlipType_0;
+        private readonly CommonEnums.EFlipType eFlipType;
 
 
         public MirrorCadCommand(CommonEnums.EFlipType eFlipType1)
         {
-            eFlipType_0 = eFlipType1;
+            eFlipType = eFlipType1;
             CaptureSnapPoint = true;
         }
 
@@ -80,7 +80,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
             }
 
-            list_0 = [];
+            drawObjects = [];
             list_1 = [];
         }
 
@@ -118,19 +118,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             previewAdded = false;
             foreach (IDrawObject item in list)
             {
-                list_0.Add(item);
+                drawObjects.Add(item);
                 list_1.Add(item.Clone());
             }
             List<IDrawObject> list_ = [.. list_1.Where(drawObject => string.IsNullOrEmpty(drawObject.MarkingGroupId))];
-            CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_0);
+            CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType);
             Method_1();
             bool_4 = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
             if (bool_4)
             {
                 DimensionUpdateHelper.AxisForFlip = -1.0;
-                DimensionUpdateHelper.FlipType = eFlipType_0;
+                DimensionUpdateHelper.FlipType = eFlipType;
                 DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
-                DimensionUpdateHelper.MapOriginalCloneObject(list_0, list_1);
+                DimensionUpdateHelper.MapOriginalCloneObject(drawObjects, list_1);
             }
             list.Clear();
             list = [];
@@ -152,13 +152,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 if (!list.IsNullOrEmpty())
                 {
                     List<IDrawObject> list_ = list.CloneWithSameId();
-                    CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_0, boundingRectangle);
+                    CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType, boundingRectangle);
                     RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list);
                     UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
                     CanvasCommandHelper.HandleFlipForCADV2(list, unitPoint);
                     RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list_);
-                    UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
-                    UnitPoint offSet = unitPoint2 - unitPoint;
+                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
+                    UnitPoint offSet = otherUnitPoint - unitPoint;
                     list.ForEach(drawObject =>
                     {
                         drawObject.Move(offSet);
@@ -213,7 +213,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private async Task SelectAxisPointAsync()
         {
-            if (list_0.Count == 0)
+            if (drawObjects.Count == 0)
             {
                 return;
             }
@@ -225,7 +225,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     return;
                 }
 
-                RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
+                RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects);
                 double num = MousePoint.Y - boundingRectangle.Bottom;
                 double double_ = boundingRectangle.Height + (num * 2.0);
                 UnitPoint unitPoint = new(0.0, double_);

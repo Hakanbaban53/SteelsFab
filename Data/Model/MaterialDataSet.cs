@@ -1354,7 +1354,7 @@ namespace SteelsFab.Data.Model
         /// <summary>Represents one record in the catalog for machines.</summary>
         public class MachineMasterRow : DataRow
         {
-            private readonly MachineMasterDataTable machineMasterDataTable_0;
+            private readonly MachineMasterDataTable machineMasterDataTable;
 
             /// <summary>Gets or sets the machine identifier.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -1363,11 +1363,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[machineMasterDataTable_0.MachineIdColumn];
+                    return (long)base[machineMasterDataTable.MachineIdColumn];
                 }
                 set
                 {
-                    base[machineMasterDataTable_0.MachineIdColumn] = value;
+                    base[machineMasterDataTable.MachineIdColumn] = value;
                 }
             }
 
@@ -1380,7 +1380,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (string)base[machineMasterDataTable_0.MachineTypeColumn];
+                        return (string)base[machineMasterDataTable.MachineTypeColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1389,7 +1389,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[machineMasterDataTable_0.MachineTypeColumn] = value;
+                    base[machineMasterDataTable.MachineTypeColumn] = value;
                 }
             }
 
@@ -1402,7 +1402,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (bool)base[machineMasterDataTable_0.IsEnableColumn];
+                        return (bool)base[machineMasterDataTable.IsEnableColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1411,7 +1411,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[machineMasterDataTable_0.IsEnableColumn] = value;
+                    base[machineMasterDataTable.IsEnableColumn] = value;
                 }
             }
 
@@ -1420,14 +1420,14 @@ namespace SteelsFab.Data.Model
             internal MachineMasterRow(DataRowBuilder dataRowBuilder_0)
                 : base(dataRowBuilder_0)
             {
-                machineMasterDataTable_0 = (MachineMasterDataTable)Table;
+                machineMasterDataTable = (MachineMasterDataTable)Table;
             }
         }
 
         /// <summary>Represents one record in the catalog for material types.</summary>
         public class MaterialTypeRow : DataRow
         {
-            private readonly MaterialTypeDataTable materialTypeDataTable_0;
+            private readonly MaterialTypeDataTable materialTypeDataTable;
 
             /// <summary>Gets or sets the material type identifier.</summary>
             [DebuggerNonUserCode]
@@ -1436,11 +1436,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[materialTypeDataTable_0.MaterialTypeIdColumn];
+                    return (long)base[materialTypeDataTable.MaterialTypeIdColumn];
                 }
                 set
                 {
-                    base[materialTypeDataTable_0.MaterialTypeIdColumn] = value;
+                    base[materialTypeDataTable.MaterialTypeIdColumn] = value;
                 }
             }
 
@@ -1453,7 +1453,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (long)base[materialTypeDataTable_0.MaterialIdColumn];
+                        return (long)base[materialTypeDataTable.MaterialIdColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1462,7 +1462,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialTypeDataTable_0.MaterialIdColumn] = value;
+                    base[materialTypeDataTable.MaterialIdColumn] = value;
                 }
             }
 
@@ -1475,7 +1475,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (string)base[materialTypeDataTable_0.MaterialTypeNameColumn];
+                        return (string)base[materialTypeDataTable.MaterialTypeNameColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1484,7 +1484,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialTypeDataTable_0.MaterialTypeNameColumn] = value;
+                    base[materialTypeDataTable.MaterialTypeNameColumn] = value;
                 }
             }
 
@@ -1497,7 +1497,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (string)base[materialTypeDataTable_0.CuttingTypeColumn];
+                        return (string)base[materialTypeDataTable.CuttingTypeColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1506,7 +1506,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialTypeDataTable_0.CuttingTypeColumn] = value;
+                    base[materialTypeDataTable.CuttingTypeColumn] = value;
                 }
             }
 
@@ -1530,7 +1530,7 @@ namespace SteelsFab.Data.Model
             internal MaterialTypeRow(DataRowBuilder dataRowBuilder_0)
                 : base(dataRowBuilder_0)
             {
-                materialTypeDataTable_0 = (MaterialTypeDataTable)Table;
+                materialTypeDataTable = (MaterialTypeDataTable)Table;
             }
 
             /// <summary>Checks whether the material identifier is missing.</summary>
@@ -1538,14 +1538,14 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsMaterialIdNull()
             {
-                return IsNull(materialTypeDataTable_0.MaterialIdColumn);
+                return IsNull(materialTypeDataTable.MaterialIdColumn);
             }
         }
 
         /// <summary>Represents one record in the catalog for alternative lead settings.</summary>
         public class MaterialAlternativeLeadSettingsRow : DataRow
         {
-            private readonly MaterialAlternativeLeadSettingsDataTable materialAlternativeLeadSettingsDataTable_0;
+            private readonly MaterialAlternativeLeadSettingsDataTable materialAlternativeLeadSettingsDataTable;
 
             /// <summary>Gets or sets the identifier for the alternative lead settings.</summary>
             [DebuggerNonUserCode]
@@ -1554,11 +1554,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[materialAlternativeLeadSettingsDataTable_0.MaterialAlternativeLeadSettingsIdColumn];
+                    return (long)base[materialAlternativeLeadSettingsDataTable.MaterialAlternativeLeadSettingsIdColumn];
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.MaterialAlternativeLeadSettingsIdColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.MaterialAlternativeLeadSettingsIdColumn] = value;
                 }
             }
 
@@ -1571,7 +1571,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (long)base[materialAlternativeLeadSettingsDataTable_0.MaterialThicknessIdColumn];
+                        return (long)base[materialAlternativeLeadSettingsDataTable.MaterialThicknessIdColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1580,7 +1580,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.MaterialThicknessIdColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.MaterialThicknessIdColumn] = value;
                 }
             }
 
@@ -1593,7 +1593,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (bool)base[materialAlternativeLeadSettingsDataTable_0.IsCalculatedUsingFormulasColumn];
+                        return (bool)base[materialAlternativeLeadSettingsDataTable.IsCalculatedUsingFormulasColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1602,7 +1602,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.IsCalculatedUsingFormulasColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.IsCalculatedUsingFormulasColumn] = value;
                 }
             }
 
@@ -1615,7 +1615,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInLineAngleColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadInLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1624,7 +1624,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInLineAngleColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadInLineAngleColumn] = value;
                 }
             }
 
@@ -1637,7 +1637,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInLineLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadInLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1646,7 +1646,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInLineLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadInLineLengthColumn] = value;
                 }
             }
 
@@ -1659,7 +1659,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInArcRadiusColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadInArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1668,7 +1668,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInArcRadiusColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadInArcRadiusColumn] = value;
                 }
             }
 
@@ -1681,7 +1681,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInArcLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadInArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1690,7 +1690,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadInArcLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadInArcLengthColumn] = value;
                 }
             }
 
@@ -1703,7 +1703,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutLineAngleColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadOutLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1712,7 +1712,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutLineAngleColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadOutLineAngleColumn] = value;
                 }
             }
 
@@ -1725,7 +1725,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutLineLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadOutLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1734,7 +1734,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutLineLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadOutLineLengthColumn] = value;
                 }
             }
 
@@ -1747,7 +1747,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutArcRadiusColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadOutArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1756,7 +1756,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutArcRadiusColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadOutArcRadiusColumn] = value;
                 }
             }
 
@@ -1769,7 +1769,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutArcLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.OuterLeadOutArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1778,7 +1778,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.OuterLeadOutArcLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.OuterLeadOutArcLengthColumn] = value;
                 }
             }
 
@@ -1791,7 +1791,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInLineAngleColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadInLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1800,7 +1800,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInLineAngleColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadInLineAngleColumn] = value;
                 }
             }
 
@@ -1813,7 +1813,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInLineLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadInLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1822,7 +1822,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInLineLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadInLineLengthColumn] = value;
                 }
             }
 
@@ -1835,7 +1835,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInArcRadiusColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadInArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1844,7 +1844,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInArcRadiusColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadInArcRadiusColumn] = value;
                 }
             }
 
@@ -1857,7 +1857,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInArcLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadInArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1866,7 +1866,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadInArcLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadInArcLengthColumn] = value;
                 }
             }
 
@@ -1879,7 +1879,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutLineAngleColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadOutLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1888,7 +1888,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutLineAngleColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadOutLineAngleColumn] = value;
                 }
             }
 
@@ -1901,7 +1901,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutLineLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadOutLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1910,7 +1910,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutLineLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadOutLineLengthColumn] = value;
                 }
             }
 
@@ -1923,7 +1923,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutArcRadiusColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadOutArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1932,7 +1932,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutArcRadiusColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadOutArcRadiusColumn] = value;
                 }
             }
 
@@ -1945,7 +1945,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutArcLengthColumn];
+                        return (double)base[materialAlternativeLeadSettingsDataTable.InnerLeadOutArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -1954,7 +1954,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialAlternativeLeadSettingsDataTable_0.InnerLeadOutArcLengthColumn] = value;
+                    base[materialAlternativeLeadSettingsDataTable.InnerLeadOutArcLengthColumn] = value;
                 }
             }
 
@@ -1978,7 +1978,7 @@ namespace SteelsFab.Data.Model
             internal MaterialAlternativeLeadSettingsRow(DataRowBuilder dataRowBuilder_0)
                 : base(dataRowBuilder_0)
             {
-                materialAlternativeLeadSettingsDataTable_0 = (MaterialAlternativeLeadSettingsDataTable)Table;
+                materialAlternativeLeadSettingsDataTable = (MaterialAlternativeLeadSettingsDataTable)Table;
             }
 
             /// <summary>Checks whether the material thickness identifier is missing.</summary>
@@ -1986,14 +1986,14 @@ namespace SteelsFab.Data.Model
             [DebuggerNonUserCode]
             public bool IsMaterialThicknessIdNull()
             {
-                return IsNull(materialAlternativeLeadSettingsDataTable_0.MaterialThicknessIdColumn);
+                return IsNull(materialAlternativeLeadSettingsDataTable.MaterialThicknessIdColumn);
             }
         }
 
         /// <summary>Represents one record in the catalog for standard lead settings.</summary>
         public class MaterialLeadSettingsRow : DataRow
         {
-            private readonly MaterialLeadSettingsDataTable materialLeadSettingsDataTable_0;
+            private readonly MaterialLeadSettingsDataTable materialLeadSettingsDataTable;
 
             /// <summary>Gets or sets the identifier for the standard lead settings.</summary>
             [DebuggerNonUserCode]
@@ -2002,11 +2002,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[materialLeadSettingsDataTable_0.MaterialLeadSettingsIdColumn];
+                    return (long)base[materialLeadSettingsDataTable.MaterialLeadSettingsIdColumn];
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.MaterialLeadSettingsIdColumn] = value;
+                    base[materialLeadSettingsDataTable.MaterialLeadSettingsIdColumn] = value;
                 }
             }
 
@@ -2019,7 +2019,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (long)base[materialLeadSettingsDataTable_0.MaterialThicknessIdColumn];
+                        return (long)base[materialLeadSettingsDataTable.MaterialThicknessIdColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2028,7 +2028,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.MaterialThicknessIdColumn] = value;
+                    base[materialLeadSettingsDataTable.MaterialThicknessIdColumn] = value;
                 }
             }
 
@@ -2041,7 +2041,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (bool)base[materialLeadSettingsDataTable_0.IsCalculatedUsingFormulasColumn];
+                        return (bool)base[materialLeadSettingsDataTable.IsCalculatedUsingFormulasColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2050,7 +2050,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.IsCalculatedUsingFormulasColumn] = value;
+                    base[materialLeadSettingsDataTable.IsCalculatedUsingFormulasColumn] = value;
                 }
             }
 
@@ -2063,7 +2063,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadInLineAngleColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadInLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2072,7 +2072,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadInLineAngleColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadInLineAngleColumn] = value;
                 }
             }
 
@@ -2085,7 +2085,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadInLineLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadInLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2094,7 +2094,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadInLineLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadInLineLengthColumn] = value;
                 }
             }
 
@@ -2107,7 +2107,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadInArcRadiusColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadInArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2116,7 +2116,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadInArcRadiusColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadInArcRadiusColumn] = value;
                 }
             }
 
@@ -2129,7 +2129,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadInArcLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadInArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2138,7 +2138,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadInArcLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadInArcLengthColumn] = value;
                 }
             }
 
@@ -2151,7 +2151,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadOutLineAngleColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadOutLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2160,7 +2160,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadOutLineAngleColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadOutLineAngleColumn] = value;
                 }
             }
 
@@ -2173,7 +2173,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadOutLineLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadOutLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2182,7 +2182,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadOutLineLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadOutLineLengthColumn] = value;
                 }
             }
 
@@ -2195,7 +2195,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadOutArcRadiusColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadOutArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2204,7 +2204,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadOutArcRadiusColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadOutArcRadiusColumn] = value;
                 }
             }
 
@@ -2217,7 +2217,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.OuterLeadOutArcLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.OuterLeadOutArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2226,7 +2226,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.OuterLeadOutArcLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.OuterLeadOutArcLengthColumn] = value;
                 }
             }
 
@@ -2239,7 +2239,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadInLineAngleColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadInLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2248,7 +2248,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadInLineAngleColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadInLineAngleColumn] = value;
                 }
             }
 
@@ -2261,7 +2261,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadInLineLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadInLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2270,7 +2270,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadInLineLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadInLineLengthColumn] = value;
                 }
             }
 
@@ -2283,7 +2283,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadInArcRadiusColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadInArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2292,7 +2292,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadInArcRadiusColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadInArcRadiusColumn] = value;
                 }
             }
 
@@ -2305,7 +2305,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadInArcLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadInArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2314,7 +2314,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadInArcLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadInArcLengthColumn] = value;
                 }
             }
 
@@ -2327,7 +2327,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadOutLineAngleColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadOutLineAngleColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2336,7 +2336,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadOutLineAngleColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadOutLineAngleColumn] = value;
                 }
             }
 
@@ -2349,7 +2349,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadOutLineLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadOutLineLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2358,7 +2358,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadOutLineLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadOutLineLengthColumn] = value;
                 }
             }
 
@@ -2371,7 +2371,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadOutArcRadiusColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadOutArcRadiusColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2380,7 +2380,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadOutArcRadiusColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadOutArcRadiusColumn] = value;
                 }
             }
 
@@ -2393,7 +2393,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialLeadSettingsDataTable_0.InnerLeadOutArcLengthColumn];
+                        return (double)base[materialLeadSettingsDataTable.InnerLeadOutArcLengthColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2402,7 +2402,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialLeadSettingsDataTable_0.InnerLeadOutArcLengthColumn] = value;
+                    base[materialLeadSettingsDataTable.InnerLeadOutArcLengthColumn] = value;
                 }
             }
 
@@ -2426,7 +2426,7 @@ namespace SteelsFab.Data.Model
             internal MaterialLeadSettingsRow(DataRowBuilder dataRowBuilder_0)
                 : base(dataRowBuilder_0)
             {
-                materialLeadSettingsDataTable_0 = (MaterialLeadSettingsDataTable)Table;
+                materialLeadSettingsDataTable = (MaterialLeadSettingsDataTable)Table;
             }
 
             /// <summary>Checks whether the material thickness identifier is missing.</summary>
@@ -2434,14 +2434,14 @@ namespace SteelsFab.Data.Model
             [DebuggerNonUserCode]
             public bool IsMaterialThicknessIdNull()
             {
-                return IsNull(materialLeadSettingsDataTable_0.MaterialThicknessIdColumn);
+                return IsNull(materialLeadSettingsDataTable.MaterialThicknessIdColumn);
             }
         }
 
         /// <summary>Represents one record in the catalog for materials.</summary>
         public class MaterialMasterRow : DataRow
         {
-            private readonly MaterialMasterDataTable materialMasterDataTable_0;
+            private readonly MaterialMasterDataTable materialMasterDataTable;
 
             /// <summary>Gets or sets the material identifier.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -2450,11 +2450,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[materialMasterDataTable_0.MaterialIdColumn];
+                    return (long)base[materialMasterDataTable.MaterialIdColumn];
                 }
                 set
                 {
-                    base[materialMasterDataTable_0.MaterialIdColumn] = value;
+                    base[materialMasterDataTable.MaterialIdColumn] = value;
                 }
             }
 
@@ -2467,7 +2467,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (string)base[materialMasterDataTable_0.MaterialNameColumn];
+                        return (string)base[materialMasterDataTable.MaterialNameColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2476,7 +2476,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialMasterDataTable_0.MaterialNameColumn] = value;
+                    base[materialMasterDataTable.MaterialNameColumn] = value;
                 }
             }
 
@@ -2487,11 +2487,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (double)base[materialMasterDataTable_0.MaterialDensityColumn];
+                    return (double)base[materialMasterDataTable.MaterialDensityColumn];
                 }
                 set
                 {
-                    base[materialMasterDataTable_0.MaterialDensityColumn] = value;
+                    base[materialMasterDataTable.MaterialDensityColumn] = value;
                 }
             }
 
@@ -2502,11 +2502,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[materialMasterDataTable_0.MachineIdColumn];
+                    return (long)base[materialMasterDataTable.MachineIdColumn];
                 }
                 set
                 {
-                    base[materialMasterDataTable_0.MachineIdColumn] = value;
+                    base[materialMasterDataTable.MachineIdColumn] = value;
                 }
             }
 
@@ -2530,14 +2530,14 @@ namespace SteelsFab.Data.Model
             internal MaterialMasterRow(DataRowBuilder dataRowBuilder_0)
                 : base(dataRowBuilder_0)
             {
-                materialMasterDataTable_0 = (MaterialMasterDataTable)Table;
+                materialMasterDataTable = (MaterialMasterDataTable)Table;
             }
         }
 
         /// <summary>Represents one record in the catalog for material thicknesses.</summary>
         public class MaterialThicknessRow : DataRow
         {
-            private readonly MaterialThicknessDataTable materialThicknessDataTable_0;
+            private readonly MaterialThicknessDataTable materialThicknessDataTable;
 
             /// <summary>Gets or sets the material thickness identifier.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -2546,11 +2546,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[materialThicknessDataTable_0.MaterialThicknessIdColumn];
+                    return (long)base[materialThicknessDataTable.MaterialThicknessIdColumn];
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.MaterialThicknessIdColumn] = value;
+                    base[materialThicknessDataTable.MaterialThicknessIdColumn] = value;
                 }
             }
 
@@ -2563,7 +2563,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (long)base[materialThicknessDataTable_0.MaterialIdColumn];
+                        return (long)base[materialThicknessDataTable.MaterialIdColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2572,7 +2572,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.MaterialIdColumn] = value;
+                    base[materialThicknessDataTable.MaterialIdColumn] = value;
                 }
             }
 
@@ -2585,7 +2585,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (long)base[materialThicknessDataTable_0.MaterialTypeIdColumn];
+                        return (long)base[materialThicknessDataTable.MaterialTypeIdColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2594,7 +2594,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.MaterialTypeIdColumn] = value;
+                    base[materialThicknessDataTable.MaterialTypeIdColumn] = value;
                 }
             }
 
@@ -2607,7 +2607,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.ThicknessColumn];
+                        return (double)base[materialThicknessDataTable.ThicknessColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2616,7 +2616,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.ThicknessColumn] = value;
+                    base[materialThicknessDataTable.ThicknessColumn] = value;
                 }
             }
 
@@ -2629,7 +2629,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.OffsetColumn];
+                        return (double)base[materialThicknessDataTable.OffsetColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2638,7 +2638,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.OffsetColumn] = value;
+                    base[materialThicknessDataTable.OffsetColumn] = value;
                 }
             }
 
@@ -2649,11 +2649,11 @@ namespace SteelsFab.Data.Model
             {
                 get
                 {
-                    return (long)base[materialThicknessDataTable_0.CuttingSpeedColumn];
+                    return (long)base[materialThicknessDataTable.CuttingSpeedColumn];
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.CuttingSpeedColumn] = value;
+                    base[materialThicknessDataTable.CuttingSpeedColumn] = value;
                 }
             }
 
@@ -2666,7 +2666,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.GasFlowColumn];
+                        return (double)base[materialThicknessDataTable.GasFlowColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2675,7 +2675,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.GasFlowColumn] = value;
+                    base[materialThicknessDataTable.GasFlowColumn] = value;
                 }
             }
 
@@ -2688,7 +2688,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (long)base[materialThicknessDataTable_0.ArcVoltageColumn];
+                        return (long)base[materialThicknessDataTable.ArcVoltageColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2697,7 +2697,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.ArcVoltageColumn] = value;
+                    base[materialThicknessDataTable.ArcVoltageColumn] = value;
                 }
             }
 
@@ -2710,7 +2710,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.PeircingTimeColumn];
+                        return (double)base[materialThicknessDataTable.PeircingTimeColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2719,7 +2719,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.PeircingTimeColumn] = value;
+                    base[materialThicknessDataTable.PeircingTimeColumn] = value;
                 }
             }
 
@@ -2732,7 +2732,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.OxygenColumn];
+                        return (double)base[materialThicknessDataTable.OxygenColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2741,7 +2741,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.OxygenColumn] = value;
+                    base[materialThicknessDataTable.OxygenColumn] = value;
                 }
             }
 
@@ -2754,7 +2754,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.PropaneColumn];
+                        return (double)base[materialThicknessDataTable.PropaneColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2763,7 +2763,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.PropaneColumn] = value;
+                    base[materialThicknessDataTable.PropaneColumn] = value;
                 }
             }
 
@@ -2776,7 +2776,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.TorchPiercingHeightColumn];
+                        return (double)base[materialThicknessDataTable.TorchPiercingHeightColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2785,7 +2785,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.TorchPiercingHeightColumn] = value;
+                    base[materialThicknessDataTable.TorchPiercingHeightColumn] = value;
                 }
             }
 
@@ -2798,7 +2798,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.TorchCuttingHeightColumn];
+                        return (double)base[materialThicknessDataTable.TorchCuttingHeightColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2807,7 +2807,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.TorchCuttingHeightColumn] = value;
+                    base[materialThicknessDataTable.TorchCuttingHeightColumn] = value;
                 }
             }
 
@@ -2820,7 +2820,7 @@ namespace SteelsFab.Data.Model
                 {
                     try
                     {
-                        return (double)base[materialThicknessDataTable_0.MicrojointThicknessColumn];
+                        return (double)base[materialThicknessDataTable.MicrojointThicknessColumn];
                     }
                     catch (InvalidCastException innerException)
                     {
@@ -2829,7 +2829,7 @@ namespace SteelsFab.Data.Model
                 }
                 set
                 {
-                    base[materialThicknessDataTable_0.MicrojointThicknessColumn] = value;
+                    base[materialThicknessDataTable.MicrojointThicknessColumn] = value;
                 }
             }
 
@@ -2853,7 +2853,7 @@ namespace SteelsFab.Data.Model
             internal MaterialThicknessRow(DataRowBuilder dataRowBuilder_0)
                 : base(dataRowBuilder_0)
             {
-                materialThicknessDataTable_0 = (MaterialThicknessDataTable)Table;
+                materialThicknessDataTable = (MaterialThicknessDataTable)Table;
             }
 
             /// <summary>Checks whether the material identifier is missing.</summary>
@@ -2861,7 +2861,7 @@ namespace SteelsFab.Data.Model
             [DebuggerNonUserCode]
             public bool IsMaterialIdNull()
             {
-                return IsNull(materialThicknessDataTable_0.MaterialIdColumn);
+                return IsNull(materialThicknessDataTable.MaterialIdColumn);
             }
 
             /// <summary>Checks whether the gas flow for the selected thickness is missing.</summary>
@@ -2869,7 +2869,7 @@ namespace SteelsFab.Data.Model
             [DebuggerNonUserCode]
             public bool IsGasFlowNull()
             {
-                return IsNull(materialThicknessDataTable_0.GasFlowColumn);
+                return IsNull(materialThicknessDataTable.GasFlowColumn);
             }
 
             /// <summary>Checks whether the arc voltage is missing.</summary>
@@ -2877,7 +2877,7 @@ namespace SteelsFab.Data.Model
             [DebuggerNonUserCode]
             public bool IsArcVoltageNull()
             {
-                return IsNull(materialThicknessDataTable_0.ArcVoltageColumn);
+                return IsNull(materialThicknessDataTable.ArcVoltageColumn);
             }
 
             /// <summary>Checks whether the oxygen setting for the selected thickness is missing.</summary>
@@ -2885,7 +2885,7 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsOxygenNull()
             {
-                return IsNull(materialThicknessDataTable_0.OxygenColumn);
+                return IsNull(materialThicknessDataTable.OxygenColumn);
             }
 
             /// <summary>Checks whether the propane setting for the selected thickness is missing.</summary>
@@ -2893,7 +2893,7 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsPropaneNull()
             {
-                return IsNull(materialThicknessDataTable_0.PropaneColumn);
+                return IsNull(materialThicknessDataTable.PropaneColumn);
             }
 
             /// <summary>Checks whether the cutting speed for the machine and thickness is missing.</summary>
@@ -2901,7 +2901,7 @@ namespace SteelsFab.Data.Model
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public bool IsCuttingSpeedNull()
             {
-                return IsNull(materialThicknessDataTable_0.CuttingSpeedColumn);
+                return IsNull(materialThicknessDataTable.CuttingSpeedColumn);
             }
         }
 

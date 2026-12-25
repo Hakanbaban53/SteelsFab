@@ -52,21 +52,21 @@ namespace SteelsFab.CadCam.Shared.Commands
             public List<SheetStockDetails>? SelectedSSHFiles { get; set; }
         }
 
-        private readonly CommonEnums.FileExtension[]? fileExtension_0;
+        private readonly CommonEnums.FileExtension[]? fileExtensions;
 
         private EventHandler<EssiImportEventArgs>? eventHandler_0;
 
         private EventHandler<OpenNestingEventArgs>? eventHandler_1;
 
         private List<IDrawObject>? list_0;
-        private RectangleF rectangleF_0;
+        private RectangleF rectangleF;
 
         private List<string> ImportFiles { get; set; } = [];
 
         public RectangleF BoundingRectangle
         {
-            get => rectangleF_0;
-            set => rectangleF_0 = value;
+            get => rectangleF;
+            set => rectangleF = value;
         }
 
         public EFileType SupportedFileTypes { get; set; }
@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         public OpenFileCommand(CommonEnums.FileExtension[] fileExtension1)
             : this()
         {
-            fileExtension_0 = fileExtension1;
+            fileExtensions = fileExtension1;
         }
 
         public override void Execute()
@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             try
             {
-                if (await PrepareCadImportAsync(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())).ConfigureAwait(true))
+                if (await PrepareCadImportAsync(FileManager.SelectFile(fileExtensions ?? CadFileTypes())).ConfigureAwait(true))
                 {
                     return;
                 }
@@ -462,7 +462,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         private void Method7()
         {
             ImportFiles = [];
-            CommonEnums.FileExtension[] types = fileExtension_0 ?? [CommonEnums.FileExtension.ESSI];
+            CommonEnums.FileExtension[] types = fileExtensions ?? [CommonEnums.FileExtension.ESSI];
             if (!types.Contains(CommonEnums.FileExtension.CCA))
             {
                 string? file = FileManager.SelectFile(types);

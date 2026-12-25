@@ -2,7 +2,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class RotateCadOperationData
     {
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         [LocalizedDisplayName("RotationAngle")]
         public double RotationAngle { get; set; }
@@ -10,8 +10,8 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDisplayName("ReferencePoint")]
         public UnitPoint ReferencePoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
     }
 }

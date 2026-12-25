@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         public delegate void NestingCompletionHandler(NestingCompletedEventArgument? nestingCompletedEventArgument0);
 
-        private readonly CancellationTokenSource cancellationTokenSource_0 = new();
+        private readonly CancellationTokenSource cancellationTokenSource = new();
 
         private List<NestingProgressChangeHandler> list_0 = [];
 
@@ -278,7 +278,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         public NestingTaskContext()
         {
-            CancellationToken = cancellationTokenSource_0.Token;
+            CancellationToken = cancellationTokenSource.Token;
         }
 
         public void StartNestingTask(Action action5)
@@ -344,7 +344,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
         {
             ReportProgress(0.0, null, CommonFunction.GetUIMessage("CancellingOperation"));
             action_1 = null;
-            cancellationTokenSource_0.Cancel();
+            cancellationTokenSource.Cancel();
         }
 
         public TaskStatus GetNestingTaskStaus()
@@ -394,7 +394,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
                 NestingCompletedEventArg.AddedCamShapes = null;
             }
             NestingCompletedEventArg = null;
-            cancellationTokenSource_0?.Dispose();
+            cancellationTokenSource?.Dispose();
             if (NestingTask != null)
             {
                 if (!NestingTask.IsCompleted)

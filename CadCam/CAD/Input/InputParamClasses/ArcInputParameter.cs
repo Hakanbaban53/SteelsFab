@@ -243,12 +243,12 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
         private double CalculateStartAngle()
         {
             UnitPoint unitPoint = new(Xc, Yc);
-            UnitPoint unitPoint2 = new(Xs, Ys);
-            UnitPoint unitPoint3 = new(Xe, Ye);
-            if (ParameterHelper.IsValidUnitPoint(unitPoint) && ParameterHelper.IsValidUnitPoint(unitPoint2) && ParameterHelper.IsValidUnitPoint(unitPoint3))
+            UnitPoint otherUnitPoint = new(Xs, Ys);
+            UnitPoint thirdUnitPoint = new(Xe, Ye);
+            if (ParameterHelper.IsValidUnitPoint(unitPoint) && ParameterHelper.IsValidUnitPoint(otherUnitPoint) && ParameterHelper.IsValidUnitPoint(thirdUnitPoint))
             {
-                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint2, ConversionHelper.DegressToRadians(0.0)));
-                double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint3, ConversionHelper.DegressToRadians(0.0)));
+                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, otherUnitPoint, ConversionHelper.DegressToRadians(0.0)));
+                double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, thirdUnitPoint, ConversionHelper.DegressToRadians(0.0)));
                 return Direction == CommonEnums.EArc3PDirection.kCW && num2 <= num ? num2 : num;
             }
             return mStartAngle;
@@ -257,12 +257,12 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
         private double CalculateEndAngle()
         {
             UnitPoint unitPoint = new(Xc, Yc);
-            UnitPoint unitPoint2 = new(Xs, Ys);
-            UnitPoint unitPoint3 = new(Xe, Ye);
-            if (ParameterHelper.IsValidUnitPoint(unitPoint) && ParameterHelper.IsValidUnitPoint(unitPoint2) && ParameterHelper.IsValidUnitPoint(unitPoint3))
+            UnitPoint otherUnitPoint = new(Xs, Ys);
+            UnitPoint thirdUnitPoint = new(Xe, Ye);
+            if (ParameterHelper.IsValidUnitPoint(unitPoint) && ParameterHelper.IsValidUnitPoint(otherUnitPoint) && ParameterHelper.IsValidUnitPoint(thirdUnitPoint))
             {
-                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint2, ConversionHelper.DegressToRadians(0.0)));
-                double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint3, ConversionHelper.DegressToRadians(0.0)));
+                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, otherUnitPoint, ConversionHelper.DegressToRadians(0.0)));
+                double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, thirdUnitPoint, ConversionHelper.DegressToRadians(0.0)));
                 if (Direction == CommonEnums.EArc3PDirection.kCCW)
                 {
                     if (num2 < num)

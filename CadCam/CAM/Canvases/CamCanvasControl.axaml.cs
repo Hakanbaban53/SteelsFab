@@ -285,11 +285,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                 AvPoint point = PointToScreen(new AvPoint(movingStartPoint.XWhole, movingStartPoint.YWhole));
                                 double num = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData.RotationAngle);
                                 UnitPoint rotationReferencePoint = manualNestingMovingCamShapeData.RotationReferencePoint;
-                                AvPoint point2 = PointToScreen(new AvPoint(rotationReferencePoint.XWhole, rotationReferencePoint.YWhole));
-                                Matrix3x2 matrix3x = Matrix3x2.CreateRotation((float)num, new Vector2((float)point2.X, (float)point2.Y));
+                                AvPoint otherPoint = PointToScreen(new AvPoint(rotationReferencePoint.XWhole, rotationReferencePoint.YWhole));
+                                Matrix3x2 matrix3x = Matrix3x2.CreateRotation((float)num, new Vector2((float)otherPoint.X, (float)otherPoint.Y));
                                 UnitPoint unitPoint = movingStartPoint + manualNestingMovingCamShapeData.Offset;
-                                AvPoint point3 = PointToScreen(new AvPoint(unitPoint.XWhole, unitPoint.YWhole));
-                                AvPoint vector = point3 - point;
+                                AvPoint thirdPoint = PointToScreen(new AvPoint(unitPoint.XWhole, unitPoint.YWhole));
+                                AvPoint vector = thirdPoint - point;
                                 Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation((float)vector.X, (float)vector.Y);
                                 Matrix3x2 transform3 = transform2 * matrix3x2 * matrix3x;
                                 renderTarget.Transform = transform3;
@@ -310,39 +310,39 @@ namespace SteelsFab.CadCam.CAM.Canvases
                             }
                             MovingCamShapeData manualNestingMovingCamShapeData2 = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
                             UnitPoint movingStartPoint2 = manualNestingMovingCamShapeData2.MovingStartPoint;
-                            AvPoint point4 = PointToScreen(new AvPoint(movingStartPoint2.XWhole, movingStartPoint2.YWhole));
+                            AvPoint fourthPoint = PointToScreen(new AvPoint(movingStartPoint2.XWhole, movingStartPoint2.YWhole));
                             double num2 = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData2.RotationAngle);
                             if (bool_2)
                             {
                                 UnitPoint shadowRotationReferencePoint = manualNestingMovingCamShapeData2.ShadowRotationReferencePoint;
                                 AvPoint point5 = PointToScreen(new AvPoint(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole));
                                 Matrix3x2 matrix3x3 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point5.X, (float)point5.Y));
-                                UnitPoint unitPoint2 = movingStartPoint2 + manualNestingMovingCamShapeData2.ShadowOffset;
+                                UnitPoint otherUnitPoint = movingStartPoint2 + manualNestingMovingCamShapeData2.ShadowOffset;
                                 Vector2 vector2;
                                 if (rectangleF_5 != RectangleF.Empty)
                                 {
-                                    UnitPoint unitPoint3 = new((double)rectangleF_5.Left - movingStartPoint2.XWhole, (double)(0f - rectangleF_5.Bottom) - movingStartPoint2.YWhole);
-                                    vector2 = new Vector2((float)(unitPoint2.XWhole + unitPoint3.XWhole), 0f - (float)(unitPoint2.YWhole + (double)rectangleF_5.Height + unitPoint3.YWhole));
+                                    UnitPoint thirdUnitPoint = new((double)rectangleF_5.Left - movingStartPoint2.XWhole, (double)(0f - rectangleF_5.Bottom) - movingStartPoint2.YWhole);
+                                    vector2 = new Vector2((float)(otherUnitPoint.XWhole + thirdUnitPoint.XWhole), 0f - (float)(otherUnitPoint.YWhole + (double)rectangleF_5.Height + thirdUnitPoint.YWhole));
                                 }
                                 else
                                 {
-                                    vector2 = new Vector2((float)unitPoint2.XWhole, 0f - (float)(unitPoint2.YWhole + (double)rectangleF_5.Height));
+                                    vector2 = new Vector2((float)otherUnitPoint.XWhole, 0f - (float)(otherUnitPoint.YWhole + (double)rectangleF_5.Height));
                                 }
                                 RectangleF rectangleF2 = new(vector2.X, vector2.Y, rectangleF_5.Width, rectangleF_5.Height);
                                 Matrix3x2 transform4 = transform2 * matrix3x3;
                                 UnitPoint rotationReferencePoint2 = manualNestingMovingCamShapeData2.RotationReferencePoint;
                                 AvPoint point6 = PointToScreen(new AvPoint(rotationReferencePoint2.XWhole, rotationReferencePoint2.YWhole));
                                 Matrix3x2 matrix3x4 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point6.X, (float)point6.Y));
-                                UnitPoint unitPoint4 = movingStartPoint2 + manualNestingMovingCamShapeData2.Offset;
+                                UnitPoint fourthUnitPoint = movingStartPoint2 + manualNestingMovingCamShapeData2.Offset;
                                 Vector2 vector3;
                                 if (rectangleF_4 != RectangleF.Empty)
                                 {
                                     UnitPoint unitPoint5 = new((double)rectangleF_4.Left - movingStartPoint2.XWhole, (double)(0f - rectangleF_4.Bottom) - movingStartPoint2.YWhole);
-                                    vector3 = new Vector2((float)(unitPoint4.XWhole + unitPoint5.XWhole), 0f - (float)(unitPoint4.YWhole + (double)rectangleF_4.Height + unitPoint5.YWhole));
+                                    vector3 = new Vector2((float)(fourthUnitPoint.XWhole + unitPoint5.XWhole), 0f - (float)(fourthUnitPoint.YWhole + (double)rectangleF_4.Height + unitPoint5.YWhole));
                                 }
                                 else
                                 {
-                                    vector3 = new Vector2((float)unitPoint4.XWhole, 0f - (float)(unitPoint4.YWhole + (double)rectangleF_4.Height));
+                                    vector3 = new Vector2((float)fourthUnitPoint.XWhole, 0f - (float)(fourthUnitPoint.YWhole + (double)rectangleF_4.Height));
                                 }
                                 RectangleF rectangleF3 = new(vector3.X, vector3.Y, rectangleF_4.Width, rectangleF_4.Height);
                                 Matrix3x2 transform5 = transform2 * matrix3x4;
@@ -362,7 +362,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                 Matrix3x2 matrix3x5 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point7.X, (float)point7.Y));
                                 UnitPoint unitPoint6 = movingStartPoint2 + manualNestingMovingCamShapeData2.ShadowOffset;
                                 AvPoint point8 = PointToScreen(new AvPoint(unitPoint6.XWhole, unitPoint6.YWhole));
-                                AvPoint vector4 = point8 - point4;
+                                AvPoint vector4 = point8 - fourthPoint;
                                 Matrix3x2 matrix3x6 = Matrix3x2.CreateTranslation((float)vector4.X, (float)vector4.Y);
                                 Matrix3x2 transform6 = transform2 * matrix3x6 * matrix3x5;
                                 UnitPoint rotationReferencePoint3 = manualNestingMovingCamShapeData2.RotationReferencePoint;
@@ -370,7 +370,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                 Matrix3x2 matrix3x7 = Matrix3x2.CreateRotation((float)num2, new Vector2((float)point9.X, (float)point9.Y));
                                 UnitPoint unitPoint7 = movingStartPoint2 + manualNestingMovingCamShapeData2.Offset;
                                 AvPoint point10 = PointToScreen(new AvPoint(unitPoint7.XWhole, unitPoint7.YWhole));
-                                AvPoint vector5 = point10 - point4;
+                                AvPoint vector5 = point10 - fourthPoint;
                                 Matrix3x2 matrix3x8 = Matrix3x2.CreateTranslation((float)vector5.X, (float)vector5.Y);
                                 Matrix3x2 transform7 = transform2 * matrix3x8 * matrix3x7;
                                 renderTarget.Transform = transform7;

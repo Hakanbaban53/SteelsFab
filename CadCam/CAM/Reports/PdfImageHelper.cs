@@ -9,10 +9,10 @@ namespace SteelsFab.CadCam.CAM.Reports
 {
     internal static class PdfImageHelper
     {
-        public static UnitPoint GetInnerPointToDrawText(CAMShapeTool camshapeTool0, out double double0, out double double1)
+        public static UnitPoint GetInnerPointToDrawText(CAMShapeTool camshapeTool0, out double width, out double height)
         {
-            double0 = 0.0;
-            double1 = 0.0;
+            width = 0.0;
+            height = 0.0;
             System.ArgumentNullException.ThrowIfNull(camshapeTool0);
             RectangleF boundingBox = camshapeTool0.BoundingBox;
             bool flag;
@@ -22,13 +22,13 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 unitPoint_ = new UnitPoint(boundingBox.X - 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
                 unitPoint = new UnitPoint(boundingBox.X + boundingBox.Width + 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
-                double1 = boundingBox.Height;
+                height = boundingBox.Height;
             }
             else
             {
                 unitPoint_ = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y - 10.0);
                 unitPoint = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y + boundingBox.Height + 10.0);
-                double0 = boundingBox.Width;
+                width = boundingBox.Width;
             }
             LineTool? lineTool = Smethod0(camshapeTool0, unitPoint_, unitPoint);
             if (lineTool == null)
@@ -37,11 +37,11 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
             if (flag)
             {
-                double0 = lineTool.LineParam.Length;
+                width = lineTool.LineParam.Length;
             }
             else
             {
-                double1 = lineTool.LineParam.Length;
+                height = lineTool.LineParam.Length;
             }
             return LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
         }

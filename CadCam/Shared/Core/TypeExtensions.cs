@@ -83,11 +83,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return [.. drawObjects.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension && drawObject.ObjectType != CommonEnums.EShape.Text && drawObject.ObjectType != CommonEnums.EShape.MText && drawObject.ObjectType != CommonEnums.EShape.Insert && drawObject.ObjectType != CommonEnums.EShape.ErrorTool && drawObject.ObjectType != CommonEnums.EShape.Remnant && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Marking && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape)];
         }
 
-        private static List<IDrawObject> Smethod2(IReadOnlyList<IDrawObject> list_0, bool preserveOperations = false)
+        private static List<IDrawObject> Smethod2(IReadOnlyList<IDrawObject> drawObjects, bool preserveOperations = false)
         {
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
-            foreach (IDrawObject item in list_0)
+            List<IDrawObject> otherDrawObjects = [];
+            foreach (IDrawObject item in drawObjects)
             {
                 if (!item.IsProductionGeometry)
                 {
@@ -100,26 +100,26 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else
                 {
-                    list2.Add(item);
+                    otherDrawObjects.Add(item);
                 }
             }
-            List<IDrawObject> list3 = preserveOperations ? [.. list.SelectMany(Smethod4)] : Smethod3(list);
-            if (!list3.IsNullOrEmpty())
+            List<IDrawObject> thirdDrawObjects = preserveOperations ? [.. list.SelectMany(Smethod4)] : Smethod3(list);
+            if (!thirdDrawObjects.IsNullOrEmpty())
             {
-                list2.AddRange(list3);
+                otherDrawObjects.AddRange(thirdDrawObjects);
             }
-            return list2;
+            return otherDrawObjects;
         }
 
-        private static List<IDrawObject> Smethod3(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod3(List<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in drawObjects)
             {
-                List<IDrawObject> list2 = Smethod4(item);
-                if (!list2.IsNullOrEmpty())
+                List<IDrawObject> otherDrawObjects = Smethod4(item);
+                if (!otherDrawObjects.IsNullOrEmpty())
                 {
-                    list.AddRange(list2);
+                    list.AddRange(otherDrawObjects);
                 }
             }
             return list.FilterCloseShapeIDrawObjects();
@@ -470,27 +470,27 @@ namespace SteelsFab.CadCam.Shared.Core
                 ArgumentNullException.ThrowIfNull(drawObjects);
                 for (int i = 0; i < drawObjects.Count; i++)
                 {
-                    IDrawObject idrawObject_0 = drawObjects[i];
+                    IDrawObject otherDrawObject = drawObjects[i];
                     ArgumentNullException.ThrowIfNull(closeShape);
-                    IDrawObject? drawObject = closeShape.CloseShapeParam.DrawingObjects.FirstOrDefault(d => d.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal));
+                    IDrawObject? drawObject = closeShape.CloseShapeParam.DrawingObjects.FirstOrDefault(d => d.Id.Equals(otherDrawObject.Id, StringComparison.Ordinal));
                     if (!(drawObject ?? throw new UnreachableException("drawObject has no value.")).ShapeParam.HasBevel() || drawObject.BevelObjects == null)
                     {
                         continue;
                     }
                     if (drawObject is CurveTool)
                     {
-                        if (drawObject.ShapeParam is CurveParameter curveParameter && idrawObject_0.ShapeParam is CurveParameter curveParameter2)
+                        if (drawObject.ShapeParam is CurveParameter curveParameter && otherDrawObject.ShapeParam is CurveParameter otherCurveParameter)
                         {
-                            curveParameter2.Radius = curveParameter.Radius;
-                            curveParameter2.CenterPoint = curveParameter.CenterPoint;
-                            curveParameter2.StartAngle = curveParameter.StartAngle;
-                            curveParameter2.EndAngle = curveParameter.EndAngle;
-                            curveParameter2.Direction = curveParameter.Direction;
+                            otherCurveParameter.Radius = curveParameter.Radius;
+                            otherCurveParameter.CenterPoint = curveParameter.CenterPoint;
+                            otherCurveParameter.StartAngle = curveParameter.StartAngle;
+                            otherCurveParameter.EndAngle = curveParameter.EndAngle;
+                            otherCurveParameter.Direction = curveParameter.Direction;
                         }
                     }
                     else if (drawObject is ArcTool)
                     {
-                        if (drawObject.ShapeParam is ArcParameter arcParameter && idrawObject_0.ShapeParam is ArcParameter arcParameter2)
+                        if (drawObject.ShapeParam is ArcParameter arcParameter && otherDrawObject.ShapeParam is ArcParameter arcParameter2)
                         {
                             arcParameter2.Radius = arcParameter.Radius;
                             arcParameter2.CenterPoint = arcParameter.CenterPoint;
@@ -499,10 +499,10 @@ namespace SteelsFab.CadCam.Shared.Core
                             arcParameter2.Direction = arcParameter.Direction;
                         }
                     }
-                    else if (drawObject is LineTool && drawObject.ShapeParam is LineParameter lineParameter && idrawObject_0.ShapeParam is LineParameter lineParameter2)
+                    else if (drawObject is LineTool && drawObject.ShapeParam is LineParameter lineParameter && otherDrawObject.ShapeParam is LineParameter otherLineParameter)
                     {
-                        lineParameter2.StartPoint = lineParameter.StartPoint;
-                        lineParameter2.EndPoint = lineParameter.EndPoint;
+                        otherLineParameter.StartPoint = lineParameter.StartPoint;
+                        otherLineParameter.EndPoint = lineParameter.EndPoint;
                     }
                 }
             }

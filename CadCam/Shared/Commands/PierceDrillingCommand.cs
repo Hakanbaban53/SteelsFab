@@ -76,9 +76,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                 foreach (Tuple<string, List<IDrawObject>> item in noHoles)
                 {
                     string string_0 = item.Item1;
-                    foreach (IDrawObject item2 in item.Item2)
+                    foreach (IDrawObject otherDrawObject in item.Item2)
                     {
-                        if (item2 is not CloseShapeTool closeShapeTool)
+                        if (otherDrawObject is not CloseShapeTool closeShapeTool)
                         {
                             continue;
                         }
@@ -137,12 +137,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                foreach (IDrawObject item3 in elligibleMarkingCadObjects)
+                foreach (IDrawObject thirdDrawObject in elligibleMarkingCadObjects)
                 {
-                    List<IDrawObject>? drawObjects = AddMark(item3);
+                    List<IDrawObject>? drawObjects = AddMark(thirdDrawObject);
                     if (drawObjects != null)
                     {
-                        dictionary2.Add(item3.Id, drawObjects);
+                        dictionary2.Add(thirdDrawObject.Id, drawObjects);
                     }
                 }
                 if (dictionary2.Count != 0)

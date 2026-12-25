@@ -1798,13 +1798,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             _ = btnNext.Focus();
         }
 
-        private int Method22(Dictionary<int, string> dictionary_0, out int int_0)
+        private int Method22(Dictionary<int, string> dictionary_0, out int key)
         {
-            int_0 = -1;
+            key = -1;
             int result = -1;
             if (dictionary_0.Count > 0)
             {
-                int num = int_0 = dictionary_0.FirstOrDefault().Key;
+                int num = key = dictionary_0.FirstOrDefault().Key;
                 for (int i = 0; i < CmbMaterilType.Items.Count; i++)
                 {
                     if (CmbMaterilType.Items[i] is KeyValuePair<int, string> material && material.Key == num)

@@ -127,15 +127,15 @@ namespace SteelsFab.CadCam.Shared.Core
         public override UnitPoint GetCenterPoint()
         {
             double num = 0.0;
-            double num2 = 0.0;
+            double y = 0.0;
             UnitPoint[] points = RectangleParam.Points;
             for (int i = 0; i < points.Length; i++)
             {
                 UnitPoint unitPoint = points[i];
                 num += unitPoint.X;
-                num2 += unitPoint.Y;
+                y += unitPoint.Y;
             }
-            return new UnitPoint(num / 4.0, num2 / 4.0);
+            return new UnitPoint(num / 4.0, y / 4.0);
         }
 
         internal override Entity GetDXFEntity()
@@ -274,14 +274,14 @@ namespace SteelsFab.CadCam.Shared.Core
                     int nextIndex = ShapeHelper.GetNextIndex(j, unitPoints.Count);
                     UnitPoint firstUnitPoint = unitPoints[j];
                     UnitPoint secondUnitPoint = unitPoints[nextIndex];
-                    UnitPoint unitPoint_4 = LineHelper.LineMidpoint(firstUnitPoint, secondUnitPoint);
+                    UnitPoint otherUnitPoint = LineHelper.LineMidpoint(firstUnitPoint, secondUnitPoint);
                     if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
                     {
-                        list.Add(new MidPointSnapPoint(this, unitPoint_4));
+                        list.Add(new MidPointSnapPoint(this, otherUnitPoint));
                     }
                     else
                     {
-                        list.Add(new VertexSnapPoint(this, unitPoint_4));
+                        list.Add(new VertexSnapPoint(this, otherUnitPoint));
                     }
                 }
             }

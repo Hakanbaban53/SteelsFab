@@ -32,14 +32,14 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             double num = Math.Atan2(double1, double0);
             double num2 = Math.Atan2(double3, double2);
-            double num3;
-            for (num3 = num2 - num; num3 > Math.PI; num3 -= Common.TWOPI)
+            double twopi;
+            for (twopi = num2 - num; twopi > Math.PI; twopi -= Common.TWOPI)
             {
             }
-            for (; num3 < -Math.PI; num3 += Common.TWOPI)
+            for (; twopi < -Math.PI; twopi += Common.TWOPI)
             {
             }
-            return num3;
+            return twopi;
         }
 
         public static UnitPoint TangentPointOnCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, bool bool0)
@@ -161,16 +161,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 IDrawObject drawObject = firstDrawObjects[i - 1];
                 for (int j = i; j < firstDrawObjects.Count; j++)
                 {
-                    IDrawObject drawObject2 = firstDrawObjects[j];
+                    IDrawObject otherDrawObject = firstDrawObjects[j];
                     if (drawObject.ObjectType == CommonEnums.EShape.Line)
                     {
-                        if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
+                        if (otherDrawObject.ObjectType == CommonEnums.EShape.Arc)
                         {
-                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), tolerance))
+                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)otherDrawObject.ShapeParam).GetCurveParameter(), tolerance))
                             {
-                                if (!secondDrawObjects.Contains(drawObject2))
+                                if (!secondDrawObjects.Contains(otherDrawObject))
                                 {
-                                    secondDrawObjects.Add(drawObject2);
+                                    secondDrawObjects.Add(otherDrawObject);
                                 }
                                 if (!secondDrawObjects.Contains(drawObject))
                                 {
@@ -178,11 +178,11 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)drawObject2.ShapeParam, tolerance))
+                        else if (otherDrawObject.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)otherDrawObject.ShapeParam, tolerance))
                         {
-                            if (!secondDrawObjects.Contains(drawObject2))
+                            if (!secondDrawObjects.Contains(otherDrawObject))
                             {
-                                secondDrawObjects.Add(drawObject2);
+                                secondDrawObjects.Add(otherDrawObject);
                             }
                             if (!secondDrawObjects.Contains(drawObject))
                             {
@@ -196,13 +196,13 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             continue;
                         }
-                        if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
+                        if (otherDrawObject.ObjectType == CommonEnums.EShape.Arc)
                         {
-                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersection(((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), tolerance))
+                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersection(((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), ((ArcParameter)otherDrawObject.ShapeParam).GetCurveParameter(), tolerance))
                             {
-                                if (!secondDrawObjects.Contains(drawObject2))
+                                if (!secondDrawObjects.Contains(otherDrawObject))
                                 {
-                                    secondDrawObjects.Add(drawObject2);
+                                    secondDrawObjects.Add(otherDrawObject);
                                 }
                                 if (!secondDrawObjects.Contains(drawObject))
                                 {
@@ -210,11 +210,11 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject2.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), tolerance))
+                        else if (otherDrawObject.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)otherDrawObject.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), tolerance))
                         {
-                            if (!secondDrawObjects.Contains(drawObject2))
+                            if (!secondDrawObjects.Contains(otherDrawObject))
                             {
-                                secondDrawObjects.Add(drawObject2);
+                                secondDrawObjects.Add(otherDrawObject);
                             }
                             if (!secondDrawObjects.Contains(drawObject))
                             {

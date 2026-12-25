@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class ShapesMatrixEntry
     {
         public List<Edge> AllEdges;
-        private UnitPoint unitPoint_0;
+        private UnitPoint unitPoint;
 
         public string Id { get; set; }
 
@@ -22,8 +22,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public UnitPoint AllotedCenterPoint
         {
-            get => unitPoint_0;
-            set => unitPoint_0 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public CloseShapeTool AssociatedCloseShape { get; set; }

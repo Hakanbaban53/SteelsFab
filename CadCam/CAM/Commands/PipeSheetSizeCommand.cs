@@ -36,7 +36,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             double usedWidth = 0.0;
-            double num3 = 0.0;
+            double bottom = 0.0;
             Configuration configuration = Configuration.GetConfiguration();
             double num = configuration.SheetWidth;
             _ = configuration.SheetHeight;
@@ -48,18 +48,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         usedWidth = camShape.BoundingBox.Right;
                     }
-                    if (camShape.BoundingBox.Bottom > num3)
+                    if (camShape.BoundingBox.Bottom > bottom)
                     {
-                        num3 = camShape.BoundingBox.Bottom;
+                        bottom = camShape.BoundingBox.Bottom;
                     }
                 }
-                num3 = Math.Round(num3, 3) + configuration.SheetTopMargin;
+                bottom = Math.Round(bottom, 3) + configuration.SheetTopMargin;
                 usedWidth = Math.Round(usedWidth, 3) + configuration.SheetRightMargin;
             }
             NewSheetSize newSheetSize = new()
             {
                 Height = configuration.PipeDiameter,
-                UsedHeight = (num3 / Math.PI).RoundToThreePrecision(),
+                UsedHeight = (bottom / Math.PI).RoundToThreePrecision(),
                 Width = num,
                 UsedWidth = usedWidth
             };

@@ -35,52 +35,52 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private List<List<PointF>> Method_1(List<IDrawObject> list_0)
+        private List<List<PointF>> Method_1(List<IDrawObject> drawObjects)
         {
             List<List<PointF>> list = [];
             List<PointF> pointFs = [];
-            List<IDrawObject> all = list_0.FindAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line);
+            List<IDrawObject> all = drawObjects.FindAll(drawObject => drawObject.ObjectType == CommonEnums.EShape.Line);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteObjects(all);
-            List<IDrawObject> list4 = [];
+            List<IDrawObject> otherDrawObjects = [];
             IDrawObject[] array = new IDrawObject[all.Count];
             all.CopyTo(array);
-            List<IDrawObject> list5 = [.. array];
+            List<IDrawObject> thirdDrawObjects = [.. array];
             if (all.Count > 0)
             {
-                while (list5.Count != 0)
+                while (thirdDrawObjects.Count != 0)
                 {
-                    list4.Clear();
-                    list4.Add(list5[0]);
-                    UnitPoint unitPoint = list5[0].ShapeParam.Points[0];
-                    UnitPoint unitPoint2 = list5[0].ShapeParam.Points[1];
-                    list5.RemoveAt(0);
+                    otherDrawObjects.Clear();
+                    otherDrawObjects.Add(thirdDrawObjects[0]);
+                    UnitPoint unitPoint = thirdDrawObjects[0].ShapeParam.Points[0];
+                    UnitPoint otherUnitPoint = thirdDrawObjects[0].ShapeParam.Points[1];
+                    thirdDrawObjects.RemoveAt(0);
                     for (int num = 0; num <= all.Count; num++)
                     {
-                        foreach (IDrawObject item in list5)
+                        foreach (IDrawObject item in thirdDrawObjects)
                         {
                             LineParameter lineParameter = (LineParameter)item.ShapeParam;
-                            if (!(lineParameter.StartPoint == unitPoint2))
+                            if (!(lineParameter.StartPoint == otherUnitPoint))
                             {
                                 if (lineParameter.EndPoint == unitPoint)
                                 {
-                                    list4.Insert(0, item);
+                                    otherDrawObjects.Insert(0, item);
                                     unitPoint = lineParameter.StartPoint;
-                                    _ = list5.Remove(item);
+                                    _ = thirdDrawObjects.Remove(item);
                                     break;
                                 }
                                 continue;
                             }
-                            list4.Add(item);
-                            unitPoint2 = lineParameter.EndPoint;
-                            _ = list5.Remove(item);
+                            otherDrawObjects.Add(item);
+                            otherUnitPoint = lineParameter.EndPoint;
+                            _ = thirdDrawObjects.Remove(item);
                             break;
                         }
                     }
-                    foreach (IDrawObject item2 in list4)
+                    foreach (IDrawObject otherDrawObject in otherDrawObjects)
                     {
-                        pointFs.Add(new PointF(item2.ShapeParam.Points[0].X, item2.ShapeParam.Points[0].Y));
-                        pointFs.Add(new PointF(item2.ShapeParam.Points[1].X, item2.ShapeParam.Points[1].Y));
+                        pointFs.Add(new PointF(otherDrawObject.ShapeParam.Points[0].X, otherDrawObject.ShapeParam.Points[0].Y));
+                        pointFs.Add(new PointF(otherDrawObject.ShapeParam.Points[1].X, otherDrawObject.ShapeParam.Points[1].Y));
                     }
                     list.Add([.. pointFs]);
                     pointFs.Clear();
@@ -102,16 +102,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             IEnumerable<List<PointF>> enumerable = Method_1(list);
-            foreach (List<PointF> item2 in enumerable)
+            foreach (List<PointF> pointFs in enumerable)
             {
-                List<PointF> points = item2;
-                IReadOnlyList<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(points, accuracy);
+                List<PointF> points = pointFs;
+                IReadOnlyList<PointF> otherPointFs = LineToArcHelper.DouglasPeuckerReduction(points, accuracy);
                 List<IDrawObject> drawObjects = [];
-                int num = list3.Count - 1;
+                int num = otherPointFs.Count - 1;
                 for (int num2 = 0; num2 < num; num2++)
                 {
-                    UnitPoint p = new(list3[num2].X, list3[num2].Y);
-                    UnitPoint p2 = new(list3[num2 + 1].X, list3[num2 + 1].Y);
+                    UnitPoint p = new(otherPointFs[num2].X, otherPointFs[num2].Y);
+                    UnitPoint p2 = new(otherPointFs[num2 + 1].X, otherPointFs[num2 + 1].Y);
                     short num3 = 0;
                     for (int num4 = 0; num4 < points.Count; num4++)
                     {
@@ -141,9 +141,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                     double num7 = 0.0;
                     for (int num8 = num5; num8 < points.Count; num8++)
                     {
-                        if (!list3[num6 + 1].Equals(points[num8]))
+                        if (!otherPointFs[num6 + 1].Equals(points[num8]))
                         {
-                            double perpendicularDistance = LineToArcHelper.PerpendicularDistance(list3[num6], list3[num6 + 1], points[num8]);
+                            double perpendicularDistance = LineToArcHelper.PerpendicularDistance(otherPointFs[num6], otherPointFs[num6 + 1], points[num8]);
                             if (perpendicularDistance > num7)
                             {
                                 num7 = perpendicularDistance;
@@ -154,7 +154,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         num5 = num8++;
                         if (num7 != 0.0)
                         {
-                            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(list3[num6].X, list3[num6].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(list3[num6 + 1].X, list3[num6 + 1].Y)));
+                            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(otherPointFs[num6].X, otherPointFs[num6].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(otherPointFs[num6 + 1].X, otherPointFs[num6 + 1].Y)));
                             shape.IsSelected = false;
                             drawobjects.Add(shape);
                         }

@@ -71,15 +71,15 @@ internal class ShapeJoiner
         };
     }
 
-    private static List<List<IDrawObject>>? Smethod2(List<IDrawObject> list_0)
+    private static List<List<IDrawObject>>? Smethod2(List<IDrawObject> drawObjects)
     {
-        if (list_0.IsNullOrEmpty())
+        if (drawObjects.IsNullOrEmpty())
         {
             return null;
         }
-        list_0 = Smethod5(list_0);
+        drawObjects = Smethod5(drawObjects);
         double num = 0.1;
-        List<List<IDrawObject>> list = Smethod3(num, list_0);
+        List<List<IDrawObject>> list = Smethod3(num, drawObjects);
         if (list.IsNullOrEmpty())
         {
             return list;
@@ -95,115 +95,115 @@ internal class ShapeJoiner
             {
                 continue;
             }
-            List<List<IDrawObject>> list2 = ShapeHelper.ArrangeShapesInContinuousOrder([.. list[i]], num, bool0: true);
-            if (list2.IsNullOrEmpty())
+            List<List<IDrawObject>> otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder([.. list[i]], num, bool0: true);
+            if (otherDrawObjects.IsNullOrEmpty())
             {
                 continue;
             }
-            _ = list2.RemoveAll(ienumerable_ => ienumerable_.IsNullOrEmpty());
-            if (!list2.IsNullOrEmpty())
+            _ = otherDrawObjects.RemoveAll(ienumerable_ => ienumerable_.IsNullOrEmpty());
+            if (!otherDrawObjects.IsNullOrEmpty())
             {
                 list.RemoveAt(i);
                 if (i < list.Count)
                 {
-                    list.InsertRange(i, list2);
+                    list.InsertRange(i, otherDrawObjects);
                 }
                 else
                 {
-                    list.AddRange(list2);
+                    list.AddRange(otherDrawObjects);
                 }
             }
         }
         return list;
     }
 
-    private static List<List<IDrawObject>> Smethod3(double num, List<IDrawObject> list_0)
+    private static List<List<IDrawObject>> Smethod3(double num, List<IDrawObject> drawObjects)
     {
         List<List<IDrawObject>> list = [];
-        for (int i = 0; i < list_0.Count; i++)
+        for (int i = 0; i < drawObjects.Count; i++)
         {
-            IDrawObject drawObject = list_0[i];
+            IDrawObject drawObject = drawObjects[i];
             if (drawObject == null)
             {
                 continue;
             }
-            List<IDrawObject> list2 = [drawObject];
-            list_0.RemoveAt(i);
-            for (int j = 0; j < list_0.Count; j++)
+            List<IDrawObject> otherDrawObjects = [drawObject];
+            drawObjects.RemoveAt(i);
+            for (int j = 0; j < drawObjects.Count; j++)
             {
-                IDrawObject secondDrawObject = list_0[j];
+                IDrawObject secondDrawObject = drawObjects[j];
                 if (secondDrawObject != null && ShapeHelper.IsObjectsConnected(drawObject, secondDrawObject, num))
                 {
-                    list2.Add(secondDrawObject);
-                    list_0.RemoveAt(j);
+                    otherDrawObjects.Add(secondDrawObject);
+                    drawObjects.RemoveAt(j);
                     j--;
                 }
             }
-            i -= list2.Count;
+            i -= otherDrawObjects.Count;
             if (i < 0)
             {
                 i = -1;
             }
-            list.Add(list2);
+            list.Add(otherDrawObjects);
         }
         return list;
     }
 
-    private static List<List<IDrawObject>> Smethod4(double num, List<List<IDrawObject>> list_0)
+    private static List<List<IDrawObject>> Smethod4(double num, List<List<IDrawObject>> drawObjects)
     {
         bool flag;
-        for (int i = 0; i < list_0.Count; i++)
+        for (int i = 0; i < drawObjects.Count; i++)
         {
-            int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
+            int nextIndex = ShapeHelper.GetNextIndex(i, drawObjects.Count);
             if (i != nextIndex)
             {
-                List<IDrawObject> list = list_0[i];
-                List<IDrawObject> list2 = list_0[nextIndex];
+                List<IDrawObject> list = drawObjects[i];
+                List<IDrawObject> otherDrawObjects = drawObjects[nextIndex];
                 IDrawObject? idrawObject_ = list.LastOrDefault();
-                IDrawObject? drawObject = list2.FirstOrDefault();
+                IDrawObject? drawObject = otherDrawObjects.FirstOrDefault();
                 if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num)))
                 {
                     idrawObject_ = list.LastOrDefault();
-                    drawObject = list2.LastOrDefault();
+                    drawObject = otherDrawObjects.LastOrDefault();
                     flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num);
                 }
                 if (!flag)
                 {
                     idrawObject_ = list.FirstOrDefault();
-                    drawObject = list2.LastOrDefault();
+                    drawObject = otherDrawObjects.LastOrDefault();
                     flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num);
                 }
                 if (!flag)
                 {
                     idrawObject_ = list.FirstOrDefault();
-                    drawObject = list2.FirstOrDefault();
+                    drawObject = otherDrawObjects.FirstOrDefault();
                     flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num);
                 }
                 if (flag)
                 {
                     i = -1;
-                    list.AddRange(list2);
-                    _ = list_0.Remove(list2);
+                    list.AddRange(otherDrawObjects);
+                    _ = drawObjects.Remove(otherDrawObjects);
                 }
             }
         }
-        if (list_0.Count > 1)
+        if (drawObjects.Count > 1)
         {
             flag = false;
-            for (int j = 0; j < list_0.Count; j++)
+            for (int j = 0; j < drawObjects.Count; j++)
             {
-                int nextIndex2 = ShapeHelper.GetNextIndex(j, list_0.Count);
+                int nextIndex2 = ShapeHelper.GetNextIndex(j, drawObjects.Count);
                 if (j == nextIndex2)
                 {
                     continue;
                 }
-                List<IDrawObject> list3 = list_0[j];
-                List<IDrawObject> list4 = list_0[nextIndex2];
-                for (int k = 0; k < list3.Count; k++)
+                List<IDrawObject> thirdDrawObjects = drawObjects[j];
+                List<IDrawObject> fourthDrawObjects = drawObjects[nextIndex2];
+                for (int k = 0; k < thirdDrawObjects.Count; k++)
                 {
-                    for (int l = 0; l < list4.Count; l++)
+                    for (int l = 0; l < fourthDrawObjects.Count; l++)
                     {
-                        if (flag = ShapeHelper.IsObjectsConnected(list3[k], list4[l], num))
+                        if (flag = ShapeHelper.IsObjectsConnected(thirdDrawObjects[k], fourthDrawObjects[l], num))
                         {
                             break;
                         }
@@ -217,12 +217,12 @@ internal class ShapeJoiner
                 {
                     j = -1;
                     flag = false;
-                    list3.AddRange(list4);
-                    _ = list_0.Remove(list4);
+                    thirdDrawObjects.AddRange(fourthDrawObjects);
+                    _ = drawObjects.Remove(fourthDrawObjects);
                 }
             }
         }
-        return list_0;
+        return drawObjects;
     }
 
     private static List<IDrawObject> Smethod5(List<IDrawObject> drawObjects)
@@ -250,19 +250,19 @@ internal class ShapeJoiner
         return list;
     }
 
-    private static List<JoinTool>? Smethod6(List<List<IDrawObject>>? list_0)
+    private static List<JoinTool>? Smethod6(List<List<IDrawObject>>? drawObjects)
     {
-        if (list_0.IsNullOrEmpty())
+        if (drawObjects.IsNullOrEmpty())
         {
             return null;
         }
         List<JoinTool> list = [];
-        for (int i = 0; i < list_0.Count; i++)
+        for (int i = 0; i < drawObjects.Count; i++)
         {
-            List<IDrawObject> list2 = list_0[i];
-            if (!list2.IsNullOrEmpty())
+            List<IDrawObject> otherDrawObjects = drawObjects[i];
+            if (!otherDrawObjects.IsNullOrEmpty())
             {
-                JoinTool? joinTool = JoinTool.CreateJoinToolFromShapes(list2);
+                JoinTool? joinTool = JoinTool.CreateJoinToolFromShapes(otherDrawObjects);
                 if (joinTool != null)
                 {
                     list.Add(joinTool);

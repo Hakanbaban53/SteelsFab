@@ -75,20 +75,20 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
             for (int j = 0; j < list_.Count; j++)
             {
-                IDrawObject drawObject2 = list_[j];
+                IDrawObject otherDrawObject = list_[j];
                 bool flag = false;
-                switch (drawObject2.ObjectType)
+                switch (otherDrawObject.ObjectType)
                 {
                     case CommonEnums.EShape.Curve:
                         {
-                            CurveParameter curveParameter = (CurveParameter)drawObject2.ShapeParam;
+                            CurveParameter curveParameter = (CurveParameter)otherDrawObject.ShapeParam;
                             flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Line:
                         {
-                            LineParameter lineParameter2 = (LineParameter)drawObject2.ShapeParam;
-                            flag = startPoint.EqualsInPrecision(lineParameter2.StartPoint, 0.001);
+                            LineParameter otherLineParameter = (LineParameter)otherDrawObject.ShapeParam;
+                            flag = startPoint.EqualsInPrecision(otherLineParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or
@@ -124,20 +124,20 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint endPoint = lineParameter.EndPoint;
             for (int k = 0; k < list_.Count; k++)
             {
-                IDrawObject drawObject3 = list_[k];
+                IDrawObject thirdDrawObject = list_[k];
                 bool flag2 = false;
-                switch (drawObject3.ObjectType)
+                switch (thirdDrawObject.ObjectType)
                 {
                     case CommonEnums.EShape.Curve:
                         {
-                            CurveParameter curveParameter2 = (CurveParameter)drawObject3.ShapeParam;
-                            flag2 = endPoint.EqualsInPrecision(curveParameter2.StartPoint, 0.001);
+                            CurveParameter otherCurveParameter = (CurveParameter)thirdDrawObject.ShapeParam;
+                            flag2 = endPoint.EqualsInPrecision(otherCurveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Line:
                         {
-                            LineParameter lineParameter3 = (LineParameter)drawObject3.ShapeParam;
-                            flag2 = endPoint.EqualsInPrecision(lineParameter3.StartPoint, 0.001);
+                            LineParameter thirdLineParameter = (LineParameter)thirdDrawObject.ShapeParam;
+                            flag2 = endPoint.EqualsInPrecision(thirdLineParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or
@@ -186,67 +186,67 @@ namespace SteelsFab.CadCam.CAM.Lead
                     num3 = num3 - list_.Count - 1;
                 }
             }
-            List<IDrawObject> list2 = [];
-            List<IDrawObject> list3 = [];
+            List<IDrawObject> drawObjects = [];
+            List<IDrawObject> otherDrawObjects = [];
             if (num2 > num3)
             {
-                list2.AddRange([.. list_.Skip(num2)]);
-                list2.AddRange([.. list_.Take(num3)]);
-                list3.AddRange([.. list_.Skip(num3).Take(num2 - num3)]);
+                drawObjects.AddRange([.. list_.Skip(num2)]);
+                drawObjects.AddRange([.. list_.Take(num3)]);
+                otherDrawObjects.AddRange([.. list_.Skip(num3).Take(num2 - num3)]);
             }
             else if (num2 == num3)
             {
                 for (int l = num3; l < list_.Count; l++)
                 {
-                    list2.Add(list_[l]);
+                    drawObjects.Add(list_[l]);
                 }
                 for (int m = 0; m < num3; m++)
                 {
-                    list2.Add(list_[m]);
+                    drawObjects.Add(list_[m]);
                 }
             }
             else
             {
-                list2.AddRange([.. list_.Skip(num2).Take(num3 - num2)]);
-                list3.AddRange([.. list_.Skip(num3)]);
-                list3.AddRange([.. list_.Take(num2)]);
+                drawObjects.AddRange([.. list_.Skip(num2).Take(num3 - num2)]);
+                otherDrawObjects.AddRange([.. list_.Skip(num3)]);
+                otherDrawObjects.AddRange([.. list_.Take(num2)]);
             }
             if (num2 == num3)
             {
-                if (ShapeHelper.GetDirection(list2) == CommonEnums.EArc3PDirection.kCW)
+                if (ShapeHelper.GetDirection(drawObjects) == CommonEnums.EArc3PDirection.kCW)
                 {
-                    list2.Reverse();
+                    drawObjects.Reverse();
                 }
-                UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
-                IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                list2.Insert(0, drawObject4);
-                bool flag3 = IsStartOfAnyShape(drawObject4.ShapeParam.Points[0], list2);
-                bool flag4 = IsStartOfAnyShape(drawObject4.ShapeParam.Points.Last(), list2);
+                UnitPoint unitPoint_ = drawObjects[0].ShapeParam.Points.First();
+                IDrawObject fourthDrawObject = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
+                drawObjects.Insert(0, fourthDrawObject);
+                bool flag3 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
+                bool flag4 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);
                 if (flag3 && !flag4)
                 {
-                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
-                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points[0];
+                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
+                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points[0];
                 }
                 else
                 {
-                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points[0];
-                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points.Last();
+                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points[0];
+                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
                 }
             }
             else
             {
-                if (ShapeHelper.GetDirection(list3) == CommonEnums.EArc3PDirection.kCW)
+                if (ShapeHelper.GetDirection(otherDrawObjects) == CommonEnums.EArc3PDirection.kCW)
                 {
-                    list3.Reverse();
+                    otherDrawObjects.Reverse();
                 }
-                IDrawObject drawObject5 = (!list2[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                list2.Add(drawObject5);
-                list2.AddRange(list3);
+                IDrawObject drawObject5 = (!drawObjects[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
+                drawObjects.Add(drawObject5);
+                drawObjects.AddRange(otherDrawObjects);
                 leadPoint.LiPointOnShape = drawObject5.ShapeParam.Points.Last();
                 leadPoint.LoPointOnShape = drawObject5.ShapeParam.Points[0];
             }
             leadPoint.DrawObjects.Clear();
-            leadPoint.DrawObjects.AddRange(list2);
+            leadPoint.DrawObjects.AddRange(drawObjects);
             return true;
         }
 
@@ -327,20 +327,20 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint startPoint = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).StartPoint;
             for (int j = 0; j < list_.Count; j++)
             {
-                IDrawObject drawObject2 = list_[j];
+                IDrawObject otherDrawObject = list_[j];
                 bool flag = false;
-                switch (drawObject2.ObjectType)
+                switch (otherDrawObject.ObjectType)
                 {
                     case CommonEnums.EShape.Curve:
                         {
-                            CurveParameter curveParameter = (CurveParameter)drawObject2.ShapeParam;
+                            CurveParameter curveParameter = (CurveParameter)otherDrawObject.ShapeParam;
                             flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Line:
                         {
-                            LineParameter lineParameter2 = (LineParameter)drawObject2.ShapeParam;
-                            flag = startPoint.EqualsInPrecision(lineParameter2.StartPoint, 0.001);
+                            LineParameter otherLineParameter = (LineParameter)otherDrawObject.ShapeParam;
+                            flag = startPoint.EqualsInPrecision(otherLineParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or
@@ -376,20 +376,20 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint endPoint = lineParameter.EndPoint;
             for (int k = 0; k < list_.Count; k++)
             {
-                IDrawObject drawObject3 = list_[k];
+                IDrawObject thirdDrawObject = list_[k];
                 bool flag2 = false;
-                switch (drawObject3.ObjectType)
+                switch (thirdDrawObject.ObjectType)
                 {
                     case CommonEnums.EShape.Curve:
                         {
-                            CurveParameter curveParameter2 = (CurveParameter)drawObject3.ShapeParam;
-                            flag2 = endPoint.EqualsInPrecision(curveParameter2.StartPoint, 0.001);
+                            CurveParameter otherCurveParameter = (CurveParameter)thirdDrawObject.ShapeParam;
+                            flag2 = endPoint.EqualsInPrecision(otherCurveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Line:
                         {
-                            LineParameter lineParameter3 = (LineParameter)drawObject3.ShapeParam;
-                            flag2 = endPoint.EqualsInPrecision(lineParameter3.StartPoint, 0.001);
+                            LineParameter thirdLineParameter = (LineParameter)thirdDrawObject.ShapeParam;
+                            flag2 = endPoint.EqualsInPrecision(thirdLineParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or
@@ -456,19 +456,19 @@ namespace SteelsFab.CadCam.CAM.Lead
                     drawObjects.Reverse();
                 }
                 UnitPoint unitPoint_ = drawObjects[0].ShapeParam.Points.First();
-                IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                drawObjects.Insert(0, drawObject4);
-                bool flag3 = IsStartOfAnyShape(drawObject4.ShapeParam.Points[0], drawObjects);
-                bool flag4 = IsStartOfAnyShape(drawObject4.ShapeParam.Points.Last(), drawObjects);
+                IDrawObject fourthDrawObject = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
+                drawObjects.Insert(0, fourthDrawObject);
+                bool flag3 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
+                bool flag4 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);
                 if (flag3 && !flag4)
                 {
-                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
-                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points[0];
+                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
+                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points[0];
                 }
                 else
                 {
-                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points[0];
-                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points.Last();
+                    leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points[0];
+                    leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
                 }
             }
             else

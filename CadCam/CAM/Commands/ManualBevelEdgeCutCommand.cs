@@ -243,11 +243,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bevelLeadPoints = Method7(bevelLeadPoint, bevelCloseShapeLeadPoint.BevelLeadPoints);
                     foreach (BevelLeadPoint bevelLeadPoint2 in bevelCloseShapeLeadPoint2.BevelLeadPoints)
                     {
-                        IDrawObject drawObject2 = bevelLeadPoint2.DrawObjects.First();
+                        IDrawObject otherDrawObject = bevelLeadPoint2.DrawObjects.First();
                         foreach (BevelLeadPoint item in bevelLeadPoints.ToList())
                         {
-                            IDrawObject drawObject3 = item.DrawObjects.First();
-                            if (drawObject2.Id == drawObject3.Id || drawObject2.FamilyId == drawObject3.FamilyId)
+                            IDrawObject thirdDrawObject = item.DrawObjects.First();
+                            if (otherDrawObject.Id == thirdDrawObject.Id || otherDrawObject.FamilyId == thirdDrawObject.FamilyId)
                             {
                                 _ = bevelLeadPoints.Remove(item);
                                 break;
@@ -376,20 +376,20 @@ namespace SteelsFab.CadCam.CAM.Commands
                     BevelLeadPoint bevelLeadPoint = bevelLeadPoints[i];
                     if (bevelLeadPoint_0 != bevelLeadPoint)
                     {
-                        IDrawObject idrawObject_3 = bevelLeadPoint.DrawObjects.First();
-                        IDrawObject idrawObject_4 = bevelLeadPoint.DrawObjects.Last();
+                        IDrawObject secondDrawObject = bevelLeadPoint.DrawObjects.First();
+                        IDrawObject drawObject = bevelLeadPoint.DrawObjects.Last();
                         bool flag;
-                        if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_3, CommonConstants.MeetTolerance)))
+                        if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, secondDrawObject, CommonConstants.MeetTolerance)))
                         {
-                            flag = ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_4, CommonConstants.MeetTolerance);
+                            flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, CommonConstants.MeetTolerance);
                         }
                         if (!flag)
                         {
-                            flag = ShapeHelper.IsObjectsConnected(firstDrawObject, idrawObject_3, CommonConstants.MeetTolerance);
+                            flag = ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, CommonConstants.MeetTolerance);
                         }
                         if (!flag)
                         {
-                            flag = ShapeHelper.IsObjectsConnected(firstDrawObject, idrawObject_4, CommonConstants.MeetTolerance);
+                            flag = ShapeHelper.IsObjectsConnected(firstDrawObject, drawObject, CommonConstants.MeetTolerance);
                         }
                         if (flag)
                         {

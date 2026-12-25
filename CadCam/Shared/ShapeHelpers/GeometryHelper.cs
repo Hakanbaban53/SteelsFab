@@ -12,19 +12,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             Point result = points[0];
             double double_ = 0.004;
             int num = 1;
-            Point point4;
+            Point otherPoint;
             while (true)
             {
                 if (num <= points.Count)
                 {
                     Point point = points[num % points.Count];
-                    Point point2 = Midpoint(result.X, result.Y, point.X, point.Y);
+                    Point thirdPoint = Midpoint(result.X, result.Y, point.X, point.Y);
                     double directionAngle = DirectionAngle(result.X, result.Y, point.X, point.Y, 0.0);
-                    Point point3 = OffsetPoint(point2.X, point2.Y, directionAngle + (Math.PI / 2.0), double_);
-                    if (!IsInsidePolygon(points, point3))
+                    Point fourthPoint = OffsetPoint(thirdPoint.X, thirdPoint.Y, directionAngle + (Math.PI / 2.0), double_);
+                    if (!IsInsidePolygon(points, fourthPoint))
                     {
-                        point4 = OffsetPoint(point2.X, point2.Y, directionAngle - (Math.PI / 2.0), double_);
-                        if (IsInsidePolygon(points, point4))
+                        otherPoint = OffsetPoint(thirdPoint.X, thirdPoint.Y, directionAngle - (Math.PI / 2.0), double_);
+                        if (IsInsidePolygon(points, otherPoint))
                         {
                             break;
                         }
@@ -32,11 +32,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         num++;
                         continue;
                     }
-                    return point3;
+                    return fourthPoint;
                 }
                 return result;
             }
-            return point4;
+            return otherPoint;
         }
 
         private static Point OffsetPoint(double x, double y, double angle, double distance)
@@ -80,16 +80,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             Point point = points[0];
             for (int i = 1; i <= points.Count; i++)
             {
-                Point point2 = points[i % points.Count];
-                if (point_0.Y > Math.Min(point.Y, point2.Y) && point_0.Y <= Math.Max(point.Y, point2.Y) && point_0.X <= Math.Max(point.X, point2.X) && point.Y != point2.Y)
+                Point otherPoint = points[i % points.Count];
+                if (point_0.Y > Math.Min(point.Y, otherPoint.Y) && point_0.Y <= Math.Max(point.Y, otherPoint.Y) && point_0.X <= Math.Max(point.X, otherPoint.X) && point.Y != otherPoint.Y)
                 {
-                    double num2 = ((point_0.Y - point.Y) * (point2.X - point.X) / (point2.Y - point.Y)) + point.X;
-                    if (point.X == point2.X || point_0.X <= num2)
+                    double num2 = ((point_0.Y - point.Y) * (otherPoint.X - point.X) / (otherPoint.Y - point.Y)) + point.X;
+                    if (point.X == otherPoint.X || point_0.X <= num2)
                     {
                         num++;
                     }
                 }
-                point = point2;
+                point = otherPoint;
             }
             return num % 2 != 0;
         }

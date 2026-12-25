@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private CamCanvas camCanvas;
 
-        private readonly Configuration configuration_0;
+        private readonly Configuration configuration;
 
         private readonly bool bool_3 = true;
 
@@ -125,10 +125,10 @@ namespace SteelsFab.CadCam.CAM.Commands
         public RemnantCommand(CommandEnums.CommandType commandType1)
         {
             camCanvas = (CamCanvas)CurrentCanvas;
-            configuration_0 = Configuration.GetConfiguration();
+            configuration = Configuration.GetConfiguration();
             RemnantType = commandType1;
-            double sheetWidth = configuration_0.SheetWidth;
-            double sheetHeight = configuration_0.SheetHeight;
+            double sheetWidth = configuration.SheetWidth;
+            double sheetHeight = configuration.SheetHeight;
             SheetBoundRect = new RectangleF(0.0, 0.0, sheetWidth, sheetHeight);
             CurrentOperationStatus = CommandEnums.CommandStatus.DrawRemnant;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -158,9 +158,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 Method4();
                 sheetInfo_0.DeleteAllRemnant();
                 List<CAMShapeTool> list_ = [.. sheetInfo_0.ActiveLayer?.Objects.OfType<CAMShapeTool>() ?? []];
-                List<RemnantTool>? list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
-                wPFCamCanvas.AddRemnants(list_2, bool12: true);
-                sheetInfo_0.AddRemnants(list_2);
+                List<RemnantTool>? remnants = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
+                wPFCamCanvas.AddRemnants(remnants, bool12: true);
+                sheetInfo_0.AddRemnants(remnants);
                 if (wPFCamCanvas.RemnantShapes is { Count: > 0 })
                 {
                     LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
@@ -182,9 +182,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 Method4();
                 sheetInfo_0.DeleteAllRemnant();
                 List<CAMShapeTool> list_ = [.. sheetInfo_0.ActiveLayer?.Objects.OfType<CAMShapeTool>() ?? []];
-                List<RemnantTool>? list_2 = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
-                wPFCamCanvas.AddRemnants(list_2, bool12: true);
-                sheetInfo_0.AddRemnants(list_2);
+                List<RemnantTool>? otherRemnants = Method_1(list_, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
+                wPFCamCanvas.AddRemnants(otherRemnants, bool12: true);
+                sheetInfo_0.AddRemnants(otherRemnants);
                 if (wPFCamCanvas.RemnantShapes is { Count: > 0 })
                 {
                     LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
@@ -520,7 +520,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 camCanvas.DoInvalidate();
                 return;
             }
-            List<RemnantTool>? list = RemnantHelper.ResolveRemnants(remnantShape, camCanvas.RemnantShapes ?? [], UsedPortions, camCanvas.CanvasRect, configuration_0.LeadCuttingOffset);
+            List<RemnantTool>? list = RemnantHelper.ResolveRemnants(remnantShape, camCanvas.RemnantShapes ?? [], UsedPortions, camCanvas.CanvasRect, configuration.LeadCuttingOffset);
             if (list.IsNullOrEmpty())
             {
                 camCanvas.RemnantShape = null;

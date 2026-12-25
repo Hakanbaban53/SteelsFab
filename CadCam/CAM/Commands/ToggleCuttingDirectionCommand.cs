@@ -536,7 +536,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        private static BevelCloseShapeLeadPoint? Method8(SelectedLeadPoint? selectedLeadPoint, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
+        private static BevelCloseShapeLeadPoint? Method8(SelectedLeadPoint? selectedLeadPoint, UpdateLeadPointInput otherUpdateLeadPointInput, bool bool_3)
         {
             if (selectedLeadPoint == null)
             {
@@ -549,37 +549,37 @@ namespace SteelsFab.CadCam.CAM.Commands
             BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = selectedLeadPoint.LeadPoint as BevelCloseShapeLeadPoint ?? throw new LeadPointFailedException();
             int childLeadPointIndex = selectedLeadPoint.ChildLeadPointIndex;
             BevelLeadPoint bevelLeadPoint = selectedLeadPoint.ChildLeadPoint as BevelLeadPoint ?? throw new LeadPointFailedException();
-            CloseShapeTool idrawObject_ = updateLeadPointInput_0.RequireTargetCloseShape();
+            CloseShapeTool idrawObject_ = otherUpdateLeadPointInput.RequireTargetCloseShape();
             if (!bool_3)
             {
                 if (bevelLeadPoint.Type == BevelCuttingType.Bottom)
                 {
-                    idrawObject_ = updateLeadPointInput_0.RequireTargetCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape
+                    idrawObject_ = otherUpdateLeadPointInput.RequireTargetCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape
                         ?? throw new LeadPointFailedException();
                 }
                 else if (bevelLeadPoint.Type == BevelCuttingType.Top)
                 {
-                    idrawObject_ = updateLeadPointInput_0.RequireTargetCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape
+                    idrawObject_ = otherUpdateLeadPointInput.RequireTargetCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape
                         ?? throw new LeadPointFailedException();
                 }
             }
-            UpdateLeadPointInput updateLeadPointInput = new(idrawObject_, updateLeadPointInput_0.TargetCamShape, updateLeadPointInput_0.NestedShapesOrEmpty, updateLeadPointInput_0.Validity, updateLeadPointInput_0.WarnIntersectionAction, bevelLeadPoint, UnitPoint.Null, updateLeadPointInput_0.Configuration)
+            UpdateLeadPointInput updateLeadPointInput = new(idrawObject_, otherUpdateLeadPointInput.TargetCamShape, otherUpdateLeadPointInput.NestedShapesOrEmpty, otherUpdateLeadPointInput.Validity, otherUpdateLeadPointInput.WarnIntersectionAction, bevelLeadPoint, UnitPoint.Null, otherUpdateLeadPointInput.Configuration)
             {
                 BevelType = bevelLeadPoint.Type,
                 OriginalSideCloseShape = bevelLeadPoint.OriginalSideCloseShape,
                 LeadObjectCuttingDirection = bevelLeadPoint.LeadCuttingDirection
             };
-            updateLeadPointInput_0 = updateLeadPointInput;
+            otherUpdateLeadPointInput = updateLeadPointInput;
             bool flag;
             if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges(bevelLeadPoint.OriginalSideCloseShape)))
             {
-                flag = BevelShapeHelper.IsBevelExistOnEdgesOnly(updateLeadPointInput_0.OriginalSideCloseShape, updateLeadPointInput_0.BevelType);
+                flag = BevelShapeHelper.IsBevelExistOnEdgesOnly(otherUpdateLeadPointInput.OriginalSideCloseShape, otherUpdateLeadPointInput.BevelType);
             }
-            if (BevelShapeHelper.CanBevelEdgesMakeCloseShapeBasedOnObjectsConnection(updateLeadPointInput_0.OriginalSideCloseShape, updateLeadPointInput_0.BevelType))
+            if (BevelShapeHelper.CanBevelEdgesMakeCloseShapeBasedOnObjectsConnection(otherUpdateLeadPointInput.OriginalSideCloseShape, otherUpdateLeadPointInput.BevelType))
             {
                 flag = false;
             }
-            if (LeadPointFactory.ReverseBevelLead(updateLeadPointInput_0, bevelLeadPoint.RequireOriginalDrawObject(), flag, bool_1: false) is BevelLeadPoint bevelLeadPoint2)
+            if (LeadPointFactory.ReverseBevelLead(otherUpdateLeadPointInput, bevelLeadPoint.RequireOriginalDrawObject(), flag, bool_1: false) is BevelLeadPoint bevelLeadPoint2)
             {
                 bevelLeadPoint2.SetLeadObject();
                 bevelCloseShapeLeadPoint.BevelLeadPoints.RemoveAt(childLeadPointIndex);
@@ -632,16 +632,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag = false;
             bool flag2 = false;
             _ = MicroJointHelper.HasMicroJoint(originalSideCloseShape);
-            bool flag3;
-            if (!(flag3 = BevelShapeHelper.IsBevelAppliedOnEdges(originalSideCloseShape)))
+            bool isBevelAppliedOnEdges;
+            if (!(isBevelAppliedOnEdges = BevelShapeHelper.IsBevelAppliedOnEdges(originalSideCloseShape)))
             {
-                flag3 = BevelShapeHelper.IsBevelExistOnEdgesOnly(originalSideCloseShape, BevelCuttingType.Top);
+                isBevelAppliedOnEdges = BevelShapeHelper.IsBevelExistOnEdgesOnly(originalSideCloseShape, BevelCuttingType.Top);
             }
-            if (flag3 && originalSideCloseShape.IsOuterShape)
+            if (isBevelAppliedOnEdges && originalSideCloseShape.IsOuterShape)
             {
                 flag = LeadPoint.HasSideAndBevelTransition(originalSideCloseShape);
             }
-            if (flag3 && !flag)
+            if (isBevelAppliedOnEdges && !flag)
             {
                 flag2 = true;
             }
@@ -679,33 +679,33 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(selectedLeadPoint0);
             foreach (CloseShapeTool item in closeShapes)
             {
-                LeadPoint? leadPoint_0 = item.LeadPoint;
-                if (leadPoint_0 == null)
+                LeadPoint? otherLeadPoint = item.LeadPoint;
+                if (otherLeadPoint == null)
                 {
                     continue;
                 }
-                num = toolPath.IndexOf(leadPoint_0);
+                num = toolPath.IndexOf(otherLeadPoint);
                 if (!num.Equals(-1))
                 {
-                    LeadPoint leadPoint = leadPoint_0.Clone() as LeadPoint ?? throw new LeadPointFailedException();
-                    if (leadPoint_0.OriginalDrawObject is not CloseShapeTool)
+                    LeadPoint leadPoint = otherLeadPoint.Clone() as LeadPoint ?? throw new LeadPointFailedException();
+                    if (otherLeadPoint.OriginalDrawObject is not CloseShapeTool)
                     {
                         continue;
                     }
                     ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
                     updateLeadPointInput0.OldLeadPoint = leadPoint;
-                    updateLeadPointInput0.TargetCamShape = leadPoint_0.CamShape;
+                    updateLeadPointInput0.TargetCamShape = otherLeadPoint.CamShape;
                     updateLeadPointInput0.NestedShapes = [.. from camshapeTool_0 in wpfcamCanvas0.GetCurrentCamShapes()
-                                                           where camshapeTool_0.UniqueID != leadPoint_0.RequireCamShape().UniqueID
+                                                           where camshapeTool_0.UniqueID != otherLeadPoint.RequireCamShape().UniqueID
                                                            select camshapeTool_0];
                     updateLeadPointInput0.TargetShape = null;
                     updateLeadPointInput0.LeadObjectCuttingDirection = leadPoint.LeadCuttingDirection;
-                    LeadPoint? leadPoint2 = Method3(wpfcamCanvas0, num, leadPoint, selectedLeadPoint0, updateLeadPointInput0, bool3);
-                    if (leadPoint2 == null || !LeadHelper.AreLeadPointsInsideSheet(leadPoint2))
+                    LeadPoint? thirdLeadPoint = Method3(wpfcamCanvas0, num, leadPoint, selectedLeadPoint0, updateLeadPointInput0, bool3);
+                    if (thirdLeadPoint == null || !LeadHelper.AreLeadPointsInsideSheet(thirdLeadPoint))
                     {
                         continue;
                     }
-                    toolPath[num] = leadPoint2;
+                    toolPath[num] = thirdLeadPoint;
                 }
                 result = true;
             }
@@ -726,33 +726,33 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = new Dictionary<CAMShapeTool, string>();
             try
             {
-                foreach (LeadPoint leadPoint_0 in toolPath.ToList())
+                foreach (LeadPoint otherLeadPoint in toolPath.ToList())
                 {
-                    if (ReferenceEquals(leadPoint_0, selectedLeadPoint) || !Smethod0(selectedLeadPoint, leadPoint_0, bool_3))
+                    if (ReferenceEquals(otherLeadPoint, selectedLeadPoint) || !Smethod0(selectedLeadPoint, otherLeadPoint, bool_3))
                     {
                         continue;
                     }
-                    num = toolPath.IndexOf(leadPoint_0);
+                    num = toolPath.IndexOf(otherLeadPoint);
                     if (!num.Equals(-1))
                     {
-                        LeadPoint leadPoint = leadPoint_0.Clone() as LeadPoint ?? throw new LeadPointFailedException();
-                        if (leadPoint_0.OriginalDrawObject is not CloseShapeTool closeShape)
+                        LeadPoint leadPoint = otherLeadPoint.Clone() as LeadPoint ?? throw new LeadPointFailedException();
+                        if (otherLeadPoint.OriginalDrawObject is not CloseShapeTool closeShape)
                         {
                             continue;
                         }
                         updateLeadPointInput.OldLeadPoint = leadPoint;
                         updateLeadPointInput.TargetCamShape = leadPoint.CamShape;
                         updateLeadPointInput.NestedShapes = [.. from camshapeTool_0 in camCanvas.GetCurrentCamShapes()
-                                                               where camshapeTool_0.UniqueID != leadPoint_0.RequireCamShape().UniqueID
+                                                               where camshapeTool_0.UniqueID != otherLeadPoint.RequireCamShape().UniqueID
                                                                select camshapeTool_0];
                         updateLeadPointInput.TargetShape = null;
                         updateLeadPointInput.LeadObjectCuttingDirection = leadPoint.LeadCuttingDirection;
-                        LeadPoint? leadPoint2 = Method3(camCanvas, num, leadPoint, selectedLeadPoint, updateLeadPointInput, bool_4);
-                        if (leadPoint2 == null || !LeadHelper.AreLeadPointsInsideSheet(leadPoint2))
+                        LeadPoint? thirdLeadPoint = Method3(camCanvas, num, leadPoint, selectedLeadPoint, updateLeadPointInput, bool_4);
+                        if (thirdLeadPoint == null || !LeadHelper.AreLeadPointsInsideSheet(thirdLeadPoint))
                         {
                             continue;
                         }
-                        toolPath[num] = leadPoint2;
+                        toolPath[num] = thirdLeadPoint;
                         List<CloseShapeTool>? otherInnerContours = ShapeHelper.GetOtherInnerContours(leadPoint.RequireCamShape(), closeShape, selectedLeadPoint.Type);
                         flag = ModifyInnerLeadPoints(camCanvas, otherInnerContours, updateLeadPointInput, selectedLeadPoint, bool_4);
                         ShapeHelper.ResetRotationAngles(otherInnerContours);

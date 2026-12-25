@@ -16,17 +16,17 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class RotateCadCommand : BaseCommand
     {
-        private List<IDrawObject> list_0 = [];
+        private List<IDrawObject> drawObjects = [];
 
-        private List<CompositeDimensionTool> list_1 = [];
+        private List<CompositeDimensionTool> compositeDimensions = [];
 
         private List<IDrawObject> list_2 = [];
 
         private double double_0 = double.NaN;
 
-        private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
+        private UcDrawingInputControlBase? ucDrawingInputControlBase;
         private bool enteringAngle;
-        private UnitPoint unitPoint_1;
+        private UnitPoint unitPoint;
 
         private double ReferenceLineAngle { get; set; }
 
@@ -34,8 +34,8 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private UnitPoint ReferencePoint
         {
-            get => unitPoint_1;
-            set => unitPoint_1 = value;
+            get => unitPoint;
+            set => unitPoint = value;
         }
 
         public RotateCadCommand()
@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             CaptureSnapPoint = true;
             CanCompleteExecution = true;
-            ucDrawingInputControlBase_0 = ucDrawingInputControlBase1;
+            ucDrawingInputControlBase = ucDrawingInputControlBase1;
         }
 
         public override void Execute()
@@ -173,12 +173,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                         _ = dictionary.Add(compositeDimension);
                     }
                 }
-                list_0.Add(drawObject);
+                drawObjects.Add(drawObject);
                 list_2.Add(item);
             }
             if (!dictionary.IsNullOrEmpty())
             {
-                list_1.AddRange(dictionary);
+                compositeDimensions.AddRange(dictionary);
             }
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_2);
         }
@@ -187,9 +187,9 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                if (ucDrawingInputControlBase_0 != null)
+                if (ucDrawingInputControlBase != null)
                 {
-                    MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
+                    MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
                 }
                 CreateGuideLine(MousePoint, MousePoint);
                 if (GuideLine is { } guideLine)
@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     double_0 = LineHelper.LineAngle(guideLine.LineParam.StartPoint, guideLine.LineParam.EndPoint);
                 }
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, null);
+                ucDrawingInputControlBase?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, null);
             }
             else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
@@ -250,9 +250,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
             {
-                if (ucDrawingInputControlBase_0 != null)
+                if (ucDrawingInputControlBase != null)
                 {
-                    MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
+                    MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
                 }
                 CurrentCanvas.DoInvalidate();
                 return;
@@ -270,9 +270,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 MousePoint = CanvasCommandHelper.GetAngleSnapPointsAtInterval(guideLine.LineParam.StartPoint, MousePoint, 5.0);
             }
-            if (ucDrawingInputControlBase_0 != null)
+            if (ucDrawingInputControlBase != null)
             {
-                MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
+                MousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
             }
             UpdateGuideLine(bool3: false, MousePoint);
             if (guideLine.LineParam.Length <= 0.0)
@@ -292,15 +292,15 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void Method10(Key key)
         {
-            if (key == Key.Enter && ucDrawingInputControlBase_0 != null)
+            if (key == Key.Enter && ucDrawingInputControlBase != null)
             {
-                ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
-                if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
+                ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
+                if (ucDrawingInputControlBase.CanCompleteOnKeyDown())
                 {
                     Method8();
                     Method3();
                 }
-                else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnKeyDown())
+                else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase.CanStartOnKeyDown())
                 {
                     UnitPoint mousePoint = MousePoint;
                     Method3();
@@ -312,43 +312,43 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void Method14()
         {
-            ucDrawingInputControlBase_0 = null;
+            ucDrawingInputControlBase = null;
             DeleteGuideLine();
             CurrentCanvas.DataModel.ClearTemporaryLayer();
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in drawObjects)
             {
                 item.IsRotateObject = false;
                 item.RotateShape(RotationAngle, ReferencePoint);
                 item.UpdateInRTree();
             }
-            foreach (CompositeDimensionTool compositeDimension in list_1)
+            foreach (CompositeDimensionTool compositeDimension in compositeDimensions)
             {
                 compositeDimension.RotateDimension(RotationAngle, ReferencePoint);
                 compositeDimension.UpdateInRTree();
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(RotationAngle, ReferencePoint, list_0));
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(RotationAngle, ReferencePoint, list_1));
+            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(RotationAngle, ReferencePoint, drawObjects));
+            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCompositeDimension(RotationAngle, ReferencePoint, compositeDimensions));
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             CurrentCanvas.DataModel.UpdateRTree();
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
-            list_0 = [];
-            list_1 = [];
+            drawObjects = [];
+            compositeDimensions = [];
         }
 
         private void Method15()
         {
             DeleteGuideLine();
-            ucDrawingInputControlBase_0 = null;
+            ucDrawingInputControlBase = null;
             CurrentCanvas.DataModel.ClearTemporaryLayer();
             CurrentCanvas.DataModel.DrawingObjects.ForEach(drawObject =>
             {
                 drawObject.IsRotateObject = false;
             });
-            list_0 = [];
-            list_1 = [];
+            drawObjects = [];
+            compositeDimensions = [];
             list_2 = [];
         }
 

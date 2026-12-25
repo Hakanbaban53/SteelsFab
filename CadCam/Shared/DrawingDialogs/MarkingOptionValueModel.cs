@@ -9,7 +9,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class MarkingOptionValueModel : INotifyPropertyChanged
     {
-        private readonly Configuration configuration_0 = Configuration.GetConfiguration();
+        private readonly Configuration configuration = Configuration.GetConfiguration();
 
         private string string_1;
 
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             [MemberNotNull(nameof(string_1))]
             set
             {
-                string_1 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
+                string_1 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("MarkDrillingPoint");
             }
         }
@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             [MemberNotNull(nameof(string_2))]
             set
             {
-                string_2 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
+                string_2 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("PierceDrillingPoint");
             }
         }
@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             [MemberNotNull(nameof(string_3))]
             set
             {
-                string_3 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
+                string_3 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("MarkCirclePoint");
             }
         }
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             [MemberNotNull(nameof(string_4))]
             set
             {
-                string_4 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
+                string_4 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
                 OnPropertyChanged("MarkCenterCross");
             }
         }
@@ -96,10 +96,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         public MarkingOptionValueModel(MarkingOptionSettingValue markigOptionSettingValue0)
         {
             ArgumentNullException.ThrowIfNull(markigOptionSettingValue0);
-            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.MarkDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
-            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.PierceDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
-            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue0.MarkCirclePoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
-            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue0.MarkCenterCross.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
+            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.MarkDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
+            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.PierceDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
+            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue0.MarkCirclePoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
+            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue0.MarkCenterCross.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
         }
 
         public MarkingOptionSettingValue GetConfigurableValue()

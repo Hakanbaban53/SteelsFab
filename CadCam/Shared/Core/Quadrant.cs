@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private UnitPoint unitPoint_0;
 
-        private RectangleF rectangleF_0;
+        private RectangleF rectangleF;
 
         private double double_0;
 
@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.Shared.Core
             : this()
         {
             unitPoint_0 = unitPoint1;
-            rectangleF_0 = rectangleF1;
+            rectangleF = rectangleF1;
             Level = 0;
             IsInitialQuadrant = true;
         }
@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public Quadrant(int int2, int int3, RectangleF rectangleF1)
             : this()
         {
-            rectangleF_0 = rectangleF1;
+            rectangleF = rectangleF1;
             unitPoint_0 = new UnitPoint(rectangleF1.Location);
             Location = new QuadrantLocation(int2, int3);
         }
@@ -64,7 +64,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public bool CanCreateChildQuadrants()
         {
-            return !unitPoint_0.IsEmpty && !rectangleF_0.IsEmpty && (rectangleF_0.Width / 2.0 >= double_0 || rectangleF_0.Height / 2.0 >= double_0);
+            return !unitPoint_0.IsEmpty && !rectangleF.IsEmpty && (rectangleF.Width / 2.0 >= double_0 || rectangleF.Height / 2.0 >= double_0);
         }
 
         public bool CanAddDrawingObject(IDrawObject drawObject)
@@ -97,14 +97,14 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public RectangleF GetBoundingBox()
         {
-            return rectangleF_0;
+            return rectangleF;
         }
 
         public List<LineTool> GetInnerQuadrantLines()
         {
             List<LineTool> list = [];
-            double num = rectangleF_0.Width / 2.0;
-            double num2 = rectangleF_0.Height / 2.0;
+            double num = rectangleF.Width / 2.0;
+            double num2 = rectangleF.Height / 2.0;
             list.Add(LineTool.GetLine(new LineParameter(unitPoint_0, new UnitPoint(unitPoint_0.X + num, unitPoint_0.Y))));
             list.Add(LineTool.GetLine(new LineParameter(unitPoint_0, new UnitPoint(unitPoint_0.X, unitPoint_0.Y + num2))));
             list.Add(LineTool.GetLine(new LineParameter(unitPoint_0, new UnitPoint(unitPoint_0.X - num, unitPoint_0.Y))));
@@ -115,42 +115,42 @@ namespace SteelsFab.CadCam.Shared.Core
         public List<List<LineTool>> GetOuterQuadrantLines()
         {
             List<List<LineTool>> list = [];
-            double num = rectangleF_0.Width / 2.0;
-            double num2 = rectangleF_0.Height / 2.0;
+            double num = rectangleF.Width / 2.0;
+            double num2 = rectangleF.Height / 2.0;
             UnitPoint unitPoint = new(unitPoint_0.X + num, unitPoint_0.Y);
-            UnitPoint unitPoint2 = new(unitPoint_0.X, unitPoint_0.Y + num2);
-            UnitPoint unitPoint3 = new(unitPoint_0.X - num, unitPoint_0.Y);
-            UnitPoint unitPoint4 = new(unitPoint_0.X, unitPoint_0.Y - num2);
+            UnitPoint otherUnitPoint = new(unitPoint_0.X, unitPoint_0.Y + num2);
+            UnitPoint thirdUnitPoint = new(unitPoint_0.X - num, unitPoint_0.Y);
+            UnitPoint fourthUnitPoint = new(unitPoint_0.X, unitPoint_0.Y - num2);
             UnitPoint unitPoint5 = new(unitPoint_0.X + num, unitPoint_0.Y + num2);
             UnitPoint unitPoint6 = new(unitPoint_0.X - num, unitPoint_0.Y + num2);
             UnitPoint unitPoint7 = new(unitPoint_0.X - num, unitPoint_0.Y - num2);
             UnitPoint unitPoint8 = new(unitPoint_0.X + num, unitPoint_0.Y - num2);
-            List<LineTool> list2 =
+            List<LineTool> lines =
             [
                 LineTool.GetLine(new LineParameter(unitPoint, unitPoint5)),
-                LineTool.GetLine(new LineParameter(unitPoint5, unitPoint2)),
+                LineTool.GetLine(new LineParameter(unitPoint5, otherUnitPoint)),
             ];
-            List<LineTool> item = list2;
-            List<LineTool> list3 =
+            List<LineTool> item = lines;
+            List<LineTool> otherLines =
             [
-                LineTool.GetLine(new LineParameter(unitPoint2, unitPoint6)),
-                LineTool.GetLine(new LineParameter(unitPoint6, unitPoint3)),
+                LineTool.GetLine(new LineParameter(otherUnitPoint, unitPoint6)),
+                LineTool.GetLine(new LineParameter(unitPoint6, thirdUnitPoint)),
             ];
-            List<LineTool> item2 = list3;
-            List<LineTool> list4 =
+            List<LineTool> thirdLines = otherLines;
+            List<LineTool> fourthLines =
             [
-                LineTool.GetLine(new LineParameter(unitPoint3, unitPoint7)),
-                LineTool.GetLine(new LineParameter(unitPoint7, unitPoint4)),
+                LineTool.GetLine(new LineParameter(thirdUnitPoint, unitPoint7)),
+                LineTool.GetLine(new LineParameter(unitPoint7, fourthUnitPoint)),
             ];
-            List<LineTool> item3 = list4;
+            List<LineTool> item3 = fourthLines;
             List<LineTool> list5 =
             [
-                LineTool.GetLine(new LineParameter(unitPoint4, unitPoint8)),
+                LineTool.GetLine(new LineParameter(fourthUnitPoint, unitPoint8)),
                 LineTool.GetLine(new LineParameter(unitPoint8, unitPoint)),
             ];
             List<LineTool> item4 = list5;
             list.Add(item);
-            list.Add(item2);
+            list.Add(thirdLines);
             list.Add(item3);
             list.Add(item4);
             return list;
@@ -159,8 +159,8 @@ namespace SteelsFab.CadCam.Shared.Core
         public List<RectangleF> GetQuadrantBoundingBoxes()
         {
             List<RectangleF> list = [];
-            double num = rectangleF_0.Width / 2.0;
-            double num2 = rectangleF_0.Height / 2.0;
+            double num = rectangleF.Width / 2.0;
+            double num2 = rectangleF.Height / 2.0;
             list.Add(new RectangleF(unitPoint_0.X, unitPoint_0.Y, num, num2));
             list.Add(new RectangleF(unitPoint_0.X - num, unitPoint_0.Y, num, num2));
             list.Add(new RectangleF(unitPoint_0.X - num, unitPoint_0.Y - num2, num, num2));
@@ -183,8 +183,8 @@ namespace SteelsFab.CadCam.Shared.Core
         private Quadrant Method0(CommonEnums.Quadrant quadrant)
         {
             RectangleF rectangleF_ = RectangleF.Empty;
-            double num = rectangleF_0.Width / 2.0;
-            double num2 = rectangleF_0.Height / 2.0;
+            double num = rectangleF.Width / 2.0;
+            double num2 = rectangleF.Height / 2.0;
             switch (quadrant)
             {
                 case CommonEnums.Quadrant.First:

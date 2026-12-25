@@ -323,11 +323,11 @@ namespace SteelsFab.CadCam.CAD.Commands
         private void SetLocalMembers(DimensionInputParameter dimensionInputParam)
         {
             UnitPoint unitPoint = new(dimensionInputParam.Xs, dimensionInputParam.Ys);
-            UnitPoint unitPoint2 = new(dimensionInputParam.Xe, dimensionInputParam.Ye);
-            UnitPoint unitPoint3 = new(dimensionInputParam.XLocationPoint, dimensionInputParam.YLocationPoint);
+            UnitPoint otherSecondPoint = new(dimensionInputParam.Xe, dimensionInputParam.Ye);
+            UnitPoint otherTextPoint = new(dimensionInputParam.XLocationPoint, dimensionInputParam.YLocationPoint);
             firstPoint = unitPoint;
-            secondPoint = unitPoint2;
-            textPoint = unitPoint3;
+            secondPoint = otherSecondPoint;
+            textPoint = otherTextPoint;
             firstPick = Select(firstPoint);
             secondPick = Select(secondPoint);
         }

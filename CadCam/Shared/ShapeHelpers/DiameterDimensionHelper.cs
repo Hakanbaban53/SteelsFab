@@ -70,12 +70,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (num != 0.0)
                 {
                     CommonEnums.EArc3PDirection direction = (curveTool.CurveParam.Direction != CommonEnums.EArc3PDirection.kCCW) ? curveTool.CurveParam.Direction : CommonEnums.EArc3PDirection.kCW;
-                    CurveParameter curveParameter2 = new(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle)
+                    CurveParameter otherCurveParameter = new(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle)
                     {
                         Direction = direction
                     };
-                    CurveTool curveTool2 = CurveTool.GetCurve(curveParameter2);
-                    list.Add(curveTool2);
+                    CurveTool otherCurve = CurveTool.GetCurve(otherCurveParameter);
+                    list.Add(otherCurve);
                 }
             }
             string text = string.Empty;

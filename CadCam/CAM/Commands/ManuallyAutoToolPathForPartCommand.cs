@@ -76,13 +76,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             LeadHelper.SetLeadValidationParameters();
-            UnitPoint unitPoint2 = Smethod0(part.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
-            if (!(unitPoint2 == UnitPoint.Empty))
+            UnitPoint otherUnitPoint = Smethod0(part.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
+            if (!(otherUnitPoint == UnitPoint.Empty))
             {
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 try
                 {
-                    _ = LeadHelper.SetLeadPointsForPartManually(part, unitPoint2, wPFCamCanvas);
+                    _ = LeadHelper.SetLeadPointsForPartManually(part, otherUnitPoint, wPFCamCanvas);
                 }
                 finally
                 {

@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return unitPoint.XWhole > startPoint.XWhole;
         }
 
-        public static UnitPoint GetDimensionLineEP(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num, double double5, CommonEnums.DimensionType dimensionType0)
+        public static UnitPoint GetDimensionLineEP(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num, double offsetBy, CommonEnums.DimensionType dimensionType0)
         {
             UnitPoint result = UnitPoint.Null;
             switch (dimensionType0)
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     result = new UnitPoint(secondUnitPoint.X, firstUnitPoint.Y);
                     break;
                 case CommonEnums.DimensionType.Align:
-                    result = HitUtil.LineEndpoint(firstUnitPoint, num, double5, bool0: false);
+                    result = HitUtil.LineEndpoint(firstUnitPoint, num, offsetBy, bool0: false);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                 case CommonEnums.DimensionType.Angular:
@@ -103,9 +103,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return LineTool.GetLine(lineParameter_);
         }
 
-        public static LineTool GetDimensionLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num, double double5, CommonEnums.DimensionType dimensionType0)
+        public static LineTool GetDimensionLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num, double offsetBy, CommonEnums.DimensionType dimensionType0)
         {
-            UnitPoint dimensionLineEP = GetDimensionLineEP(firstUnitPoint, secondUnitPoint, num, double5, dimensionType0);
+            UnitPoint dimensionLineEP = GetDimensionLineEP(firstUnitPoint, secondUnitPoint, num, offsetBy, dimensionType0);
             LineParameter lineParameter_ = new(firstUnitPoint, dimensionLineEP);
             return LineTool.GetLine(lineParameter_);
         }

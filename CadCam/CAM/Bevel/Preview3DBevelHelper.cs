@@ -385,10 +385,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         }
                         for (int index = 0; index < closeShapeTool.CloseShapeParam.DrawingObjects.Count; index++)
                         {
-                            IDrawObject drawObject5 = closeShapeTool.CloseShapeParam.DrawingObjects[index];
-                            if (drawObject5 != null)
+                            IDrawObject otherDrawObject = closeShapeTool.CloseShapeParam.DrawingObjects[index];
+                            if (otherDrawObject != null)
                             {
-                                drawObject5.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
+                                otherDrawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
                             }
                         }
                         break;
@@ -412,10 +412,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             }
                             for (int k = 0; k < closeShape.CloseShapeParam.DrawingObjects.Count; k++)
                             {
-                                IDrawObject drawObject2 = closeShape.CloseShapeParam.DrawingObjects[k];
-                                if (drawObject2 != null)
+                                IDrawObject thirdDrawObject = closeShape.CloseShapeParam.DrawingObjects[k];
+                                if (thirdDrawObject != null)
                                 {
-                                    drawObject2.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
+                                    thirdDrawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
                                 }
                             }
                         }
@@ -453,8 +453,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         CloseShapeTool closeShapeTool_ = MSideBevelCamShape.List_0[j];
                         CloseShapeTool closeShape = MTopBevelCamShape.List_0[j];
-                        CloseShapeTool closeShapeTool_3 = MBottomBevelCamShape.List_0[j];
-                        if (!CollectBevelPoints(preview, closeShapeTool_, closeShape, closeShapeTool_3))
+                        CloseShapeTool otherBottomOuter = MBottomBevelCamShape.List_0[j];
+                        if (!CollectBevelPoints(preview, closeShapeTool_, closeShape, otherBottomOuter))
                         {
                             break;
                         }
@@ -470,10 +470,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
         {
             bool isInsideOffset = closeShapeTool_0.IsOuterShape;
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
-            CloseShapeTool? closeShapeTool2 = null;
-            closeShapeTool2 = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(double_0, isInsideOffset, closeShapeTool) as CloseShapeTool);
-            CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool2);
-            List<IDrawObject> drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool3.CloseShapeParam.DrawingObjects);
+            CloseShapeTool? closeShape = null;
+            closeShape = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(double_0, isInsideOffset, closeShapeTool) as CloseShapeTool);
+            CloseShapeTool otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closeShape);
+            List<IDrawObject> drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherCloseShape.CloseShapeParam.DrawingObjects);
             int firstOriginalEdge = drawingObjects.FindIndex(edge => !edge.ShapeParam.IsGenerated);
             if (firstOriginalEdge < 0)
             {
@@ -485,36 +485,36 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_);
-            closeShapeTool3.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool3.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
-            Smethod30(closeShapeTool3, BevelCuttingType.Side);
-            CloseShapeTool closeShapeTool4 = (CloseShapeTool)closeShapeTool3.Clone();
+            otherCloseShape.CloseShapeParam.DrawingObjects.Clear();
+            otherCloseShape.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
+            Smethod30(otherCloseShape, BevelCuttingType.Side);
+            CloseShapeTool thirdCloseShape = (CloseShapeTool)otherCloseShape.Clone();
             List<IDrawObject> collection = drawingObjects.CloneWithSameId();
-            closeShapeTool4.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool4.CloseShapeParam.DrawingObjects.AddRange(collection);
-            CloseShapeTool closeShapeTool5 = (CloseShapeTool)closeShapeTool3.Clone();
+            thirdCloseShape.CloseShapeParam.DrawingObjects.Clear();
+            thirdCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection);
+            CloseShapeTool fourthCloseShape = (CloseShapeTool)otherCloseShape.Clone();
             List<IDrawObject> collection2 = drawingObjects.CloneWithSameId();
-            closeShapeTool5.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool5.CloseShapeParam.DrawingObjects.AddRange(collection2);
+            fourthCloseShape.CloseShapeParam.DrawingObjects.Clear();
+            fourthCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection2);
             switch (int_0)
             {
                 case 0:
-                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool3);
-                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(closeShapeTool4, Smethod6);
-                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(closeShapeTool5, Smethod6);
-                    Smethod12(closeShapeTool4, closeShapeTool3, BevelCuttingType.Top, eArc3PDirection_);
-                    Smethod12(closeShapeTool5, closeShapeTool3, BevelCuttingType.Bottom, eArc3PDirection_);
+                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(otherCloseShape);
+                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(thirdCloseShape, Smethod6);
+                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(fourthCloseShape, Smethod6);
+                    Smethod12(thirdCloseShape, otherCloseShape, BevelCuttingType.Top, eArc3PDirection_);
+                    Smethod12(fourthCloseShape, otherCloseShape, BevelCuttingType.Bottom, eArc3PDirection_);
                     break;
                 case 1:
                 case 2:
-                    Smethod11(closeShapeTool4, BevelCuttingType.Top, eArc3PDirection_);
-                    Smethod11(closeShapeTool5, BevelCuttingType.Bottom, eArc3PDirection_);
+                    Smethod11(thirdCloseShape, BevelCuttingType.Top, eArc3PDirection_);
+                    Smethod11(fourthCloseShape, BevelCuttingType.Bottom, eArc3PDirection_);
                     break;
                 default:
                     break;
             }
-            Smethod61(closeShapeTool4);
-            Smethod61(closeShapeTool5);
+            Smethod61(thirdCloseShape);
+            Smethod61(fourthCloseShape);
         }
 
         private static bool Smethod6(IDrawObject drawObject)
@@ -679,19 +679,19 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     };
                     PreviewEdge item = @class;
                     firstPreviewEdges.Insert(num, item);
-                    UnitPoint item2 = secondPreviewEdges[int_].Points.Last();
-                    UnitPoint item3 = thirdPreviewEdges[int_2].Points.Last();
+                    UnitPoint unitPoint = secondPreviewEdges[int_].Points.Last();
+                    UnitPoint otherUnitPoint = thirdPreviewEdges[int_2].Points.Last();
                     PreviewEdge class2 = new();
                     PreviewEdge class3 = new();
                     for (int num2 = 0; num2 < list.Count; num2++)
                     {
-                        class2.Points.Add(item2);
-                        class3.Points.Add(item3);
+                        class2.Points.Add(unitPoint);
+                        class3.Points.Add(otherUnitPoint);
                     }
-                    IDrawObject? drawObject2 = secondCloseShape.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject3 => drawObject3.Id == firstDrawObject.Id);
-                    if (drawObject2 != null)
+                    IDrawObject? otherDrawObject = secondCloseShape.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject3 => drawObject3.Id == firstDrawObject.Id);
+                    if (otherDrawObject != null)
                     {
-                        class2.Bevel = drawObject2.ShapeParam.Bevel;
+                        class2.Bevel = otherDrawObject.ShapeParam.Bevel;
                     }
                     int nextIndex = ShapeHelper.GetNextIndex(int_, secondPreviewEdges.Count);
                     secondPreviewEdges.Insert(nextIndex, class2);
@@ -706,10 +706,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return [.. edges.Select(edge => new PointsData(edge.EShape_0, [.. edge.Points]))];
         }
 
-        private static void Smethod11(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static void Smethod11(CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection eArc3PDirection_0)
         {
             double offsetBy = 0.0;
-            IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects.First();
+            IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects.First();
             if (drawObject != null && drawObject.ShapeParam.Bevel != null)
             {
                 switch (bevelCuttingType)
@@ -724,28 +724,28 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     default:
                         break;
                 }
-                bool offsetInside = closeShapeTool_0.IsOuterShape;
+                bool offsetInside = closeShape.IsOuterShape;
                 OffsetShape offsetShape = new()
                 {
                     OffsetBy = offsetBy,
                     OffsetInside = offsetInside
                 };
                 OffsetShape offsetShape_ = offsetShape;
-                CloseShapeTool? closeShapeTool_1 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
-                ShapeHelper.ReverseOffsetCloseShape(ref closeShapeTool_1, offsetShape_);
-                if (closeShapeTool_1 != null)
+                CloseShapeTool? otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closeShape);
+                ShapeHelper.ReverseOffsetCloseShape(ref otherCloseShape, offsetShape_);
+                if (otherCloseShape != null)
                 {
-                    List<IDrawObject> drawingObjects = closeShapeTool_1.CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = otherCloseShape.CloseShapeParam.DrawingObjects;
                     drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_0, bool0: true);
-                    closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
-                    closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
-                    closeShapeTool_0.UpdateMeasurementsAndLocation();
+                    closeShape.CloseShapeParam.DrawingObjects.Clear();
+                    closeShape.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
+                    closeShape.UpdateMeasurementsAndLocation();
                 }
-                Smethod30(closeShapeTool_0, bevelCuttingType);
+                Smethod30(closeShape, bevelCuttingType);
             }
             else
             {
-                Smethod30(closeShapeTool_0, bevelCuttingType);
+                Smethod30(closeShape, bevelCuttingType);
             }
         }
 
@@ -957,15 +957,15 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 list.Add(secondLine);
                 return list;
             }
-            UnitPoint unitPoint_1 = UnitPoint.Empty;
-            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref unitPoint_1, bool0: true, bool1: true))
+            UnitPoint otherUnitPoint = UnitPoint.Empty;
+            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref otherUnitPoint, bool0: true, bool1: true))
             {
-                bool flag = LineHelper.IsPointInLine(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, unitPoint_1, CommonConstants.PointTolerance);
-                bool isPointInLine = LineHelper.IsPointInLine(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, unitPoint_1, CommonConstants.PointTolerance);
+                bool flag = LineHelper.IsPointInLine(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
+                bool isPointInLine = LineHelper.IsPointInLine(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
                 if (flag && isPointInLine)
                 {
-                    firstLine.LineParam.EndPoint = unitPoint_1;
-                    secondLine.LineParam.StartPoint = unitPoint_1;
+                    firstLine.LineParam.EndPoint = otherUnitPoint;
+                    secondLine.LineParam.StartPoint = otherUnitPoint;
                     if (firstLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
                         firstLine.LineParam.Bevel = null;
@@ -1001,11 +1001,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else if (isPointInLine)
                 {
-                    IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                    drawObject2.ShapeParam.Bevel = null;
-                    drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    bool flag5 = IntersectionHelper.ContainsPointOnEdge(secondLine, drawObject2.ShapeParam.Points.First());
-                    bool flag6 = IntersectionHelper.ContainsPointOnEdge(secondLine, drawObject2.ShapeParam.Points.Last());
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                    shape.ShapeParam.Bevel = null;
+                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    bool flag5 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
+                    bool flag6 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
                     if (flag5 && flag6)
                     {
                         secondLine.LineParam.StartPoint = firstLine.LineParam.EndPoint;
@@ -1015,7 +1015,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     else
                     {
                         list.Add(firstLine);
-                        list.Add(drawObject2);
+                        list.Add(shape);
                         list.Add(secondLine);
                     }
                 }
@@ -1039,38 +1039,38 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             IsGenerated = true
                         };
-                        CurveParameter curveParameter2 = curveParameter;
+                        CurveParameter shapeParam = curveParameter;
                         CommonEnums.PointDirection direction2 = PointHelper.GetDirection(firstLine.LineParam.EndPoint, joint, secondLine.LineParam.StartPoint);
                         if (direction2 == CommonEnums.PointDirection.Collinear)
                         {
-                            curveParameter2.CenterPoint = UnitPoint.Empty;
+                            shapeParam.CenterPoint = UnitPoint.Empty;
                         }
-                        if (!curveParameter2.CenterPoint.IsNaN)
+                        if (!shapeParam.CenterPoint.IsNaN)
                         {
-                            IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
-                            drawObject3.ShapeParam.Bevel = null;
-                            drawObject3.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                            IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
+                            otherShape.ShapeParam.Bevel = null;
+                            otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                             list.Add(firstLine);
-                            list.Add(drawObject3);
+                            list.Add(otherShape);
                             list.Add(secondLine);
                         }
                         else
                         {
-                            IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                            drawObject4.ShapeParam.Bevel = null;
-                            drawObject4.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                            IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                            thirdShape.ShapeParam.Bevel = null;
+                            thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                             list.Add(firstLine);
-                            list.Add(drawObject4);
+                            list.Add(thirdShape);
                             list.Add(secondLine);
                         }
                     }
                     else
                     {
-                        IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                        drawObject5.ShapeParam.Bevel = null;
-                        drawObject5.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                        fourthShape.ShapeParam.Bevel = null;
+                        fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                         list.Add(firstLine);
-                        list.Add(drawObject5);
+                        list.Add(fourthShape);
                         list.Add(secondLine);
                     }
                 }
@@ -1078,19 +1078,19 @@ namespace SteelsFab.CadCam.CAM.Bevel
             else
             {
                 UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter3 = new(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint)
+                CurveParameter otherCurveParameter = new(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint)
                 {
                     IsGenerated = true
                 };
-                CurveParameter curveParameter4 = curveParameter3;
+                CurveParameter otherShapeParam = otherCurveParameter;
                 CommonEnums.PointDirection direction3 = PointHelper.GetDirection(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint);
                 if (direction3 == CommonEnums.PointDirection.Collinear)
                 {
-                    curveParameter4.CenterPoint = UnitPoint.Empty;
+                    otherShapeParam.CenterPoint = UnitPoint.Empty;
                 }
-                if (!curveParameter4.CenterPoint.IsNaN)
+                if (!otherShapeParam.CenterPoint.IsNaN)
                 {
-                    IDrawObject drawObject6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
+                    IDrawObject drawObject6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
                     drawObject6.ShapeParam.Bevel = null;
                     drawObject6.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(firstLine);
@@ -1129,21 +1129,21 @@ namespace SteelsFab.CadCam.CAM.Bevel
             int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, first.LineParam.StartPoint.X, first.LineParam.StartPoint.Y, first.LineParam.EndPoint.X, first.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool lineTool_1 = Smethod15(curve, bool_4: true);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, lineTool_1, offset, useInternalJoin, joint, eArc3PDirection0);
+                LineTool secondLine = Smethod15(curve, bool_4: true);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(first.LineParam.EndPoint, unitPoint, curve.CurveParam.StartPoint)
                 {
                     IsGenerated = true
                 };
-                CurveParameter curveParameter2 = curveParameter;
+                CurveParameter shapeParam = curveParameter;
                 CommonEnums.PointDirection direction = PointHelper.GetDirection(first.LineParam.EndPoint, joint, curve.CurveParam.StartPoint);
                 if (direction == CommonEnums.PointDirection.Collinear)
                 {
-                    curveParameter2.CenterPoint = UnitPoint.Empty;
+                    shapeParam.CenterPoint = UnitPoint.Empty;
                 }
-                if (!curveParameter2.CenterPoint.IsNaN && curveParameter2.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
+                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
                 {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
+                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
                     drawObject.ShapeParam.Bevel = null;
                     drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
@@ -1152,28 +1152,28 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    drawObject2.ShapeParam.Bevel = null;
-                    drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                    shape.ShapeParam.Bevel = null;
+                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
-                    list.Add(drawObject2);
+                    list.Add(shape);
                     list.Add(curve);
                 }
             }
             else
             {
-                UnitPoint unitPoint2 = new(double_3, firstY);
+                UnitPoint otherUnitPoint = new(double_3, firstY);
                 UnitPoint second = new(secondX, secondY);
                 if (num == 2)
                 {
-                    unitPoint2 = IntersectionHelper.ChooseLineCurveIntersection(first, unitPoint2, second, true);
+                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(first, otherUnitPoint, second, true);
                 }
-                bool flag = LineHelper.IsPointInLine(first.LineParam.StartPoint, first.LineParam.EndPoint, unitPoint2, CommonConstants.PointTolerance);
-                bool flag2;
-                if ((flag2 = ArcHelper.IsPointOnCurve(curve.CurveParam, unitPoint2, CommonConstants.LineIntersectionTolerance)) && flag)
+                bool flag = LineHelper.IsPointInLine(first.LineParam.StartPoint, first.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
+                bool isPointOnCurve;
+                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
                 {
-                    first.LineParam.EndPoint = unitPoint2;
-                    curve.CurveParam.StartPoint = unitPoint2;
+                    first.LineParam.EndPoint = otherUnitPoint;
+                    curve.CurveParam.StartPoint = otherUnitPoint;
                     if (first.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
                         first.ShapeParam.Bevel = null;
@@ -1187,45 +1187,45 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     list.Add(first);
                     list.Add(curve);
                 }
-                else if (flag2)
+                else if (isPointOnCurve)
                 {
-                    IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    drawObject3.ShapeParam.Bevel = null;
-                    drawObject3.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                    otherShape.ShapeParam.Bevel = null;
+                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
-                    list.Add(drawObject3);
+                    list.Add(otherShape);
                     list.Add(curve);
                 }
                 else if (flag)
                 {
-                    IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    drawObject4.ShapeParam.Bevel = null;
-                    drawObject4.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                    thirdShape.ShapeParam.Bevel = null;
+                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
-                    list.Add(drawObject4);
+                    list.Add(thirdShape);
                     list.Add(curve);
                 }
                 else
                 {
-                    LineTool lineTool_2 = Smethod15(curve, bool_4: true);
-                    UnitPoint unitPoint3 = ShapeOffsetHelper.FindOffsetCenterPoint(first, lineTool_2, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter curveParameter3 = new(first.LineParam.EndPoint, unitPoint3, curve.CurveParam.StartPoint)
+                    LineTool line = Smethod15(curve, bool_4: true);
+                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, line, offset, useInternalJoin, joint, eArc3PDirection0);
+                    CurveParameter otherCurveParameter = new(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint)
                     {
                         IsGenerated = true
                     };
-                    CurveParameter curveParameter4 = curveParameter3;
-                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(first.LineParam.EndPoint, unitPoint3, curve.CurveParam.StartPoint);
+                    CurveParameter otherShapeParam = otherCurveParameter;
+                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint);
                     if (direction2 == CommonEnums.PointDirection.Collinear)
                     {
-                        curveParameter4.CenterPoint = UnitPoint.Empty;
+                        otherShapeParam.CenterPoint = UnitPoint.Empty;
                     }
-                    if (!curveParameter4.CenterPoint.IsNaN && curveParameter4.ArcCenter.EqualsInPrecision(unitPoint3, CommonConstants.ArrangeTolerance))
+                    if (!otherShapeParam.CenterPoint.IsNaN && otherShapeParam.ArcCenter.EqualsInPrecision(thirdUnitPoint, CommonConstants.ArrangeTolerance))
                     {
-                        IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
-                        drawObject5.ShapeParam.Bevel = null;
-                        drawObject5.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
+                        fourthShape.ShapeParam.Bevel = null;
+                        fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                         list.Add(first);
-                        list.Add(drawObject5);
+                        list.Add(fourthShape);
                         list.Add(curve);
                     }
                     else
@@ -1242,74 +1242,74 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return list;
         }
 
-        public static List<IDrawObject> MeetCurveLine(CurveTool curve, LineTool lineTool0, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
+        public static List<IDrawObject> MeetCurveLine(CurveTool curve, LineTool second, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(curve);
-            ArgumentNullException.ThrowIfNull(lineTool0);
-            if (curve.CurveParam.EndPoint.IsConnected(lineTool0.LineParam.StartPoint, CommonConstants.MeetTolerance))
+            ArgumentNullException.ThrowIfNull(second);
+            if (curve.CurveParam.EndPoint.IsConnected(second.LineParam.StartPoint, CommonConstants.MeetTolerance))
             {
-                curve.CurveParam.EndPoint = lineTool0.LineParam.StartPoint;
+                curve.CurveParam.EndPoint = second.LineParam.StartPoint;
                 list.Add(curve);
-                list.Add(lineTool0);
+                list.Add(second);
                 return list;
             }
             double double_3 = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, lineTool0.LineParam.StartPoint.X, lineTool0.LineParam.StartPoint.Y, lineTool0.LineParam.EndPoint.X, lineTool0.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
+            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, second.LineParam.StartPoint.X, second.LineParam.StartPoint.Y, second.LineParam.EndPoint.X, second.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool lineTool_1 = Smethod15(curve, bool_4: false);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool_1, lineTool0, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, lineTool0.LineParam.StartPoint)
+                LineTool firstLine = Smethod15(curve, bool_4: false);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, second, offset, useInternalJoin, joint, eArc3PDirection0);
+                CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint)
                 {
                     IsGenerated = true
                 };
-                CurveParameter curveParameter2 = curveParameter;
-                CommonEnums.PointDirection direction = PointHelper.GetDirection(curve.CurveParam.EndPoint, unitPoint, lineTool0.LineParam.StartPoint);
+                CurveParameter shapeParam = curveParameter;
+                CommonEnums.PointDirection direction = PointHelper.GetDirection(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint);
                 if (direction == CommonEnums.PointDirection.Collinear)
                 {
-                    curveParameter2.CenterPoint = UnitPoint.Empty;
+                    shapeParam.CenterPoint = UnitPoint.Empty;
                 }
-                if (!curveParameter2.CenterPoint.IsNaN && curveParameter2.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
+                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
                 {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
+                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
                     drawObject.ShapeParam.Bevel = null;
                     drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
                     list.Add(drawObject);
-                    list.Add(lineTool0);
+                    list.Add(second);
                 }
                 else
                 {
-                    IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
-                    drawObject2.ShapeParam.Bevel = null;
-                    drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
+                    shape.ShapeParam.Bevel = null;
+                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
-                    list.Add(drawObject2);
-                    list.Add(lineTool0);
+                    list.Add(shape);
+                    list.Add(second);
                 }
             }
             else
             {
-                UnitPoint unitPoint2 = new(double_3, firstY);
-                UnitPoint unitPoint_1 = new(secondX, secondY);
+                UnitPoint otherUnitPoint = new(double_3, firstY);
+                UnitPoint otherSecond = new(secondX, secondY);
                 if (num == 2)
                 {
-                    unitPoint2 = IntersectionHelper.ChooseLineCurveIntersection(lineTool0, unitPoint2, unitPoint_1, false);
+                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(second, otherUnitPoint, otherSecond, false);
                 }
-                bool flag = LineHelper.IsPointInLine(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, unitPoint2, CommonConstants.PointTolerance);
-                bool flag2;
-                if ((flag2 = ArcHelper.IsPointOnCurve(curve.CurveParam, unitPoint2, CommonConstants.LineIntersectionTolerance)) && flag)
+                bool flag = LineHelper.IsPointInLine(second.LineParam.StartPoint, second.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
+                bool isPointOnCurve;
+                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
                 {
-                    lineTool0.LineParam.StartPoint = unitPoint2;
-                    curve.CurveParam.EndPoint = unitPoint2;
-                    if (lineTool0.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
+                    second.LineParam.StartPoint = otherUnitPoint;
+                    curve.CurveParam.EndPoint = otherUnitPoint;
+                    if (second.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
-                        lineTool0.ShapeParam.Bevel = null;
-                        lineTool0.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        second.ShapeParam.Bevel = null;
+                        second.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     }
                     if (curve.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
@@ -1317,57 +1317,57 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         curve.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     }
                     list.Add(curve);
-                    list.Add(lineTool0);
+                    list.Add(second);
                 }
-                else if (flag2)
+                else if (isPointOnCurve)
                 {
-                    IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
-                    drawObject3.ShapeParam.Bevel = null;
-                    drawObject3.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
+                    otherShape.ShapeParam.Bevel = null;
+                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
-                    list.Add(drawObject3);
-                    list.Add(lineTool0);
+                    list.Add(otherShape);
+                    list.Add(second);
                 }
                 else if (flag)
                 {
-                    IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
-                    drawObject4.ShapeParam.Bevel = null;
-                    drawObject4.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
+                    thirdShape.ShapeParam.Bevel = null;
+                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
-                    list.Add(drawObject4);
-                    list.Add(lineTool0);
+                    list.Add(thirdShape);
+                    list.Add(second);
                 }
                 else
                 {
-                    LineTool lineTool_2 = Smethod15(curve, bool_4: false);
-                    UnitPoint unitPoint3 = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool_2, lineTool0, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter curveParameter3 = new(curve.CurveParam.EndPoint, unitPoint3, lineTool0.LineParam.StartPoint)
+                    LineTool line = Smethod15(curve, bool_4: false);
+                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(line, second, offset, useInternalJoin, joint, eArc3PDirection0);
+                    CurveParameter otherCurveParameter = new(curve.CurveParam.EndPoint, thirdUnitPoint, second.LineParam.StartPoint)
                     {
                         IsGenerated = true
                     };
-                    CurveParameter curveParameter4 = curveParameter3;
-                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(curve.CurveParam.EndPoint, unitPoint3, lineTool0.LineParam.StartPoint);
+                    CurveParameter otherShapeParam = otherCurveParameter;
+                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(curve.CurveParam.EndPoint, thirdUnitPoint, second.LineParam.StartPoint);
                     if (direction2 == CommonEnums.PointDirection.Collinear)
                     {
-                        curveParameter4.CenterPoint = UnitPoint.Empty;
+                        otherShapeParam.CenterPoint = UnitPoint.Empty;
                     }
-                    if (!curveParameter4.CenterPoint.IsNaN && curveParameter4.ArcCenter.EqualsInPrecision(unitPoint3, CommonConstants.ArrangeTolerance))
+                    if (!otherShapeParam.CenterPoint.IsNaN && otherShapeParam.ArcCenter.EqualsInPrecision(thirdUnitPoint, CommonConstants.ArrangeTolerance))
                     {
-                        IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
-                        drawObject5.ShapeParam.Bevel = null;
-                        drawObject5.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
+                        fourthShape.ShapeParam.Bevel = null;
+                        fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                         list.Add(curve);
-                        list.Add(drawObject5);
-                        list.Add(lineTool0);
+                        list.Add(fourthShape);
+                        list.Add(second);
                     }
                     else
                     {
-                        IDrawObject drawObject6 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
+                        IDrawObject drawObject6 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
                         drawObject6.ShapeParam.Bevel = null;
                         drawObject6.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                         list.Add(curve);
                         list.Add(drawObject6);
-                        list.Add(lineTool0);
+                        list.Add(second);
                     }
                 }
             }
@@ -1393,22 +1393,22 @@ namespace SteelsFab.CadCam.CAM.Bevel
             if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref double_3, ref double_4, ref double_5, ref double_6) == 0)
             {
                 LineTool lineTool = Smethod15(firstCurve, bool_4: false);
-                LineTool lineTool2 = Smethod15(secondCurve, bool_4: true);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, lineTool2, offset, useInternalJoin, joint, eArc3PDirection0);
+                LineTool secondLine = Smethod15(secondCurve, bool_4: true);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(firstCurve.CurveParam.EndPoint, unitPoint, secondCurve.CurveParam.StartPoint)
                 {
                     IsGenerated = true
                 };
-                CurveParameter curveParameter2 = curveParameter;
+                CurveParameter shapeParam = curveParameter;
                 if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
                 {
-                    curveParameter2.Direction = CommonEnums.EArc3PDirection.kCW;
+                    shapeParam.Direction = CommonEnums.EArc3PDirection.kCW;
                 }
                 else if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW)
                 {
-                    curveParameter2.Direction = CommonEnums.EArc3PDirection.kCCW;
+                    shapeParam.Direction = CommonEnums.EArc3PDirection.kCCW;
                 }
-                if (Math.Round(Math.Abs(curveParameter2.StartAngle - curveParameter2.EndAngle), 1) < 0.1)
+                if (Math.Round(Math.Abs(shapeParam.StartAngle - shapeParam.EndAngle), 1) < 0.1)
                 {
                     LineTool line = LineTool.GetLine(new LineParameter(firstCurve.CurveParam.EndPoint, secondCurve.CurveParam.StartPoint));
                     line.ShapeParam.Bevel = null;
@@ -1421,11 +1421,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 CommonEnums.PointDirection direction = PointHelper.GetDirection(firstCurve.CurveParam.EndPoint, unitPoint, secondCurve.CurveParam.StartPoint);
                 if (direction == CommonEnums.PointDirection.Collinear)
                 {
-                    curveParameter2.CenterPoint = UnitPoint.Empty;
+                    shapeParam.CenterPoint = UnitPoint.Empty;
                 }
-                if (!curveParameter2.CenterPoint.IsNaN && curveParameter2.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
+                if (!shapeParam.CenterPoint.IsNaN && shapeParam.ArcCenter.EqualsInPrecision(unitPoint, CommonConstants.ArrangeTolerance))
                 {
-                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
+                    IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
                     drawObject.ShapeParam.Bevel = null;
                     drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(firstCurve);
@@ -1434,54 +1434,54 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint));
-                    drawObject2.ShapeParam.Bevel = null;
-                    drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineTool.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                    shape.ShapeParam.Bevel = null;
+                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(firstCurve);
-                    list.Add(drawObject2);
+                    list.Add(shape);
                     list.Add(secondCurve);
                 }
             }
             else
             {
-                UnitPoint unitPoint_1 = new(double_3, double_4);
+                UnitPoint otherUnitPoint = new(double_3, double_4);
                 UnitPoint secondUnitPoint = new(double_5, double_6);
-                unitPoint_1 = Smethod17(firstCurve, secondCurve, unitPoint_1, secondUnitPoint);
-                if (firstCurve.CurveParam.EndPoint.IsConnected(unitPoint_1, CommonConstants.MeetTolerance))
+                otherUnitPoint = Smethod17(firstCurve, secondCurve, otherUnitPoint, secondUnitPoint);
+                if (firstCurve.CurveParam.EndPoint.IsConnected(otherUnitPoint, CommonConstants.MeetTolerance))
                 {
-                    firstCurve.CurveParam.EndPoint = unitPoint_1;
+                    firstCurve.CurveParam.EndPoint = otherUnitPoint;
                 }
-                if (secondCurve.CurveParam.StartPoint.IsConnected(unitPoint_1, CommonConstants.MeetTolerance))
+                if (secondCurve.CurveParam.StartPoint.IsConnected(otherUnitPoint, CommonConstants.MeetTolerance))
                 {
-                    secondCurve.CurveParam.StartPoint = unitPoint_1;
+                    secondCurve.CurveParam.StartPoint = otherUnitPoint;
                 }
-                bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, unitPoint_1, CommonConstants.PointTolerance);
-                bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, unitPoint_1, CommonConstants.PointTolerance);
+                bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, otherUnitPoint, CommonConstants.PointTolerance);
+                bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, otherUnitPoint, CommonConstants.PointTolerance);
                 if (flag && isPointOnCurve)
                 {
-                    ArcHelper.ConnectCurvesToIntersectPoint(firstCurve.CurveParam, secondCurve.CurveParam, unitPoint_1);
+                    ArcHelper.ConnectCurvesToIntersectPoint(firstCurve.CurveParam, secondCurve.CurveParam, otherUnitPoint);
                     list.Add(firstCurve);
                     list.Add(secondCurve);
                 }
                 else if (!flag && !isPointOnCurve)
                 {
                     LineTool firstLine = Smethod15(firstCurve, bool_4: false);
-                    LineTool lineTool4 = Smethod15(secondCurve, bool_4: true);
-                    UnitPoint unitPoint2 = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, lineTool4, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter curveParameter3 = new(firstCurve.CurveParam.EndPoint, unitPoint2, secondCurve.CurveParam.StartPoint)
+                    LineTool otherSecondLine = Smethod15(secondCurve, bool_4: true);
+                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, otherSecondLine, offset, useInternalJoin, joint, eArc3PDirection0);
+                    CurveParameter otherCurveParameter = new(firstCurve.CurveParam.EndPoint, thirdUnitPoint, secondCurve.CurveParam.StartPoint)
                     {
                         IsGenerated = true
                     };
-                    CurveParameter curveParameter4 = curveParameter3;
+                    CurveParameter otherShapeParam = otherCurveParameter;
                     if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
                     {
-                        curveParameter4.Direction = CommonEnums.EArc3PDirection.kCW;
+                        otherShapeParam.Direction = CommonEnums.EArc3PDirection.kCW;
                     }
                     else if (firstCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW && secondCurve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCCW)
                     {
-                        curveParameter4.Direction = CommonEnums.EArc3PDirection.kCCW;
+                        otherShapeParam.Direction = CommonEnums.EArc3PDirection.kCCW;
                     }
-                    if (Math.Round(Math.Abs(curveParameter4.StartAngle - curveParameter4.EndAngle), 1) < 0.1)
+                    if (Math.Round(Math.Abs(otherShapeParam.StartAngle - otherShapeParam.EndAngle), 1) < 0.1)
                     {
                         LineTool line2 = LineTool.GetLine(new LineParameter(firstCurve.CurveParam.EndPoint, secondCurve.CurveParam.StartPoint));
                         line2.ShapeParam.Bevel = null;
@@ -1491,37 +1491,37 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         list.Add(secondCurve);
                         return list;
                     }
-                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(firstCurve.CurveParam.EndPoint, unitPoint2, secondCurve.CurveParam.StartPoint);
+                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(firstCurve.CurveParam.EndPoint, thirdUnitPoint, secondCurve.CurveParam.StartPoint);
                     if (direction2 == CommonEnums.PointDirection.Collinear)
                     {
-                        curveParameter4.CenterPoint = UnitPoint.Empty;
+                        otherShapeParam.CenterPoint = UnitPoint.Empty;
                     }
-                    if (!curveParameter4.CenterPoint.IsNaN && curveParameter4.ArcCenter.EqualsInPrecision(unitPoint2, CommonConstants.ArrangeTolerance))
+                    if (!otherShapeParam.CenterPoint.IsNaN && otherShapeParam.ArcCenter.EqualsInPrecision(thirdUnitPoint, CommonConstants.ArrangeTolerance))
                     {
-                        IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
-                        drawObject3.ShapeParam.Bevel = null;
-                        drawObject3.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
+                        otherShape.ShapeParam.Bevel = null;
+                        otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                         list.Add(firstCurve);
-                        list.Add(drawObject3);
+                        list.Add(otherShape);
                         list.Add(secondCurve);
                     }
                     else
                     {
-                        IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, lineTool4.LineParam.StartPoint));
-                        drawObject4.ShapeParam.Bevel = null;
-                        drawObject4.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, otherSecondLine.LineParam.StartPoint));
+                        thirdShape.ShapeParam.Bevel = null;
+                        thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                         list.Add(firstCurve);
-                        list.Add(drawObject4);
+                        list.Add(thirdShape);
                         list.Add(secondCurve);
                     }
                 }
                 else
                 {
-                    IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstCurve.CurveParam.EndPoint, secondCurve.CurveParam.StartPoint));
-                    drawObject5.ShapeParam.Bevel = null;
-                    drawObject5.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstCurve.CurveParam.EndPoint, secondCurve.CurveParam.StartPoint));
+                    fourthShape.ShapeParam.Bevel = null;
+                    fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(firstCurve);
-                    list.Add(drawObject5);
+                    list.Add(fourthShape);
                     list.Add(secondCurve);
                 }
             }
@@ -1560,11 +1560,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 list.Add(secondLine);
                 return list;
             }
-            UnitPoint unitPoint_1 = UnitPoint.Empty;
-            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref unitPoint_1, bool0: true, bool1: true))
+            UnitPoint otherUnitPoint = UnitPoint.Empty;
+            if (LineHelper.LinesIntersect(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, ref otherUnitPoint, bool0: true, bool1: true))
             {
-                bool flag = LineHelper.IsPointInLine(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, unitPoint_1, CommonConstants.PointTolerance);
-                bool isPointInLine = LineHelper.IsPointInLine(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, unitPoint_1, CommonConstants.PointTolerance);
+                bool flag = LineHelper.IsPointInLine(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
+                bool isPointInLine = LineHelper.IsPointInLine(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
                 if (!flag && !isPointInLine)
                 {
                     if (flag)
@@ -1589,11 +1589,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     }
                     else if (isPointInLine)
                     {
-                        IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                        drawObject2.ShapeParam.Bevel = null;
-                        drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        bool flag5 = IntersectionHelper.ContainsPointOnEdge(secondLine, drawObject2.ShapeParam.Points.First());
-                        bool flag6 = IntersectionHelper.ContainsPointOnEdge(secondLine, drawObject2.ShapeParam.Points.Last());
+                        IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                        shape.ShapeParam.Bevel = null;
+                        shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        bool flag5 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
+                        bool flag6 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
                         if (flag5 && flag6)
                         {
                             secondLine.LineParam.StartPoint = firstLine.LineParam.EndPoint;
@@ -1603,7 +1603,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         else
                         {
                             list.Add(firstLine);
-                            list.Add(drawObject2);
+                            list.Add(shape);
                             list.Add(secondLine);
                         }
                     }
@@ -1627,46 +1627,46 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             {
                                 IsGenerated = true
                             };
-                            CurveParameter curveParameter2 = curveParameter;
+                            CurveParameter shapeParam = curveParameter;
                             CommonEnums.PointDirection direction2 = PointHelper.GetDirection(firstLine.LineParam.EndPoint, joint, secondLine.LineParam.StartPoint);
                             if (direction2 == CommonEnums.PointDirection.Collinear)
                             {
-                                curveParameter2.CenterPoint = UnitPoint.Empty;
+                                shapeParam.CenterPoint = UnitPoint.Empty;
                             }
-                            if (!curveParameter2.CenterPoint.IsNaN)
+                            if (!shapeParam.CenterPoint.IsNaN)
                             {
-                                IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter2);
-                                drawObject3.ShapeParam.Bevel = null;
-                                drawObject3.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                                IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam);
+                                otherShape.ShapeParam.Bevel = null;
+                                otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                                 list.Add(firstLine);
-                                list.Add(drawObject3);
+                                list.Add(otherShape);
                                 list.Add(secondLine);
                             }
                             else
                             {
-                                IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                                drawObject4.ShapeParam.Bevel = null;
-                                drawObject4.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                                IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                                thirdShape.ShapeParam.Bevel = null;
+                                thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                                 list.Add(firstLine);
-                                list.Add(drawObject4);
+                                list.Add(thirdShape);
                                 list.Add(secondLine);
                             }
                         }
                         else
                         {
-                            IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                            drawObject5.ShapeParam.Bevel = null;
-                            drawObject5.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                            IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                            fourthShape.ShapeParam.Bevel = null;
+                            fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                             list.Add(firstLine);
-                            list.Add(drawObject5);
+                            list.Add(fourthShape);
                             list.Add(secondLine);
                         }
                     }
                 }
                 else
                 {
-                    firstLine.LineParam.EndPoint = unitPoint_1;
-                    secondLine.LineParam.StartPoint = unitPoint_1;
+                    firstLine.LineParam.EndPoint = otherUnitPoint;
+                    secondLine.LineParam.StartPoint = otherUnitPoint;
                     if (firstLine.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
                         firstLine.LineParam.Bevel = null;
@@ -1684,19 +1684,19 @@ namespace SteelsFab.CadCam.CAM.Bevel
             else
             {
                 UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter3 = new(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint)
+                CurveParameter otherCurveParameter = new(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint)
                 {
                     IsGenerated = true
                 };
-                CurveParameter curveParameter4 = curveParameter3;
+                CurveParameter otherShapeParam = otherCurveParameter;
                 CommonEnums.PointDirection direction3 = PointHelper.GetDirection(firstLine.LineParam.EndPoint, unitPoint, secondLine.LineParam.StartPoint);
                 if (direction3 == CommonEnums.PointDirection.Collinear)
                 {
-                    curveParameter4.CenterPoint = UnitPoint.Empty;
+                    otherShapeParam.CenterPoint = UnitPoint.Empty;
                 }
-                if (!curveParameter4.CenterPoint.IsNaN)
+                if (!otherShapeParam.CenterPoint.IsNaN)
                 {
-                    IDrawObject drawObject6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter4);
+                    IDrawObject drawObject6 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, otherShapeParam);
                     drawObject6.ShapeParam.Bevel = null;
                     drawObject6.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(firstLine);
@@ -1735,8 +1735,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
             int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, first.LineParam.StartPoint.X, first.LineParam.StartPoint.Y, first.LineParam.EndPoint.X, first.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool lineTool_1 = Smethod15(curve, bool_4: true);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, lineTool_1, offset, useInternalJoin, joint, eArc3PDirection0);
+                LineTool secondLine = Smethod15(curve, bool_4: true);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(first.LineParam.EndPoint, unitPoint, curve.CurveParam.StartPoint)
                 {
                     IsGenerated = true
@@ -1758,28 +1758,28 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    drawObject2.ShapeParam.Bevel = null;
-                    drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                    shape.ShapeParam.Bevel = null;
+                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
-                    list.Add(drawObject2);
+                    list.Add(shape);
                     list.Add(curve);
                 }
             }
             else
             {
-                UnitPoint unitPoint2 = new(double_3, firstY);
+                UnitPoint otherUnitPoint = new(double_3, firstY);
                 UnitPoint second = new(secondX, secondY);
                 if (num == 2)
                 {
-                    unitPoint2 = IntersectionHelper.ChooseLineCurveIntersection(first, unitPoint2, second, true);
+                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(first, otherUnitPoint, second, true);
                 }
-                bool flag = LineHelper.IsPointInLine(first.LineParam.StartPoint, first.LineParam.EndPoint, unitPoint2, CommonConstants.PointTolerance);
-                bool flag2;
-                if ((flag2 = ArcHelper.IsPointOnCurve(curve.CurveParam, unitPoint2, CommonConstants.LineIntersectionTolerance)) && flag)
+                bool flag = LineHelper.IsPointInLine(first.LineParam.StartPoint, first.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
+                bool isPointOnCurve;
+                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
                 {
-                    first.LineParam.EndPoint = unitPoint2;
-                    curve.CurveParam.StartPoint = unitPoint2;
+                    first.LineParam.EndPoint = otherUnitPoint;
+                    curve.CurveParam.StartPoint = otherUnitPoint;
                     if (first.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
                         first.ShapeParam.Bevel = null;
@@ -1793,76 +1793,76 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     list.Add(first);
                     list.Add(curve);
                 }
-                else if (flag2)
+                else if (isPointOnCurve)
                 {
-                    IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    drawObject3.ShapeParam.Bevel = null;
-                    drawObject3.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                    otherShape.ShapeParam.Bevel = null;
+                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
-                    list.Add(drawObject3);
+                    list.Add(otherShape);
                     list.Add(curve);
                 }
                 else if (flag)
                 {
-                    IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    drawObject4.ShapeParam.Bevel = null;
-                    drawObject4.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                    thirdShape.ShapeParam.Bevel = null;
+                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
-                    list.Add(drawObject4);
+                    list.Add(thirdShape);
                     list.Add(curve);
                 }
                 else
                 {
-                    LineTool lineTool_2 = Smethod15(curve, bool_4: true);
-                    UnitPoint unitPoint3 = ShapeOffsetHelper.FindOffsetCenterPoint(first, lineTool_2, offset, useInternalJoin, joint, eArc3PDirection0);
-                    CurveParameter curveParameter3 = new(first.LineParam.EndPoint, unitPoint3, curve.CurveParam.StartPoint)
+                    LineTool line = Smethod15(curve, bool_4: true);
+                    UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, line, offset, useInternalJoin, joint, eArc3PDirection0);
+                    CurveParameter otherCurveParameter = new(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint)
                     {
                         IsGenerated = true
                     };
-                    CurveParameter curveParameter4 = curveParameter3;
-                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(first.LineParam.EndPoint, unitPoint3, curve.CurveParam.StartPoint);
+                    CurveParameter thirdCurveParameter = otherCurveParameter;
+                    CommonEnums.PointDirection direction2 = PointHelper.GetDirection(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint);
                     if (direction2 == CommonEnums.PointDirection.Collinear)
                     {
-                        curveParameter4.CenterPoint = UnitPoint.Empty;
+                        thirdCurveParameter.CenterPoint = UnitPoint.Empty;
                     }
-                    IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                    drawObject5.ShapeParam.Bevel = null;
-                    drawObject5.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(first.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                    fourthShape.ShapeParam.Bevel = null;
+                    fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(first);
-                    list.Add(drawObject5);
+                    list.Add(fourthShape);
                     list.Add(curve);
                 }
             }
             return list;
         }
 
-        private static List<IDrawObject> MeetCurveLineInternal(CurveTool curve, LineTool lineTool0, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
+        private static List<IDrawObject> MeetCurveLineInternal(CurveTool curve, LineTool second, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(curve);
-            ArgumentNullException.ThrowIfNull(lineTool0);
-            if (curve.CurveParam.EndPoint.IsConnected(lineTool0.LineParam.StartPoint, CommonConstants.MeetTolerance))
+            ArgumentNullException.ThrowIfNull(second);
+            if (curve.CurveParam.EndPoint.IsConnected(second.LineParam.StartPoint, CommonConstants.MeetTolerance))
             {
-                curve.CurveParam.EndPoint = lineTool0.LineParam.StartPoint;
+                curve.CurveParam.EndPoint = second.LineParam.StartPoint;
                 list.Add(curve);
-                list.Add(lineTool0);
+                list.Add(second);
                 return list;
             }
             double double_3 = 0.0;
             double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, lineTool0.LineParam.StartPoint.X, lineTool0.LineParam.StartPoint.Y, lineTool0.LineParam.EndPoint.X, lineTool0.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
+            int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, second.LineParam.StartPoint.X, second.LineParam.StartPoint.Y, second.LineParam.EndPoint.X, second.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool lineTool_1 = Smethod15(curve, bool_4: false);
-                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool_1, lineTool0, offset, useInternalJoin, joint, eArc3PDirection0);
-                CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, lineTool0.LineParam.StartPoint)
+                LineTool firstLine = Smethod15(curve, bool_4: false);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, second, offset, useInternalJoin, joint, eArc3PDirection0);
+                CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint)
                 {
                     IsGenerated = true
                 };
                 CurveParameter shapeParam = curveParameter;
-                CommonEnums.PointDirection direction = PointHelper.GetDirection(curve.CurveParam.EndPoint, unitPoint, lineTool0.LineParam.StartPoint);
+                CommonEnums.PointDirection direction = PointHelper.GetDirection(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint);
                 if (direction == CommonEnums.PointDirection.Collinear)
                 {
                     shapeParam.CenterPoint = UnitPoint.Empty;
@@ -1874,36 +1874,36 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
                     list.Add(drawObject);
-                    list.Add(lineTool0);
+                    list.Add(second);
                 }
                 else
                 {
-                    IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
-                    drawObject2.ShapeParam.Bevel = null;
-                    drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
+                    shape.ShapeParam.Bevel = null;
+                    shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
-                    list.Add(drawObject2);
-                    list.Add(lineTool0);
+                    list.Add(shape);
+                    list.Add(second);
                 }
             }
             else
             {
-                UnitPoint unitPoint2 = new(double_3, firstY);
-                UnitPoint unitPoint_1 = new(secondX, secondY);
+                UnitPoint otherUnitPoint = new(double_3, firstY);
+                UnitPoint otherSecond = new(secondX, secondY);
                 if (num == 2)
                 {
-                    unitPoint2 = IntersectionHelper.ChooseLineCurveIntersection(lineTool0, unitPoint2, unitPoint_1, false);
+                    otherUnitPoint = IntersectionHelper.ChooseLineCurveIntersection(second, otherUnitPoint, otherSecond, false);
                 }
-                bool flag = LineHelper.IsPointInLine(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, unitPoint2, CommonConstants.PointTolerance);
-                bool flag2;
-                if ((flag2 = ArcHelper.IsPointOnCurve(curve.CurveParam, unitPoint2, CommonConstants.LineIntersectionTolerance)) && flag)
+                bool flag = LineHelper.IsPointInLine(second.LineParam.StartPoint, second.LineParam.EndPoint, otherUnitPoint, CommonConstants.PointTolerance);
+                bool isPointOnCurve;
+                if ((isPointOnCurve = ArcHelper.IsPointOnCurve(curve.CurveParam, otherUnitPoint, CommonConstants.LineIntersectionTolerance)) && flag)
                 {
-                    lineTool0.LineParam.StartPoint = unitPoint2;
-                    curve.CurveParam.EndPoint = unitPoint2;
-                    if (lineTool0.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
+                    second.LineParam.StartPoint = otherUnitPoint;
+                    curve.CurveParam.EndPoint = otherUnitPoint;
+                    if (second.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
-                        lineTool0.ShapeParam.Bevel = null;
-                        lineTool0.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                        second.ShapeParam.Bevel = null;
+                        second.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     }
                     if (curve.BevelOperationMode == CommonEnums.BevelOperationMode.Normal)
                     {
@@ -1911,40 +1911,40 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         curve.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     }
                     list.Add(curve);
-                    list.Add(lineTool0);
+                    list.Add(second);
                 }
-                else if (flag2)
+                else if (isPointOnCurve)
                 {
-                    IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
-                    drawObject3.ShapeParam.Bevel = null;
-                    drawObject3.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
+                    otherShape.ShapeParam.Bevel = null;
+                    otherShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
-                    list.Add(drawObject3);
-                    list.Add(lineTool0);
+                    list.Add(otherShape);
+                    list.Add(second);
                 }
                 else if (flag)
                 {
-                    IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
-                    drawObject4.ShapeParam.Bevel = null;
-                    drawObject4.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
+                    thirdShape.ShapeParam.Bevel = null;
+                    thirdShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
-                    list.Add(drawObject4);
-                    list.Add(lineTool0);
+                    list.Add(thirdShape);
+                    list.Add(second);
                 }
                 else
                 {
-                    LineTool lineTool_2 = Smethod15(curve, bool_4: false);
-                    UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool_2, lineTool0, offset, useInternalJoin, joint, eArc3PDirection0);
-                    _ = new CurveParameter(curve.CurveParam.EndPoint, p, lineTool0.LineParam.StartPoint)
+                    LineTool line = Smethod15(curve, bool_4: false);
+                    UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(line, second, offset, useInternalJoin, joint, eArc3PDirection0);
+                    _ = new CurveParameter(curve.CurveParam.EndPoint, p, second.LineParam.StartPoint)
                     {
                         IsGenerated = true
                     };
-                    IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, lineTool0.LineParam.StartPoint));
-                    drawObject5.ShapeParam.Bevel = null;
-                    drawObject5.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
+                    IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curve.CurveParam.EndPoint, second.LineParam.StartPoint));
+                    fourthShape.ShapeParam.Bevel = null;
+                    fourthShape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     list.Add(curve);
-                    list.Add(drawObject5);
-                    list.Add(lineTool0);
+                    list.Add(fourthShape);
+                    list.Add(second);
                 }
             }
             return list;
@@ -2061,13 +2061,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 for (int i = 0; i < source.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Count; i++)
                 {
-                    IDrawObject idrawObject_0 = source.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[i];
-                    if (idrawObject_0 != null)
+                    IDrawObject otherDrawObject = source.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[i];
+                    if (otherDrawObject != null)
                     {
-                        IDrawObject? drawObject = preview.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.Id == idrawObject_0.Id);
+                        IDrawObject? drawObject = preview.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.Id == otherDrawObject.Id);
                         if (drawObject != null)
                         {
-                            drawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(idrawObject_0.ShapeParam.Bevel);
+                            drawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(otherDrawObject.ShapeParam.Bevel);
                         }
                     }
                 }
@@ -2078,25 +2078,25 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             for (int num = 0; num < source.CAMShapeParam.ClosedShapeInnerObjects.Count; num++)
             {
-                CloseShapeTool closeShapeTool_0 = source.CAMShapeParam.ClosedShapeInnerObjects[num];
-                if (closeShapeTool_0 == null)
+                CloseShapeTool closeShape = source.CAMShapeParam.ClosedShapeInnerObjects[num];
+                if (closeShape == null)
                 {
                     continue;
                 }
-                CloseShapeTool? closeShapeTool = preview.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.Id == closeShapeTool_0.Id);
+                CloseShapeTool? closeShapeTool = preview.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.Id == closeShape.Id);
                 if (closeShapeTool == null)
                 {
                     continue;
                 }
-                for (int index = 0; index < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count; index++)
+                for (int index = 0; index < closeShape.CloseShapeParam.DrawingObjects.Count; index++)
                 {
-                    IDrawObject idrawObject_1 = closeShapeTool_0.CloseShapeParam.DrawingObjects[index];
-                    if (idrawObject_1 != null)
+                    IDrawObject thirdDrawObject = closeShape.CloseShapeParam.DrawingObjects[index];
+                    if (thirdDrawObject != null)
                     {
-                        IDrawObject? drawObject2 = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.Id == idrawObject_1.Id);
-                        if (drawObject2 != null)
+                        IDrawObject? fourthDrawObject = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.Id == thirdDrawObject.Id);
+                        if (fourthDrawObject != null)
                         {
-                            drawObject2.ShapeParam.Bevel = idrawObject_1.ShapeParam.Bevel;
+                            fourthDrawObject.ShapeParam.Bevel = thirdDrawObject.ShapeParam.Bevel;
                         }
                     }
                 }
@@ -2115,28 +2115,28 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             else if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && secondDrawObject.ObjectType == CommonEnums.EShape.Curve)
             {
-                List<UnitPoint> list2 = Smethod27(firstDrawObject);
-                List<UnitPoint> list3 = Smethod27(secondDrawObject);
-                int num = list2.Count - list3.Count;
+                List<UnitPoint> unitPoints = Smethod27(firstDrawObject);
+                List<UnitPoint> otherUnitPoints = Smethod27(secondDrawObject);
+                int num = unitPoints.Count - otherUnitPoints.Count;
                 if (num > 0)
                 {
-                    @class.Points.AddRange(list3);
+                    @class.Points.AddRange(otherUnitPoints);
                     for (int i = 0; i < num; i++)
                     {
-                        @class.Points.Add(list3.Last());
+                        @class.Points.Add(otherUnitPoints.Last());
                     }
                 }
                 else if (num < 0)
                 {
                     for (int j = 0; j < Math.Abs(num); j++)
                     {
-                        _ = list3.Remove(list3.Last());
+                        _ = otherUnitPoints.Remove(otherUnitPoints.Last());
                     }
-                    @class.Points.AddRange(list3);
+                    @class.Points.AddRange(otherUnitPoints);
                 }
                 else if (num == 0)
                 {
-                    @class.Points.AddRange(list3);
+                    @class.Points.AddRange(otherUnitPoints);
                 }
             }
             return @class;
@@ -2262,14 +2262,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     return;
                 }
-                IDrawObject idrawObject_0 = firstCloseShape.CloseShapeParam.DrawingObjects[num2];
-                if (idrawObject_0 != null)
+                IDrawObject otherDrawObject = firstCloseShape.CloseShapeParam.DrawingObjects[num2];
+                if (otherDrawObject != null)
                 {
                     num++;
-                    num3 = secondCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == idrawObject_0.Id);
+                    num3 = secondCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == otherDrawObject.Id);
                     if (num3 != -1)
                     {
-                        num4 = thirdCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == idrawObject_0.Id);
+                        num4 = thirdCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == otherDrawObject.Id);
                         if (num4 != -1)
                         {
                             break;
@@ -2567,16 +2567,16 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         IDrawObject firstDrawObject = drawingObjects[num];
                         int nextIndex = ShapeHelper.GetNextIndex(num, drawingObjects.Count);
-                        IDrawObject idrawObject_1 = drawingObjects[nextIndex];
-                        if (idrawObject_1 != null)
+                        IDrawObject secondDrawObject = drawingObjects[nextIndex];
+                        if (secondDrawObject != null)
                         {
-                            bool flag = ShapeHelper.IsObjectsConnected(firstDrawObject, idrawObject_1);
-                            CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(firstDrawObject, idrawObject_1);
+                            bool flag = ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject);
+                            CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(firstDrawObject, secondDrawObject);
                             if (flag || collisionStatus is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection })
                             {
                                 IDrawObject? drawObject = drawingObjects2.FirstOrDefault(drawObject3 => drawObject3.Id == firstDrawObject.Id || drawObject3.FamilyId == firstDrawObject.FamilyId);
-                                IDrawObject? drawObject2 = drawingObjects2.FirstOrDefault(drawObject3 => drawObject3.Id == idrawObject_1.Id || drawObject3.FamilyId == idrawObject_1.FamilyId);
-                                if (drawObject != null && drawObject2 != null && !ShapeHelper.IsBetweenNeighbours(drawObject, drawObject2, drawingObjects2))
+                                IDrawObject? otherSecondDrawObject = drawingObjects2.FirstOrDefault(drawObject3 => drawObject3.Id == secondDrawObject.Id || drawObject3.FamilyId == secondDrawObject.FamilyId);
+                                if (drawObject != null && otherSecondDrawObject != null && !ShapeHelper.IsBetweenNeighbours(drawObject, otherSecondDrawObject, drawingObjects2))
                                 {
                                     break;
                                 }
@@ -2785,9 +2785,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return new SceneMesh([.. positions], [], [.. indices]);
         }
 
-        private static SceneMesh? Smethod58(List<ExtrusionPoint> list_1, List<List<ExtrusionPoint>> list_2, bool bool_4)
+        private static SceneMesh? Smethod58(List<ExtrusionPoint> firstExtrusionPoints, List<List<ExtrusionPoint>> secondExtrusionPoints, bool bool_4)
         {
-            ExtrusionPoint? @class = list_1.FirstOrDefault();
+            ExtrusionPoint? @class = firstExtrusionPoints.FirstOrDefault();
             if (@class == null)
             {
                 return null;
@@ -2798,7 +2798,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             if (bool_4)
             {
                 num = @class.Class1314_0.Double_1 + @class.Class1314_0.Double_0 + @class.Class1314_0.Double_2;
-                foreach (ExtrusionPoint item in list_1)
+                foreach (ExtrusionPoint item in firstExtrusionPoints)
                 {
                     list.Add(item.Point_1);
                 }
@@ -2806,34 +2806,34 @@ namespace SteelsFab.CadCam.CAM.Bevel
             else
             {
                 num = 0.0;
-                foreach (ExtrusionPoint item2 in list_1)
+                foreach (ExtrusionPoint extrusionPoint in firstExtrusionPoints)
                 {
-                    list.Add(item2.Point_2);
+                    list.Add(extrusionPoint.Point_2);
                 }
             }
             List<List<Point>> holes = [];
             if (bool_4)
             {
-                foreach (List<ExtrusionPoint> item3 in list_2)
+                foreach (List<ExtrusionPoint> extrusionPoints in secondExtrusionPoints)
                 {
-                    List<Point> list3 = [];
-                    foreach (ExtrusionPoint item4 in item3)
+                    List<Point> points = [];
+                    foreach (ExtrusionPoint otherExtrusionPoint in extrusionPoints)
                     {
-                        list3.Add(item4.Point_1);
+                        points.Add(otherExtrusionPoint.Point_1);
                     }
-                    holes.Add(list3);
+                    holes.Add(points);
                 }
             }
             else
             {
-                foreach (List<ExtrusionPoint> item5 in list_2)
+                foreach (List<ExtrusionPoint> otherExtrusionPoints in secondExtrusionPoints)
                 {
-                    List<Point> list4 = [];
-                    foreach (ExtrusionPoint item6 in item5)
+                    List<Point> otherPoints = [];
+                    foreach (ExtrusionPoint thirdExtrusionPoint in otherExtrusionPoints)
                     {
-                        list4.Add(item6.Point_2);
+                        otherPoints.Add(thirdExtrusionPoint.Point_2);
                     }
-                    holes.Add(list4);
+                    holes.Add(otherPoints);
                 }
             }
 

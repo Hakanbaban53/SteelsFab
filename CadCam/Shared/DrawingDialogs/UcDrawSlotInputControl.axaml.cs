@@ -10,28 +10,28 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcDrawSlotInputControl : UcDrawingInputControlBase
     {
-        private UnitPointProperty? unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty;
 
-        private DoubleProperty? doubleProperty_0;
+        private DoubleProperty? doubleProperty;
 
         private DoubleProperty? doubleProperty_1;
 
         public UnitPointProperty StartPoint
         {
-            get => unitPointProperty_0 ?? throw new UnreachableException("StartPoint has no value.");
+            get => unitPointProperty ?? throw new UnreachableException("StartPoint has no value.");
             private set
             {
-                unitPointProperty_0 = value;
+                unitPointProperty = value;
                 OnPropertyChanged(nameof(StartPoint));
             }
         }
 
         public DoubleProperty SlotWidth
         {
-            get => doubleProperty_0 ?? throw new UnreachableException("SlotWidth has no value.");
+            get => doubleProperty ?? throw new UnreachableException("SlotWidth has no value.");
             private set
             {
-                doubleProperty_0 = value;
+                doubleProperty = value;
                 OnPropertyChanged(nameof(SlotWidth));
             }
         }
@@ -260,21 +260,21 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void Method0()
         {
-            if (unitPointProperty_0 == null)
+            if (unitPointProperty == null)
             {
                 StartPoint = new UnitPointProperty(txtStartPointX, txtStartPointY);
             }
             else
             {
-                unitPointProperty_0.ResetStatus();
+                unitPointProperty.ResetStatus();
             }
-            if (doubleProperty_0 == null)
+            if (doubleProperty == null)
             {
                 SlotWidth = new DoubleProperty(txtWidth);
             }
             else
             {
-                doubleProperty_0.ResetStatus();
+                doubleProperty.ResetStatus();
             }
             if (doubleProperty_1 == null)
             {

@@ -134,10 +134,10 @@ namespace SteelsFab.CadCam.Shared.Core
             get
             {
                 UnitPoint unitPoint = AnglePoint(0.0 + Angle, XRadius);
-                UnitPoint unitPoint2 = AnglePoint(90.0 + Angle, YRadius);
-                UnitPoint unitPoint3 = AnglePoint(180.0 + Angle, XRadius);
-                UnitPoint unitPoint4 = AnglePoint(270.0 + Angle, YRadius);
-                return [CenterPoint, unitPoint, unitPoint2, unitPoint3, unitPoint4];
+                UnitPoint otherUnitPoint = AnglePoint(90.0 + Angle, YRadius);
+                UnitPoint thirdUnitPoint = AnglePoint(180.0 + Angle, XRadius);
+                UnitPoint fourthUnitPoint = AnglePoint(270.0 + Angle, YRadius);
+                return [CenterPoint, unitPoint, otherUnitPoint, thirdUnitPoint, fourthUnitPoint];
             }
             set
             {

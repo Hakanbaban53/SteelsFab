@@ -171,36 +171,36 @@ namespace SteelsFab.CadCam.CAD.Commands
                 double num2 = spline.SplineParam.ControlPoints.Min(unitPoint4 => unitPoint4.XWhole);
                 if (unitPoint_1.XWhole < num2)
                 {
-                    LineTool lineTool2 = list[0];
-                    UnitPoint unitPoint2 = LineHelper.LineMidpoint(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
-                    UnitPoint unitPoint_2 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(lineTool2.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
-                    if (unitPoint_2.XWhole > unitPoint2.XWhole)
+                    LineTool otherLine = list[0];
+                    UnitPoint otherUnitPoint = LineHelper.LineMidpoint(otherLine.LineParam.StartPoint, otherLine.LineParam.EndPoint);
+                    UnitPoint secondUnitPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(otherLine.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
+                    if (secondUnitPoint.XWhole > otherUnitPoint.XWhole)
                     {
-                        unitPoint_2 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(lineTool2.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
+                        secondUnitPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(otherLine.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
                     }
-                    num = 0.0 - (LineHelper.LineAngle(unitPoint2, unitPoint_2) - lineTool2.LineParam.Angle);
+                    num = 0.0 - (LineHelper.LineAngle(otherUnitPoint, secondUnitPoint) - otherLine.LineParam.Angle);
                 }
                 else
                 {
-                    LineTool lineTool3 = list.Last();
-                    UnitPoint unitPoint3 = LineHelper.LineMidpoint(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint);
-                    UnitPoint unitPoint_3 = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(lineTool3.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
-                    if (unitPoint_3.XWhole < unitPoint3.XWhole)
+                    LineTool thirdLine = list.Last();
+                    UnitPoint thirdUnitPoint = LineHelper.LineMidpoint(thirdLine.LineParam.StartPoint, thirdLine.LineParam.EndPoint);
+                    UnitPoint otherSecondUnitPoint = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(thirdLine.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
+                    if (otherSecondUnitPoint.XWhole < thirdUnitPoint.XWhole)
                     {
-                        unitPoint_3 = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(lineTool3.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
+                        otherSecondUnitPoint = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(thirdLine.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
                     }
-                    num = LineHelper.LineAngle(unitPoint3, unitPoint_3) - lineTool3.LineParam.Angle;
+                    num = LineHelper.LineAngle(thirdUnitPoint, otherSecondUnitPoint) - thirdLine.LineParam.Angle;
                 }
             }
             List<LineTool> lines = [];
             double double_1 = ConversionHelper.DegressToRadians(num);
-            foreach (LineTool lineTool5 in list)
+            foreach (LineTool fourthLine in list)
             {
-                LineParameter lineParam = lineTool5.LineParam;
+                LineParameter lineParam = fourthLine.LineParam;
                 double double_2 = ConversionHelper.DegressToRadians(lineParam.Angle) + double_1;
-                UnitPoint unitPoint4 = LineHelper.LineMidpoint(lineParam.StartPoint, lineParam.EndPoint);
-                UnitPoint unitPoint_4 = HitUtil.LineEndpoint(unitPoint4, double_2, offsetBy);
-                if (Smethod2(lineTool5, offsetBy, unitPoint_4) is not LineTool offsetSegment)
+                UnitPoint fourthUnitPoint = LineHelper.LineMidpoint(lineParam.StartPoint, lineParam.EndPoint);
+                UnitPoint unitPoint_4 = HitUtil.LineEndpoint(fourthUnitPoint, double_2, offsetBy);
+                if (Smethod2(fourthLine, offsetBy, unitPoint_4) is not LineTool offsetSegment)
                 {
                     return null;
                 }
@@ -208,56 +208,56 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             UnitPoint startPoint = lines.First().LineParam.StartPoint;
             UnitPoint endPoint = lines.Last().LineParam.EndPoint;
-            List<UnitPoint> list2 = [startPoint];
-            List<UnitPoint> list3 = list2;
+            List<UnitPoint> unitPoints = [startPoint];
+            List<UnitPoint> otherUnitPoints = unitPoints;
             for (int index = 0; index < lines.Count - 1; index++)
             {
                 LineTool firstLine = lines[index];
                 LineTool lineTool_ = lines[index + 1];
                 UnitPoint item = LineHelper.FindApparentIntersectPoint(firstLine, lineTool_, bool0: true, bool1: true);
-                list3.Add(item);
+                otherUnitPoints.Add(item);
             }
-            list3.Add(endPoint);
+            otherUnitPoints.Add(endPoint);
             IShapeParameter shapeParameter = spline.SplineParam.CloneParameter();
-            shapeParameter.Points = [.. list3];
+            shapeParameter.Points = [.. otherUnitPoints];
             return (SplineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Spline, shapeParameter);
         }
 
         private static LineTool? Smethod2(LineTool line, double offsetBy, UnitPoint unitPoint_1)
         {
             UnitPoint unitPoint = new(line.LineParam.StartPoint);
-            UnitPoint unitPoint2 = new(line.LineParam.EndPoint);
-            UnitPoint unitPoint_2 = new(unitPoint_1);
-            double distance = PointHelper.Distance(unitPoint, unitPoint2);
-            double num = LineHelper.LineAngleR(unitPoint, unitPoint2, 0.0);
+            UnitPoint secondUnitPoint = new(line.LineParam.EndPoint);
+            UnitPoint otherSecondUnitPoint = new(unitPoint_1);
+            double distance = PointHelper.Distance(unitPoint, secondUnitPoint);
+            double num = LineHelper.LineAngleR(unitPoint, secondUnitPoint, 0.0);
             double num2 = num;
             bool flag;
             double num3;
             double num4;
-            UnitPoint unitPoint3;
+            UnitPoint otherUnitPoint;
             if (flag = num2 >= Math.PI)
             {
                 num3 = num2 - Math.PI;
                 num4 = num2;
-                unitPoint3 = unitPoint2;
+                otherUnitPoint = secondUnitPoint;
                 num2 = num3;
             }
             else
             {
                 num3 = num2;
                 num4 = num2 + Math.PI;
-                unitPoint3 = unitPoint;
+                otherUnitPoint = unitPoint;
             }
             if (unitPoint_1 != UnitPoint.Empty)
             {
-                double num5 = LineHelper.LineAngleR(unitPoint3, unitPoint_2, 0.0);
+                double num5 = LineHelper.LineAngleR(otherUnitPoint, otherSecondUnitPoint, 0.0);
                 double num6 = num5;
                 double num7 = (!(num6 >= num3) || num6 > num4) ? 4.71238898038469 : (Math.PI / 2.0);
                 num7 += num2;
                 double double_2 = num2;
-                UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint3, num7, offsetBy, bool0: false);
-                UnitPoint unitPoint5 = HitUtil.LineEndpoint(unitPoint4, double_2, distance, bool0: false);
-                LineParameter shapeParam = flag ? new LineParameter(unitPoint5, unitPoint4) : new LineParameter(unitPoint4, unitPoint5);
+                UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(otherUnitPoint, num7, offsetBy, bool0: false);
+                UnitPoint fourthUnitPoint = HitUtil.LineEndpoint(thirdUnitPoint, double_2, distance, bool0: false);
+                LineParameter shapeParam = flag ? new LineParameter(fourthUnitPoint, thirdUnitPoint) : new LineParameter(thirdUnitPoint, fourthUnitPoint);
                 return (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
             }
             return null;
@@ -306,13 +306,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return closeShapeTool.Offset(offsetBy, isInsideOffset, bool1: true);
             }
             List<IDrawObject> list = [drawObject];
-            if (CloseShapeTool.GetClosedShapes(list).FirstOrDefault() is not CloseShapeTool closeShapeTool2)
+            if (CloseShapeTool.GetClosedShapes(list).FirstOrDefault() is not CloseShapeTool closeShape)
             {
                 return null;
             }
-            bool isInsideOffset2 = closeShapeTool2.IsPointOnOrInside(unitPoint);
-            return closeShapeTool2.Offset(offsetBy, isInsideOffset2, closeShapeTool2) is CloseShapeTool closeShapeTool3
-                ? closeShapeTool3.CloseShapeParam.DrawingObjects.FirstOrDefault()
+            bool isInsideOffset2 = closeShape.IsPointOnOrInside(unitPoint);
+            return closeShape.Offset(offsetBy, isInsideOffset2, closeShape) is CloseShapeTool otherCloseShape
+                ? otherCloseShape.CloseShapeParam.DrawingObjects.FirstOrDefault()
                 : null;
         }
 

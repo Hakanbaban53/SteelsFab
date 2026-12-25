@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(idrawObject0);
             IDrawObject drawObject = ToFullShape(idrawObject0);
             List<LineTool> list = [.. PolyLineTool.GetLines(drawObject.GetPolylinePoints(isAllPoints: false)).Cast<LineTool>()];
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             bool isCloseShape = drawObject.IsCloseShape;
             for (int i = 0; i < list.Count; i++)
             {
@@ -171,36 +171,36 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     _ = list.Count;
                 }
-                List<UnitPoint> list3 = IntersectWithLine(ellipse, lineTool.LineParam, bool0, isCloseShape);
-                if (list3.Count != 0)
+                List<UnitPoint> otherUnitPoints = IntersectWithLine(ellipse, lineTool.LineParam, bool0, isCloseShape);
+                if (otherUnitPoints.Count != 0)
                 {
-                    list2.AddRange(list3);
+                    unitPoints.AddRange(otherUnitPoints);
                 }
             }
             if (bool1)
             {
                 double intersectionTestTolerance = CommonConstants.IntersectionTestTolerance;
-                for (int j = 0; j < list2.Count; j++)
+                for (int j = 0; j < unitPoints.Count; j++)
                 {
                     bool flag = true;
                     bool flag2 = false;
                     switch (idrawObject0.ObjectType)
                     {
                         case CommonEnums.EShape.Curve:
-                            flag = ArcHelper.IsPointOnCurve(idrawObject0.ShapeParam as CurveParameter, list2[j]);
+                            flag = ArcHelper.IsPointOnCurve(idrawObject0.ShapeParam as CurveParameter, unitPoints[j]);
                             break;
                         case CommonEnums.EShape.Arc2:
                         case CommonEnums.EShape.Arc3:
                             {
                                 Arc3Tool arc3Tool = (Arc3Tool)idrawObject0;
-                                flag = ArcHelper.IsPointOnArc(arc3Tool.Arc3Param.GetArcParameter(), list2[j]);
+                                flag = ArcHelper.IsPointOnArc(arc3Tool.Arc3Param.GetArcParameter(), unitPoints[j]);
                                 break;
                             }
                         case CommonEnums.EShape.Line:
-                            flag = LineHelper.IsFloatingPointInLine(idrawObject0.ShapeParam as LineParameter, list2[j], intersectionTestTolerance);
+                            flag = LineHelper.IsFloatingPointInLine(idrawObject0.ShapeParam as LineParameter, unitPoints[j], intersectionTestTolerance);
                             break;
                         case CommonEnums.EShape.Arc:
-                            flag = ArcHelper.IsPointOnArc(idrawObject0.ShapeParam as ArcParameter, list2[j]);
+                            flag = ArcHelper.IsPointOnArc(idrawObject0.ShapeParam as ArcParameter, unitPoints[j]);
                             break;
                         case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                             CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
@@ -224,7 +224,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             flag2 = true;
                             break;
                         case CommonEnums.EShape.Ellipse:
-                            flag = IsPointOnEllipse(idrawObject0.ShapeParam as EllipseParameter, list2[j]);
+                            flag = IsPointOnEllipse(idrawObject0.ShapeParam as EllipseParameter, unitPoints[j]);
                             break;
                     }
                     if (flag2)
@@ -233,12 +233,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                     if (!flag)
                     {
-                        list2.RemoveAt(j);
+                        unitPoints.RemoveAt(j);
                         j--;
                     }
                 }
             }
-            return list2;
+            return unitPoints;
         }
 
         public static bool IsPointOnEllipse(EllipseParameter? ellipseParam, UnitPoint point, double tolerance = 0.5)
@@ -305,18 +305,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             LineParameter lineParameter_ = new(p, p2);
             LineParameter lineParameter = new(p, p3);
             List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter_, bool_0: true, isCloseShape: true);
-            List<UnitPoint> list2 = IntersectWithLine(ellipse, lineParameter, bool_0: true, isCloseShape: true);
-            List<UnitPoint> list3 = [];
+            List<UnitPoint> unitPoints = IntersectWithLine(ellipse, lineParameter, bool_0: true, isCloseShape: true);
+            List<UnitPoint> otherUnitPoints = [];
             if (list != null)
             {
-                list3.AddRange([.. list.Distinct()]);
+                otherUnitPoints.AddRange([.. list.Distinct()]);
             }
-            if (list2 != null)
+            if (unitPoints != null)
             {
-                list3.AddRange([.. list2.Distinct()]);
+                otherUnitPoints.AddRange([.. unitPoints.Distinct()]);
             }
-            _ = (list3?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
-            return list3;
+            _ = (otherUnitPoints?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
+            return otherUnitPoints;
         }
 
         public static List<UnitPoint>? GetPerpendicularPoints(EllipseTool ellipse, UnitPoint unitPoint0)

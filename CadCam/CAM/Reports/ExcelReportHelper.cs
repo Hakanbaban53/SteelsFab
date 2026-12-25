@@ -26,13 +26,13 @@ namespace SteelsFab.CadCam.CAM.Reports
     {
         private static readonly ResourceManager Resources = CustomResourceManager.PDFResourceManager();
 
-        private readonly List<ExcelImageAnchor> list_0 = [];
+        private readonly List<ExcelImageAnchor> excelImageAnchors = [];
 
         private ExcelCellCursor class2230_0 = new(0, 0);
 
         private readonly List<string> list_1 = [];
 
-        private readonly DoubleValue doubleValue_0 = 22.5;
+        private readonly DoubleValue doubleValue = 22.5;
 
         private readonly DoubleValue doubleValue_1 = 227.0;
 
@@ -166,7 +166,7 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         private bool WriteWorkbook(string path, string logoPath, Action<SheetData> appendRows)
         {
-            list_0.Clear();
+            excelImageAnchors.Clear();
             class2230_0 = new ExcelCellCursor(0, 0);
             list_1.Clear();
             bool_0 = true;
@@ -1101,7 +1101,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -1126,7 +1126,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -1149,7 +1149,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -1178,7 +1178,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -1223,7 +1223,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             row2.Append(Method26(class2230_0.NextColumn(), 7));
             row2.Append(Method26(class2230_0.NextColumn(), 7));
             list_1.Add("A" + class2230_0.Row + ":J" + class2230_0.Row);
-            list_0.Add(new ExcelImageAnchor
+            excelImageAnchors.Add(new ExcelImageAnchor
             {
                 String_0 = nestingReportSheet.Nesting,
                 Int32_1 = class2230_0.Row,
@@ -1288,7 +1288,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         InnerText = "1:10"
                     },
-                    Height = doubleValue_0,
+                    Height = doubleValue,
                     CustomHeight = true,
                     DyDescent = 0.25
                 };
@@ -1315,7 +1315,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         InnerText = "1:10"
                     },
-                    Height = doubleValue_0,
+                    Height = doubleValue,
                     CustomHeight = true,
                     DyDescent = 0.25
                 };
@@ -1341,7 +1341,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         InnerText = "1:10"
                     },
-                    Height = doubleValue_0,
+                    Height = doubleValue,
                     CustomHeight = true,
                     DyDescent = 0.25
                 };
@@ -1367,7 +1367,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         InnerText = "1:10"
                     },
-                    Height = doubleValue_0,
+                    Height = doubleValue,
                     CustomHeight = true,
                     DyDescent = 0.25
                 };
@@ -1393,7 +1393,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         InnerText = "1:10"
                     },
-                    Height = doubleValue_0,
+                    Height = doubleValue,
                     CustomHeight = true,
                     DyDescent = 0.25
                 };
@@ -1429,7 +1429,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         InnerText = "1:10"
                     },
-                    Height = doubleValue_0,
+                    Height = doubleValue,
                     CustomHeight = true,
                     DyDescent = 0.25
                 };
@@ -1512,7 +1512,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 row23.Append(Method27(class2230_0.NextColumn(), 2, nestingReportSheet.Parts[i].Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
                 row23.Append(Method27(class2230_0.NextColumn(), 2, partInfo.Note));
                 row23.Append(Method27(class2230_0.NextColumn(), 2, partInfo.Note1));
-                list_0.Add(new ExcelImageAnchor
+                excelImageAnchors.Add(new ExcelImageAnchor
                 {
                     String_0 = nestingReportSheet.ShapesImgFilePaths[i],
                     Int32_1 = class2230_0.Row,
@@ -1557,7 +1557,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     list_1.Add("D" + (class2230_0.Row - 1) + ":D" + class2230_0.Row);
                     list_1.Add("I" + (class2230_0.Row - 1) + ":I" + class2230_0.Row);
                     list_1.Add("J" + (class2230_0.Row - 1) + ":J" + class2230_0.Row);
-                    list_0.Add(new ExcelImageAnchor
+                    excelImageAnchors.Add(new ExcelImageAnchor
                     {
                         String_0 = item,
                         Int32_1 = class2230_0.Row,
@@ -1601,7 +1601,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -1783,7 +1783,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -1808,7 +1808,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -1874,7 +1874,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         row6.Append(Method26(class2230_0.NextColumn(), 2));
                         row6.Append(Method26(class2230_0.NextColumn(), 2));
                         string shapesImgFilePath = partInfo.ShapesImgFilePath ?? throw new UnreachableException("ShapesImgFilePath has no value.");
-                        list_0.Add(new ExcelImageAnchor
+                        excelImageAnchors.Add(new ExcelImageAnchor
                         {
                             String_0 = shapesImgFilePath,
                             Int32_1 = class2230_0.Row,
@@ -1918,7 +1918,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         {
                             InnerText = "1:10"
                         },
-                        Height = doubleValue_0,
+                        Height = doubleValue,
                         CustomHeight = true,
                         DyDescent = 0.25
                     };
@@ -1944,7 +1944,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         {
                             InnerText = "1:10"
                         },
-                        Height = doubleValue_0,
+                        Height = doubleValue,
                         CustomHeight = true,
                         DyDescent = 0.25
                     };
@@ -2003,7 +2003,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             {
                                 InnerText = "1:10"
                             },
-                            Height = doubleValue_0,
+                            Height = doubleValue,
                             CustomHeight = true,
                             DyDescent = 0.25
                         };
@@ -2030,7 +2030,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             {
                                 InnerText = "1:10"
                             },
-                            Height = doubleValue_0,
+                            Height = doubleValue,
                             CustomHeight = true,
                             DyDescent = 0.25
                         };
@@ -2056,7 +2056,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             {
                                 InnerText = "1:10"
                             },
-                            Height = doubleValue_0,
+                            Height = doubleValue,
                             CustomHeight = true,
                             DyDescent = 0.25
                         };
@@ -2082,7 +2082,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             {
                                 InnerText = "1:10"
                             },
-                            Height = doubleValue_0,
+                            Height = doubleValue,
                             CustomHeight = true,
                             DyDescent = 0.25
                         };
@@ -2108,7 +2108,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             {
                                 InnerText = "1:10"
                             },
-                            Height = doubleValue_0,
+                            Height = doubleValue,
                             CustomHeight = true,
                             DyDescent = 0.25
                         };
@@ -2139,7 +2139,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         InnerText = "1:10"
                     },
-                    Height = doubleValue_0,
+                    Height = doubleValue,
                     CustomHeight = true,
                     DyDescent = 0.25
                 };
@@ -2270,7 +2270,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     row24.Append(Method27(class2230_0.NextColumn(), 2, partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture)));
                     row24.Append(Method27(class2230_0.NextColumn(), 2, partSummary2.UserData));
                     row24.Append(Method27(class2230_0.NextColumn(), 2, partSummary2.UserData2));
-                    list_0.Add(new ExcelImageAnchor
+                    excelImageAnchors.Add(new ExcelImageAnchor
                     {
                         String_0 = partSummary2.Picture,
                         Int32_1 = class2230_0.Row,
@@ -2315,7 +2315,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         list_1.Add("D" + (class2230_0.Row - 1) + ":D" + class2230_0.Row);
                         list_1.Add("I" + (class2230_0.Row - 1) + ":I" + class2230_0.Row);
                         list_1.Add("J" + (class2230_0.Row - 1) + ":J" + class2230_0.Row);
-                        list_0.Add(new ExcelImageAnchor
+                        excelImageAnchors.Add(new ExcelImageAnchor
                         {
                             String_0 = item,
                             Int32_1 = class2230_0.Row,
@@ -2400,7 +2400,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     InnerText = "1:10"
                 },
-                Height = doubleValue_0,
+                Height = doubleValue,
                 CustomHeight = true,
                 DyDescent = 0.25
             };
@@ -2501,9 +2501,9 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         private void Method21(WorksheetPart worksheetPart)
         {
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < excelImageAnchors.Count; i++)
             {
-                ExcelImageAnchor @class = list_0[i];
+                ExcelImageAnchor @class = excelImageAnchors[i];
                 Method29(worksheetPart, @class.String_0, @class.Int32_0, @class.Int32_1, @class.Int32_3, @class.Int32_2, @class.Int32_4, @class.Int32_5);
             }
         }

@@ -35,23 +35,23 @@ namespace SteelsFab.CadCam.Shared.Commands
             camCanvas.SaveShapesToMultiSheetDirectory();
             Configuration configuration = Configuration.GetConfiguration();
             string? outputFilePrefix = configuration.OutputFilePrefix;
-            string string_2;
+            string outputDirectory;
             if (!isQuickExport)
             {
-                string_2 = CommonFunction.GetOutputDirectory(CommandEnums.OutputFileType.DXF, string.Empty);
-                if (!CommonFunction.GetOutputDirectory(CommandEnums.OutputFileType.DXF, configuration.ExportDirectoryPath, ref string_2, ref outputFilePrefix))
+                outputDirectory = CommonFunction.GetOutputDirectory(CommandEnums.OutputFileType.DXF, string.Empty);
+                if (!CommonFunction.GetOutputDirectory(CommandEnums.OutputFileType.DXF, configuration.ExportDirectoryPath, ref outputDirectory, ref outputFilePrefix))
                 {
                     return;
                 }
             }
             else
             {
-                string_2 = ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value.");
+                outputDirectory = ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value.");
                 outputFilePrefix = ExportFileNameOnly;
             }
             SheetHelper.ExecuteOnSheets(camCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, flag) =>
             {
-                string string_3 = Path.Combine(string_2, $"{outputFilePrefix}.dxf");
+                string string_3 = Path.Combine(outputDirectory, $"{outputFilePrefix}.dxf");
                 if (flag)
                 {
                     SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);

@@ -107,19 +107,19 @@ namespace SteelsFab.CadCam.Shared.Core
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             UnitPoint unitPoint_ = CircleParam.AnglePoint(0.0);
-            UnitPoint unitPoint_2 = CircleParam.AnglePoint(90.0);
-            UnitPoint unitPoint_3 = CircleParam.AnglePoint(180.0);
-            UnitPoint unitPoint_4 = CircleParam.AnglePoint(270.0);
+            UnitPoint otherUnitPoint = CircleParam.AnglePoint(90.0);
+            UnitPoint thirdUnitPoint = CircleParam.AnglePoint(180.0);
+            UnitPoint fourthUnitPoint = CircleParam.AnglePoint(270.0);
             sr.WriteGcodeLine("G00 X" + Convert.ToDouble(CircleParam.CenterPoint.X) + " Y" + Convert.ToSingle(CircleParam.CenterPoint.Y));
-            sr.WriteGcodeLine("G00 X" + Convert.ToDouble(unitPoint_4.X) + " Y" + Convert.ToSingle(unitPoint_4.Y));
-            UnitPoint unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_4);
+            sr.WriteGcodeLine("G00 X" + Convert.ToDouble(fourthUnitPoint.X) + " Y" + Convert.ToSingle(fourthUnitPoint.Y));
+            UnitPoint unitPoint = CircleParam.CenterPoint.Subtract(fourthUnitPoint);
             sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_.X, 1) + " Y" + Math.Round(unitPoint_.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
             unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_);
-            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_2.X, 1) + " Y" + Math.Round(unitPoint_2.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
-            unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_2);
-            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_3.X, 1) + " Y" + Math.Round(unitPoint_3.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
-            unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_3);
-            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_4.X, 1) + " Y" + Math.Round(unitPoint_4.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            sr.WriteGcodeLine("G03 X" + Math.Round(otherUnitPoint.X, 1) + " Y" + Math.Round(otherUnitPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            unitPoint = CircleParam.CenterPoint.Subtract(otherUnitPoint);
+            sr.WriteGcodeLine("G03 X" + Math.Round(thirdUnitPoint.X, 1) + " Y" + Math.Round(thirdUnitPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            unitPoint = CircleParam.CenterPoint.Subtract(thirdUnitPoint);
+            sr.WriteGcodeLine("G03 X" + Math.Round(fourthUnitPoint.X, 1) + " Y" + Math.Round(fourthUnitPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
             sr.WriteGcodeLine("G00 X" + Convert.ToDouble(CircleParam.CenterPoint.X) + " Y" + Convert.ToSingle(CircleParam.CenterPoint.Y));
         }
 

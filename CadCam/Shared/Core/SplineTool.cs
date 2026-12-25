@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public override UnitPoint GetCenterPoint()
         {
             double num = 0.0;
-            double num2 = 0.0;
+            double y = 0.0;
             UnitPoint[] points = SplineParam.Points;
             if (points.Length == 0)
             {
@@ -167,9 +167,9 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int i = 0; i < points.Length; i++)
             {
                 num += points[i].X;
-                num2 += points[i].Y;
+                y += points[i].Y;
             }
-            return new UnitPoint(num / points.Length, num2 / points.Length);
+            return new UnitPoint(num / points.Length, y / points.Length);
         }
 
         internal override Entity GetDXFEntity()

@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class Edge : ICloneable
     {
-        private RectangleF rectangleF_0;
+        private RectangleF rectangleF;
 
         public string Id { get; set; }
 
@@ -67,8 +67,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public RectangleF BoundingRectangle
         {
-            get => rectangleF_0;
-            set => rectangleF_0 = value;
+            get => rectangleF;
+            set => rectangleF = value;
         }
 
         public IDrawObject DrawObject { get; set; }

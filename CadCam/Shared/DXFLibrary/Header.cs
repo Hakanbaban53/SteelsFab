@@ -73,8 +73,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                             double_2 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy1();
-                        Vertex object_2 = new(double_, double_2, "Layer");
-                        variable = new Variable("$LIMMAX", 1, object_2);
+                        Vertex vertex = new(double_, double_2, "Layer");
+                        variable = new Variable("$LIMMAX", 1, vertex);
                     }
                     else if (reader0.ReadCurrentLine() == "$LIMMIN")
                     {
@@ -91,8 +91,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                             double_4 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy1();
-                        Vertex object_3 = new(double_3, double_4, "Layer");
-                        variable = new Variable("$LIMMIN", 1, object_3);
+                        Vertex otherVertex = new(double_3, double_4, "Layer");
+                        variable = new Variable("$LIMMIN", 1, otherVertex);
                     }
                     else if (reader0.ReadCurrentLine() == "$INSBASE")
                     {
@@ -109,8 +109,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                             double_6 = Reader.ReadSingle(reader0.ReadNextLine());
                         }
                         reader0.IncreaseCurrentLineNumberBy1();
-                        Vertex object_4 = new(double_5, double_6, "Layer");
-                        variable = new Variable("$INSBASE", 1, object_4);
+                        Vertex thirdVertex = new(double_5, double_6, "Layer");
+                        variable = new Variable("$INSBASE", 1, thirdVertex);
                     }
                     else if (reader0.ReadCurrentLine() == "$INSUNITS")
                     {

@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private readonly CamCanvas? wpfcamCanvas_0;
         private readonly UcDesktopFolderBrowser wPFExplorerTree1;
-        private UcSheetStockHolding? ucSheetStockHolding_0;
+        private UcSheetStockHolding? ucSheetStockHolding;
         private bool closing;
         private readonly bool fileSystemOnly;
         private string? selectedDocument;
@@ -174,14 +174,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             List<string>? selection;
             if (item.IsStock)
             {
-                selection = ucSheetStockHolding_0?.GetSelectedSheets();
+                selection = ucSheetStockHolding?.GetSelectedSheets();
                 if (selection == null)
                 {
                     return;
                 }
 
-                SelectedSSHFilesStockInfo = (ucSheetStockHolding_0 ?? throw new UnreachableException("ucSheetStockHolding_0 has no value.")).SelectedSheetStockList;
-                MaterialThicknessId = ucSheetStockHolding_0.GetMaterialThicknessId();
+                SelectedSSHFilesStockInfo = (ucSheetStockHolding ?? throw new UnreachableException("ucSheetStockHolding_0 has no value.")).SelectedSheetStockList;
+                MaterialThicknessId = ucSheetStockHolding.GetMaterialThicknessId();
             }
             else
             {
@@ -242,10 +242,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     return;
                 }
 
-                if (ucSheetStockHolding_0 == null)
+                if (ucSheetStockHolding == null)
                 {
-                    ucSheetStockHolding_0 = new UcSheetStockHolding(canvas);
-                    spContainer.Content = ucSheetStockHolding_0;
+                    ucSheetStockHolding = new UcSheetStockHolding(canvas);
+                    spContainer.Content = ucSheetStockHolding;
                 }
             }
             else
@@ -283,13 +283,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void ThemeChanged(object? sender, EventArgs e)
         {
-            ucSheetStockHolding_0?.RenderPreview();
+            ucSheetStockHolding?.RenderPreview();
         }
 
         public void Dispose()
         {
             Stop();
-            ucSheetStockHolding_0?.Dispose();
+            ucSheetStockHolding?.Dispose();
             wPFExplorerTree1.CancelRequested -= CancelSelection;
             wPFExplorerTree1.OpenPath = null;
             wPFExplorerTree1.SelectedItemChanged -= RefreshFileList;

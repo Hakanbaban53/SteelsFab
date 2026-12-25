@@ -130,11 +130,11 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 foreach (KeyValuePair<SinglePartInfo, int> item in singlePartInfosFromCamShapes)
                 {
                     string id = item.Key.RequirePart().Id;
-                    foreach (IPartInfo item2 in parts)
+                    foreach (IPartInfo partInfo in parts)
                     {
-                        if (item2 is not GroupedPartInfo && item2.RequirePart().Id.Equals(id, StringComparison.Ordinal))
+                        if (partInfo is not GroupedPartInfo && partInfo.RequirePart().Id.Equals(id, StringComparison.Ordinal))
                         {
-                            item2.NestedParts = item.Value;
+                            partInfo.NestedParts = item.Value;
                         }
                     }
                 }

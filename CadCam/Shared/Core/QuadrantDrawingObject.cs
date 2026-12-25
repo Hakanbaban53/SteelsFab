@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class QuadrantDrawingObject
     {
-        private RectangleF rectangleF_0;
+        private RectangleF rectangleF;
 
         private DetectErrorData? detectErrorData;
 
@@ -21,8 +21,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public RectangleF BoundingBox
         {
-            get => rectangleF_0;
-            set => rectangleF_0 = value;
+            get => rectangleF;
+            set => rectangleF = value;
         }
 
         public bool IsCloseShape { get; set; }

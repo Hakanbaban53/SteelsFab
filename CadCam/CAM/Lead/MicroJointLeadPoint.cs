@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        private static bool TryApplyAutomaticLead(LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? warnIntersectionAction)
+        private static bool TryApplyAutomaticLead(LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool isAllowedToValidate, bool bool_1, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? warnIntersectionAction)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
             if (closeShapeTool is null)
@@ -128,10 +128,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             string id = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             List<IDrawObject> list = [.. drawingObjects];
-            CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
-            closeShapeTool2.Id = id;
-            closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list);
+            CloseShapeTool otherCloseShape = (CloseShapeTool)closeShapeTool.Clone();
+            otherCloseShape.Id = id;
+            otherCloseShape.CloseShapeParam.DrawingObjects.Clear();
+            otherCloseShape.CloseShapeParam.DrawingObjects.AddRange(list);
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(list);
             list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
@@ -140,7 +140,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint unitPoint_ = GetStartPoint(idrawObject_);
             UnitPoint endPoint = GetEndPoint(drawObject);
             bool flag;
-            if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint, unitPoint_, endPoint, bool_1, configuration, canUseAlternativeLeadSettings)) && warnIntersectionAction != null)
+            if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShape, leadPoint, unitPoint_, endPoint, bool_1, configuration, canUseAlternativeLeadSettings)) && warnIntersectionAction != null)
             {
                 _ = warnIntersectionAction();
                 if (LeadPartCheckState.bool_3)
@@ -155,11 +155,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool bool_3 = false;
                 if (flag2)
                 {
-                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, idrawObject_, closeShapeTool_0, configuration, camShapes, bool0: true, isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings);
+                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, idrawObject_, closeShape, configuration, camShapes, bool0: true, isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings);
                 }
                 if (flag3)
                 {
-                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, drawObject, closeShapeTool_0, configuration, camShapes, bool0: false, isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings);
+                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, drawObject, closeShape, configuration, camShapes, bool0: false, isAllowedToValidate, ref bool_3, canUseAlternativeLeadSettings);
                 }
             }
             if (flag)
@@ -255,7 +255,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool TryApplyLeadOnSide(LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool allowValidation, bool bool_1, CloseShapeTool? closeShapeTool_0, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? func_0)
+        private static bool TryApplyLeadOnSide(LeadPoint leadPoint, List<CAMShapeTool> camShapes, ref bool allowValidation, bool bool_1, CloseShapeTool? closeShape, Configuration configuration, bool canUseAlternativeLeadSettings, Func<bool>? func_0)
         {
             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint.DrawObjects);
             if (closeShapeTool is null)
@@ -267,10 +267,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             leadPoint.IsOuterLead = !bool_1;
             List<IDrawObject> list = [.. drawingObjects];
-            CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
-            closeShapeTool2.Id = id;
-            closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list);
+            CloseShapeTool otherCloseShape = (CloseShapeTool)closeShapeTool.Clone();
+            otherCloseShape.Id = id;
+            otherCloseShape.CloseShapeParam.DrawingObjects.Clear();
+            otherCloseShape.CloseShapeParam.DrawingObjects.AddRange(list);
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(list);
             list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
@@ -279,7 +279,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint unitPoint_ = GetStartPoint(idrawObject_);
             UnitPoint endPoint = GetEndPoint(drawObject);
             bool flag;
-            if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint, unitPoint_, endPoint, bool_1, configuration, canUseAlternativeLeadSettings)) && func_0 != null)
+            if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShape, leadPoint, unitPoint_, endPoint, bool_1, configuration, canUseAlternativeLeadSettings)) && func_0 != null)
             {
                 _ = func_0();
                 if (LeadPartCheckState.bool_3)
@@ -299,11 +299,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool bool_3 = false;
                 if (flag2)
                 {
-                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, idrawObject_, closeShapeTool_0, configuration, camShapes, bool0: true, allowValidation, ref bool_3, canUseAlternativeLeadSettings);
+                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, idrawObject_, closeShape, configuration, camShapes, bool0: true, allowValidation, ref bool_3, canUseAlternativeLeadSettings);
                 }
                 if (flag3)
                 {
-                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, drawObject, closeShapeTool_0, configuration, camShapes, bool0: false, allowValidation, ref bool_3, canUseAlternativeLeadSettings);
+                    flag = ManualLeadStrategyHelper.UpdateMicroJointCloseShapeLeadInOrLeadOut(leadPoint, drawObject, closeShape, configuration, camShapes, bool0: false, allowValidation, ref bool_3, canUseAlternativeLeadSettings);
                 }
             }
             if (flag)

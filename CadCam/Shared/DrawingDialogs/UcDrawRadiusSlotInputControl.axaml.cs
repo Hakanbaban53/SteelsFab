@@ -9,14 +9,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcDrawRadiusSlotInputControl : UcDrawingInputControlBase
     {
-        private UnitPointProperty? unitPointProperty_0;
+        private UnitPointProperty? unitPointProperty;
 
         public UnitPointProperty CenterPoint
         {
-            get => unitPointProperty_0 ?? throw new UnreachableException("CenterPoint has no value.");
+            get => unitPointProperty ?? throw new UnreachableException("CenterPoint has no value.");
             private set
             {
-                unitPointProperty_0 = value;
+                unitPointProperty = value;
                 OnPropertyChanged(nameof(CenterPoint));
             }
         }
@@ -113,13 +113,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void Method0()
         {
-            if (unitPointProperty_0 == null)
+            if (unitPointProperty == null)
             {
                 CenterPoint = new UnitPointProperty(txtCenterPointX, txtCenterPointY);
             }
             else
             {
-                unitPointProperty_0.ResetStatus();
+                unitPointProperty.ResetStatus();
             }
         }
 

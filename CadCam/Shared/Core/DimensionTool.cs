@@ -164,11 +164,11 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             blockID++;
             System.Drawing.PointF pointF_ = new((float)DimensionParam.DimensionReferencePoint1.XWhole, (float)DimensionParam.DimensionReferencePoint1.YWhole);
-            System.Drawing.PointF pointF_2 = new((float)DimensionParam.DimensionReferencePoint2.XWhole, (float)DimensionParam.DimensionReferencePoint2.YWhole);
-            System.Drawing.PointF pointF_3 = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
-            System.Drawing.PointF pointF_4 = new(0f, 0f);
+            System.Drawing.PointF pointF = new((float)DimensionParam.DimensionReferencePoint2.XWhole, (float)DimensionParam.DimensionReferencePoint2.YWhole);
+            System.Drawing.PointF otherPointF = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
+            System.Drawing.PointF thirdPointF = new(0f, 0f);
             string string_ = "*D" + blockID;
-            DXFLibrary.Dimension dimension = new("Dimensions", string_, pointF_, pointF_2, pointF_3, pointF_4, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
+            DXFLibrary.Dimension dimension = new("Dimensions", string_, pointF_, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
             if (DimensionParam.DimensionType == CommonEnums.DimensionType.Angular)
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)
@@ -224,9 +224,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     unitPoint = curveTool.CurveParam.CenterPoint;
                     num = curveTool.CurveParam.Radius;
                 }
-                UnitPoint unitPoint2 = CircleHelper.PointOnCircleAtAngle(unitPoint, 0.0 - num, lineTool.LineParam.Angle);
+                UnitPoint otherUnitPoint = CircleHelper.PointOnCircleAtAngle(unitPoint, 0.0 - num, lineTool.LineParam.Angle);
                 dimension.CircumferencePoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(lineTool.LineParam.EndPoint.XWhole, lineTool.LineParam.EndPoint.YWhole);
-                dimension.OppositeCircumferencePoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(unitPoint2.XWhole, unitPoint2.YWhole);
+                dimension.OppositeCircumferencePoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(otherUnitPoint.XWhole, otherUnitPoint.YWhole);
                 dimension.SetData(DimensionParam.DimensionType);
             }
             return dimension;
@@ -301,11 +301,11 @@ namespace SteelsFab.CadCam.Shared.Core
                         return alignedDimension;
                     }
                 case CommonEnums.DimensionType.Angular:
-                    if (DimensionParam.Object1 is LineTool lineTool2 && DimensionParam.Object2 is LineTool lineTool3)
+                    if (DimensionParam.Object1 is LineTool line && DimensionParam.Object2 is LineTool otherLine)
                     {
-                        Angular2LineDimension angular2LineDimension = new(new netDxf.Entities.Line(new Vector2(lineTool2.LineParam.StartPoint.XWhole, lineTool2.LineParam.StartPoint.YWhole), new Vector2(lineTool2.LineParam.EndPoint.XWhole, lineTool2.LineParam.EndPoint.YWhole)), new netDxf.Entities.Line(new Vector2(lineTool3.LineParam.StartPoint.XWhole, lineTool3.LineParam.StartPoint.YWhole), new Vector2(lineTool3.LineParam.EndPoint.XWhole, lineTool3.LineParam.EndPoint.YWhole)), 1.0);
+                        Angular2LineDimension angular2LineDimension = new(new netDxf.Entities.Line(new Vector2(line.LineParam.StartPoint.XWhole, line.LineParam.StartPoint.YWhole), new Vector2(line.LineParam.EndPoint.XWhole, line.LineParam.EndPoint.YWhole)), new netDxf.Entities.Line(new Vector2(otherLine.LineParam.StartPoint.XWhole, otherLine.LineParam.StartPoint.YWhole), new Vector2(otherLine.LineParam.EndPoint.XWhole, otherLine.LineParam.EndPoint.YWhole)), 1.0);
                         angular2LineDimension.SetDxfArcDefinitionPoint(new Vector3(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole, 0.0));
-                        angular2LineDimension.SetDxfDefinitionPoint(new Vector3(lineTool3.LineParam.EndPoint.XWhole, lineTool3.LineParam.EndPoint.YWhole, 0.0));
+                        angular2LineDimension.SetDxfDefinitionPoint(new Vector3(otherLine.LineParam.EndPoint.XWhole, otherLine.LineParam.EndPoint.YWhole, 0.0));
                         angular2LineDimension.Block = block;
                         return angular2LineDimension;
                     }
@@ -353,9 +353,9 @@ namespace SteelsFab.CadCam.Shared.Core
                             unitPoint = curveTool.CurveParam.CenterPoint;
                             num = curveTool.CurveParam.Radius;
                         }
-                        UnitPoint unitPoint2 = CircleHelper.PointOnCircleAtAngle(unitPoint, 0.0 - num, lineTool.LineParam.Angle);
+                        UnitPoint otherUnitPoint = CircleHelper.PointOnCircleAtAngle(unitPoint, 0.0 - num, lineTool.LineParam.Angle);
                         DiametricDimension diametricDimension = new();
-                        diametricDimension.SetDxfDefinitionPoint(new Vector3(unitPoint2.XWhole, unitPoint2.YWhole, 0.0));
+                        diametricDimension.SetDxfDefinitionPoint(new Vector3(otherUnitPoint.XWhole, otherUnitPoint.YWhole, 0.0));
                         diametricDimension.SetDxfCircumferencePoint(new Vector3(lineTool.LineParam.EndPoint.XWhole, lineTool.LineParam.EndPoint.YWhole, 0.0));
                         diametricDimension.Block = block;
                         return diametricDimension;

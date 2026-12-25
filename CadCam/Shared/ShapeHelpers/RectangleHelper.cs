@@ -20,31 +20,31 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             IDrawObject drawObject = drawObjects[0];
             UnitPoint unitPoint = drawObject.Minimum();
-            UnitPoint unitPoint2 = drawObject.Maximum();
+            UnitPoint otherUnitPoint = drawObject.Maximum();
             double xWhole = unitPoint.XWhole;
             double yWhole = unitPoint.YWhole;
-            double xWhole2 = unitPoint2.XWhole;
-            double yWhole2 = unitPoint2.YWhole;
+            double xWhole2 = otherUnitPoint.XWhole;
+            double yWhole2 = otherUnitPoint.YWhole;
             for (int i = 1; i < drawObjects.Count; i++)
             {
                 drawObject = drawObjects[i];
-                UnitPoint unitPoint3 = drawObject.Minimum();
-                UnitPoint unitPoint4 = drawObject.Maximum();
-                if (unitPoint3.XWhole < xWhole)
+                UnitPoint thirdUnitPoint = drawObject.Minimum();
+                UnitPoint fourthUnitPoint = drawObject.Maximum();
+                if (thirdUnitPoint.XWhole < xWhole)
                 {
-                    xWhole = unitPoint3.XWhole;
+                    xWhole = thirdUnitPoint.XWhole;
                 }
-                if (unitPoint3.YWhole < yWhole)
+                if (thirdUnitPoint.YWhole < yWhole)
                 {
-                    yWhole = unitPoint3.YWhole;
+                    yWhole = thirdUnitPoint.YWhole;
                 }
-                if (unitPoint4.XWhole > xWhole2)
+                if (fourthUnitPoint.XWhole > xWhole2)
                 {
-                    xWhole2 = unitPoint4.XWhole;
+                    xWhole2 = fourthUnitPoint.XWhole;
                 }
-                if (unitPoint4.YWhole > yWhole2)
+                if (fourthUnitPoint.YWhole > yWhole2)
                 {
-                    yWhole2 = unitPoint4.YWhole;
+                    yWhole2 = fourthUnitPoint.YWhole;
                 }
             }
             return RectangleLight.FromLTRB(xWhole, yWhole, xWhole2, yWhole2);
@@ -269,10 +269,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static List<UnitPoint> GetRectanglePoints(RectangleF rectangleF0)
         {
             UnitPoint item = new(rectangleF0.X, rectangleF0.Y);
-            UnitPoint item2 = new(rectangleF0.X, rectangleF0.Y + rectangleF0.Height);
-            UnitPoint item3 = new(rectangleF0.X + rectangleF0.Width, rectangleF0.Y + rectangleF0.Height);
-            UnitPoint item4 = new(rectangleF0.X + rectangleF0.Width, rectangleF0.Y);
-            List<UnitPoint> list = [item, item2, item3, item4];
+            UnitPoint unitPoint = new(rectangleF0.X, rectangleF0.Y + rectangleF0.Height);
+            UnitPoint otherUnitPoint = new(rectangleF0.X + rectangleF0.Width, rectangleF0.Y + rectangleF0.Height);
+            UnitPoint thirdUnitPoint = new(rectangleF0.X + rectangleF0.Width, rectangleF0.Y);
+            List<UnitPoint> list = [item, unitPoint, otherUnitPoint, thirdUnitPoint];
             return list;
         }
 

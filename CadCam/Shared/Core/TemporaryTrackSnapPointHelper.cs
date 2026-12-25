@@ -408,16 +408,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 for (int j = 0; j < drawObjects.Count; j++)
                 {
-                    IDrawObject drawObject2 = drawObjects[j];
-                    if (drawObject2 != null && Smethod18(drawObject2) && !HasArcExtensionTracking(drawObject2, cadCanvas.TemporaryTrackPointData))
+                    IDrawObject otherDrawObject = drawObjects[j];
+                    if (otherDrawObject != null && Smethod18(otherDrawObject) && !HasArcExtensionTracking(otherDrawObject, cadCanvas.TemporaryTrackPointData))
                     {
-                        if (ShapeHelper.IsStartPoint(drawObject2, snapPoint.SnapPoint))
+                        if (ShapeHelper.IsStartPoint(otherDrawObject, snapPoint.SnapPoint))
                         {
-                            list2.Add(Tuple.Create(drawObject2, item2: true));
+                            list2.Add(Tuple.Create(otherDrawObject, item2: true));
                         }
-                        else if (ShapeHelper.IsEndPoint(drawObject2, snapPoint.SnapPoint))
+                        else if (ShapeHelper.IsEndPoint(otherDrawObject, snapPoint.SnapPoint))
                         {
-                            list2.Add(Tuple.Create(drawObject2, item2: false));
+                            list2.Add(Tuple.Create(otherDrawObject, item2: false));
                         }
                     }
                 }
@@ -449,8 +449,8 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                         }
                     };
-                    TemporaryTrackPointData item3 = temporaryTrackPointData;
-                    cadCanvas.TemporaryTrackPointData.Add(item3);
+                    TemporaryTrackPointData otherTemporaryTrackPointData = temporaryTrackPointData;
+                    cadCanvas.TemporaryTrackPointData.Add(otherTemporaryTrackPointData);
                     cadCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
                         cadCanvas.DataModel.AddObject(cadCanvas.DataModel.SnapPointLayer, trackObject);

@@ -7,35 +7,35 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     internal static class DouglasPeucker
     {
-        public static IReadOnlyList<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> list0, float float0)
+        public static IReadOnlyList<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> drawObjects, float float0)
         {
             List<UnitPoint> list = [];
-            List<IDrawObject> list2 = [];
-            List<IDrawObject> list3 = [];
-            ArgumentNullException.ThrowIfNull(list0);
-            foreach (IDrawObject item in list0)
+            List<IDrawObject> otherDrawObjects = [];
+            List<IDrawObject> thirdDrawObjects = [];
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            foreach (IDrawObject item in drawObjects)
             {
                 if (item is not LineTool and not PolyLineTool)
                 {
                     if (list.Count > 0)
                     {
-                        list2.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
+                        otherDrawObjects.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
                         list.Clear();
                     }
-                    list2.Add(item);
+                    otherDrawObjects.Add(item);
                 }
                 else
                 {
                     list.AddRange([.. item.GetPolylinePoints(isAllPoints: true)]);
-                    list3.Add(item);
+                    thirdDrawObjects.Add(item);
                 }
             }
             if (list.Count > 0)
             {
-                list2.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
+                otherDrawObjects.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
                 list.Clear();
             }
-            return list2;
+            return otherDrawObjects;
         }
 
         [return: NotNullIfNotNull(nameof(unitPoints))]
