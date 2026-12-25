@@ -2708,7 +2708,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 flag = false;
                 CommonEnums.EArc3PDirection eArc3PDirection_ = (!IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                list_0 = ShapeHelper.ArrangeShapesInContinuousOrderExtended(list_0, eArc3PDirection_, bool0: true);
+                list_0 = ShapeHelper.ArrangeShapesInContinuousOrderExtended(list_0, eArc3PDirection_);
                 ShapeHelper.ConvertCurveToArc(list_0, bool0: true);
             }
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
