@@ -1,0 +1,2 @@
+# Signed test data: the bytes are checksummed, Git must not change the line endings
+Tests/Fixtures/Updates/** -text

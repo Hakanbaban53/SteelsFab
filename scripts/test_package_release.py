@@ -115,6 +115,24 @@ class PackageReleaseTests(unittest.TestCase):
             self.assertIn("-arch", command)
             self.assertIn("arm64", command)
 
+    def test_default_packages_need_no_target(self):
+        for platform, package_format, builder in (("linux", "deb", "make_deb"), ("macos", "pkg", "make_macos_pkg")):
+            with self.subTest(package_format), tempfile.TemporaryDirectory() as root:
+                publish = Path(root) / "publish"
+                output = Path(root) / "output"
+                (publish / "Simulator").mkdir(parents=True)
+                (publish / "SteelsFab").write_bytes(b"desktop")
+                (publish / "Simulator" / "SteelsFabSimulator").write_bytes(b"simulator")
+                artifact = output / f"SteelsFab-1.2.3-{platform}-x64.{package_format}"
+
+                def build(*_):
+                    artifact.write_bytes(b"package")
+                    return artifact
+
+                with patch(f"package_release.{builder}", side_effect=build):
+                    _, manifest = package(publish, output, "1.2.3", platform, "x64", package_format=package_format)
+                self.assertEqual(json.loads(manifest.read_text(encoding="utf-8"))["target"], f"{platform}-x64")
+
     @unittest.skipUnless(shutil.which("dpkg-deb"), "dpkg-deb is available on the Linux release runner")
     def test_linux_release_is_a_deb_package(self):
         with tempfile.TemporaryDirectory() as root:

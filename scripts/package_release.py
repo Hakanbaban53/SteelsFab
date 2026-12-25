@@ -297,9 +297,11 @@ def package(
 ) -> tuple[Path, Path]:
     validate_version(version)
     validate_target(platform, arch)
-    if target is None and package_format in {"rpm", "pacman", "msi"}:
-        target = f"{platform}-{arch}-{package_format}"
-    if target is not None and target not in UPDATE_TARGETS:
+    if target is None:
+        # rpm, pacman and MSI are a second kind of package on their system; the others are its default.
+        suffix = f"-{package_format}" if package_format in {"rpm", "pacman", "msi"} else ""
+        target = f"{platform}-{arch}{suffix}"
+    if target not in UPDATE_TARGETS:
         raise ValueError(f"unsupported update target: {target}")
     publish_dir = publish_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)

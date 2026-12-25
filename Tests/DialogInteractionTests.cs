@@ -277,7 +277,7 @@ namespace SteelsFab.Tests
                     Assert.Equal("REF", dimensions[2].UserText);
 
                     string invalid = Path.Combine(directory.FullName, "scaled-label.dxf");
-                    string original = File.ReadAllText(source);
+                    string original = File.ReadAllText(source).ReplaceLineEndings("\n");
                     string mismatched = original.Replace("8.0000\n", "16.0000\n", StringComparison.Ordinal);
                     Assert.NotEqual(original, mismatched);
                     File.WriteAllText(invalid, mismatched);

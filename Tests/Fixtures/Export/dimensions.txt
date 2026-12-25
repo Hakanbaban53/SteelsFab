@@ -1,39 +1,39 @@
-horizontal points: 100 | PolyLine 0.000,0.000 0.000,80.000 34.691,80.000; PolyLine 100.000,40.000 100.000,80.000 65.309,80.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal points clone: 100 | PolyLine 0.000,0.000 0.000,80.000 34.691,80.000; PolyLine 100.000,40.000 100.000,80.000 65.309,80.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal points updated: 100 | PolyLine 0.000,0.000 0.000,120.000 34.691,120.000; PolyLine 100.000,40.000 100.000,120.000 65.309,120.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal points moved: 100 | PolyLine 0.000,0.000 0.000,120.000 34.691,120.000; PolyLine 100.000,40.000 100.000,120.000 65.309,120.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal line: 100 | PolyLine 0.000,0.000 0.000,80.000 34.691,80.000; PolyLine 100.000,40.000 100.000,80.000 65.309,80.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal line clone: 100 | PolyLine 0.000,0.000 0.000,80.000 34.691,80.000; PolyLine 100.000,40.000 100.000,80.000 65.309,80.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal line updated: 100 | PolyLine 0.000,0.000 0.000,120.000 34.691,120.000; PolyLine 100.000,40.000 100.000,120.000 65.309,120.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal line moved: 100 | PolyLine 5.000,7.000 5.000,127.000 39.691,127.000; PolyLine 105.000,47.000 105.000,127.000 70.309,127.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal two owners: 100 | PolyLine 0.000,0.000 0.000,80.000 34.691,80.000; PolyLine 100.000,40.000 100.000,80.000 65.309,80.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal two owners clone: 100 | PolyLine 0.000,0.000 0.000,80.000 34.691,80.000; PolyLine 100.000,40.000 100.000,80.000 65.309,80.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal two owners updated: 100 | PolyLine 0.000,0.000 0.000,120.000 34.691,120.000; PolyLine 100.000,40.000 100.000,120.000 65.309,120.000; CloseShapeTool; CloseShapeTool; TextTool
-horizontal two owners moved: 100 | PolyLine 5.000,7.000 5.000,127.000 39.691,127.000; PolyLine 105.000,47.000 105.000,127.000 70.309,127.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal points: 100 | PolyLine 0.000,0.000 0.000,80.000; PolyLine 100.000,40.000 100.000,80.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal points clone: 100 | PolyLine 0.000,0.000 0.000,80.000; PolyLine 100.000,40.000 100.000,80.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal points updated: 100 | PolyLine 0.000,0.000 0.000,120.000; PolyLine 100.000,40.000 100.000,120.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal points moved: 100 | PolyLine 0.000,0.000 0.000,120.000; PolyLine 100.000,40.000 100.000,120.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal line: 100 | PolyLine 0.000,0.000 0.000,80.000; PolyLine 100.000,40.000 100.000,80.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal line clone: 100 | PolyLine 0.000,0.000 0.000,80.000; PolyLine 100.000,40.000 100.000,80.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal line updated: 100 | PolyLine 0.000,0.000 0.000,120.000; PolyLine 100.000,40.000 100.000,120.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal line moved: 100 | PolyLine 5.000,7.000 5.000,127.000; PolyLine 105.000,47.000 105.000,127.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal two owners: 100 | PolyLine 0.000,0.000 0.000,80.000; PolyLine 100.000,40.000 100.000,80.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal two owners clone: 100 | PolyLine 0.000,0.000 0.000,80.000; PolyLine 100.000,40.000 100.000,80.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal two owners updated: 100 | PolyLine 0.000,0.000 0.000,120.000; PolyLine 100.000,40.000 100.000,120.000; CloseShapeTool; CloseShapeTool; TextTool
+horizontal two owners moved: 100 | PolyLine 5.000,7.000 5.000,127.000; PolyLine 105.000,47.000 105.000,127.000; CloseShapeTool; CloseShapeTool; TextTool
 horizontal empty:  | 
 horizontal empty clone:  | 
 horizontal empty updated:  | 
 horizontal empty moved:  | 
-vertical points: 40 | PolyLine 0.000,0.000 60.000,0.000 60.000,12.333; PolyLine 100.000,40.000 60.000,40.000 60.000,27.667; CloseShapeTool; CloseShapeTool; TextTool
-vertical points clone: 40 | PolyLine 0.000,0.000 60.000,0.000 60.000,12.333; PolyLine 100.000,40.000 60.000,40.000 60.000,27.667; CloseShapeTool; CloseShapeTool; TextTool
-vertical points updated: 40 | PolyLine 0.000,0.000 10.000,0.000 10.000,12.333; PolyLine 100.000,40.000 10.000,40.000 10.000,27.667; CloseShapeTool; CloseShapeTool; TextTool
-vertical points moved: 40 | PolyLine 0.000,0.000 10.000,0.000 10.000,12.333; PolyLine 100.000,40.000 10.000,40.000 10.000,27.667; CloseShapeTool; CloseShapeTool; TextTool
-vertical line: 40 | PolyLine 0.000,0.000 60.000,0.000 60.000,12.333; PolyLine 100.000,40.000 60.000,40.000 60.000,27.667; CloseShapeTool; CloseShapeTool; TextTool
-vertical line clone: 40 | PolyLine 0.000,0.000 60.000,0.000 60.000,12.333; PolyLine 100.000,40.000 60.000,40.000 60.000,27.667; CloseShapeTool; CloseShapeTool; TextTool
-vertical line updated: 40 | PolyLine 0.000,0.000 10.000,0.000 10.000,12.333; PolyLine 100.000,40.000 10.000,40.000 10.000,27.667; CloseShapeTool; CloseShapeTool; TextTool
-vertical line moved: 40 | PolyLine 5.000,7.000 15.000,7.000 15.000,19.333; PolyLine 105.000,47.000 15.000,47.000 15.000,34.667; CloseShapeTool; CloseShapeTool; TextTool
+vertical points: 40 | PolyLine 0.000,0.000 60.000,0.000; PolyLine 100.000,40.000 60.000,40.000; CloseShapeTool; CloseShapeTool; TextTool
+vertical points clone: 40 | PolyLine 0.000,0.000 60.000,0.000; PolyLine 100.000,40.000 60.000,40.000; CloseShapeTool; CloseShapeTool; TextTool
+vertical points updated: 40 | PolyLine 0.000,0.000 10.000,0.000; PolyLine 100.000,40.000 10.000,40.000; CloseShapeTool; CloseShapeTool; TextTool
+vertical points moved: 40 | PolyLine 0.000,0.000 10.000,0.000; PolyLine 100.000,40.000 10.000,40.000; CloseShapeTool; CloseShapeTool; TextTool
+vertical line: 40 | PolyLine 0.000,0.000 60.000,0.000; PolyLine 100.000,40.000 60.000,40.000; CloseShapeTool; CloseShapeTool; TextTool
+vertical line clone: 40 | PolyLine 0.000,0.000 60.000,0.000; PolyLine 100.000,40.000 60.000,40.000; CloseShapeTool; CloseShapeTool; TextTool
+vertical line updated: 40 | PolyLine 0.000,0.000 10.000,0.000; PolyLine 100.000,40.000 10.000,40.000; CloseShapeTool; CloseShapeTool; TextTool
+vertical line moved: 40 | PolyLine 5.000,7.000 15.000,7.000; PolyLine 105.000,47.000 15.000,47.000; CloseShapeTool; CloseShapeTool; TextTool
 vertical empty:  | 
 vertical empty clone:  | 
 vertical empty updated:  | 
 vertical empty moved:  | 
-align points: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276 -4.796,54.082; PolyLine 100.000,40.000 80.690,88.276 66.175,82.470; CloseShapeTool; CloseShapeTool; TextTool
-align points clone: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276 -4.796,54.082; PolyLine 100.000,40.000 80.690,88.276 66.175,82.470; CloseShapeTool; CloseShapeTool; TextTool
-align points updated: 107.7033 | PolyLine 0.000,0.000 -40.000,100.000 -25.485,105.806; PolyLine 100.000,40.000 60.000,140.000 45.485,134.194; CloseShapeTool; CloseShapeTool; TextTool
-align points moved: 107.7033 | PolyLine 0.000,0.000 -40.000,100.000 -25.485,105.806; PolyLine 100.000,40.000 60.000,140.000 45.485,134.194; CloseShapeTool; CloseShapeTool; TextTool
-align line: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276 -4.796,54.082; PolyLine 100.000,40.000 80.690,88.276 66.175,82.470; CloseShapeTool; CloseShapeTool; TextTool
-align line clone: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276 -4.796,54.082; PolyLine 100.000,40.000 80.690,88.276 66.175,82.470; CloseShapeTool; CloseShapeTool; TextTool
-align line updated: 107.7033 | PolyLine 0.000,0.000 -40.000,100.000 -25.485,105.806; PolyLine 100.000,40.000 60.000,140.000 45.485,134.194; CloseShapeTool; CloseShapeTool; TextTool
-align line moved: 107.7033 | PolyLine 5.000,7.000 -35.000,107.000 -20.485,112.806; PolyLine 105.000,47.000 65.000,147.000 50.485,141.194; CloseShapeTool; CloseShapeTool; TextTool
+align points: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276; PolyLine 100.000,40.000 80.690,88.276; CloseShapeTool; CloseShapeTool; TextTool
+align points clone: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276; PolyLine 100.000,40.000 80.690,88.276; CloseShapeTool; CloseShapeTool; TextTool
+align points updated: 107.7033 | PolyLine 0.000,0.000 -40.000,100.000; PolyLine 100.000,40.000 60.000,140.000; CloseShapeTool; CloseShapeTool; TextTool
+align points moved: 107.7033 | PolyLine 0.000,0.000 -40.000,100.000; PolyLine 100.000,40.000 60.000,140.000; CloseShapeTool; CloseShapeTool; TextTool
+align line: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276; PolyLine 100.000,40.000 80.690,88.276; CloseShapeTool; CloseShapeTool; TextTool
+align line clone: 107.7033 | PolyLine 0.000,0.000 -19.310,48.276; PolyLine 100.000,40.000 80.690,88.276; CloseShapeTool; CloseShapeTool; TextTool
+align line updated: 107.7033 | PolyLine 0.000,0.000 -40.000,100.000; PolyLine 100.000,40.000 60.000,140.000; CloseShapeTool; CloseShapeTool; TextTool
+align line moved: 107.7033 | PolyLine 5.000,7.000 -35.000,107.000; PolyLine 105.000,47.000 65.000,147.000; CloseShapeTool; CloseShapeTool; TextTool
 align empty:  | 
 align empty clone:  | 
 align empty updated:  | 
@@ -46,11 +46,11 @@ angular parallel:  |
 angular parallel clone:  | 
 angular parallel updated:  | 
 angular parallel moved:  | 
-radius circle: R 20 | PolyLine 65.000,80.000 60.000,80.000 40.290,47.150; CloseShapeTool; TextTool
-radius circle clone: R 20 | PolyLine 65.000,80.000 60.000,80.000 40.290,47.150; CloseShapeTool; TextTool
-radius circle updated: R 20 | PolyLine 5.000,120.000 10.000,120.000 25.661,49.524; CloseShapeTool; TextTool
-radius circle moved: R 20 | PolyLine 10.000,127.000 15.000,127.000 30.661,56.524; CloseShapeTool; TextTool
-diameter circle: Ø 40 | PolyLine 65.000,80.000 60.000,80.000 40.290,47.150; CloseShapeTool; TextTool
-diameter circle clone: Ø 40 | PolyLine 65.000,80.000 60.000,80.000 40.290,47.150; CloseShapeTool; TextTool
-diameter circle updated: Ø 40 | PolyLine 5.000,120.000 10.000,120.000 25.661,49.524; CloseShapeTool; TextTool
-diameter circle moved: Ø 40 | PolyLine 10.000,127.000 15.000,127.000 30.661,56.524; CloseShapeTool; TextTool
+radius circle: R 20 | PolyLine 65.000,80.000 60.000,80.000; CloseShapeTool; TextTool
+radius circle clone: R 20 | PolyLine 65.000,80.000 60.000,80.000; CloseShapeTool; TextTool
+radius circle updated: R 20 | PolyLine 5.000,120.000 10.000,120.000; CloseShapeTool; TextTool
+radius circle moved: R 20 | PolyLine 10.000,127.000 15.000,127.000; CloseShapeTool; TextTool
+diameter circle: Ø 40 | PolyLine 65.000,80.000 60.000,80.000; CloseShapeTool; TextTool
+diameter circle clone: Ø 40 | PolyLine 65.000,80.000 60.000,80.000; CloseShapeTool; TextTool
+diameter circle updated: Ø 40 | PolyLine 5.000,120.000 10.000,120.000; CloseShapeTool; TextTool
+diameter circle moved: Ø 40 | PolyLine 10.000,127.000 15.000,127.000; CloseShapeTool; TextTool

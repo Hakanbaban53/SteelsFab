@@ -61,7 +61,8 @@ namespace SteelsFab.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
-        // Sizes depend on the local text settings, so only the kinds of shapes and line ends are recorded.
+        // Sizes depend on the fonts of the system, so only the kinds of shapes and line ends are recorded. The last
+        // point of a polyline is where it stops short of the text, so it follows the width of the text: not recorded.
         private static string Describe(string name, CompositeDimensionParameter dimension)
         {
             IEnumerable<IDrawObject> objects = dimension.DimensionObjects ?? Enumerable.Empty<IDrawObject>();
@@ -69,7 +70,7 @@ namespace SteelsFab.Tests
                 shape is LineTool line
                     ? FormattableString.Invariant($"Line {Point(line.LineParam.StartPoint)} {Point(line.LineParam.EndPoint)}")
                     : shape is PolyLineTool polyLine
-                        ? "PolyLine " + string.Join(' ', polyLine.PolyLineParam.Points.Select(Point))
+                        ? "PolyLine " + string.Join(' ', polyLine.PolyLineParam.Points.SkipLast(1).Select(Point))
                         : shape.GetType().Name));
         }
 

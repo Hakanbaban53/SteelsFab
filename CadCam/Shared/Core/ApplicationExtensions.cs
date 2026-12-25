@@ -130,10 +130,10 @@ namespace SteelsFab.CadCam.Shared.Core
             ApplicationPaths.DeleteUnusedInstanceDirectories(retained);
         }
 
-        public static List<string> ToList(this StringBuilder stringBuilder0)
+        public static List<string> ToList(this StringBuilder builder)
         {
-            ArgumentNullException.ThrowIfNull(stringBuilder0);
-            return [.. stringBuilder0.ToString().Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries)];
+            ArgumentNullException.ThrowIfNull(builder);
+            return [.. builder.ToString().Split(["\r\n", "\n"], StringSplitOptions.RemoveEmptyEntries)];
         }
     }
 }
