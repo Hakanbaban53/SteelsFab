@@ -67,25 +67,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     warnOnExistingLead = false;
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    if (ApplyBevelAtPoint(mousePoint))
-                    {
-                        warnOnExistingLead = false;
-                        _ = ApplyToInnerContours(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelCuttingType_0);
-                        List<CAMShapeTool> otherShapes = [.. from shape in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
-                                                     where shape.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID
-                                                     select shape];
-                        ApplyToOtherParts(otherShapes, ReferenceCamShapeDetail.CAMShapeTool_0, samePositionOnly: true);
-                    }
-                    break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
                     if (ApplyBevelAtPoint(mousePoint))
                     {
                         warnOnExistingLead = false;
-                        _ = ApplyToInnerContours(ReferenceCamShapeDetail.CAMShapeTool_0, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelCuttingType_0);
-                        List<CAMShapeTool> otherShapes = [.. from shape in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
-                                                    where shape.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID
-                                                    select shape];
-                        ApplyToOtherParts(otherShapes, ReferenceCamShapeDetail.CAMShapeTool_0, samePositionOnly: false);
+                        CAMShapeTool referenceShape = ReferenceCamShapeDetail.CAMShapeTool_0;
+                        ApplyToInnerContours(referenceShape, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelCuttingType_0);
+                        List<CAMShapeTool> otherShapes = [.. CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().Where(shape => shape.UniqueID != referenceShape.UniqueID)];
+                        ApplyToOtherParts(otherShapes, referenceShape, samePositionOnly: ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
@@ -278,18 +267,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static BevelLeadPoint? FindLeadForEdge(BevelCloseShapeLeadPoint lead, IDrawObject edge)
         {
-            if (lead != null && !lead.BevelLeadPoints.IsNullOrEmpty())
-            {
-                foreach (BevelLeadPoint bevelLead in lead.BevelLeadPoints.ToList())
-                {
-                    if (bevelLead.DrawObjects != null && bevelLead.DrawObjects.Any(drawObject => drawObject.Id == edge.Id || drawObject.FamilyId == edge.FamilyId))
-                    {
-                        return bevelLead;
-                    }
-                }
-                return null;
-            }
-            return null;
+            return lead.BevelLeadPoints?.FirstOrDefault(bevelLead => bevelLead.DrawObjects != null && bevelLead.DrawObjects.Any(drawObject => drawObject.Id == edge.Id || drawObject.FamilyId == edge.FamilyId));
         }
 
         private static NewLeadPointInput CreateLeadInput(CamCanvas camCanvas, CAMShapeTool camShape)
@@ -360,53 +338,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE"), CurrentCanvas.GetUIMessage("ONLY_EDGE_BEVEL"), MessageBoxIcon.Information);
         }
 
-        private static List<BevelLeadPoint> FindConnectedLeads(BevelLeadPoint picked, List<BevelLeadPoint>? bevelLeadPoints)
+        // The picked lead and every lead whose edges touch its edges, in their original order.
+        private static List<BevelLeadPoint> FindConnectedLeads(BevelLeadPoint picked, List<BevelLeadPoint> leads)
         {
-            List<BevelLeadPoint> result = [];
-            if (picked != null && bevelLeadPoints != null)
-            {
-                Dictionary<int, BevelLeadPoint> byIndex = new()
-                {
-                    { bevelLeadPoints.IndexOf(picked), picked }
-                };
-                IDrawObject pickedFirst = picked.DrawObjects.First();
-                IDrawObject pickedLast = picked.DrawObjects.Last();
-                for (int i = 0; i < bevelLeadPoints.Count; i++)
-                {
-                    BevelLeadPoint other = bevelLeadPoints[i];
-                    if (picked != other)
-                    {
-                        IDrawObject otherFirst = other.DrawObjects.First();
-                        IDrawObject otherLast = other.DrawObjects.Last();
-                        bool connected;
-                        if (!(connected = ShapeHelper.IsObjectsConnected(pickedFirst, otherFirst, CommonConstants.MeetTolerance)))
-                        {
-                            connected = ShapeHelper.IsObjectsConnected(pickedFirst, otherLast, CommonConstants.MeetTolerance);
-                        }
-                        if (!connected)
-                        {
-                            connected = ShapeHelper.IsObjectsConnected(pickedLast, otherFirst, CommonConstants.MeetTolerance);
-                        }
-                        if (!connected)
-                        {
-                            connected = ShapeHelper.IsObjectsConnected(pickedLast, otherLast, CommonConstants.MeetTolerance);
-                        }
-                        if (connected)
-                        {
-                            byIndex.Add(i, other);
-                        }
-                    }
-                }
-                byIndex = byIndex.OrderBy(pair => pair.Key).ToDictionary(pair => pair.Key, pair => pair.Value);
-                {
-                    foreach (KeyValuePair<int, BevelLeadPoint> item in byIndex)
-                    {
-                        result.Add(item.Value);
-                    }
-                    return result;
-                }
-            }
-            return result;
+            IDrawObject pickedFirst = picked.DrawObjects.First();
+            IDrawObject pickedLast = picked.DrawObjects.Last();
+            return [.. leads.Where(other => other == picked ||
+                ShapeHelper.IsObjectsConnected(pickedFirst, other.DrawObjects.First(), CommonConstants.MeetTolerance) ||
+                ShapeHelper.IsObjectsConnected(pickedFirst, other.DrawObjects.Last(), CommonConstants.MeetTolerance) ||
+                ShapeHelper.IsObjectsConnected(pickedLast, other.DrawObjects.First(), CommonConstants.MeetTolerance) ||
+                ShapeHelper.IsObjectsConnected(pickedLast, other.DrawObjects.Last(), CommonConstants.MeetTolerance))];
         }
 
         private void ApplyToOtherParts(List<CAMShapeTool> camShapes, CAMShapeTool referenceShape, bool samePositionOnly)
@@ -423,7 +364,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CloseShapeTool? referenceContour = ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool;
                     if (!(referenceContour ?? throw new UnreachableException("referenceContour has no value.")).IsOuterShape)
                     {
-                        _ = ApplyToInnerContours(part, referenceContour, ReferenceCamShapeDetail.BevelCuttingType_0);
+                        ApplyToInnerContours(part, referenceContour, ReferenceCamShapeDetail.BevelCuttingType_0);
                         continue;
                     }
                     CloseShapeTool? contour = null;
@@ -460,7 +401,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private bool ApplyToInnerContours(CAMShapeTool camShape, CloseShapeTool closeShape, BevelCuttingType bevelType)
+        private void ApplyToInnerContours(CAMShapeTool camShape, CloseShapeTool closeShape, BevelCuttingType bevelType)
         {
             if (!closeShape.IsOuterShape)
             {
@@ -472,7 +413,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 ShapeHelper.ResetRotationAngles(others);
             }
-            return true;
         }
 
         private bool IsBevelEdgeHit(UnitPoint point)
