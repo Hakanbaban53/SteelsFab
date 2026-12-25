@@ -1254,7 +1254,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 default:
                     break;
             }
-            list = SortPointsByLocation(leadLocationStrategy_0, list);
+            list = SortByCoordinates(leadLocationStrategy_0, list, 0);
             return list.FirstOrDefault();
         }
 
@@ -1354,7 +1354,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (list != null && list.Count != 0)
                 {
                     list = [.. list.Distinct()];
-                    list = SortPointsByLocationPrecisely(leadLocationStrategy_0, list);
+                    list = SortByCoordinates(leadLocationStrategy_0, list, 6);
                     List<IDrawObject> list3 = [];
                     for (int num2 = 0; num2 < list.Count; num2++)
                     {
@@ -1557,26 +1557,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
             }
             return CommonEnums.LeadLocationStrategy.BottomRight;
-        }
-
-        private static List<UnitPoint> SortPointsByLocation(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
-        {
-            if (list_0.Count != 0)
-            {
-                list_0 = SortByCoordinates(leadLocationStrategy_0, list_0, 0);
-                return list_0;
-            }
-            return list_0;
-        }
-
-        private static List<UnitPoint> SortPointsByLocationPrecisely(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
-        {
-            if (list_0.Count != 0)
-            {
-                list_0 = SortByCoordinates(leadLocationStrategy_0, list_0, 6);
-                return list_0;
-            }
-            return list_0;
         }
 
         private static List<UnitPoint> SortByCoordinates(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0, int int_0)
