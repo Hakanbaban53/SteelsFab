@@ -214,22 +214,13 @@ namespace SteelsFab.CadCam.Shared.Core
                     for (int num = 0; num < list.Count; num++)
                     {
                         CAMShapeTool cAMShapeTool2 = list[num];
-                        int num2 = 0;
-                        while (num2 < cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.Count)
+                        int num2 = cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.FindIndex(hole => hole.IsPointInside(cAMShapeTool.CenterOfGravityPoint));
+                        if (num2 >= 0)
                         {
-                            CloseShapeTool closeShapeTool = cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects[num2];
-                            if (!closeShapeTool.IsPointInside(cAMShapeTool.CenterOfGravityPoint))
-                            {
-                                num2++;
-                                continue;
-                            }
-                            goto IL_01e8;
+                            cAMShapeTool.ShapeIndex = num;
+                            cAMShapeTool.HoleIndex = num2;
+                            break;
                         }
-                        continue;
-                    IL_01e8:
-                        cAMShapeTool.ShapeIndex = num;
-                        cAMShapeTool.HoleIndex = num2;
-                        break;
                     }
                     cAMShapeTool.UpdateMeasurementsAndLocation();
                 }

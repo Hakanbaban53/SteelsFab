@@ -221,7 +221,8 @@ namespace SteelsFab.CadCam.Shared.Core
                         return DescribeTextContours(text);
                     }
 
-                    goto default;
+                    contour = DescribePoints(item.ShapeParam.Points);
+                    break;
                 case CommonEnums.EShape.MText:
                     List<IDrawObject>? mtext = ((MTextTool)item).MTextParam?.lstShapePolyLines;
                     if (mtext is { Count: > 0 })
@@ -229,7 +230,8 @@ namespace SteelsFab.CadCam.Shared.Core
                         return DescribeTextContours(mtext);
                     }
 
-                    goto default;
+                    contour = DescribePoints(item.ShapeParam.Points);
+                    break;
                 case CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CuttingTool or CommonEnums.EShape.BezierCurve or
                     CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or CommonEnums.EShape.Dimension or
                     CommonEnums.EShape.RectangleUsingHeightWidth or CommonEnums.EShape.RectangleUsingStartPointEndPoint or

@@ -232,29 +232,31 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 num2++;
                             }
                         }
-                        if (num2 >= list2.Count)
+                        if (num2 < list2.Count)
                         {
-                            goto IL_0405;
+                            continue;
                         }
-                        continue;
                     }
-                    if (hashSet_0.Count > 0)
+                    else
                     {
-                        int num3 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FindIndex(idrawObject_0 => idrawObject_0.Id.Equals(hashSet_0.First(), StringComparison.Ordinal));
-                        if (num3 > -1)
+                        if (hashSet_0.Count > 0)
                         {
-                            list2.Add(closeShapeTool_0.CloseShapeParam.DrawingObjects[num3].Id);
+                            int num3 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FindIndex(idrawObject_0 => idrawObject_0.Id.Equals(hashSet_0.First(), StringComparison.Ordinal));
+                            if (num3 > -1)
+                            {
+                                list2.Add(closeShapeTool_0.CloseShapeParam.DrawingObjects[num3].Id);
+                            }
                         }
+                        shapesMatrix.ShapesMatrixEntries.Last().AddCommonDrawObjId(lineTool.Id);
                     }
-                    shapesMatrix.ShapesMatrixEntries.Last().AddCommonDrawObjId(lineTool.Id);
-                    goto IL_0405;
-                IL_0405:
-                    MirroredCommonCut mirroredCommonCut = new();
-                    mirroredCommonCut.ModifiedShape = (CAMShapeTool)camshapeTool_2.Clone();
-                    mirroredCommonCut.OriginalShape = (CAMShapeTool)camshapeTool1.Clone();
-                    mirroredCommonCut.RefLine = lineTool2;
-                    mirroredCommonCut.Parent = normalCommonCut2;
-                    MirroredCommonCut commonCutType_ = mirroredCommonCut;
+
+                    MirroredCommonCut commonCutType_ = new()
+                    {
+                        ModifiedShape = (CAMShapeTool)camshapeTool_2.Clone(),
+                        OriginalShape = (CAMShapeTool)camshapeTool1.Clone(),
+                        RefLine = lineTool2,
+                        Parent = normalCommonCut2
+                    };
                     shapesMatrix.AddShapesMatrixEntry(closeShapeTool_0.CenterOfGravityPoint, list2, closeShapeTool_0, camshapeTool_2, commonCutType_, [.. hashSet_0]);
                     Smethod12(shapesMatrix);
                     if (shapesMatrix.OuterCloseshape != null)

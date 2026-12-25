@@ -475,496 +475,106 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public static List<CloseShapeTool> SetCloseShapesAsStrategy2(CommonEnums.AxisDirection axisDirection0, CommonEnums.AxisDirection axisDirection1, IEnumerable<CloseShapeTool> ienumerable0)
         {
-            if (!ienumerable0.Any())
+            bool fromLeft = axisDirection0 == CommonEnums.AxisDirection.Positive;
+            bool topFirst = axisDirection1 == CommonEnums.AxisDirection.Positive;
+            Func<CloseShapeTool, double> column = fromLeft ? shape => shape.BoundingBox.Left.Round() : shape => -shape.BoundingBox.Right.Round();
+            static double ascending(CloseShapeTool shape)
             {
-                return [.. ienumerable0];
+                return shape.BoundingBox.Top.Round();
             }
-            List<CloseShapeTool> list2;
-            if (axisDirection0 == CommonEnums.AxisDirection.Positive)
+            static double descending(CloseShapeTool shape)
             {
-                if (axisDirection1 == CommonEnums.AxisDirection.Positive)
-                {
-                    List<CloseShapeTool> list = [];
-                    list2 = [.. ienumerable0];
-                    while (true)
-                    {
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                                 select closeShapeTool_0];
-                        if (list.Count == 0)
-                        {
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CloseShapeTool closeShapeTool = list2[0];
-                                    if (!(closeShapeTool.BoundingBox.Y < list[^1].BoundingBox.Y))
-                                    {
-                                        list.Add(closeShapeTool);
-                                        _ = list2.Remove(closeShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00e9;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00e9;
-                                }
-                            }
-                            return list;
-                        IL_00e9:
-                            list2 = [.. from closeShapeTool_0 in list2
-                                     orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                                     select closeShapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CloseShapeTool closeShapeTool2 = list2[0];
-                                if (closeShapeTool2.BoundingBox.Bottom > list[^1].BoundingBox.Bottom)
-                                {
-                                    goto end_IL_01a8;
-                                }
-                                list.Add(closeShapeTool2);
-                                _ = list2.Remove(closeShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01a8:
-                            break;
-                        }
-                    }
-                }
-                List<CloseShapeTool> list3 = [];
-                list2 = [.. ienumerable0];
-                while (true)
-                {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                             select closeShapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool3 = list2[0];
-                                if (!(closeShapeTool3.BoundingBox.Y > list3[^1].BoundingBox.Y))
-                                {
-                                    list3.Add(closeShapeTool3);
-                                    _ = list2.Remove(closeShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02af;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02af;
-                            }
-                        }
-                        return list3;
-                    IL_02af:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                                 select closeShapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CloseShapeTool closeShapeTool4 = list2[0];
-                            if (closeShapeTool4.BoundingBox.Bottom < list3[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_0372;
-                            }
-                            list3.Add(closeShapeTool4);
-                            _ = list2.Remove(closeShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_0372:
-                        break;
-                    }
-                }
+                return -shape.BoundingBox.Bottom.Round();
             }
-            if (axisDirection1 == CommonEnums.AxisDirection.Positive)
+            static bool turnsUp(CloseShapeTool next, CloseShapeTool last)
             {
-                List<CloseShapeTool> list4 = [];
-                list2 = [.. ienumerable0];
-                while (true)
-                {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Top.Round()
-                             select closeShapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool5 = list2[0];
-                                if (!(closeShapeTool5.BoundingBox.Y < list4[^1].BoundingBox.Y))
-                                {
-                                    list4.Add(closeShapeTool5);
-                                    _ = list2.Remove(closeShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_0474;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_0474;
-                            }
-                        }
-                        return list4;
-                    IL_0474:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                                 select closeShapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CloseShapeTool closeShapeTool6 = list2[0];
-                            if (closeShapeTool6.BoundingBox.Bottom > list4[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_0537;
-                            }
-                            list4.Add(closeShapeTool6);
-                            _ = list2.Remove(closeShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0537:
-                        break;
-                    }
-                }
+                return next.BoundingBox.Y < last.BoundingBox.Y;
             }
-            List<CloseShapeTool> list5 = [];
-            list2 = [.. ienumerable0];
-            while (true)
+            static bool turnsDown(CloseShapeTool next, CloseShapeTool last)
             {
-                list2 = [.. from closeShapeTool_0 in list2
-                         orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                         select closeShapeTool_0];
-                if (list5.Count == 0)
-                {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                }
-                while (true)
-                {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CloseShapeTool closeShapeTool7 = list2[0];
-                            if (!(closeShapeTool7.BoundingBox.Y > list5[^1].BoundingBox.Y))
-                            {
-                                list5.Add(closeShapeTool7);
-                                _ = list2.Remove(closeShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_063f;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_063f;
-                        }
-                    }
-                    return list5;
-                IL_063f:
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Top.Round()
-                             select closeShapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CloseShapeTool closeShapeTool8 = list2[0];
-                        if (closeShapeTool8.BoundingBox.Bottom < list5[^1].BoundingBox.Bottom)
-                        {
-                            goto end_IL_0702;
-                        }
-                        list5.Add(closeShapeTool8);
-                        _ = list2.Remove(closeShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_0702:
-                    break;
-                }
+                return next.BoundingBox.Y > last.BoundingBox.Y;
             }
+            static bool leavesTop(CloseShapeTool next, CloseShapeTool last)
+            {
+                return next.BoundingBox.Bottom > last.BoundingBox.Bottom;
+            }
+            static bool leavesBottom(CloseShapeTool next, CloseShapeTool last)
+            {
+                return next.BoundingBox.Bottom < last.BoundingBox.Bottom;
+            }
+            return Zigzag(ienumerable0,
+                shapes => shapes.OrderBy(column).ThenBy<CloseShapeTool, double>(topFirst ? ascending : descending), topFirst ? turnsUp : turnsDown,
+                shapes => shapes.OrderBy(column).ThenBy<CloseShapeTool, double>(topFirst ? descending : ascending), topFirst ? leavesTop : leavesBottom,
+                restartEveryPass: !fromLeft && topFirst);
         }
 
         public static List<CloseShapeTool> SetCloseShapesAsStrategy4(CommonEnums.AxisDirection axisDirection0, CommonEnums.AxisDirection axisDirection1, IEnumerable<CloseShapeTool> ienumerable0)
         {
-            if (!ienumerable0.Any())
+            bool fromLeft = axisDirection0 == CommonEnums.AxisDirection.Positive;
+            bool topFirst = axisDirection1 == CommonEnums.AxisDirection.Positive;
+            Func<CloseShapeTool, double> row = topFirst ? shape => shape.BoundingBox.Top.Round() : shape => -shape.BoundingBox.Bottom.Round();
+            static double ascending(CloseShapeTool shape)
             {
-                return [.. ienumerable0];
+                return shape.BoundingBox.Left.Round();
             }
-            List<CloseShapeTool> list2;
-            if (axisDirection0 == CommonEnums.AxisDirection.Positive)
+            static double descending(CloseShapeTool shape)
             {
-                if (axisDirection1 == CommonEnums.AxisDirection.Positive)
+                return -shape.BoundingBox.Right.Round();
+            }
+            static bool turnsLeft(CloseShapeTool next, CloseShapeTool last)
+            {
+                return next.BoundingBox.X < last.BoundingBox.X;
+            }
+            static bool turnsRight(CloseShapeTool next, CloseShapeTool last)
+            {
+                return next.BoundingBox.Right > last.BoundingBox.Right;
+            }
+            return Zigzag(ienumerable0,
+                shapes => shapes.OrderBy(row).ThenBy<CloseShapeTool, double>(fromLeft ? ascending : descending), fromLeft ? turnsLeft : turnsRight,
+                shapes => shapes.OrderBy(row).ThenBy<CloseShapeTool, double>(fromLeft ? descending : ascending), fromLeft ? turnsRight : turnsLeft,
+                restartEveryPass: !fromLeft && topFirst);
+        }
+
+        // Cuts one way until the next shape would turn back, then the other way, until no shape is left.
+        private static List<CloseShapeTool> Zigzag(IEnumerable<CloseShapeTool> shapes,
+            Func<IEnumerable<CloseShapeTool>, IEnumerable<CloseShapeTool>> orderForward, Func<CloseShapeTool, CloseShapeTool, bool> endsForward,
+            Func<IEnumerable<CloseShapeTool>, IEnumerable<CloseShapeTool>> orderBackward, Func<CloseShapeTool, CloseShapeTool, bool> endsBackward,
+            bool restartEveryPass)
+        {
+            List<CloseShapeTool> remaining = [.. shapes];
+            List<CloseShapeTool> ordered = [];
+
+            void TakeFirst()
+            {
+                ordered.Add(remaining[0]);
+                remaining.RemoveAt(0);
+            }
+
+            void TakeRun(Func<CloseShapeTool, CloseShapeTool, bool> ends)
+            {
+                while (remaining.Count > 0 && !ends(remaining[0], ordered[^1]))
                 {
-                    List<CloseShapeTool> list = [];
-                    list2 = [.. ienumerable0];
-                    while (true)
-                    {
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round()
-                                 select closeShapeTool_0];
-                        if (list.Count == 0)
-                        {
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CloseShapeTool closeShapeTool = list2[0];
-                                    if (!(closeShapeTool.BoundingBox.X < list[^1].BoundingBox.X))
-                                    {
-                                        list.Add(closeShapeTool);
-                                        _ = list2.Remove(closeShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00e9;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00e9;
-                                }
-                            }
-                            return list;
-                        IL_00e9:
-                            list2 = [.. from closeShapeTool_0 in list2
-                                     orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending
-                                     select closeShapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CloseShapeTool closeShapeTool2 = list2[0];
-                                if (closeShapeTool2.BoundingBox.Right > list[^1].BoundingBox.Right)
-                                {
-                                    goto end_IL_01a8;
-                                }
-                                list.Add(closeShapeTool2);
-                                _ = list2.Remove(closeShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01a8:
-                            break;
-                        }
-                    }
-                }
-                List<CloseShapeTool> list3 = [];
-                list2 = [.. ienumerable0];
-                while (true)
-                {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round()
-                             select closeShapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool3 = list2[0];
-                                if (!(closeShapeTool3.BoundingBox.X < list3[^1].BoundingBox.X))
-                                {
-                                    list3.Add(closeShapeTool3);
-                                    _ = list2.Remove(closeShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02af;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02af;
-                            }
-                        }
-                        return list3;
-                    IL_02af:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending
-                                 select closeShapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CloseShapeTool closeShapeTool4 = list2[0];
-                            if (closeShapeTool4.BoundingBox.Right > list3[^1].BoundingBox.Right)
-                            {
-                                goto end_IL_0372;
-                            }
-                            list3.Add(closeShapeTool4);
-                            _ = list2.Remove(closeShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_0372:
-                        break;
-                    }
+                    TakeFirst();
                 }
             }
-            if (axisDirection1 == CommonEnums.AxisDirection.Positive)
+
+            while (remaining.Count > 0)
             {
-                List<CloseShapeTool> list4 = [];
-                list2 = [.. ienumerable0];
-                while (true)
+                remaining = [.. orderForward(remaining)];
+                if (ordered.Count == 0 || restartEveryPass)
                 {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending
-                             select closeShapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool5 = list2[0];
-                                if (!(closeShapeTool5.BoundingBox.Right > list4[^1].BoundingBox.Right))
-                                {
-                                    list4.Add(closeShapeTool5);
-                                    _ = list2.Remove(closeShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_0474;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_0474;
-                            }
-                        }
-                        return list4;
-                    IL_0474:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round()
-                                 select closeShapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CloseShapeTool closeShapeTool6 = list2[0];
-                            if (closeShapeTool6.BoundingBox.X < list4[^1].BoundingBox.X)
-                            {
-                                goto end_IL_0537;
-                            }
-                            list4.Add(closeShapeTool6);
-                            _ = list2.Remove(closeShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0537:
-                        break;
-                    }
+                    TakeFirst();
                 }
-            }
-            List<CloseShapeTool> list5 = [];
-            list2 = [.. ienumerable0];
-            while (true)
-            {
-                list2 = [.. from closeShapeTool_0 in list2
-                         orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending
-                         select closeShapeTool_0];
-                if (list5.Count == 0)
+                TakeRun(endsForward);
+                if (remaining.Count == 0)
                 {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                }
-                while (true)
-                {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CloseShapeTool closeShapeTool7 = list2[0];
-                            if (!(closeShapeTool7.BoundingBox.Right > list5[^1].BoundingBox.Right))
-                            {
-                                list5.Add(closeShapeTool7);
-                                _ = list2.Remove(closeShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_063f;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_063f;
-                        }
-                    }
-                    return list5;
-                IL_063f:
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round()
-                             select closeShapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CloseShapeTool closeShapeTool8 = list2[0];
-                        if (closeShapeTool8.BoundingBox.X < list5[^1].BoundingBox.X)
-                        {
-                            goto end_IL_0702;
-                        }
-                        list5.Add(closeShapeTool8);
-                        _ = list2.Remove(closeShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_0702:
                     break;
                 }
+                remaining = [.. orderBackward(remaining)];
+                TakeFirst();
+                TakeRun(endsBackward);
             }
+            return ordered;
         }
 
         private static List<CloseShapeTool> SortContoursByShortestPath(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)

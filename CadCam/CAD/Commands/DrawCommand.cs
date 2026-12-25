@@ -821,10 +821,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(MousePoint, 0.0, polygonSides));
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                     }
-                    goto IL_04e6;
+                    CompleteFirstClick();
+                    break;
                 case CommonEnums.EShape.Text:
                     CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new TextParameter(MousePoint, CurrentCanvas.Other1?.ToString()?.Trim() ?? string.Empty));
-                    goto IL_04e6;
+                    CompleteFirstClick();
+                    break;
                 case CommonEnums.EShape.Arc2:
                     if (ucDrawingInputControlBase_0 != null)
                     {
@@ -838,7 +840,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                     }
-                    goto IL_04e6;
+                    CompleteFirstClick();
+                    break;
                 case CommonEnums.EShape.RectangleUsingHeightWidth:
                     Method15();
                     CurrentOperationStatus = CommandEnums.CommandStatus.DrawWithInputDialog;
@@ -877,7 +880,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CommonEnums.EShape.TextMark:
                 default:
                     CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
-                    goto IL_04e6;
+                    CompleteFirstClick();
+                    break;
                 case CommonEnums.EShape.Point:
                     if (ucDrawingInputControlBase_0 != null)
                     {
@@ -920,16 +924,19 @@ namespace SteelsFab.CadCam.CAD.Commands
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                     }
-                    goto IL_04e6;
+                    CompleteFirstClick();
+                    break;
                 case CommonEnums.EShape.RadiusSlot:
                     RadiusSlotCompletion = DrawRadiusSlot();
                     break;
-                IL_04e6:
-                    _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
-                    Method_1();
-                    CurrentCanvas.DoInvalidate();
-                    break;
             }
+        }
+
+        private void CompleteFirstClick()
+        {
+            _ = CurrentCanvas.NewDrawingObject!.OnMouseDown(CurrentCanvas, MousePoint);
+            Method_1();
+            CurrentCanvas.DoInvalidate();
         }
 
         private void Method11(Key key_0)

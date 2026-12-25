@@ -1255,73 +1255,62 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<CAMShapeTool> list2 = [.. from cAMShapeTool in wpfcamCanvas_1.GetCurrentCamShapes()
                                         where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                         select cAMShapeTool];
-            int num = 0;
-            while (true)
+            for (int num = 0; num < list_0.Count; num++)
             {
-                if (num < list_0.Count)
+                UnitPoint unitPoint_1 = list_0[num];
+                ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(unitPoint_1, wpfcamCanvas_1);
+                if (@class != null)
                 {
-                    UnitPoint unitPoint_1 = list_0[num];
-                    ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(unitPoint_1, wpfcamCanvas_1);
-                    if (@class != null)
+                    IDrawObject iDrawObject_ = @class.IDrawObject_0;
+                    LeadPoint? leadPoint = null;
+                    if (iDrawObject_ is CloseShapeTool closeShapeTool)
                     {
-                        IDrawObject iDrawObject_ = @class.IDrawObject_0;
-                        LeadPoint? leadPoint = null;
-                        if (iDrawObject_ is CloseShapeTool closeShapeTool)
+                        bool flag = !closeShapeTool.IsOuterShape;
+                        if (closeShapeTool.OperationMode.Mode == CommonEnums.EOperationMode.Cutting && !flag)
                         {
-                            bool flag = !closeShapeTool.IsOuterShape;
-                            if (closeShapeTool.OperationMode.Mode == CommonEnums.EOperationMode.Cutting && !flag)
+                            if (!closeShapeTool.IsPointOn(unitPoint_0, bool0: false, hitWidth))
                             {
-                                if (!closeShapeTool.IsPointOn(unitPoint_0, bool0: false, hitWidth))
-                                {
-                                    goto IL_01b6;
-                                }
-                                NewLeadPointManuallyInput newLeadPointManuallyInput_ = new(closeShapeTool, camshapeTool_0, list2, leadPointValidityInput, WarnLeadIntersectsWithNestedShapes, configurationSettings, unitPoint_0);
-                                LeadPoint? leadPoint2 = LeadPointFactory.CreateManualCloseShapeLead(newLeadPointManuallyInput_, hitWidth, bool_0: false);
-                                if (leadPoint2 != null)
-                                {
-                                    list.Clear();
-                                    leadPoint2.CommonCutGroupIndex = int.MaxValue;
-                                    list.Add(leadPoint2);
-                                    goto IL_01e5;
-                                }
+                                continue;
                             }
-                            else
+                            NewLeadPointManuallyInput newLeadPointManuallyInput_ = new(closeShapeTool, camshapeTool_0, list2, leadPointValidityInput, WarnLeadIntersectsWithNestedShapes, configurationSettings, unitPoint_0);
+                            LeadPoint? leadPoint2 = LeadPointFactory.CreateManualCloseShapeLead(newLeadPointManuallyInput_, hitWidth, bool_0: false);
+                            if (leadPoint2 != null)
                             {
-                                int int_ = -1;
-                                leadPoint = CreateManualLeadPoint(closeShapeTool, camshapeTool_0, unitPoint_1, toolPath, out int_, hitWidth, flag, list2, configurationSettings, leadPointValidityInput);
+                                list.Clear();
+                                leadPoint2.CommonCutGroupIndex = int.MaxValue;
+                                list.Add(leadPoint2);
+                                return list;
                             }
                         }
                         else
                         {
-                            if (iDrawObject_ is not LineTool lineTool_0)
-                            {
-                                throw new InvalidOperationException("Error in Lead");
-                            }
-                            if (list.FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject == lineTool_0) > -1)
-                            {
-                                goto IL_01b6;
-                            }
-                            CloseShapeTool idrawObject_ = CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool_0);
-                            NewLeadPointInput newLeadPointInput_ = new(idrawObject_, camshapeTool_0, null, leadPointValidityInput, WarnLeadIntersectsWithNestedShapes, configurationSettings);
-                            leadPoint = LeadPointFactory.CreateGroupedCommonCutLead(newLeadPointInput_, iDrawObject_);
+                            int int_ = -1;
+                            leadPoint = CreateManualLeadPoint(closeShapeTool, camshapeTool_0, unitPoint_1, toolPath, out int_, hitWidth, flag, list2, configurationSettings, leadPointValidityInput);
                         }
-                        if (leadPoint == null)
-                        {
-                            break;
-                        }
-                        leadPoint.CommonCutGroupIndex = num;
-                        list.Add(leadPoint);
                     }
-                    goto IL_01b6;
+                    else
+                    {
+                        if (iDrawObject_ is not LineTool lineTool_0)
+                        {
+                            throw new InvalidOperationException("Error in Lead");
+                        }
+                        if (list.FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject == lineTool_0) > -1)
+                        {
+                            continue;
+                        }
+                        CloseShapeTool idrawObject_ = CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool_0);
+                        NewLeadPointInput newLeadPointInput_ = new(idrawObject_, camshapeTool_0, null, leadPointValidityInput, WarnLeadIntersectsWithNestedShapes, configurationSettings);
+                        leadPoint = LeadPointFactory.CreateGroupedCommonCutLead(newLeadPointInput_, iDrawObject_);
+                    }
+                    if (leadPoint == null)
+                    {
+                        return null;
+                    }
+                    leadPoint.CommonCutGroupIndex = num;
+                    list.Add(leadPoint);
                 }
-                goto IL_01e5;
-            IL_01b6:
-                num++;
-                continue;
-            IL_01e5:
-                return list;
             }
-            return null;
+            return list;
         }
 
         public static bool MoveLeadPointManually(IDrawObject? idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint0, CamCanvas wpfcamCanvas1, bool bool2, ref bool bool3, ToolPath? toolPath0 = null)

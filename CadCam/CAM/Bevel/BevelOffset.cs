@@ -231,38 +231,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 return false;
             }
-            bool flag2 = false;
-            foreach (IDrawObject item2 in list)
-            {
-                if (item2.ShapeParam.Bevel == null)
-                {
-                    continue;
-                }
-                switch (bevelCuttingType_0)
-                {
-                    case BevelCuttingType.Top:
-                        if (!item2.ShapeParam.Bevel.OffsetTopBevel)
-                        {
-                            break;
-                        }
-                        flag2 = true;
-                        goto end_IL_00ce;
-                    case BevelCuttingType.Bottom:
-                        if (item2.ShapeParam.Bevel.OffsetBottomBevel)
-                        {
-                            flag2 = true;
-                            goto end_IL_00ce;
-                        }
-                        break;
-                    case BevelCuttingType.Side:
-                    default:
-                        break;
-                }
-                continue;
-            end_IL_00ce:
-                break;
-            }
-            if (!flag2)
+            if (!list.Any(shape => shape.ShapeParam.Bevel is { } bevel
+                && ((bevelCuttingType_0 == BevelCuttingType.Top && bevel.OffsetTopBevel)
+                    || (bevelCuttingType_0 == BevelCuttingType.Bottom && bevel.OffsetBottomBevel))))
             {
                 return false;
             }

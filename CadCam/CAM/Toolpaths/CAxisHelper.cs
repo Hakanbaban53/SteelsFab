@@ -61,55 +61,227 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             List<IDrawObject> list2 = [];
             IDrawObject drawObject = list0[0];
             int num8 = 0;
-            while (true)
+            for (; num8 < list0.Count; num8++)
             {
-                if (num8 < list0.Count)
+                IDrawObject edge = list0[num8];
+                if (!flag5 || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
                 {
-                    IDrawObject edge = list0[num8];
-                    if (!flag5 || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
+                    switch (edge.ObjectType)
+                    {
+                        case CommonEnums.EShape.Curve:
+                            {
+                                flag4 = false;
+                                CurveTool curveTool = (CurveTool)edge;
+                                num4 = curveTool.CurveParam.StartAngle;
+                                num5 = curveTool.CurveParam.EndAngle;
+                                eArc3PDirection = curveTool.CurveParam.Direction;
+                                break;
+                            }
+                        case CommonEnums.EShape.Line:
+                            {
+                                flag4 = true;
+                                double angle = ((LineTool)edge).LineParam.Angle;
+                                num4 = angle;
+                                num5 = angle;
+                                num4 += 180 - (num6 * 180);
+                                num5 += 180 - (num6 * 180);
+                                if (num4 >= 359.9)
+                                {
+                                    num4 -= 360.0;
+                                }
+                                num5 = num4;
+                                break;
+                            }
+                        case CommonEnums.EShape.Circle:
+                            flag4 = false;
+                            num4 = 0.0;
+                            num5 = 360.0;
+                            eArc3PDirection = (eRotationDirection0 != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                            break;
+                        case CommonEnums.EShape.Arc:
+                            {
+                                flag4 = false;
+                                ArcTool arcTool = (ArcTool)edge;
+                                num4 = arcTool.ArcParam.StartAngle;
+                                num5 = arcTool.ArcParam.EndAngle;
+                                eArc3PDirection = arcTool.ArcParam.Direction;
+                                break;
+                            }
+                        case CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
+                            CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
+                            CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
+                            CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
+                            CommonEnums.EShape.CuttingTool or CommonEnums.EShape.Arc2 or
+                            CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
+                            CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
+                            CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
+                            CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                            CommonEnums.EShape.RectangleUsingHeightWidth or
+                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                            CommonEnums.EShape.LineUsingInputDialog or
+                            CommonEnums.EShape.CircleUsingInputDialog or
+                            CommonEnums.EShape.PolygonUsingInputDialog or
+                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                            CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                            CommonEnums.EShape.CommonCutLeadGuide or
+                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
+                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
+                        default:
+                            break;
+                    }
+                    if (!flag4)
+                    {
+                        if (eRotationDirection0 == CommonEnums.ERotationDirection.CCW)
+                        {
+                            switch (eArc3PDirection)
+                            {
+                                case CommonEnums.EArc3PDirection.kCW:
+                                    if (num5 > num4)
+                                    {
+                                        num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                    }
+                                    num4 += 90 - (num6 * 180);
+                                    num5 += 90 - (num6 * 180);
+                                    break;
+                                case CommonEnums.EArc3PDirection.kCCW:
+                                    if (num5 < num4)
+                                    {
+                                        num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                    }
+                                    num4 += 270 - (num6 * 180);
+                                    num5 += 270 - (num6 * 180);
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            switch (eArc3PDirection)
+                            {
+                                case CommonEnums.EArc3PDirection.kCW:
+                                    if (num5 > num4)
+                                    {
+                                        num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                    }
+                                    num4 += 90 - (num6 * 180);
+                                    num5 += 90 - (num6 * 180);
+                                    break;
+                                case CommonEnums.EArc3PDirection.kCCW:
+                                    if (num5 < num4)
+                                    {
+                                        num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
+                                    }
+                                    num4 -= 90 - (num6 * 180);
+                                    num5 -= 90 - (num6 * 180);
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+                        if (num4 < 0.0 && num5 < 0.0)
+                        {
+                            num4 += 360.0;
+                            num5 += 360.0;
+                        }
+                        if ((num4 >= 360.0 && num5 >= 360.0) || (num4 >= 267.0 && num5 >= 450.0) || (num4 >= 450.0 && num5 >= 267.0))
+                        {
+                            num4 -= 360.0;
+                            num5 -= 360.0;
+                        }
+                    }
+                    num2 = num4.Round(1);
+                    num3 = num5.Round(1);
+                    num5 -= num4;
+                    double value = num4 - num;
+                    double value2 = num4 + 360.0 - num;
+                    double value3 = num4 - 360.0 - num;
+                    if (Math.Abs(value) <= Math.Abs(value2) && Math.Abs(value) <= Math.Abs(value3))
+                    {
+                        num = num4;
+                    }
+                    else if (Math.Abs(value2) <= Math.Abs(value) && Math.Abs(value2) <= Math.Abs(value3))
+                    {
+                        num = num4 + 360.0;
+                    }
+                    else if (Math.Abs(value3) <= Math.Abs(value) && Math.Abs(value3) <= Math.Abs(value2))
+                    {
+                        num = num4 - 360.0;
+                    }
+                    num4 = num;
+                    if (list0.Count == 1)
+                    {
+                        if (num4 >= -90.0 && num4 <= 450.0 && num5 >= -90.0 && num5 <= 450.0)
+                        {
+                            num2 = num4;
+                        }
+                    }
+                    else
+                    {
+                        num2 = num4;
+                    }
+                    num = num4 + num5;
+                    num5 = num;
+                    if (list0.Count == 1)
+                    {
+                        if (num4 >= -90.0 && num4 <= 450.0 && num5 >= -90.0 && num5 <= 450.0)
+                        {
+                            num3 = num5;
+                            num2 = num4;
+                        }
+                    }
+                    else
+                    {
+                        num3 = num5;
+                    }
+                    bool flag6;
+                    if ((flag6 = Smethod2(num2, num3)) && !flag4 && !list2.Exists(idrawObject_0 => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)
                     {
                         switch (edge.ObjectType)
                         {
                             case CommonEnums.EShape.Curve:
                                 {
-                                    flag4 = false;
-                                    CurveTool curveTool = (CurveTool)edge;
-                                    num4 = curveTool.CurveParam.StartAngle;
-                                    num5 = curveTool.CurveParam.EndAngle;
-                                    eArc3PDirection = curveTool.CurveParam.Direction;
-                                    break;
-                                }
-                            case CommonEnums.EShape.Line:
-                                {
-                                    flag4 = true;
-                                    double angle = ((LineTool)edge).LineParam.Angle;
-                                    num4 = angle;
-                                    num5 = angle;
-                                    num4 += 180 - (num6 * 180);
-                                    num5 += 180 - (num6 * 180);
-                                    if (num4 >= 359.9)
+                                    CurveTool curveTool2 = (CurveTool)edge;
+                                    List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool2);
+                                    if (list4 != null)
                                     {
-                                        num4 -= 360.0;
+                                        list0.InsertRange(num8, list4);
+                                        _ = list0.Remove(curveTool2);
+                                        list2.AddRange(list4);
+                                        num8 = -1;
+                                        num = (num7 != 2) ? 0.0 : 360.0;
+                                        if (drawObject == edge)
+                                        {
+                                            drawObject = list4.First();
+                                        }
+                                        continue;
                                     }
-                                    num5 = num4;
                                     break;
                                 }
-                            case CommonEnums.EShape.Circle:
-                                flag4 = false;
-                                num4 = 0.0;
-                                num5 = 360.0;
-                                eArc3PDirection = (eRotationDirection0 != CommonEnums.ERotationDirection.CW) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                                break;
                             case CommonEnums.EShape.Arc:
                                 {
-                                    flag4 = false;
-                                    ArcTool arcTool = (ArcTool)edge;
-                                    num4 = arcTool.ArcParam.StartAngle;
-                                    num5 = arcTool.ArcParam.EndAngle;
-                                    eArc3PDirection = arcTool.ArcParam.Direction;
+                                    ArcTool arcTool2 = (ArcTool)edge;
+                                    IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool2);
+                                    if (list3 != null)
+                                    {
+                                        list0.InsertRange(num8, list3);
+                                        _ = list0.Remove(arcTool2);
+                                        list2.AddRange(list3);
+                                        num8 = -1;
+                                        num = (num7 != 2) ? 0.0 : 360.0;
+                                        if (drawObject == edge)
+                                        {
+                                            drawObject = list3[0];
+                                        }
+                                        continue;
+                                    }
                                     break;
                                 }
-                            case CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
+                            case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or
+                                CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
                                 CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
                                 CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
                                 CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
@@ -134,151 +306,131 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             default:
                                 break;
                         }
-                        if (!flag4)
+                    }
+                    if (!bool5 && flag6)
+                    {
+                        (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
+                        edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
+                        bool3 = true;
+                        return list0;
+                    }
+                    if (bool5 && flag6)
+                    {
+                        if (flag2)
                         {
-                            if (eRotationDirection0 == CommonEnums.ERotationDirection.CCW)
-                            {
-                                switch (eArc3PDirection)
-                                {
-                                    case CommonEnums.EArc3PDirection.kCW:
-                                        if (num5 > num4)
-                                        {
-                                            num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
-                                        }
-                                        num4 += 90 - (num6 * 180);
-                                        num5 += 90 - (num6 * 180);
-                                        break;
-                                    case CommonEnums.EArc3PDirection.kCCW:
-                                        if (num5 < num4)
-                                        {
-                                            num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
-                                        }
-                                        num4 += 270 - (num6 * 180);
-                                        num5 += 270 - (num6 * 180);
-                                        break;
-                                    default:
-                                        break;
-                                }
-                            }
-                            else
-                            {
-                                switch (eArc3PDirection)
-                                {
-                                    case CommonEnums.EArc3PDirection.kCW:
-                                        if (num5 > num4)
-                                        {
-                                            num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
-                                        }
-                                        num4 += 90 - (num6 * 180);
-                                        num5 += 90 - (num6 * 180);
-                                        break;
-                                    case CommonEnums.EArc3PDirection.kCCW:
-                                        if (num5 < num4)
-                                        {
-                                            num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
-                                        }
-                                        num4 -= 90 - (num6 * 180);
-                                        num5 -= 90 - (num6 * 180);
-                                        break;
-                                    default:
-                                        break;
-                                }
-                            }
-                            if (num4 < 0.0 && num5 < 0.0)
-                            {
-                                num4 += 360.0;
-                                num5 += 360.0;
-                            }
-                            if ((num4 >= 360.0 && num5 >= 360.0) || (num4 >= 267.0 && num5 >= 450.0) || (num4 >= 450.0 && num5 >= 267.0))
-                            {
-                                num4 -= 360.0;
-                                num5 -= 360.0;
-                            }
+                            flag2 = false;
                         }
-                        num2 = num4.Round(1);
-                        num3 = num5.Round(1);
-                        num5 -= num4;
-                        double value = num4 - num;
-                        double value2 = num4 + 360.0 - num;
-                        double value3 = num4 - 360.0 - num;
-                        if (Math.Abs(value) <= Math.Abs(value2) && Math.Abs(value) <= Math.Abs(value3))
+                        else if (list0[0] == drawObject)
                         {
-                            num = num4;
+                            bool3 = true;
+                            return list0;
                         }
-                        else if (Math.Abs(value2) <= Math.Abs(value) && Math.Abs(value2) <= Math.Abs(value3))
+                        if (flag3)
                         {
-                            num = num4 + 360.0;
+                            num = (num7 != 2) ? 0.0 : 360.0;
+                            List<IDrawObject> list5 = Smethod4(list0);
+                            list0 = list5;
+                            num8 = -1;
+                            continue;
                         }
-                        else if (Math.Abs(value3) <= Math.Abs(value) && Math.Abs(value3) <= Math.Abs(value2))
-                        {
-                            num = num4 - 360.0;
-                        }
-                        num4 = num;
-                        if (list0.Count == 1)
-                        {
-                            if (num4 >= -90.0 && num4 <= 450.0 && num5 >= -90.0 && num5 <= 450.0)
-                            {
-                                num2 = num4;
-                            }
-                        }
-                        else
-                        {
-                            num2 = num4;
-                        }
-                        num = num4 + num5;
-                        num5 = num;
-                        if (list0.Count == 1)
-                        {
-                            if (num4 >= -90.0 && num4 <= 450.0 && num5 >= -90.0 && num5 <= 450.0)
-                            {
-                                num3 = num5;
-                                num2 = num4;
-                            }
-                        }
-                        else
-                        {
-                            num3 = num5;
-                        }
-                        bool flag6;
-                        if ((flag6 = Smethod2(num2, num3)) && !flag4 && !list2.Exists(idrawObject_0 => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)
+                    }
+                    (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
+                    edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
+                }
+            }
+            if (flag5)
+            {
+                SetCAxisForIngoredObjects(list0, list);
+            }
+            return list0;
+        }
+
+        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, ref bool bool3, bool bool4 = true, double double0 = -1.0)
+        {
+            ArgumentNullException.ThrowIfNull(list0);
+            list0 = Smethod25(bool2, list0);
+            list0 = Smethod26(list0);
+            bool flag = true;
+            List<IDrawObject> list = [];
+            list = Smethod6(list0);
+            IDrawObject drawObject = list0[0];
+            bool flag2 = false;
+            bool flag3 = false;
+            CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool2) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+            double double_1 = bool2 ? 360.0 : 0.0;
+            List<IDrawObject> list2 = [];
+            int num = 0;
+            for (; num < list0.Count; num++)
+            {
+                bool bool_5 = false;
+                bool bool_6 = false;
+                IDrawObject edge = list0[num];
+                if (!flag || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
+                {
+                    CommonEnums.EArc3PDirection eArc3PDirection_2 = CommonEnums.EArc3PDirection.kCW;
+                    switch (edge.ObjectType)
+                    {
+                        case CommonEnums.EShape.Curve:
+                            eArc3PDirection_2 = ((CurveTool)edge).CurveParam.Direction;
+                            break;
+                        case CommonEnums.EShape.Line:
+                            eArc3PDirection_2 = (!bool2) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                            break;
+                        case CommonEnums.EShape.Arc:
+                            eArc3PDirection_2 = ((ArcTool)edge).ArcParam.Direction;
+                            break;
+                        case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
+                            CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or
+                            CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
+                            CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
+                            CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
+                            CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
+                            CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
+                            CommonEnums.EShape.Remnant or CommonEnums.EShape.Dimension or
+                            CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                            CommonEnums.EShape.RectangleUsingHeightWidth or
+                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                            CommonEnums.EShape.LineUsingInputDialog or
+                            CommonEnums.EShape.CircleUsingInputDialog or
+                            CommonEnums.EShape.PolygonUsingInputDialog or
+                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                            CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                            CommonEnums.EShape.CommonCutLeadGuide or
+                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
+                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
+                        default:
+                            break;
+                    }
+                    if (!Smethod0(edge, bevelCuttingType0, eArc3PDirection_, eArc3PDirection_2, bool4, list2, ref double_1, ref bool_5, ref bool_6, double0))
+                    {
+                        if (bool_6)
                         {
                             switch (edge.ObjectType)
                             {
                                 case CommonEnums.EShape.Curve:
                                     {
-                                        CurveTool curveTool2 = (CurveTool)edge;
-                                        List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool2);
+                                        CurveTool curveTool = (CurveTool)edge;
+                                        List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool);
                                         if (list4 != null)
                                         {
-                                            list0.InsertRange(num8, list4);
-                                            _ = list0.Remove(curveTool2);
+                                            list0.InsertRange(num, list4);
+                                            _ = list0.Remove(curveTool);
                                             list2.AddRange(list4);
-                                            num8 = -1;
-                                            num = (num7 != 2) ? 0.0 : 360.0;
-                                            if (drawObject == edge)
-                                            {
-                                                drawObject = list4.First();
-                                            }
-                                            goto IL_07f8;
                                         }
                                         break;
                                     }
                                 case CommonEnums.EShape.Arc:
                                     {
-                                        ArcTool arcTool2 = (ArcTool)edge;
-                                        IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool2);
+                                        ArcTool arcTool = (ArcTool)edge;
+                                        IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool);
                                         if (list3 != null)
                                         {
-                                            list0.InsertRange(num8, list3);
-                                            _ = list0.Remove(arcTool2);
+                                            list0.InsertRange(num, list3);
+                                            _ = list0.Remove(arcTool);
                                             list2.AddRange(list3);
-                                            num8 = -1;
-                                            num = (num7 != 2) ? 0.0 : 360.0;
-                                            if (drawObject == edge)
-                                            {
-                                                drawObject = list3[0];
-                                            }
-                                            goto IL_07f8;
                                         }
                                         break;
                                     }
@@ -301,225 +453,57 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                     CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
                                     CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
                                     CommonEnums.EShape.CommonCutLeadGuide or
-                                    CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                                    CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                                    CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
-                                    CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
+                                    CommonEnums.EShape.CommonCutLeadDirectionGuide or
+                                    CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
+                                    CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
+                                    CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
+                                    CommonEnums.EShape.TextMark:
                                 default:
                                     break;
                             }
+                            if (!bool_5)
+                            {
+                                num = -1;
+                                continue;
+                            }
                         }
-                        if (!bool5 && flag6)
+                        if (!bool4 && bool_5)
                         {
-                            (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
-                            edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
                             bool3 = true;
                             return list0;
                         }
-                        if (bool5 && flag6)
+                        if (bool_5)
                         {
-                            if (flag2)
-                            {
-                                flag2 = false;
-                            }
-                            else if (list0[0] == drawObject)
-                            {
-                                break;
-                            }
                             if (flag3)
                             {
-                                num = (num7 != 2) ? 0.0 : 360.0;
+                                flag3 = false;
+                            }
+                            else
+                            {
+                                if (list0[0] == drawObject)
+                                {
+                                    bool3 = true;
+                                    return list0;
+                                }
+                                if (bool_6 && !flag2)
+                                {
+                                    flag2 = true;
+                                }
+                            }
+                            if (flag2)
+                            {
                                 List<IDrawObject> list5 = Smethod4(list0);
                                 list0 = list5;
-                                num8 = -1;
-                                goto IL_07f8;
+                                num = -1;
                             }
                         }
-                        (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
-                        edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
                     }
-                    goto IL_07f8;
                 }
-                if (flag5)
-                {
-                    SetCAxisForIngoredObjects(list0, list);
-                }
-                return list0;
-            IL_07f8:
-                num8++;
             }
-            flag3 = false;
-            bool3 = true;
-            return list0;
-        }
-
-        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, ref bool bool3, bool bool4 = true, double double0 = -1.0)
-        {
-            ArgumentNullException.ThrowIfNull(list0);
-            list0 = Smethod25(bool2, list0);
-            list0 = Smethod26(list0);
-            bool flag = true;
-            List<IDrawObject> list = [];
-            list = Smethod6(list0);
-            IDrawObject drawObject = list0[0];
-            bool flag2 = false;
-            bool flag3 = false;
-            CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool2) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-            double double_1 = bool2 ? 360.0 : 0.0;
-            List<IDrawObject> list2 = [];
-            int num = 0;
-            while (true)
+            if (flag)
             {
-                if (num < list0.Count)
-                {
-                    bool bool_5 = false;
-                    bool bool_6 = false;
-                    IDrawObject edge = list0[num];
-                    if (!flag || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
-                    {
-                        CommonEnums.EArc3PDirection eArc3PDirection_2 = CommonEnums.EArc3PDirection.kCW;
-                        switch (edge.ObjectType)
-                        {
-                            case CommonEnums.EShape.Curve:
-                                eArc3PDirection_2 = ((CurveTool)edge).CurveParam.Direction;
-                                break;
-                            case CommonEnums.EShape.Line:
-                                eArc3PDirection_2 = (!bool2) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                                break;
-                            case CommonEnums.EShape.Arc:
-                                eArc3PDirection_2 = ((ArcTool)edge).ArcParam.Direction;
-                                break;
-                            case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
-                                CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or
-                                CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
-                                CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                                CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
-                                CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
-                                CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
-                                CommonEnums.EShape.Remnant or CommonEnums.EShape.Dimension or
-                                CommonEnums.EShape.Insert or CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                                CommonEnums.EShape.RectangleUsingHeightWidth or
-                                CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                                CommonEnums.EShape.LineUsingInputDialog or
-                                CommonEnums.EShape.CircleUsingInputDialog or
-                                CommonEnums.EShape.PolygonUsingInputDialog or
-                                CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                                CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
-                                CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                                CommonEnums.EShape.CommonCutLeadGuide or
-                                CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                                CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                                CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
-                                CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
-                            default:
-                                break;
-                        }
-                        if (!Smethod0(edge, bevelCuttingType0, eArc3PDirection_, eArc3PDirection_2, bool4, list2, ref double_1, ref bool_5, ref bool_6, double0))
-                        {
-                            if (bool_6)
-                            {
-                                switch (edge.ObjectType)
-                                {
-                                    case CommonEnums.EShape.Curve:
-                                        {
-                                            CurveTool curveTool = (CurveTool)edge;
-                                            List<CurveTool>? list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool);
-                                            if (list4 != null)
-                                            {
-                                                list0.InsertRange(num, list4);
-                                                _ = list0.Remove(curveTool);
-                                                list2.AddRange(list4);
-                                            }
-                                            break;
-                                        }
-                                    case CommonEnums.EShape.Arc:
-                                        {
-                                            ArcTool arcTool = (ArcTool)edge;
-                                            IReadOnlyList<ArcTool>? list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool);
-                                            if (list3 != null)
-                                            {
-                                                list0.InsertRange(num, list3);
-                                                _ = list0.Remove(arcTool);
-                                                list2.AddRange(list3);
-                                            }
-                                            break;
-                                        }
-                                    case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or
-                                        CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
-                                        CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
-                                        CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
-                                        CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                                        CommonEnums.EShape.CuttingTool or CommonEnums.EShape.Arc2 or
-                                        CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
-                                        CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
-                                        CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                                        CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                                        CommonEnums.EShape.RectangleUsingHeightWidth or
-                                        CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                                        CommonEnums.EShape.LineUsingInputDialog or
-                                        CommonEnums.EShape.CircleUsingInputDialog or
-                                        CommonEnums.EShape.PolygonUsingInputDialog or
-                                        CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                                        CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
-                                        CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                                        CommonEnums.EShape.CommonCutLeadGuide or
-                                        CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                                        CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
-                                        CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                                        CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                                        CommonEnums.EShape.TextMark:
-                                    default:
-                                        break;
-                                }
-                                if (!bool_5)
-                                {
-                                    num = -1;
-                                    goto IL_0211;
-                                }
-                            }
-                            if (!bool4 && bool_5)
-                            {
-                                bool3 = true;
-                                return list0;
-                            }
-                            if (bool_5)
-                            {
-                                if (flag3)
-                                {
-                                    flag3 = false;
-                                }
-                                else
-                                {
-                                    if (list0[0] == drawObject)
-                                    {
-                                        break;
-                                    }
-                                    if (bool_6 && !flag2)
-                                    {
-                                        flag2 = true;
-                                    }
-                                }
-                                if (flag2)
-                                {
-                                    List<IDrawObject> list5 = Smethod4(list0);
-                                    list0 = list5;
-                                    num = -1;
-                                }
-                            }
-                        }
-                    }
-                    goto IL_0211;
-                }
-                if (flag)
-                {
-                    SetCAxisForIngoredObjects(list0, list);
-                }
-                return list0;
-            IL_0211:
-                num++;
+                SetCAxisForIngoredObjects(list0, list);
             }
-            flag2 = false;
-            bool3 = true;
             return list0;
         }
 

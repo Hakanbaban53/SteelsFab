@@ -1185,7 +1185,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                 break;
                             }
                             drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction));
-                            goto default;
+                            list_.Add(drawObject);
+                            break;
                         }
                     case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or
                         CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
@@ -1445,7 +1446,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         {
                             ArcTool arcTool_ = (ArcTool)drawObject;
                             drawObject = ArcHelper.ConvertArcToCurve(arcTool_);
-                            goto default;
+                            list_1.Add(drawObject);
+                            break;
                         }
                     case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or
                         CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or

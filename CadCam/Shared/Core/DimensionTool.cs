@@ -309,7 +309,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         angular2LineDimension.Block = block;
                         return angular2LineDimension;
                     }
-                    goto default;
+                    return null;
                 case CommonEnums.DimensionType.Diagonal:
                 case CommonEnums.DimensionType.Radius:
                 default:

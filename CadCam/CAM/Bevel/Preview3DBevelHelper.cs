@@ -773,46 +773,44 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         if (drawObject.ShapeParam.Bevel.TopAngle != 0.0 && drawObject.ShapeParam.Bevel.TopHeight != 0.0)
                         {
                             offsetBy = Smethod25(drawObject.ShapeParam.Bevel.TopAngle, drawObject.ShapeParam.Bevel.TopHeight);
-                            goto default;
+                            break;
                         }
                         list.Add(drawObject);
                         continue;
                     case BevelCuttingType.Bottom:
                         if (drawObject.ShapeParam.Bevel.BottomAngle == 0.0 || drawObject.ShapeParam.Bevel.BottomHeight == 0.0)
                         {
-                            break;
-                        }
-                        offsetBy = Smethod25(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
-                        goto default;
-                    case BevelCuttingType.Side:
-                    default:
-                        {
-                            if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
-                            {
-                                list.Add(drawObject);
-                                list2.Add(drawObject);
-                                continue;
-                            }
-                            IDrawObject? drawObject2 = drawObject.Offset(offsetBy, flag, closeShapeTool_0);
-                            if (drawObject2 == null && drawObject.ObjectType == CommonEnums.EShape.Curve)
-                            {
-                                drawObject2 = LineTool.GetLine(new LineParameter(((CurveTool)drawObject).CurveParam.StartPoint, ((CurveTool)drawObject).CurveParam.EndPoint));
-                            }
-                            if (drawObject2 != null)
-                            {
-                                ShapeHelper.OrderShape(drawObject, drawObject2);
-                                ShapeHelper.AssignExistingObjectId(drawObject, drawObject2);
-                                drawObject2 = OneBlastingHelper.Smethod15(drawObject2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
-                                if (drawObject2 != null)
-                                {
-                                    list.Add(drawObject2);
-                                    list2.Add(drawObject2);
-                                }
-                            }
+                            list.Add(drawObject);
                             continue;
                         }
+                        offsetBy = Smethod25(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
+                        break;
+                    case BevelCuttingType.Side:
+                    default:
+                        break;
                 }
-                list.Add(drawObject);
+                if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
+                {
+                    list.Add(drawObject);
+                    list2.Add(drawObject);
+                    continue;
+                }
+                IDrawObject? drawObject2 = drawObject.Offset(offsetBy, flag, closeShapeTool_0);
+                if (drawObject2 == null && drawObject.ObjectType == CommonEnums.EShape.Curve)
+                {
+                    drawObject2 = LineTool.GetLine(new LineParameter(((CurveTool)drawObject).CurveParam.StartPoint, ((CurveTool)drawObject).CurveParam.EndPoint));
+                }
+                if (drawObject2 != null)
+                {
+                    ShapeHelper.OrderShape(drawObject, drawObject2);
+                    ShapeHelper.AssignExistingObjectId(drawObject, drawObject2);
+                    drawObject2 = OneBlastingHelper.Smethod15(drawObject2, closeShapeTool_1.CloseShapeParam.DrawingObjects);
+                    if (drawObject2 != null)
+                    {
+                        list.Add(drawObject2);
+                        list2.Add(drawObject2);
+                    }
+                }
             }
             if (list2 != null && list2.Count > 0)
             {
