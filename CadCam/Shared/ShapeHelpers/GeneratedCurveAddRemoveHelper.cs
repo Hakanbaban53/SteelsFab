@@ -335,7 +335,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             UnitPoint first = UnitPoint.Empty;
             UnitPoint second = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, bool0: curveIsNext) == 0 || first.IsEmpty)
+            if (IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, nearLineEnd: curveIsNext) == 0 || first.IsEmpty)
             {
                 return UnitPoint.Empty;
             }
@@ -570,11 +570,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         b.LineParam.StartPoint, b.LineParam.EndPoint, bool0: true, bool1: true);
                     return corner.IsEmpty ? null : corner;
                 case (CurveTool curve, LineTool line):
-                    return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, bool0: false) == 0 || first.IsEmpty
+                    return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, nearLineEnd: false) == 0 || first.IsEmpty
                         ? null
                         : IntersectionHelper.ChooseLineCurveIntersection(line, first, second, nearEnd: false);
                 case (LineTool line, CurveTool curve):
-                    return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, bool0: true) == 0 || first.IsEmpty
+                    return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, nearLineEnd: true) == 0 || first.IsEmpty
                         ? null
                         : IntersectionHelper.ChooseLineCurveIntersection(line, first, second, nearEnd: true);
                 case (CurveTool a, CurveTool b):
@@ -636,7 +636,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             UnitPoint intersection = UnitPoint.Empty;
             UnitPoint unusedIntersection = UnitPoint.Empty;
-            return IntersectionHelper.CurveLineIntersection(curve, tangent, ref intersection, ref unusedIntersection, bool0: neighborIsNext) != 0
+            return IntersectionHelper.CurveLineIntersection(curve, tangent, ref intersection, ref unusedIntersection, nearLineEnd: neighborIsNext) != 0
                 ? intersection
                 : UnitPoint.Empty;
         }

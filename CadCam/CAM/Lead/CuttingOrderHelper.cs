@@ -895,7 +895,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     UnitPoint unitPoint_ = UnitPoint.Empty;
                     UnitPoint unitPoint = UnitPoint.Empty;
-                    if (IntersectionHelper.CurveLineIntersection(curveTool, line, ref unitPoint_, ref unitPoint, bool0: false) == 0)
+                    if (IntersectionHelper.CurveLineIntersection(curveTool, line, ref unitPoint_, ref unitPoint, nearLineEnd: false) == 0)
                     {
                         return UnitPoint.Empty;
                     }
@@ -1015,7 +1015,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                                if (IntersectionHelper.CurveLineIntersection((CurveTool)tuple3.Item1, item, ref firstUnitPoint, ref secondUnitPoint, bool0: false) != 0)
+                                if (IntersectionHelper.CurveLineIntersection((CurveTool)tuple3.Item1, item, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) != 0)
                                 {
                                     list5.Add(tuple3);
                                 }

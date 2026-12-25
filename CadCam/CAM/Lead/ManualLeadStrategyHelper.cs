@@ -1753,7 +1753,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     CurveTool curveTool = (CurveTool)secondDrawObject;
                     UnitPoint unitPoint_ = UnitPoint.Empty;
                     UnitPoint secondUnitPoint = UnitPoint.Empty;
-                    if (IntersectionHelper.CurveLineIntersection(curveTool, line, ref unitPoint_, ref secondUnitPoint, bool0: false) == 0)
+                    if (IntersectionHelper.CurveLineIntersection(curveTool, line, ref unitPoint_, ref secondUnitPoint, nearLineEnd: false) == 0)
                     {
                         return false;
                     }
@@ -1774,7 +1774,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     LineTool otherLine = secondDrawObject as LineTool ?? throw new InvalidOperationException();
                     UnitPoint firstUnitPoint = UnitPoint.Empty;
                     UnitPoint otherSecondUnitPoint = UnitPoint.Empty;
-                    if (IntersectionHelper.CurveLineIntersection(curve, otherLine, ref firstUnitPoint, ref otherSecondUnitPoint, bool0: true) == 0)
+                    if (IntersectionHelper.CurveLineIntersection(curve, otherLine, ref firstUnitPoint, ref otherSecondUnitPoint, nearLineEnd: true) == 0)
                     {
                         return false;
                     }

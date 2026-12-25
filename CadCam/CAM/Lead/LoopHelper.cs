@@ -1149,10 +1149,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                     UnitPoint intersection = LineHelper.FindApparentIntersectPoint(b, a, bool0: true, bool1: true);
                     return intersection.IsNaN ? UnitPoint.Null : intersection;
                 case (LineTool line, CurveTool curve):
-                    intersections = IntersectionHelper.CurveLineIntersection(curve, line, ref firstPoint, ref secondPoint, bool0: false);
+                    intersections = IntersectionHelper.CurveLineIntersection(curve, line, ref firstPoint, ref secondPoint, nearLineEnd: false);
                     break;
                 case (CurveTool curve, LineTool line):
-                    intersections = IntersectionHelper.CurveLineIntersection(curve, line, ref firstPoint, ref secondPoint, bool0: false);
+                    intersections = IntersectionHelper.CurveLineIntersection(curve, line, ref firstPoint, ref secondPoint, nearLineEnd: false);
                     break;
                 case (CurveTool a, CurveTool b):
                     intersections = IntersectionHelper.CurveCurveIntersection(a.CurveParam, b.CurveParam,

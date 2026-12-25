@@ -741,7 +741,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint unitPoint = UnitPoint.Empty;
             if (line != null && curve != null)
             {
-                if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref unitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref unitPoint, nearLineEnd: false) == 0)
                 {
                     return UnitPoint.Null;
                 }
@@ -764,7 +764,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint unitPoint = UnitPoint.Empty;
             if (curve != null && line != null)
             {
-                if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref unitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref unitPoint, nearLineEnd: false) == 0)
                 {
                     return UnitPoint.Null;
                 }

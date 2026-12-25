@@ -4499,7 +4499,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) == 0)
                 {
                     return false;
                 }
@@ -4664,7 +4664,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) == 0)
                 {
                     return false;
                 }
@@ -4836,7 +4836,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, bool0: true) == 0)
+                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: true) == 0)
                 {
                     return false;
                 }
@@ -8452,7 +8452,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) == 0)
                 {
                     return false;
                 }
@@ -8613,7 +8613,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, bool0: true) == 0)
+                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: true) == 0)
                 {
                     return false;
                 }
@@ -9938,7 +9938,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) == 0)
                 {
                     return false;
                 }
@@ -10056,7 +10056,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) == 0)
                 {
                     return false;
                 }
@@ -10181,7 +10181,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, bool0: true) == 0)
+                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: true) == 0)
                 {
                     return false;
                 }
@@ -11618,7 +11618,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) == 0)
                 {
                     return false;
                 }
@@ -11748,7 +11748,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, bool0: false) == 0)
+                if (IntersectionHelper.CurveLineIntersection(precedingCurve, edgeLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: false) == 0)
                 {
                     return false;
                 }
@@ -11878,7 +11878,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, bool0: true) == 0)
+                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: true) == 0)
                 {
                     return false;
                 }
@@ -12828,7 +12828,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, bool0: true) == 0)
+                if (IntersectionHelper.CurveLineIntersection(edgeCurve, precedingLine, ref firstUnitPoint, ref secondUnitPoint, nearLineEnd: true) == 0)
                 {
                     return false;
                 }

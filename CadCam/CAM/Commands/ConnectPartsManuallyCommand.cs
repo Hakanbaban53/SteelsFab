@@ -630,7 +630,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             UnitPoint point = UnitPoint.Empty;
             UnitPoint other = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curve, line, ref point, ref other, bool0: false) == 0)
+            if (IntersectionHelper.CurveLineIntersection(curve, line, ref point, ref other, nearLineEnd: false) == 0)
             {
                 return UnitPoint.Null;
             }

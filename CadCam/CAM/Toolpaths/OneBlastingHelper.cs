@@ -202,7 +202,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
         {
             UnitPoint unitPoint_ = UnitPoint.Empty;
             UnitPoint secondUnitPoint = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref secondUnitPoint, bool0: true) != 0 && !(unitPoint_ == UnitPoint.Empty))
+            if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref secondUnitPoint, nearLineEnd: true) != 0 && !(unitPoint_ == UnitPoint.Empty))
             {
                 UnitPoint unitPoint = unitPoint_;
                 line.LineParam.EndPoint = unitPoint;
@@ -216,7 +216,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
         {
             UnitPoint unitPoint_ = UnitPoint.Empty;
             UnitPoint secondUnitPoint = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref secondUnitPoint, bool0: false) != 0 && !(unitPoint_ == UnitPoint.Empty))
+            if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref secondUnitPoint, nearLineEnd: false) != 0 && !(unitPoint_ == UnitPoint.Empty))
             {
                 UnitPoint unitPoint = unitPoint_;
                 curve.CurveParam.EndPoint = unitPoint;
@@ -294,7 +294,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 CurveTool curveTool_ = (CurveTool)otherDrawObject;
                 UnitPoint unitPoint_ = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(curveTool_, lineTool_, ref unitPoint_, ref secondUnitPoint, bool0: true) == 0 || unitPoint_ == UnitPoint.Empty)
+                if (IntersectionHelper.CurveLineIntersection(curveTool_, lineTool_, ref unitPoint_, ref secondUnitPoint, nearLineEnd: true) == 0 || unitPoint_ == UnitPoint.Empty)
                 {
                     return collisionStatus2;
                 }
@@ -306,7 +306,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 LineTool? otherLine = otherDrawObject as LineTool;
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint otherSecondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(curve, otherLine, ref firstUnitPoint, ref otherSecondUnitPoint, bool0: false) == 0 || firstUnitPoint == UnitPoint.Empty)
+                if (IntersectionHelper.CurveLineIntersection(curve, otherLine, ref firstUnitPoint, ref otherSecondUnitPoint, nearLineEnd: false) == 0 || firstUnitPoint == UnitPoint.Empty)
                 {
                     return collisionStatus2;
                 }
