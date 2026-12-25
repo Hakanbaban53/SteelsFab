@@ -72,11 +72,6 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return edges.Length > 0 && edges.All(edge => ModeOf(edge) == ModeOf(edges[0]));
         }
 
-        internal static bool MarkAllCutEdge(CloseShapeTool contour)
-        {
-            return MarkAll(CommonEnums.CutEdgeNotCutEdgeMode.CutEdge, contour);
-        }
-
         internal static bool MarkAllNotCutEdge(CloseShapeTool contour)
         {
             return MarkAll(CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge, contour);

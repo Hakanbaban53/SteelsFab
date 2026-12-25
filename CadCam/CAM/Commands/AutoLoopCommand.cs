@@ -16,8 +16,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class AutoLoopCommand : BaseCommand
     {
-        private readonly bool loopLeadPoints = true;
-
         public override async void Execute()
         {
             if (CurrentCanvas is not CamCanvas canvas)
@@ -31,13 +29,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
-            if (!loopLeadPoints && LoopHelper.IsToolPathExist(canvas))
-            {
-                await canvas.ShowCommandMessage(canvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), canvas.GetUIMessage("INVALID_OPERATION"), MessageBoxIcon.Information).ConfigureAwait(true);
-                canvas.DataModel.RemoveSelectedObjects();
-                canvas.DoInvalidate();
-                return;
-            }
             Configuration configuration = Configuration.GetConfiguration();
             bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting).ConfigureAwait(true);
             if (canvas.CurrentCommand != this)
@@ -49,7 +40,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 Configuration.Save(configuration);
                 Configuration.ReadAndUpdateLastJobConfig();
-                ForEachSelectedShape(canvas, loopLeadPoints ? AddLoopsToLeadPoints : AddLoopsToContours);
+                ForEachSelectedShape(canvas, AddLoopsToLeadPoints);
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
             }
             else

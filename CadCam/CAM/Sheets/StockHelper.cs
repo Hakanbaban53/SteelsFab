@@ -278,11 +278,6 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return int0 <= 0 ? null : StockManager.Current.FindStockSheetInfo(int0);
         }
 
-        public static bool IsStockUsedSheetId(int int0)
-        {
-            return FindStockSheetInfo(int0) is StockUsedSheetInfo;
-        }
-
         public static void UpdateSheetStock(CamCanvas wpfcamCanvas0, bool bool0)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);

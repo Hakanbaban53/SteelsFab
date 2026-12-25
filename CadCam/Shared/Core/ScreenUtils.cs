@@ -7,17 +7,6 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class ScreenUtils
     {
-        public static RectangleF GetRectInflated(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
-        {
-            double double_1 = Math.Min(unitPoint0.XWhole, unitPoint1.XWhole);
-            double double_2 = Math.Min(unitPoint0.YWhole, unitPoint1.YWhole);
-            double double_3 = Math.Abs(unitPoint0.XWhole - unitPoint1.XWhole);
-            double double_4 = Math.Abs(unitPoint0.YWhole - unitPoint1.YWhole);
-            RectangleF rect = GetRect(double_1, double_2, double_3, double_4);
-            rect.Inflate(double0, double0);
-            return rect;
-        }
-
         public static RectangleF GetRect(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
             double double_ = Math.Min(unitPoint0.XWhole, unitPoint1.XWhole);

@@ -175,12 +175,6 @@ namespace SteelsFab.CadCam.CAM.Nesting
             list_0.Clear();
         }
 
-        public static bool IsShapeInsideCanvas(ref RectangleF rectangleF1, CAMShapeTool camshapeTool0)
-        {
-            ArgumentNullException.ThrowIfNull(camshapeTool0);
-            return rectangleF1.ContainsIn4Precision(camshapeTool0.BoundingBox);
-        }
-
         public static bool IsShapeInsideSheet(ref RectangleF rectangleF1, CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);

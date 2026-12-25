@@ -17,8 +17,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class CorrectContourCommand(IBusyIndicator ibusyIndicator1) : BaseCommand
     {
-        public delegate void DelUpdateCount(string string0);
-
         public delegate void DelAssignContourNodes(int int0, int int1);
 
         public DelAssignContourNodes? HandleAssignContourNodes { get; set; }

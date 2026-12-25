@@ -61,11 +61,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             return Smethod2(eCommandType0);
         }
 
-        public static UcDrawingPropertyInputControlBase? GetPropertyInputControl(CommonEnums.EShape drawingObjectType, IShapeParameter drawingObjectParameter)
-        {
-            return GetPropertyCommandInputControl(drawingObjectType, drawingObjectParameter);
-        }
-
         public static UcDrawingPropertyInputControlBase GetPropertyInputControlV2(CommonEnums.EShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
         {
             System.ArgumentNullException.ThrowIfNull(drawingObjectParameter);
@@ -216,55 +211,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
                 CommonEnums.ECommandType.Mirror => throw new System.NotImplementedException(),
                 CommonEnums.ECommandType.Bevel => throw new System.NotImplementedException(),
                 CommonEnums.ECommandType.DeleteBevel => throw new System.NotImplementedException(),
-                _ => null,
-            };
-        }
-
-        private static UcDrawingPropertyInputControlBase? GetPropertyCommandInputControl(CommonEnums.EShape drawingObjectType, IShapeParameter drawingObjectParameter)
-        {
-            return drawingObjectType switch
-            {
-                CommonEnums.EShape.Line => new UcLinePropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.Circle => new UcCirclePropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.Arc or CommonEnums.EShape.Arc3 => new UcArcPropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.Rectangle => new UcRectanglePropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.Ellipse => new UcEllipsePropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.Polygon => new UcPolygonPropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.Point => new UcPointPropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.Spline => new UcSplinePropertyInputControl(drawingObjectParameter),
-                CommonEnums.EShape.PolyLine => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Text => throw new System.NotImplementedException(),
-                CommonEnums.EShape.ClosedShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.LeadInLeadOut => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CAMShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CuttingTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Arc2 => throw new System.NotImplementedException(),
-                CommonEnums.EShape.BezierCurve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.PolyBezierCurve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Remnant => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Curve => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Dimension => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Insert => throw new System.NotImplementedException(),
-                CommonEnums.EShape.MText => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RectangleUsingHeightWidth => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RectangleUsingStartPointEndPoint => throw new System.NotImplementedException(),
-                CommonEnums.EShape.LineUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CircleUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.PolygonUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.EllipseUsingInputDialog => throw new System.NotImplementedException(),
-                CommonEnums.EShape.ErrorTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Oval => throw new System.NotImplementedException(),
-                CommonEnums.EShape.RadiusSlot => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutLeadGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.CommonCutLeadDirectionGuide => throw new System.NotImplementedException(),
-                CommonEnums.EShape.JoinTool => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Square => throw new System.NotImplementedException(),
-                CommonEnums.EShape.EquilateralTriangle => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Triangle => throw new System.NotImplementedException(),
-                CommonEnums.EShape.IrregularShape => throw new System.NotImplementedException(),
-                CommonEnums.EShape.Image => throw new System.NotImplementedException(),
-                CommonEnums.EShape.TextMark => throw new System.NotImplementedException(),
                 _ => null,
             };
         }

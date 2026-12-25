@@ -1,5 +1,4 @@
 using SteelsFab.CadCam.Shared.Core;
-using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -554,56 +553,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(lineTool0);
             ArgumentNullException.ThrowIfNull(lineTool1);
             return FindApparentIntersectPoint(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint, bool0, bool1);
-        }
-
-        public static double FindDistanceBetweenSegments(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3)
-        {
-            if (FindSegmentsIntersection(unitPoint0, unitPoint1, unitPoint2, unitPoint3))
-            {
-                return 0.0;
-            }
-            double num = double.MaxValue;
-            double num2 = FindDistanceToSegment(unitPoint0, unitPoint2, unitPoint3);
-            if (num2 < num)
-            {
-                num = num2;
-            }
-            num2 = FindDistanceToSegment(unitPoint1, unitPoint2, unitPoint3);
-            if (num2 < num)
-            {
-                num = num2;
-            }
-            num2 = FindDistanceToSegment(unitPoint2, unitPoint0, unitPoint1);
-            if (num2 < num)
-            {
-                num = num2;
-            }
-            num2 = FindDistanceToSegment(unitPoint3, unitPoint0, unitPoint1);
-            if (num2 < num)
-            {
-                num = num2;
-            }
-            return num;
-        }
-
-        public static bool FindSegmentsIntersection(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3)
-        {
-            double num = unitPoint1.X - unitPoint0.X;
-            double num2 = unitPoint1.Y - unitPoint0.Y;
-            double num3 = unitPoint3.X - unitPoint2.X;
-            double num4 = unitPoint3.Y - unitPoint2.Y;
-            double num5 = (num2 * num3) - (num * num4);
-            double num6;
-            try
-            {
-                num6 = (((unitPoint0.X - unitPoint2.X) * num4) + ((unitPoint2.Y - unitPoint0.Y) * num3)) / num5;
-            }
-            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
-            {
-                return false;
-            }
-            double num7 = (((unitPoint2.X - unitPoint0.X) * num2) + ((unitPoint0.Y - unitPoint2.Y) * num)) / (0.0 - num5);
-            return num6 >= 0.0 && num6 <= 1.0 && num7 >= 0.0 && num7 <= 1.0;
         }
 
         public static List<LineTool> GetLines(IEnumerable<IDrawObject> ienumerable0)

@@ -138,11 +138,6 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public UnitPoint GetOriginPoint()
-        {
-            return unitPoint_0;
-        }
-
         public RectangleF GetBoundingBox()
         {
             return rectangleF_0;

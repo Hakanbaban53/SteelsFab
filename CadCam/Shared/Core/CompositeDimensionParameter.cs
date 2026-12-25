@@ -236,10 +236,6 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public virtual void ScaleDimensionParameter(double xFactor, double yFactor)
-        {
-        }
-
         protected static bool IsNullOrEmpty([NotNullWhen(false)] DimensionOwnerDetail? dimensionOwnerDetail)
         {
             return dimensionOwnerDetail?.Points.IsNullOrEmpty() ?? true;

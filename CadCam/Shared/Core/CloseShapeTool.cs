@@ -2885,14 +2885,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return false;
         }
 
-        public void SetParentCloseShape(CloseShapeTool? closeShapeTool0)
-        {
-            if (closeShapeTool0 != null)
-            {
-                mlstParentObjects.Add(closeShapeTool0);
-            }
-        }
-
         public List<IDrawObject> GetCloseShapeDrawingObjectsToRender()
         {
             List<IDrawObject>? list = null;

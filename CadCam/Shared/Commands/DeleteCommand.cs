@@ -86,27 +86,6 @@ namespace SteelsFab.CadCam.Shared.Commands
             Method8();
         }
 
-        public void DeleteAllObjets()
-        {
-            bool flag = false;
-            List<CAMShapeTool>? list = null;
-            if (eventHandler_0 != null)
-            {
-                list = [.. CurrentCanvas.DataModel.DrawingObjects.Cast<CAMShapeTool>()];
-                flag = true;
-            }
-            CurrentCanvas.DataModel.DeleteAllObject();
-            if (flag)
-            {
-                (eventHandler_0 ?? throw new UnreachableException("eventHandler_0 has no value."))(list, EventArgs.Empty);
-            }
-            CurrentOperationStatus = CommandEnums.CommandStatus.DeletedShape;
-            CurrentCanvas.NewDrawingObject = null;
-            CurrentCanvas.SetCommand(new NoneCommand());
-            CurrentCanvas.DoInvalidate();
-            Method8();
-        }
-
         private bool Method_1()
         {
             return CurrentCanvas.DataModel.SelectedCount > 0;

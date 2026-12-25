@@ -32,11 +32,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return Color.FromName(colorSurrogate_0.ColorValue ?? throw new UnreachableException("ColorValue has no value."));
         }
 
-        public ColorSurrogate ToColorSurrogate()
-        {
-            throw new System.NotImplementedException();
-        }
-
         public Color ToColor()
         {
             throw new System.NotImplementedException();

@@ -1,10 +1,7 @@
 using SteelsFab.CadCam.CAM.Connections;
-using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Controls.RulerControl;
 using SteelsFab.CadCam.Shared.Core;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using SkiaSharp;
 
 namespace SteelsFab.CadCam.Shared.ShapeHelpers
@@ -132,56 +129,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 (unitPoint1, unitPoint0) = (unitPoint0, unitPoint1);
             }
-        }
-
-        public static IReadOnlyList<IDrawObject> GetAssociatedDimensions(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject>? list0 = null)
-        {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            if (wpfcommonCanvas0.DataModel.InactiveLayer.Objects != null && wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Any())
-            {
-                List<IDrawObject> list2 = (list0 == null) ? [.. wpfcommonCanvas0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)] : [.. list0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
-                {
-                    foreach (DimensionTool dimensionTool_0 in wpfcommonCanvas0.DataModel.InactiveLayer.Objects.ToList().Cast<DimensionTool>())
-                    {
-                        bool flag = true;
-                        if (dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Count > 1)
-                        {
-                            using List<string>.Enumerator enumerator2 = dimensionTool_0.DimensionParam.AssociatedIDrawObjects.GetEnumerator();
-                            while (enumerator2.MoveNext())
-                            {
-                                Predicate<IDrawObject>? predicate = null;
-                                string string_0 = enumerator2.Current;
-                                predicate = idrawObject_0 => idrawObject_0.Id == string_0;
-                                if (!list2.Exists(predicate))
-                                {
-                                    flag = false;
-                                    break;
-                                }
-                            }
-                        }
-                        else
-                        {
-                            if (dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Count != 1)
-                            {
-                                flag = false;
-                                continue;
-                            }
-                            if (!list2.Exists(idrawObject_0 => idrawObject_0.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.FirstOrDefault()))
-                            {
-                                flag = false;
-                                continue;
-                            }
-                        }
-                        if (flag)
-                        {
-                            list.Add(dimensionTool_0);
-                        }
-                    }
-                    return list;
-                }
-            }
-            return list;
         }
 
         public static double GetDimensionTextSize()

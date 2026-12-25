@@ -66,12 +66,6 @@ namespace SteelsFab.CadCam.Shared.Core
             Method0(point);
         }
 
-        public void ReCalculatePolygonPoints()
-        {
-            UnitPoint unitPoint_ = PolygonParam.PolygonPoints[0];
-            Method0(unitPoint_);
-        }
-
         private void Method0(UnitPoint unitPoint_0)
         {
             double[] array = new double[PolygonParam.Sides];

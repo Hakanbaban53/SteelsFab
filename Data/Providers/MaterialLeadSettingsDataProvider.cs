@@ -66,13 +66,6 @@ namespace SteelsFab.Data.Providers
             return materialLeadSettingsRow;
         }
 
-        /// <summary>Adds the standard lead settings row and saves changes.</summary>
-        public static void InsertMaterialLeadSettingsRow(MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingsRow0)
-        {
-            MaterialDataProvider.MaterialDataSet.MaterialLeadSettings.AddMaterialLeadSettingsRow(materialLeadSettingsRow0);
-            Update();
-        }
-
         /// <summary>Saves pending changes to standard lead settings.</summary>
         public static void Update()
         {

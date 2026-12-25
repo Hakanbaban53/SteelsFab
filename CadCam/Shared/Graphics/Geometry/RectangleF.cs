@@ -216,11 +216,6 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             pt.Y += double1;
         }
 
-        public readonly System.Drawing.RectangleF ToRectangleF()
-        {
-            return (System.Drawing.RectangleF)this;
-        }
-
         public static explicit operator System.Drawing.RectangleF(RectangleF rectangleF_0)
         {
             return new System.Drawing.RectangleF((float)rectangleF_0.X, (float)rectangleF_0.Y, (float)rectangleF_0.Width, (float)rectangleF_0.Height);

@@ -280,23 +280,6 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public bool HandleMouseMoveForMove(UnitPoint unitPoint3)
-        {
-            if (LstOriginals.Count == 0)
-            {
-                return false;
-            }
-            double double_ = unitPoint3.X - unitPoint_1.X;
-            double double_2 = unitPoint3.Y - unitPoint_1.Y;
-            UnitPoint offSet = new(double_, double_2);
-            unitPoint_1 = unitPoint3;
-            for (int i = 0; i < LstCopy.Count; i++)
-            {
-                LstCopy[i].Move(offSet);
-            }
-            return true;
-        }
-
         public bool HandleMouseMoveForMoveQuick(UnitPoint unitPoint3)
         {
             if (LstCopy.Count == 0)

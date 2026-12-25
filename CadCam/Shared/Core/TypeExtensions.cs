@@ -18,12 +18,6 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static partial class TypeExtensions
     {
 
-        public static List<T> ToListExtended<T>(this T[] gparam0)
-        {
-            List<T> list = [.. gparam0.Select(result => result)];
-            return list;
-        }
-
         private static List<IDrawObject> Smethod1(List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
