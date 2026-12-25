@@ -1,130 +1,53 @@
 using SteelsFab.CadCam.Shared.Core;
-using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 using System.Linq;
-using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class CadMarkCirclePointCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
     {
-        public override void Execute()
+        protected override void Revert()
         {
-            if (CanExecute())
+            List<CircleTool> circles = SmallCircles(shape => shape.OperationMode.Mode == CommonEnums.EOperationMode.Marking);
+            if (circles.Count == 0)
             {
-                _ = MarkingCommandArgs.IsCAD;
-                _ = MarkingCommandArgs.IsOverWrite;
-                OperationType currentOperationType = MarkingCommandArgs.CurrentOperationType;
-                _ = MarkingCommandArgs.SelectedMarkingOption;
-                _ = MarkingCommandArgs.SelectedMarkingValue;
-                _ = MarkingCommandArgs.ShapesToPerformMarking;
-                if (currentOperationType == OperationType.Apply)
-                {
-                    Apply();
-                }
-                else
-                {
-                    Revert();
-                }
-            }
-        }
-
-        private void Revert()
-        {
-            List<IDrawObject> shapesToPerformMarking = MarkingCommandArgs.ShapesToPerformMarking;
-            List<CircleTool> list = [.. from CircleTool circleTool_0 in shapesToPerformMarking.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Circle && idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking)
-                                     where IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue)
-                                     select circleTool_0];
-            if (list.IsNullOrEmpty())
-            {
-                _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                ShowNoMatch();
                 return;
             }
-            List<CommonEnums.EOperationMode> list2 = [];
-            foreach (CircleTool item in list)
-            {
-                list2.Add(item.OperationMode.Mode);
-                item.SetOperationMode(CommonEnums.EOperationMode.Cutting);
-                item.IsMarkingCommandApplied = false;
-            }
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode([.. list.Cast<IDrawObject>()], list2));
+            SetModes(circles, CommonEnums.EOperationMode.Cutting, false);
         }
 
-        private void Apply()
+        protected override void Apply()
         {
-            List<IDrawObject> shapesToPerformMarking = MarkingCommandArgs.ShapesToPerformMarking;
-            List<CircleTool> list = [.. from CircleTool circleTool_0 in shapesToPerformMarking.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Circle && idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Marking)
-                                     where IsSmallerThan(circleTool_0.CircleParam.Radius * 2.0, MarkingCommandArgs.SelectedMarkingValue)
-                                     select circleTool_0];
-            if (list.IsNullOrEmpty())
+            List<CircleTool> circles = SmallCircles(shape => shape.OperationMode.Mode != CommonEnums.EOperationMode.Marking);
+            List<IDrawObject> replaced = circles.Count == 0 ? [] : ReplaceExistingMarks(circles,
+                [.. CurrentCanvas.DataModel.ActiveDrawingObjects.Where(shape => shape.IsMarkingCommandApplied && shape.ObjectType != CommonEnums.EShape.Circle)]);
+            if (circles.Count == 0)
             {
-                _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                return;
-            }
-            List<IDrawObject> source = [.. CurrentCanvas.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => idrawObject_0.IsMarkingCommandApplied && idrawObject_0.ObjectType != CommonEnums.EShape.Circle)];
-            List<PointTool> list2 = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Point).Cast<PointTool>()];
-            List<LineTool> lines = [.. source.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line).Cast<LineTool>()];
-            List<IDrawObject> list3 = [];
-            bool isOverWrite = MarkingCommandArgs.IsOverWrite;
-            for (int num = 0; num < list.Count; num++)
-            {
-                CircleTool circle = list[num];
-                PointTool? pointTool = list2.FirstOrDefault(pointTool_0 => IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint));
-                if (pointTool != null)
-                {
-                    if (isOverWrite)
-                    {
-                        list3.Add(pointTool);
-                        _ = list2.Remove(pointTool);
-                    }
-                    else
-                    {
-                        list.RemoveAt(num);
-                        num--;
-                    }
-                    continue;
-                }
-                List<LineTool>? crossLinesOnCircle = GetCrossLinesOnCircle(circle, lines);
-                if (crossLinesOnCircle.IsNullOrEmpty())
-                {
-                    continue;
-                }
-                if (isOverWrite)
-                {
-                    list3.AddRange(crossLinesOnCircle);
-                    crossLinesOnCircle.ForEach(lineTool_0 =>
-                    {
-                        _ = lines.Remove(lineTool_0);
-                    });
-                }
-                else
-                {
-                    list.RemoveAt(num);
-                    num--;
-                }
-            }
-            if (list.IsNullOrEmpty())
-            {
-                _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                ShowNoMatch();
                 return;
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            if (!list3.IsNullOrEmpty())
+            if (replaced.Count > 0)
             {
-                CurrentCanvas.DataModel.DeleteObjects(list3);
+                CurrentCanvas.DataModel.DeleteObjects(replaced);
             }
-            List<CommonEnums.EOperationMode> list4 = [];
-            foreach (CircleTool item in list)
-            {
-                list4.Add(item.OperationMode.Mode);
-                item.SetOperationMode(CommonEnums.EOperationMode.Marking);
-                item.IsMarkingCommandApplied = true;
-            }
-            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode([.. list.Cast<IDrawObject>()], list4));
+            SetModes(circles, CommonEnums.EOperationMode.Marking, true);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+        }
+
+        private void SetModes(List<CircleTool> circles, CommonEnums.EOperationMode mode, bool markingApplied)
+        {
+            List<CommonEnums.EOperationMode> oldModes = [];
+            foreach (CircleTool circle in circles)
+            {
+                oldModes.Add(circle.OperationMode.Mode);
+                circle.SetOperationMode(mode);
+                circle.IsMarkingCommandApplied = markingApplied;
+            }
+            CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoOperationMode([.. circles.Cast<IDrawObject>()], oldModes));
         }
     }
 }
