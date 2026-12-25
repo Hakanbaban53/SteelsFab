@@ -1181,7 +1181,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return;
                 }
-                List<LeadPoint>? list2 = CommonCutLeadHelper.Smethod10(camshapeTool0, commonCutPartInfoClone, newLeadPointInput_);
+                List<LeadPoint>? list2 = CommonCutLeadHelper.CreateLeads(camshapeTool0, commonCutPartInfoClone, newLeadPointInput_);
                 if (list2 != null)
                 {
                     wpfcamCanvas1.ToolPath.AddRange(list2);
@@ -1230,7 +1230,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 unitPoint = new UnitPoint(cAMShapeTool.CurrentLocation.Location);
             }
             unitPoint0 -= unitPoint;
-            List<CommonCutType> list2 = CommonCutLeadHelper.Smethod_9(commonCutPartInfo.RequireCommonCutTypes());
+            List<CommonCutType> list2 = CommonCutLeadHelper.CloneWithParents(commonCutPartInfo.RequireCommonCutTypes());
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2.Select(commonCutType_0 => commonCutType_0.RequireModifiedShape()).ToList());
             UnitPoint unitPoint_2 = new UnitPoint(0.0, 0.0) - new UnitPoint(boundingRectangle.Location);
             if (!unitPoint_2.IsZero)
@@ -1240,7 +1240,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     commonCutType_0.Move(unitPoint_2);
                 });
             }
-            List<UnitPoint>? list3 = CommonCutLeadHelper.Smethod_0(list2, unitPoint0, wpfcamCanvas1.CoOrdinateSys.GetHitWidth());
+            List<UnitPoint>? list3 = CommonCutLeadHelper.FindMatchingPoints(list2, unitPoint0, wpfcamCanvas1.CoOrdinateSys.GetHitWidth());
             if (list3 == null)
             {
                 return;
@@ -1259,7 +1259,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<LeadPoint>? list4 = CreateLeadPointsAtPoints(list3, camshapeTool0, unitPoint_1, wpfcamCanvas1);
             if (list4 != null)
             {
-                CommonCutLeadHelper.Smethod8(wpfcamCanvas1.ToolPath, list4, camshapeTool0);
+                CommonCutLeadHelper.ReplaceLeads(wpfcamCanvas1.ToolPath, list4, camshapeTool0);
             }
         }
 
@@ -1512,7 +1512,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     toolPath[num2] = leadPoint6;
                     if (camshapeTool_0.CAMShapeParam.CommonCutObjects.Count > 0 && wpfcamCanvas_1.CurrentCommand is RepeatLeadOnIdenticalPartsCommand)
                     {
-                        toolPath = CommonCutLeadHelper.Smethod15(camshapeTool_0, wpfcamCanvas_1, idrawObject_0 as CloseShapeTool, unitPoint_0, toolPath);
+                        toolPath = CommonCutLeadHelper.PlaceMatchingLeads(camshapeTool_0, wpfcamCanvas_1, idrawObject_0 as CloseShapeTool, unitPoint_0, toolPath);
                     }
                     return true;
                 }
@@ -4631,7 +4631,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     toolPath[num2] = leadPoint6;
                     if (camshapeTool_0.CAMShapeParam.CommonCutObjects.Count > 0 && wpfcamCanvas_1.CurrentCommand is RepeatLeadOnIdenticalPartsCommand)
                     {
-                        toolPath = CommonCutLeadHelper.Smethod15(camshapeTool_0, wpfcamCanvas_1, idrawObject_0 as CloseShapeTool, unitPoint_0, toolPath);
+                        toolPath = CommonCutLeadHelper.PlaceMatchingLeads(camshapeTool_0, wpfcamCanvas_1, idrawObject_0 as CloseShapeTool, unitPoint_0, toolPath);
                     }
                     return true;
                 }

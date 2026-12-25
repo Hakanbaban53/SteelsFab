@@ -1433,7 +1433,7 @@ namespace SteelsFab.Tests
                 ToolPath path = canvas.ToolPath;
                 int count = path.Count;
 
-                Assert.Same(path, CommonCutLeadHelper.Smethod15(part, canvas, contour, new UnitPoint(1, 0), path));
+                Assert.Same(path, CommonCutLeadHelper.PlaceMatchingLeads(part, canvas, contour, new UnitPoint(1, 0), path));
                 Assert.Equal(count, path.Count);
                 return true;
             }, CancellationToken.None).ConfigureAwait(true);

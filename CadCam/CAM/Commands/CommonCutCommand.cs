@@ -2132,101 +2132,33 @@ namespace SteelsFab.CadCam.CAM.Commands
             };
         }
 
-        private static void Smethod25(double double_6, IEnumerable<IDrawObject> ienumerable_0, CommonEnums.EFlipType eFlipType_0)
-        {
-            foreach (IDrawObject item in ienumerable_0)
-            {
-                if (item is ArcTool)
-                {
-                    UnitPoint[] points = item.ShapeParam.Points;
-                    UnitPoint[] array = new UnitPoint[points.Length];
-                    for (int i = 0; i < points.Length; i++)
-                    {
-                        UnitPoint unitPoint = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y);
-                        ref UnitPoint reference = ref array[points.Length - i - 1];
-                        reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
-                    }
-                    item.ShapeParam.Points = array;
-                }
-                else
-                {
-                    UnitPoint[] points2 = item.ShapeParam.Points;
-                    UnitPoint[] array2 = new UnitPoint[points2.Length];
-                    for (int j = 0; j < points2.Length; j++)
-                    {
-                        UnitPoint unitPoint2 = (eFlipType_0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y);
-                        ref UnitPoint reference2 = ref array2[j];
-                        reference2 = PointHelper.GetRotatedPoint(points2[j], unitPoint2, 180.0);
-                    }
-                    item.ShapeParam.Points = array2;
-                }
-            }
-        }
-
-        private static void Smethod26(ref List<IDrawObject> list_0, LineTool lineTool_1)
-        {
-            double xWhole;
-            if (lineTool_1.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool_1.LineParam.EndPoint.XWhole))
-            {
-                xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).XWhole;
-                Smethod25(xWhole, list_0, CommonEnums.EFlipType.XFlip);
-                return;
-            }
-            if (lineTool_1.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool_1.LineParam.EndPoint.YWhole))
-            {
-                xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).YWhole;
-                Smethod25(xWhole, list_0, CommonEnums.EFlipType.YFlip);
-                return;
-            }
-            double double_0 = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
-            UnitPoint unitPoint_0 = lineTool_1.LineParam.StartPoint;
-            lineTool_1.RotateShape(0.0 - double_0, unitPoint_0);
-            list_0.ForEach(idrawObject_0 =>
-            {
-                idrawObject_0.RotateShape(0.0 - double_0, unitPoint_0);
-            });
-            xWhole = LineHelper.LineMidpoint(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).YWhole;
-            Smethod25(xWhole, list_0, CommonEnums.EFlipType.YFlip);
-            list_0.ForEach(idrawObject_0 =>
-            {
-                idrawObject_0.RotateShape(double_0, unitPoint_0);
-            });
-        }
-
-        private static void Smethod27(ref CloseShapeTool closeShapeTool_0, LineTool lineTool_1)
-        {
-            List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            Smethod26(ref list_, lineTool_1);
-            closeShapeTool_0.CloseShapeParam.DrawingObjects = list_;
-        }
-
         public static void GetMirroredShape(ref CAMShapeTool camshapeTool1, LineTool lineTool1)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool1);
             CloseShapeTool closeShapeTool_ = camshapeTool1.CAMShapeParam.RequireClosedShapeOuterLayer();
             ArgumentNullException.ThrowIfNull(lineTool1);
-            Smethod27(ref closeShapeTool_, (LineTool)lineTool1.Clone());
+            LineMirror.Mirror(closeShapeTool_, lineTool1);
             camshapeTool1.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool_;
             for (int i = 0; i < camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
                 CloseShapeTool closeShapeTool_2 = camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects[i];
-                Smethod27(ref closeShapeTool_2, (LineTool)lineTool1.Clone());
+                LineMirror.Mirror(closeShapeTool_2, lineTool1);
                 camshapeTool1.CAMShapeParam.ClosedShapeInnerObjects[i] = closeShapeTool_2;
             }
             for (int j = 0; j < camshapeTool1.CAMShapeParam.MarkingShapes.Count; j++)
             {
                 CloseShapeTool closeShapeTool_3 = camshapeTool1.CAMShapeParam.MarkingShapes[j];
-                Smethod27(ref closeShapeTool_3, (LineTool)lineTool1.Clone());
+                LineMirror.Mirror(closeShapeTool_3, lineTool1);
                 camshapeTool1.CAMShapeParam.MarkingShapes[j] = closeShapeTool_3;
             }
             for (int k = 0; k < camshapeTool1.CAMShapeParam.OpenShapes.Count; k++)
             {
                 CloseShapeTool closeShapeTool_4 = camshapeTool1.CAMShapeParam.OpenShapes[k];
-                Smethod27(ref closeShapeTool_4, (LineTool)lineTool1.Clone());
+                LineMirror.Mirror(closeShapeTool_4, lineTool1);
                 camshapeTool1.CAMShapeParam.OpenShapes[k] = closeShapeTool_4;
             }
             List<IDrawObject> list_ = [.. camshapeTool1.CAMShapeParam.CommonCutObjects];
-            Smethod26(ref list_, (LineTool)lineTool1.Clone());
+            LineMirror.Mirror(list_, lineTool1);
         }
 
         private static double Smethod29(Edge edge_0, Edge edge_1)
