@@ -47,7 +47,6 @@ SteelsCAM.CadCam.CAM.Lead.RemnantLeadPoint
 SteelsCAM.CadCam.CAM.Lead.ToolPath
 SteelsCAM.CadCam.CAM.Lead.ToolPathType
 SteelsCAM.CadCam.CAM.Nesting.IGroupedNestingAlgorithm
-SteelsCAM.CadCam.CAM.Nesting.INestingAlgorithm
 SteelsCAM.CadCam.CAM.Parts.BasePartInfo
 SteelsCAM.CadCam.CAM.Parts.CommonCutPartInfo
 SteelsCAM.CadCam.CAM.Parts.CommonCutType
