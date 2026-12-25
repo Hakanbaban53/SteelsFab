@@ -10,8 +10,6 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private readonly int minChildren;
 
-        private readonly bool sortOnBulkLoad = true;
-
         private RTreeNode root;
 
         private List<IDrawObject> UpdateItems { get; set; }
@@ -22,12 +20,6 @@ namespace SteelsFab.CadCam.Shared.Core
             maxChildren = Math.Max(4, maxEntries);
             minChildren = (int)Math.Max(2.0, Math.Ceiling(maxChildren * 0.4));
             Clear();
-        }
-
-        public RTree(bool sortItems)
-            : this()
-        {
-            sortOnBulkLoad = sortItems;
         }
 
         public void AddToUpdateList(IDrawObject drawObject)
@@ -324,10 +316,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     height = (int)Math.Ceiling(Math.Log(count) / Math.Log(capacity));
                     capacity = (int)Math.Ceiling(count / Math.Pow(capacity, height - 1));
-                    if (sortOnBulkLoad)
-                    {
-                        items.Sort(CompareByLeftEdge);
-                    }
+                    items.Sort(CompareByLeftEdge);
                 }
                 RTreeNode branch = new()
                 {
@@ -452,7 +441,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             RTreeNode node = path[level];
             int count = node.Children.Count;
-            SortChildrenForSplit(node, minChildren, count);
+            node.Children.Sort(CompareByLeftEdge);
             RTreeNode sibling = new()
             {
                 Height = node.Height
@@ -572,40 +561,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static void SortChildrenForSplit(RTreeNode rTreeNode, int int_2, int count)
+        private static int CompareByLeftEdge(RTreeNode first, RTreeNode second)
         {
-            _ = SortAndSumMargins(rTreeNode, int_2, count, CompareByLeftEdge);
-        }
-
-        private static int Compare(double double_0, double double_1)
-        {
-            return double_0 < double_1 ? -1 : double_0 > double_1 ? 1 : 0;
-        }
-
-        private static int CompareByLeftEdge(RTreeNode firstRTreeNode, RTreeNode secondRTreeNode)
-        {
-            return Compare(firstRTreeNode.Envelope.X1, secondRTreeNode.Envelope.X1);
-        }
-
-        private static double SortAndSumMargins(RTreeNode rtreeNode_1, int int_2, int count, Comparison<RTreeNode> comparison_0)
-        {
-            rtreeNode_1.Children.Sort(comparison_0);
-            Envelope envelope = EnvelopeOfChildren(rtreeNode_1, 0, int_2);
-            Envelope envelope2 = EnvelopeOfChildren(rtreeNode_1, count - int_2, count);
-            double num = envelope.Margin + envelope2.Margin;
-            for (int i = int_2; i < count - int_2; i++)
-            {
-                RTreeNode rTreeNode = rtreeNode_1.Children[i];
-                envelope.Extend(rTreeNode.Envelope);
-                num += envelope.Margin;
-            }
-            for (int index = count - int_2 - 1; index >= int_2; index--)
-            {
-                RTreeNode rTreeNode2 = rtreeNode_1.Children[index];
-                envelope2.Extend(rTreeNode2.Envelope);
-                num += envelope2.Margin;
-            }
-            return num;
+            double firstX = first.Envelope.X1;
+            double secondX = second.Envelope.X1;
+            return firstX < secondX ? -1 : firstX > secondX ? 1 : 0;
         }
     }
 }

@@ -6,8 +6,6 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         internal double Area => (X2 - X1) * (Y2 - Y1);
 
-        internal double Margin => X2 - X1 + (Y2 - Y1);
-
         public double X1 { get; private set; }
 
         public double Y1 { get; private set; }
