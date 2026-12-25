@@ -151,7 +151,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             if (e.EditAction == Av.DataGridEditAction.Commit)
             {
-                Method39();
+                RefreshPartColors();
             }
         }
 
@@ -364,7 +364,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             try
             {
                 ApplyOptionLanguage(CurrentLanguage);
-                Method26();
+                FillLanguages();
                 CmbLanguage.SelectedValue = CurrentLanguage;
             }
             finally { synchronizingSettings = false; }

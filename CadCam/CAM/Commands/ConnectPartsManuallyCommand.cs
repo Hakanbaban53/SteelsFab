@@ -82,11 +82,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     if (IsCurrentConnectionOnCorner)
                     {
-                        Method13(mousePoint);
+                        UpdateEdgeGuide(mousePoint);
                     }
                     else
                     {
-                        Method10(mousePoint);
+                        UpdatePointGuide(mousePoint);
                     }
                 }
             }
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     processingPoint = true;
                     try
                     {
-                        bool continueCommand = await Method21(mousePoint).ConfigureAwait(true);
+                        bool continueCommand = await HandleClickAsync(mousePoint).ConfigureAwait(true);
                         if (CurrentCanvas.CurrentCommand != this)
                         {
                             return;
@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void Cancel()
         {
-            Method25();
+            ClearGuides();
         }
 
         private async Task<bool> ConfirmConnection(CamCanvas canvas, LineTool first, LineTool second, CAMShapeTool from, CAMShapeTool to)
@@ -189,14 +189,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(drawObjects);
             if (closeShapes.IsNullOrEmpty())
             {
-                Method25();
+                ClearGuides();
                 return;
             }
             closeShapes.AddRange(otherCloseShapes);
             CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, thirdCloseShapes, fourthCloseShapes, otherDrawObjects);
             if (cAMShapeTool == null)
             {
-                Method25();
+                ClearGuides();
                 return;
             }
             cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
@@ -435,14 +435,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             return line.StartPoint.IsEmpty || line.EndPoint.IsEmpty ? null : LineTool.GetLine(line);
         }
 
-        private void Method6()
+        private void ResetSelection()
         {
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             FirstShape = null;
             FirstSelection = null;
         }
 
-        private void Method8(UnitPoint unitPoint_5, double lineOffset)
+        private void ShowCornerGuide(UnitPoint unitPoint_5, double lineOffset)
         {
             double length = lineOffset / 2.0;
             unitPoint_1 = unitPoint_5;
@@ -475,7 +475,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             projectionLines[3].LineParam.EndPoint = first;
         }
 
-        private void Method9(UnitPoint start, UnitPoint unitPoint_6, double lineOffset)
+        private void ShowPointGuide(UnitPoint start, UnitPoint unitPoint_6, double lineOffset)
         {
             double double_2 = lineOffset / 2.0;
             double num = ConversionHelper.DegressToRadians(-90.0);
@@ -489,14 +489,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             SetProjectionPoints(first, second, third, fourth);
         }
 
-        private void Method10(UnitPoint unitPoint)
+        private void UpdatePointGuide(UnitPoint unitPoint)
         {
             if (projectionLines.Length == 0)
             {
                 return;
             }
 
-            Method9(unitPoint_1, unitPoint, LineOffset);
+            ShowPointGuide(unitPoint_1, unitPoint, LineOffset);
             double degree = LineHelper.LineAngle(unitPoint_1, unitPoint);
             foreach (LineTool line in projectionLines)
             {
@@ -504,7 +504,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void Method11(UnitPoint unitPoint, double lineOffset)
+        private void ShowEdgeGuide(UnitPoint unitPoint, double lineOffset)
         {
             if (PreviousObject is { } previous && NextObject is { } next &&
                 GetCornerGuideEdges(previous, next) is { } edges)
@@ -563,14 +563,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             SetProjectionPoints(unitPoint, second, third, fourth);
         }
 
-        private void Method13(UnitPoint unitPoint)
+        private void UpdateEdgeGuide(UnitPoint unitPoint)
         {
             if (projectionLines.Length == 0)
             {
                 return;
             }
 
-            Method11(unitPoint, LineOffset);
+            ShowEdgeGuide(unitPoint, LineOffset);
             double degree = LineHelper.LineAngle(CornerConnectingPoint, unitPoint);
             foreach (LineTool line in projectionLines)
             {
@@ -592,11 +592,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             NextObject = next;
             if (previous is LineTool && next is LineTool)
             {
-                Method17(lineOffset);
+                ConnectAtMeetingLines(lineOffset);
             }
             else if ((previous is CurveTool && next is LineTool) || (previous is LineTool && next is CurveTool))
             {
-                Method18(lineOffset);
+                ConnectAtCorner(lineOffset);
             }
         }
 
@@ -661,7 +661,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             };
         }
 
-        private void Method17(double lineOffset)
+        private void ConnectAtMeetingLines(double lineOffset)
         {
             if (PreviousObject is not LineTool previous || NextObject is not LineTool next)
             {
@@ -679,10 +679,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 next.ShapeParam.ChangeParameterOrder();
             }
-            Method19(lineOffset);
+            ShowFloatingGuide(lineOffset);
         }
 
-        private void Method18(double lineOffset)
+        private void ConnectAtCorner(double lineOffset)
         {
             if (PreviousObject is not { } previous || NextObject is not { } next)
             {
@@ -701,11 +701,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!point.IsNullOrEmpty() && !point.IsNaN && !point.IsEmpty)
             {
                 CornerConnectingPoint = point;
-                Method19(lineOffset);
+                ShowFloatingGuide(lineOffset);
             }
         }
 
-        private void Method19(double length)
+        private void ShowFloatingGuide(double length)
         {
             double num = ConversionHelper.DegressToRadians(-90.0);
             double angle = ConversionHelper.DegressToRadians(90.0);
@@ -722,7 +722,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return -1;
             }
             IDrawObject idrawObject_ = drawingObjects[int_1];
-            if (Smethod1(idrawObject_))
+            if (IsGeneratedArc(idrawObject_))
             {
                 return int_1;
             }
@@ -746,14 +746,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (num2 < num3)
             {
-                return Smethod1(drawingObjects[num]) ? num : int_1;
+                return IsGeneratedArc(drawingObjects[num]) ? num : int_1;
             }
             int nextIndex = ShapeHelper.GetNextIndex(int_1, drawingObjects.Count);
             IDrawObject drawObject = drawingObjects[nextIndex];
-            return Smethod1(drawObject) ? nextIndex : int_1;
+            return IsGeneratedArc(drawObject) ? nextIndex : int_1;
         }
 
-        private ConnectingResult Method20(CamCanvas wPFCamCanvas, UnitPoint unitPoint, CAMShapeTool camShape)
+        private ConnectingResult FindConnectionTarget(CamCanvas wPFCamCanvas, UnitPoint unitPoint, CAMShapeTool camShape)
         {
             ConnectingResult connectingResult = new()
             {
@@ -905,12 +905,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             return connectingResult2;
         }
 
-        private static bool Smethod1(IDrawObject drawObject)
+        private static bool IsGeneratedArc(IDrawObject drawObject)
         {
             return drawObject.ShapeParam.IsGeneratedObject() && (drawObject is CurveTool || drawObject is ArcTool);
         }
 
-        private async Task<bool> Method21(UnitPoint unitPoint)
+        private async Task<bool> HandleClickAsync(UnitPoint unitPoint)
         {
             if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
@@ -946,7 +946,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
                             if (LineOffset == -1.0)
                             {
-                                Method6();
+                                ResetSelection();
                                 break;
                             }
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
@@ -956,12 +956,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                                 return true;
                             }
-                            ConnectingResult connectingResult2 = Method20(wPFCamCanvas, unitPoint, cAMShapeTool);
+                            ConnectingResult connectingResult2 = FindConnectionTarget(wPFCamCanvas, unitPoint, cAMShapeTool);
                             IsCurrentConnectionOnCorner = connectingResult2.IsClickedOnSPorEP;
                             FirstSelection = connectingResult2;
                             if (!connectingResult2.IsClickedOnSPorEP)
                             {
-                                Method8(unitPoint, LineOffset);
+                                ShowCornerGuide(unitPoint, LineOffset);
                             }
                             else
                             {
@@ -989,7 +989,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 break;
                             }
-                            ConnectingResult secondSelection = Method20(wPFCamCanvas, unitPoint, cAMShapeTool);
+                            ConnectingResult secondSelection = FindConnectionTarget(wPFCamCanvas, unitPoint, cAMShapeTool);
                             if (!secondSelection.IsClickedOnSPorEP)
                             {
                                 if (!firstSelection.IsClickedOnSPorEP)
@@ -1024,7 +1024,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
                             CurrentCanvas.DoInvalidate();
                             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-                            Method25();
+                            ClearGuides();
                             return true;
                         }
                     case CommandEnums.CommandStatusExtended.None:
@@ -1162,7 +1162,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 connectionLine, connectionLine2, 0.01, bool_, bool1: true, objectsBetweenIndexes, objectsBetweenIndexes2, otherUnitPoint, ref otherConnectionData);
             RecordCornerMeetingPoints(otherConnectionData.ShapeData1, otherPrevious, drawObject);
             _ = drawObjects.RemoveAll(drawObject3 => drawObjects.FirstOrDefault(drawObject4 => drawObject4 is LineTool line && line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject3.Id, StringComparison.Ordinal) ?? false);
-            _ = drawObjects.RemoveAll(drawObject3 => drawObjects.FirstOrDefault(drawObject4 => drawObject4 is CurveTool curve && Method30(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject3.Id, StringComparison.Ordinal) ?? false);
+            _ = drawObjects.RemoveAll(drawObject3 => drawObjects.FirstOrDefault(drawObject4 => drawObject4 is CurveTool curve && NormalizedSweep(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject3.Id, StringComparison.Ordinal) ?? false);
             List<IDrawObject> otherDrawObjects = ConnectPartCommandHelper.UpdateCloseShape(connectingResult3.OuterCloseShapeDrawObjects, otherConnectionData.ShapeData2.RequireEffectiveObject1(), otherConnectionData.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, point, bool0: false, ref otherConnectionData);
             if (!ConnectPartCommandHelper.IsvalidConnectionToConnection(wPFCamCanvas, camshapeTool2, camshapeTool3, connectionLine, connectionLine2))
             {
@@ -1182,14 +1182,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(drawObjects);
             if (closeShapes.IsNullOrEmpty())
             {
-                Method25();
+                ClearGuides();
                 return;
             }
             closeShapes.AddRange(otherCloseShapes);
             CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, thirdCloseShapes, fourthCloseShapes, thirdDrawObjects);
             if (cAMShapeTool == null)
             {
-                Method25();
+                ClearGuides();
                 return;
             }
             cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
@@ -1435,7 +1435,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 connectionLine, connectionLine2, 0.01, bool_, bool1: true, objectsBetweenIndexes, objectsBetweenIndexes2, thirdUnitPoint, ref otherConnectionData);
             RecordCornerMeetingPoints(otherConnectionData.ShapeData1, otherPrevious, drawObject);
             _ = drawObjects.RemoveAll(drawObject5 => drawObjects.FirstOrDefault(drawObject6 => drawObject6 is LineTool line && line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
-            _ = drawObjects.RemoveAll(drawObject5 => drawObjects.FirstOrDefault(drawObject6 => drawObject6 is CurveTool curve && Method30(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
+            _ = drawObjects.RemoveAll(drawObject5 => drawObjects.FirstOrDefault(drawObject6 => drawObject6 is CurveTool curve && NormalizedSweep(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
             IDrawObject? idrawObject_5 = null;
             int index3 = otherDrawObjects.FindIndex(drawObject5 => drawObject5.Id.Equals(idrawObject_1.Id, StringComparison.Ordinal));
             int index4 = otherDrawObjects.FindIndex(drawObject5 => drawObject5.Id.Equals(fourthDrawObject.Id, StringComparison.Ordinal));
@@ -1470,7 +1470,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 connectionLine, connectionLine2, 0.01, !bool_, bool1: false, objectsBetweenIndexes, objectsBetweenIndexes2, fourthUnitPoint, ref otherConnectionData);
             RecordCornerMeetingPoints(otherConnectionData.ShapeData2, thirdPrevious, otherNext);
             _ = otherDrawObjects.RemoveAll(drawObject5 => otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6 is LineTool line && line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
-            _ = otherDrawObjects.RemoveAll(drawObject5 => otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6 is CurveTool curve && Method30(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
+            _ = otherDrawObjects.RemoveAll(drawObject5 => otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6 is CurveTool curve && NormalizedSweep(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
             drawObjects.AddRange(otherDrawObjects);
             drawObjects.Add(lineTool);
             drawObjects.Add(second);
@@ -1485,14 +1485,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(drawObjects);
             if (closeShapes.IsNullOrEmpty())
             {
-                Method25();
+                ClearGuides();
                 return;
             }
             closeShapes.AddRange(otherCloseShapes);
             CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapes, thirdCloseShapes, fourthCloseShapes, thirdDrawObjects);
             if (cAMShapeTool == null)
             {
-                Method25();
+                ClearGuides();
                 return;
             }
             cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
@@ -1675,7 +1675,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : null;
         }
 
-        private void Method25()
+        private void ClearGuides()
         {
             foreach (LineTool line in projectionLines)
             {
@@ -1849,7 +1849,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static double Method30(double sweepAngle)
+        private static double NormalizedSweep(double sweepAngle)
         {
             return sweepAngle.RoundToSmallPrecision() % 360.0;
         }

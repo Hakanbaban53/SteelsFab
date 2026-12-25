@@ -492,16 +492,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             _ = MaterialLeadSettingsDataProvider.Instance;
             _ = MaterialAlternativeLeadSettingsDataProvider.Instance;
             LoadMachineChoices();
-            Method25();
-            Method26();
-            Method6();
+            FillMeasurementUnits();
+            FillLanguages();
+            LoadConfigurationIntoControls();
             TxtSheetWidth.Text = SheetWidth.ToString(CultureInfo.InvariantCulture);
             TxtSheetHeight.Text = SheetHeight.ToString(CultureInfo.InvariantCulture);
             CmbLanguage.SelectionChanged += CmbLanguageSelectionChanged;
-            Method2();
-            Method41();
+            UpdateNavigationButtons();
+            ShowInvalidFileNameChars();
             CanGenerate3DSheet = true;
-            Method40(null);
+            Show3DSheetPreview(null);
             bool_6 = true;
             LoadAutosaveWorkspace();
         }
@@ -523,7 +523,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             tabExcelSettings.IsVisible = visible;
         }
 
-        private void Method2()
+        private void UpdateNavigationButtons()
         {
             if (autosaveWorkspace || OptionDialogTabs == null)
             {
@@ -706,7 +706,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method3()
+        private void FillSimulationKerfChoices()
         {
             CmbSimulationKurf.Items.Clear();
             ComboBoxItem comboBoxItem = new() { Content = OptionText("Real") };
@@ -723,7 +723,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             comboBoxItem.IsSelected = true;
         }
 
-        private double Method4()
+        private double SelectedThickness()
         {
             double result = 0.0;
             if (CmbMaterilType.SelectedItem == null)
@@ -940,7 +940,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 configuration.RulerStyle = CommonEnums.RulerStyle.Thick;
             }
             configuration.BevelSetting.WorkDistance = Convert.ToDouble((TxtWorkDistance.Text ?? throw new UnreachableException("Text has no value.")).Trim(), CultureInfo.CurrentCulture);
-            configuration.BevelSetting.CuttingAmperage = Method4();
+            configuration.BevelSetting.CuttingAmperage = SelectedThickness();
             configuration.BevelSetting.HeightControl = ChkHeightControl.IsChecked == true;
             configuration.ShowBevelTopObjects = ChkShowTopBevelObjects.IsChecked ?? false;
             configuration.ShowBevelSideObjects = ChkShowSideBevelObjects.IsChecked ?? false;
@@ -959,7 +959,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 float microJointThicknessValueByThicknessIdAndTypeId = MaterialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(configuration.MaterialTypeId, configuration.MaterialThicknessId);
                 configuration.MicroJointLength = microJointThicknessValueByThicknessIdAndTypeId;
             }
-            Method39();
+            RefreshPartColors();
             if (CmbMachine.SelectedItem != null)
             {
                 KeyValuePair<int, string> keyValuePair = (KeyValuePair<int, string>)CmbMachine.SelectedItem;
@@ -1001,7 +1001,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             IsShowBevelBottomChanged = bool_4 != configuration.ShowBevelBottomObjects;
         }
 
-        private void Method6()
+        private void LoadConfigurationIntoControls()
         {
             Configuration configuration = Configuration.Clone();
             bool flag = false;
@@ -1038,7 +1038,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             ChkManualLeadInput.IsChecked = configuration.UseManualLeadInLeadOutSettings;
             if (ChkManualLeadInput.IsChecked != true)
             {
-                Method38(false);
+                EnableDatabaseLeadSettings(false);
             }
             SheetWidth = configuration.SheetWidth.RoundToThreePrecision();
             SheetHeight = configuration.SheetHeight.RoundToThreePrecision();
@@ -1245,7 +1245,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             else
             {
-                Method36(isChecked: true);
+                SetAllSnapPoints(isChecked: true);
                 configuration.SnapPointSettings = new SnapPointSettings(bool0: true)
                 {
                     VertexSnapPointEnable = CbVertexSnapPoint.IsChecked == true,
@@ -1303,7 +1303,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 GrdPipeFields.IsVisible = true;
                 ChkZeroLeadInOut.IsVisible = true;
-                Method37(!(ChkZeroLeadInOut.IsChecked ?? true));
+                EnableLeadInput(!(ChkZeroLeadInOut.IsChecked ?? true));
             }
             TxtConvertToArcsTolerance.Text = configuration.ConvertToArcsTolerance.ToString(CultureInfo.CurrentCulture);
             TxtDetectErrorTolerance.Text = configuration.ToleranceValue.ToString(CultureInfo.CurrentCulture);
@@ -1363,7 +1363,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 return;
             }
-            Method2();
+            UpdateNavigationButtons();
         }
 
         private async void OnNextClicked(object sender, RoutedEventArgs e)
@@ -1586,7 +1586,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (bool_0 && CmbMaterilType.SelectedValue != null)
             {
-                Method24();
+                LoadDefaultThickness();
                 CmbThickness.SelectedValue = (stockSheetInfo_0 ?? throw new UnreachableException("stockSheetInfo_0 has no value.")).MaterialThicknessId;
                 OnThicknessSelectionChanged(CmbThickness, e);
                 if (CmbThickness.SelectedValue == null)
@@ -1610,8 +1610,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         Convert.ToInt32(CmbThickness.SelectedValue, CultureInfo.CurrentCulture)).ToString(CultureInfo.CurrentCulture);
                     TxtCuttingOffset.IsEnabled = false;
                 }
-                Method21();
-                Method40(SheetCamShape);
+                SaveLeadDatabaseChoice();
+                Show3DSheetPreview(SheetCamShape);
             }
         }
 
@@ -1669,7 +1669,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             LeadSettings.IsUseFromDb = ChkUseLeadSettingsFromDB.IsChecked ?? false;
             if (!flag && configuration.MaterialThicknessId > -1)
             {
-                Method21();
+                SaveLeadDatabaseChoice();
             }
             else
             {
@@ -1715,7 +1715,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method21()
+        private void SaveLeadDatabaseChoice()
         {
             if (ChkUseLeadSettingsFromDB.IsChecked != false)
             {
@@ -1760,7 +1760,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 MaterialTypeDataProvider.Flush();
                 CmbMaterilType.ItemsSource = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(CurrentMaterialId);
                 Dictionary<int, string> dictionary_ = (Dictionary<int, string>)stockSheetInfo_0.Method_1();
-                int num = Method22(dictionary_, out int int_);
+                int num = SelectFirstMaterial(dictionary_, out int int_);
                 if (num >= 0)
                 {
                     CmbMaterilType.SelectedIndex = num;
@@ -1791,14 +1791,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         CanGenerate3DSheet = true;
                         SheetCamShape = cAMShapeTool;
-                        Method40(cAMShapeTool);
+                        Show3DSheetPreview(cAMShapeTool);
                     }
                 }
             }
             _ = btnNext.Focus();
         }
 
-        private int Method22(Dictionary<int, string> dictionary_0, out int key)
+        private int SelectFirstMaterial(Dictionary<int, string> dictionary_0, out int key)
         {
             key = -1;
             int result = -1;
@@ -1897,11 +1897,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             bool_1 = true;
             SheetCamShape = cAMShapeTool;
             CanGenerate3DSheet = true;
-            Method40(cAMShapeTool);
+            Show3DSheetPreview(cAMShapeTool);
             return true;
         }
 
-        private void Method24()
+        private void LoadDefaultThickness()
         {
             if (CmbMaterilType.SelectedValue == null)
             {
@@ -1922,7 +1922,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             stockSheetInfo_0.MaterialThicknessId = materialThicknessId;
         }
 
-        private void Method25()
+        private void FillMeasurementUnits()
         {
             string[] names = Enum.GetNames<CommonEnums.EMeasurementUnit>();
             foreach (string newItem in names)
@@ -1931,7 +1931,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method26()
+        private void FillLanguages()
         {
             Configuration configuration = Configuration.GetConfiguration();
             _ = configuration.CurrentLanguage;
@@ -2079,7 +2079,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return path;
         }
 
-        private void Method36(bool isChecked)
+        private void SetAllSnapPoints(bool isChecked)
         {
             CbVertexSnapPoint.IsChecked = isChecked;
             CbMidSnapPoint.IsChecked = isChecked;
@@ -2104,7 +2104,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             ChkFillPartsWithColor.IsChecked = false;
         }
 
-        private void Method37(bool isEnabled)
+        private void EnableLeadInput(bool isEnabled)
         {
             LeadSettings.IsEnabled = isEnabled;
             ChkManualLeadInput.IsEnabled = isEnabled;
@@ -2114,14 +2114,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private void ChkZeroLeadInOutChecked(object? sender, RoutedEventArgs e)
         {
             bool flag = ChkZeroLeadInOut.IsChecked ?? true;
-            Method37(!flag);
+            EnableLeadInput(!flag);
         }
 
         private async void ChkManualLeadInputChecked(object? sender, RoutedEventArgs e)
         {
             if (ChkManualLeadInput.IsChecked != true)
             {
-                Method38(false);
+                EnableDatabaseLeadSettings(false);
                 return;
             }
 
@@ -2138,10 +2138,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     return;
                 }
             }
-            Method38(true);
+            EnableDatabaseLeadSettings(true);
         }
 
-        private void Method38(bool isEnabled)
+        private void EnableDatabaseLeadSettings(bool isEnabled)
         {
             ChkUseLeadSettingsFromDB.IsEnabled = isEnabled;
             LeadSettings.IsEnabled = isEnabled && !workspaceUnitChanged;
@@ -2185,7 +2185,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method39()
+        private void RefreshPartColors()
         {
             if (MPartInfos == null || MPartInfosList == null)
             {
@@ -2289,7 +2289,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             int selectedIndex = CmbSimulationKurf.SelectedIndex;
             try
             {
-                Method3();
+                FillSimulationKerfChoices();
                 if (selectedIndex > -1)
                 {
                     CmbSimulationKurf.SelectedIndex = selectedIndex;
@@ -2301,7 +2301,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method40(CAMShapeTool? camShape)
+        private void Show3DSheetPreview(CAMShapeTool? camShape)
         {
             if (!CanGenerate3DSheet || CamCanvas == null || CmbThickness.SelectedItem == null)
             {
@@ -2358,7 +2358,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 SheetHeight = value;
             }
 
-            Method40(SheetCamShape);
+            Show3DSheetPreview(SheetCamShape);
         }
 
         private static (bool Valid, double Value) ReadSheetDimension(SheetTextBox field)
@@ -2366,17 +2366,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return ReadNumber(field.Text, double.Epsilon, Math.Ceiling(CommonConstants.GetMaximumSheetLength()));
         }
 
-        private void Method41()
+        private void ShowInvalidFileNameChars()
         {
             StringBuilder stringBuilder = new();
             Path.GetInvalidFileNameChars().ToList().ForEach(char_0 =>
             {
-                _ = stringBuilder.Append(Method42(char_0));
+                _ = stringBuilder.Append(PrintableChar(char_0));
             });
             TbkInvalidFileNameChar.Text = stringBuilder.ToString();
         }
 
-        private static string Method42(char char_0)
+        private static string PrintableChar(char char_0)
         {
             return char.IsWhiteSpace(char_0) ? string.Empty : $"{char_0:c}";
         }
@@ -2396,7 +2396,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public void Dispose()
         {
-            Method43();
+            DetachEventHandlers();
             AppTheme.Changed -= RefreshAvaloniaSettingsTheme;
             ReplacePdfLogoPreview(null);
             pendingPdfLogo = null;
@@ -2404,7 +2404,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Preview3DBevelHelper.Dispose();
         }
 
-        private void Method43()
+        private void DetachEventHandlers()
         {
             if (CmbLanguage != null)
             {
