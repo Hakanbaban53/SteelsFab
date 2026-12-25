@@ -7,7 +7,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
 {
-    internal partial class UcEditLineInputControl : UcLineInputControlBase
+    internal partial class UcEditLineInputControl : UcStartLengthAngleInputControlBase
     {
         public UcEditLineInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {

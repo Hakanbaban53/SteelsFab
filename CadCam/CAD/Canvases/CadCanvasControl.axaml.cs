@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using SteelsFab.CadCam.Shared.Rendering;
@@ -179,7 +180,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 Vector2 scale = new(renderTarget.Transform.M11, renderTarget.Transform.M22);
                 bool flag = Method9(scale, BitmapScaling);
-                bool flag3 = Method_12();
+                bool flag3 = CanvasLayerState.NeedsRedraw(CurrentCanvas.DataModel);
                 Bitmap? activeLayerBitmap = bitmaps_0.ActiveLayerBitmap;
                 if (flag || flag3 || _IsBitmapRefreshRequired || activeLayerBitmap == null)
                 {
@@ -380,39 +381,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 dictionary_0[icanvasLayer_0.Type] = icanvasLayer_0.LayerGeometry;
             }
-        }
-
-        private bool Method_12()
-        {
-            if (CurrentCanvas.DataModel == null)
-            {
-                return false;
-            }
-            if (Method13(CurrentCanvas.DataModel.ImageLayer))
-            {
-                return true;
-            }
-            if (Method13(CurrentCanvas.DataModel.DimensionLayer))
-            {
-                return true;
-            }
-            if (Method13(CurrentCanvas.DataModel.BackgroundLayer))
-            {
-                return true;
-            }
-            foreach (ICanvasLayer canvasLayer in CurrentCanvas.DataModel.CanvasLayers)
-            {
-                if (canvasLayer.IsDirty || canvasLayer.IsSelectionDirty)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private static bool Method13(ICanvasLayer icanvasLayer_0)
-        {
-            return icanvasLayer_0 != null && (icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty);
         }
 
         private void Method14()

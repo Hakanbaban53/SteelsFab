@@ -8,7 +8,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
-    internal partial class UcDrawSplineInputControl : UcSplineInputControlBase
+    internal partial class UcDrawSplineInputControl : UcStartLengthAngleInputControlBase
     {
         public UcDrawSplineInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {

@@ -1,3 +1,4 @@
+using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.CAM.Nesting;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Rendering;
@@ -189,7 +190,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 }
                 Vector2 scale = new(renderTarget.Transform.M11, renderTarget.Transform.M22);
                 bool scaleChanged = IsScalingChanged(scale, BitmapScaling);
-                bool layersChanged = Method21();
+                bool layersChanged = CanvasLayerState.NeedsRedraw(CurrentCanvas.DataModel);
                 ICanvasLayer temporaryLayer = CurrentCanvas.DataModel.TemporaryLayer;
                 if (scaleChanged || _IsBitmapRefreshRequired)
                 {
@@ -614,39 +615,6 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 item.Value?.Clear();
             }
             dictionary_0.Clear();
-        }
-
-        private bool Method21()
-        {
-            if (CurrentCanvas.DataModel == null)
-            {
-                return false;
-            }
-            if (Method22(CurrentCanvas.DataModel.ImageLayer))
-            {
-                return true;
-            }
-            if (Method22(CurrentCanvas.DataModel.DimensionLayer))
-            {
-                return true;
-            }
-            if (Method22(CurrentCanvas.DataModel.BackgroundLayer))
-            {
-                return true;
-            }
-            foreach (ICanvasLayer canvasLayer in CurrentCanvas.DataModel.CanvasLayers)
-            {
-                if (canvasLayer.IsDirty || canvasLayer.IsSelectionDirty)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private static bool Method22(ICanvasLayer icanvasLayer_0)
-        {
-            return icanvasLayer_0 != null && (icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty);
         }
 
         internal void SetRulerOrigin(UnitPoint origin)

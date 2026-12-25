@@ -249,7 +249,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     break;
                                 }
                             case 2:
-                                Method2(cAMShapeTool, ibevel_);
+                                BevelAssignment.AssignToShape(CurrentCanvas, cAMShapeTool, ibevel_, ref bool_3);
                                 CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(cAMShapeTool, CurrentCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence);
                                 break;
                             default:
@@ -302,107 +302,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             wpfcamCanvas_0.IsBevelEdgeSelectionModeOn = bool_5;
         }
 
-        private void SetBevelParameter(IDrawObject drawingObject, IBevel newBevel)
-        {
-            if (!BevelShapeHelper.bool_0 && drawingObject.ShapeParam.IsGeneratedObject())
-            {
-                return;
-            }
-            if (drawingObject.ShapeParam.Bevel == null)
-            {
-                drawingObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(newBevel);
-                drawingObject.ShapeParam.Bevel.OffsetTopBevel = true;
-                if (newBevel.TopAngle == 0.0 || newBevel.TopHeight == 0.0)
-                {
-                    drawingObject.ShapeParam.Bevel.OffsetTopBevel = false;
-                }
-                drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
-                if (newBevel.BottomAngle == 0.0 || newBevel.BottomHeight == 0.0)
-                {
-                    drawingObject.ShapeParam.Bevel.OffsetBottomBevel = false;
-                }
-                bool_3 = true;
-                return;
-            }
-            IBevel bevel = BevelShapeHelper.CloneBevelParameters(drawingObject.ShapeParam.Bevel);
-            bool flag = false;
-            bool flag2 = false;
-            bool flag3 = false;
-            if (bevel.AppliedOn != newBevel.AppliedOn)
-            {
-                bool_3 = true;
-                drawingObject.ShapeParam.Bevel.AppliedOn = newBevel.AppliedOn;
-            }
-            if (bevel.TopAngle != newBevel.TopAngle || bevel.TopHeight != newBevel.TopHeight)
-            {
-                flag = true;
-                bool_3 = true;
-                drawingObject.ShapeParam.Bevel.AppliedOn = newBevel.AppliedOn;
-                drawingObject.ShapeParam.Bevel.TopAngle = newBevel.TopAngle;
-                drawingObject.ShapeParam.Bevel.TopHeight = newBevel.TopHeight;
-                drawingObject.ShapeParam.Bevel.OffsetTopBevel = true;
-            }
-            if (bevel.SideHeight != newBevel.SideHeight)
-            {
-                flag2 = true;
-                bool_3 = true;
-                drawingObject.ShapeParam.Bevel.AppliedOn = newBevel.AppliedOn;
-                drawingObject.ShapeParam.Bevel.SideHeight = newBevel.SideHeight;
-            }
-            if (bevel.BottomAngle != newBevel.BottomAngle || bevel.BottomHeight != newBevel.BottomHeight)
-            {
-                flag3 = true;
-                bool_3 = true;
-                drawingObject.ShapeParam.Bevel.AppliedOn = newBevel.AppliedOn;
-                drawingObject.ShapeParam.Bevel.BottomAngle = newBevel.BottomAngle;
-                drawingObject.ShapeParam.Bevel.BottomHeight = newBevel.BottomHeight;
-                drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
-            }
-            if (!flag3 && (flag || flag2))
-            {
-                bool_3 = true;
-                drawingObject.ShapeParam.Bevel.AppliedOn = newBevel.AppliedOn;
-                drawingObject.ShapeParam.Bevel.OffsetBottomBevel = true;
-            }
-        }
-
-        private void Method2(CAMShapeTool camshapeTool_0, IBevel ibevel_0)
-        {
-            _ = Configuration.GetConfiguration();
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true);
-            List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-            CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-            foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
-            {
-                SetBevelParameter(drawingObject, ibevel_0);
-            }
-            if (bool_3)
-            {
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camshapeTool_0.UniqueID, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
-            }
-            bool_3 = false;
-            foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
-            {
-                closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closedShapeInnerObject, bool0: true);
-                drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-                bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-                foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
-                {
-                    SetBevelParameter(drawingObject2, ibevel_0);
-                }
-                if (bool_3)
-                {
-                    CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camshapeTool_0.UniqueID, closedShapeInnerObject.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
-                }
-                bool_3 = false;
-            }
-        }
-
         private void Method4(IDrawObject idrawObject_0, IBevel ibevel_0)
         {
-            SetBevelParameter(idrawObject_0, ibevel_0);
+            BevelAssignment.Assign(idrawObject_0, ibevel_0, ref bool_3);
         }
 
         private void Method5(IBevel ibevel_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
@@ -478,7 +380,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (item3.Value >= 2)
                 {
-                    SetBevelParameter(item3.Key, ibevel_0);
+                    BevelAssignment.Assign(item3.Key, ibevel_0, ref bool_3);
                 }
             }
         }

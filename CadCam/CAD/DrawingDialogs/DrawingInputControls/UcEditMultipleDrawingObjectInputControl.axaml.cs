@@ -7,7 +7,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
 {
-    internal partial class UcEditMultipleDrawingObjectInputControl : UcLineInputControlBase
+    internal partial class UcEditMultipleDrawingObjectInputControl : UcStartLengthAngleInputControlBase
     {
         public UcEditMultipleDrawingObjectInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {

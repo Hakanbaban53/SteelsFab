@@ -5,7 +5,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
-    internal class UcLineInputControlBase : UcDrawingInputControlBase
+    internal class UcStartLengthAngleInputControlBase : UcDrawingInputControlBase
     {
         private UnitPointProperty? unitPointProperty_0;
 

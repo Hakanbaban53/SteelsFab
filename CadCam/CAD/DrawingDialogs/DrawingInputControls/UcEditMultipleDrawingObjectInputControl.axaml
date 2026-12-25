@@ -1,14 +1,14 @@
-<drawing:UcLineInputControlBase xmlns="https://github.com/avaloniaui"
+<drawing:UcStartLengthAngleInputControlBase xmlns="https://github.com/avaloniaui"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:drawing="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
          xmlns:input="using:SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls" xmlns:input2="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
          xmlns:converters="using:SteelsFab.CadCam.Shared.Converters"
          x:Class="SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls.UcEditMultipleDrawingObjectInputControl" x:ClassModifier="internal" x:DataType="input:UcEditMultipleDrawingObjectInputControl"
          ResourceName="UcMultipleDrawingObjectInputControl" Loaded="UcDrawingInputControlBase_Loaded">
-  <drawing:UcLineInputControlBase.Resources>
+  <drawing:UcStartLengthAngleInputControlBase.Resources>
     <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />
     <converters:DrawingInputPrecisionConverter x:Key="roundToPrecisionConverter" />
-  </drawing:UcLineInputControlBase.Resources>
+  </drawing:UcStartLengthAngleInputControlBase.Resources>
   <Border Classes="drawing-input-border">
     <Grid Margin="3">
       <Grid.RowDefinitions>
@@ -30,4 +30,4 @@
       <input2:DrawingNumericTextBox x:Name="txtAngle" LostFocus="TxtAngleLostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=Angle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Angle.Value, Mode=OneWay}" />
     </Grid>
   </Border>
-</drawing:UcLineInputControlBase>
+</drawing:UcStartLengthAngleInputControlBase>
