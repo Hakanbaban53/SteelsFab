@@ -9,8 +9,8 @@ namespace SteelsFab.Tests
     public class LastCutEdgeLeadPointTests
     {
         [Theory]
-        [InlineData("Method38")]
-        [InlineData("Method39")]
+        [InlineData("GetPreviousCloseShapeLastObject")]
+        [InlineData("GetNextCloseShapeFirstObject")]
         public void ACopyWithoutATargetShapeHasNoNeighbouringSide(string neighbourLookup)
         {
             LastCutEdgeLeadPoint copy = (LastCutEdgeLeadPoint)new LastCutEdgeLeadPoint().Clone();
