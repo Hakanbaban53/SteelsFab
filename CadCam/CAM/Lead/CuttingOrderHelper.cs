@@ -132,10 +132,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(configuration0);
             List<CAMShapeTool> list = configuration0.CuttingStrategy switch
             {
-                CommonEnums.CuttingStrategy.Strategy1 => SortByColumns(ienumerable0, configuration0),
-                CommonEnums.CuttingStrategy.Strategy2 => SortByColumnsZigZag(ienumerable0, configuration0),
-                CommonEnums.CuttingStrategy.Strategy3 => SortByRows(ienumerable0, configuration0),
-                CommonEnums.CuttingStrategy.Strategy4 => SortByRowsZigZag(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy1 => SortByColumns(ienumerable0, part => part.BoundingBox, configuration0.XAxisDirection, configuration0.YAxisDirection),
+                CommonEnums.CuttingStrategy.Strategy2 => SortByColumnsZigZag(ienumerable0, part => part.BoundingBox, configuration0.XAxisDirection, configuration0.YAxisDirection),
+                CommonEnums.CuttingStrategy.Strategy3 => SortByRows(ienumerable0, part => part.BoundingBox, configuration0.XAxisDirection, configuration0.YAxisDirection),
+                CommonEnums.CuttingStrategy.Strategy4 => SortByRowsZigZag(ienumerable0, part => part.BoundingBox, configuration0.XAxisDirection, configuration0.YAxisDirection),
                 CommonEnums.CuttingStrategy.Strategy5 => [.. ienumerable0],
                 _ => [.. ienumerable0],
             };
@@ -168,16 +168,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = SortByColumns(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumns(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
-                        result = SortByColumnsZigZag(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumnsZigZag(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
-                        result = SortByRows(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRows(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy4:
-                        result = SortByRowsZigZag(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRowsZigZag(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy5:
                     default:
@@ -196,16 +196,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = SortByColumns(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumns(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
-                        result = SortByColumnsZigZag(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumnsZigZag(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
-                        result = SortByRows(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRows(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy4:
-                        result = SortByRowsZigZag(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRowsZigZag(list_0, part => part.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy5:
                         result = SortByNearestNeighbour(axisDirection_0, axisDirection_1, list_0);
@@ -226,13 +226,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = SortContoursByColumns(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumns(list_0, contour => contour.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
                         result = SetCloseShapesAsStrategy2(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
-                        result = SortContoursByRows(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRows(list_0, contour => contour.BoundingBox, axisDirection_0, axisDirection_1);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy4:
                         result = SetCloseShapesAsStrategy4(axisDirection_0, axisDirection_1, list_0);
@@ -248,1090 +248,155 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list_0;
         }
 
-        private static List<CAMShapeTool> SortByColumns(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
+        /// <summary>Plain order: column by column (left to right for a positive X axis), each along the Y axis.</summary>
+        private static List<T> SortByColumns<T>(IEnumerable<T> shapes, Func<T, RectangleF> box, CommonEnums.AxisDirection xDirection, CommonEnums.AxisDirection yDirection)
         {
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
+            double Left(T shape)
             {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from camshapeTool_0 in ienumerable_0
-                            orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
-                            select camshapeTool_0];
-                }
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                        select camshapeTool_0];
+                return box(shape).Left.Round();
             }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
+            double Right(T shape)
             {
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round() descending, camshapeTool_0.BoundingBox.Bottom.Round()
-                        select camshapeTool_0];
+                return box(shape).Right.Round();
             }
-            return [.. from camshapeTool_0 in ienumerable_0
-                    orderby camshapeTool_0.BoundingBox.Bottom.Round() descending
-                    orderby camshapeTool_0.BoundingBox.Right.Round() descending
-                    select camshapeTool_0];
+            double Top(T shape)
+            {
+                return box(shape).Top.Round();
+            }
+            double Bottom(T shape)
+            {
+                return box(shape).Bottom.Round();
+            }
+            return (xDirection == CommonEnums.AxisDirection.Positive, yDirection == CommonEnums.AxisDirection.Positive) switch
+            {
+                (true, true) => [.. shapes.OrderBy(Left).ThenBy(Top).ThenBy(Right).ThenBy(Bottom)],
+                (true, false) => [.. shapes.OrderBy(Left).ThenByDescending(Bottom).ThenBy(Right).ThenBy(Top)],
+                (false, true) => [.. shapes.OrderByDescending(Right).ThenBy(Top).ThenByDescending(Left).ThenBy(Bottom)],
+                _ => [.. shapes.OrderByDescending(Right).ThenByDescending(Bottom)]
+            };
         }
 
-        private static List<CAMShapeTool> SortByColumns(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        /// <summary>Plain order: row by row (following the Y axis), each along the X axis.</summary>
+        private static List<T> SortByRows<T>(IEnumerable<T> shapes, Func<T, RectangleF> box, CommonEnums.AxisDirection xDirection, CommonEnums.AxisDirection yDirection)
         {
-            if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
+            double Left(T shape)
             {
-                if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from camshapeTool_0 in ienumerable_0
-                            orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
-                            select camshapeTool_0];
-                }
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                        select camshapeTool_0];
+                return box(shape).Left.Round();
             }
-            if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
+            double Right(T shape)
             {
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round() descending, camshapeTool_0.BoundingBox.Bottom.Round()
-                        select camshapeTool_0];
+                return box(shape).Right.Round();
             }
-            return [.. from camshapeTool_0 in ienumerable_0
-                    orderby camshapeTool_0.BoundingBox.Bottom.Round() descending
-                    orderby camshapeTool_0.BoundingBox.Right.Round() descending
-                    select camshapeTool_0];
+            double Top(T shape)
+            {
+                return box(shape).Top.Round();
+            }
+            double Bottom(T shape)
+            {
+                return box(shape).Bottom.Round();
+            }
+            return (xDirection == CommonEnums.AxisDirection.Positive, yDirection == CommonEnums.AxisDirection.Positive) switch
+            {
+                (true, true) => [.. shapes.OrderBy(Top).ThenBy(Left).ThenBy(Right).ThenBy(Bottom)],
+                (true, false) => [.. shapes.OrderByDescending(Bottom).ThenBy(Left).ThenBy(Right).ThenBy(Top)],
+                (false, true) => [.. shapes.OrderBy(Top).ThenByDescending(Right).ThenBy(Left).ThenBy(Bottom)],
+                _ => [.. shapes.OrderByDescending(Bottom).ThenByDescending(Right).ThenBy(Left).ThenBy(Top)]
+            };
         }
 
-        private static List<CAMShapeTool> SortByColumnsZigZag(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
+        /// <summary>
+        /// Zigzag by columns: walks a column along the Y axis, comes back on the next one, and so on.
+        /// </summary>
+        private static List<T> SortByColumnsZigZag<T>(IEnumerable<T> shapes, Func<T, RectangleF> box, CommonEnums.AxisDirection xDirection, CommonEnums.AxisDirection yDirection)
         {
-            List<CAMShapeTool> list2;
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
+            bool right = xDirection == CommonEnums.AxisDirection.Positive;
+            bool up = yDirection == CommonEnums.AxisDirection.Positive;
+            double Column(T shape)
             {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    List<CAMShapeTool> list = [];
-                    list2 = [.. ienumerable_0];
-                    bool flag = false;
-                    while (true)
-                    {
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                                 select camshapeTool_0];
-                        if ((list.Count == 0 || flag) && list2.Count != 0)
-                        {
-                            flag = false;
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CAMShapeTool cAMShapeTool = list2[0];
-                                    if (!(cAMShapeTool.BoundingBox.Y < list[^1].BoundingBox.Y))
-                                    {
-                                        list.Add(cAMShapeTool);
-                                        _ = list2.Remove(cAMShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00fa;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00fa;
-                                }
-                            }
-                            return list;
-                        IL_00fa:
-                            list2 = [.. from camshapeTool_0 in list2
-                                     orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round() descending
-                                     select camshapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CAMShapeTool cAMShapeTool2 = list2[0];
-                                if (!(cAMShapeTool2.BoundingBox.Bottom <= list[^1].BoundingBox.Bottom))
-                                {
-                                    goto end_IL_01b6;
-                                }
-                                list.Add(cAMShapeTool2);
-                                _ = list2.Remove(cAMShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01b6:
-                            break;
-                        }
-                        flag = true;
-                    }
-                }
-                List<CAMShapeTool> list3 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round() descending
-                             select camshapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool3 = list2[0];
-                                if (!(cAMShapeTool3.BoundingBox.Y > list3[^1].BoundingBox.Y))
-                                {
-                                    list3.Add(cAMShapeTool3);
-                                    _ = list2.Remove(cAMShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02c4;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02c4;
-                            }
-                        }
-                        return list3;
-                    IL_02c4:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                                 select camshapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool4 = list2[0];
-                            if (cAMShapeTool4.BoundingBox.Bottom < list3[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_0387;
-                            }
-                            list3.Add(cAMShapeTool4);
-                            _ = list2.Remove(cAMShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_0387:
-                        break;
-                    }
-                }
+                return right ? box(shape).Left.Round() : -box(shape).Right.Round();
             }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
+            double Y(T shape)
             {
-                List<CAMShapeTool> list4 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Top.Round()
-                             select camshapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool5 = list2[0];
-                                if (!(cAMShapeTool5.BoundingBox.Y < list4[^1].BoundingBox.Y))
-                                {
-                                    list4.Add(cAMShapeTool5);
-                                    _ = list2.Remove(cAMShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_048e;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_048e;
-                            }
-                        }
-                        return list4;
-                    IL_048e:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Bottom.Round() descending
-                                 select camshapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool6 = list2[0];
-                            if (cAMShapeTool6.BoundingBox.Bottom > list4[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_0551;
-                            }
-                            list4.Add(cAMShapeTool6);
-                            _ = list2.Remove(cAMShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0551:
-                        break;
-                    }
-                }
+                return up ? box(shape).Top.Round() : -box(shape).Bottom.Round();
             }
-            List<CAMShapeTool> list5 = [];
-            list2 = [.. ienumerable_0];
-            while (true)
+            double ReturnY(T shape)
             {
-                list2 = [.. from camshapeTool_0 in list2
-                         orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Bottom.Round() descending
-                         select camshapeTool_0];
-                if (list5.Count == 0)
+                return up ? -box(shape).Bottom.Round() : box(shape).Top.Round();
+            }
+            return SortZigZag(shapes,
+                remaining => remaining.OrderBy(Column).ThenBy(Y),
+                (next, last) => up ? !(box(next).Y < box(last).Y) : !(box(next).Y > box(last).Y),
+                remaining => remaining.OrderBy(Column).ThenBy(ReturnY),
+                (next, last) => up ? box(next).Bottom <= box(last).Bottom : !(box(next).Bottom < box(last).Bottom),
+                restartEveryTime: up);
+        }
+
+        /// <summary>
+        /// Zigzag by rows: walks a row along the X axis, comes back on the next one, and so on.
+        /// </summary>
+        private static List<T> SortByRowsZigZag<T>(IEnumerable<T> shapes, Func<T, RectangleF> box, CommonEnums.AxisDirection xDirection, CommonEnums.AxisDirection yDirection)
+        {
+            bool right = xDirection == CommonEnums.AxisDirection.Positive;
+            bool up = yDirection == CommonEnums.AxisDirection.Positive;
+            double Row(T shape)
+            {
+                return up ? box(shape).Top.Round() : -box(shape).Bottom.Round();
+            }
+            double X(T shape)
+            {
+                return right ? box(shape).Left.Round() : -box(shape).Right.Round();
+            }
+            double ReturnX(T shape)
+            {
+                return right ? -box(shape).Right.Round() : box(shape).Left.Round();
+            }
+            return SortZigZag(shapes,
+                remaining => remaining.OrderBy(Row).ThenBy(X),
+                (next, last) => right ? !(box(next).X < box(last).X) : !(box(next).Right > box(last).Right),
+                remaining => remaining.OrderBy(Row).ThenBy(ReturnX),
+                (next, last) => right ? box(next).Right <= box(last).Right : !(box(next).X < box(last).X),
+                restartEveryTime: up);
+        }
+
+        /// <summary>
+        /// Takes shapes in a forward pass while they keep advancing, then in a return pass, until none are left.
+        /// With restartEveryTime every later forward pass also starts by taking the first shape of its order.
+        /// </summary>
+        private static List<T> SortZigZag<T>(IEnumerable<T> shapes,
+            Func<IEnumerable<T>, IEnumerable<T>> forwardOrder, Func<T, T, bool> continuesForward,
+            Func<IEnumerable<T>, IEnumerable<T>> returnOrder, Func<T, T, bool> continuesBack,
+            bool restartEveryTime)
+        {
+            List<T> sorted = [];
+            List<T> remaining = [.. shapes];
+            void TakeFirst()
+            {
+                sorted.Add(remaining[0]);
+                remaining.RemoveAt(0);
+            }
+            while (remaining.Count > 0)
+            {
+                remaining = [.. forwardOrder(remaining)];
+                if (sorted.Count == 0 || restartEveryTime)
                 {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
+                    TakeFirst();
                 }
-                while (true)
+                while (remaining.Count > 0 && continuesForward(remaining[0], sorted[^1]))
                 {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CAMShapeTool cAMShapeTool7 = list2[0];
-                            if (!(cAMShapeTool7.BoundingBox.Y > list5[^1].BoundingBox.Y))
-                            {
-                                list5.Add(cAMShapeTool7);
-                                _ = list2.Remove(cAMShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_0659;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_0659;
-                        }
-                    }
-                    return list5;
-                IL_0659:
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Top.Round()
-                             select camshapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CAMShapeTool cAMShapeTool8 = list2[0];
-                        if (cAMShapeTool8.BoundingBox.Bottom < list5[^1].BoundingBox.Bottom)
-                        {
-                            goto end_IL_071c;
-                        }
-                        list5.Add(cAMShapeTool8);
-                        _ = list2.Remove(cAMShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_071c:
+                    TakeFirst();
+                }
+                if (remaining.Count == 0)
+                {
                     break;
                 }
-            }
-        }
-
-        private static List<CAMShapeTool> SortByColumnsZigZag(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
-        {
-            List<CAMShapeTool> list2;
-            if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
-            {
-                if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
+                remaining = [.. returnOrder(remaining)];
+                TakeFirst();
+                while (remaining.Count > 0 && continuesBack(remaining[0], sorted[^1]))
                 {
-                    List<CAMShapeTool> list = [];
-                    list2 = [.. ienumerable_0];
-                    bool flag = false;
-                    while (true)
-                    {
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                                 select camshapeTool_0];
-                        if (list.Count == 0 || flag)
-                        {
-                            flag = false;
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CAMShapeTool cAMShapeTool = list2[0];
-                                    if (!(cAMShapeTool.BoundingBox.Y < list[^1].BoundingBox.Y))
-                                    {
-                                        list.Add(cAMShapeTool);
-                                        _ = list2.Remove(cAMShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00e5;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00e5;
-                                }
-                            }
-                            return list;
-                        IL_00e5:
-                            list2 = [.. from camshapeTool_0 in list2
-                                     orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round() descending
-                                     select camshapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CAMShapeTool cAMShapeTool2 = list2[0];
-                                if (!(cAMShapeTool2.BoundingBox.Bottom <= list[^1].BoundingBox.Bottom))
-                                {
-                                    goto end_IL_01a1;
-                                }
-                                list.Add(cAMShapeTool2);
-                                _ = list2.Remove(cAMShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01a1:
-                            break;
-                        }
-                        flag = true;
-                    }
-                }
-                List<CAMShapeTool> list3 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round() descending
-                             select camshapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool3 = list2[0];
-                                if (!(cAMShapeTool3.BoundingBox.Y > list3[^1].BoundingBox.Y))
-                                {
-                                    list3.Add(cAMShapeTool3);
-                                    _ = list2.Remove(cAMShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02af;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02af;
-                            }
-                        }
-                        return list3;
-                    IL_02af:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                                 select camshapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool4 = list2[0];
-                            if (cAMShapeTool4.BoundingBox.Bottom < list3[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_0372;
-                            }
-                            list3.Add(cAMShapeTool4);
-                            _ = list2.Remove(cAMShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_0372:
-                        break;
-                    }
+                    TakeFirst();
                 }
             }
-            if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-            {
-                List<CAMShapeTool> list4 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Top.Round()
-                             select camshapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool5 = list2[0];
-                                if (!(cAMShapeTool5.BoundingBox.Y < list4[^1].BoundingBox.Y))
-                                {
-                                    list4.Add(cAMShapeTool5);
-                                    _ = list2.Remove(cAMShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_0474;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_0474;
-                            }
-                        }
-                        return list4;
-                    IL_0474:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Bottom.Round() descending
-                                 select camshapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool6 = list2[0];
-                            if (cAMShapeTool6.BoundingBox.Bottom > list4[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_0537;
-                            }
-                            list4.Add(cAMShapeTool6);
-                            _ = list2.Remove(cAMShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0537:
-                        break;
-                    }
-                }
-            }
-            List<CAMShapeTool> list5 = [];
-            list2 = [.. ienumerable_0];
-            while (true)
-            {
-                list2 = [.. from camshapeTool_0 in list2
-                         orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Bottom.Round() descending
-                         select camshapeTool_0];
-                if (list5.Count == 0)
-                {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                }
-                while (true)
-                {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CAMShapeTool cAMShapeTool7 = list2[0];
-                            if (!(cAMShapeTool7.BoundingBox.Y > list5[^1].BoundingBox.Y))
-                            {
-                                list5.Add(cAMShapeTool7);
-                                _ = list2.Remove(cAMShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_063f;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_063f;
-                        }
-                    }
-                    return list5;
-                IL_063f:
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Top.Round()
-                             select camshapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CAMShapeTool cAMShapeTool8 = list2[0];
-                        if (cAMShapeTool8.BoundingBox.Bottom < list5[^1].BoundingBox.Bottom)
-                        {
-                            goto end_IL_0702;
-                        }
-                        list5.Add(cAMShapeTool8);
-                        _ = list2.Remove(cAMShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_0702:
-                    break;
-                }
-            }
-        }
-
-        private static List<CAMShapeTool> SortByRows(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
-        {
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from camshapeTool_0 in ienumerable_0
-                            orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
-                            select camshapeTool_0];
-                }
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                        select camshapeTool_0];
-            }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
-                        select camshapeTool_0];
-            }
-            return [.. from camshapeTool_0 in ienumerable_0
-                    orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                    select camshapeTool_0];
-        }
-
-        private static List<CAMShapeTool> SortByRows(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
-        {
-            if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
-            {
-                if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from camshapeTool_0 in ienumerable_0
-                            orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
-                            select camshapeTool_0];
-                }
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                        select camshapeTool_0];
-            }
-            if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-            {
-                return [.. from camshapeTool_0 in ienumerable_0
-                        orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
-                        select camshapeTool_0];
-            }
-            return [.. from camshapeTool_0 in ienumerable_0
-                    orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending, camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round()
-                    select camshapeTool_0];
-        }
-
-        private static List<CAMShapeTool> SortByRowsZigZag(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
-        {
-            List<CAMShapeTool> list2;
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    List<CAMShapeTool> list = [];
-                    list2 = [.. ienumerable_0];
-                    bool flag = false;
-                    while (true)
-                    {
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round()
-                                 select camshapeTool_0];
-                        if (list.Count == 0 || flag)
-                        {
-                            flag = false;
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CAMShapeTool cAMShapeTool = list2[0];
-                                    if (!(cAMShapeTool.BoundingBox.X < list[^1].BoundingBox.X))
-                                    {
-                                        list.Add(cAMShapeTool);
-                                        _ = list2.Remove(cAMShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00ef;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00ef;
-                                }
-                            }
-                            return list;
-                        IL_00ef:
-                            list2 = [.. from camshapeTool_0 in list2
-                                     orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending
-                                     select camshapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CAMShapeTool cAMShapeTool2 = list2[0];
-                                if (!(cAMShapeTool2.BoundingBox.Right <= list[^1].BoundingBox.Right))
-                                {
-                                    goto end_IL_01ab;
-                                }
-                                list.Add(cAMShapeTool2);
-                                _ = list2.Remove(cAMShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01ab:
-                            break;
-                        }
-                        flag = true;
-                    }
-                }
-                List<CAMShapeTool> list3 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round()
-                             select camshapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool3 = list2[0];
-                                if (!(cAMShapeTool3.BoundingBox.X < list3[^1].BoundingBox.X))
-                                {
-                                    list3.Add(cAMShapeTool3);
-                                    _ = list2.Remove(cAMShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02b9;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02b9;
-                            }
-                        }
-                        return list3;
-                    IL_02b9:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending
-                                 select camshapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool4 = list2[0];
-                            if (cAMShapeTool4.BoundingBox.Right > list3[^1].BoundingBox.Right)
-                            {
-                                goto end_IL_037c;
-                            }
-                            list3.Add(cAMShapeTool4);
-                            _ = list2.Remove(cAMShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_037c:
-                        break;
-                    }
-                }
-            }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                List<CAMShapeTool> list4 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending
-                             select camshapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool5 = list2[0];
-                                if (!(cAMShapeTool5.BoundingBox.Right > list4[^1].BoundingBox.Right))
-                                {
-                                    list4.Add(cAMShapeTool5);
-                                    _ = list2.Remove(cAMShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_0483;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_0483;
-                            }
-                        }
-                        return list4;
-                    IL_0483:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round()
-                                 select camshapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool6 = list2[0];
-                            if (cAMShapeTool6.BoundingBox.X < list4[^1].BoundingBox.X)
-                            {
-                                goto end_IL_0546;
-                            }
-                            list4.Add(cAMShapeTool6);
-                            _ = list2.Remove(cAMShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0546:
-                        break;
-                    }
-                }
-            }
-            List<CAMShapeTool> list5 = [];
-            list2 = [.. ienumerable_0];
-            while (true)
-            {
-                list2 = [.. from camshapeTool_0 in list2
-                         orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending
-                         select camshapeTool_0];
-                if (list5.Count == 0)
-                {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                }
-                while (true)
-                {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CAMShapeTool cAMShapeTool7 = list2[0];
-                            if (!(cAMShapeTool7.BoundingBox.Right > list5[^1].BoundingBox.Right))
-                            {
-                                list5.Add(cAMShapeTool7);
-                                _ = list2.Remove(cAMShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_064e;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_064e;
-                        }
-                    }
-                    return list5;
-                IL_064e:
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round()
-                             select camshapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CAMShapeTool cAMShapeTool8 = list2[0];
-                        if (cAMShapeTool8.BoundingBox.X < list5[^1].BoundingBox.X)
-                        {
-                            goto end_IL_0711;
-                        }
-                        list5.Add(cAMShapeTool8);
-                        _ = list2.Remove(cAMShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_0711:
-                    break;
-                }
-            }
-        }
-
-        private static List<CAMShapeTool> SortByRowsZigZag(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
-        {
-            List<CAMShapeTool> list2;
-            if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
-            {
-                if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-                {
-                    List<CAMShapeTool> list = [];
-                    list2 = [.. ienumerable_0];
-                    bool flag = false;
-                    while (true)
-                    {
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round()
-                                 select camshapeTool_0];
-                        if (list.Count == 0 || flag)
-                        {
-                            flag = false;
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CAMShapeTool cAMShapeTool = list2[0];
-                                    if (!(cAMShapeTool.BoundingBox.X < list[^1].BoundingBox.X))
-                                    {
-                                        list.Add(cAMShapeTool);
-                                        _ = list2.Remove(cAMShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00e5;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00e5;
-                                }
-                            }
-                            return list;
-                        IL_00e5:
-                            list2 = [.. from camshapeTool_0 in list2
-                                     orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending
-                                     select camshapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CAMShapeTool cAMShapeTool2 = list2[0];
-                                if (!(cAMShapeTool2.BoundingBox.Right <= list[^1].BoundingBox.Right))
-                                {
-                                    goto end_IL_01a1;
-                                }
-                                list.Add(cAMShapeTool2);
-                                _ = list2.Remove(cAMShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01a1:
-                            break;
-                        }
-                        flag = true;
-                    }
-                }
-                List<CAMShapeTool> list3 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round()
-                             select camshapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool3 = list2[0];
-                                if (!(cAMShapeTool3.BoundingBox.X < list3[^1].BoundingBox.X))
-                                {
-                                    list3.Add(cAMShapeTool3);
-                                    _ = list2.Remove(cAMShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02af;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02af;
-                            }
-                        }
-                        return list3;
-                    IL_02af:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending
-                                 select camshapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool4 = list2[0];
-                            if (cAMShapeTool4.BoundingBox.Right > list3[^1].BoundingBox.Right)
-                            {
-                                goto end_IL_0372;
-                            }
-                            list3.Add(cAMShapeTool4);
-                            _ = list2.Remove(cAMShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_0372:
-                        break;
-                    }
-                }
-            }
-            if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-            {
-                List<CAMShapeTool> list4 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending
-                             select camshapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CAMShapeTool cAMShapeTool5 = list2[0];
-                                if (!(cAMShapeTool5.BoundingBox.Right > list4[^1].BoundingBox.Right))
-                                {
-                                    list4.Add(cAMShapeTool5);
-                                    _ = list2.Remove(cAMShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_0474;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_0474;
-                            }
-                        }
-                        return list4;
-                    IL_0474:
-                        list2 = [.. from camshapeTool_0 in list2
-                                 orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round()
-                                 select camshapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CAMShapeTool cAMShapeTool6 = list2[0];
-                            if (cAMShapeTool6.BoundingBox.X < list4[^1].BoundingBox.X)
-                            {
-                                goto end_IL_0537;
-                            }
-                            list4.Add(cAMShapeTool6);
-                            _ = list2.Remove(cAMShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0537:
-                        break;
-                    }
-                }
-            }
-            List<CAMShapeTool> list5 = [];
-            list2 = [.. ienumerable_0];
-            while (true)
-            {
-                list2 = [.. from camshapeTool_0 in list2
-                         orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending
-                         select camshapeTool_0];
-                if (list5.Count == 0)
-                {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                }
-                while (true)
-                {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CAMShapeTool cAMShapeTool7 = list2[0];
-                            if (!(cAMShapeTool7.BoundingBox.Right > list5[^1].BoundingBox.Right))
-                            {
-                                list5.Add(cAMShapeTool7);
-                                _ = list2.Remove(cAMShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_063f;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_063f;
-                        }
-                    }
-                    return list5;
-                IL_063f:
-                    list2 = [.. from camshapeTool_0 in list2
-                             orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round()
-                             select camshapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CAMShapeTool cAMShapeTool8 = list2[0];
-                        if (cAMShapeTool8.BoundingBox.X < list5[^1].BoundingBox.X)
-                        {
-                            goto end_IL_0702;
-                        }
-                        list5.Add(cAMShapeTool8);
-                        _ = list2.Remove(cAMShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_0702:
-                    break;
-                }
-            }
+            return sorted;
         }
 
         private static List<CAMShapeTool> SortByNearestNeighbour(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
@@ -1397,43 +462,13 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             return cuttingStrategy_0 switch
             {
-                CommonEnums.CuttingStrategy.Strategy1 => SortContoursByColumns(axisDirection_0, axisDirection_1, ienumerable_0),
+                CommonEnums.CuttingStrategy.Strategy1 => SortByColumns(ienumerable_0, contour => contour.BoundingBox, axisDirection_0, axisDirection_1),
                 CommonEnums.CuttingStrategy.Strategy2 => SetCloseShapesAsStrategy2(axisDirection_0, axisDirection_1, ienumerable_0),
-                CommonEnums.CuttingStrategy.Strategy3 => SortContoursByRows(axisDirection_0, axisDirection_1, ienumerable_0),
+                CommonEnums.CuttingStrategy.Strategy3 => SortByRows(ienumerable_0, contour => contour.BoundingBox, axisDirection_0, axisDirection_1),
                 CommonEnums.CuttingStrategy.Strategy4 => SetCloseShapesAsStrategy4(axisDirection_0, axisDirection_1, ienumerable_0),
                 CommonEnums.CuttingStrategy.Strategy5 => SortContoursByShortestPath(axisDirection_0, axisDirection_1, ienumerable_0),
-                _ => SortContoursByColumns(axisDirection_0, axisDirection_1, ienumerable_0),
+                _ => SortByColumns(ienumerable_0, contour => contour.BoundingBox, axisDirection_0, axisDirection_1),
             };
-        }
-
-        private static List<CloseShapeTool> SortContoursByColumns(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
-        {
-            if (!ienumerable_0.Any())
-            {
-                return [.. ienumerable_0];
-            }
-            if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
-            {
-                if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from closeShapeTool_0 in ienumerable_0
-                            orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Bottom.Round()
-                            select closeShapeTool_0];
-                }
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                        select closeShapeTool_0];
-            }
-            if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-            {
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Top.Round()
-                        select closeShapeTool_0];
-            }
-            return [.. from closeShapeTool_0 in ienumerable_0
-                    orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                    orderby closeShapeTool_0.BoundingBox.Right.Round() descending
-                    select closeShapeTool_0];
         }
 
         public static List<CloseShapeTool> SetCloseShapesAsStrategy2(CommonEnums.AxisDirection axisDirection0, CommonEnums.AxisDirection axisDirection1, IEnumerable<CloseShapeTool> ienumerable0)
@@ -1681,35 +716,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                     break;
                 }
             }
-        }
-
-        private static List<CloseShapeTool> SortContoursByRows(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
-        {
-            if (!ienumerable_0.Any())
-            {
-                return [.. ienumerable_0];
-            }
-            if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
-            {
-                if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from closeShapeTool_0 in ienumerable_0
-                            orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Bottom.Round()
-                            select closeShapeTool_0];
-                }
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                        select closeShapeTool_0];
-            }
-            if (axisDirection_1 == CommonEnums.AxisDirection.Positive)
-            {
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round()
-                        select closeShapeTool_0];
-            }
-            return [.. from closeShapeTool_0 in ienumerable_0
-                    orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                    select closeShapeTool_0];
         }
 
         public static List<CloseShapeTool> SetCloseShapesAsStrategy4(CommonEnums.AxisDirection axisDirection0, CommonEnums.AxisDirection axisDirection1, IEnumerable<CloseShapeTool> ienumerable0)
