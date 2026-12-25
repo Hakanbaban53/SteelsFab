@@ -1,9 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
-using SteelsFab.Data;
 using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -13,43 +10,19 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class AngularDimensionCommand : DimensionBaseCommand
     {
-        private IDrawObject? idrawObject_0;
+        private IDrawObject? firstObject;
 
-        private IDrawObject? idrawObject_1;
+        private IDrawObject? secondObject;
 
-        private IDrawObject? idrawObject_2;
+        private IDrawObject? firstChild;
 
-        private IDrawObject? idrawObject_3;
+        private IDrawObject? secondChild;
 
-        [CompilerGenerated]
-        private UnitPoint unitPoint_1;
+        private UnitPoint Step1Point { get; set; }
 
-        [CompilerGenerated]
-        private UnitPoint unitPoint_2;
+        private UnitPoint Step2Point { get; set; }
 
-        [CompilerGenerated]
-        private UnitPoint unitPoint_3;
-
-        private UnitPoint Step1Point
-        {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
-            set => unitPoint_1 = value;
-        }
-
-        private UnitPoint Step2Point
-        {
-            [CompilerGenerated]
-            get => unitPoint_2; [CompilerGenerated]
-            set => unitPoint_2 = value;
-        }
-
-        private UnitPoint Step3Point
-        {
-            [CompilerGenerated]
-            get => unitPoint_3; [CompilerGenerated]
-            set => unitPoint_3 = value;
-        }
+        private UnitPoint Step3Point { get; set; }
 
         public AngularDimensionCommand()
         {
@@ -77,18 +50,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (IsEditMode && ExistingObject is { ShapeParam: AngularDimensionParameter } existing)
             {
                 CurrentCanvas.NewDrawingObject = existing.Clone();
-                Method5(existing.ShapeParam);
+                LoadExisting(existing.ShapeParam);
             }
-        }
-
-        public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
-        {
-            Method3(mousePoint, commandSenderType);
-        }
-
-        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
-        {
-            Method3(mousePoint, commandSenderType);
         }
 
         public override void Cancel()
@@ -105,97 +68,49 @@ namespace SteelsFab.CadCam.CAD.Commands
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_OBJECT"));
         }
 
-        private void Method3(UnitPoint unitPoint_4, CommandEnums.CommandSenderType commandSenderType_0)
+        protected override void OnPlaceClick(UnitPoint mousePoint)
         {
-            if (CanExecute())
+            switch (CurrentCommandStatusExtended)
             {
-                switch (commandSenderType_0)
-                {
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        Method9(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandSenderType.MouseUp:
-                        Method4(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDown:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                    default:
-                        break;
-                }
-                ShowCommandStatus();
-                CurrentCanvas.DoInvalidate();
+                case CommandEnums.CommandStatusExtended.Step1:
+                    firstObject = GetDrawingObjectToMeasure(mousePoint, CurrentCanvas);
+                    if (firstObject != null && firstObject.ObjectType != CommonEnums.EShape.Line)
+                    {
+                        firstChild = GetChildDrawingObject(mousePoint, firstObject, CurrentCanvas);
+                    }
+                    if (firstObject != null)
+                    {
+                        CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+                        Step1Point = mousePoint;
+                    }
+                    break;
+                case CommandEnums.CommandStatusExtended.Step2:
+                    secondObject = GetDrawingObjectToMeasure(mousePoint, CurrentCanvas);
+                    if (secondObject != null && secondObject.ObjectType != CommonEnums.EShape.Line)
+                    {
+                        secondChild = GetChildDrawingObject(mousePoint, secondObject, CurrentCanvas);
+                    }
+                    if (secondObject != null)
+                    {
+                        PlaceSecondPick(mousePoint);
+                    }
+                    break;
+                case CommandEnums.CommandStatusExtended.Step3:
+                    CompleteDimensionTool(CurrentCanvas);
+                    ClearPicks();
+                    CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
-        private void Method4(UnitPoint unitPoint_4)
-        {
-            if (!IsEditMode)
-            {
-                switch (CurrentCommandStatusExtended)
-                {
-                    case CommandEnums.CommandStatusExtended.Step1:
-                        idrawObject_0 = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                        if (idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.EShape.Line)
-                        {
-                            idrawObject_2 = GetChildDrawingObject(unitPoint_4, idrawObject_0, CurrentCanvas);
-                        }
-                        if (idrawObject_0 != null)
-                        {
-                            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                            Step1Point = unitPoint_4;
-                        }
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step2:
-                        idrawObject_1 = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                        if (idrawObject_1 != null && idrawObject_1.ObjectType != CommonEnums.EShape.Line)
-                        {
-                            idrawObject_3 = GetChildDrawingObject(unitPoint_4, idrawObject_1, CurrentCanvas);
-                        }
-                        if (idrawObject_1 != null)
-                        {
-                            Method_12(unitPoint_4);
-                        }
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step3:
-                        CompleteDimensionTool(CurrentCanvas);
-                        Method17();
-                        CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-                        break;
-                    case CommandEnums.CommandStatusExtended.None:
-                    case CommandEnums.CommandStatusExtended.Select:
-                    case CommandEnums.CommandStatusExtended.OperationFailed:
-                    case CommandEnums.CommandStatusExtended.EditProperty:
-                    case CommandEnums.CommandStatusExtended.Step4:
-                    default:
-                        break;
-                }
-            }
-            else
-            {
-                switch (CurrentCommandStatusExtended)
-                {
-                    case CommandEnums.CommandStatusExtended.Step1:
-                        Method6(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step2:
-                        Method7(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step3:
-                        Method8(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandStatusExtended.None:
-                    case CommandEnums.CommandStatusExtended.Select:
-                    case CommandEnums.CommandStatusExtended.OperationFailed:
-                    case CommandEnums.CommandStatusExtended.EditProperty:
-                    case CommandEnums.CommandStatusExtended.Step4:
-                    default:
-                        break;
-                }
-            }
-        }
-
-        private void Method5(IShapeParameter parameter)
+        private void LoadExisting(IShapeParameter parameter)
         {
             if (parameter is AngularDimensionParameter dimension)
             {
@@ -213,157 +128,91 @@ namespace SteelsFab.CadCam.CAD.Commands
             Step1Point = step1Point;
             Step2Point = step2Point;
             Step3Point = step3Point;
-            idrawObject_0 = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
-            if (idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.EShape.Line)
-            {
-                idrawObject_2 = GetChildDrawingObject(step1Point, idrawObject_0, CurrentCanvas);
-            }
-            idrawObject_1 = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
-            if (idrawObject_1 != null && idrawObject_1.ObjectType != CommonEnums.EShape.Line)
-            {
-                idrawObject_3 = GetChildDrawingObject(step2Point, idrawObject_1, CurrentCanvas);
-            }
+            firstObject = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
+            firstChild = ChildOfCurved(step1Point, firstObject);
+            secondObject = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
+            secondChild = ChildOfCurved(step2Point, secondObject);
         }
 
-        private void Method6(UnitPoint unitPoint_4)
+        protected override void EditStartPoint(UnitPoint mousePoint)
         {
-            try
+            IDrawObject? picked = GetDrawingObjectToMeasure(mousePoint, CurrentCanvas);
+            IDrawObject? child = ChildOfCurved(mousePoint, picked);
+            if (LocalDimensionInputParameter is not { } input || picked == null || !LinesAreMeasurable(picked, child, secondObject, secondChild))
             {
-                if (!TryReadDimensionInput())
-                {
-                    return;
-                }
+                return;
+            }
 
-                IDrawObject? idrawObject_ = null;
-                IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.EShape.Line)
-                {
-                    idrawObject_ = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
-                }
-                if (drawingObjectToMeasure != null && Method11(drawingObjectToMeasure, idrawObject_, idrawObject_1, idrawObject_3) && PropertyDialog != null)
-                {
-                    Step1Point = unitPoint_4;
-                    Step2Point = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
-                    Step3Point = new UnitPoint(LocalDimensionInputParameter.XLocationPoint, LocalDimensionInputParameter.YLocationPoint);
-                    idrawObject_0 = drawingObjectToMeasure;
-                    idrawObject_2 = idrawObject_;
-                    LocalDimensionInputParameter.Xs = unitPoint_4.XWhole;
-                    LocalDimensionInputParameter.Ys = unitPoint_4.YWhole;
-                    if (Method13(Step3Point) is CompositeDimensionTool dimension)
-                    {
-                        CurrentCanvas.NewDrawingObject = dimension;
-                    }
-                    if (ShowPropertyDialog())
-                    {
-                        PropertyDialog?.UpdateAllSelectedItems();
-                        ResetCommandAndData();
-                    }
-                }
-            }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            Step1Point = mousePoint;
+            Step2Point = new UnitPoint(input.Xe, input.Ye);
+            Step3Point = new UnitPoint(input.XLocationPoint, input.YLocationPoint);
+            firstObject = picked;
+            firstChild = child;
+            input.Xs = mousePoint.XWhole;
+            input.Ys = mousePoint.YWhole;
+            if (CreateDimension() is CompositeDimensionTool dimension)
             {
-                ExceptionHelper.LogError(exception_);
-                ResetCommandAndData();
+                CurrentCanvas.NewDrawingObject = dimension;
             }
+            ShowDialogAndFinish();
         }
 
-        private void Method7(UnitPoint unitPoint_4)
+        protected override void EditEndPoint(UnitPoint mousePoint)
         {
-            try
+            IDrawObject? picked = GetDrawingObjectToMeasure(mousePoint, CurrentCanvas);
+            IDrawObject? child = ChildOfCurved(mousePoint, picked);
+            if (LocalDimensionInputParameter is not { } input || picked == null || !LinesAreMeasurable(picked, child, firstObject, firstChild))
             {
-                if (!TryReadDimensionInput())
-                {
-                    return;
-                }
+                return;
+            }
 
-                IDrawObject? idrawObject_ = null;
-                IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.EShape.Line)
-                {
-                    idrawObject_ = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
-                }
-                if (drawingObjectToMeasure != null && Method11(drawingObjectToMeasure, idrawObject_, idrawObject_0, idrawObject_2) && PropertyDialog != null)
-                {
-                    Step1Point = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
-                    Step2Point = unitPoint_4;
-                    Step3Point = new UnitPoint(LocalDimensionInputParameter.XLocationPoint, LocalDimensionInputParameter.YLocationPoint);
-                    idrawObject_1 = drawingObjectToMeasure;
-                    idrawObject_3 = idrawObject_;
-                    LocalDimensionInputParameter.Xe = unitPoint_4.XWhole;
-                    LocalDimensionInputParameter.Ye = unitPoint_4.YWhole;
-                    if (Method13(Step3Point) is CompositeDimensionTool dimension)
-                    {
-                        CurrentCanvas.NewDrawingObject = dimension;
-                    }
-                    if (ShowPropertyDialog())
-                    {
-                        PropertyDialog?.UpdateAllSelectedItems();
-                        ResetCommandAndData();
-                    }
-                }
-            }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            Step2Point = mousePoint;
+            Step1Point = new UnitPoint(input.Xs, input.Ys);
+            Step3Point = new UnitPoint(input.XLocationPoint, input.YLocationPoint);
+            secondObject = picked;
+            secondChild = child;
+            input.Xe = mousePoint.XWhole;
+            input.Ye = mousePoint.YWhole;
+            if (CreateDimension() is CompositeDimensionTool dimension)
             {
-                ExceptionHelper.LogError(exception_);
-                ResetCommandAndData();
+                CurrentCanvas.NewDrawingObject = dimension;
             }
+            ShowDialogAndFinish();
         }
 
-        private void Method8(UnitPoint unitPoint_4)
+        protected override void ReadPoints(DimensionInputParameter input, UnitPoint clicked)
         {
-            try
-            {
-                if (PropertyDialog != null)
-                {
-                    if (!TryReadDimensionInput())
-                    {
-                        return;
-                    }
+            Step3Point = clicked;
+            Step1Point = new UnitPoint(input.Xs, input.Ys);
+            Step2Point = new UnitPoint(input.Xe, input.Ye);
+        }
 
-                    LocalDimensionInputParameter.XLocationPoint = unitPoint_4.XWhole;
-                    LocalDimensionInputParameter.YLocationPoint = unitPoint_4.YWhole;
-                    Step3Point = unitPoint_4;
-                    Step1Point = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
-                    Step2Point = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
-                    if (ShowPropertyDialog())
-                    {
-                        PropertyDialog?.UpdateAllSelectedItems();
-                        ResetCommandAndData();
-                    }
+        protected override void OnMouseMove(UnitPoint mousePoint)
+        {
+            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
+            {
+                if (!IsEditMode)
+                {
+                    DragNewDimension(mousePoint);
+                }
+                else if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimension)
+                {
+                    dimension.UpdateDimensionTool(mousePoint);
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
-            {
-                ExceptionHelper.LogError(exception_);
-                ResetCommandAndData();
-            }
+            Step3Point = mousePoint;
         }
 
-        private void Method9(UnitPoint unitPoint_4)
+        /// <summary>The line of a compound object under the mouse; a plain line has none.</summary>
+        private IDrawObject? ChildOfCurved(UnitPoint point, IDrawObject? picked)
         {
-            if (!IsEditMode)
-            {
-                if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
-                {
-                    Method15(unitPoint_4);
-                }
-            }
-            else if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimension && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
-            {
-                dimension.UpdateDimensionTool(unitPoint_4);
-            }
-            Step3Point = unitPoint_4;
+            return picked == null || picked.ObjectType == CommonEnums.EShape.Line ? null : GetChildDrawingObject(point, picked, CurrentCanvas);
         }
 
-        private bool Method10()
+        private bool LinesAreMeasurable(IDrawObject? firstOwner, IDrawObject? firstPart, IDrawObject? secondOwner, IDrawObject? secondPart)
         {
-            return Method11(idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3);
-        }
-
-        private bool Method11(IDrawObject? firstOwner, IDrawObject? firstChild, IDrawObject? secondOwner, IDrawObject? secondChild)
-        {
-            IDrawObject? firstEdge = firstChild ?? firstOwner;
-            IDrawObject? secondEdge = secondChild ?? secondOwner;
+            IDrawObject? firstEdge = firstPart ?? firstOwner;
+            IDrawObject? secondEdge = secondPart ?? secondOwner;
             if (firstOwner is null || secondOwner is null || firstEdge == secondEdge ||
                 firstEdge is not { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter firstLine } ||
                 secondEdge is not { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter secondLine })
@@ -378,118 +227,87 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
+        private bool PickedLinesAreMeasurable()
+        {
+            return LinesAreMeasurable(firstObject, firstChild, secondObject, secondChild);
+        }
+
         private static bool AreLinesParallel(LineParameter targetLineParameter1, LineParameter targetLineParameter2)
         {
             return Convert.ToInt32(targetLineParameter1.Angle) % 180 == Convert.ToInt32(targetLineParameter2.Angle) % 180;
         }
 
-        private void Method_12(UnitPoint unitPoint_4)
+        private void PlaceSecondPick(UnitPoint mousePoint)
         {
-            if (idrawObject_0 is not IDrawObject firstOwner || idrawObject_1 is not IDrawObject secondOwner || !Method10())
+            if (firstObject is not IDrawObject firstOwner || secondObject is not IDrawObject secondOwner || !PickedLinesAreMeasurable())
             {
-                Method17();
+                ClearPicks();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
-            AngularDimensionParameter angularDimensionParameter = new(unitPoint_4, firstOwner, idrawObject_2, secondOwner, idrawObject_3);
+            AngularDimensionParameter angularDimensionParameter = new(mousePoint, firstOwner, firstChild, secondOwner, secondChild);
             CompositeDimensionTool dimesion = AngularDimensionTool.GetDimesion(angularDimensionParameter);
             if (dimesion != null)
             {
                 angularDimensionParameter.Step1point = Step1Point;
-                angularDimensionParameter.Step2point = unitPoint_4;
-                UnitPoint step3point = Step3Point = unitPoint_4;
+                angularDimensionParameter.Step2point = mousePoint;
+                UnitPoint step3point = Step3Point = mousePoint;
                 angularDimensionParameter.Step3point = step3point;
                 CurrentCanvas.NewDrawingObject = dimesion;
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
             }
         }
 
-        private CompositeDimensionTool? Method13(UnitPoint unitPoint_4)
+        protected override CompositeDimensionTool? CreateDimension()
         {
-            return idrawObject_0 is IDrawObject firstOwner && idrawObject_1 is IDrawObject secondOwner
-                ? AngularDimensionTool.GetDimesion(new AngularDimensionParameter(unitPoint_4, firstOwner, idrawObject_2, secondOwner, idrawObject_3))
+            return firstObject is IDrawObject firstOwner && secondObject is IDrawObject secondOwner
+                ? AngularDimensionTool.GetDimesion(new AngularDimensionParameter(Step3Point, firstOwner, firstChild, secondOwner, secondChild))
                 : null;
         }
 
-        private bool Method14()
+        protected override void ClearPicks()
         {
-            return Method11(idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3);
-        }
-
-        private void Method15(UnitPoint unitPoint_4)
-        {
-            if (CurrentCanvas.NewDrawingObject == null)
-            {
-                Method17();
-                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-            }
-            else if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool dimensionToolV)
-            {
-                Method17();
-                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-            }
-            else
-            {
-                dimensionToolV.UpdateDimensionTool(unitPoint_4);
-            }
-        }
-
-        private void Method17()
-        {
-            idrawObject_2 = null;
-            idrawObject_3 = null;
-            idrawObject_0 = null;
-            idrawObject_1 = null;
+            firstChild = null;
+            secondChild = null;
+            firstObject = null;
+            secondObject = null;
             Step1Point = UnitPoint.Null;
         }
 
-        private bool UpdateLocalMemberIfParameterChanged(UnitPoint step1, UnitPoint step2, UnitPoint step3, DimensionInputParameter newParam)
+        private bool RefreshPicks(DimensionInputParameter input)
         {
-            UnitPoint step1Point = new(newParam.Xs, newParam.Ys);
-            UnitPoint step2Point = new(newParam.Xe, newParam.Ye);
-            UnitPoint step3Point = new(newParam.XLocationPoint, newParam.YLocationPoint);
-            bool result = false;
-            if (IsPointChanged(step1, step1Point))
+            UnitPoint step1Point = new(input.Xs, input.Ys);
+            UnitPoint step2Point = new(input.Xe, input.Ye);
+            UnitPoint step3Point = new(input.XLocationPoint, input.YLocationPoint);
+            bool changed = false;
+            if (IsPointChanged(Step1Point, step1Point))
             {
-                IDrawObject? drawObject = null;
-                IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
-                if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.EShape.Line)
-                {
-                    drawObject = GetChildDrawingObject(step1Point, drawingObjectToMeasure, CurrentCanvas);
-                }
-                idrawObject_0 = drawingObjectToMeasure;
-                idrawObject_2 = drawObject;
+                firstObject = GetDrawingObjectToMeasure(step1Point, CurrentCanvas);
+                firstChild = ChildOfCurved(step1Point, firstObject);
                 Step1Point = step1Point;
-                result = true;
+                changed = true;
             }
-            if (IsPointChanged(step2, step2Point))
+            if (IsPointChanged(Step2Point, step2Point))
             {
-                IDrawObject? drawObject2 = null;
-                IDrawObject? drawingObjectToMeasure2 = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
-                if (drawingObjectToMeasure2 != null && drawingObjectToMeasure2.ObjectType != CommonEnums.EShape.Line)
-                {
-                    drawObject2 = GetChildDrawingObject(step2Point, drawingObjectToMeasure2, CurrentCanvas);
-                }
-                idrawObject_1 = drawingObjectToMeasure2;
-                idrawObject_3 = drawObject2;
+                secondObject = GetDrawingObjectToMeasure(step2Point, CurrentCanvas);
+                secondChild = ChildOfCurved(step2Point, secondObject);
                 Step2Point = step2Point;
-                result = true;
+                changed = true;
             }
-            if (IsPointChanged(step3, step3Point))
+            if (IsPointChanged(Step3Point, step3Point))
             {
                 Step3Point = step3Point;
-                result = true;
+                changed = true;
             }
-            return result;
+            return changed;
         }
 
-        protected override void ResetCommandAndData()
+        protected override bool TryRefreshPicks(DimensionInputParameter input)
         {
-            Method17();
-            ResetData();
+            return RefreshPicks(input) && PickedLinesAreMeasurable();
         }
 
-        public static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint unitPoint4, UnitPoint unitPoint5, UnitPoint unitPoint6)
+        private static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint unitPoint4, UnitPoint unitPoint5, UnitPoint unitPoint6)
         {
             ArgumentNullException.ThrowIfNull(dimensionToolV71);
             AngularDimensionParameter angularDimensionParameter = (AngularDimensionParameter)dimensionToolV71.ShapeParam;
@@ -505,31 +323,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
 
-            _ = UpdateLocalMemberIfParameterChanged(Step1Point, Step2Point, Step3Point, LocalDimensionInputParameter);
-            if (Method14())
+            _ = RefreshPicks(LocalDimensionInputParameter);
+            if (PickedLinesAreMeasurable())
             {
-                NewDimensionTool = Method13(Step3Point);
+                NewDimensionTool = CreateDimension();
                 if (NewDimensionTool != null)
                 {
                     UpdateDimensionPointsOnly(NewDimensionTool, Step1Point, Step2Point, Step3Point);
                     SetUpdatedParameter(NewDimensionTool);
-                }
-            }
-        }
-
-        public override void UpdateRuntimeDimensionTool()
-        {
-            if (!TryReadDimensionInput())
-            {
-                return;
-            }
-
-            if (UpdateLocalMemberIfParameterChanged(Step1Point, Step2Point, Step3Point, LocalDimensionInputParameter) && Method14())
-            {
-                NewDimensionTool = Method13(Step3Point);
-                if (NewDimensionTool != null)
-                {
-                    CurrentCanvas.NewDrawingObject = NewDimensionTool;
                 }
             }
         }

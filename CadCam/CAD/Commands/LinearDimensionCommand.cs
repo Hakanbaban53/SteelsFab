@@ -1,10 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using SteelsFab.Data;
-using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -12,42 +8,23 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class LinearDimensionCommand : DimensionBaseCommand
     {
-        private class DimensionSelection
-        {
-            [CompilerGenerated]
-            private UnitPoint unitPoint_0;
+        private sealed record DimensionSelection(IDrawObject? Owner, UnitPoint Point);
 
-            [field: CompilerGenerated]
-            public required IDrawObject? IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+        private DimensionSelection? firstPick;
 
-            public UnitPoint Point
-            {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
-                set => unitPoint_0 = value;
-            }
-        }
+        private DimensionSelection? secondPick;
 
-        private DimensionSelection? class981_0;
+        private UnitPoint firstPoint;
 
-        private DimensionSelection? class981_1;
+        private UnitPoint secondPoint;
 
-        private UnitPoint unitPoint_1;
+        private UnitPoint textPoint;
 
-        private UnitPoint unitPoint_2;
-
-        private UnitPoint unitPoint_3;
-
-        private bool bool_4;
+        private bool isTypeAutomatic;
 
         public LinearDimensionCommand()
         {
-            bool_4 = true;
+            isTypeAutomatic = true;
             CaptureSnapPoint = true;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
@@ -58,17 +35,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             ExistingObject = dimensionToolV7_1;
             PropertyDialog = form;
             CaptureSnapPoint = true;
-            bool_4 = true;
-        }
-
-        public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
-        {
-            Method3(mousePoint, commandSenderType);
-        }
-
-        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
-        {
-            Method3(mousePoint, commandSenderType);
+            isTypeAutomatic = true;
         }
 
         public override void Cancel()
@@ -81,7 +48,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (IsEditMode && ExistingObject is { ShapeParam: HorizontalDimensionParameter or VerticalDimensionParameter } existing)
             {
                 CurrentCanvas.NewDrawingObject = existing.Clone();
-                Method13(existing.ShapeParam);
+                LoadExisting(existing.ShapeParam);
             }
         }
 
@@ -93,112 +60,64 @@ namespace SteelsFab.CadCam.CAD.Commands
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_POINT"));
         }
 
-        private void Method3(UnitPoint unitPoint_4, CommandEnums.CommandSenderType commandSenderType_0)
+        protected override void OnPlaceClick(UnitPoint mousePoint)
         {
-            if (CanExecute())
+            switch (CurrentCommandStatusExtended)
             {
-                switch (commandSenderType_0)
-                {
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        Method5(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandSenderType.MouseUp:
-                        Method4(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDown:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                    default:
-                        break;
-                }
-                ShowCommandStatus();
-                CurrentCanvas.DoInvalidate();
+                case CommandEnums.CommandStatusExtended.Step1:
+                    if (PickPoint(mousePoint, CommandEnums.CommandStatusExtended.Step1))
+                    {
+                        CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+                    }
+                    break;
+                case CommandEnums.CommandStatusExtended.Step2:
+                    if (PickPoint(mousePoint, CommandEnums.CommandStatusExtended.Step2))
+                    {
+                        PlaceSecondPoint(mousePoint);
+                        CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
+                    }
+                    break;
+                case CommandEnums.CommandStatusExtended.Step3:
+                    CompleteDimensionTool(CurrentCanvas);
+                    ClearPicks();
+                    CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
-        private void Method4(UnitPoint unitPoint_4)
+        protected override void OnMouseMove(UnitPoint mousePoint)
         {
-            if (!IsEditMode)
+            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
             {
-                switch (CurrentCommandStatusExtended)
+                if (!IsEditMode)
                 {
-                    case CommandEnums.CommandStatusExtended.Step1:
-                        if (Method6(unitPoint_4, CommandEnums.CommandStatusExtended.Step1))
-                        {
-                            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                        }
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step2:
-                        if (Method6(unitPoint_4, CommandEnums.CommandStatusExtended.Step2))
-                        {
-                            Method7(unitPoint_4);
-                            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
-                        }
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step3:
-                        CompleteDimensionTool(CurrentCanvas);
-                        Method_12();
-                        CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-                        break;
-                    case CommandEnums.CommandStatusExtended.None:
-                    case CommandEnums.CommandStatusExtended.Select:
-                    case CommandEnums.CommandStatusExtended.OperationFailed:
-                    case CommandEnums.CommandStatusExtended.EditProperty:
-                    case CommandEnums.CommandStatusExtended.Step4:
-                    default:
-                        break;
+                    DragNewLinearDimension(mousePoint);
+                }
+                else
+                {
+                    DragEditedDimension(mousePoint);
                 }
             }
-            else
-            {
-                switch (CurrentCommandStatusExtended)
-                {
-                    case CommandEnums.CommandStatusExtended.Step1:
-                        Method14(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step2:
-                        Method15(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandStatusExtended.Step3:
-                        Method16(unitPoint_4);
-                        break;
-                    case CommandEnums.CommandStatusExtended.None:
-                    case CommandEnums.CommandStatusExtended.Select:
-                    case CommandEnums.CommandStatusExtended.OperationFailed:
-                    case CommandEnums.CommandStatusExtended.EditProperty:
-                    case CommandEnums.CommandStatusExtended.Step4:
-                    default:
-                        break;
-                }
-            }
+            textPoint = mousePoint;
         }
 
-        private void Method5(UnitPoint unitPoint_4)
+        private bool PickPoint(UnitPoint mousePoint, CommandEnums.CommandStatusExtended commandStatusExtended_1)
         {
-            if (!IsEditMode)
-            {
-                if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
-                {
-                    Method9(unitPoint_4);
-                }
-            }
-            else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
-            {
-                Method10(unitPoint_4);
-            }
-            unitPoint_3 = unitPoint_4;
-        }
-
-        private bool Method6(UnitPoint unitPoint_4, CommandEnums.CommandStatusExtended commandStatusExtended_1)
-        {
-            DimensionSelection selection = Method17(unitPoint_4);
+            DimensionSelection selection = Select(mousePoint);
             switch (commandStatusExtended_1)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
-                    class981_0 = selection;
+                    firstPick = selection;
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    class981_1 = selection;
+                    secondPick = selection;
                     break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Select:
@@ -212,58 +131,50 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
-        private void Method7(UnitPoint unitPoint_4)
+        private void PlaceSecondPoint(UnitPoint mousePoint)
         {
-            if (class981_0 != null && class981_1 != null)
+            if (firstPick != null && secondPick != null)
             {
-                if (class981_0.Point.YWhole > class981_1.Point.YWhole)
+                if (firstPick.Point.YWhole > secondPick.Point.YWhole)
                 {
-                    (class981_1, class981_0) = (class981_0, class981_1);
+                    (secondPick, firstPick) = (firstPick, secondPick);
                 }
-                unitPoint_1 = class981_0.Point;
-                unitPoint_2 = class981_1.Point;
-                CommonEnums.DimensionType dimensionType_ = CommonEnums.DimensionType.Horizontal;
-                if (unitPoint_1.X.EqualsInPrecision4(unitPoint_2.X))
-                {
-                    bool_4 = false;
-                    dimensionType_ = CommonEnums.DimensionType.Vertical;
-                }
-                else if (unitPoint_1.Y.EqualsInPrecision4(unitPoint_2.Y))
-                {
-                    bool_4 = false;
-                    dimensionType_ = CommonEnums.DimensionType.Horizontal;
-                }
-                Method8(dimensionType_, unitPoint_4);
+                firstPoint = firstPick.Point;
+                secondPoint = secondPick.Point;
+                CommonEnums.DimensionType? onlyAxis = OnlyAxis(firstPoint, secondPoint);
+                isTypeAutomatic &= onlyAxis == null;
+                CommonEnums.DimensionType dimensionType_ = onlyAxis ?? CommonEnums.DimensionType.Horizontal;
+                ShowNewDimension(dimensionType_, mousePoint);
             }
         }
 
-        private void Method8(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
+        private void ShowNewDimension(CommonEnums.DimensionType current, UnitPoint mousePoint)
         {
-            if (class981_0 is not DimensionSelection first || class981_1 is not DimensionSelection second)
+            if (firstPick is not DimensionSelection first || secondPick is not DimensionSelection second)
             {
                 return;
             }
             CompositeDimensionTool? dimensionToolV = null;
-            switch (dimensionType_0)
+            switch (current)
             {
                 case CommonEnums.DimensionType.Horizontal:
                     {
-                        HorizontalDimensionParameter horizontalDimensionParameter = new(unitPoint_4, unitPoint_1, unitPoint_2, first.IDrawObject_0, second.IDrawObject_0)
+                        HorizontalDimensionParameter horizontalDimensionParameter = new(mousePoint, firstPoint, secondPoint, first.Owner, second.Owner)
                         {
-                            Step1point = unitPoint_1,
-                            Step2point = unitPoint_2,
-                            Step3point = unitPoint_4
+                            Step1point = firstPoint,
+                            Step2point = secondPoint,
+                            Step3point = mousePoint
                         };
                         dimensionToolV = HorizontalDimensionTool.GetDimesion(horizontalDimensionParameter);
                         break;
                     }
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        VerticalDimensionParameter verticalDimensionParameter = new(unitPoint_4, unitPoint_1, unitPoint_2, first.IDrawObject_0, second.IDrawObject_0)
+                        VerticalDimensionParameter verticalDimensionParameter = new(mousePoint, firstPoint, secondPoint, first.Owner, second.Owner)
                         {
-                            Step1point = unitPoint_1,
-                            Step2point = unitPoint_2,
-                            Step3point = unitPoint_4
+                            Step1point = firstPoint,
+                            Step2point = secondPoint,
+                            Step3point = mousePoint
                         };
                         dimensionToolV = VerticalDimensionTool.GetDimesion(verticalDimensionParameter);
                         break;
@@ -283,42 +194,36 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method9(UnitPoint unitPoint_4)
+        private void DragNewLinearDimension(UnitPoint mousePoint)
         {
-            if (CurrentCanvas.NewDrawingObject == null)
-            {
-                Method_12();
-                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-                return;
-            }
             if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV)
             {
-                Method_12();
+                ClearPicks();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
-            CommonEnums.DimensionType dimensionType2 = Method11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
+            CommonEnums.DimensionType dimensionType2 = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
             if (dimensionType == dimensionType2)
             {
-                dimensionToolV.UpdateDimensionTool(unitPoint_4);
+                dimensionToolV.UpdateDimensionTool(mousePoint);
             }
             else
             {
-                Method8(dimensionType2, unitPoint_4);
+                ShowNewDimension(dimensionType2, mousePoint);
             }
         }
 
-        private void Method10(UnitPoint unitPoint_4)
+        private void DragEditedDimension(UnitPoint mousePoint)
         {
             if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV)
             {
-                CommonEnums.DimensionType dimensionType2 = Method11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
+                CommonEnums.DimensionType dimensionType2 = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
                 if (dimensionType == dimensionType2)
                 {
-                    dimensionToolV.UpdateDimensionTool(unitPoint_4);
+                    dimensionToolV.UpdateDimensionTool(mousePoint);
                     return;
                 }
-                if (Method20(dimensionType2, unitPoint_4) is CompositeDimensionTool newDrawingObject)
+                if (CreateDimensionOfType(dimensionType2, mousePoint) is CompositeDimensionTool newDrawingObject)
                 {
                     CurrentCanvas.NewDrawingObject = newDrawingObject;
                     NewDimensionTool = newDrawingObject;
@@ -326,40 +231,32 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private CommonEnums.DimensionType Method11(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private CommonEnums.DimensionType TypeForTextAt(CommonEnums.DimensionType current, UnitPoint mousePoint, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
-            if (!bool_4)
+            if (!isTypeAutomatic)
             {
-                return dimensionType_0;
+                return current;
             }
-            bool flag;
-            if (!(flag = unitPoint_4.X.GreaterThanInP4(unitPoint_5.X) && unitPoint_4.X.LessThanInP4(unitPoint_6.X)))
-            {
-                flag = unitPoint_4.X.GreaterThanInP4(unitPoint_6.X) && unitPoint_4.X.LessThanInP4(unitPoint_5.X);
-            }
-            bool flag2;
-            if (!(flag2 = unitPoint_4.Y.GreaterThanInP4(unitPoint_5.Y) && unitPoint_4.Y.LessThanInP4(unitPoint_6.Y)))
-            {
-                flag2 = unitPoint_4.Y.GreaterThanInP4(unitPoint_6.Y) && unitPoint_4.Y.LessThanInP4(unitPoint_5.Y);
-            }
-            return dimensionType_0 == CommonEnums.DimensionType.Horizontal && flag
+            bool flag = IsBetween(mousePoint.X, unitPoint_5.X, unitPoint_6.X);
+            bool flag2 = IsBetween(mousePoint.Y, unitPoint_5.Y, unitPoint_6.Y);
+            return current == CommonEnums.DimensionType.Horizontal && flag
                 ? CommonEnums.DimensionType.Horizontal
-                : dimensionType_0 == CommonEnums.DimensionType.Vertical && flag2
+                : current == CommonEnums.DimensionType.Vertical && flag2
                 ? CommonEnums.DimensionType.Vertical
                 : flag ? CommonEnums.DimensionType.Horizontal : CommonEnums.DimensionType.Vertical;
         }
 
-        private void Method_12()
+        protected override void ClearPicks()
         {
-            class981_0 = null;
-            class981_1 = null;
-            unitPoint_1 = UnitPoint.Empty;
-            unitPoint_2 = UnitPoint.Empty;
-            unitPoint_3 = UnitPoint.Empty;
-            bool_4 = true;
+            firstPick = null;
+            secondPick = null;
+            firstPoint = UnitPoint.Empty;
+            secondPoint = UnitPoint.Empty;
+            textPoint = UnitPoint.Empty;
+            isTypeAutomatic = true;
         }
 
-        private void Method13(IShapeParameter parameter)
+        private void LoadExisting(IShapeParameter parameter)
         {
             DimensionInputParameter? input = parameter switch
             {
@@ -374,106 +271,53 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method14(UnitPoint unitPoint_4)
+        protected override void EditStartPoint(UnitPoint mousePoint)
         {
-            try
+            if (LocalDimensionInputParameter is not { } input)
             {
-                if (!TryReadDimensionInput())
-                {
-                    return;
-                }
+                return;
+            }
 
-                if (PropertyDialog != null)
-                {
-                    unitPoint_1 = unitPoint_4;
-                    unitPoint_2 = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
-                    unitPoint_3 = new UnitPoint(LocalDimensionInputParameter.XLocationPoint, LocalDimensionInputParameter.YLocationPoint);
-                    class981_0 = Method17(unitPoint_1);
-                    LocalDimensionInputParameter.Xs = unitPoint_4.XWhole;
-                    LocalDimensionInputParameter.Ys = unitPoint_4.YWhole;
-                    NewDimensionTool = Method19(unitPoint_3);
-                    if (NewDimensionTool != null)
-                    {
-                        CurrentCanvas.NewDrawingObject = NewDimensionTool;
-                    }
-                    if (ShowPropertyDialog())
-                    {
-                        PropertyDialog?.UpdateAllSelectedItems();
-                        ResetCommandAndData();
-                    }
-                }
-            }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            firstPoint = mousePoint;
+            secondPoint = new UnitPoint(input.Xe, input.Ye);
+            textPoint = new UnitPoint(input.XLocationPoint, input.YLocationPoint);
+            firstPick = Select(mousePoint);
+            input.Xs = mousePoint.XWhole;
+            input.Ys = mousePoint.YWhole;
+            NewDimensionTool = CreateDimension();
+            if (NewDimensionTool != null)
             {
-                ExceptionHelper.LogError(exception_);
-                ResetCommandAndData();
+                CurrentCanvas.NewDrawingObject = NewDimensionTool;
             }
+            ShowDialogAndFinish();
         }
 
-        private void Method15(UnitPoint unitPoint_4)
+        protected override void EditEndPoint(UnitPoint mousePoint)
         {
-            try
+            if (LocalDimensionInputParameter is not { } input)
             {
-                if (!TryReadDimensionInput())
-                {
-                    return;
-                }
+                return;
+            }
 
-                if (PropertyDialog != null)
-                {
-                    unitPoint_1 = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
-                    unitPoint_2 = unitPoint_4;
-                    unitPoint_3 = new UnitPoint(LocalDimensionInputParameter.XLocationPoint, LocalDimensionInputParameter.YLocationPoint);
-                    class981_1 = Method17(unitPoint_2);
-                    LocalDimensionInputParameter.Xe = unitPoint_4.XWhole;
-                    LocalDimensionInputParameter.Ye = unitPoint_4.YWhole;
-                    NewDimensionTool = Method19(unitPoint_3);
-                    if (NewDimensionTool != null)
-                    {
-                        CurrentCanvas.NewDrawingObject = NewDimensionTool;
-                    }
-                    if (ShowPropertyDialog())
-                    {
-                        PropertyDialog?.UpdateAllSelectedItems();
-                        ResetCommandAndData();
-                    }
-                }
-            }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            secondPoint = mousePoint;
+            firstPoint = new UnitPoint(input.Xs, input.Ys);
+            textPoint = new UnitPoint(input.XLocationPoint, input.YLocationPoint);
+            secondPick = Select(mousePoint);
+            input.Xe = mousePoint.XWhole;
+            input.Ye = mousePoint.YWhole;
+            NewDimensionTool = CreateDimension();
+            if (NewDimensionTool != null)
             {
-                ExceptionHelper.LogError(exception_);
-                ResetCommandAndData();
+                CurrentCanvas.NewDrawingObject = NewDimensionTool;
             }
+            ShowDialogAndFinish();
         }
 
-        private void Method16(UnitPoint unitPoint_4)
+        protected override void ReadPoints(DimensionInputParameter input, UnitPoint clicked)
         {
-            try
-            {
-                if (PropertyDialog != null)
-                {
-                    if (!TryReadDimensionInput())
-                    {
-                        return;
-                    }
-
-                    LocalDimensionInputParameter.XLocationPoint = unitPoint_4.XWhole;
-                    LocalDimensionInputParameter.YLocationPoint = unitPoint_4.YWhole;
-                    unitPoint_3 = unitPoint_4;
-                    unitPoint_1 = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
-                    unitPoint_2 = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
-                    if (ShowPropertyDialog())
-                    {
-                        PropertyDialog?.UpdateAllSelectedItems();
-                        ResetCommandAndData();
-                    }
-                }
-            }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
-            {
-                ExceptionHelper.LogError(exception_);
-                ResetCommandAndData();
-            }
+            textPoint = clicked;
+            firstPoint = new UnitPoint(input.Xs, input.Ys);
+            secondPoint = new UnitPoint(input.Xe, input.Ye);
         }
 
         private void SetLocalMembers(DimensionInputParameter dimensionInputParam)
@@ -481,109 +325,98 @@ namespace SteelsFab.CadCam.CAD.Commands
             UnitPoint unitPoint = new(dimensionInputParam.Xs, dimensionInputParam.Ys);
             UnitPoint unitPoint2 = new(dimensionInputParam.Xe, dimensionInputParam.Ye);
             UnitPoint unitPoint3 = new(dimensionInputParam.XLocationPoint, dimensionInputParam.YLocationPoint);
-            unitPoint_1 = unitPoint;
-            unitPoint_2 = unitPoint2;
-            unitPoint_3 = unitPoint3;
-            class981_0 = Method17(unitPoint_1);
-            class981_1 = Method17(unitPoint_2);
+            firstPoint = unitPoint;
+            secondPoint = unitPoint2;
+            textPoint = unitPoint3;
+            firstPick = Select(firstPoint);
+            secondPick = Select(secondPoint);
         }
 
-        private DimensionSelection Method17(UnitPoint unitPoint_4)
+        private DimensionSelection Select(UnitPoint mousePoint)
         {
-            IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-            IDrawObject? childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
-            UnitPoint point = ShapeHelper.ProjectPointOntoShape(childDrawingObject ?? drawingObjectToMeasure, unitPoint_4);
+            IDrawObject? drawingObjectToMeasure = GetDrawingObjectToMeasure(mousePoint, CurrentCanvas);
+            IDrawObject? childDrawingObject = GetChildDrawingObject(mousePoint, drawingObjectToMeasure, CurrentCanvas);
+            UnitPoint point = ShapeHelper.ProjectPointOntoShape(childDrawingObject ?? drawingObjectToMeasure, mousePoint);
             if (point.IsNullOrEmpty())
             {
-                point = unitPoint_4;
+                point = mousePoint;
             }
-            DimensionSelection @class = new()
-            {
-                IDrawObject_0 = drawingObjectToMeasure,
-                Point = point
-            };
-            return @class;
+            return new DimensionSelection(drawingObjectToMeasure, point);
         }
 
-        protected override void ResetCommandAndData()
+        protected override bool TryRefreshPicks(DimensionInputParameter input)
         {
-            Method_12();
-            ResetData();
-        }
-
-        private bool UpdateLocalMemberIfParameterChanged(UnitPoint step1, UnitPoint step2, UnitPoint step3, DimensionInputParameter newParam)
-        {
-            UnitPoint unitPoint_ = new(newParam.Xs, newParam.Ys);
-            UnitPoint unitPoint_2 = new(newParam.Xe, newParam.Ye);
-            UnitPoint unitPoint = new(newParam.XLocationPoint, newParam.YLocationPoint);
+            UnitPoint start = new(input.Xs, input.Ys);
+            UnitPoint end = new(input.Xe, input.Ye);
+            UnitPoint unitPoint = new(input.XLocationPoint, input.YLocationPoint);
             bool result = false;
-            if (IsPointChanged(step1, unitPoint_))
+            if (IsPointChanged(firstPoint, start))
             {
-                class981_0 = Method17(unitPoint_);
-                unitPoint_1 = unitPoint_;
+                firstPick = Select(start);
+                firstPoint = start;
                 result = true;
             }
-            if (IsPointChanged(step2, unitPoint_2))
+            if (IsPointChanged(secondPoint, end))
             {
-                class981_1 = Method17(unitPoint_2);
-                this.unitPoint_2 = unitPoint_2;
+                secondPick = Select(end);
+                secondPoint = end;
                 result = true;
             }
-            if (IsPointChanged(step3, unitPoint))
+            if (IsPointChanged(textPoint, unitPoint))
             {
-                unitPoint_3 = unitPoint;
+                textPoint = unitPoint;
                 result = true;
             }
             return result;
         }
 
-        private static void Method18(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static void RememberSteps(CompositeDimensionTool dimensionToolV7_1, UnitPoint mousePoint, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
             if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter horizontalDimensionParameter)
             {
-                horizontalDimensionParameter.Step1point = unitPoint_4;
+                horizontalDimensionParameter.Step1point = mousePoint;
                 horizontalDimensionParameter.Step2point = unitPoint_5;
                 horizontalDimensionParameter.Step3point = unitPoint_6;
             }
             else if (dimensionToolV7_1.ShapeParam is VerticalDimensionParameter verticalDimensionParameter)
             {
-                verticalDimensionParameter.Step1point = unitPoint_4;
+                verticalDimensionParameter.Step1point = mousePoint;
                 verticalDimensionParameter.Step2point = unitPoint_5;
                 verticalDimensionParameter.Step3point = unitPoint_6;
             }
         }
 
-        private CompositeDimensionTool? Method19(UnitPoint unitPoint_4)
+        protected override CompositeDimensionTool? CreateDimension()
         {
-            if (class981_0 != null && class981_1 != null)
+            if (firstPick == null || secondPick == null)
             {
-                if (class981_0.Point.YWhole > class981_1.Point.YWhole)
-                {
-                    (class981_1, class981_0) = (class981_0, class981_1);
-                }
-                unitPoint_1 = class981_0.Point;
-                unitPoint_2 = class981_1.Point;
-                CommonEnums.DimensionType dimensionType = ExistingObject?.DimensionType ?? CommonEnums.DimensionType.Horizontal;
-                CommonEnums.DimensionType dimensionType_ = Method11(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
-                return Method20(dimensionType_, unitPoint_4);
+                return null;
             }
-            return null;
+
+            if (firstPick.Point.YWhole > secondPick.Point.YWhole)
+            {
+                (secondPick, firstPick) = (firstPick, secondPick);
+            }
+            firstPoint = firstPick.Point;
+            secondPoint = secondPick.Point;
+            CommonEnums.DimensionType current = ExistingObject?.DimensionType ?? CommonEnums.DimensionType.Horizontal;
+            return CreateDimensionOfType(TypeForTextAt(current, textPoint, firstPoint, secondPoint), textPoint);
         }
 
-        private CompositeDimensionTool? Method20(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
+        private CompositeDimensionTool? CreateDimensionOfType(CommonEnums.DimensionType current, UnitPoint mousePoint)
         {
-            if (class981_0 is not DimensionSelection first || class981_1 is not DimensionSelection second)
+            if (firstPick is not DimensionSelection first || secondPick is not DimensionSelection second)
             {
                 return null;
             }
             CompositeDimensionTool? result = null;
-            switch (dimensionType_0)
+            switch (current)
             {
                 case CommonEnums.DimensionType.Horizontal:
-                    result = HorizontalDimensionTool.GetDimesion(new HorizontalDimensionParameter(unitPoint_4, unitPoint_1, unitPoint_2, first.IDrawObject_0, second.IDrawObject_0));
+                    result = HorizontalDimensionTool.GetDimesion(new HorizontalDimensionParameter(mousePoint, firstPoint, secondPoint, first.Owner, second.Owner));
                     break;
                 case CommonEnums.DimensionType.Vertical:
-                    result = VerticalDimensionTool.GetDimesion(new VerticalDimensionParameter(unitPoint_4, unitPoint_1, unitPoint_2, first.IDrawObject_0, second.IDrawObject_0));
+                    result = VerticalDimensionTool.GetDimesion(new VerticalDimensionParameter(mousePoint, firstPoint, secondPoint, first.Owner, second.Owner));
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                 case CommonEnums.DimensionType.Align:
@@ -603,14 +436,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
 
-            if (UpdateLocalMemberIfParameterChanged(unitPoint_1, unitPoint_2, unitPoint_3, LocalDimensionInputParameter))
+            if (TryRefreshPicks(LocalDimensionInputParameter))
             {
-                NewDimensionTool = Method19(unitPoint_3);
+                NewDimensionTool = CreateDimension();
             }
             if (NewDimensionTool != null)
             {
                 CurrentCanvas.NewDrawingObject = NewDimensionTool;
-                Method18(NewDimensionTool, unitPoint_1, unitPoint_2, unitPoint_3);
+                RememberSteps(NewDimensionTool, firstPoint, secondPoint, textPoint);
                 if (LocalDimensionInputParameter.DimensionType != NewDimensionTool.DimensionType)
                 {
                     LocalDimensionInputParameter.DimensionType = NewDimensionTool.DimensionType;
@@ -620,23 +453,6 @@ namespace SteelsFab.CadCam.CAD.Commands
             else if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimension)
             {
                 SetUpdatedParameter(dimension);
-            }
-        }
-
-        public override void UpdateRuntimeDimensionTool()
-        {
-            if (!TryReadDimensionInput())
-            {
-                return;
-            }
-
-            if (UpdateLocalMemberIfParameterChanged(unitPoint_1, unitPoint_2, unitPoint_3, LocalDimensionInputParameter))
-            {
-                NewDimensionTool = Method19(unitPoint_3);
-                if (NewDimensionTool != null)
-                {
-                    CurrentCanvas.NewDrawingObject = NewDimensionTool;
-                }
             }
         }
     }

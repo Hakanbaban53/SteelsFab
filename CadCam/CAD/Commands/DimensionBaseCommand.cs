@@ -1,3 +1,4 @@
+using SteelsFab.Data;
 using SteelsFab.CadCam.CAD.Canvases;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
@@ -107,152 +108,223 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         protected static IDrawObject? GetChildDrawingObject(UnitPoint unitPoint1, IDrawObject? idrawObject0, CommonCanvas wpfcommonCanvas1)
         {
-            if (idrawObject0 != null && wpfcommonCanvas1 != null)
+            if (idrawObject0 == null || wpfcommonCanvas1 == null)
             {
-                switch (idrawObject0)
+                return null;
+            }
+
+            switch (idrawObject0)
+            {
+                case JoinTool join when join.ObjectType == CommonEnums.EShape.JoinTool:
+                    IDrawObject? joined = FindHit(unitPoint1, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
+                    return joined?.ObjectType is CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool
+                        ? GetChildDrawingObject(unitPoint1, joined, wpfcommonCanvas1)
+                        : joined;
+                case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.EShape.CAMShape:
+                    CloseShapeTool?[] contours = [camShape.CAMShapeParam.ClosedShapeOuterLayer, .. camShape.CAMShapeParam.ClosedShapeInnerObjects];
+                    return contours.Select(contour => FindEdgeHit(unitPoint1, contour, wpfcommonCanvas1)).FirstOrDefault(hit => hit != null);
+                case { ObjectType: CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon }:
+                    return FindHit(unitPoint1, wpfcommonCanvas1, PolyLineTool.GetLines(idrawObject0.GetPolylinePoints(isAllPoints: true)));
+                default:
+                    return null;
+            }
+        }
+
+        private static IDrawObject? FindHit(UnitPoint point, CommonCanvas canvas, List<IDrawObject>? candidates)
+        {
+            return candidates?.FirstOrDefault(candidate => candidate.PointInObject(canvas, point));
+        }
+
+        private static IDrawObject? FindEdgeHit(UnitPoint point, CloseShapeTool? contour, CommonCanvas canvas)
+        {
+            return contour == null
+                ? null
+                : FindHit(point, canvas, contour.CloseShapeParam.DrawingObjects)
+                    ?? FindHit(point, canvas, contour.TopBevelCloseShape?.CloseShapeParam.DrawingObjects)
+                    ?? FindHit(point, canvas, contour.BottomBevelCloseShape?.CloseShapeParam.DrawingObjects);
+        }
+
+        public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+        {
+            HandleMouse(mousePoint, commandSenderType);
+        }
+
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        {
+            HandleMouse(mousePoint, commandSenderType);
+        }
+
+        private void HandleMouse(UnitPoint mousePoint, CommandEnums.CommandSenderType sender)
+        {
+            if (!CanExecute())
+            {
+                return;
+            }
+
+            switch (sender)
+            {
+                case CommandEnums.CommandSenderType.MouseMove:
+                    OnMouseMove(mousePoint);
+                    break;
+                case CommandEnums.CommandSenderType.MouseUp:
+                    if (IsEditMode)
+                    {
+                        OnEditClick(mousePoint);
+                    }
+                    else
+                    {
+                        OnPlaceClick(mousePoint);
+                    }
+                    break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseDown:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
+                    break;
+            }
+            ShowCommandStatus();
+            CurrentCanvas.DoInvalidate();
+        }
+
+        protected abstract void OnMouseMove(UnitPoint mousePoint);
+
+        /// <summary>A click while a new dimension is being placed.</summary>
+        protected abstract void OnPlaceClick(UnitPoint mousePoint);
+
+        /// <summary>A click while an existing dimension is being edited: step by step, one point is picked again.</summary>
+        protected virtual void OnEditClick(UnitPoint mousePoint)
+        {
+            switch (CurrentCommandStatusExtended)
+            {
+                case CommandEnums.CommandStatusExtended.Step1:
+                    EditDimension(() => EditStartPoint(mousePoint));
+                    break;
+                case CommandEnums.CommandStatusExtended.Step2:
+                    EditDimension(() => EditEndPoint(mousePoint));
+                    break;
+                case CommandEnums.CommandStatusExtended.Step3:
+                    EditDimension(() => EditTextPoint(mousePoint));
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
+            }
+        }
+
+        protected virtual void EditStartPoint(UnitPoint mousePoint)
+        {
+        }
+
+        protected virtual void EditEndPoint(UnitPoint mousePoint)
+        {
+        }
+
+        protected void EditTextPoint(UnitPoint mousePoint)
+        {
+            if (LocalDimensionInputParameter is not { } input)
+            {
+                return;
+            }
+
+            input.XLocationPoint = mousePoint.XWhole;
+            input.YLocationPoint = mousePoint.YWhole;
+            ReadPoints(input, mousePoint);
+            ShowDialogAndFinish();
+        }
+
+        /// <summary>Takes the measured points from the dialog; the text goes where it was clicked.</summary>
+        protected abstract void ReadPoints(DimensionInputParameter input, UnitPoint textPoint);
+
+        /// <summary>Runs one step of editing with the values of the dialog; a failure ends the command.</summary>
+        protected void EditDimension(Action step)
+        {
+            try
+            {
+                if (TryReadDimensionInput())
                 {
-                    case JoinTool join when join.ObjectType == CommonEnums.EShape.JoinTool:
-                        {
-                            IDrawObject? drawObject2 = Method0(unitPoint1, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
-                            if (drawObject2 != null)
-                            {
-                                switch (drawObject2.ObjectType)
-                                {
-                                    case CommonEnums.EShape.Rectangle:
-                                    case CommonEnums.EShape.PolyLine:
-                                    case CommonEnums.EShape.Polygon:
-                                    case CommonEnums.EShape.CAMShape:
-                                    case CommonEnums.EShape.JoinTool:
-                                        return GetChildDrawingObject(unitPoint1, drawObject2, wpfcommonCanvas1);
-                                    case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or
-                                        CommonEnums.EShape.Arc or CommonEnums.EShape.Ellipse or
-                                        CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
-                                        CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CuttingTool or
-                                        CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
-                                        CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
-                                        CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                                        CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                                        CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                                        CommonEnums.EShape.RectangleUsingHeightWidth or
-                                        CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                                        CommonEnums.EShape.LineUsingInputDialog or
-                                        CommonEnums.EShape.CircleUsingInputDialog or
-                                        CommonEnums.EShape.PolygonUsingInputDialog or
-                                        CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                                        CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
-                                        CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                                        CommonEnums.EShape.CommonCutLeadGuide or
-                                        CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.Square or
-                                        CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                                        CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                                        CommonEnums.EShape.TextMark:
-                                    default:
-                                        break;
-                                }
-                            }
-                            return drawObject2;
-                        }
-                    case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.EShape.CAMShape:
-                        {
-                            CAMShapeTool cAMShapeTool = camShape;
-                            IDrawObject? drawObject = Method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
-                            if (drawObject != null)
-                            {
-                                return drawObject;
-                            }
-                            List<CloseShapeTool> closedShapeInnerObjects = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects;
-                            int num = 0;
-                            while (true)
-                            {
-                                if (num >= closedShapeInnerObjects.Count)
-                                {
-                                    return null;
-                                }
-                                CloseShapeTool closeShapeTool_ = closedShapeInnerObjects[num];
-                                drawObject = Method_1(unitPoint1, closeShapeTool_, wpfcommonCanvas1);
-                                if (drawObject != null)
-                                {
-                                    break;
-                                }
-                                num++;
-                            }
-                            return drawObject;
-                        }
-                    default:
-                        return null;
-                    case { ObjectType: CommonEnums.EShape.Rectangle }:
-                    case { ObjectType: CommonEnums.EShape.PolyLine }:
-                    case { ObjectType: CommonEnums.EShape.Polygon }:
-                        {
-                            List<IDrawObject> lines = PolyLineTool.GetLines(idrawObject0.GetPolylinePoints(isAllPoints: true));
-                            if (lines.IsNullOrEmpty())
-                            {
-                                return null;
-                            }
-                            foreach (IDrawObject item in lines)
-                            {
-                                if (item.PointInObject(wpfcommonCanvas1, unitPoint1))
-                                {
-                                    return item;
-                                }
-                            }
-                            return null;
-                        }
+                    step();
                 }
             }
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
+            {
+                ExceptionHelper.LogError(exception);
+                ResetCommandAndData();
+            }
+        }
+
+        protected void ShowDialogAndFinish()
+        {
+            if (ShowPropertyDialog())
+            {
+                PropertyDialog?.UpdateAllSelectedItems();
+                ResetCommandAndData();
+            }
+        }
+
+        /// <summary>Moves the dimension that is being placed with the mouse; without one, placing starts again.</summary>
+        protected void DragNewDimension(UnitPoint mousePoint)
+        {
+            if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimension)
+            {
+                dimension.UpdateDimensionTool(mousePoint);
+                return;
+            }
+
+            ClearPicks();
+            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+        }
+
+        /// <summary>Forgets what was picked on the drawing.</summary>
+        protected abstract void ClearPicks();
+
+        protected void ResetCommandAndData()
+        {
+            ClearPicks();
+            ResetData();
+        }
+
+        /// <summary>Redraws the dimension that is being edited after the dialog's values changed.</summary>
+        public virtual void UpdateRuntimeDimensionTool()
+        {
+            if (!TryReadDimensionInput() || !TryRefreshPicks(LocalDimensionInputParameter))
+            {
+                return;
+            }
+
+            NewDimensionTool = CreateDimension();
+            if (NewDimensionTool != null)
+            {
+                CurrentCanvas.NewDrawingObject = NewDimensionTool;
+            }
+        }
+
+        /// <returns>Whether the dialog's points differ from the picked ones and a dimension can be made of them.</returns>
+        protected virtual bool TryRefreshPicks(DimensionInputParameter input)
+        {
+            return false;
+        }
+
+        protected virtual CompositeDimensionTool? CreateDimension()
+        {
             return null;
         }
 
-        private static IDrawObject? Method0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
+        protected static bool IsBetween(double value, double first, double second)
         {
-            if (list_0.IsNullOrEmpty())
-            {
-                return null;
-            }
-            int num = 0;
-            IDrawObject drawObject;
-            while (true)
-            {
-                if (num < list_0.Count)
-                {
-                    drawObject = list_0[num];
-                    if (drawObject.PointInObject(wpfcommonCanvas_1, unitPoint_1))
-                    {
-                        break;
-                    }
-                    num++;
-                    continue;
-                }
-                return null;
-            }
-            return drawObject;
+            return (value.GreaterThanInP4(first) && value.LessThanInP4(second)) || (value.GreaterThanInP4(second) && value.LessThanInP4(first));
         }
 
-        private static IDrawObject? Method_1(UnitPoint unitPoint_1, CloseShapeTool? closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        /// <returns>The only axis two points can be measured along when they are level or plumb, otherwise null.</returns>
+        protected static CommonEnums.DimensionType? OnlyAxis(UnitPoint first, UnitPoint second)
         {
-            if (closeShapeTool_0 == null)
-            {
-                return null;
-            }
-            IDrawObject? drawObject = Method2(unitPoint_1, closeShapeTool_0, wpfcommonCanvas_1);
-            if (drawObject != null)
-            {
-                return drawObject;
-            }
-            drawObject = Method2(unitPoint_1, closeShapeTool_0.TopBevelCloseShape, wpfcommonCanvas_1);
-            return drawObject ?? Method2(unitPoint_1, closeShapeTool_0.BottomBevelCloseShape, wpfcommonCanvas_1);
+            return first.X.EqualsInPrecision4(second.X) ? CommonEnums.DimensionType.Vertical
+                : first.Y.EqualsInPrecision4(second.Y) ? CommonEnums.DimensionType.Horizontal
+                : null;
         }
-
-        private static IDrawObject? Method2(UnitPoint unitPoint_1, CloseShapeTool? closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
-        {
-            return closeShapeTool_0 == null ? null : Method0(unitPoint_1, wpfcommonCanvas_1, closeShapeTool_0.CloseShapeParam.DrawingObjects);
-        }
-
-        public virtual void UpdateRuntimeDimensionTool()
-        {
-        }
-
-        protected abstract void ResetCommandAndData();
 
         public bool ShowPropertyDialog()
         {
