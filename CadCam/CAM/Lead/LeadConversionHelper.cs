@@ -58,7 +58,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            CloseShapeTool? closeShapeTool_ = MicroJointHelper.Smethod5(microJointCloseShapeLeadPoint0, bool_0: true);
+            CloseShapeTool? closeShapeTool_ = MicroJointHelper.CreateCloseShapeFromLeadPoints(microJointCloseShapeLeadPoint0, keepMicroJoints: true);
             ArgumentNullException.ThrowIfNull(microJointLeadPoint0);
             if (geometry == null || closeShapeTool_ == null || microJointLeadPoint0.DrawObjects is not { Count: > 0 } drawObjects)
             {

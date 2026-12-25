@@ -451,7 +451,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 LeadPoint leadPoint = selectedLeadPoint.RequireChildLeadPoint();
                 bool flag2 = !(selectedLeadPoint.LeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException()).IsOuterShape;
-                CloseShapeTool? closeShapeTool = MicroJointHelper.Smethod5(selectedLeadPoint.LeadPoint as MicroJointCloseShapeLeadPoint, bool_0: true);
+                CloseShapeTool? closeShapeTool = MicroJointHelper.CreateCloseShapeFromLeadPoints(selectedLeadPoint.LeadPoint as MicroJointCloseShapeLeadPoint, keepMicroJoints: true);
                 if (closeShapeTool == null)
                 {
                     return false;

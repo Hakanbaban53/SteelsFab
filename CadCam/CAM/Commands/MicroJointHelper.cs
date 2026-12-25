@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal static class MicroJointHelper
     {
 
-        private const double double_0 = 0.01;
+        private const double tolerance = 0.01;
 
         public static bool IsValidObjectToGenerateMicroJoint(IDrawObject drawObject)
         {
@@ -23,75 +23,75 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public static bool IsPointsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return IsPointsConnected(firstUnitPoint, secondUnitPoint, double_0);
+            return IsPointsConnected(firstUnitPoint, secondUnitPoint, tolerance);
         }
 
-        public static bool IsPointsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double1)
+        public static bool IsPointsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double tolerance)
         {
-            return firstUnitPoint.IsConnected(secondUnitPoint, double1);
+            return firstUnitPoint.IsConnected(secondUnitPoint, tolerance);
         }
 
-        public static bool IsParallelLines(LineTool firstLine, LineTool secondLine, double double1)
+        public static bool IsParallelLines(LineTool firstLine, LineTool secondLine, double tolerance)
         {
             ArgumentNullException.ThrowIfNull(firstLine);
             double double_2 = LineHelper.LineAngle(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint);
             ArgumentNullException.ThrowIfNull(secondLine);
             double double_3 = LineHelper.LineAngle(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint);
-            if (firstLine.LineParam.StartPoint.IsConnected(secondLine.LineParam.StartPoint, double1) || firstLine.LineParam.EndPoint.IsConnected(secondLine.LineParam.EndPoint, double1))
+            if (firstLine.LineParam.StartPoint.IsConnected(secondLine.LineParam.StartPoint, tolerance) || firstLine.LineParam.EndPoint.IsConnected(secondLine.LineParam.EndPoint, tolerance))
             {
                 double_3 = LineHelper.LineAngle(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint);
             }
-            return double_2.EqualsInPrecision(double_3, double1);
+            return double_2.EqualsInPrecision(double_3, tolerance);
         }
 
-        public static bool IsSimillarArcs(ArcTool arcTool0, ArcTool arcTool1, double double1)
+        public static bool IsSimilarArcs(ArcTool first, ArcTool second, double tolerance)
         {
-            ArgumentNullException.ThrowIfNull(arcTool0);
-            ArgumentNullException.ThrowIfNull(arcTool1);
-            return arcTool0.ArcParam.CenterPoint.IsConnected(arcTool1.ArcParam.CenterPoint, double1) && arcTool0.ArcParam.Radius.EqualsInPrecision(arcTool1.ArcParam.Radius, double1);
+            ArgumentNullException.ThrowIfNull(first);
+            ArgumentNullException.ThrowIfNull(second);
+            return first.ArcParam.CenterPoint.IsConnected(second.ArcParam.CenterPoint, tolerance) && first.ArcParam.Radius.EqualsInPrecision(second.ArcParam.Radius, tolerance);
         }
 
-        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> drawObjects, bool isOuterShape, int int0 = -1)
+        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> drawObjects, bool isOuterShape, int index = -1)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
-            int int_1 = (int0 != -1) ? int0 : drawObjects.FindIndex(LeadHelper.HasMicroJoint);
-            int0 = int_1;
+            int startIndex = (index != -1) ? index : drawObjects.FindIndex(LeadHelper.HasMicroJoint);
+            index = startIndex;
             int previousIndex = -1;
-            GetIndexies(ref int_1, ref previousIndex, drawObjects, isOuterShape);
-            if (int_1 != -1 && previousIndex != -1)
+            FindFirstMicroJointIndex(ref startIndex, ref previousIndex, drawObjects, isOuterShape);
+            if (startIndex != -1 && previousIndex != -1)
             {
-                IDrawObject drawObject = drawObjects[int_1];
-                IDrawObject otherDrawObject = drawObjects[previousIndex];
-                bool flag = otherDrawObject.ObjectType == drawObject.ObjectType;
-                List<IDrawObject> list = [];
-                switch (flag)
+                IDrawObject joint = drawObjects[startIndex];
+                IDrawObject previous = drawObjects[previousIndex];
+                bool sameType = previous.ObjectType == joint.ObjectType;
+                List<IDrawObject> merged = [];
+                switch (sameType)
                 {
                     case false:
-                        drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        joint.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                         break;
                     case true:
-                        if (otherDrawObject.ObjectType == CommonEnums.EShape.Line)
+                        if (previous.ObjectType == CommonEnums.EShape.Line)
                         {
-                            LineTool lineTool_ = otherDrawObject as LineTool ?? throw new UnreachableException("drawObject2 has no value.");
-                            LineTool line = drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.");
-                            list = Smethod0(lineTool_, line);
+                            LineTool previousLine = previous as LineTool ?? throw new UnreachableException("drawObject2 has no value.");
+                            LineTool line = joint as LineTool ?? throw new UnreachableException("joint has no value.");
+                            merged = MergeSplitLines(previousLine, line);
                         }
-                        else if (otherDrawObject.ObjectType == CommonEnums.EShape.Arc)
+                        else if (previous.ObjectType == CommonEnums.EShape.Arc)
                         {
-                            ArcTool arcTool = (ArcTool)otherDrawObject;
-                            ArcTool arcTool_ = drawObject as ArcTool ?? throw new UnreachableException("drawObject has no value.");
-                            list = Smethod1(arcTool, arcTool_);
-                            if (arcTool.ArcParam.StartAngle.EqualsInPrecision(arcTool.ArcParam.EndAngle, 0.1))
+                            ArcTool previousArc = (ArcTool)previous;
+                            ArcTool arc = joint as ArcTool ?? throw new UnreachableException("joint has no value.");
+                            merged = MergeSplitArcs(previousArc, arc);
+                            if (previousArc.ArcParam.StartAngle.EqualsInPrecision(previousArc.ArcParam.EndAngle, 0.1))
                             {
-                                IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
-                                shape.ShapeParam.CutEdgeNotCutEdgeInfo = arcTool.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
+                                IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(previousArc.ArcParam.CenterPoint, previousArc.ArcParam.Radius));
+                                shape.ShapeParam.CutEdgeNotCutEdgeInfo = previousArc.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
                                 drawObjects[previousIndex] = shape;
                             }
                         }
                         break;
                 }
                 {
-                    foreach (IDrawObject item in list)
+                    foreach (IDrawObject item in merged)
                     {
                         _ = drawObjects.Remove(item);
                     }
@@ -101,17 +101,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             return drawObjects;
         }
 
-        private static List<IDrawObject> Smethod0(LineTool firstLine, LineTool secondLine)
+        private static List<IDrawObject> MergeSplitLines(LineTool firstLine, LineTool secondLine)
         {
-            List<IDrawObject> list = [];
-            if (IsParallelLines(firstLine, secondLine, double_0))
+            List<IDrawObject> removed = [];
+            if (IsParallelLines(firstLine, secondLine, tolerance))
             {
                 if (IsPointsConnected(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint))
                 {
-                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         firstLine.LineParam.EndPoint = secondLine.LineParam.EndPoint;
-                        list.Add(secondLine);
+                        removed.Add(secondLine);
                     }
                     else
                     {
@@ -120,10 +120,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstLine.LineParam.StartPoint, secondLine.LineParam.EndPoint))
                 {
-                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         firstLine.LineParam.StartPoint = secondLine.LineParam.StartPoint;
-                        list.Add(secondLine);
+                        removed.Add(secondLine);
                     }
                     else
                     {
@@ -132,11 +132,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstLine.LineParam.StartPoint, secondLine.LineParam.StartPoint))
                 {
-                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         LineTool line = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                         firstLine.LineParam.StartPoint = line.LineParam.StartPoint;
-                        list.Add(secondLine);
+                        removed.Add(secondLine);
                     }
                     else
                     {
@@ -145,11 +145,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstLine.LineParam.EndPoint, secondLine.LineParam.EndPoint))
                 {
-                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         LineTool line2 = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                         firstLine.LineParam.EndPoint = line2.LineParam.EndPoint;
-                        list.Add(secondLine);
+                        removed.Add(secondLine);
                     }
                     else
                     {
@@ -161,20 +161,20 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 secondLine.OperationMode.Mode = secondLine.OperationMode.PreviousMode;
             }
-            return list;
+            return removed;
         }
 
-        private static List<IDrawObject> Smethod1(ArcTool firstArc, ArcTool secondArc)
+        private static List<IDrawObject> MergeSplitArcs(ArcTool firstArc, ArcTool secondArc)
         {
-            List<IDrawObject> list = [];
-            if (IsSimillarArcs(firstArc, secondArc, double_0))
+            List<IDrawObject> removed = [];
+            if (IsSimilarArcs(firstArc, secondArc, tolerance))
             {
                 if (IsPointsConnected(firstArc.ArcParam.EndPoint, secondArc.ArcParam.StartPoint))
                 {
-                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
+                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
                         firstArc.ArcParam.EndPoint = secondArc.ArcParam.EndPoint;
-                        list.Add(secondArc);
+                        removed.Add(secondArc);
                     }
                     else
                     {
@@ -183,10 +183,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.EndPoint))
                 {
-                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
+                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
                         firstArc.ArcParam.StartPoint = secondArc.ArcParam.StartPoint;
-                        list.Add(secondArc);
+                        removed.Add(secondArc);
                     }
                     else
                     {
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.StartPoint))
                 {
-                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
+                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
                         UnitPoint centerPoint = secondArc.ArcParam.CenterPoint;
                         double radius = secondArc.ArcParam.Radius;
@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         };
                         ArcTool arc = ArcTool.GetArc(arcParameter);
                         firstArc.ArcParam.EndPoint = arc.ArcParam.EndPoint;
-                        list.Add(secondArc);
+                        removed.Add(secondArc);
                     }
                     else
                     {
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstArc.ArcParam.EndPoint, secondArc.ArcParam.EndPoint))
                 {
-                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
+                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
                         UnitPoint centerPoint2 = secondArc.ArcParam.CenterPoint;
                         double radius2 = secondArc.ArcParam.Radius;
@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         };
                         ArcTool arc2 = ArcTool.GetArc(arcParameter2);
                         firstArc.ArcParam.EndPoint = arc2.ArcParam.EndPoint;
-                        list.Add(secondArc);
+                        removed.Add(secondArc);
                     }
                     else
                     {
@@ -244,19 +244,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
             }
-            return list;
+            return removed;
         }
 
-        public static void GetIndexies(ref int int0, ref int previousIndex, IReadOnlyList<IDrawObject> drawObjects, bool isOuterShape)
+        public static void FindFirstMicroJointIndex(ref int index, ref int previousIndex, IReadOnlyList<IDrawObject> drawObjects, bool isOuterShape)
         {
-            if (int0 != -1)
+            if (index != -1)
             {
                 ArgumentNullException.ThrowIfNull(drawObjects);
-                previousIndex = ShapeHelper.GetPreviousIndex(int0, drawObjects.Count);
+                previousIndex = ShapeHelper.GetPreviousIndex(index, drawObjects.Count);
                 if (LeadHelper.HasMicroJoint(drawObjects[previousIndex]) && !IsMicroJointUsedForBevel(drawObjects[previousIndex]))
                 {
-                    int0 = previousIndex;
-                    GetIndexies(ref int0, ref previousIndex, drawObjects, isOuterShape);
+                    index = previousIndex;
+                    FindFirstMicroJointIndex(ref index, ref previousIndex, drawObjects, isOuterShape);
                 }
             }
         }
@@ -272,12 +272,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             return drawObjects.Any(LeadHelper.HasMicroJoint);
         }
 
-        private static bool Smethod2(IDrawObject drawObject)
+        private static bool CanMerge(IDrawObject drawObject)
         {
             return IsValidObjectToGenerateMicroJoint(drawObject);
         }
 
-        internal static void Smethod_3(CloseShapeTool closeShape, ToolPath toolPath)
+        internal static void RemoveLeadPoints(CloseShapeTool closeShape, ToolPath toolPath)
         {
             LeadPoint? leadPoint = toolPath.FindLeadPoint(closeShape);
             if (leadPoint != null)
@@ -286,23 +286,23 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (closeShape.TopBevelCloseShape != null)
             {
-                LeadPoint? leadPointByCloseShapeID = toolPath.FindLeadPointByCloseShapeID(closeShape.TopBevelCloseShape, BevelCuttingType.Top);
-                if (leadPointByCloseShapeID != null)
+                LeadPoint? topLeadPoint = toolPath.FindLeadPointByCloseShapeID(closeShape.TopBevelCloseShape, BevelCuttingType.Top);
+                if (topLeadPoint != null)
                 {
-                    _ = toolPath.Remove(leadPointByCloseShapeID);
+                    _ = toolPath.Remove(topLeadPoint);
                 }
             }
             if (closeShape.BottomBevelCloseShape != null)
             {
-                LeadPoint? otherLeadPointByCloseShapeID = toolPath.FindLeadPointByCloseShapeID(closeShape.BottomBevelCloseShape, BevelCuttingType.Bottom);
-                if (otherLeadPointByCloseShapeID != null)
+                LeadPoint? bottomLeadPoint = toolPath.FindLeadPointByCloseShapeID(closeShape.BottomBevelCloseShape, BevelCuttingType.Bottom);
+                if (bottomLeadPoint != null)
                 {
-                    _ = toolPath.Remove(otherLeadPointByCloseShapeID);
+                    _ = toolPath.Remove(bottomLeadPoint);
                 }
             }
         }
 
-        internal static CloseShapeTool? Smethod_4(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint)
+        internal static CloseShapeTool? JoinLeadPointObjects(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint)
         {
             if (microJointCloseShapeLeadPoint == null)
             {
@@ -326,11 +326,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        internal static CloseShapeTool? Smethod5(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint, bool bool_0)
+        internal static CloseShapeTool? CreateCloseShapeFromLeadPoints(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint, bool keepMicroJoints)
         {
-            if (!bool_0)
+            if (!keepMicroJoints)
             {
-                return Smethod_4(microJointCloseShapeLeadPoint);
+                return JoinLeadPointObjects(microJointCloseShapeLeadPoint);
             }
             if (microJointCloseShapeLeadPoint == null)
             {
@@ -338,19 +338,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0)
             {
-                CloseShapeTool? closeShapeTool = microJointCloseShapeLeadPoint.OriginalDrawObject as CloseShapeTool;
-                CloseShapeTool? closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
-                List<List<IDrawObject>>? list = Smethod_9(microJointCloseShapeLeadPoint, closeShapeTool_, bool_0);
-                if (list != null && list.Count != 0)
+                CloseShapeTool? original = microJointCloseShapeLeadPoint.OriginalDrawObject as CloseShapeTool;
+                CloseShapeTool? copy = ShapeHelper.CloneCloseShapeWithSameId(original, bool0: true);
+                List<List<IDrawObject>>? segments = SplitByLeadPoints(microJointCloseShapeLeadPoint, copy, keepMicroJoints);
+                if (segments != null && segments.Count != 0)
                 {
                     List<IDrawObject> drawObjects = [];
-                    list.ForEach(drawObjects.AddRange);
+                    segments.ForEach(drawObjects.AddRange);
                     CloseShapeTool? closeShapeFromShapes = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
-                    if (closeShapeFromShapes is null || closeShapeTool is null)
+                    if (closeShapeFromShapes is null || original is null)
                     {
                         return null;
                     }
-                    closeShapeFromShapes.IsOuterShape = closeShapeTool.IsOuterShape;
+                    closeShapeFromShapes.IsOuterShape = original.IsOuterShape;
                     return closeShapeFromShapes;
                 }
                 return null;
@@ -358,7 +358,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        internal static List<IDrawObject>? Smethod_6(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint)
+        internal static List<IDrawObject>? GetLeadPointDrawObjects(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint)
         {
             if (microJointCloseShapeLeadPoint == null)
             {
@@ -378,24 +378,24 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        internal static List<List<IDrawObject>>? Smethod_9(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint, CloseShapeTool? closeShape, bool bool_0)
+        internal static List<List<IDrawObject>>? SplitByLeadPoints(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint, CloseShapeTool? closeShape, bool keepMicroJoints)
         {
             if (microJointCloseShapeLeadPoint != null && closeShape != null)
             {
-                List<List<IDrawObject>> drawObjects = [];
-                List<IDrawObject> otherDrawObjects = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-                CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                otherDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(otherDrawObjects, eArc3PDirection_, bool0: true);
-                List<List<IDrawObject>> list = Smethod15(otherDrawObjects, bool_0);
-                if (list != null && list.Count != 0)
+                List<List<IDrawObject>> segments = [];
+                List<IDrawObject> ordered = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                CommonEnums.EArc3PDirection direction = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                ordered = ShapeHelper.ArrangeShapesInContinuousOrder(ordered, direction, bool0: true);
+                List<List<IDrawObject>> pieces = SplitAtMicroJoints(ordered, keepMicroJoints);
+                if (pieces != null && pieces.Count != 0)
                 {
                     List<CloseShapeTool> closeShapes = [];
-                    foreach (List<IDrawObject> thirdDrawObjects in list)
+                    foreach (List<IDrawObject> piece in pieces)
                     {
-                        CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(thirdDrawObjects);
+                        CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(piece);
                         if (closeShapeTool != null)
                         {
-                            closeShapeTool.OperationMode.Mode = thirdDrawObjects.First().OperationMode.Mode;
+                            closeShapeTool.OperationMode.Mode = piece.First().OperationMode.Mode;
                             closeShapes.Add(closeShapeTool);
                             continue;
                         }
@@ -404,82 +404,82 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (closeShapes != null && closeShapes.Count != 0)
                     {
                         List<LeadPoint> leadPoints = [];
-                        foreach (CloseShapeTool otherCloseShape in closeShapes.ToList())
+                        foreach (CloseShapeTool contour in closeShapes.ToList())
                         {
-                            if (otherCloseShape.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
+                            if (contour.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
                             {
-                                drawObjects.Add([.. otherCloseShape.CloseShapeParam.DrawingObjects]);
+                                segments.Add([.. contour.CloseShapeParam.DrawingObjects]);
                                 continue;
                             }
-                            LeadPoint? leadPoint = Smethod11(otherCloseShape, microJointCloseShapeLeadPoint.MicroJointLeadPoints, leadPoints);
-                            if (leadPoint != null && leadPoint.DrawObjects.Count < otherCloseShape.CloseShapeParam.DrawingObjects.Count)
+                            LeadPoint? leadPoint = FindLeadPointFor(contour, microJointCloseShapeLeadPoint.MicroJointLeadPoints, leadPoints);
+                            if (leadPoint != null && leadPoint.DrawObjects.Count < contour.CloseShapeParam.DrawingObjects.Count)
                             {
-                                List<IDrawObject> drawingObjects = otherCloseShape.CloseShapeParam.DrawingObjects;
-                                int count = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.First().FamilyId);
-                                int num = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.Last().FamilyId);
-                                List<IDrawObject> fourthDrawObjects = [.. drawingObjects.Take(count)];
-                                fourthDrawObjects.AddRange([.. leadPoint.DrawObjects]);
-                                fourthDrawObjects.AddRange([.. drawingObjects.Skip(num + 1)]);
-                                drawObjects.Add(fourthDrawObjects);
+                                List<IDrawObject> drawingObjects = contour.CloseShapeParam.DrawingObjects;
+                                int from = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.First().FamilyId);
+                                int to = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.Last().FamilyId);
+                                List<IDrawObject> spliced = [.. drawingObjects.Take(from)];
+                                spliced.AddRange([.. leadPoint.DrawObjects]);
+                                spliced.AddRange([.. drawingObjects.Skip(to + 1)]);
+                                segments.Add(spliced);
                             }
                             else if (leadPoint != null)
                             {
-                                drawObjects.Add(leadPoint.DrawObjects);
+                                segments.Add(leadPoint.DrawObjects);
                                 leadPoints.Add(leadPoint);
                             }
                             else
                             {
-                                drawObjects.Add([.. otherCloseShape.CloseShapeParam.DrawingObjects]);
+                                segments.Add([.. contour.CloseShapeParam.DrawingObjects]);
                             }
-                            _ = closeShapes.Remove(otherCloseShape);
+                            _ = closeShapes.Remove(contour);
                         }
-                        List<IDrawObject> connectingMicroJointObjects = [];
-                        for (int index = 0; index < drawObjects.Count; index++)
+                        List<IDrawObject> bridges = [];
+                        for (int index = 0; index < segments.Count; index++)
                         {
-                            List<IDrawObject> list6 = drawObjects[index];
-                            if (!LeadHelper.HasMicroJoint(list6.First()))
+                            List<IDrawObject> joint = segments[index];
+                            if (!LeadHelper.HasMicroJoint(joint.First()))
                             {
                                 continue;
                             }
-                            int previousIndex = ShapeHelper.GetPreviousIndex(index, drawObjects.Count);
-                            List<IDrawObject> list7 = drawObjects[previousIndex];
-                            int nextIndex = ShapeHelper.GetNextIndex(index, drawObjects.Count);
-                            List<IDrawObject> list8 = drawObjects[nextIndex];
-                            if (list7 != null && list8 != null)
+                            int previousIndex = ShapeHelper.GetPreviousIndex(index, segments.Count);
+                            List<IDrawObject> previous = segments[previousIndex];
+                            int nextIndex = ShapeHelper.GetNextIndex(index, segments.Count);
+                            List<IDrawObject> next = segments[nextIndex];
+                            if (previous != null && next != null)
                             {
-                                IDrawObject idrawObject_ = list7.Last();
-                                IDrawObject secondDrawObject = list8.First();
-                                IDrawObject otherSecondDrawObject = list6.First();
-                                IDrawObject firstDrawObject = list6.Last();
-                                IDrawObject? drawObject = Smethod10(idrawObject_, otherSecondDrawObject);
-                                if (drawObject != null)
+                                IDrawObject beforeJoint = previous.Last();
+                                IDrawObject afterJoint = next.First();
+                                IDrawObject jointStart = joint.First();
+                                IDrawObject jointEnd = joint.Last();
+                                IDrawObject? bridge = CreateMicroJointBridge(beforeJoint, jointStart);
+                                if (bridge != null)
                                 {
-                                    connectingMicroJointObjects.Add(drawObject);
-                                    list6.Insert(0, drawObject);
+                                    bridges.Add(bridge);
+                                    joint.Insert(0, bridge);
                                 }
-                                drawObject = Smethod10(firstDrawObject, secondDrawObject);
-                                if (drawObject != null)
+                                bridge = CreateMicroJointBridge(jointEnd, afterJoint);
+                                if (bridge != null)
                                 {
-                                    connectingMicroJointObjects.Add(drawObject);
-                                    list6.Add(drawObject);
+                                    bridges.Add(bridge);
+                                    joint.Add(bridge);
                                 }
                             }
                         }
-                        microJointCloseShapeLeadPoint.ConnectingMicroJointObjects = connectingMicroJointObjects;
-                        return drawObjects;
+                        microJointCloseShapeLeadPoint.ConnectingMicroJointObjects = bridges;
+                        return segments;
                     }
                     microJointCloseShapeLeadPoint.MicroJointLeadPoints.ForEach(microJointLeadPoint =>
                     {
-                        drawObjects.Add(microJointLeadPoint.DrawObjects);
+                        segments.Add(microJointLeadPoint.DrawObjects);
                     });
-                    return drawObjects;
+                    return segments;
                 }
                 return null;
             }
             return null;
         }
 
-        private static LineTool? Smethod10(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static LineTool? CreateMicroJointBridge(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject))
             {
@@ -490,45 +490,45 @@ namespace SteelsFab.CadCam.CAM.Commands
             return line;
         }
 
-        private static LeadPoint? Smethod11(CloseShapeTool closeShape, List<MicroJointLeadPoint> microJointLeadPoints, List<LeadPoint> leadPoints)
+        private static LeadPoint? FindLeadPointFor(CloseShapeTool closeShape, List<MicroJointLeadPoint> microJointLeadPoints, List<LeadPoint> leadPoints)
         {
-            List<IDrawObject> drawObjects = closeShape.CloseShapeParam.DrawingObjects;
-            List<Tuple<LeadPoint, List<IDrawObject>>> list = [];
+            List<IDrawObject> edges = closeShape.CloseShapeParam.DrawingObjects;
+            List<Tuple<LeadPoint, List<IDrawObject>>> matches = [];
             for (int i = 0; i < microJointLeadPoints.Count; i++)
             {
                 MicroJointLeadPoint microJointLeadPoint = microJointLeadPoints[i];
                 if (microJointLeadPoint != null && !leadPoints.Exists(leadPoint => leadPoint == microJointLeadPoint) && microJointLeadPoint.OriginalDrawObject is CloseShapeTool closeShapeTool)
                 {
-                    List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                    if (drawingObjects.Any(idrawObject_0 => drawObjects.Any(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId)))
+                    List<IDrawObject> leadEdges = closeShapeTool.CloseShapeParam.DrawingObjects;
+                    if (leadEdges.Any(leadEdge => edges.Any(edge => edge.FamilyId == leadEdge.FamilyId)))
                     {
-                        list.Add(Tuple.Create((LeadPoint)microJointLeadPoint, drawingObjects));
+                        matches.Add(Tuple.Create((LeadPoint)microJointLeadPoint, leadEdges));
                     }
                 }
             }
-            if (list != null && list.Count != 0)
+            if (matches != null && matches.Count != 0)
             {
-                if (list.Count == 1)
+                if (matches.Count == 1)
                 {
-                    return list.First().Item1;
+                    return matches.First().Item1;
                 }
-                int num = 0;
-                Tuple<LeadPoint, List<IDrawObject>> tuple;
+                int i = 0;
+                Tuple<LeadPoint, List<IDrawObject>> match;
                 while (true)
                 {
-                    if (num < list.Count)
+                    if (i < matches.Count)
                     {
-                        tuple = list[num];
-                        if (tuple.Item2 != null && tuple.Item2.Any(idrawObject_0 => drawObjects.Any(drawObject => drawObject.Id == idrawObject_0.Id)))
+                        match = matches[i];
+                        if (match.Item2 != null && match.Item2.Any(leadEdge => edges.Any(edge => edge.Id == leadEdge.Id)))
                         {
                             break;
                         }
-                        num++;
+                        i++;
                         continue;
                     }
-                    return list.First().Item1;
+                    return matches.First().Item1;
                 }
-                return tuple.Item1;
+                return match.Item1;
             }
             return null;
         }
@@ -547,19 +547,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        internal static List<CloseShapeTool>? Smethod12(CloseShapeTool? closeShape)
+        internal static List<CloseShapeTool>? SplitIntoCutContours(CloseShapeTool? closeShape)
         {
             if (closeShape == null)
             {
                 return null;
             }
-            List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            List<List<IDrawObject>> list = Smethod13(list_);
-            if (list != null && list.Count != 0)
+            List<IDrawObject> edges = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            List<List<IDrawObject>> pieces = SplitAtMicroJoints(edges);
+            if (pieces != null && pieces.Count != 0)
             {
                 List<CloseShapeTool> closeShapes = [];
                 {
-                    foreach (List<IDrawObject> item in list)
+                    foreach (List<IDrawObject> item in pieces)
                     {
                         if (item != null && item.Count != 0)
                         {
@@ -577,132 +577,132 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        internal static List<List<IDrawObject>> Smethod13(List<IDrawObject> list_0)
+        internal static List<List<IDrawObject>> SplitAtMicroJoints(List<IDrawObject> edges)
         {
-            List<List<IDrawObject>> list = [];
-            List<IDrawObject> drawObjects = [];
-            foreach (IDrawObject item in list_0)
+            List<List<IDrawObject>> pieces = [];
+            List<IDrawObject> piece = [];
+            foreach (IDrawObject edge in edges)
             {
-                if (Smethod14(item))
+                if (IsSplitPoint(edge))
                 {
-                    if (drawObjects.Count > 0)
+                    if (piece.Count > 0)
                     {
-                        list.Add([.. drawObjects]);
+                        pieces.Add([.. piece]);
                     }
-                    drawObjects.Clear();
+                    piece.Clear();
                 }
                 else
                 {
-                    drawObjects.Add(item);
+                    piece.Add(edge);
                 }
             }
-            if (drawObjects.Count > 0)
+            if (piece.Count > 0)
             {
-                list.Add([.. drawObjects]);
+                pieces.Add([.. piece]);
             }
-            _ = (list?.RemoveAll(list5 => list5 == null || list5.Count == 0));
-            if (list != null && list.Count > 1)
+            _ = (pieces?.RemoveAll(piece => piece == null || piece.Count == 0));
+            if (pieces != null && pieces.Count > 1)
             {
-                List<IDrawObject>? otherDrawObjects = list.FirstOrDefault();
-                List<IDrawObject>? thirdDrawObjects = list.LastOrDefault();
-                if (otherDrawObjects != null && thirdDrawObjects != null)
+                List<IDrawObject>? firstPiece = pieces.FirstOrDefault();
+                List<IDrawObject>? lastPiece = pieces.LastOrDefault();
+                if (firstPiece != null && lastPiece != null)
                 {
-                    IDrawObject? drawObject = otherDrawObjects.FirstOrDefault();
-                    IDrawObject? secondDrawObject = thirdDrawObjects.LastOrDefault();
-                    if (drawObject != null && secondDrawObject != null && ShapeHelper.IsObjectsConnected(drawObject, secondDrawObject, bool0: true, bool1: false))
+                    IDrawObject? firstEdge = firstPiece.FirstOrDefault();
+                    IDrawObject? lastEdge = lastPiece.LastOrDefault();
+                    if (firstEdge != null && lastEdge != null && ShapeHelper.IsObjectsConnected(firstEdge, lastEdge, bool0: true, bool1: false))
                     {
-                        thirdDrawObjects.AddRange([.. otherDrawObjects]);
-                        _ = list.Remove(otherDrawObjects);
+                        lastPiece.AddRange([.. firstPiece]);
+                        _ = pieces.Remove(firstPiece);
                     }
                 }
             }
-            (list ?? throw new UnreachableException("list has no value.")).ForEach(list_1 =>
+            (pieces ?? throw new UnreachableException("pieces has no value.")).ForEach(piece =>
             {
-                Smethod16(ref list_1);
+                TrimLoopEnds(ref piece);
             });
-            _ = list.RemoveAll(ienumerable_ => ienumerable_.IsNullOrEmpty());
-            return list;
+            _ = pieces.RemoveAll(piece => piece.IsNullOrEmpty());
+            return pieces;
         }
 
-        private static bool Smethod14(IDrawObject drawObject)
+        private static bool IsSplitPoint(IDrawObject drawObject)
         {
             return LeadHelper.HasMicroJoint(drawObject);
         }
 
-        internal static List<List<IDrawObject>> Smethod15(List<IDrawObject> list_0, bool bool_0)
+        internal static List<List<IDrawObject>> SplitAtMicroJoints(List<IDrawObject> edges, bool keepMicroJoints)
         {
-            if (!bool_0)
+            if (!keepMicroJoints)
             {
-                return Smethod13(list_0);
+                return SplitAtMicroJoints(edges);
             }
-            List<List<IDrawObject>> list = [];
-            List<IDrawObject> drawObjects = [];
-            List<IDrawObject> otherDrawObjects = [];
-            List<IDrawObject> thirdDrawObjects = [];
-            bool flag = false;
-            foreach (IDrawObject item in list_0)
+            List<List<IDrawObject>> pieces = [];
+            List<IDrawObject> current = [];
+            List<IDrawObject> leading = [];
+            List<IDrawObject> joint = [];
+            bool jointSeen = false;
+            foreach (IDrawObject edge in edges)
             {
-                if (LeadHelper.HasMicroJoint(item))
+                if (LeadHelper.HasMicroJoint(edge))
                 {
-                    flag = true;
-                    if (thirdDrawObjects.Count > 0 && drawObjects.Count > 0)
+                    jointSeen = true;
+                    if (joint.Count > 0 && current.Count > 0)
                     {
-                        list.Add([.. thirdDrawObjects]);
-                        list.Add([.. drawObjects]);
-                        thirdDrawObjects.Clear();
+                        pieces.Add([.. joint]);
+                        pieces.Add([.. current]);
+                        joint.Clear();
                     }
-                    else if (drawObjects.Count > 0)
+                    else if (current.Count > 0)
                     {
-                        list.Add([.. drawObjects]);
+                        pieces.Add([.. current]);
                     }
-                    thirdDrawObjects.Add(item);
-                    drawObjects.Clear();
+                    joint.Add(edge);
+                    current.Clear();
                 }
-                else if (!flag)
+                else if (!jointSeen)
                 {
-                    otherDrawObjects.Add(item);
+                    leading.Add(edge);
                 }
                 else
                 {
-                    drawObjects.Add(item);
+                    current.Add(edge);
                 }
             }
-            if (drawObjects.Count > 0)
+            if (current.Count > 0)
             {
-                if (otherDrawObjects.Count > 0)
+                if (leading.Count > 0)
                 {
-                    drawObjects.AddRange(otherDrawObjects);
-                    list.Insert(0, drawObjects);
-                    if (thirdDrawObjects.Count > 0)
+                    current.AddRange(leading);
+                    pieces.Insert(0, current);
+                    if (joint.Count > 0)
                     {
-                        list.Insert(0, [.. thirdDrawObjects]);
+                        pieces.Insert(0, [.. joint]);
                     }
                 }
                 else
                 {
-                    if (thirdDrawObjects.Count > 0)
+                    if (joint.Count > 0)
                     {
-                        list.Add([.. thirdDrawObjects]);
+                        pieces.Add([.. joint]);
                     }
-                    list.Add([.. drawObjects]);
+                    pieces.Add([.. current]);
                 }
             }
-            else if (otherDrawObjects.Count > 0)
+            else if (leading.Count > 0)
             {
-                list.Insert(0, [.. otherDrawObjects]);
-                if (thirdDrawObjects.Count > 0)
+                pieces.Insert(0, [.. leading]);
+                if (joint.Count > 0)
                 {
-                    list.Insert(0, thirdDrawObjects);
+                    pieces.Insert(0, joint);
                 }
             }
-            if (drawObjects.Count == 0 && otherDrawObjects.Count == 0 && thirdDrawObjects.Count > 0)
+            if (current.Count == 0 && leading.Count == 0 && joint.Count > 0)
             {
-                list.Add([.. thirdDrawObjects]);
+                pieces.Add([.. joint]);
             }
-            return [.. list.Where(list5 => list5.Count > 0)];
+            return [.. pieces.Where(piece => piece.Count > 0)];
         }
 
-        private static void Smethod16(ref List<IDrawObject> drawObjects)
+        private static void TrimLoopEnds(ref List<IDrawObject> drawObjects)
         {
             if (drawObjects.Count != 0)
             {

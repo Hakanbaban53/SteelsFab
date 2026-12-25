@@ -4421,7 +4421,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : leadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_
                     ? LastCutEdgeHelper.Smethod1(lastCutCloseShapeLeadPoint_, bevelCuttingType)
                     : leadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_
-                    ? MicroJointHelper.Smethod_6(microJointCloseShapeLeadPoint_)
+                    ? MicroJointHelper.GetLeadPointDrawObjects(microJointCloseShapeLeadPoint_)
                     : leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_
                     ? ShapeHelper.GetChildLeadObjects(autoOrderedCommonCutCloseShapeLeadPoint_)
                     : leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint

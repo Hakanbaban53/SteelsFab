@@ -236,7 +236,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     others.AddRange(MergeConnected(joints) ?? []);
                 }
-                parts = MicroJointHelper.Smethod13([.. edges]) ?? [];
+                parts = MicroJointHelper.SplitAtMicroJoints([.. edges]) ?? [];
             }
             foreach (List<IDrawObject> part in parts.Where(part => part.Count > 0))
             {

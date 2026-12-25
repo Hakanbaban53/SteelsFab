@@ -765,7 +765,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 }
                             }
                         }
-                        List<List<IDrawObject>> list8 = MicroJointHelper.Smethod13(otherDrawObjects);
+                        List<List<IDrawObject>> list8 = MicroJointHelper.SplitAtMicroJoints(otherDrawObjects);
                         List<CloseShapeTool> thirdCloseShapes = [];
                         for (int num3 = 0; num3 < list8.Count; num3++)
                         {

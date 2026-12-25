@@ -1800,7 +1800,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0)
                 {
-                    CloseShapeTool? closeShapeTool_ = MicroJointHelper.Smethod5(microJointCloseShapeLeadPoint, bool_0: true);
+                    CloseShapeTool? closeShapeTool_ = MicroJointHelper.CreateCloseShapeFromLeadPoints(microJointCloseShapeLeadPoint, keepMicroJoints: true);
                     ApplyLoopsToChildLeads(closeShapeTool_, [.. microJointCloseShapeLeadPoint.MicroJointLeadPoints.Cast<LeadPoint>()]);
                 }
             }

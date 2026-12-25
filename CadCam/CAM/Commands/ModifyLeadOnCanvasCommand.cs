@@ -778,7 +778,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 bool flag6 = !contour.IsOuterShape;
                 // Rebuild the connecting geometry on the edited micro-joint lead.
-                _ = MicroJointHelper.Smethod5(microJointCloseShapeLeadPoint, bool_0: true);
+                _ = MicroJointHelper.CreateCloseShapeFromLeadPoints(microJointCloseShapeLeadPoint, keepMicroJoints: true);
                 LeadPoint? fourthLeadPoint = null;
                 foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                 {
@@ -1163,7 +1163,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 LeadPoint otherLeadPoint = selectedLeadPoint.RequireChildLeadPoint();
                 if (selectedLeadPoint.LeadPoint is not MicroJointCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } edited
-                    || MicroJointHelper.Smethod5(edited, bool_0: true) is not { } closeShape)
+                    || MicroJointHelper.CreateCloseShapeFromLeadPoints(edited, keepMicroJoints: true) is not { } closeShape)
                 {
                     RestorePreview(camCanvas, selectedLeadPoint);
                     return false;

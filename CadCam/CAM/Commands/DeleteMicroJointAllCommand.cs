@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return flag2;
             }
-            MicroJointHelper.Smethod_3(closeShape, camCanvas.ToolPath);
+            MicroJointHelper.RemoveLeadPoints(closeShape, camCanvas.ToolPath);
             UndoRedoMicroJoint iundoRedoBase_ = new(camShape.UniqueID, closeShape.Id, list, list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
             return flag2;

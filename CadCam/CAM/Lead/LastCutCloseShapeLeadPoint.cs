@@ -1839,7 +1839,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         continue;
                     }
                     List<IDrawObject> drawObjects = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
-                    List<CloseShapeTool>? list = MicroJointHelper.Smethod12(closeShapeTool);
+                    List<CloseShapeTool>? list = MicroJointHelper.SplitIntoCutContours(closeShapeTool);
                     if (list != null && list.Count != 0)
                     {
                         bool bool_ = false;

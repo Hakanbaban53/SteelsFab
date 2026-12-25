@@ -2957,7 +2957,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else if (leadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_)
                 {
-                    List<List<IDrawObject>>? otherDrawObjects = MicroJointHelper.Smethod_9(microJointCloseShapeLeadPoint_, this, bool_0: true);
+                    List<List<IDrawObject>>? otherDrawObjects = MicroJointHelper.SplitByLeadPoints(microJointCloseShapeLeadPoint_, this, keepMicroJoints: true);
                     if (otherDrawObjects != null && otherDrawObjects.Count > 0)
                     {
                         List<IDrawObject> thirdDrawObjects = [];

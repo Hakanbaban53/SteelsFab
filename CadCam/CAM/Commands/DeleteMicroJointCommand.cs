@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             microJointDeletions.ForEach(class1132_0 =>
             {
-                MicroJointHelper.Smethod_3(class1132_0.closeShapeTool_0, camCanvas.ToolPath);
+                MicroJointHelper.RemoveLeadPoints(class1132_0.closeShapeTool_0, camCanvas.ToolPath);
                 UndoRedoMicroJoint iundoRedoBase_ = new(class1132_0.camshapeTool_0.UniqueID, class1132_0.closeShapeTool_0.Id, class1132_0.list_0, class1132_0.list_1);
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
             });

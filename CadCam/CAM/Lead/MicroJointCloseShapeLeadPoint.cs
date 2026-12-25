@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
             }
-            List<List<IDrawObject>> list_ = MicroJointHelper.Smethod13(DrawObjects);
+            List<List<IDrawObject>> list_ = MicroJointHelper.SplitAtMicroJoints(DrawObjects);
             newLeadPointInput0.IsValid = TryBuildNew(this, list_, newLeadPointInput0, (!flag) ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool) : GetWholeContour(list_, bool0), flag);
             newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointInput0.IsValid.Value)
@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
             }
-            List<List<IDrawObject>> list_ = MicroJointHelper.Smethod13(DrawObjects);
+            List<List<IDrawObject>> list_ = MicroJointHelper.SplitAtMicroJoints(DrawObjects);
             newLeadPointManuallyInput0.IsValid = TryBuildNew(this, list_, newLeadPointManuallyInput0, (!flag) ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool) : GetWholeContour(list_, bool0), flag);
             newLeadPointManuallyInput0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointManuallyInput0.IsValid.Value)
@@ -144,7 +144,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = !bool0;
             DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
-            _ = MicroJointHelper.Smethod13(DrawObjects);
+            _ = MicroJointHelper.SplitAtMicroJoints(DrawObjects);
             CloseShapeTool closeShape = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool);
             updateLeadPointInput0.IsValid = TryBuildUpdated(this, updateLeadPointInput0, closeShape, bool_1: false);
             updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
