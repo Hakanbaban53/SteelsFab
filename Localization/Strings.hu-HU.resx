@@ -3066,14 +3066,8 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>Felvételi mód</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>Körvonal</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>Él</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>Rész</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>ALAKZAT VÁLASZTÁS

@@ -3115,14 +3115,8 @@
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>Выбор режима</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>контур</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>край</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>Часть</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>Выберите контур

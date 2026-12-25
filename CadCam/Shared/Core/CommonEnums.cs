@@ -728,13 +728,6 @@ namespace SteelsFab.CadCam.Shared.Core
             NotCutEdge
         }
 
-        public enum SelectionMode
-        {
-            Part,
-            Contour,
-            Edge
-        }
-
         public enum LeadFormulaType
         {
             LineLine,

@@ -123,7 +123,6 @@ SteelsCAM.CadCam.CommonEnums+QuadrantWiseOperationType
 SteelsCAM.CadCam.CommonEnums+RectangleSide
 SteelsCAM.CadCam.CommonEnums+RulerStyle
 SteelsCAM.CadCam.CommonEnums+SearchElementBy
-SteelsCAM.CadCam.CommonEnums+SelectionMode
 SteelsCAM.CadCam.CommonEnums+SelectionRectangleType
 SteelsCAM.CadCam.CommonEnums+SheetOperationMode
 SteelsCAM.CadCam.CommonEnums+SheetPosition

@@ -2838,14 +2838,8 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>Modo de selección</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>Contorno</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>Borde</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>Parte</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>Elija la forma de</value>

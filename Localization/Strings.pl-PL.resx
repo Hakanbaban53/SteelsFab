@@ -3109,14 +3109,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>Tryb wyboru</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>Kontur</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>Krawędź</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>Część</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>Wybierz kształt

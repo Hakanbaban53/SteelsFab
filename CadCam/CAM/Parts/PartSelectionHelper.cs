@@ -2,34 +2,11 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsFab.CadCam.CAM.Commands;
-using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Parts
 {
     internal static class PartSelectionHelper
     {
-        public static bool IsCommandEligible(ICommand icommand0)
-        {
-            return icommand0 is CutEdgeNotCutEdgeCommand;
-        }
-
-        public static void ChangeSelectionMode(CommonEnums.SelectionMode selectionMode0, ICommand icommand0)
-        {
-            if (icommand0 != null && IsCommandEligible(icommand0))
-            {
-                Smethod1(selectionMode0, icommand0);
-            }
-        }
-
-        private static void Smethod1(CommonEnums.SelectionMode selectionMode_0, ICommand icommand_0)
-        {
-            if (icommand_0 is CutEdgeNotCutEdgeCommand cutEdgeNotCutEdgeCommand)
-            {
-                cutEdgeNotCutEdgeCommand.SetSelectionMode(selectionMode_0);
-            }
-        }
-
         public static void HandleRectangleSelectionWithEdges(IReadOnlyList<IDrawObject> list0, RectangleF rectangleF0, ref List<IDrawObject> list1)
         {
             System.ArgumentNullException.ThrowIfNull(list0);

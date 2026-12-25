@@ -3075,14 +3075,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>Seçim Modu</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>çevre</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>kenar</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>Bölüm</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>ŞEKİL SEÇ</value>

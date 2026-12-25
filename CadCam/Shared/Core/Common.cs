@@ -71,9 +71,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
             public const string SELECTIONMODE = "SELECTION_MODE";
 
-            public const string SELECTIONMODEPART = "SELECTION_MODE_PART";
 
-            public const string SELECTIONMODECONTOUR = "SELECTION_MODE_CONTOUR";
 
             public const string SELECTIONMODEEDGE = "SELECTION_MODE_EDGE";
 

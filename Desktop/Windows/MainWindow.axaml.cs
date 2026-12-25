@@ -6307,7 +6307,6 @@ namespace SteelsFab.Desktop.Windows
         private CanvasContextMenu ShowCamContextMenu(bool hasToolPath)
         {
             CanvasContextMenu menu = CreateCanvasContextMenu();
-            AddSelectionModeMenu(menu);
             string selectionKey = camCanvas.IsBevelEdgeSelectionModeOn ? "SelectObject" : "SelectEdge";
             AddCanvasMenuItem(menu, FindText(selectionKey), SelectBevelEdgeButton_Click, !hasToolPath, "mouse-right-click");
             AddCanvasMenuItem(menu, FindText("ExtendLead"), ModifyLeadButton_Click, hasToolPath, "modify-lead");
@@ -6332,36 +6331,6 @@ namespace SteelsFab.Desktop.Windows
                 _ = menu.Items.Add(outputs);
             }
             return menu;
-        }
-
-        private void AddSelectionModeMenu(CanvasContextMenu menu)
-        {
-            if (!PartSelectionHelper.IsCommandEligible(camCanvas.CurrentCommand))
-            {
-                return;
-            }
-
-            CanvasMenuItem selectionMenu = new() { Header = FindText("SelectionMode") };
-            AddCanvasMenuItem(selectionMenu, FindText("Part"), SelectByPart);
-            AddCanvasMenuItem(selectionMenu, FindText("Contour"), SelectByContour);
-            AddCanvasMenuItem(selectionMenu, FindText("Edge"), SelectByEdge);
-            _ = menu.Items.Add(selectionMenu);
-            _ = menu.Items.Add(new Separator());
-        }
-
-        private void SelectByPart(object? sender, RoutedEventArgs e)
-        {
-            PartSelectionHelper.ChangeSelectionMode(CommonEnums.SelectionMode.Part, camCanvas.CurrentCommand);
-        }
-
-        private void SelectByContour(object? sender, RoutedEventArgs e)
-        {
-            PartSelectionHelper.ChangeSelectionMode(CommonEnums.SelectionMode.Contour, camCanvas.CurrentCommand);
-        }
-
-        private void SelectByEdge(object? sender, RoutedEventArgs e)
-        {
-            PartSelectionHelper.ChangeSelectionMode(CommonEnums.SelectionMode.Edge, camCanvas.CurrentCommand);
         }
 
         private async void ToggleHiddenParts(object? sender, RoutedEventArgs e)
@@ -6628,13 +6597,13 @@ namespace SteelsFab.Desktop.Windows
 
         private void CutEdgeButton_Click(object? sender, RoutedEventArgs e)
         {
-            RunCommand(new SetEdgeCutModeCommand(bool6: true));
+            RunCommand(new SetEdgeCutModeCommand(marksCutEdge: true));
             camCanvas.CurrentCommand.Execute();
         }
 
         private void NotCutEdgeButton_Click(object? sender, RoutedEventArgs e)
         {
-            RunCommand(new SetEdgeCutModeCommand(bool6: false));
+            RunCommand(new SetEdgeCutModeCommand(marksCutEdge: false));
             camCanvas.CurrentCommand.Execute();
         }
 

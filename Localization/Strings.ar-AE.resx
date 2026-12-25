@@ -2817,14 +2817,8 @@ English to Arabic translation
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>وضع اختيار</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>كفاف</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>حافة</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>جزء</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>حدد الشكل</value>

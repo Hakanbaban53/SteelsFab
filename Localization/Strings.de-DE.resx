@@ -3080,14 +3080,8 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>Auswahlmodus</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>Kontur</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>Rand</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>Teil</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>Form wählen</value>

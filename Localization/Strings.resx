@@ -4242,14 +4242,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="StatusBar.SELECTION_MODE" xml:space="preserve">
     <value>Selection Mode</value>
   </data>
-  <data name="StatusBar.SELECTION_MODE_CONTOUR" xml:space="preserve">
-    <value>Contour</value>
-  </data>
   <data name="StatusBar.SELECTION_MODE_EDGE" xml:space="preserve">
     <value>Edge</value>
-  </data>
-  <data name="StatusBar.SELECTION_MODE_PART" xml:space="preserve">
-    <value>Part</value>
   </data>
   <data name="StatusBar.SELECTSHAPE" xml:space="preserve">
     <value>Select Shape</value>
