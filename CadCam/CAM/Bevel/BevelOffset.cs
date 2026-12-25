@@ -782,9 +782,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 closeShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShape.CloseShapeParam.DrawingObjects.AddRange(offsetEdges);
             }
-            else if (closeShape.Offset(offsetBy, isInsideOffset: false, closeShape, canResolveLoops: false) is CloseShapeTool offsetContour)
+            else
             {
-                closeShape = offsetContour;
+                // Offsets the contour in place; the result is the contour itself.
+                _ = closeShape.Offset(offsetBy, isInsideOffset: false, closeShape, canResolveLoops: false);
             }
             closeShape.ForceUpdate();
         }
