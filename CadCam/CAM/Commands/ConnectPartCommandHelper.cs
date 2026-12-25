@@ -17,13 +17,13 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class ConnectPartCommandHelper
     {
 
-        private double double_0 = Configuration.GetConfiguration().ConnectPartOffset;
+        private double connectOffset = Configuration.GetConfiguration().ConnectPartOffset;
 
         [LocalizedDisplayName("CONNECT_WIDTH")]
         [LocalizedDescription("CONNECTION_LINE_WIDTH")]
         public double ConnectWidth
         {
-            get => double_0; set => double_0 = (value <= 0.0) ? Configuration.GetConfiguration().ConnectPartOffset : value;
+            get => connectOffset; set => connectOffset = (value <= 0.0) ? Configuration.GetConfiguration().ConnectPartOffset : value;
         }
 
         internal static async Task<double> GetLineOffset(CommonCanvas canvas)
@@ -131,15 +131,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 case { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circleParameter }:
                     {
-                        double double_ = 0.0;
-                        double double_2 = 0.0;
-                        double double_3 = 0.0;
-                        double double_4 = 0.0;
-                        int num3 = CircleHelper.CircleLineIntersects(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole, circleParameter.Radius, lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, ref double_, ref double_2, ref double_3, ref double_4);
+                        double firstX = 0.0;
+                        double firstY = 0.0;
+                        double secondX = 0.0;
+                        double secondY = 0.0;
+                        int num3 = CircleHelper.CircleLineIntersects(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole, circleParameter.Radius, lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, ref firstX, ref firstY, ref secondX, ref secondY);
                         if (num3 > 0)
                         {
-                            intersections.Add(new UnitPoint(double_, double_2));
-                            intersections.Add(new UnitPoint(double_3, double_4));
+                            intersections.Add(new UnitPoint(firstX, firstY));
+                            intersections.Add(new UnitPoint(secondX, secondY));
                         }
                         break;
                     }
@@ -201,31 +201,31 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         internal static List<IDrawObject> UpdateShape(CloseShapeTool closeShape, IDrawObject drawObject, LineTool firstLine, LineTool secondLine)
         {
-            return Smethod0(closeShape, drawObject, firstLine, secondLine, 0.01);
+            return SplitShapeAtConnection(closeShape, drawObject, firstLine, secondLine, 0.01);
         }
 
-        private static List<IDrawObject> Smethod0(CloseShapeTool closeShape, IDrawObject drawObject, LineTool firstLine, LineTool secondLine, double tolerance)
+        private static List<IDrawObject> SplitShapeAtConnection(CloseShapeTool closeShape, IDrawObject drawObject, LineTool firstLine, LineTool secondLine, double tolerance)
         {
             List<IDrawObject> collection = [];
             switch (drawObject)
             {
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
-                    collection = Smethod5(curve, firstLine, secondLine, tolerance);
+                    collection = SplitCurve(curve, firstLine, secondLine, tolerance);
                     break;
                 case LineTool { ObjectType: CommonEnums.EShape.Line } line:
                     collection = SplitAroundConnection(line, firstLine, secondLine, tolerance);
                     break;
                 case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
-                    collection = Smethod4(circle, firstLine, secondLine, tolerance);
+                    collection = SplitCircle(circle, firstLine, secondLine, tolerance);
                     break;
                 case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
-                    collection = Smethod8(arc, firstLine, secondLine, tolerance);
+                    collection = SplitArc(arc, firstLine, secondLine, tolerance);
                     break;
                 case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
-                    collection = Smethod3(ellipse, firstLine, secondLine);
+                    collection = SplitEllipse(ellipse, firstLine, secondLine);
                     break;
                 case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.EShape.PolyLine:
-                    collection = Smethod2(polyLine, firstLine, secondLine);
+                    collection = SplitPolyLine(polyLine, firstLine, secondLine);
                     break;
                 default:
                     break;
@@ -241,12 +241,12 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             List<IDrawObject> collection = firstDrawObject switch
             {
-                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => Smethod5(curve, firstLine, secondLine, tolerance),
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => SplitCurve(curve, firstLine, secondLine, tolerance),
                 LineTool { ObjectType: CommonEnums.EShape.Line } line => SplitAroundConnection(line, firstLine, secondLine, tolerance),
-                CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => Smethod4(circle, firstLine, secondLine, tolerance),
-                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => Smethod8(arc, firstLine, secondLine, tolerance),
-                EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => Smethod3(ellipse, firstLine, secondLine),
-                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline => Smethod2(polyline, firstLine, secondLine),
+                CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => SplitCircle(circle, firstLine, secondLine, tolerance),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => SplitArc(arc, firstLine, secondLine, tolerance),
+                EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => SplitEllipse(ellipse, firstLine, secondLine),
+                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline => SplitPolyLine(polyline, firstLine, secondLine),
                 _ => []
             };
             List<IDrawObject> list = [.. drawObjects];
@@ -478,7 +478,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list = ReplaceCornerBoundary(otherDrawObjects, firstDrawObject, firstLine, secondLine, tolerance, out UnitPoint otherUnitPoint, bool0);
                 if (bool1)
                 {
-                    List<IDrawObject>? removedObjects = Smethod1(objectsBetweenIndexes, secondDrawObjects, unitPoint);
+                    List<IDrawObject>? removedObjects = PickShapesContaining(objectsBetweenIndexes, secondDrawObjects, unitPoint);
                     if (removedObjects != null)
                     {
                         using List<IDrawObject>.Enumerator enumerator = removedObjects.GetEnumerator();
@@ -497,7 +497,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    List<IDrawObject>? thirdDrawObjects = Smethod1(objectsBetweenIndexes, secondDrawObjects, unitPoint);
+                    List<IDrawObject>? thirdDrawObjects = PickShapesContaining(objectsBetweenIndexes, secondDrawObjects, unitPoint);
                     if (thirdDrawObjects != null)
                     {
                         using List<IDrawObject>.Enumerator otherEnumerator = thirdDrawObjects.GetEnumerator();
@@ -538,12 +538,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject>? Smethod1(List<IDrawObject>? firstDrawObjects, List<IDrawObject>? secondDrawObjects, UnitPoint unitPoint)
+        private static List<IDrawObject>? PickShapesContaining(List<IDrawObject>? firstDrawObjects, List<IDrawObject>? secondDrawObjects, UnitPoint unitPoint)
         {
             if (!firstDrawObjects.IsNullOrEmpty() && !secondDrawObjects.IsNullOrEmpty())
             {
-                bool flag = firstDrawObjects.Any(idrawObject_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint, CommonConstants.MeetTolerance));
-                bool flag2 = secondDrawObjects.Any(idrawObject_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint, CommonConstants.MeetTolerance));
+                bool flag = firstDrawObjects.Any(shape => ShapeHelper.IsPointOnGeometry(shape, unitPoint, CommonConstants.MeetTolerance));
+                bool flag2 = secondDrawObjects.Any(shape => ShapeHelper.IsPointOnGeometry(shape, unitPoint, CommonConstants.MeetTolerance));
                 if (flag)
                 {
                     return firstDrawObjects;
@@ -561,12 +561,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             unitPoint = UnitPoint.Null;
             return drawObject switch
             {
-                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => Smethod6(curve, firstLine, secondLine, tolerance, out unitPoint),
-                LineTool { ObjectType: CommonEnums.EShape.Line } line => Smethod15(line, firstLine, secondLine, tolerance, out unitPoint),
-                CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => Smethod4(circle, firstLine, secondLine, tolerance),
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => SplitCurveBetweenLines(curve, firstLine, secondLine, tolerance, out unitPoint),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => SplitLineBetweenLines(line, firstLine, secondLine, tolerance, out unitPoint),
+                CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => SplitCircle(circle, firstLine, secondLine, tolerance),
                 ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => SplitArcAtConnection(arc, firstLine, secondLine, tolerance, out unitPoint),
-                EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => Smethod3(ellipse, firstLine, secondLine),
-                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline => Smethod2(polyline, firstLine, secondLine),
+                EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => SplitEllipse(ellipse, firstLine, secondLine),
+                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline => SplitPolyLine(polyline, firstLine, secondLine),
                 _ => []
             };
         }
@@ -576,12 +576,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             unitPoint = UnitPoint.Null;
             List<IDrawObject> list = firstDrawObject switch
             {
-                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => Smethod7(curve, secondLine, tolerance, out unitPoint, bool0),
-                LineTool { ObjectType: CommonEnums.EShape.Line } line => Smethod16(line, secondLine, tolerance, out unitPoint, bool0),
-                CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => Smethod4(circle, firstLine, secondLine, tolerance),
-                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => Smethod10(arc, secondLine, tolerance, out unitPoint, bool0),
-                EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => Smethod3(ellipse, firstLine, secondLine),
-                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline => Smethod2(polyline, firstLine, secondLine),
+                CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => TrimCurveAtLine(curve, secondLine, tolerance, out unitPoint, bool0),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => TrimLineAtLine(line, secondLine, tolerance, out unitPoint, bool0),
+                CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => SplitCircle(circle, firstLine, secondLine, tolerance),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => TrimArcAtLine(arc, secondLine, tolerance, out unitPoint, bool0),
+                EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => SplitEllipse(ellipse, firstLine, secondLine),
+                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline => SplitPolyLine(polyline, firstLine, secondLine),
                 _ => []
             };
             List<IDrawObject> otherDrawObjects = [.. drawObjects];
@@ -595,7 +595,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return otherDrawObjects;
         }
 
-        private static List<IDrawObject> Smethod2(PolyLineTool polyLine, LineTool firstLine, LineTool secondLine)
+        private static List<IDrawObject> SplitPolyLine(PolyLineTool polyLine, LineTool firstLine, LineTool secondLine)
         {
             List<UnitPoint> polylinePoints = polyLine.PolyLineParam.PolylinePoints;
             bool flag = false;
@@ -677,7 +677,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod3(EllipseTool ellipse, LineTool firstLine, LineTool secondLine)
+        private static List<IDrawObject> SplitEllipse(EllipseTool ellipse, LineTool firstLine, LineTool secondLine)
         {
             double num = LineHelper.LineAngle(ellipse.EllipseParam.CenterPoint, firstLine.LineParam.StartPoint);
             double lineAngle = LineHelper.LineAngle(ellipse.EllipseParam.CenterPoint, secondLine.LineParam.EndPoint);
@@ -739,7 +739,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return drawObjects;
         }
 
-        private static List<IDrawObject> Smethod4(CircleTool circle, LineTool firstLine, LineTool secondLine, double tolerance)
+        private static List<IDrawObject> SplitCircle(CircleTool circle, LineTool firstLine, LineTool secondLine, double tolerance)
         {
             CircleTool circleTool = (CircleTool)circle.Clone();
             UnitPoint centerPoint = circleTool.CircleParam.CenterPoint;
@@ -758,7 +758,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod5(CurveTool curve, LineTool firstLine, LineTool secondLine, double tolerance)
+        private static List<IDrawObject> SplitCurve(CurveTool curve, LineTool firstLine, LineTool secondLine, double tolerance)
         {
             CurveTool curveTool = (CurveTool)curve.Clone();
             UnitPoint empty = !ArcHelper.IsPointOnCurve(curveTool.CurveParam, firstLine.LineParam.StartPoint, tolerance) ? firstLine.LineParam.EndPoint : firstLine.LineParam.StartPoint;
@@ -780,7 +780,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod6(CurveTool curve, LineTool firstLine, LineTool secondLine, double tolerance, out UnitPoint unitPoint)
+        private static List<IDrawObject> SplitCurveBetweenLines(CurveTool curve, LineTool firstLine, LineTool secondLine, double tolerance, out UnitPoint unitPoint)
         {
             CurveTool curveTool = (CurveTool)curve.Clone();
             UnitPoint empty = UnitPoint.Empty;
@@ -849,7 +849,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod7(CurveTool curve, LineTool line, double tolerance, out UnitPoint unitPoint, bool bool_0)
+        private static List<IDrawObject> TrimCurveAtLine(CurveTool curve, LineTool line, double tolerance, out UnitPoint unitPoint, bool keepEndPart)
         {
             unitPoint = UnitPoint.Empty;
             CurveTool curveTool = (CurveTool)curve.Clone();
@@ -857,12 +857,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (ArcHelper.IsPointOnCurve(curveTool.CurveParam, line.LineParam.StartPoint, tolerance))
             {
                 secondUnitPoint = line.LineParam.StartPoint;
-                unitPoint = bool_0 ? curveTool.CurveParam.StartPoint : curveTool.CurveParam.EndPoint;
+                unitPoint = keepEndPart ? curveTool.CurveParam.StartPoint : curveTool.CurveParam.EndPoint;
             }
             else if (ArcHelper.IsPointOnCurve(curveTool.CurveParam, line.LineParam.EndPoint, tolerance))
             {
                 secondUnitPoint = line.LineParam.EndPoint;
-                unitPoint = bool_0 ? curveTool.CurveParam.StartPoint : curveTool.CurveParam.EndPoint;
+                unitPoint = keepEndPart ? curveTool.CurveParam.StartPoint : curveTool.CurveParam.EndPoint;
             }
             UnitPoint centerPoint = curveTool.CurveParam.CenterPoint;
             double radius = curveTool.CurveParam.Radius;
@@ -870,7 +870,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             double startAngle = curveTool.CurveParam.StartAngle;
             double endAngle = curveTool.CurveParam.EndAngle;
             _ = new CurveParameter(centerPoint, radius, startAngle % 360.0, num);
-            CurveParameter curveParameter = !bool_0 ? new CurveParameter(centerPoint, radius, startAngle % 360.0, num) : new CurveParameter(centerPoint, radius, num, endAngle % 360.0);
+            CurveParameter curveParameter = !keepEndPart ? new CurveParameter(centerPoint, radius, startAngle % 360.0, num) : new CurveParameter(centerPoint, radius, num, endAngle % 360.0);
             if (curveParameter.Direction != curveTool.CurveParam.Direction)
             {
                 curveParameter.SwapDirection();
@@ -881,7 +881,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod8(ArcTool arc, LineTool firstLine, LineTool secondLine, double tolerance)
+        private static List<IDrawObject> SplitArc(ArcTool arc, LineTool firstLine, LineTool secondLine, double tolerance)
         {
             ArcTool arcTool = (ArcTool)arc.Clone();
             UnitPoint empty = !ArcHelper.IsPointOnArc(arcTool.ArcParam, firstLine.LineParam.StartPoint, tolerance) ? firstLine.LineParam.EndPoint : firstLine.LineParam.StartPoint;
@@ -975,7 +975,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return [];
         }
 
-        private static List<IDrawObject> Smethod10(ArcTool arc, LineTool line, double tolerance, out UnitPoint unitPoint, bool bool_0)
+        private static List<IDrawObject> TrimArcAtLine(ArcTool arc, LineTool line, double tolerance, out UnitPoint unitPoint, bool keepEndPart)
         {
             ArcTool arcTool = (ArcTool)arc.Clone();
             UnitPoint secondUnitPoint = UnitPoint.Empty;
@@ -986,12 +986,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (ArcHelper.IsPointOnArc(arcTool.ArcParam, line.LineParam.StartPoint, tolerance))
             {
                 secondUnitPoint = line.LineParam.StartPoint;
-                unitPoint = bool_0 ? arcTool.ArcParam.StartPoint : arcTool.ArcParam.EndPoint;
+                unitPoint = keepEndPart ? arcTool.ArcParam.StartPoint : arcTool.ArcParam.EndPoint;
             }
             else if (ArcHelper.IsPointOnArc(arcTool.ArcParam, line.LineParam.EndPoint, tolerance))
             {
                 secondUnitPoint = line.LineParam.EndPoint;
-                unitPoint = bool_0 ? arcTool.ArcParam.StartPoint : arcTool.ArcParam.EndPoint;
+                unitPoint = keepEndPart ? arcTool.ArcParam.StartPoint : arcTool.ArcParam.EndPoint;
             }
             double num = LineHelper.LineAngle(centerPoint, secondUnitPoint);
             double lineAngle = LineHelper.LineAngle(centerPoint, empty);
@@ -1009,7 +1009,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 arcParameter.SwapDirection();
             }
-            arcParameter = (!bool_0) ? new ArcParameter(centerPoint, radius, startAngle % 360.0, num) : new ArcParameter(centerPoint, radius, num, endAngle % 360.0);
+            arcParameter = (!keepEndPart) ? new ArcParameter(centerPoint, radius, startAngle % 360.0, num) : new ArcParameter(centerPoint, radius, num, endAngle % 360.0);
             List<IDrawObject> list = [];
             IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcParameter);
             list.Add(item);
@@ -1036,7 +1036,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod15(LineTool line, LineTool firstLine, LineTool secondLine, double halfLineWidth, out UnitPoint unitPoint)
+        private static List<IDrawObject> SplitLineBetweenLines(LineTool line, LineTool firstLine, LineTool secondLine, double halfLineWidth, out UnitPoint unitPoint)
         {
             LineTool lineTool = (LineTool)line.Clone();
             unitPoint = UnitPoint.Null;
@@ -1084,7 +1084,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod16(LineTool firstLine, LineTool secondLine, double halfLineWidth, out UnitPoint unitPoint, bool bool_0)
+        private static List<IDrawObject> TrimLineAtLine(LineTool firstLine, LineTool secondLine, double halfLineWidth, out UnitPoint unitPoint, bool keepEndPart)
         {
             LineTool lineTool = (LineTool)firstLine.Clone();
             unitPoint = UnitPoint.Null;
@@ -1093,7 +1093,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (LineHelper.IsFloatingPointInLine(lineTool.LineParam, secondLine.LineParam.StartPoint, halfLineWidth))
             {
                 empty = secondLine.LineParam.StartPoint;
-                if (bool_0)
+                if (keepEndPart)
                 {
                     lineParameter = new LineParameter(empty, lineTool.LineParam.EndPoint);
                     unitPoint = lineTool.LineParam.EndPoint;
@@ -1107,7 +1107,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             else if (LineHelper.IsFloatingPointInLine(lineTool.LineParam, secondLine.LineParam.EndPoint, halfLineWidth))
             {
                 empty = secondLine.LineParam.EndPoint;
-                if (bool_0)
+                if (keepEndPart)
                 {
                     lineParameter = new LineParameter(empty, lineTool.LineParam.EndPoint);
                     unitPoint = lineTool.LineParam.StartPoint;
@@ -1216,7 +1216,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return [];
             }
-            IPartInfo? partInfo = canvas.PartsCollection.FirstOrDefault(ipartInfo_0 => Equals(ipartInfo_0.Data, camshapeTool0.Data));
+            IPartInfo? partInfo = canvas.PartsCollection.FirstOrDefault(part => Equals(part.Data, camshapeTool0.Data));
             if (partInfo == null)
             {
                 return [];
@@ -1224,7 +1224,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CAMShapeTool> list = [];
             if (partInfo is ConnectedPartInfo connectedPartInfo_)
             {
-                List<CAMShapeTool> camShapes = Smethod17(camshapeTool0, connectedPartInfo_, out List<LineTool> lines);
+                List<CAMShapeTool> camShapes = PlaceConnectedParts(camshapeTool0, connectedPartInfo_, out List<LineTool> lines);
                 collection.AddRange(lines);
                 foreach (CAMShapeTool item in camShapes)
                 {
@@ -1238,7 +1238,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<CAMShapeTool> Smethod17(CAMShapeTool camShape, ConnectedPartInfo connectedPartInfo, out List<LineTool> list_0)
+        private static List<CAMShapeTool> PlaceConnectedParts(CAMShapeTool camShape, ConnectedPartInfo connectedPartInfo, out List<LineTool> movedLines)
         {
             double rotationAngle = camShape.RotationAngle;
             _ = camShape.BoundingBox;
@@ -1273,19 +1273,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             });
             List<LineTool> lines = connectedPartInfo.Lines;
             List<LineTool> otherLines = [];
-            lines.ForEach(lineTool_0 =>
+            lines.ForEach(line =>
             {
-                otherLines.Add((LineTool)lineTool_0.Clone());
+                otherLines.Add((LineTool)line.Clone());
             });
-            otherLines.ForEach(lineTool_0 =>
+            otherLines.ForEach(line =>
             {
-                lineTool_0.RotateShape(rotationAngle, referencePoint);
+                line.RotateShape(rotationAngle, referencePoint);
             });
-            otherLines.ForEach(lineTool_0 =>
+            otherLines.ForEach(line =>
             {
-                lineTool_0.Move(unitPoint);
+                line.Move(unitPoint);
             });
-            list_0 = otherLines;
+            movedLines = otherLines;
             return parts;
         }
 
@@ -1321,8 +1321,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         internal static List<CAMShapeTool> DeletePartConnection(CAMShapeTool camshapeTool0, ConnectedPartInfo connectedPartInfo0)
         {
-            List<IDrawObject> list_ = Smethod18(camshapeTool0, connectedPartInfo0);
-            List<CAMShapeTool> list = Smethod20(list_);
+            List<IDrawObject> list_ = BuildConnectedContour(camshapeTool0, connectedPartInfo0);
+            List<CAMShapeTool> list = CreateParts(list_);
             if (list.Count < 2)
             {
                 return [];
@@ -1336,7 +1336,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> drawObjects = [];
             camShapes.ForEach(cAMShapeTool3 =>
             {
-                drawObjects.AddRange(cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop));
+                drawObjects.AddRange(cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(shape => shape.OperationMode.Mode != CommonEnums.EOperationMode.Loop));
             });
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects);
             UnitPoint referencePoint = default;
@@ -1351,7 +1351,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 cAMShapeTool3.UpdateMeasurementsAndLocation();
             });
             boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects);
-            RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop).ToList());
+            RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(shape => shape.OperationMode.Mode != CommonEnums.EOperationMode.Loop).ToList());
             UnitPoint unitPoint = default;
             ref UnitPoint reference2 = ref unitPoint;
             reference2 = new UnitPoint(boundingRectangle2.Left - boundingRectangle.Left, boundingRectangle2.Top - boundingRectangle.Top);
@@ -1407,25 +1407,25 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod18(CAMShapeTool camShape, ConnectedPartInfo connectedPartInfo)
+        private static List<IDrawObject> BuildConnectedContour(CAMShapeTool camShape, ConnectedPartInfo connectedPartInfo)
         {
             List<LineTool> list = [.. connectedPartInfo.Lines.Select(line => (LineTool)line.Clone())];
             CAMShapeTool cAMShapeTool = (CAMShapeTool)connectedPartInfo.RequirePart().Clone();
-            List<IDrawObject> list_ = [.. camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
+            List<IDrawObject> list_ = [.. camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(shape => shape.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_);
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-            List<IDrawObject> drawObjects = [.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
+            List<IDrawObject> drawObjects = [.. cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(shape => shape.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
             RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(drawObjects);
             UnitPoint referencePoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
             cAMShapeTool.RotateShape(camShape.RotationAngle, referencePoint);
-            list.ForEach(idrawObject_0 =>
+            list.ForEach(shape =>
             {
-                idrawObject_0.RotateShape(camShape.RotationAngle, referencePoint);
+                shape.RotateShape(camShape.RotationAngle, referencePoint);
             });
             UnitPoint offSet = unitPoint - referencePoint;
-            list.ForEach(idrawObject_0 =>
+            list.ForEach(shape =>
             {
-                idrawObject_0.Move(offSet);
+                shape.Move(offSet);
             });
             cAMShapeTool.Move(offSet);
             cAMShapeTool.UpdateMeasurementsAndLocation();
@@ -1461,17 +1461,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            _ = list.RemoveAll(idrawObject_0 => lines.Any(drawObject6 => drawObject6 == idrawObject_0));
+            _ = list.RemoveAll(shape => lines.Any(drawObject6 => drawObject6 == shape));
             lines.Reverse();
             lines.AddRange(list);
             for (int index = 0; index + 1 < lines.Count; index += 2)
             {
-                Smethod21(lines[index], lines[index + 1], ref otherDrawObjects);
+                JoinAtConnectionLines(lines[index], lines[index + 1], ref otherDrawObjects);
             }
             return ShapeHelper.ConvertShapesToLinesAndCurves(otherDrawObjects);
         }
 
-        private static List<CAMShapeTool> Smethod20(List<IDrawObject> drawObjects)
+        private static List<CAMShapeTool> CreateParts(List<IDrawObject> drawObjects)
         {
             List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(drawObjects, Configuration.GetConfiguration().ToleranceValue, bool0: false, bool1: false);
             if (closedShape.Count == 0)
@@ -1491,7 +1491,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static void Smethod21(LineTool firstLine, LineTool secondLine, ref List<IDrawObject> drawObjects)
+        private static void JoinAtConnectionLines(LineTool firstLine, LineTool secondLine, ref List<IDrawObject> drawObjects)
         {
             double connectionTolerance = CommonConstants.ConnectionTolerance;
             UnitPoint startPoint = ShapeHelper.GetStartPoint(firstLine);
@@ -1550,12 +1550,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (drawObject != null && secondDrawObject != null && firstDrawObject != null && otherSecondDrawObject != null)
             {
-                _ = Smethod23(ref drawObjects, drawObject, otherSecondDrawObject);
-                _ = Smethod23(ref drawObjects, firstDrawObject, secondDrawObject);
+                _ = TryMergeShapes(ref drawObjects, drawObject, otherSecondDrawObject);
+                _ = TryMergeShapes(ref drawObjects, firstDrawObject, secondDrawObject);
             }
         }
 
-        private static bool Smethod23(ref List<IDrawObject> drawObjects, IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static bool TryMergeShapes(ref List<IDrawObject> drawObjects, IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             if (firstDrawObject is LineTool lineTool && secondDrawObject is LineTool otherLine)
             {
@@ -1611,17 +1611,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             };
             if (thirdLine != null && thirdCurve != null)
             {
-                double double_ = 0.0;
+                double firstX = 0.0;
                 double firstY = 0.0;
                 double secondX = 0.0;
                 double secondY = 0.0;
                 CurveParameter curveParam = thirdCurve.CurveParam;
                 LineParameter lineParam = thirdLine.LineParam;
-                if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref double_, ref firstY, ref secondX, ref secondY) == 0)
+                if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
                 {
                     return false;
                 }
-                UnitPoint unitPoint = new(double_, firstY);
+                UnitPoint unitPoint = new(firstX, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 UnitPoint startPoint2 = ShapeHelper.GetStartPoint(secondDrawObject);
                 UnitPoint otherUnitPoint = (PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, secondUnitPoint)) ? unitPoint : secondUnitPoint;
@@ -1817,9 +1817,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             CAMShapeTool secondPart = CAMShapeTool.CreateDirectCAMShape(second);
             List<ConnectionData> otherConnections = [.. (part.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).ConnectionsList];
             _ = otherConnections.Remove(connection);
-            Smethod27(firstPart, secondPart, otherConnections);
-            List<CAMShapeTool> originalParts = Smethod29(part);
-            if (!Smethod25(originalParts, ref firstPart, ref secondPart))
+            AssignConnections(firstPart, secondPart, otherConnections);
+            List<CAMShapeTool> originalParts = ParticipantsOf(part);
+            if (!TryGroupParticipants(originalParts, ref firstPart, ref secondPart))
             {
                 return null;
             }
@@ -1827,12 +1827,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             firstPart.UpdateMeasurementsAndLocation();
             secondPart.InvalidateOverlayGeometry();
             secondPart.UpdateMeasurementsAndLocation();
-            Smethod26(firstPart);
-            Smethod26(secondPart);
+            EnsureGroupPartFile(firstPart);
+            EnsureGroupPartFile(secondPart);
             return [firstPart, secondPart];
         }
 
-        private static bool Smethod25(List<CAMShapeTool> camShapes, ref CAMShapeTool firstCamShape, ref CAMShapeTool secondCamShape)
+        private static bool TryGroupParticipants(List<CAMShapeTool> camShapes, ref CAMShapeTool firstCamShape, ref CAMShapeTool secondCamShape)
         {
             if (camShapes.Count == 0)
             {
@@ -1853,12 +1853,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (firstCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint))
                 {
-                    Smethod28(firstCamShape, item);
+                    MergeParts(firstCamShape, item);
                     list.Add(item);
                 }
                 else
                 {
-                    Smethod28(secondCamShape, item);
+                    MergeParts(secondCamShape, item);
                     participantCamShapes.Add(item);
                 }
             }
@@ -1893,7 +1893,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static void Smethod26(CAMShapeTool camShape)
+        private static void EnsureGroupPartFile(CAMShapeTool camShape)
         {
             if (camShape.Data == null)
             {
@@ -1903,7 +1903,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static void Smethod27(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape, List<ConnectionData> connectionDatas)
+        private static void AssignConnections(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape, List<ConnectionData> connectionDatas)
         {
             foreach (ConnectionData item in connectionDatas)
             {
@@ -1927,7 +1927,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static void Smethod28(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape)
+        private static void MergeParts(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape)
         {
             firstCamShape.CAMShapeParam.ClosedShapeInnerObjects.AddRange(secondCamShape.CAMShapeParam.ClosedShapeInnerObjects);
             firstCamShape.CAMShapeParam.MarkingShapes.AddRange(secondCamShape.CAMShapeParam.MarkingShapes);
@@ -1936,7 +1936,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             firstCamShape.DrawingFillColor = secondCamShape.DrawingFillColor;
         }
 
-        private static List<CAMShapeTool> Smethod29(CAMShapeTool camShape)
+        private static List<CAMShapeTool> ParticipantsOf(CAMShapeTool camShape)
         {
             return (camShape.CAMShapeParam.ConnectionDataContainer ?? throw new UnreachableException("ConnectionDataContainer has no value.")).RequireParticipantCamShapes();
         }

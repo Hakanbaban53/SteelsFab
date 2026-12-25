@@ -345,7 +345,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return drawObjects;
         }
 
-        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> drawObjects, BevelCuttingType bevelCuttingType0, bool isOuterShape, ref bool isReversed, bool continuePastLimit = true, double double0 = -1.0)
+        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> drawObjects, BevelCuttingType bevelCuttingType0, bool isOuterShape, ref bool isReversed, bool continuePastLimit = true, double startOverride = -1.0)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
             drawObjects = SplitCircles(isOuterShape, drawObjects);
@@ -404,7 +404,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         default:
                             break;
                     }
-                    if (!TryAssignEdgeCAxis(edge, bevelCuttingType0, contourDirection, edgeDirection, otherDrawObjects, ref previousAngle, ref rangeExceeded, ref splitNeeded, double0))
+                    if (!TryAssignEdgeCAxis(edge, bevelCuttingType0, contourDirection, edgeDirection, otherDrawObjects, ref previousAngle, ref rangeExceeded, ref splitNeeded, startOverride))
                     {
                         if (splitNeeded)
                         {
@@ -1485,7 +1485,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return closeShapes;
         }
 
-        public static List<CloseShapeTool>? GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? drawObjects, CloseShapeTool? closeShape, CommonEnums.ERotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<CloseShapeTool>? GetSplittedTransitCloseShapesAccordingToCAxis(List<IDrawObject>? drawObjects, CloseShapeTool? closeShape, CommonEnums.ERotationDirection eRotationDirection0, bool isInnerContour, bool bool3)
         {
             if (drawObjects == null)
             {
@@ -1519,7 +1519,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     return null;
                 }
-                thirdDrawObjects = CalculatePartialSideOfContour(BevelCuttingType.Top, list, eRotationDirection0, bool2, continuePastLimit);
+                thirdDrawObjects = CalculatePartialSideOfContour(BevelCuttingType.Top, list, eRotationDirection0, isInnerContour, continuePastLimit);
                 if (thirdDrawObjects == null)
                 {
                     return null;
@@ -1529,7 +1529,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     List<CloseShapeTool> closeShapes = BuildMatchingContours(thirdDrawObjects, drawObjects);
                     closeShapes?.ForEach(closeShapeTool =>
                     {
-                        closeShapeTool.IsOuterShape = !bool2;
+                        closeShapeTool.IsOuterShape = !isInnerContour;
                     });
                     return closeShapes;
                 }
@@ -1542,7 +1542,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     return null;
                 }
-                fourthDrawObjects = CalculatePartialSideOfContour(BevelCuttingType.Bottom, otherDrawObjects, eRotationDirection0, bool2, continuePastLimit);
+                fourthDrawObjects = CalculatePartialSideOfContour(BevelCuttingType.Bottom, otherDrawObjects, eRotationDirection0, isInnerContour, continuePastLimit);
                 if (fourthDrawObjects == null)
                 {
                     return null;
@@ -1552,7 +1552,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     List<CloseShapeTool> otherCloseShapes = BuildMatchingContours(fourthDrawObjects, drawObjects);
                     otherCloseShapes?.ForEach(closeShapeTool =>
                     {
-                        closeShapeTool.IsOuterShape = !bool2;
+                        closeShapeTool.IsOuterShape = !isInnerContour;
                     });
                     return otherCloseShapes;
                 }
@@ -1567,7 +1567,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 List<CloseShapeTool> thirdCloseShapes = BuildMatchingContours(firstDrawObjects, drawObjects);
                 thirdCloseShapes?.ForEach(closeShapeTool =>
                 {
-                    closeShapeTool.IsOuterShape = !bool2;
+                    closeShapeTool.IsOuterShape = !isInnerContour;
                 });
                 return thirdCloseShapes;
             }
