@@ -39,36 +39,20 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return;
             }
-            if (CurrentCanvas.DataModel.SelectedCount > 1)
+            int selectedCount = CurrentCanvas.DataModel.SelectedCount;
+            if (selectedCount > 1 || (selectedCount == 1 && (list.First().IsCloseShape || CurrentCanvas.DataModel.ActiveDrawingObjects.First() is SplineTool)))
             {
                 IsCloseShapeOffset = true;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
                 await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
             }
-            else if (CurrentCanvas.DataModel.SelectedCount == 1 && list.First().IsCloseShape)
+            else if (selectedCount == 1)
             {
-                IsCloseShapeOffset = true;
+                IsCloseShapeOffset = false;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
-                await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
-            }
-            else if (CurrentCanvas.DataModel.SelectedCount == 1)
-            {
-                if (CurrentCanvas.DataModel.ActiveDrawingObjects.First() is SplineTool)
-                {
-                    IsCloseShapeOffset = true;
-                    ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    HitList = list;
-                    await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
-                }
-                else
-                {
-                    IsCloseShapeOffset = false;
-                    ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    HitList = list;
-                    await OffsetSingleShape(UnitPoint.Empty).ConfigureAwait(true);
-                }
+                await OffsetSingleShape(UnitPoint.Empty).ConfigureAwait(true);
             }
             else
             {
@@ -208,14 +192,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             UnitPoint startPoint = offsetSegments.First().LineParam.StartPoint;
             UnitPoint endPoint = offsetSegments.Last().LineParam.EndPoint;
-            List<UnitPoint> points = [startPoint];
-            List<UnitPoint> corners = points;
+            List<UnitPoint> corners = [startPoint];
             for (int index = 0; index < offsetSegments.Count - 1; index++)
             {
-                LineTool current = offsetSegments[index];
-                LineTool next = offsetSegments[index + 1];
-                UnitPoint corner = LineHelper.FindApparentIntersectPoint(current, next, bool0: true, bool1: true);
-                corners.Add(corner);
+                corners.Add(LineHelper.FindApparentIntersectPoint(offsetSegments[index], offsetSegments[index + 1], bool0: true, bool1: true));
             }
             corners.Add(endPoint);
             IShapeParameter shapeParameter = spline.SplineParam.CloneParameter();
@@ -343,28 +323,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return true;
             }
-            int i = 0;
-            while (true)
+            UnitPoint[] points = rectangleParam.Points;
+            for (int i = 0; i < points.Length; i++)
             {
-                if (i < rectangleParam.Points.Length)
+                if (LineHelper.IsPointInLine(points[i], points[(i + 1) % points.Length], sidePoint, pointTolerance))
                 {
-                    if (i < rectangleParam.Points.Length - 1)
-                    {
-                        if (LineHelper.IsPointInLine(rectangleParam.Points[i], rectangleParam.Points[i + 1], sidePoint, pointTolerance))
-                        {
-                            return true;
-                        }
-                    }
-                    else if (LineHelper.IsPointInLine(rectangleParam.Points[i], rectangleParam.Points[0], sidePoint, pointTolerance))
-                    {
-                        break;
-                    }
-                    i++;
-                    continue;
+                    return true;
                 }
-                return false;
             }
-            return true;
+            return false;
         }
 
         private async Task OffsetSingleShape(UnitPoint offsetSide)
@@ -397,7 +364,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                         CommandParam.KeepOrigianlShape = offsetShapeCadParam.KeepOriginalShape;
                         CommandParam.OffsetBy = offsetShapeCadParam.OffsetBy;
-                        if (CommandParam.Data.OffsetDrawObjs.Count == 0)
+                        OffsetCadParameter.OffsetData? existing = CommandParam.Data.OffsetDrawObjs.FirstOrDefault(data => data.DrawingObject == drawingObject);
+                        if (existing == null)
                         {
                             CommandParam.Data.OffsetDrawObjs.Add(new OffsetCadParameter.OffsetData
                             {
@@ -408,21 +376,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                         else
                         {
-                            OffsetCadParameter.OffsetData? existing = CommandParam.Data.OffsetDrawObjs.FirstOrDefault(data => data.DrawingObject == drawingObject);
-                            if (existing == null)
-                            {
-                                CommandParam.Data.OffsetDrawObjs.Add(new OffsetCadParameter.OffsetData
-                                {
-                                    DrawingObject = drawingObject,
-                                    OffsetBy = offsetShapeCadParam.OffsetBy
-                                });
-                                drawingObject.IsSelected = true;
-                            }
-                            else
-                            {
-                                _ = CommandParam.Data.OffsetDrawObjs.Remove(existing);
-                                drawingObject.IsSelected = false;
-                            }
+                            _ = CommandParam.Data.OffsetDrawObjs.Remove(existing);
+                            drawingObject.IsSelected = false;
                         }
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                         break;
