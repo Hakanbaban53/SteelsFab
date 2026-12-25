@@ -613,13 +613,13 @@ namespace SteelsFab.CadCam.CAM.Remnants
         {
             if (camShapes != null && camShapes.Count != 0)
             {
-                double num3 = Math.Max(0.1, Configuration.GetConfiguration().CuttingOffset);
+                double width = Math.Max(0.1, Configuration.GetConfiguration().CuttingOffset);
                 using SKPath remaining = CreateStockBoundary(GetDrawingBounds(rectangleF), usedPortions, keepCoveredSheet: true);
                 foreach (RemnantTool remnant in remnants)
                 {
                     if (remnant != null && remnant.IsValidRemnant)
                     {
-                        using SKPath kerf = CreateRemnantKerf(remnant.RemnantParam.Points, num3 / 2.0, CommonConstants.MMScan);
+                        using SKPath kerf = CreateRemnantKerf(remnant.RemnantParam.Points, width / 2.0, CommonConstants.MMScan);
                         ShapeClippingHelper.Exclude(remaining, kerf);
                     }
                 }
@@ -667,7 +667,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
                                 CloseShapeTool closeShapeTool = closeShapes[j];
                                 if (closeShapeTool != null)
                                 {
-                                    CloseShapeTool? fourthCloseShape = WidenContour(closeShapes[j], num3);
+                                    CloseShapeTool? fourthCloseShape = WidenContour(closeShapes[j], width);
                                     if (fourthCloseShape != null)
                                     {
                                         fourthCloseShape.FamilyId = closeShapes[j].FamilyId;
