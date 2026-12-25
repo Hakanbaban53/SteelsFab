@@ -5,6 +5,7 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
@@ -205,9 +206,42 @@ namespace SteelsFab.CadCam.CAM.Commands
             return new RectangleF(x2, y2, width, height);
         }
 
-        public static bool IsBetween(double end1, double end2, double value)
+        /// <summary>
+        /// How far the furthest parallel line beside the given one lies, among those whose span overlaps it.
+        /// </summary>
+        public static double DistanceAcrossParallelLines(IEnumerable<LineTool> others, LineTool line, bool horizontal)
         {
-            return Math.Min(end1, end2) <= value && value <= Math.Max(end1, end2);
+            double Along(UnitPoint point)
+            {
+                return horizontal ? point.YWhole : point.XWhole;
+            }
+
+            double Across(UnitPoint point)
+            {
+                return horizontal ? point.XWhole : point.YWhole;
+            }
+
+            static double Angle(LineTool tool)
+            {
+                return LineHelper.LineAngle(tool.LineParam.StartPoint, tool.LineParam.EndPoint) % 180.0;
+            }
+
+            static UnitPoint Middle(LineTool tool)
+            {
+                return LineHelper.LineMidpointWhole(tool.LineParam.StartPoint, tool.LineParam.EndPoint);
+            }
+
+            double low = Math.Min(Along(line.LineParam.StartPoint), Along(line.LineParam.EndPoint));
+            double high = Math.Max(Along(line.LineParam.StartPoint), Along(line.LineParam.EndPoint));
+            double angle = Angle(line);
+            double middle = Across(Middle(line));
+            return others
+                .Where(other => other != line && Angle(other) == angle
+                    && Math.Min(Along(other.LineParam.StartPoint), Along(other.LineParam.EndPoint)) <= high
+                    && Math.Max(Along(other.LineParam.StartPoint), Along(other.LineParam.EndPoint)) >= low)
+                .Select(other => Math.Abs(Across(Middle(other)) - middle))
+                .DefaultIfEmpty(0.0)
+                .Max();
         }
     }
 }

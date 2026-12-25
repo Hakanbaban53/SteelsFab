@@ -433,8 +433,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CAMShapeTool cAMShapeTool2 = (CAMShapeTool)BaseShape.Clone();
                     LineTool lineTool = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.OfType<LineTool>().ElementAt(int_5);
                     _ = LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                    double_4 = Smethod7(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer(), lineTool, bool_6: true);
-                    double_5 = Smethod7(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer(), lineTool, bool_6: false);
+                    double_4 = CommonCutGeometry.DistanceAcrossParallelLines(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.OfType<LineTool>(), lineTool, horizontal: true);
+                    double_5 = CommonCutGeometry.DistanceAcrossParallelLines(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.OfType<LineTool>(), lineTool, horizontal: false);
                 }
             }
         }
@@ -669,7 +669,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         HashSet<string> hashSet_2 = [];
                         List<string> list_2 = [];
                         modifiedShape2 = (CAMShapeTool)modifiedShape2.Clone();
-                        if (Smethod17(shapesMatrix_1.ShapesMatrixEntries, closeShapeTool, ref hashSet_, ref hashSet_2, ref list_2, bool_7, bool_6))
+                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix_1.ShapesMatrixEntries, closeShapeTool, hashSet_, hashSet_2, out list_2, bool_7, bool_6))
                         {
                             list.Add(item3);
                             item3.Parent = commonCutType_0;
@@ -735,7 +735,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             source = [.. source.Where(lineTool_0 =>
             {
                 LightLineParameter lightLineParameter_ = LightLineParameter.NewLine(lineTool_0.LineParam);
-                return LineLineIntersectionOnly(lightLineParameter_, travLightLine, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()) == IntersectionDetectionHelper.IntersectionResult.Intersection;
+                return CommonCutCollision.LineLine(lightLineParameter_, travLightLine, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()) == IntersectionDetectionHelper.IntersectionResult.Intersection;
             })];
             List<IDrawObject> list_ = CommonCutGeometry.StartAtLeftmostLine(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             foreach (LineTool item in source)
@@ -766,7 +766,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         HashSet<string> hashSet_2 = [];
                         List<string> list_2 = [];
                         modifiedShape = (CAMShapeTool)modifiedShape.Clone();
-                        if (Smethod17(shapesMatrix_1.ShapesMatrixEntries, closeShapeTool, ref hashSet_, ref hashSet_2, ref list_2, bool_7, bool_6))
+                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix_1.ShapesMatrixEntries, closeShapeTool, hashSet_, hashSet_2, out list_2, bool_7, bool_6))
                         {
                             list.Add(item2);
                             item2.Parent = commonCutType_0;
@@ -1017,50 +1017,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list.Add(cAMShapeTool2);
             }
             return list;
-        }
-
-        private static double Smethod7(CloseShapeTool closeShapeTool_0, LineTool lineTool_1, bool bool_6)
-        {
-            List<LineTool> source = [.. from lineTool in closeShapeTool_0.CloseShapeParam.DrawingObjects.OfType<LineTool>()
-                                     where lineTool != lineTool_1
-                                     select lineTool];
-            double double_0 = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint) % 180.0;
-            UnitPoint unitPoint_0 = LineHelper.LineMidpointWhole(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
-            List<LineTool> source2 = [.. source.Where(lineTool => LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint) % 180.0 == double_0)];
-            if (bool_6)
-            {
-                double double_1 = lineTool_1.LineParam.StartPoint.YWhole;
-                double double_2 = lineTool_1.LineParam.EndPoint.YWhole;
-                if (double_1 > double_2)
-                {
-                    (double_2, double_1) = (double_1, double_2);
-                }
-                List<UnitPoint> list = [.. from lineTool in source2.Where(lineTool =>
-                {
-                        return CommonCutGeometry.IsBetween(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) || CommonCutGeometry.IsBetween(double_1, double_2, lineTool.LineParam.EndPoint.YWhole) || (lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2)) || (lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2); })
-                                        select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
-                if (list.Count > 0)
-                {
-                    return list.Max(unitPoint => Math.Abs(unitPoint.XWhole - unitPoint_0.XWhole));
-                }
-            }
-            else
-            {
-                double double_3 = lineTool_1.LineParam.StartPoint.XWhole;
-                double double_4 = lineTool_1.LineParam.EndPoint.XWhole;
-                if (double_3 > double_4)
-                {
-                    (double_4, double_3) = (double_3, double_4);
-                }
-                List<UnitPoint> list2 = [.. from lineTool in source2
-                                         where CommonCutGeometry.IsBetween(double_3, double_4, lineTool.LineParam.StartPoint.XWhole) || CommonCutGeometry.IsBetween(double_3, double_4, lineTool.LineParam.EndPoint.XWhole) || (lineTool.LineParam.StartPoint.XWhole <= double_3 && lineTool.LineParam.EndPoint.XWhole >= double_4)
-                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
-                if (list2.Count > 0)
-                {
-                    return list2.Max(unitPoint => Math.Abs(unitPoint.YWhole - unitPoint_0.YWhole));
-                }
-            }
-            return 0.0;
         }
 
         private static void Smethod10(ShapesMatrix shapesMatrix_1)
@@ -1385,168 +1341,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        private static bool Smethod17(List<ShapesMatrixEntry> list_0, CloseShapeTool closeShapeTool_0, ref HashSet<string> hashSet_0, ref HashSet<string> hashSet_1, ref List<string> list_1, bool bool_6, bool bool_7)
-        {
-            list_1 = [];
-            RectangleF rectangleF_0 = closeShapeTool_0.BoundingBox;
-            rectangleF_0.Inflate(1.0, 1.0);
-            ShapesMatrixEntry[] candidates = [.. list_0.Where(entry => entry.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF_0))];
-            foreach (ShapesMatrixEntry item in candidates)
-            {
-                CloseShapeTool associatedCloseShape = item.AssociatedCloseShape;
-                List<string> list_2 = [];
-                Dictionary<string, List<string>> dictionary_ = [];
-                ManualNestingCollisionResult manualNestingCollisionResult = Smethod19(associatedCloseShape, closeShapeTool_0, ref list_2, ref dictionary_);
-                if (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                {
-                    return false;
-                }
-            }
-            foreach (ShapesMatrixEntry item2 in candidates)
-            {
-                CloseShapeTool associatedCloseShape2 = item2.AssociatedCloseShape;
-                List<string> list_3 = [];
-                Dictionary<string, List<string>> dictionary_2 = [];
-                ManualNestingCollisionResult manualNestingCollisionResult2 = Smethod19(associatedCloseShape2, closeShapeTool_0, ref list_3, ref dictionary_2);
-                if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-                {
-                    continue;
-                }
-                if (!bool_6 && dictionary_2.Count > 0)
-                {
-                    List<CommonCutLine> list = [];
-                    List<CommonCutLine> list2 = [];
-                    List<string> list_4 = [.. dictionary_2.Keys.Distinct()];
-                    List<IDrawObject> source = [.. associatedCloseShape2.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => list_4.Contains(idrawObject_0.Id))];
-                    List<string> list_5 = [.. dictionary_2.Values.SelectMany(result => result).Distinct()];
-                    List<IDrawObject> source2 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => list_5.Contains(idrawObject_0.Id))];
-                    List<UnitPoint> list3 =
-                    [
-                        .. source.SelectMany(idrawObject_0 => idrawObject_0.ShapeParam.Points),
-                        .. source2.SelectMany(idrawObject_0 => idrawObject_0.ShapeParam.Points),
-                    ];
-                    List<UnitPoint> source3 = [.. list3.Distinct(new UnitPointComparer(1E-05))];
-                    list3 = [.. from unitPoint2 in source3
-                             orderby unitPoint2.X, unitPoint2.Y
-                             select unitPoint2];
-                    UnitPoint unitPoint = list3.First();
-                    UnitPoint[] unitPoint_0 = new UnitPoint[2];
-                    unitPoint_0[0] = unitPoint;
-                    foreach (UnitPoint item3 in list3.Skip(1))
-                    {
-                        unitPoint_0[1] = item3;
-                        LineTool line = LineTool.GetLine(new LineParameter(unitPoint_0[0], unitPoint_0[1]));
-                        bool flag = source.Cast<LineTool>().Any(lineTool_0 => LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0[0], 0.001) && LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0[1], 0.001));
-                        bool flag2;
-                        bool boolean_ = (flag2 = source2.Cast<LineTool>().Any(lineTool_0 => LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0[0], 0.001) && LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_0[1], 0.001))) & flag;
-                        if (flag)
-                        {
-                            list.Add(new CommonCutLine
-                            {
-                                Line = line,
-                                Boolean_0 = boolean_
-                            });
-                        }
-                        if (flag2)
-                        {
-                            list2.Add(new CommonCutLine
-                            {
-                                Line = line,
-                                Boolean_0 = boolean_
-                            });
-                        }
-                        unitPoint_0[0] = item3;
-                    }
-                    _ = closeShapeTool_0.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => list_5.Contains(idrawObject_0.Id));
-                    closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list2.Select(class1918_0 => class1918_0.Line));
-                    foreach (string item4 in from class1918_0 in list2
-                                             where class1918_0.Boolean_0
-                                             select class1918_0.Line.Id)
-                    {
-                        _ = hashSet_1.Add(item4);
-                    }
-                    closeShapeTool_0.ForceUpdate();
-                    _ = item2.AllEdges.RemoveAll(edge_0 => list_4.Contains(edge_0.DrawObject.Id));
-                    _ = item2.AssociatedCloseShape.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => list_4.Contains(idrawObject_0.Id));
-                    item2.AssociatedCloseShape.CloseShapeParam.DrawingObjects.AddRange(list.Select(class1918_0 => class1918_0.Line));
-                    item2.CommonCutType.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = item2.AssociatedCloseShape.CloseShapeParam.DrawingObjects;
-                    item2.AllEdges.AddRange(list.Select(class1918_0 => new Edge(class1918_0.Line)));
-                    foreach (string item5 in from class1918_0 in list
-                                             where class1918_0.Boolean_0
-                                             select class1918_0.Line.Id)
-                    {
-                        item2.AddCommonDrawObjId(item5);
-                    }
-                    item2.AssociatedCloseShape.ForceUpdate();
-                }
-                if (list_3.Count <= 0)
-                {
-                    continue;
-                }
-                foreach (string item6 in list_3)
-                {
-                    _ = hashSet_0.Add(item6);
-                }
-                List<string> list_6 = list_3;
-                CloseShapeTool closeShapeTool_1 = closeShapeTool_0;
-                if (list_6.Count <= 1 && (list_6.Count <= 0 || !bool_7))
-                {
-                    if (list_6.Count <= 0)
-                    {
-                        continue;
-                    }
-                    int num = closeShapeTool_1.CloseShapeParam.DrawingObjects.FindIndex(idrawObject_0 => idrawObject_0.Id.Equals(list_6.First(), StringComparison.Ordinal));
-                    if (num > -1)
-                    {
-                        list_1.Add(closeShapeTool_1.CloseShapeParam.DrawingObjects[num].Id);
-                    }
-                    UnitPoint unitPoint_1 = closeShapeTool_1.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.First();
-                    UnitPoint unitPoint_2 = closeShapeTool_1.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.Last();
-                    int num2 = item2.AllEdges.FindIndex(edge_0 =>
-                    {
-                        return (edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_2)) || (edge_0.StartPoint.IsEqual(unitPoint_2) && edge_0.EndPoint.IsEqual(unitPoint_1));
-                    });
-                    if (num2 > -1)
-                    {
-                        item2.AddCommonDrawObjId(item2.AllEdges[num2].DrawObject.Id);
-                    }
-                    continue;
-                }
-                list_1.AddRange(list_6);
-                int num3 = 0;
-                foreach (IDrawObject item7 in list_1.SelectMany(value2 => closeShapeTool_1.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.Id.Equals(value2, StringComparison.Ordinal))))
-                {
-                    LineTool lineTool = (LineTool)item7;
-                    UnitPoint unitPoint_3 = lineTool.LineParam.StartPoint;
-                    UnitPoint unitPoint_4 = lineTool.LineParam.EndPoint;
-                    Dictionary<ShapesMatrixEntry, List<Edge>> source4 = list_0.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>
-                    {
-                        return (edge_0.StartPoint.IsEqual(unitPoint_3) && edge_0.EndPoint.IsEqual(unitPoint_4)) || (edge_0.StartPoint.IsEqual(unitPoint_4) && edge_0.EndPoint.IsEqual(unitPoint_3));
-                    }).ToList());
-                    using IEnumerator<KeyValuePair<ShapesMatrixEntry, List<Edge>>> enumerator8 = source4.Where(keyValuePair2 => keyValuePair2.Value.Count > 0).GetEnumerator();
-                    while (enumerator8.MoveNext())
-                    {
-                        Action<Edge>? action = null;
-                        KeyValuePair<ShapesMatrixEntry, List<Edge>> keyValuePair_0 = enumerator8.Current;
-                        KeyValuePair<ShapesMatrixEntry, List<Edge>> keyValuePair = keyValuePair_0;
-                        List<Edge> value = keyValuePair.Value;
-                        action = edge_0 =>
-                        {
-                            KeyValuePair<ShapesMatrixEntry, List<Edge>> keyValuePair2 = keyValuePair_0;
-                            keyValuePair2.Key.AddCommonDrawObjId(edge_0.DrawObject.Id);
-                            edge_0.IsAdded = true;
-                        };
-                        value.ForEach(action);
-                        num3++;
-                    }
-                }
-                if (num3 < list_1.Count)
-                {
-                }
-            }
-            return true;
-        }
-
         private static bool Smethod18(IEnumerable<CloseShapeTool> ienumerable_0, CloseShapeTool closeShapeTool_0, ref HashSet<string> hashSet_0)
         {
             RectangleF rectangleF_0 = closeShapeTool_0.BoundingBox;
@@ -1555,7 +1349,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (CloseShapeTool item in enumerable)
             {
                 List<string> list_ = [];
-                ManualNestingCollisionResult manualNestingCollisionResult = Smethod20(item, closeShapeTool_0, ref list_);
+                ManualNestingCollisionResult manualNestingCollisionResult = CommonCutCollision.Collide(item, closeShapeTool_0, list_, null);
                 if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
                     foreach (string item2 in list_)
@@ -1569,341 +1363,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             return true;
-        }
-
-        private static ManualNestingCollisionResult Smethod19(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, ref List<string> list_0, ref Dictionary<string, List<string>> dictionary_0)
-        {
-            RectangleF currentLocation = closeShapeTool_0.CurrentLocation;
-            RectangleF currentLocation2 = closeShapeTool_1.CurrentLocation;
-            RectangleF rectangleF = currentLocation;
-            rectangleF.Inflate(1.0, 1.0);
-            RectangleF rectangleF2 = currentLocation2;
-            rectangleF2.Inflate(1.0, 1.0);
-            if (!rectangleF.IntersectsWith(rectangleF2))
-            {
-                return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-            }
-            List<IShapeParameter> lineCurvesLight = closeShapeTool_0.LineCurvesLight;
-            List<IShapeParameter> lineCurvesLight2 = closeShapeTool_1.LineCurvesLight;
-            RectangleF rectangleF3 = RectangleF.Intersect(rectangleF, rectangleF2);
-            rectangleF3.Inflate(1.0, 1.0);
-            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
-            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
-            foreach (IShapeParameter item in list)
-            {
-                if (item is LightLineParameter lightLineParameter_)
-                {
-                    foreach (IShapeParameter item2 in list2)
-                    {
-                        if (item2 is LightLineParameter lightLineParameter_2)
-                        {
-                            switch (LineLineIntersectionOnly(lightLineParameter_, lightLineParameter_2, closeShapeTool_0))
-                            {
-                                case CommonCutGeometry.Overlapping:
-                                    if (!dictionary_0.TryGetValue(item.RequireOriginalDrawing().Id, out List<string>? value) || value == null)
-                                    {
-                                        value = [];
-                                        dictionary_0.Add(item.RequireOriginalDrawing().Id, value);
-                                    }
-                                    if (!value.Contains(item2.RequireOriginalDrawing().Id))
-                                    {
-                                        value.Add(item2.RequireOriginalDrawing().Id);
-                                    }
-                                    break;
-                                case CommonCutGeometry.SameSegment:
-                                    list_0.Add(item2.RequireOriginalDrawing().Id);
-                                    break;
-                                case IntersectionDetectionHelper.IntersectionResult.Intersection:
-                                    {
-                                        CollisionStatus collisionStatus_ = new(CollisionStatus.IntersectionStatus.Intersection);
-                                        return CommonCutGeometry.ToNestingResult(collisionStatus_);
-                                    }
-                                case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                                case IntersectionDetectionHelper.IntersectionResult.IsInside:
-                                case IntersectionDetectionHelper.IntersectionResult.Parallel:
-                                default:
-                                    break;
-                            }
-                        }
-                        else if (item2 is LightCurveParameter lightCurveParameter_)
-                        {
-                            CollisionStatus collisionStatus = CurveLineIntersectionOnly(lightCurveParameter_, lightLineParameter_, closeShapeTool_0);
-                            if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-                            {
-                                return CommonCutGeometry.ToNestingResult(collisionStatus);
-                            }
-                        }
-                    }
-                    continue;
-                }
-                if (item is not LightCurveParameter lightCurveParameter_2)
-                {
-                    continue;
-                }
-                foreach (IShapeParameter item3 in list2)
-                {
-                    if (item3 is LightLineParameter lightLineParameter_3)
-                    {
-                        CollisionStatus collisionStatus2 = CurveLineIntersectionOnly(lightCurveParameter_2, lightLineParameter_3, closeShapeTool_0);
-                        if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-                        {
-                            return CommonCutGeometry.ToNestingResult(collisionStatus2);
-                        }
-                    }
-                    else if (item3 is LightCurveParameter lightCurveParameter_3)
-                    {
-                        CollisionStatus collisionStatus3 = CurveCurveIntersectionOnly(lightCurveParameter_2, lightCurveParameter_3);
-                        if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-                        {
-                            return CommonCutGeometry.ToNestingResult(collisionStatus3);
-                        }
-                    }
-                }
-            }
-            bool isInside = closeShapeTool_0.CompareContourForNesting(closeShapeTool_1) is ContourRelation.Contains or ContourRelation.Within;
-            return new ManualNestingCollisionResult(isInside
-                ? IntersectionDetectionHelper.IntersectionResult.IsInside
-                : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-        }
-
-        private static ManualNestingCollisionResult Smethod20(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, ref List<string> list_0)
-        {
-            RectangleF currentLocation = closeShapeTool_0.CurrentLocation;
-            RectangleF currentLocation2 = closeShapeTool_1.CurrentLocation;
-            RectangleF rectangleF = currentLocation;
-            rectangleF.Inflate(1.0, 1.0);
-            RectangleF rectangleF2 = currentLocation2;
-            rectangleF2.Inflate(1.0, 1.0);
-            if (!rectangleF.IntersectsWith(rectangleF2))
-            {
-                return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-            }
-            List<IShapeParameter> lineCurvesLight = closeShapeTool_0.LineCurvesLight;
-            List<IShapeParameter> lineCurvesLight2 = closeShapeTool_1.LineCurvesLight;
-            RectangleF rectangleF3 = RectangleF.Intersect(rectangleF, rectangleF2);
-            rectangleF3.Inflate(1.0, 1.0);
-            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
-            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
-            foreach (IShapeParameter item in list)
-            {
-                if (item is LightLineParameter lightLineParameter_)
-                {
-                    foreach (IShapeParameter item2 in list2)
-                    {
-                        if (item2 is LightLineParameter lightLineParameter_2)
-                        {
-                            IntersectionDetectionHelper.IntersectionResult intersectionResult = LineLineIntersectionOnly(lightLineParameter_, lightLineParameter_2, closeShapeTool_0);
-                            if (intersectionResult == CommonCutGeometry.SameSegment)
-                            {
-                                list_0.Add(item2.RequireOriginalDrawing().Id);
-                            }
-                            if (intersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection)
-                            {
-                                CollisionStatus collisionStatus_ = new(CollisionStatus.IntersectionStatus.Intersection);
-                                return CommonCutGeometry.ToNestingResult(collisionStatus_);
-                            }
-                        }
-                        else if (item2 is LightCurveParameter lightCurveParameter_)
-                        {
-                            CollisionStatus collisionStatus = CurveLineIntersectionOnly(lightCurveParameter_, lightLineParameter_, closeShapeTool_0);
-                            if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-                            {
-                                return CommonCutGeometry.ToNestingResult(collisionStatus);
-                            }
-                        }
-                    }
-                    continue;
-                }
-                if (item is not LightCurveParameter lightCurveParameter_2)
-                {
-                    continue;
-                }
-                foreach (IShapeParameter item3 in list2)
-                {
-                    if (item3 is LightLineParameter lightLineParameter_3)
-                    {
-                        CollisionStatus collisionStatus2 = CurveLineIntersectionOnly(lightCurveParameter_2, lightLineParameter_3, closeShapeTool_0);
-                        if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-                        {
-                            return CommonCutGeometry.ToNestingResult(collisionStatus2);
-                        }
-                    }
-                    else if (item3 is LightCurveParameter lightCurveParameter_3)
-                    {
-                        CollisionStatus collisionStatus3 = CurveCurveIntersectionOnly(lightCurveParameter_2, lightCurveParameter_3);
-                        if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
-                        {
-                            return CommonCutGeometry.ToNestingResult(collisionStatus3);
-                        }
-                    }
-                }
-            }
-            bool isInside = closeShapeTool_0.CompareContourForNesting(closeShapeTool_1) is ContourRelation.Contains or ContourRelation.Within;
-            return new ManualNestingCollisionResult(isInside
-                ? IntersectionDetectionHelper.IntersectionResult.IsInside
-                : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-        }
-
-        internal static CollisionStatus CurveCurveIntersectionOnly(LightCurveParameter lightCurveParameter0, LightCurveParameter lightCurveParameter1)
-        {
-            CollisionStatus collisionStatus = new()
-            {
-                Intersection = CollisionStatus.IntersectionStatus.NoIntersection
-            };
-            CollisionStatus collisionStatus2 = collisionStatus;
-            UnitPoint iP = UnitPoint.Empty;
-            UnitPoint iP2 = UnitPoint.Empty;
-            UnitPoint ciP = UnitPoint.Empty;
-            UnitPoint ciP2 = UnitPoint.Empty;
-            int num = ShapeIntersectionHelper.CurveCurveIntersectionExtended(lightCurveParameter0, lightCurveParameter1, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
-            switch (num)
-            {
-                case -1:
-                    {
-                        CollisionStatus collisionStatus3 = new()
-                        {
-                            Intersection = CollisionStatus.IntersectionStatus.IsInside
-                        };
-                        return collisionStatus3;
-                    }
-                default:
-                    {
-                        List<UnitPoint> list = [iP];
-                        List<UnitPoint> list2 = list;
-                        if (num == 2)
-                        {
-                            list2.Add(iP2);
-                        }
-                        ArgumentNullException.ThrowIfNull(lightCurveParameter1);
-                        List<UnitPoint> list3 =
-                        [
-                            new UnitPoint(lightCurveParameter1.X1, lightCurveParameter1.Y1),
-                            new UnitPoint(lightCurveParameter1.X2, lightCurveParameter1.Y2),
-                        ];
-                        List<UnitPoint> list4 = list3;
-                        using (List<UnitPoint>.Enumerator enumerator = list2.GetEnumerator())
-                        {
-                            while (enumerator.MoveNext())
-                            {
-                                Func<UnitPoint, bool>? func = null;
-                                UnitPoint unitPoint_0 = enumerator.Current;
-                                func = unitPoint => unitPoint.EqualsInPrecision(unitPoint_0, 0.01);
-                                if (list4.Any(func))
-                                {
-                                    _ = list4[0];
-                                    _ = list4[1];
-                                    ArgumentNullException.ThrowIfNull(lightCurveParameter0);
-                                    List<UnitPoint> list5 =
-                                    [
-                                        new UnitPoint(lightCurveParameter0.X1, lightCurveParameter0.Y1),
-                                        new UnitPoint(lightCurveParameter0.X2, lightCurveParameter0.Y2),
-                                    ];
-                                    List<UnitPoint> source = list5;
-                                    if (source.Any(unitPoint => unitPoint.EqualsInPrecision(unitPoint_0, 0.01)))
-                                    {
-                                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.NoIntersection;
-                                        continue;
-                                    }
-                                    collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                                    break;
-                                }
-                                collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                                break;
-                            }
-                        }
-                        return collisionStatus2;
-                    }
-                case 0:
-                case 3:
-                    return collisionStatus2;
-            }
-        }
-
-        public static IntersectionDetectionHelper.IntersectionResult LineLineIntersectionOnly(LightLineParameter lightLineParameter0, LightLineParameter lightLineParameter1, CloseShapeTool closeShapeTool0)
-        {
-            UnitPoint unitPoint_0 = UnitPoint.Empty;
-            ArgumentNullException.ThrowIfNull(lightLineParameter0);
-            ArgumentNullException.ThrowIfNull(lightLineParameter1);
-            IntersectionDetectionHelper.IntersectionResult result = CommonCutGeometry.LineLineIntersection(lightLineParameter0.Points[0], lightLineParameter0.Points[1], lightLineParameter1.Points[0], lightLineParameter1.Points[1], ref unitPoint_0);
-            if (!unitPoint_0.IsEmpty)
-            {
-                if (lightLineParameter1.Points.Any(unitPoint_1 => CommonCutGeometry.SamePoint(unitPoint_1, unitPoint_0, 0.001)))
-                {
-                    UnitPoint unitPoint = LineHelper.LineMidpoint(lightLineParameter1.Points[0], lightLineParameter1.Points[1]);
-                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
-                    result = (closeShapeTool0.IsPointInside(unitPoint) && !closeShapeTool0.IsPointOn(unitPoint, bool0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : CommonCutGeometry.Touching;
-                }
-                else if (lightLineParameter0.Points.Any(unitPoint_1 => CommonCutGeometry.SamePoint(unitPoint_1, unitPoint_0, 0.001)))
-                {
-                    UnitPoint unitPoint2 = LineHelper.LineMidpoint(lightLineParameter1.Points.First(), lightLineParameter1.Points.Last());
-                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
-                    result = (closeShapeTool0.IsPointInside(unitPoint2) && !closeShapeTool0.IsPointOn(unitPoint2, bool0: true)) ? IntersectionDetectionHelper.IntersectionResult.Intersection : CommonCutGeometry.Touching;
-                }
-                else
-                {
-                    result = IntersectionDetectionHelper.IntersectionResult.Intersection;
-                }
-            }
-            return result;
-        }
-
-        public static CollisionStatus CurveLineIntersectionOnly(LightCurveParameter lightCurveParameter0, LightLineParameter lightLineParameter0, CloseShapeTool closeShapeTool0)
-        {
-            CollisionStatus collisionStatus = new();
-            UnitPoint iP2;
-            UnitPoint ciP;
-            UnitPoint ciP2;
-            UnitPoint iP = iP2 = ciP = ciP2 = UnitPoint.Empty;
-            int num = ShapeIntersectionHelper.CurveLineIntersectionExtended(lightCurveParameter0, lightLineParameter0, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
-            if (num == 0)
-            {
-                return collisionStatus;
-            }
-            List<UnitPoint> list = [iP];
-            List<UnitPoint> list2 = list;
-            if (num == 2)
-            {
-                list2.Add(iP2);
-            }
-            using (List<UnitPoint>.Enumerator enumerator = list2.GetEnumerator())
-            {
-                while (enumerator.MoveNext())
-                {
-                    Func<UnitPoint, bool>? func = null;
-                    UnitPoint unitPoint_0 = enumerator.Current;
-                    ArgumentNullException.ThrowIfNull(lightLineParameter0);
-                    UnitPoint[] points = lightLineParameter0.Points;
-                    func = unitPoint_1 => CommonCutGeometry.SamePoint(unitPoint_1, unitPoint_0, CommonConstants.IntersectionTestTolerance);
-                    if (points.Any(func))
-                    {
-                        UnitPoint unitPoint = lightLineParameter0.Points.First(unitPoint_1 => !CommonCutGeometry.SamePoint(unitPoint_1, unitPoint_0, CommonConstants.IntersectionTestTolerance));
-                        ArgumentNullException.ThrowIfNull(closeShapeTool0);
-                        if (!closeShapeTool0.IsPointInside(unitPoint) || closeShapeTool0.IsPointOn(unitPoint, bool0: true))
-                        {
-                            collisionStatus.Intersection = CollisionStatus.IntersectionStatus.NoIntersection;
-                            continue;
-                        }
-                        collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                        break;
-                    }
-                    ArgumentNullException.ThrowIfNull(lightCurveParameter0);
-                    if (lightCurveParameter0.Points.Any(unitPoint_1 => CommonCutGeometry.SamePoint(unitPoint_1, unitPoint_0, CommonConstants.IntersectionTestTolerance)))
-                    {
-                        UnitPoint unitPoint2 = LineHelper.LineMidpoint(lightLineParameter0.Points.First(), lightLineParameter0.Points.Last());
-                        ArgumentNullException.ThrowIfNull(closeShapeTool0);
-                        if (!closeShapeTool0.IsPointInside(unitPoint2) || closeShapeTool0.IsPointOn(unitPoint2, bool0: true))
-                        {
-                            collisionStatus.Intersection = CollisionStatus.IntersectionStatus.NoIntersection;
-                            continue;
-                        }
-                        collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                        break;
-                    }
-                    collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                    break;
-                }
-            }
-            return collisionStatus;
         }
 
         public static void GetMirroredShape(ref CAMShapeTool camshapeTool1, LineTool lineTool1)
