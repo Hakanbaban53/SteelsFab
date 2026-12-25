@@ -31,14 +31,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
-            if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-            {
-                string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_CONNECTION_TO_DELETE");
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.Step1, "CLICK_ON_CONNECTION_TO_DELETE"));
         }
 
         private static void DeleteLegacyConnectionAt(CamCanvas canvas, UnitPoint unitPoint_1)

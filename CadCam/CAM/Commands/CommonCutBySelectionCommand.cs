@@ -134,26 +134,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string statusBarMessage = CurrentCanvas.GetStatusBarMessage("COMMONCUTSELECTION");
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT");
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+            ShowStepStatus("COMMONCUTSELECTION",
+                (CommandEnums.CommandStatusExtended.Step1, "CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT"),
+                (CommandEnums.CommandStatusExtended.Step2, "CLICK_ON_ARROW_TO_PERFORM_COMMON_CUT"));
         }
 
         private bool Method0(UnitPoint unitPoint_1)

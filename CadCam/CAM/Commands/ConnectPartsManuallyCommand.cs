@@ -139,28 +139,10 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_CONNECTION_START_POINT");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("INPUT_THE_CONNECTION_WIDTH");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step3:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_CONNECTION_END_POINT");
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.Step1, "SELECT_CONNECTION_START_POINT"),
+                (CommandEnums.CommandStatusExtended.Step2, "INPUT_THE_CONNECTION_WIDTH"),
+                (CommandEnums.CommandStatusExtended.Step3, "SELECT_CONNECTION_END_POINT"));
         }
 
         private async Task ConnectEdges(CAMShapeTool camshapeTool_2, CAMShapeTool camshapeTool_3, ConnectionData connectionData_0, ConnectingResult connectingResult_2, ConnectingResult connectingResult_3)

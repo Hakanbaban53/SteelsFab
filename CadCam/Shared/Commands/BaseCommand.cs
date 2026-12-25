@@ -135,6 +135,21 @@ namespace SteelsFab.CadCam.Shared.Commands
             ShowCommandStatus();
         }
 
+        /// <summary>Shows the status bar text of the current step, under the title if there is one.</summary>
+        protected void ShowStepStatus(string? titleKey, params (CommandEnums.CommandStatusExtended Step, string Key)[] steps)
+        {
+            string title = titleKey == null ? string.Empty : CurrentCanvas.GetStatusBarMessage(titleKey);
+            string message = string.Empty;
+            foreach ((CommandEnums.CommandStatusExtended step, string key) in steps)
+            {
+                if (step == CurrentCommandStatusExtended)
+                {
+                    message = CurrentCanvas.GetStatusBarMessage(key);
+                }
+            }
+            CurrentCanvas.SetStatusBarMessage(title, message);
+        }
+
         protected static void IsCancellationRequested(NestingTaskContext nestingTaskContext0)
         {
             if (nestingTaskContext0 != null && nestingTaskContext0.CancellationToken.IsCancellationRequested && (nestingTaskContext0.NestingTask ?? throw new UnreachableException("NestingTask has no value.")).Status != TaskStatus.Canceled)

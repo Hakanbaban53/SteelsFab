@@ -63,14 +63,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
-            if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-            {
-                string_ = CurrentCanvas.GetStatusBarMessage("SELECT_THE_CORNER_TO_BE_DELETED");
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.Step1, "SELECT_THE_CORNER_TO_BE_DELETED"));
         }
 
         public override bool CanExecute()

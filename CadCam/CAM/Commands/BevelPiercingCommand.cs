@@ -25,14 +25,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
-            if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-            {
-                string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_PIERCING_HOLE_THAT_YOU_WANT_TO_MAKE_BEVEL_PIERCING_HOLE");
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.Step1, "CLICK_ON_PIERCING_HOLE_THAT_YOU_WANT_TO_MAKE_BEVEL_PIERCING_HOLE"));
         }
 
         public override bool CanExecute()

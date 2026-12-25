@@ -43,28 +43,10 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string statusBarMessage = CurrentCanvas.GetStatusBarMessage("EXTEND");
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                    string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_THE_OBJECT_TO_BE_EXTENDED_TO");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_THE_OBJECT_TO_EXTEND");
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+            ShowStepStatus("EXTEND",
+                (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                (CommandEnums.CommandStatusExtended.Step1, "SELECT_THE_OBJECT_TO_BE_EXTENDED_TO"),
+                (CommandEnums.CommandStatusExtended.Step2, "CLICK_ON_THE_OBJECT_TO_EXTEND"));
         }
 
         public ExtendCommand()

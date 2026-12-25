@@ -1802,28 +1802,10 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string statusBarMessage = CurrentCanvas.GetStatusBarMessage("TEXTTOOLS");
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                    string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("INPUT_TEXT_VARIABLE");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+            ShowStepStatus("TEXTTOOLS",
+                (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                (CommandEnums.CommandStatusExtended.Step1, "INPUT_TEXT_VARIABLE"),
+                (CommandEnums.CommandStatusExtended.Step2, "SELECT_START_POINT"));
         }
 
     }

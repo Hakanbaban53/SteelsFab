@@ -132,14 +132,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
-            if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-            {
-                string_ = CurrentCanvas.GetStatusBarMessage("SELECT_AN_EDGE_FOR_LAST_CUT");
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.Step1, "SELECT_AN_EDGE_FOR_LAST_CUT"));
         }
 
         public override bool CanExecute()

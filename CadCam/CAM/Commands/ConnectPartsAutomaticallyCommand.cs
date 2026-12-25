@@ -49,14 +49,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
-            if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
-            {
-                string_ = CurrentCanvas.GetStatusBarMessage("INPUT_THE_CONNECTION_WIDTH");
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.Step1, "INPUT_THE_CONNECTION_WIDTH"));
         }
 
         public override bool CanExecute()

@@ -64,28 +64,10 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string statusBarMessage = CurrentCanvas.GetStatusBarMessage("COPYARRAY");
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                    string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("INPUT_VARIABLES");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_CENTER_POINT");
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+            ShowStepStatus("COPYARRAY",
+                (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                (CommandEnums.CommandStatusExtended.Step1, "INPUT_VARIABLES"),
+                (CommandEnums.CommandStatusExtended.Step2, "SELECT_CENTER_POINT"));
         }
 
         public override bool CanExecute()

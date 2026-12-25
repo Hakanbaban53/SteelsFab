@@ -29,26 +29,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string statusBarMessage = CurrentCanvas.GetStatusBarMessage("TRIM");
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                    string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_UNWANTED_OBJECTS");
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step2:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+            ShowStepStatus("TRIM",
+                (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                (CommandEnums.CommandStatusExtended.Step1, "SELECT_UNWANTED_OBJECTS"));
         }
 
         public TrimCommand()

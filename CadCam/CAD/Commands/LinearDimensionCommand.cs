@@ -87,31 +87,10 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                    string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_POINT");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step3:
-                    string_ = string.Empty;
-                    empty = string.Empty;
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                (CommandEnums.CommandStatusExtended.Step1, "SELECT_START_POINT"),
+                (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_POINT"));
         }
 
         private void Method3(UnitPoint unitPoint_4, CommandEnums.CommandSenderType commandSenderType_0)

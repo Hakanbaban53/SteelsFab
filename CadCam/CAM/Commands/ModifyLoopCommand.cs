@@ -128,26 +128,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string empty = string.Empty;
-            switch (CurrentCommandStatusExtended)
-            {
-                case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_LOOP_THAT_YOU_WANT_TO_MODIFY");
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    string_ = CurrentCanvas.GetStatusBarMessage("DRAG_MOUSE_TO_MODIFY_RADIUS_OR_LENGHT_OF_LOOP");
-                    break;
-                case CommandEnums.CommandStatusExtended.None:
-                case CommandEnums.CommandStatusExtended.Select:
-                case CommandEnums.CommandStatusExtended.OperationFailed:
-                case CommandEnums.CommandStatusExtended.EditProperty:
-                case CommandEnums.CommandStatusExtended.Step3:
-                case CommandEnums.CommandStatusExtended.Step4:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(empty, string_);
+            ShowStepStatus(null,
+                (CommandEnums.CommandStatusExtended.Step1, "CLICK_ON_LOOP_THAT_YOU_WANT_TO_MODIFY"),
+                (CommandEnums.CommandStatusExtended.Step2, "DRAG_MOUSE_TO_MODIFY_RADIUS_OR_LENGHT_OF_LOOP"));
         }
 
         public override bool CanExecute()
