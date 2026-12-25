@@ -45,6 +45,14 @@ namespace SteelsFab.Simulator.Core
             audioMixer.SetPlaying(playbackState == PlaybackState.Playing && PlaybackControls.btnMute.IsChecked != true);
         }
 
+        internal void PauseInBackground()
+        {
+            if (playbackState == PlaybackState.Playing)
+            {
+                PausePlayback();
+            }
+        }
+
         private void SetPlaybackState(PlaybackState state)
         {
             playbackState = state;

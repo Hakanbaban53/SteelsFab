@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net11.0-android</TargetFramework>
     <LangVersion>12.0</LangVersion>
+    <RootNamespace>SteelsFab.Simulator.Mobile</RootNamespace>
     <OutputType>Exe</OutputType>
     <ApplicationId>com.steelsfab.simulator</ApplicationId>
     <ApplicationTitle>$(ApplicationName) Simulator</ApplicationTitle>
@@ -16,5 +17,6 @@
     <AndroidResource Include="Resources/xml/share_paths.xml" />
     <PackageReference Include="Avalonia.Android" Version="12.2.2" />
     <ProjectReference Include="../SteelsFab.Simulator.csproj" />
+    <InternalsVisibleTo Include="SteelsFab.Tests" />
   </ItemGroup>
 </Project>
