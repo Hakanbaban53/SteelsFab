@@ -15,9 +15,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class DimensionCommand : BaseCommand
     {
-        private string string_0 = string.Empty;
+        private string firstObjectId = string.Empty;
 
-        private string string_1 = string.Empty;
+        private string secondObjectId = string.Empty;
 
         [field: CompilerGenerated]
         private bool IsDimensionCommandCompleted
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CanExecute())
             {
-                Method0();
+                PickPoint();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
@@ -89,10 +89,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseMove:
-                        Method2(MousePoint);
+                        PlaceDimension(MousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
-                        Method0();
+                        PickPoint();
                         break;
                     case CommandEnums.CommandSenderType.None:
                     case CommandEnums.CommandSenderType.MouseDown:
@@ -106,25 +106,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (CanExecute())
-            {
-                MousePoint = mousePoint;
-                switch (commandSenderType)
-                {
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        Method2(MousePoint);
-                        break;
-                    case CommandEnums.CommandSenderType.MouseUp:
-                        Method0();
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDown:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                    default:
-                        break;
-                }
-                ShowCommandStatus(CurrentCommandStatusExtended);
-            }
+            Execute(mousePoint, commandSenderType);
         }
 
         public override void Cancel()
@@ -141,142 +123,43 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
-            string string_2 = string.Empty;
-            switch (DimensionType)
+            // While the dimension is being placed the status bar stays empty.
+            string? title = CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3 ? null : DimensionType switch
             {
-                case CommonEnums.DimensionType.Horizontal:
-                    string_2 = CurrentCanvas.GetStatusBarMessage("HORIZONTAL_DIMENSION");
-                    switch (CurrentCommandStatusExtended)
-                    {
-                        case CommandEnums.CommandStatusExtended.OperationFailed:
-                            string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step1:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step2:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_POINT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step3:
-                            string_2 = string.Empty;
-                            string_ = string.Empty;
-                            break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
-                        default:
-                            break;
-                    }
-                    break;
-                case CommonEnums.DimensionType.Vertical:
-                    string_2 = CurrentCanvas.GetStatusBarMessage("VERTICAL_DIMENSION");
-                    switch (CurrentCommandStatusExtended)
-                    {
-                        case CommandEnums.CommandStatusExtended.OperationFailed:
-                            string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step1:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step2:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_POINT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step3:
-                            string_2 = string.Empty;
-                            string_ = string.Empty;
-                            break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
-                        default:
-                            break;
-                    }
-                    break;
-                case CommonEnums.DimensionType.Align:
-                    string_2 = CurrentCanvas.GetStatusBarMessage("POLAR_DIMENSION");
-                    switch (CurrentCommandStatusExtended)
-                    {
-                        case CommandEnums.CommandStatusExtended.OperationFailed:
-                            string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step1:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step2:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_POINT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step3:
-                            string_2 = string.Empty;
-                            string_ = string.Empty;
-                            break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
-                        default:
-                            break;
-                    }
-                    break;
-                case CommonEnums.DimensionType.Angular:
-                    string_2 = CurrentCanvas.GetStatusBarMessage("ANGULAR_DIMENSION");
-                    switch (CurrentCommandStatusExtended)
-                    {
-                        case CommandEnums.CommandStatusExtended.OperationFailed:
-                            string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step1:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_FIRST_OBJECT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step2:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_SECOND_OBJECT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step3:
-                            string_ = string.Empty;
-                            string_2 = string.Empty;
-                            break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step4:
-                        default:
-                            break;
-                    }
-                    break;
-                case CommonEnums.DimensionType.Diameter:
-                    string_2 = CurrentCanvas.GetStatusBarMessage("DIAMETER_DIMENSION");
-                    switch (CurrentCommandStatusExtended)
-                    {
-                        case CommandEnums.CommandStatusExtended.OperationFailed:
-                            string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step1:
-                            string_ = CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT");
-                            break;
-                        case CommandEnums.CommandStatusExtended.Step3:
-                            string_ = string.Empty;
-                            string_2 = string.Empty;
-                            break;
-                        case CommandEnums.CommandStatusExtended.None:
-                        case CommandEnums.CommandStatusExtended.Select:
-                        case CommandEnums.CommandStatusExtended.EditProperty:
-                        case CommandEnums.CommandStatusExtended.Step2:
-                        case CommandEnums.CommandStatusExtended.Step4:
-                        default:
-                            break;
-                    }
-                    break;
-                case CommonEnums.DimensionType.Diagonal:
-                case CommonEnums.DimensionType.Radius:
-                default:
-                    break;
-            }
-            CurrentCanvas.SetStatusBarMessage(string_2, string_);
+                CommonEnums.DimensionType.Horizontal => "HORIZONTAL_DIMENSION",
+                CommonEnums.DimensionType.Vertical => "VERTICAL_DIMENSION",
+                CommonEnums.DimensionType.Align => "POLAR_DIMENSION",
+                CommonEnums.DimensionType.Angular => "ANGULAR_DIMENSION",
+                CommonEnums.DimensionType.Diameter => "DIAMETER_DIMENSION",
+                CommonEnums.DimensionType.Diagonal or CommonEnums.DimensionType.Radius => null,
+                _ => null,
+            };
+            (CommandEnums.CommandStatusExtended, string)[] steps = DimensionType switch
+            {
+                CommonEnums.DimensionType.Horizontal or CommonEnums.DimensionType.Vertical or CommonEnums.DimensionType.Align =>
+                [
+                    (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                    (CommandEnums.CommandStatusExtended.Step1, "SELECT_START_POINT"),
+                    (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_POINT"),
+                ],
+                CommonEnums.DimensionType.Angular =>
+                [
+                    (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                    (CommandEnums.CommandStatusExtended.Step1, "SELECT_FIRST_OBJECT"),
+                    (CommandEnums.CommandStatusExtended.Step2, "SELECT_SECOND_OBJECT"),
+                ],
+                CommonEnums.DimensionType.Diameter =>
+                [
+                    (CommandEnums.CommandStatusExtended.OperationFailed, "OPERATION_FAILED"),
+                    (CommandEnums.CommandStatusExtended.Step1, "SELECT_OBJECT"),
+                ],
+                CommonEnums.DimensionType.Diagonal or CommonEnums.DimensionType.Radius => [],
+                _ => [],
+            };
+            ShowStepStatus(title, steps);
         }
 
-        private void Method0()
+        private void PickPoint()
         {
             UnitPoint unitPoint = MousePoint;
             switch (CurrentCommandStatusExtended)
@@ -288,10 +171,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommonEnums.DimensionType.Vertical:
                         case CommonEnums.DimensionType.Align:
                             {
-                                IDrawObject? drawObject3 = Method_1(unitPoint);
+                                IDrawObject? drawObject3 = FindPickedObject(unitPoint);
                                 if (drawObject3 != null)
                                 {
-                                    string_0 = drawObject3.Id;
+                                    firstObjectId = drawObject3.Id;
                                 }
                                 if (CurrentCanvas.SnapPoint != null && CurrentCanvas.SnapPoint.Type != CommonEnums.SnapPointType.GridSnapPoint)
                                 {
@@ -303,10 +186,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                         case CommonEnums.DimensionType.Angular:
                             {
-                                IDrawObject? drawObject2 = Method_1(unitPoint);
+                                IDrawObject? drawObject2 = FindPickedObject(unitPoint);
                                 if (drawObject2 != null)
                                 {
-                                    string_0 = drawObject2.Id;
+                                    firstObjectId = drawObject2.Id;
                                     double hitWidth = CurrentCanvas.MCoOrdinateSystem.GetHitWidth();
                                     drawObject2 = AngularDimensionHelper.GetLineObjectFromIdrawObject(drawObject2, unitPoint, hitWidth);
                                     if (drawObject2 != null)
@@ -320,7 +203,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                         case CommonEnums.DimensionType.Diameter:
                             {
-                                IDrawObject? drawObject = Method_1(unitPoint);
+                                IDrawObject? drawObject = FindPickedObject(unitPoint);
                                 if (drawObject != null)
                                 {
                                     if (drawObject.ObjectType is not CommonEnums.EShape.Arc and not CommonEnums.EShape.Curve and not CommonEnums.EShape.Circle)
@@ -330,7 +213,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                                     }
                                     drawObject = ShapeHelper.CloneDrawingObjectWithSameId(drawObject);
                                     CommandParam.Object1 = drawObject;
-                                    string_0 = drawObject.Id;
+                                    firstObjectId = drawObject.Id;
                                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                                 }
                                 break;
@@ -349,10 +232,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         case CommonEnums.DimensionType.Vertical:
                         case CommonEnums.DimensionType.Align:
                             {
-                                IDrawObject? drawObject5 = Method_1(unitPoint);
+                                IDrawObject? drawObject5 = FindPickedObject(unitPoint);
                                 if (drawObject5 != null)
                                 {
-                                    string_1 = drawObject5.Id;
+                                    secondObjectId = drawObject5.Id;
                                 }
                                 if (CurrentCanvas.SnapPoint != null)
                                 {
@@ -364,10 +247,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                         case CommonEnums.DimensionType.Angular:
                             {
-                                IDrawObject? drawObject4 = Method_1(unitPoint);
+                                IDrawObject? drawObject4 = FindPickedObject(unitPoint);
                                 if (drawObject4 != null)
                                 {
-                                    string_1 = drawObject4.Id;
+                                    secondObjectId = drawObject4.Id;
                                     drawObject4 = AngularDimensionHelper.GetLineObjectFromIdrawObject(drawObject4, unitPoint, CurrentCanvas.MCoOrdinateSystem.GetHitWidth());
                                     if (drawObject4 != null)
                                     {
@@ -390,7 +273,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     IsDimensionCommandCompleted = true;
                     CurrentCanvas.NewDrawingObject = null;
                     CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.ErrorTool).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
-                    Method2(unitPoint);
+                    PlaceDimension(unitPoint);
                     CurrentCanvas.NewDrawingObject = null;
                     CommandParam = new DimensionParameter();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
@@ -405,7 +288,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private IDrawObject? Method_1(UnitPoint unitPoint_1)
+        private IDrawObject? FindPickedObject(UnitPoint unitPoint_1)
         {
             if (CurrentCanvas is CadCanvas)
             {
@@ -449,7 +332,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return null;
         }
 
-        private void Method2(UnitPoint unitPoint_1)
+        private void PlaceDimension(UnitPoint unitPoint_1)
         {
             if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step3)
             {
@@ -466,7 +349,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.DimensionType.Vertical:
                 case CommonEnums.DimensionType.Align:
                     {
-                        IDrawObject? drawObject3 = Method3(unitPoint_1);
+                        IDrawObject? drawObject3 = CreateBetweenPoints(unitPoint_1);
                         if (drawObject3 == null)
                         {
                             return;
@@ -476,7 +359,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommonEnums.DimensionType.Angular:
                     {
-                        IDrawObject? drawObject2 = Method4(unitPoint_1);
+                        IDrawObject? drawObject2 = CreateFromObjects(unitPoint_1);
                         if (drawObject2 == null)
                         {
                             _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -490,7 +373,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommonEnums.DimensionType.Diameter:
                     {
-                        IDrawObject? drawObject = Method4(unitPoint_1);
+                        IDrawObject? drawObject = CreateFromObjects(unitPoint_1);
                         if (drawObject == null)
                         {
                             _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -520,38 +403,22 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        private IDrawObject? Method3(UnitPoint unitPoint_1)
+        private IDrawObject? CreateBetweenPoints(UnitPoint textPoint)
         {
-            Shared.Core.DimensionParameter dimensionParameter = new(CommandParam.Point1, CommandParam.Point2, unitPoint_1, DimensionType);
-            if (!string.IsNullOrEmpty(string_0))
-            {
-                dimensionParameter.AssociatedIDrawObjects.Add(string_0);
-            }
-            if (!string.IsNullOrEmpty(string_1))
-            {
-                dimensionParameter.AssociatedIDrawObjects.Add(string_1);
-            }
-            dimensionParameter.AssociatedIDrawObjects = [.. dimensionParameter.AssociatedIDrawObjects.Distinct()];
-            return ShapeFactory.CreateShape(CommonEnums.EShape.Dimension, dimensionParameter);
+            return Create(new Shared.Core.DimensionParameter(CommandParam.Point1, CommandParam.Point2, textPoint, DimensionType));
         }
 
-        private IDrawObject? Method4(UnitPoint unitPoint_1)
+        private IDrawObject? CreateFromObjects(UnitPoint textPoint)
         {
-            Shared.Core.DimensionParameter dimensionParameter = new(CommandParam.Object1, CommandParam.Object2, unitPoint_1, DimensionType);
-            if (dimensionParameter.DimensionObjects.IsNullOrEmpty())
-            {
-                return null;
-            }
-            if (!string.IsNullOrEmpty(string_0))
-            {
-                dimensionParameter.AssociatedIDrawObjects.Add(string_0);
-            }
-            if (!string.IsNullOrEmpty(string_1))
-            {
-                dimensionParameter.AssociatedIDrawObjects.Add(string_1);
-            }
-            dimensionParameter.AssociatedIDrawObjects = [.. dimensionParameter.AssociatedIDrawObjects.Distinct()];
-            return ShapeFactory.CreateShape(CommonEnums.EShape.Dimension, dimensionParameter);
+            Shared.Core.DimensionParameter parameter = new(CommandParam.Object1, CommandParam.Object2, textPoint, DimensionType);
+            return parameter.DimensionObjects.IsNullOrEmpty() ? null : Create(parameter);
+        }
+
+        private IDrawObject? Create(Shared.Core.DimensionParameter parameter)
+        {
+            parameter.AssociatedIDrawObjects.AddRange(new[] { firstObjectId, secondObjectId }.Where(id => !string.IsNullOrEmpty(id)));
+            parameter.AssociatedIDrawObjects = [.. parameter.AssociatedIDrawObjects.Distinct()];
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Dimension, parameter);
         }
     }
 }

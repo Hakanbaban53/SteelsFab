@@ -69,29 +69,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (CanExecute())
-            {
-                CommandParam.MousePoint = mousePoint;
-                switch (commandSenderType)
-                {
-                    case CommandEnums.CommandSenderType.MouseDown:
-                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
-                        CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
-                        break;
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
-                        break;
-                    case CommandEnums.CommandSenderType.MouseUp:
-                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.ECommandType.Copy);
-                        CurrentCanvas.CurrentCommand = new NoneCommand();
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                    default:
-                        break;
-                }
-                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-            }
+            Execute(mousePoint, commandSenderType);
         }
 
         public override bool CanExecute()

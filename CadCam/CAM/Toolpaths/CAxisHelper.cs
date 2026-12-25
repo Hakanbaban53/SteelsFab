@@ -958,7 +958,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 return null;
             }
             bool bool_3 = !flag || !flag2;
-            return Smethod7(list0, eRotationDirection0, bool2, flag, flag2, bool_3);
+            return ForBothSides(list0, flag, flag2, side => Smethod9(side, list0, eRotationDirection0, bool2, bool_3), Smethod12);
         }
 
         public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? list0, CommonEnums.ERotationDirection eRotationDirection0, bool bool2, bool bool3)
@@ -969,7 +969,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             bool flag = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
             bool flag2 = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            return !flag && !flag2 ? null : Smethod7(list0, eRotationDirection0, bool2, flag, flag2, bool3);
+            return !flag && !flag2 ? null : ForBothSides(list0, flag, flag2, side => Smethod9(side, list0, eRotationDirection0, bool2, bool3), Smethod12);
         }
 
         public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjectsV2(IReadOnlyList<IDrawObject>? list0, CommonEnums.ERotationDirection eRotationDirection0, bool bool2, bool bool3)
@@ -980,71 +980,22 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             bool flag = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
             bool flag2 = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            return !flag && !flag2 ? null : Smethod8(list0, eRotationDirection0, bool2, flag, flag2, bool3);
+            return !flag && !flag2 ? null : ForBothSides(list0, flag, flag2, side => Smethod10(side, list0, eRotationDirection0, bool2, bool3), Smethod13);
         }
 
-        private static List<IDrawObject>? Smethod7(IReadOnlyList<IDrawObject> list_0, CommonEnums.ERotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
+        /// <summary>Calculates the sides that have a bevel; with both, the two are combined and either one failing fails all.</summary>
+        private static List<IDrawObject>? ForBothSides(
+            IReadOnlyList<IDrawObject> shapes,
+            bool hasTop,
+            bool hasBottom,
+            Func<BevelCuttingType, List<IDrawObject>?> calculate,
+            Func<IReadOnlyList<IDrawObject>, List<IDrawObject>, List<IDrawObject>, List<IDrawObject>?> combine)
         {
-            bool flag = bool_3 && bool_4;
-            List<IDrawObject>? list = null;
-            List<IDrawObject>? list2 = null;
-            if (bool_3)
-            {
-                list = Smethod9(BevelCuttingType.Top, list_0, eRotationDirection_0, bool_2, bool_5);
-                if (!flag)
-                {
-                    return list;
-                }
-                if (flag && list == null)
-                {
-                    return null;
-                }
-            }
-            if (bool_4)
-            {
-                list2 = Smethod9(BevelCuttingType.Bottom, list_0, eRotationDirection_0, bool_2, bool_5);
-                if (!flag)
-                {
-                    return list2;
-                }
-                if (flag && list2 == null)
-                {
-                    return null;
-                }
-            }
-            return list != null && list2 != null ? Smethod12(list_0, list, list2) : null;
-        }
-
-        private static List<IDrawObject>? Smethod8(IReadOnlyList<IDrawObject> list_0, CommonEnums.ERotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
-        {
-            bool flag = bool_3 && bool_4;
-            List<IDrawObject>? list = null;
-            List<IDrawObject>? list2 = null;
-            if (bool_3)
-            {
-                list = Smethod10(BevelCuttingType.Top, list_0, eRotationDirection_0, bool_2, bool_5);
-                if (!flag)
-                {
-                    return list;
-                }
-                if (flag && list == null)
-                {
-                    return null;
-                }
-            }
-            if (bool_4)
-            {
-                list2 = Smethod10(BevelCuttingType.Bottom, list_0, eRotationDirection_0, bool_2, bool_5);
-                if (!flag)
-                {
-                    return list2;
-                }
-                if (flag && list2 == null)
-                {
-                    return null;
-                }
-            }
-            return list != null && list2 != null ? Smethod13(list_0, list, list2) : null;
+            return !hasTop || !hasBottom
+                ? calculate(hasTop ? BevelCuttingType.Top : BevelCuttingType.Bottom)
+                : calculate(BevelCuttingType.Top) is { } top && calculate(BevelCuttingType.Bottom) is { } bottom
+                ? combine(shapes, top, bottom)
+                : null;
         }
 
         private static List<IDrawObject>? Smethod9(BevelCuttingType bevelCuttingType_0, IReadOnlyList<IDrawObject> list_0, CommonEnums.ERotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
