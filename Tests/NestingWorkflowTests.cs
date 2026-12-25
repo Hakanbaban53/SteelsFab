@@ -75,6 +75,44 @@ namespace SteelsFab.Tests
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
 
+        [Fact]
+        public async Task ChangingWorkspaceTabKeepsTheOpenSheetSize()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(() =>
+            {
+                ProtoBufInitializer.Init();
+                MainWindow window = new();
+                MainWorkspace workspace = (MainWorkspace)typeof(MainWindow).GetField("workspace", Hidden)!.GetValue(window)!;
+                // The startup tip is modal and would hold the test.
+                typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);
+                window.Show();
+                Dispatcher.UIThread.RunJobs();
+                CamCanvas canvas = (CamCanvas)typeof(MainWorkspace).GetField("camCanvas", Hidden)!.GetValue(workspace)!;
+                MainWindowRibbon ribbon = (MainWindowRibbon)typeof(MainWorkspace).GetField("ribbonMain1", Hidden)!.GetValue(workspace)!;
+                ribbon.SelectedTabIndex = 1;
+                canvas.SelectedPanel!.SheetSize = new(500, 300);
+
+                ribbon.SelectedTabIndex = 0;
+                ribbon.SelectedTabIndex = 1;
+                Dispatcher.UIThread.RunJobs();
+
+                Assert.Equal(500, canvas.ConfigurationSettings.SheetWidth);
+                Assert.Equal(300, canvas.ConfigurationSettings.SheetHeight);
+
+                // Later tests share the application mode and the remembered tab.
+                ribbon.SelectedTabIndex = 0;
+
+                // Closing with unsaved work would ask whether to save it.
+                typeof(MainWorkspace).GetField("camWorkspaceChanged", Hidden)!.SetValue(workspace, false);
+                canvas.DataModel.UndoRedoBuffer.Dirty = false;
+                window.Close();
+                Dispatcher.UIThread.RunJobs();
+                return Task.FromResult(true);
+            }, TestContext.Current.CancellationToken).ConfigureAwait(true);
+        }
+
         private static IDrawObject[] Square(double side)
         {
             UnitPoint[] corners = [new(0, 0), new(side, 0), new(side, side), new(0, side)];

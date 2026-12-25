@@ -1850,6 +1850,19 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
+        // Each mode brings its own saved job settings, but the open sheet keeps the size it was loaded or edited with.
+        private void RestoreOpenSheetSize()
+        {
+            if (SelectedPanel is null)
+            {
+                return;
+            }
+
+            Configuration configuration = Configuration.GetConfiguration();
+            configuration.SheetWidth = SelectedPanel.SheetSize.Width;
+            configuration.SheetHeight = SelectedPanel.SheetSize.Height;
+        }
+
         private void ApplyRibbonMode(int selectedIndex)
         {
             switch (selectedIndex)
@@ -1893,6 +1906,7 @@ namespace SteelsFab.Desktop.Windows
                         UpdateLeftToolsForMode(isCam: true);
                         camCanvas.SetCursorAndImage();
                         FocusDrawingInput();
+                        RestoreOpenSheetSize();
                         ApplyConfigurationToCanvas();
                         FitCanvasToWindow();
                         break;
