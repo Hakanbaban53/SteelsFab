@@ -276,7 +276,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     ShapeHelper.ConvertCurveToArc(bottom.CloseShapeParam.DrawingObjects, bool0: true);
                 }
-                canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(camshapeTool0.UniqueID, outer.Id,
+                canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camshapeTool0.UniqueID, outer.Id,
                     before.TopBevelCloseShape, before.BottomBevelCloseShape, before.CloseShapeParam.DrawingObjects));
                 camshapeTool0.InvalidateOverlayGeometry();
             }

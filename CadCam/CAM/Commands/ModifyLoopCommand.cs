@@ -344,7 +344,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, FoundLeadPoint?.LeadPoint));
+                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, FoundLeadPoint?.LeadPoint));
                 }
                 TargetCamShape.InvalidateOverlayGeometry();
                 TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().InvalidateContourRegion();

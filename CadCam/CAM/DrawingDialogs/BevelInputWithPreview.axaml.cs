@@ -600,7 +600,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             else if (TopLevel.GetTopLevel(this) is Window owner)
             {
-                FrmMessageBoxExtended dialog = new(message, title);
+                MessageBoxWindow dialog = new(message, title);
                 DialogHelper.ApplyDialogResources(dialog);
                 DialogHelper.FitToWorkingArea(owner, dialog);
                 await dialog.ShowDialog(owner).ConfigureAwait(true);

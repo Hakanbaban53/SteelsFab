@@ -61,7 +61,7 @@ namespace SteelsFab.Desktop.Windows
         private static async Task ShowPartMessage(Control view, string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
         {
             Window? owner = (Window)TopLevel.GetTopLevel(view)!;
-            FrmMessageBoxExtended dialog = new(message, title, buttons, icon);
+            MessageBoxWindow dialog = new(message, title, buttons, icon);
             DialogHelper.FitToWorkingArea(owner, dialog);
             await dialog.ShowDialog(owner!).ConfigureAwait(true);
         }

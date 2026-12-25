@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
-    internal static class ShapeHelperExtended
+    internal static class ShapeOffsetHelper
     {
         public class VertexConnection
         {

@@ -423,7 +423,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     num++;
                     continue;
                 }
-                ShapeHelperExtended.ResolveLoops(list_2);
+                ShapeOffsetHelper.ResolveLoops(list_2);
                 for (int m = 0; m < list_2.Count; m++)
                 {
                     IDrawObject drawObject9 = list_2[m];

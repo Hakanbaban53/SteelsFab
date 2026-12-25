@@ -403,7 +403,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public bool IsAngleOnCurve(double angle, double tolerance)
         {
-            return ShapeIntersectionHelperExtended.IsAngleOnCurve(this, angle, tolerance);
+            return ShapeIntersectionHelper.IsAngleOnCurve(this, angle, tolerance);
         }
     }
 }

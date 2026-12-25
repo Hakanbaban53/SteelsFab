@@ -227,14 +227,14 @@ namespace SteelsFab.CadCam.CAM.Nesting
             ArgumentNullException.ThrowIfNull(camshapeTool1);
             CAMShapeTool cAMShapeTool2 = (CAMShapeTool)camshapeTool1.Clone();
             double num = double1 / 2.0;
-            CAMShapeTool cAMShapeTool3 = ShapeHelperExtended.OffsetCamShapeTest(cAMShapeTool, num, out bool bool_);
+            CAMShapeTool cAMShapeTool3 = ShapeOffsetHelper.OffsetCamShapeTest(cAMShapeTool, num, out bool bool_);
             if (!bool_)
             {
                 List<CAMShapeTool> list = [cAMShapeTool];
                 return list;
             }
             CloseShapeTool closedShapeOuterLayer = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer();
-            CloseShapeTool? closeShapeTool_ = ShapeHelperExtended.CloseShapeOffsetTestAlgo(num, bool0: false, (CloseShapeTool)cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().Clone(), bool1: false) as CloseShapeTool;
+            CloseShapeTool? closeShapeTool_ = ShapeOffsetHelper.CloseShapeOffsetTestAlgo(num, bool0: false, (CloseShapeTool)cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().Clone(), bool1: false) as CloseShapeTool;
             UnitPoint unitPoint = new(0.0 - (closeShapeTool_ ?? throw new UnreachableException("closeShapeTool_ has no value.")).CurrentLocation.Left, 0.0 - closeShapeTool_.CurrentLocation.Height);
             closeShapeTool_.Move(unitPoint);
             closeShapeTool_.DistanceOffset = distanceOffset;

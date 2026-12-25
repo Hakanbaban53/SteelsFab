@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using SteelsFab.CadCam.Shared.Core;
@@ -9,6 +10,13 @@ namespace SteelsFab.Tests
 {
     public sealed class LegacyTypeNameTests
     {
+        private static readonly Dictionary<string, string> Renamed = new(StringComparer.Ordinal)
+        {
+            ["ShapeIntersectionHelperExtended"] = "ShapeIntersectionHelper",
+            ["ShapeHelperExtended"] = "ShapeOffsetHelper",
+            ["UndoRedoBevelOffsetExtended"] = "UndoRedoBevelContourOffset",
+        };
+
         /// <summary>Binary drawings name their CLR types, so every name once written has to keep loading.</summary>
         [Fact]
         public void EveryTypeNameWrittenByEarlierVersionsStillBinds()
@@ -62,6 +70,7 @@ namespace SteelsFab.Tests
         private static string Current(string name)
         {
             string simple = name[(name.LastIndexOfAny(['.', '+']) + 1)..];
+            simple = Renamed.GetValueOrDefault(simple, simple);
             return simple == "eFPSimplifyTools" ? simple[1..]
                 : simple is ['e', var second, ..] && char.IsUpper(second) ? "E" + simple[1..] : simple;
         }

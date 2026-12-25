@@ -190,7 +190,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint unitPoint = HitUtil.LineEndpointFloating(lineParam.StartPoint, num, 10000.0, bool0: false);
                 UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(lineParam.StartPoint, num + Math.PI, 10000.0, bool0: false);
                 LightLineParameter line = new(unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole);
-                int num2 = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(boundary, line, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+                int num2 = ShapeIntersectionHelper.CurveLineIntersectionExtended(boundary, line, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
                 if (num2 > 0)
                 {
                     intersections.Add(iP);
@@ -1197,12 +1197,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (item is CircleParameter circleParameter)
                 {
-                    collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circleParameter, movingLine);
+                    collisionStatus = ShapeIntersectionHelper.CircleLineIntersectionOnly(circleParameter, movingLine);
                 }
                 else if (item is LineParameter lineParameter)
                 {
                     LightLineParameter fixedLine = new(lineParameter);
-                    collisionStatus = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(fixedLine, movingLine);
+                    collisionStatus = ShapeIntersectionHelper.LineLineIntersectionOnly(fixedLine, movingLine);
                 }
                 else if (item is CurveParameter or ArcParameter)
                 {
@@ -1220,7 +1220,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         continue;
                     }
                     LightCurveParameter fixedCurve = new(curveParameter.CenterPoint.XWhole, curveParameter.CenterPoint.YWhole, curveParameter.Radius, curveParameter.StartPoint.XWhole, curveParameter.StartPoint.YWhole, curveParameter.EndPoint.XWhole, curveParameter.EndPoint.YWhole, curveParameter.StartAngle, curveParameter.EndAngle, curveParameter.Direction);
-                    collisionStatus = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve, movingLine);
+                    collisionStatus = ShapeIntersectionHelper.CurveLineIntersectionOnly(fixedCurve, movingLine);
                 }
                 if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                 {
@@ -1323,7 +1323,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            list_ = ShapeHelperExtended.ArrangeShapesInContinuousOrder(list_, CommonEnums.EArc3PDirection.kCW);
+            list_ = ShapeOffsetHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.EArc3PDirection.kCW);
             for (int i = 0; i < list_.Count; i++)
             {
                 IDrawObject drawObject = list_[i];

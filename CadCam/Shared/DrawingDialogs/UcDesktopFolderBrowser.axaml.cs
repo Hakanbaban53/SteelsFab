@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     foreach (string link in Directory.EnumerateFiles(path, "*.lnk"))
                     {
-                        string? target = ShortCutUtilExtended.Smethod_0(link);
+                        string? target = ShellShortcutReader.Smethod_0(link);
                         if (Directory.Exists(target))
                         {
                             folders.Add((Path.GetFileNameWithoutExtension(link), target));
@@ -569,7 +569,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                             IDrawingFileFormat reader = DrawingFileFormats.Smethod1(filePath, token);
                             return reader switch
                             {
-                                DXFImportExportExtended dxf when previewingDocument => dxf.Open(filePath, reportInvalidFormat: false),
+                                DxfImportExport dxf when previewingDocument => dxf.Open(filePath, reportInvalidFormat: false),
                                 CCAImportExport cca when extension.Equals(".cca", StringComparison.OrdinalIgnoreCase) => cca.OpenDrawing(filePath),
                                 _ => reader.Open(filePath)
                             };

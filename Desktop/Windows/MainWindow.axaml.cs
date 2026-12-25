@@ -4774,7 +4774,7 @@ namespace SteelsFab.Desktop.Windows
                             if (flag)
                             {
                                 cadCanvas.IsDirty = false;
-                                string message = DXFImportExportExtended.GetSplineSaveNotice(cadCanvas.FileName, cadCanvas.DataModel.DrawingObjects)
+                                string message = DxfImportExport.GetSplineSaveNotice(cadCanvas.FileName, cadCanvas.DataModel.DrawingObjects)
                                     ?? CommonFunction.GetUIMessage("FILES_SAVED");
                                 _ = OwnerWindow is { } owner
                                     ? DialogHelper.ShowMessage(owner, message, string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
@@ -5016,7 +5016,7 @@ namespace SteelsFab.Desktop.Windows
                 : cadCanvas.SaveCadCommon(ref savedPath, out splineNotice);
             if (saved && saveInPlace)
             {
-                splineNotice = DXFImportExportExtended.GetSplineSaveNotice(originalPath, cadCanvas.DataModel.DrawingObjects);
+                splineNotice = DxfImportExport.GetSplineSaveNotice(originalPath, cadCanvas.DataModel.DrawingObjects);
             }
 
             if (!saved)

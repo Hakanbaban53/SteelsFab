@@ -9,7 +9,7 @@ internal class DrawingFileFormats
     {
         return Path.GetExtension(string_0).ToUpperInvariant() switch
         {
-            ".DXF" => new DXFImportExportExtended(),
+            ".DXF" => new DxfImportExport(),
             ".MPG" => new ESSIImportExport(),
             ".NC" or ".CAM" or ".GCODE" => new GCodeImport(),
             _ => new CCAImportExport()

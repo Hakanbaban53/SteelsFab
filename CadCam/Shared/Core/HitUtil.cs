@@ -151,7 +151,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
-                            if (!ShapeIntersectionHelperExtended.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
+                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
                             {
                                 if (!list1.Contains(drawObject2))
                                 {
@@ -163,7 +163,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelperExtended.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)drawObject2.ShapeParam, double0))
+                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)drawObject2.ShapeParam, double0))
                         {
                             if (!list1.Contains(drawObject2))
                             {
@@ -183,7 +183,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                         if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
-                            if (!ShapeIntersectionHelperExtended.IsValidCurveCurveIntersection(((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
+                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersection(((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
                             {
                                 if (!list1.Contains(drawObject2))
                                 {
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelperExtended.IsValidLineCurveIntersetion((LineParameter)drawObject2.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), double0))
+                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject2.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), double0))
                         {
                             if (!list1.Contains(drawObject2))
                             {
@@ -226,7 +226,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         if (shapeParameter2 is LightCurveParameter)
                         {
-                            if (!ShapeIntersectionHelperExtended.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
+                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
                             {
                                 if (!list1.Contains(shapeParameter2))
                                 {
@@ -238,7 +238,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelperExtended.IsValidLineLineIntersectionExtended((LightLineParameter)shapeParameter, (LightLineParameter)shapeParameter2, double0))
+                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended((LightLineParameter)shapeParameter, (LightLineParameter)shapeParameter2, double0))
                         {
                             if (!list1.Contains(shapeParameter2))
                             {
@@ -258,7 +258,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                         if (shapeParameter2 is LightCurveParameter)
                         {
-                            if (!ShapeIntersectionHelperExtended.IsValidCurveCurveIntersectionExtended((LightCurveParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
+                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended((LightCurveParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
                             {
                                 if (!list1.Contains(shapeParameter2))
                                 {
@@ -270,7 +270,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelperExtended.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter2, (LightCurveParameter)shapeParameter, double0))
+                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter2, (LightCurveParameter)shapeParameter, double0))
                         {
                             if (!list1.Contains(shapeParameter2))
                             {

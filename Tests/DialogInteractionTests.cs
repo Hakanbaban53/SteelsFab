@@ -167,7 +167,7 @@ namespace SteelsFab.Tests
 
                     Assert.True(document.Save(source, isBinary: binary));
 
-                    DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
+                    DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM);
                     List<IDrawObject> drawing = importer.Open(source);
                     JoinTool reference = AssertReference(drawing, new UnitPoint(0, 0));
                     reference.Move(new UnitPoint(8, 12));
@@ -260,7 +260,7 @@ namespace SteelsFab.Tests
                     document.AddEntity(new netDxf.Entities.AlignedDimension(new Vector2(0, 4), new Vector2(3, 0), 1) { UserText = "REF" });
                     Assert.True(document.Save(source));
 
-                    DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
+                    DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM);
                     List<IDrawObject> drawing = importer.Open(source);
                     AssertDrawing(drawing);
                     Assert.True(new CCAImportExport().Save(drawing, native));
@@ -336,7 +336,7 @@ namespace SteelsFab.Tests
                     "0\nSECTION\n2\nENTITIES\n" + Line("Pattern", 0, "") +
                     "0\nINSERT\n2\nOuter\n8\nPattern\n6\nDot\n0\nENDSEC\n0\nEOF\n");
 
-                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(source);
                 Assert.True(new CCAImportExport().Save(drawing, native));
                 List<IDrawObject> reopened = StaticCanvas.OpenFile(native, TestContext.Current.CancellationToken);
@@ -387,10 +387,10 @@ namespace SteelsFab.Tests
                     "0\nLTYPE\n2\nSimple\n73\n2\n49\n1\n74\n0\n49\n-1\n74\n0\n" +
                     "0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n" +
                     $"6\n{name}\n48\n{scale}\n10\n0\n20\n0\n11\n2\n21\n0\n0\nENDSEC\n0\nEOF\n");
-                InvalidDataException error = Assert.Throws<InvalidDataException>(() => new DXFImportExportExtended().Open(path));
+                InvalidDataException error = Assert.Throws<InvalidDataException>(() => new DxfImportExport().Open(path));
                 Assert.Contains(name, error.Message, StringComparison.OrdinalIgnoreCase);
                 File.WriteAllText(path, File.ReadAllText(path).Replace($"6\n{name}\n", "6\nCONTINUOUS\n", StringComparison.Ordinal));
-                _ = Assert.Single(new DXFImportExportExtended().Open(path));
+                _ = Assert.Single(new DxfImportExport().Open(path));
             }
             finally
             {
@@ -420,7 +420,7 @@ namespace SteelsFab.Tests
                     "0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" +
                     Line("Red", 10) + Line("Unknown", 20) +
                     "0\nINSERT\n2\nOuter\n8\nRed\n62\n3\n0\nENDSEC\n0\nEOF\n");
-                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(source);
                 AssertModes(drawing);
                 Assert.True(new CCAImportExport().Save(drawing, native));
@@ -497,7 +497,7 @@ namespace SteelsFab.Tests
                 Assert.True(new CCAImportExport().Save(drawing, native));
                 CheckSelectionAndTransfer(StaticCanvas.OpenFile(native, token));
                 string dxf = Path.Combine(directory.FullName, "saved.dxf");
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, dxf));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, dxf));
                 DxfDocument independentlyRead = DxfDocument.Load(dxf);
                 Assert.True(independentlyRead.Layers["0"].IsLocked);
                 Assert.True(independentlyRead.Layers["Protected"].IsLocked);
@@ -565,7 +565,7 @@ namespace SteelsFab.Tests
                 Assert.True(document.Save(source));
 
                 bool asked = false;
-                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(source, reportInvalidFormat: false, (bounds, target) =>
                 {
                     asked = true;
@@ -674,7 +674,7 @@ namespace SteelsFab.Tests
                     (RectangleF Text, RectangleF Multiline) marking = AssertMarking(drawing);
                     Assert.True(new CCAImportExport().Save(drawing, native));
                     AssertSameMarking(marking, AssertMarking(StaticCanvas.OpenFile(native, token)));
-                    Assert.True(new DXFImportExportExtended().Save(drawing, exported));
+                    Assert.True(new DxfImportExport().Save(drawing, exported));
                     AssertSameMarking(marking, AssertMarking(StaticCanvas.OpenFile(exported, token)));
 
                     DxfDocument independent = DxfDocument.Load(exported);
@@ -823,7 +823,7 @@ namespace SteelsFab.Tests
                 AssertPart(native);
 
                 string dxf = Path.Combine(directory.FullName, "saved.DXF");
-                Assert.True(new DXFImportExportExtended().Save(drawing, dxf));
+                Assert.True(new DxfImportExport().Save(drawing, dxf));
                 AssertVisibility(StaticCanvas.OpenFile(dxf, token));
                 AssertPart(dxf);
                 DxfDocument independentDxf = DxfDocument.Load(dxf);
@@ -899,7 +899,7 @@ namespace SteelsFab.Tests
                     List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                     Assert.Equal(annotation, Assert.IsType<TextTool>(Assert.Single(drawing)).TextParam.Text);
 
-                    Assert.True(new DXFImportExportExtended().Save(drawing, saved));
+                    Assert.True(new DxfImportExport().Save(drawing, saved));
                     Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2007);
                     AssertText(saved);
                     Assert.Equal(annotation, Assert.IsType<TextTool>(Assert.Single(StaticCanvas.OpenFile(saved, token))).TextParam.Text);
@@ -1319,7 +1319,7 @@ namespace SteelsFab.Tests
         {
             CancellationToken token = TestContext.Current.CancellationToken;
             string file = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "inch-placement.dxf");
-            List<IDrawObject> drawing = new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM)
+            List<IDrawObject> drawing = new DxfImportExport(CommonEnums.EMeasurementUnit.MM)
             { CancellationToken_0 = token }.Open(file, reportInvalidFormat: false);
             List<IDrawObject> contours = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing.ExpandInsertsForTransfer());
             PartTransferGeometry? validation = PartTransferGeometry.Check(contours);
@@ -1590,7 +1590,7 @@ namespace SteelsFab.Tests
                     document.AddEntity(Line(marking, 30, 30, 60, 30));
                     Assert.True(document.Save(source));
 
-                    DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
+                    DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
                     int prompts = 0;
                     List<IDrawObject> drawing = importer.Open(source, reportInvalidFormat: true, (bounds, target) =>
                     {
@@ -3410,13 +3410,13 @@ namespace SteelsFab.Tests
                 List<IDrawObject> sideAfter = [.. sideBefore];
                 contour.CloseShapeParam.DrawingObjects = sideAfter;
 
-                UndoRedoBevelOffsetExtended geometryEntry = new(part.UniqueID, contour.Id, null, null, sideBefore);
+                UndoRedoBevelContourOffset geometryEntry = new(part.UniqueID, contour.Id, null, null, sideBefore);
                 Assert.True(geometryEntry.DoUndo(canvas));
                 Assert.Same(sideBefore, contour.CloseShapeParam.DrawingObjects);
                 Assert.True(geometryEntry.DoRedo(canvas));
                 Assert.Same(sideAfter, contour.CloseShapeParam.DrawingObjects);
 
-                UndoRedoBevelOffsetExtended contourEntry = new(part.UniqueID, contour.Id, null, null, null);
+                UndoRedoBevelContourOffset contourEntry = new(part.UniqueID, contour.Id, null, null, null);
                 Assert.True(contourEntry.DoUndo(canvas));
                 Assert.True(contourEntry.DoRedo(canvas));
                 Assert.Same(sideAfter, contour.CloseShapeParam.DrawingObjects);
@@ -4317,7 +4317,7 @@ namespace SteelsFab.Tests
                 {
                     Task<CommonEnums.MessageBoxResult> completion = DialogHelper.ShowOwnedMessageAsync(owner, "Delete sheet 2?", "Delete Sheet",
                         CommonEnums.MessageBoxButtons.YesNo, CommonEnums.MessageBoxIcon.Question);
-                    FrmMessageBoxExtended confirmation = Assert.IsType<FrmMessageBoxExtended>(Assert.Single(owner.OwnedWindows));
+                    MessageBoxWindow confirmation = Assert.IsType<MessageBoxWindow>(Assert.Single(owner.OwnedWindows));
                     Assert.False(completion.IsCompleted);
                     Assert.IsType<DialogMessage>(confirmation.Content).FindControl<Button>(action)!
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -4362,7 +4362,7 @@ namespace SteelsFab.Tests
                     }
 
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
-                    FrmMessageBoxExtended warning = Assert.IsType<FrmMessageBoxExtended>(Assert.Single(owner.OwnedWindows));
+                    MessageBoxWindow warning = Assert.IsType<MessageBoxWindow>(Assert.Single(owner.OwnedWindows));
                     Assert.Equal("Select Shape", warning.Title);
                     Assert.False(completion.IsCompleted);
                     Assert.IsType<DialogMessage>(warning.Content).FindControl<Button>("btnYes")!
@@ -4468,7 +4468,7 @@ namespace SteelsFab.Tests
                     Task parentCompletion = parent.ShowDialog(owner);
                     TextBox length = parent.GetVisualDescendants().OfType<TextBox>().First();
                     length.Text = "2000";
-                    FrmMessageBoxExtended confirmation = new(new string('a', 1400), "Confirm",
+                    MessageBoxWindow confirmation = new(new string('a', 1400), "Confirm",
                         buttons, CommonEnums.MessageBoxIcon.Warning, noIsCancel: noIsCancel);
                     Task confirmationCompletion = confirmation.ShowDialog(parent);
                     if (dismissWithEscape)

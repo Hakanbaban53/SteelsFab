@@ -19,7 +19,7 @@ namespace SteelsFab.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
-                _ = new FrmMessageBoxExtended("text", "title", CommonEnums.MessageBoxButtons.Ok, icon);
+                _ = new MessageBoxWindow("text", "title", CommonEnums.MessageBoxButtons.Ok, icon);
                 return true;
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }

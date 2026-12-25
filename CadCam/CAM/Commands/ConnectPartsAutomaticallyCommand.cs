@@ -615,13 +615,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CollisionStatus collision = edge switch
                 {
                     { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter fixedLine } =>
-                        ShapeIntersectionHelperExtended.LineLineIntersection(fixedLine, line, CommonConstants.LineIntersectionTestTolerance),
+                        ShapeIntersectionHelper.LineLineIntersection(fixedLine, line, CommonConstants.LineIntersectionTestTolerance),
                     { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve } =>
-                        ShapeIntersectionHelperExtended.LineCurveIntersection(line, curve, CommonConstants.IntersectionTestTolerance),
+                        ShapeIntersectionHelper.LineCurveIntersection(line, curve, CommonConstants.IntersectionTestTolerance),
                     { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle } =>
-                        ShapeIntersectionHelperExtended.LineCircleIntersection(line, circle, CommonConstants.IntersectionTestTolerance),
+                        ShapeIntersectionHelper.LineCircleIntersection(line, circle, CommonConstants.IntersectionTestTolerance),
                     { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc } =>
-                        ShapeIntersectionHelperExtended.LineCurveIntersection(line, arc.GetCurveParameter(), CommonConstants.IntersectionTestTolerance),
+                        ShapeIntersectionHelper.LineCurveIntersection(line, arc.GetCurveParameter(), CommonConstants.IntersectionTestTolerance),
                     PolyLineTool polyline => IntersectSegments(polyline.PolyLineParam.PolylinePoints, line),
                     _ => IntersectSegments(edge.GetPolylinePoints(isAllPoints: true), line)
                 };
@@ -638,7 +638,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             for (int index = 1; index < points.Count; index++)
             {
                 LineParameter segment = new(points[index - 1], points[index]);
-                CollisionStatus collision = ShapeIntersectionHelperExtended.LineLineIntersection(segment, line, CommonConstants.LineIntersectionTestTolerance);
+                CollisionStatus collision = ShapeIntersectionHelper.LineLineIntersection(segment, line, CommonConstants.LineIntersectionTestTolerance);
                 if (collision.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                 {
                     return collision;

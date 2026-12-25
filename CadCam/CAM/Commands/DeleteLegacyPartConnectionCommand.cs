@@ -12,9 +12,9 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class DeletePartConnectionCommandOld : BaseCommand
+    internal class DeleteLegacyPartConnectionCommand : BaseCommand
     {
-        public DeletePartConnectionCommandOld()
+        public DeleteLegacyPartConnectionCommand()
         {
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }

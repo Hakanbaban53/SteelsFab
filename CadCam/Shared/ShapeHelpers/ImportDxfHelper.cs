@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             List<IDrawObject> list = reportInvalidFormat
                 ? StaticCanvas.OpenFile(string_0)
-                : new DXFImportExportExtended().Open(string_0, reportInvalidFormat: false);
+                : new DxfImportExport().Open(string_0, reportInvalidFormat: false);
             list = [.. list.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
             CAMShapeTool cAMShapeTool = new(list_0 = CorrectContourCommand.CorrectShapesForCam(list), bool_0)

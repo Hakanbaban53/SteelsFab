@@ -135,7 +135,7 @@ namespace SteelsFab.CadCam.CAM.Remnants
                 LightLineParameter lightLineParameter = movingLines[i];
                 double ix = 0.0;
                 double iy = 0.0;
-                if (ShapeIntersectionHelperExtended.LineSegmentsIntersectExtended(fixLine, lightLineParameter, ref ix, ref iy) == ShapeIntersectionHelperExtended.IntersectionResult.Intersection)
+                if (ShapeIntersectionHelper.LineSegmentsIntersectExtended(fixLine, lightLineParameter, ref ix, ref iy) == ShapeIntersectionHelper.IntersectionResult.Intersection)
                 {
                     list.Add(new KeyValuePair<int, UnitPoint>(movingLines.IndexOf(lightLineParameter), new UnitPoint(ix, iy)));
                 }

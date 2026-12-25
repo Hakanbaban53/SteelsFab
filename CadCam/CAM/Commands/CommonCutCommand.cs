@@ -1419,7 +1419,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             camshapeTool_1.UpdateMeasurementsAndLocation();
             Configuration configuration = Configuration.GetConfiguration();
             camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            CAMShapeTool cAMShapeTool = (camshapeTool_1.CAMShapeParam.CommonCutObjects == null || camshapeTool_1.CAMShapeParam.CommonCutObjects.Count <= 0) ? ShapeHelperExtended.OffsetCamShapeSharpCorner(camshapeTool_1, configuration.CuttingOffset / 2.0, bool0: false, out bool flag) : camshapeTool_1;
+            CAMShapeTool cAMShapeTool = (camshapeTool_1.CAMShapeParam.CommonCutObjects == null || camshapeTool_1.CAMShapeParam.CommonCutObjects.Count <= 0) ? ShapeOffsetHelper.OffsetCamShapeSharpCorner(camshapeTool_1, configuration.CuttingOffset / 2.0, bool0: false, out bool flag) : camshapeTool_1;
             if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
                 cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCCW);
@@ -1660,8 +1660,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IShapeParameter> lineCurvesLight2 = closeShapeTool_1.LineCurvesLight;
             RectangleF rectangleF3 = RectangleF.Intersect(rectangleF, rectangleF2);
             rectangleF3.Inflate(1.0, 1.0);
-            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
-            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
+            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
+            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
             foreach (IShapeParameter item in list)
             {
                 if (item is LightLineParameter lightLineParameter_)
@@ -1755,8 +1755,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IShapeParameter> lineCurvesLight2 = closeShapeTool_1.LineCurvesLight;
             RectangleF rectangleF3 = RectangleF.Intersect(rectangleF, rectangleF2);
             rectangleF3.Inflate(1.0, 1.0);
-            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
-            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
+            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
+            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
             foreach (IShapeParameter item in list)
             {
                 if (item is LightLineParameter lightLineParameter_)
@@ -1828,7 +1828,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint iP2 = UnitPoint.Empty;
             UnitPoint ciP = UnitPoint.Empty;
             UnitPoint ciP2 = UnitPoint.Empty;
-            int num = ShapeIntersectionHelperExtended.CurveCurveIntersectionExtended(lightCurveParameter0, lightCurveParameter1, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
+            int num = ShapeIntersectionHelper.CurveCurveIntersectionExtended(lightCurveParameter0, lightCurveParameter1, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
             switch (num)
             {
                 case -1:
@@ -1927,7 +1927,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint ciP;
             UnitPoint ciP2;
             UnitPoint iP = iP2 = ciP = ciP2 = UnitPoint.Empty;
-            int num = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(lightCurveParameter0, lightLineParameter0, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
+            int num = ShapeIntersectionHelper.CurveLineIntersectionExtended(lightCurveParameter0, lightLineParameter0, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
             if (num == 0)
             {
                 return collisionStatus;

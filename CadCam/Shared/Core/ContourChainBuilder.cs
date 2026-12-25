@@ -922,10 +922,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 IShapeParameter candidate = lightWeightDrawingObjectParameters[index];
                 bool hasIntersection = (targetLightWeightParameter, candidate) switch
                 {
-                    (LightLineParameter first, LightLineParameter second) => !ShapeIntersectionHelperExtended.IsValidLineLineIntersectionExtended(first, second, tolerance),
-                    (LightLineParameter line, LightCurveParameter curve) => !ShapeIntersectionHelperExtended.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
-                    (LightCurveParameter curve, LightLineParameter line) => !ShapeIntersectionHelperExtended.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
-                    (LightCurveParameter first, LightCurveParameter second) => !ShapeIntersectionHelperExtended.IsValidCurveCurveIntersectionExtended(first, second, tolerance),
+                    (LightLineParameter first, LightLineParameter second) => !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended(first, second, tolerance),
+                    (LightLineParameter line, LightCurveParameter curve) => !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
+                    (LightCurveParameter curve, LightLineParameter line) => !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
+                    (LightCurveParameter first, LightCurveParameter second) => !ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended(first, second, tolerance),
                     _ => false
                 };
                 if (hasIntersection)

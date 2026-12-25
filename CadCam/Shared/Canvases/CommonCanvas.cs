@@ -2076,7 +2076,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 FileName = selectedFile;
                 string_4 = selectedFile;
-                splineNotice = DXFImportExportExtended.GetSplineSaveNotice(FileName, list_0 ?? DataModel.DrawingObjects);
+                splineNotice = DxfImportExport.GetSplineSaveNotice(FileName, list_0 ?? DataModel.DrawingObjects);
                 return true;
             }
             catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
@@ -2235,7 +2235,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     progress.IsIndeterminate = true;
                     progress.IsBusy = true;
                 }
-                DXFImportExportExtended importer = new(ConfigurationSettings.MeasurementUnit)
+                DxfImportExport importer = new(ConfigurationSettings.MeasurementUnit)
                 {
                     CancellationToken_0 = cancellation.Token
                 };
@@ -2310,7 +2310,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
             try
             {
                 bool cancelled = false;
-                DXFImportExportExtended importer = new(ConfigurationSettings.MeasurementUnit);
+                DxfImportExport importer = new(ConfigurationSettings.MeasurementUnit);
                 List<IDrawObject> geometry = importer.Open(path, reportInvalidFormat: true, resolveMissingUnits == null ? null : ChooseUnits);
                 if (cancelled)
                 {

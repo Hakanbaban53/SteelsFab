@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal static class ShapeIntersectionHelperExtended
+    internal static class ShapeIntersectionHelper
     {
         public enum IntersectionResult
         {

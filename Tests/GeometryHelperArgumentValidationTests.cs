@@ -24,8 +24,8 @@ namespace SteelsFab.Tests
         [Fact]
         public void OffsetCamShapeRejectsNullOnlyWhenAnOffsetIsRequested()
         {
-            Assert.Null(ShapeHelperExtended.OffsetCamShape(0, null!));
-            _ = Assert.Throws<ArgumentNullException>(() => ShapeHelperExtended.OffsetCamShape(1, null!));
+            Assert.Null(ShapeOffsetHelper.OffsetCamShape(0, null!));
+            _ = Assert.Throws<ArgumentNullException>(() => ShapeOffsetHelper.OffsetCamShape(1, null!));
         }
 
         /// <summary>Rejects a missing close shape before evaluating its offset.</summary>
@@ -33,7 +33,7 @@ namespace SteelsFab.Tests
         public void CloseShapeOffsetTestRejectsNullCloseShape()
         {
             _ = Assert.Throws<ArgumentNullException>(() =>
-                ShapeHelperExtended.CloseShapeOffsetTestAlgo(1, false, null!, false));
+                ShapeOffsetHelper.CloseShapeOffsetTestAlgo(1, false, null!, false));
         }
 
         /// <summary>Rejects missing configuration before calculating a V-groove kerf.</summary>
@@ -75,7 +75,7 @@ namespace SteelsFab.Tests
             List<IDrawObject> shapes = null!;
             List<IDrawObject> coreShapes = null!;
 
-            _ = Assert.Throws<ArgumentNullException>(() => ShapeHelperExtended.ArrangeShapesInStartEndFormat(ref shapes));
+            _ = Assert.Throws<ArgumentNullException>(() => ShapeOffsetHelper.ArrangeShapesInStartEndFormat(ref shapes));
             _ = Assert.Throws<ArgumentNullException>(() => ShapeHelper.ArrangeShapesInStartEndFormat(ref coreShapes));
         }
 

@@ -145,7 +145,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     else
                     {
-                        wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                        wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
                     }
                     cAMShapeTool_.InvalidateOverlayGeometry();
                 }
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         else
                         {
-                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects, leadPointBasedOnLeadDrawingObjects.LeadPoint));
+                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(cAMShapeTool_.UniqueID, cAMShapeTool_.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects, leadPointBasedOnLeadDrawingObjects.LeadPoint));
                         }
                         cAMShapeTool_.InvalidateOverlayGeometry();
                     }

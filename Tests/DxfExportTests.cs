@@ -33,7 +33,7 @@ namespace SteelsFab.Tests
                 LineTool line = LineTool.GetLine(new LineParameter(origin, end));
                 GuideTool guide = GuideTool.GetGuide(new GuideParameter());
                 InsertTool insert = InsertTool.GetInsert(new InsertParameter(0, 0, [line, guide], moveObjects: false));
-                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.INCH);
+                DxfImportExport exporter = new(CommonEnums.EMeasurementUnit.INCH);
                 string output = Path.Combine(temporary.FullName, "nested", "drawing.dxf");
 
                 Assert.True(exporter.Save([insert, guide], output));
@@ -92,7 +92,7 @@ namespace SteelsFab.Tests
         {
             DXFLibrary.Line source = new(0, 0, 30, 0, 7, comment);
 
-            LineTool line = Assert.IsType<LineTool>(DXFImportExportExtended.DrawLineDXF(source));
+            LineTool line = Assert.IsType<LineTool>(DxfImportExport.DrawLineDXF(source));
 
             Assert.Equal(expectedGroup, line.MarkingGroupId ?? string.Empty);
             Assert.Equal(new UnitPoint(30, 0), line.LineParam.EndPoint);
@@ -110,7 +110,7 @@ namespace SteelsFab.Tests
             LineTool reversedHead = LineTool.GetLine(new LineParameter(origin, leftEnd));
             GuideTool empty = GuideTool.GetGuide(new GuideParameter());
 
-            CloseShapeTool chain = Assert.Single(DXFImportExportExtended.GetConnectedShapes([empty, first, reversedTail, reversedHead], 0.01));
+            CloseShapeTool chain = Assert.Single(DxfImportExport.GetConnectedShapes([empty, first, reversedTail, reversedHead], 0.01));
             List<IDrawObject> edges = chain.CloseShapeParam.DrawingObjects;
 
             Assert.Equal([reversedHead.Id, first.Id, reversedTail.Id], edges.Select(edge => edge.Id));
@@ -142,7 +142,7 @@ namespace SteelsFab.Tests
                     leadOut
                 ];
                 string path = Path.Combine(directory.FullName, "part.dxf");
-                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM)
+                DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM)
                 {
                     CancellationToken_0 = TestContext.Current.CancellationToken
                 };
@@ -183,7 +183,7 @@ namespace SteelsFab.Tests
                 Assert.Equal(y, mark.PointParam.Point.YWhole, 9);
 
                 string savedR12 = Path.Combine(temporary.FullName, "saved-r12.dxf");
-                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport exporter = new(CommonEnums.EMeasurementUnit.MM);
                 Assert.True(exporter.Save([mark], savedR12));
                 mark.AssignProductionRole(ProductionRole.Marking);
                 string savedModern = Path.Combine(temporary.FullName, "saved-modern.dxf");
@@ -260,7 +260,7 @@ namespace SteelsFab.Tests
                 }
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertPart(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertPart(StaticCanvas.OpenFile(saved, token));
             }
             finally
@@ -348,7 +348,7 @@ namespace SteelsFab.Tests
             try
             {
                 CancellationToken token = TestContext.Current.CancellationToken;
-                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport exporter = new(CommonEnums.EMeasurementUnit.MM);
                 string legacy = Path.Combine(temporary.FullName, "legacy.dxf");
                 string modern = Path.Combine(temporary.FullName, "modern.dxf");
                 Assert.True(exporter.Save([shape], legacy));
@@ -395,7 +395,7 @@ namespace SteelsFab.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertArc(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertArc(StaticCanvas.OpenFile(saved, token));
             }
             finally
@@ -432,7 +432,7 @@ namespace SteelsFab.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertDrawing(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertDrawing(StaticCanvas.OpenFile(saved, token));
                 using FileStream file = File.OpenRead(saved);
                 Polyline2D independent = Assert.IsType<Polyline2D>(Assert.Single(CadDrawing.Read(file, token).Entities));
@@ -501,7 +501,7 @@ namespace SteelsFab.Tests
                 UnitPoint expectedStart = Expected(normal > 0 ? start : end);
                 UnitPoint expectedEnd = Expected(normal > 0 ? end : start);
                 AssertDesktop(drawing, expectedStart, expectedEnd, x, y);
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertDesktop(StaticCanvas.OpenFile(saved, token), expectedStart, expectedEnd, x, y);
 
                 using FileStream stream = File.OpenRead(saved);
@@ -571,7 +571,7 @@ namespace SteelsFab.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(input, token);
                 AssertBlock(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, output));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, output));
                 AssertBlock(StaticCanvas.OpenFile(output, token));
             }
             finally
@@ -663,7 +663,7 @@ namespace SteelsFab.Tests
                     return (IDrawObject)shape;
                 })];
                 string path = Path.Combine(directory.FullName, "roles.dxf");
-                Assert.True(new DXFImportExportExtended().Save(shapes, path));
+                Assert.True(new DxfImportExport().Save(shapes, path));
 
                 string changed = Path.Combine(directory.FullName, "recolored.dxf");
                 DxfDocument document = DxfDocument.Load(path);
@@ -719,7 +719,7 @@ namespace SteelsFab.Tests
                 File.WriteAllText(file, "0\nSECTION\n2\nENTITIES\n0\nHATCH\n8\n0\n70\n1\n230\n-1\n" +
                     "91\n1\n92\n3\n72\n1\n73\n1\n93\n3\n10\n1\n20\n1\n42\n1\n10\n5\n20\n1\n" +
                     "10\n3\n20\n3\n97\n0\n75\n0\n0\nENDSEC\n0\nEOF\n");
-                DXFImportExportExtended importer = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport importer = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> drawing = importer.Open(file);
                 Assert.True(importer.Save(drawing, output));
                 Hatch hatch = Assert.Single(DxfDocument.Load(output).Entities.All.OfType<Hatch>());
@@ -798,7 +798,7 @@ namespace SteelsFab.Tests
                     Assert.Equal(0.25, Assert.Single(independent.Entities.OfType<Circle>()).Radius);
                 }
 
-                DXFImportExportExtended reader = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
+                DxfImportExport reader = new(CommonEnums.EMeasurementUnit.MM) { CancellationToken_0 = token };
                 List<IDrawObject> drawing = reader.Open(source, reportInvalidFormat: false);
                 AssertGeometry(drawing, 1e-9);
                 Assert.True(reader.Save(drawing, saved));
@@ -842,7 +842,7 @@ namespace SteelsFab.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 AssertRoundGeometry(drawing);
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, saved));
                 AssertRoundGeometry(StaticCanvas.OpenFile(saved, token));
             }
             finally
@@ -1009,7 +1009,7 @@ namespace SteelsFab.Tests
                 document.AddEntity(new Circle(new Vector2(4, 5), 0.5));
                 Assert.True(document.Save(source));
 
-                DXFImportExportExtended reader = new(CommonEnums.EMeasurementUnit.MM)
+                DxfImportExport reader = new(CommonEnums.EMeasurementUnit.MM)
                 {
                     CancellationToken_0 = TestContext.Current.CancellationToken
                 };
@@ -1032,7 +1032,7 @@ namespace SteelsFab.Tests
                     Assert.Empty(reader.Open(source, reportInvalidFormat: false, (_, _) => null));
                     return;
                 }
-                DXFImportExportExtended inchReader = new(CommonEnums.EMeasurementUnit.INCH)
+                DxfImportExport inchReader = new(CommonEnums.EMeasurementUnit.INCH)
                 {
                     CancellationToken_0 = TestContext.Current.CancellationToken
                 };
@@ -1090,7 +1090,7 @@ namespace SteelsFab.Tests
             try
             {
                 string saved = Path.Combine(directory.FullName, "saved.DXF");
-                Assert.True(new DXFImportExportExtended().Save([.. original.Select(shape => shape.Clone())], saved));
+                Assert.True(new DxfImportExport().Save([.. original.Select(shape => shape.Clone())], saved));
                 Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
                 AssertNetDxfQuarterCircle(saved);
                 AssertQuarterCircle(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
@@ -1138,7 +1138,7 @@ namespace SteelsFab.Tests
             Assert.Equal(0.7071067812f, entity.Weights[1], precision: 6);
             Assert.Equal(1f, entity.Weights[2], precision: 6);
 
-            SplineTool splineTool = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(entity));
+            SplineTool splineTool = Assert.IsType<SplineTool>(DxfImportExport.DrawSPLineDXF(entity));
             DXFLibrary.SpLine writtenEntity = Assert.IsType<DXFLibrary.SpLine>(splineTool.GetDXFEntity());
             Assert.Equal(entity.Weights, writtenEntity.Weights);
             Assert.Equal(entity.KnotPoints, writtenEntity.KnotPoints);
@@ -1179,16 +1179,16 @@ namespace SteelsFab.Tests
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, TestContext.Current.CancellationToken);
                 AssertMirroredQuarterCircle(drawing);
 
-                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport exporter = new(CommonEnums.EMeasurementUnit.MM);
                 string legacy = Path.Combine(directory.FullName, "legacy.DXF");
                 File.WriteAllText(legacy, "previous drawing");
-                Assert.False(DXFImportExportExtended.SaveInOldFormat(drawing, legacy));
-                Assert.False(DXFImportExportExtended.SaveOld(drawing, legacy));
+                Assert.False(DxfImportExport.SaveInOldFormat(drawing, legacy));
+                Assert.False(DxfImportExport.SaveOld(drawing, legacy));
                 Assert.Equal("previous drawing", File.ReadAllText(legacy));
 
                 string saved = Path.Combine(directory.FullName, "saved.DXF");
                 Assert.True(exporter.Save(drawing, saved));
-                Assert.NotNull(DXFImportExportExtended.GetSplineSaveNotice(saved, drawing));
+                Assert.NotNull(DxfImportExport.GetSplineSaveNotice(saved, drawing));
                 Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
                 AssertMirroredQuarterCircle(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
                 using FileStream stream = File.OpenRead(saved);
@@ -1227,7 +1227,7 @@ namespace SteelsFab.Tests
             using MemoryStream input = new(Encoding.ASCII.GetBytes(CreateSplineDxf("10\n100\n20\n0\n30\n0\n10\n100\n20\n100\n30\n0\n10\n0\n20\n100\n30\n0")));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
             DXFLibrary.SpLine entity = Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>());
-            SplineTool splineTool = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(entity));
+            SplineTool splineTool = Assert.IsType<SplineTool>(DxfImportExport.DrawSPLineDXF(entity));
 
             UnitPoint closestPoint = splineTool.SplineParam.SplinePoints
                 .OrderBy(point => Math.Abs(point.X - 75) + Math.Abs(point.Y - 75))
@@ -1261,7 +1261,7 @@ namespace SteelsFab.Tests
                 CancellationToken token = TestContext.Current.CancellationToken;
                 string input = Path.Combine(temporary.FullName, "unclamped.dxf");
                 File.WriteAllText(input, source);
-                DXFImportExportExtended exporter = new(CommonEnums.EMeasurementUnit.MM);
+                DxfImportExport exporter = new(CommonEnums.EMeasurementUnit.MM);
                 List<IDrawObject> original = StaticCanvas.OpenFile(input, token);
                 CheckEndpoints(original);
                 string output = Path.Combine(temporary.FullName, "saved.dxf");
@@ -1323,7 +1323,7 @@ namespace SteelsFab.Tests
                 string path = Path.Combine(temporary.FullName, "large-spline.dxf");
                 File.WriteAllText(path, SplineDxf([0, 0, 0, 1, 1, 1],
                     [(radiusMillimeters, 0), (radiusMillimeters, radiusMillimeters), (0, radiusMillimeters)], [1, Math.Sqrt(0.5), 1], flags: 4));
-                DXFImportExportExtended importer = new(units) { CancellationToken_0 = TestContext.Current.CancellationToken };
+                DxfImportExport importer = new(units) { CancellationToken_0 = TestContext.Current.CancellationToken };
                 List<IDrawObject> drawing = importer.Open(path, reportInvalidFormat: false);
                 SplineTool source = Assert.IsType<SplineTool>(Assert.Single(drawing));
 
@@ -1355,7 +1355,7 @@ namespace SteelsFab.Tests
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(SplineDxf(
                 [0, 0, 0, 0, 1e-6, 1e-6, 1e-6, 1, 1, 1, 1], controls, weights, flags: 4, degree: 3)));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
+            IDrawObject source = DxfImportExport.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
             source.AssignProductionRole(ProductionRole.Marking);
             JoinTool join = JoinTool.GetJoinTool(new JointToolParameter(source));
 
@@ -1395,7 +1395,7 @@ namespace SteelsFab.Tests
             double[] weights = [scale, Math.Sqrt(0.5) * scale, scale];
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(SplineDxf(knots, controls, weights, flags: 4)));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
+            IDrawObject source = DxfImportExport.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
 
             List<IDrawObject> converted = ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.EMeasurementUnit.MM);
 
@@ -1410,7 +1410,7 @@ namespace SteelsFab.Tests
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(SplineDxf(
                 [0, 0, 0, 1, 1, 1], [(radius, 0), (radius, radius), (0, radius)], [1, Math.Sqrt(0.5), 1], flags: 4)));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
+            IDrawObject source = DxfImportExport.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
 
             _ = Assert.Throws<InvalidDataException>(() => ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.EMeasurementUnit.MM));
             _ = Assert.IsType<SplineTool>(source);
@@ -1423,7 +1423,7 @@ namespace SteelsFab.Tests
             using MemoryStream input = new(Encoding.ASCII.GetBytes(SplineDxf([0, 0, 0, 1e-6, 1e-6, 1, 1, 1],
                 [(5, 20), (5, 50), (15, 40), (25, 30), (40, 35)], [])));
             DXFLibrary.Document doc = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-            SplineTool shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.Entities.GetChildren().OfType<DXFLibrary.SpLine>())));
+            SplineTool shape = Assert.IsType<SplineTool>(DxfImportExport.DrawSPLineDXF(Assert.Single(doc.Entities.GetChildren().OfType<DXFLibrary.SpLine>())));
             UnitPoint[] points = shape.GetPolylinePoints(isAllPoints: true);
             Assert.Contains(points, point => point.XWhole == 15 && point.YWhole == 40);
             Assert.Contains(points, point => point.XWhole is > 7 and < 10 && point.YWhole > 36);
@@ -1443,7 +1443,7 @@ namespace SteelsFab.Tests
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, token);
                 Check(drawing);
                 string target = Path.Combine(temporary.FullName, "saved.dxf");
-                Assert.True(new DXFImportExportExtended(CommonEnums.EMeasurementUnit.MM).Save(drawing, target));
+                Assert.True(new DxfImportExport(CommonEnums.EMeasurementUnit.MM).Save(drawing, target));
                 Check(StaticCanvas.OpenFile(target, token));
                 using FileStream stream = File.OpenRead(target);
                 Spline saved = Assert.Single(CadDrawing.Read(stream, token).Entities.OfType<Spline>());
@@ -1482,7 +1482,7 @@ namespace SteelsFab.Tests
             source = source.Insert(firstKnot, normal);
             using MemoryStream input = new(Encoding.ASCII.GetBytes(source));
             DXFLibrary.Document doc = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-            SplineTool shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.Entities.GetChildren().OfType<DXFLibrary.SpLine>())));
+            SplineTool shape = Assert.IsType<SplineTool>(DxfImportExport.DrawSPLineDXF(Assert.Single(doc.Entities.GetChildren().OfType<DXFLibrary.SpLine>())));
             UnitPoint[] points = shape.GetPolylinePoints(isAllPoints: true);
             Assert.Equal((35.0, 25.0), (points[0].XWhole, points[0].YWhole));
             Assert.Equal(points[0], points[^1]);
@@ -1521,7 +1521,7 @@ namespace SteelsFab.Tests
             blocks.AddBlock(block);
 
             DXFLibrary.Insert insert = new("ROTATED", 0, 0, 0, 0, 0, 1, 1, 1, -90);
-            InsertTool insertTool = Assert.IsType<InsertTool>(DXFImportExportExtended.DrawInsertDXF(insert, blocks, bool0: false));
+            InsertTool insertTool = Assert.IsType<InsertTool>(DxfImportExport.DrawInsertDXF(insert, blocks, bool0: false));
             LineTool line = Assert.IsType<LineTool>(Assert.Single(insertTool.InsertParam.InsertObjects));
 
             Assert.Equal(0, line.LineParam.StartPoint.XWhole, 8);
@@ -1605,7 +1605,7 @@ namespace SteelsFab.Tests
                 AssertEllipse(drawing);
 
                 string saved = Path.Combine(directory.FullName, "saved.DXF");
-                Assert.True(new DXFImportExportExtended().Save(drawing, saved));
+                Assert.True(new DxfImportExport().Save(drawing, saved));
                 AssertEllipse(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
             }
             finally

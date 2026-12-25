@@ -87,7 +87,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 .AddSubType(205, runtimeTypeModel.Add<UndoRedoRemnantRemove>().Type);
             _ = runtimeTypeModel.Add<IUndoRedoBase>().AddSubType(201, metaType15.Type)
                 .AddSubType(203, runtimeTypeModel.Add<UndoRedoBevelOffset>().Type)
-                .AddSubType(204, runtimeTypeModel.Add<UndoRedoBevelOffsetExtended>().Type)
+                .AddSubType(204, runtimeTypeModel.Add<UndoRedoBevelContourOffset>().Type)
                 .AddSubType(207, runtimeTypeModel.Add<UndoRedoCommonCut>().Type)
                 .AddSubType(208, runtimeTypeModel.Add<UndoRedoCutEdgeNotCutEdge>().Type)
                 .AddSubType(209, runtimeTypeModel.Add<UndoRedoMicroJoint>().Type)

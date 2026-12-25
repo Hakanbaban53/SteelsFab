@@ -48,10 +48,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (movingCircle != null)
                 {
                     movingCircle = OffsetCircle(movingCircle, closeShapeTool1.DistanceOffset);
-                    CollisionStatus collision = ShapeIntersectionHelperExtended.CircleCircleIntersection(fixedCircle, movingCircle, clearance);
+                    CollisionStatus collision = ShapeIntersectionHelper.CircleCircleIntersection(fixedCircle, movingCircle, clearance);
                     if (collision.Intersection == CollisionStatus.IntersectionStatus.IsInside)
                     {
-                        collision.CollisionRemovalDistanceY = ShapeIntersectionHelperExtended.CircleCircleInsideRemovalVerticalDistance(fixedCircle, movingCircle, clearance);
+                        collision.CollisionRemovalDistanceY = ShapeIntersectionHelper.CircleCircleInsideRemovalVerticalDistance(fixedCircle, movingCircle, clearance);
                     }
                     return ToClearanceResult(collision);
                 }
@@ -75,18 +75,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (fixedCircle != null)
                 {
-                    double distance = ShapeIntersectionHelperExtended.CircleInsideRemovalVerticalDistanceExtended(fixedCircle, closeShapeTool1.LineCurvesLight);
+                    double distance = ShapeIntersectionHelper.CircleInsideRemovalVerticalDistanceExtended(fixedCircle, closeShapeTool1.LineCurvesLight);
                     return new ShapeIntersectionResult(CommonEnums.EIntersectionResult.IsInSide, distance);
                 }
                 if (movingCircle != null)
                 {
-                    double distance = ShapeIntersectionHelperExtended.LineCurveInsideRemovalVerticalDistanceExtended(closeShapeTool0.LineCurvesLight, movingCircle);
+                    double distance = ShapeIntersectionHelper.LineCurveInsideRemovalVerticalDistanceExtended(closeShapeTool0.LineCurvesLight, movingCircle);
                     return new ShapeIntersectionResult(CommonEnums.EIntersectionResult.IsInSide, distance);
                 }
             }
             else if (HasBoundaryPointInside(closeShapeTool0, movingBoundary) || HasBoundaryPointInside(closeShapeTool1, fixedBoundary))
             {
-                double distance = ShapeIntersectionHelperExtended.LineCurveLineCurveInsideRemovalVerticalDistanceExtended(
+                double distance = ShapeIntersectionHelper.LineCurveLineCurveInsideRemovalVerticalDistanceExtended(
                     closeShapeTool0.LineCurvesLight, closeShapeTool1.LineCurvesLight, fixedBounds.Bottom, clearance);
                 return new ShapeIntersectionResult(CommonEnums.EIntersectionResult.IsInSide, distance);
             }
@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (fixedCircle != null && movingCircle != null)
             {
-                return ToClearanceResult(ShapeIntersectionHelperExtended.CircleCircleInsideIntersection(fixedCircle, movingCircle, clearance));
+                return ToClearanceResult(ShapeIntersectionHelper.CircleCircleInsideIntersection(fixedCircle, movingCircle, clearance));
             }
 
             RectangleF overlap = GetInflatedOverlap(fixedBounds, movingBounds);
@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             return circle != null
                 ? [circle]
-                : ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref overlap, contour.LineCurvesLight);
+                : ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref overlap, contour.LineCurvesLight);
         }
 
         private static bool HasPolylinePointInside(CloseShapeTool boundary, CloseShapeTool tested, CircleParameter? boundaryCircle)
@@ -222,14 +222,14 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             return (fixedShape, movingShape) switch
             {
-                (LightLineParameter line, LightLineParameter otherLine) => ShapeIntersectionHelperExtended.LineLineIntersectionOnly(line, otherLine),
-                (LightLineParameter line, LightCurveParameter curve) => ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(line, curve),
-                (LightCurveParameter curve, LightLineParameter line) => ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(curve, line),
-                (LightCurveParameter curve, LightCurveParameter otherCurve) => ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(curve, otherCurve),
-                (CircleParameter circle, LightLineParameter line) => ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circle, line),
-                (CircleParameter circle, LightCurveParameter curve) => ShapeIntersectionHelperExtended.CircleCurveIntersectionOnly(circle, curve),
-                (LightLineParameter line, CircleParameter circle) => ShapeIntersectionHelperExtended.LineCircleIntersectionOnly(line, circle),
-                (LightCurveParameter curve, CircleParameter circle) => ShapeIntersectionHelperExtended.CurveCircleIntersectionOnly(curve, circle),
+                (LightLineParameter line, LightLineParameter otherLine) => ShapeIntersectionHelper.LineLineIntersectionOnly(line, otherLine),
+                (LightLineParameter line, LightCurveParameter curve) => ShapeIntersectionHelper.LineCurveIntersectionOnly(line, curve),
+                (LightCurveParameter curve, LightLineParameter line) => ShapeIntersectionHelper.CurveLineIntersectionOnly(curve, line),
+                (LightCurveParameter curve, LightCurveParameter otherCurve) => ShapeIntersectionHelper.CurveCurveIntersectionOnly(curve, otherCurve),
+                (CircleParameter circle, LightLineParameter line) => ShapeIntersectionHelper.CircleLineIntersectionOnly(circle, line),
+                (CircleParameter circle, LightCurveParameter curve) => ShapeIntersectionHelper.CircleCurveIntersectionOnly(circle, curve),
+                (LightLineParameter line, CircleParameter circle) => ShapeIntersectionHelper.LineCircleIntersectionOnly(line, circle),
+                (LightCurveParameter curve, CircleParameter circle) => ShapeIntersectionHelper.CurveCircleIntersectionOnly(curve, circle),
                 _ => null
             };
         }
@@ -238,20 +238,20 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             return (fixedShape, movingShape) switch
             {
-                (LightLineParameter line, LightLineParameter otherLine) => ShapeIntersectionHelperExtended.LineLineIntersectionExtended(line, otherLine, clearance),
-                (LightLineParameter line, LightCurveParameter curve) => ShapeIntersectionHelperExtended.LineCurveIntersectionExtended(line, curve, clearance),
-                (LightCurveParameter curve, LightLineParameter line) => ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, line, clearance),
+                (LightLineParameter line, LightLineParameter otherLine) => ShapeIntersectionHelper.LineLineIntersectionExtended(line, otherLine, clearance),
+                (LightLineParameter line, LightCurveParameter curve) => ShapeIntersectionHelper.LineCurveIntersectionExtended(line, curve, clearance),
+                (LightCurveParameter curve, LightLineParameter line) => ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, line, clearance),
                 (LightCurveParameter curve, LightCurveParameter otherCurve) => inHole
-                    ? ShapeIntersectionHelperExtended.CurveCurveInsideIntersectionExtended(curve, otherCurve, clearance)
-                    : ShapeIntersectionHelperExtended.CurveCurveIntersectionExtended(curve, otherCurve, clearance),
-                (CircleParameter circle, LightLineParameter line) => ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circle, line, clearance),
+                    ? ShapeIntersectionHelper.CurveCurveInsideIntersectionExtended(curve, otherCurve, clearance)
+                    : ShapeIntersectionHelper.CurveCurveIntersectionExtended(curve, otherCurve, clearance),
+                (CircleParameter circle, LightLineParameter line) => ShapeIntersectionHelper.CircleLineIntersectionExtended(circle, line, clearance),
                 (CircleParameter circle, LightCurveParameter curve) => inHole
-                    ? ShapeIntersectionHelperExtended.CircleCurveInsideIntersectionExtended(circle, curve, clearance)
-                    : ShapeIntersectionHelperExtended.CircleCurveIntersectionExtended(circle, curve, clearance),
-                (LightLineParameter line, CircleParameter circle) => ShapeIntersectionHelperExtended.LineCircleIntersectionExtended(line, circle, clearance),
+                    ? ShapeIntersectionHelper.CircleCurveInsideIntersectionExtended(circle, curve, clearance)
+                    : ShapeIntersectionHelper.CircleCurveIntersectionExtended(circle, curve, clearance),
+                (LightLineParameter line, CircleParameter circle) => ShapeIntersectionHelper.LineCircleIntersectionExtended(line, circle, clearance),
                 (LightCurveParameter curve, CircleParameter circle) => inHole
-                    ? ShapeIntersectionHelperExtended.CurveCircleInsideIntersectionExtended(curve, circle, clearance)
-                    : ShapeIntersectionHelperExtended.CurveCircleIntersectionExtended(curve, circle, clearance),
+                    ? ShapeIntersectionHelper.CurveCircleInsideIntersectionExtended(curve, circle, clearance)
+                    : ShapeIntersectionHelper.CurveCircleIntersectionExtended(curve, circle, clearance),
                 _ => null
             };
         }

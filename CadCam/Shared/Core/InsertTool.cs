@@ -240,7 +240,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public override EntityObject GetNetDXFEntity()
         {
             IEnumerable<EntityObject> entities = InsertParam.InsertObjects
-                .Select(shape => DXFImportExportExtended.GetNetDxfEntityWithDisplay(shape, inBlock: true))
+                .Select(shape => DxfImportExport.GetNetDxfEntityWithDisplay(shape, inBlock: true))
                 .OfType<EntityObject>();
             netDxf.Blocks.Block block = new("U" + System.Threading.Interlocked.Increment(ref int_0), entities);
             return new netDxf.Entities.Insert(block, new Vector2(InsertParam.StartX, InsertParam.StartY))

@@ -873,7 +873,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 UnitPoint ciP = default;
                 UnitPoint ciP2 = default;
-                return CloseShapeParam.DrawingObjects[0].ShapeParam is CircleParameter circle && ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circle, lightLineParameter, tolerance, ref iP, ref iP2, ref ciP, ref ciP2) switch
+                return CloseShapeParam.DrawingObjects[0].ShapeParam is CircleParameter circle && ShapeIntersectionHelper.CircleLineIntersectionExtended(circle, lightLineParameter, tolerance, ref iP, ref iP2, ref ciP, ref ciP2) switch
                 {
                     0 => false,
                     1 => true,
@@ -885,7 +885,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (item is LightCurveParameter curve)
                 {
-                    int num = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, lightLineParameter, tolerance, ref iP, ref iP2);
+                    int num = ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, lightLineParameter, tolerance, ref iP, ref iP2);
                     if (num is not 0 and not 2 and 1)
                     {
                         list.Add(iP);
@@ -893,7 +893,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else if (item is LightLineParameter lightLineParameter2)
                 {
-                    switch (ShapeIntersectionHelperExtended.LineLineIntersectionExtended(lightLineParameter2, lightLineParameter, tolerance, ref iP))
+                    switch (ShapeIntersectionHelper.LineLineIntersectionExtended(lightLineParameter2, lightLineParameter, tolerance, ref iP))
                     {
                         case 1:
                             list.Add(iP);

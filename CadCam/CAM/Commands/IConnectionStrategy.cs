@@ -528,13 +528,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CollisionStatus.IntersectionStatus status = edge switch
                 {
                     { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter curve } =>
-                        ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, curve, CommonConstants.IntersectionTestTolerance).Intersection,
+                        ShapeIntersectionHelper.LineCurveIntersection(lineParameter, curve, CommonConstants.IntersectionTestTolerance).Intersection,
                     { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } =>
-                        ShapeIntersectionHelperExtended.LineLineIntersection(line, lineParameter, CommonConstants.LineIntersectionTestTolerance).Intersection,
+                        ShapeIntersectionHelper.LineLineIntersection(line, lineParameter, CommonConstants.LineIntersectionTestTolerance).Intersection,
                     { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circle } =>
-                        ShapeIntersectionHelperExtended.LineCircleIntersection(lineParameter, circle, CommonConstants.IntersectionTestTolerance).Intersection,
+                        ShapeIntersectionHelper.LineCircleIntersection(lineParameter, circle, CommonConstants.IntersectionTestTolerance).Intersection,
                     { ObjectType: CommonEnums.EShape.Arc, ShapeParam: ArcParameter arc } =>
-                        ShapeIntersectionHelperExtended.LineCurveIntersection(lineParameter, arc.GetCurveParameter(), CommonConstants.IntersectionTestTolerance).Intersection,
+                        ShapeIntersectionHelper.LineCurveIntersection(lineParameter, arc.GetCurveParameter(), CommonConstants.IntersectionTestTolerance).Intersection,
                     PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyline =>
                         IntersectPolyline(polyline.PolyLineParam.PolylinePoints, lineParameter),
                     _ => IntersectPolyline(edge.GetPolylinePoints(isAllPoints: true), lineParameter)
@@ -552,7 +552,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             for (int index = 1; index < points.Count; index++)
             {
                 LineParameter segment = new(points[index - 1], points[index]);
-                if (ShapeIntersectionHelperExtended.LineLineIntersection(segment, line, CommonConstants.LineIntersectionTestTolerance).Intersection
+                if (ShapeIntersectionHelper.LineLineIntersection(segment, line, CommonConstants.LineIntersectionTestTolerance).Intersection
                     == CollisionStatus.IntersectionStatus.Intersection)
                 {
                     return CollisionStatus.IntersectionStatus.Intersection;

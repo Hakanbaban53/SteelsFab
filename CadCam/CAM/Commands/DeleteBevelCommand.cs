@@ -275,7 +275,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
                 CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
                 CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(string_1, closeShapeTool_0.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(string_1, closeShapeTool_0.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
             }
             foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
             {
@@ -291,7 +291,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
                 CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
                 CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(string_1, closeShapeTool_0.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(string_1, closeShapeTool_0.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
             }
             if (idrawObject_0.ShapeParam.Bevel == null)
             {

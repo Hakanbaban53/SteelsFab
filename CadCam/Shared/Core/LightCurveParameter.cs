@@ -95,14 +95,14 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public UnitPoint GetLowerPoint()
         {
-            return ShapeIntersectionHelperExtended.IsAngleOnCurve(StartAngle, EndAngle, Direction, 270.0, 0.0)
+            return ShapeIntersectionHelper.IsAngleOnCurve(StartAngle, EndAngle, Direction, 270.0, 0.0)
                 ? new UnitPoint(CX, CY - Radius)
                 : !(Y1 < Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }
 
         public UnitPoint GetUpperPoint()
         {
-            return ShapeIntersectionHelperExtended.IsAngleOnCurve(StartAngle, EndAngle, Direction, 90.0, 0.0)
+            return ShapeIntersectionHelper.IsAngleOnCurve(StartAngle, EndAngle, Direction, 90.0, 0.0)
                 ? new UnitPoint(CX, CY + Radius)
                 : !(Y1 > Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }

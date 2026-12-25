@@ -1859,7 +1859,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint ahead = HitUtil.LineEndpointFloating(lineParam.StartPoint, angle, length, bool0: false);
             UnitPoint behind = HitUtil.LineEndpointFloating(lineParam.StartPoint, angle + Math.PI, length, bool0: false);
             LightLineParameter line = new(ahead.XWhole, ahead.YWhole, behind.XWhole, behind.YWhole);
-            if (ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, line, CommonConstants.IntersectionTestTolerance,
+            if (ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, line, CommonConstants.IntersectionTestTolerance,
                 ref first, ref second) > 0)
             {
                 points.Add(first);

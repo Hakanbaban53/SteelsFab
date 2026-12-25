@@ -4570,7 +4570,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         LightCurveParameter curve = new(curveParameter.CenterPoint.XWhole, curveParameter.CenterPoint.YWhole, curveParameter.Radius, curveParameter.StartPoint.XWhole, curveParameter.StartPoint.YWhole, curveParameter.EndPoint.XWhole, curveParameter.EndPoint.YWhole, curveParameter.StartAngle, curveParameter.EndAngle, curveParameter.Direction);
                         UnitPoint iP = UnitPoint.Null;
                         UnitPoint iP2 = UnitPoint.Null;
-                        switch (ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, line, tolerance, ref iP, ref iP2))
+                        switch (ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, line, tolerance, ref iP, ref iP2))
                         {
                             case 1:
                                 if (!Smethod4(iP, leadInOutPoint))
@@ -4601,7 +4601,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         UnitPoint iP4 = UnitPoint.Null;
                         UnitPoint ciP = UnitPoint.Null;
                         UnitPoint ciP2 = UnitPoint.Null;
-                        switch (ShapeIntersectionHelperExtended.CurveCurveIntersectionExtended(first, second, tolerance, ref iP3, ref iP4, ref ciP, ref ciP2))
+                        switch (ShapeIntersectionHelper.CurveCurveIntersectionExtended(first, second, tolerance, ref iP3, ref iP4, ref ciP, ref ciP2))
                         {
                             case 1:
                                 if (!Smethod4(iP3, leadInOutPoint))
@@ -4646,7 +4646,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         LightCurveParameter curve2 = (LightCurveParameter)lstShapeParameter2;
                         UnitPoint iP5 = UnitPoint.Null;
                         UnitPoint iP6 = UnitPoint.Null;
-                        switch (ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve2, line2, tolerance, ref iP5, ref iP6))
+                        switch (ShapeIntersectionHelper.CurveLineIntersectionExtended(curve2, line2, tolerance, ref iP5, ref iP6))
                         {
                             case 1:
                                 if (!Smethod4(iP5, leadInOutPoint))

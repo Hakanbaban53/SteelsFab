@@ -323,7 +323,7 @@ namespace SteelsFab.Desktop.Windows
                 return MessageBoxResult.Cancel;
             }
 
-            FrmMessageBoxExtended dialog = new(message, title, buttons, icon);
+            MessageBoxWindow dialog = new(message, title, buttons, icon);
             DialogHelper.FitToWorkingArea(owner, dialog);
             await dialog.ShowDialog(owner).ConfigureAwait(true);
             return dialog.Outcome;
@@ -356,7 +356,7 @@ namespace SteelsFab.Desktop.Windows
                     cAMShapeTool.Rotation = 1;
                     if (item3.OffsetDrawingShapes.IsNullOrEmpty())
                     {
-                        CAMShapeTool? cAMShapeTool2 = ShapeHelperExtended.OffsetCamShape(double_1 / 2.0, (CAMShapeTool)cAMShapeTool.Clone());
+                        CAMShapeTool? cAMShapeTool2 = ShapeOffsetHelper.OffsetCamShape(double_1 / 2.0, (CAMShapeTool)cAMShapeTool.Clone());
                         if (cAMShapeTool2 != null)
                         {
                             item3.OffsetDrawingShapes.Add(cAMShapeTool2);
@@ -1211,7 +1211,7 @@ namespace SteelsFab.Desktop.Windows
             List<(CAMShapeTool Shape, CAMShapeTool Offset)> prepared = [];
             foreach (CAMShapeTool part in parts)
             {
-                CAMShapeTool? offset = ShapeHelperExtended.OffsetCamShape(HalfCuttingOffset(), (CAMShapeTool)part.Clone());
+                CAMShapeTool? offset = ShapeOffsetHelper.OffsetCamShape(HalfCuttingOffset(), (CAMShapeTool)part.Clone());
                 if (offset == null)
                 {
                     return false;
@@ -1353,7 +1353,7 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task ImportDxfPart(string path, CancellationTokenSource cancellation)
         {
-            DXFImportExportExtended importer = new(CurrentConfiguration.MeasurementUnit)
+            DxfImportExport importer = new(CurrentConfiguration.MeasurementUnit)
             {
                 CancellationToken_0 = cancellation.Token
             };
@@ -1578,7 +1578,7 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task<CAMShapeTool?> OffsetPart(CAMShapeTool shape)
         {
-            CAMShapeTool? offset = ShapeHelperExtended.OffsetCamShape(HalfCuttingOffset(), (CAMShapeTool)shape.Clone());
+            CAMShapeTool? offset = ShapeOffsetHelper.OffsetCamShape(HalfCuttingOffset(), (CAMShapeTool)shape.Clone());
             if (offset == null)
             {
                 _ = await ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
@@ -1871,7 +1871,7 @@ namespace SteelsFab.Desktop.Windows
         {
             List<IDrawObject> list_3 = [];
             List<CAMShapeTool> list = ExtractClosedShapes(list_2, out list_3);
-            DXFImportExportExtended dXFImportExportExtended = new();
+            DxfImportExport dXFImportExportExtended = new();
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_3);
             string uIMessage = CommonFunction.GetUIMessage("CCA_FILE_EXT");
             string uIMessage2 = CommonFunction.GetUIMessage("DXF_FILE_EXT");

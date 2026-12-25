@@ -46,7 +46,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon, noIsCancel));
             }
 
-            FrmMessageBoxExtended dialog = CreateMessage(text, title, buttons, icon, noIsCancel);
+            MessageBoxWindow dialog = CreateMessage(text, title, buttons, icon, noIsCancel);
             ShowAvaloniaDialog(owner, dialog);
             return dialog.Outcome;
         }
@@ -54,16 +54,16 @@ namespace SteelsFab.CadCam.Shared.Core
         internal static async Task<CommonEnums.MessageBoxResult> ShowOwnedMessageAsync(Window owner,
             string? text, string? title, CommonEnums.MessageBoxButtons buttons, CommonEnums.MessageBoxIcon icon)
         {
-            FrmMessageBoxExtended dialog = CreateMessage(text, title, buttons, icon, noIsCancel: false);
+            MessageBoxWindow dialog = CreateMessage(text, title, buttons, icon, noIsCancel: false);
             FitToWorkingArea(owner, dialog);
             await dialog.ShowDialog(owner).ConfigureAwait(true);
             return dialog.Outcome;
         }
 
-        private static FrmMessageBoxExtended CreateMessage(string? text, string? title, CommonEnums.MessageBoxButtons buttons,
+        private static MessageBoxWindow CreateMessage(string? text, string? title, CommonEnums.MessageBoxButtons buttons,
             CommonEnums.MessageBoxIcon icon, bool noIsCancel)
         {
-            FrmMessageBoxExtended dialog = new(text, title ?? ProductIdentity.Name, buttons, icon, noIsCancel: noIsCancel);
+            MessageBoxWindow dialog = new(text, title ?? ProductIdentity.Name, buttons, icon, noIsCancel: noIsCancel);
             ApplyDialogResources(dialog);
             return dialog;
         }

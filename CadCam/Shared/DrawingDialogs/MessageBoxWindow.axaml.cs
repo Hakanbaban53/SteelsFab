@@ -6,23 +6,23 @@ using Result = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
-    internal partial class FrmMessageBoxExtended : Window
+    internal partial class MessageBoxWindow : Window
     {
         private readonly DialogMessage message;
 
         internal Result Outcome { get; private set; }
         public bool IsDoNotShowChecked => message.IsDoNotShowChecked;
 
-        public FrmMessageBoxExtended() : this(string.Empty, string.Empty, Buttons.Ok, IconKind.None)
+        public MessageBoxWindow() : this(string.Empty, string.Empty, Buttons.Ok, IconKind.None)
         {
         }
 
-        internal FrmMessageBoxExtended(string? text, string caption, Buttons buttons, IconKind icon, string? verification = null,
+        internal MessageBoxWindow(string? text, string caption, Buttons buttons, IconKind icon, string? verification = null,
             bool noIsCancel = false) : this(new DialogMessage(text, buttons, icon, verification, noIsCancel), caption)
         {
         }
 
-        internal FrmMessageBoxExtended(DialogMessage message, string? caption)
+        internal MessageBoxWindow(DialogMessage message, string? caption)
         {
             InitializeComponent();
             Title = caption;

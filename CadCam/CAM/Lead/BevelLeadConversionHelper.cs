@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    internal static class LeadConvertionHelperExtended
+    internal static class BevelLeadConversionHelper
     {
         private const double double_0 = 90.0;
 

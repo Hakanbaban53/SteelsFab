@@ -60,7 +60,7 @@ namespace SteelsFab.Tests
 
                 Assert.Equal(outcome, status.Text);
                 Assert.Equal(placed, canvas.GetCurrentCamShapes().Count);
-                Assert.Equal(warns, window.OwnedWindows.OfType<FrmMessageBoxExtended>().Any());
+                Assert.Equal(warns, window.OwnedWindows.OfType<MessageBoxWindow>().Any());
                 foreach (Window dialog in window.OwnedWindows.ToArray())
                 {
                     dialog.Close();

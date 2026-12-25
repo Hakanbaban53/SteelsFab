@@ -128,7 +128,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 if (bool_3 && (flag || flag2) && (closeShapeTool_0.IsTopBevelDirty || closeShapeTool_0.IsBottomBevelDirty)
                     && CurrentCanvas is { } canvas)
                 {
-                    canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(string_0, closeShapeTool_0.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                    canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(string_0, closeShapeTool_0.Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
                 }
             }
             else

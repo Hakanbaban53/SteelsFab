@@ -9,7 +9,7 @@ using System.Runtime.Versioning;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [SupportedOSPlatform("windows")]
-    internal class ShortCutUtilExtended
+    internal class ShellShortcutReader
     {
         public static string? Smethod_0(string string_0)
         {

@@ -67,7 +67,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 if (item is LightCurveParameter curve)
                 {
-                    int num = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, lightLineParameter, tolerance, ref iP, ref iP2);
+                    int num = ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, lightLineParameter, tolerance, ref iP, ref iP2);
                     if (num is not 0 and not 2 and 1)
                     {
                         list.Add(iP);
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 else if (item is LightLineParameter lightLineParameter2)
                 {
-                    switch (ShapeIntersectionHelperExtended.LineLineIntersectionExtended(lightLineParameter2, lightLineParameter, tolerance, ref iP))
+                    switch (ShapeIntersectionHelper.LineLineIntersectionExtended(lightLineParameter2, lightLineParameter, tolerance, ref iP))
                     {
                         case 1:
                             list.Add(iP);

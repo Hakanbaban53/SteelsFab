@@ -292,7 +292,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             else
             {
                 IDrawingFileFormat importer = DrawingFileFormats.Smethod_0(file);
-                DXFImportExportExtended? dxf = importer as DXFImportExportExtended;
+                DxfImportExport? dxf = importer as DxfImportExport;
                 try
                 {
                     drawing = dxf != null
@@ -333,7 +333,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        private async Task<List<IDrawObject>> OpenDxfForPlacementAsync(string path, DXFImportExportExtended importer)
+        private async Task<List<IDrawObject>> OpenDxfForPlacementAsync(string path, DxfImportExport importer)
         {
             using CancellationTokenSource cancellation = new();
             BusyIndicatorManager? progress = CurrentCanvas.DirectXCanvas?.ProgressOverlay;
@@ -398,7 +398,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
 
             DialogMessage message = CreateDxfUnitsMessage(bounds, target);
-            FrmMessageBoxExtended dialog = new(message, LocalizedText.Get("Properties.UNITS"));
+            MessageBoxWindow dialog = new(message, LocalizedText.Get("Properties.UNITS"));
             DialogHelper.ApplyDialogResources(dialog);
             DialogHelper.ShowAvaloniaDialog(owner, dialog);
             return DxfUnitsFromChoice(dialog.Outcome);
@@ -571,7 +571,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void Method8()
         {
-            DXFImportExportExtended dXFImportExportExtended = new();
+            DxfImportExport dXFImportExportExtended = new();
             IReadOnlyList<CAMShapeTool> list = dXFImportExportExtended.OpenCamShapes(ImportFiles.First());
             if (list.Count == 0)
             {

@@ -96,7 +96,7 @@ namespace SteelsFab.Tests
             LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(5, -5), new UnitPoint(5, 5)));
             List<IDrawObject> contour = [point, first, second];
 
-            ShapeHelperExtended.ResolveLoops(contour);
+            ShapeOffsetHelper.ResolveLoops(contour);
 
             Assert.Same(point, contour[0]);
             Assert.Equal(new UnitPoint(5, 0), first.LineParam.EndPoint);
@@ -926,7 +926,7 @@ namespace SteelsFab.Tests
             _ = Assert.IsType<SplineEntity>(curve.GetNetDXFEntity());
             DXFLibrary.SpLine legacy = Assert.IsType<DXFLibrary.SpLine>(curve.GetDXFEntity());
             Assert.Equal(4, legacy.ControlPoints.Count);
-            SplineTool reopened = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(legacy));
+            SplineTool reopened = Assert.IsType<SplineTool>(DxfImportExport.DrawSPLineDXF(legacy));
             Assert.Equal(curve.BezierCurveParam.Points, reopened.SplineParam.ControlPoints.ToArray());
             Assert.Equal(curve.GetInfoAsString(), curve.Clone().GetInfoAsString());
         }
@@ -1677,12 +1677,12 @@ namespace SteelsFab.Tests
             LightLineParameter outside = new(-1, 8, 6, 8);
             CircleParameter circle = new(new UnitPoint(2, 2), 1);
 
-            IReadOnlyList<IShapeParameter> hits = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref clip, [crossing, circle, outside]);
+            IReadOnlyList<IShapeParameter> hits = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref clip, [crossing, circle, outside]);
 
             Assert.Same(crossing, Assert.Single(hits));
-            Assert.Equal(0, ShapeIntersectionHelperExtended.LineCurveInsideRemovalVerticalDistanceExtended([], circle));
-            Assert.Equal(0, ShapeIntersectionHelperExtended.CircleInsideRemovalVerticalDistanceExtended(circle, []));
-            Assert.Equal(0, ShapeIntersectionHelperExtended.LineCurveLineCurveInsideRemovalVerticalDistanceExtended([crossing], [], 5, 0.03));
+            Assert.Equal(0, ShapeIntersectionHelper.LineCurveInsideRemovalVerticalDistanceExtended([], circle));
+            Assert.Equal(0, ShapeIntersectionHelper.CircleInsideRemovalVerticalDistanceExtended(circle, []));
+            Assert.Equal(0, ShapeIntersectionHelper.LineCurveLineCurveInsideRemovalVerticalDistanceExtended([crossing], [], 5, 0.03));
         }
 
         [Theory]

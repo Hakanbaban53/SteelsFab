@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (FindConnectionAt(canvas, position) is not { } hit)
             {
-                DeletePartConnectionCommandOld legacyCommand = new() { CurrentCanvas = canvas };
+                DeleteLegacyPartConnectionCommand legacyCommand = new() { CurrentCanvas = canvas };
                 legacyCommand.Execute(position, CommandEnums.CommandSenderType.MouseDown);
                 return;
             }
