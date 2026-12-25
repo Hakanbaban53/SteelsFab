@@ -10,10 +10,7 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using Key = Avalonia.Input.Key;
-using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using Avalonia.Threading;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Sheets;
@@ -91,18 +88,6 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public CrossSheetCommands? CrossSheetCommandHelper { get; set; }
 
-        private EventHandler? manualNestingPartCopied;
-
-        private EventHandler? groupingCompleted;
-
-
-        private EventHandler? connectedShapeFittingCompleted;
-        private UnitPoint rotationReferencePoint;
-
-        private UnitPoint mousePointAtTypeOfRotation;
-
-        private UnitPoint referencePointOffset;
-
         private bool MCanShowMoveCursor { get; set; }
 
         public CommonEnums.ECommandType ParentCommandType { get; set; }
@@ -115,113 +100,26 @@ namespace SteelsFab.CadCam.Shared.Commands
             set
             {
                 commonCanvas = value;
-                EnableSnapOnCadCanvas();
+                if (value is CadCanvas)
+                {
+                    CaptureSnapPoint = true;
+                }
             }
         }
 
         public double RotationAngle { get; set; }
 
-        public UnitPoint RotationReferencePoint
-        {
-            get => rotationReferencePoint;
-            set => rotationReferencePoint = value;
-        }
+        public UnitPoint RotationReferencePoint { get; set; }
 
-        public UnitPoint MousePointAtTypeOfRotation
-        {
-            get => mousePointAtTypeOfRotation;
-            set => mousePointAtTypeOfRotation = value;
-        }
+        public UnitPoint MousePointAtTypeOfRotation { get; set; }
 
-        public UnitPoint OffsetToMaintainReferencePointLocation
-        {
-            get => referencePointOffset;
-            set => referencePointOffset = value;
-        }
+        public UnitPoint OffsetToMaintainReferencePointLocation { get; set; }
 
-        public event EventHandler OnManualNestingPartCopied
-        {
-            add
-            {
-                EventHandler? eventHandler = manualNestingPartCopied;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref manualNestingPartCopied, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = manualNestingPartCopied;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref manualNestingPartCopied, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnManualNestingPartCopied;
 
-        public event EventHandler OnGroupingCompleted
-        {
-            add
-            {
-                EventHandler? eventHandler = groupingCompleted;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref groupingCompleted, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = groupingCompleted;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref groupingCompleted, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnGroupingCompleted;
 
-        public event EventHandler OnConnectedShapeFittingCompleted
-        {
-            add
-            {
-                EventHandler? eventHandler = connectedShapeFittingCompleted;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref connectedShapeFittingCompleted, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-            remove
-            {
-                EventHandler? eventHandler = connectedShapeFittingCompleted;
-                EventHandler? eventHandler2;
-                do
-                {
-                    eventHandler2 = eventHandler;
-                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
-                    eventHandler = Interlocked.CompareExchange(ref connectedShapeFittingCompleted, value2, eventHandler2);
-                }
-                while ((object?)eventHandler != eventHandler2);
-            }
-        }
+        public event EventHandler? OnConnectedShapeFittingCompleted;
 
         public MoveCommand(CommonEnums.ECommandType parentCommandType)
         {
@@ -247,12 +145,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return;
             }
             ShowCommandStatus();
-            if (!HasSelection())
-            {
-                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                CurrentCanvas.SetCommand(new NoneCommand());
-                return;
-            }
             switch (CurrentCommandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -279,12 +171,6 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return;
             }
             ShowCommandStatus();
-            if (!HasSelection())
-            {
-                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                CurrentCanvas.SetCommand(new NoneCommand());
-                return;
-            }
             CommandParam.MousePoint = mousePoint;
             MousePoint = mousePoint;
             switch (commandSenderType)
@@ -311,12 +197,6 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (!CanExecute())
             {
-                return;
-            }
-            if (!HasSelection())
-            {
-                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
             CommandParam.MousePoint = mousePoint;
@@ -600,7 +480,6 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             List<CAMShapeTool> shadowCopyOfCAMShapes = CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes;
             List<CAMShapeTool> copyOfCAMShapes = CurrentCanvas.MCommandHelper.CopyOfCAMShapes;
-            _ = CommandParam.MousePoint;
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             if (CurrentCanvas is CamCanvas camCanvas)
             {
@@ -709,18 +588,18 @@ namespace SteelsFab.CadCam.Shared.Commands
                             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Method_1();
                             tempCamLayerGeometry.UpdateGeometry();
                         }
-                        manualNestingPartCopied?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
+                        OnManualNestingPartCopied?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                     }
                     else
                     {
                         if (ParentCommandType == CommonEnums.ECommandType.GroupObjects)
                         {
-                            groupingCompleted?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
+                            OnGroupingCompleted?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                             return;
                         }
                         if (ParentCommandType == CommonEnums.ECommandType.ConnectObjects)
                         {
-                            connectedShapeFittingCompleted?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
+                            OnConnectedShapeFittingCompleted?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, EventArgs.Empty);
                             return;
                         }
                         if (ParentCommandType == CommonEnums.ECommandType.Move)
@@ -765,19 +644,6 @@ namespace SteelsFab.CadCam.Shared.Commands
             else
             {
                 UpdateRotationAngle();
-            }
-        }
-
-        private static bool HasSelection()
-        {
-            return true;
-        }
-
-        private void EnableSnapOnCadCanvas()
-        {
-            if (CurrentCanvas is CadCanvas)
-            {
-                CaptureSnapPoint = true;
             }
         }
 
