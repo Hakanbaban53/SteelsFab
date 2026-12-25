@@ -6,15 +6,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class CommonConstants
     {
-        public static class NestedJobSubDirectories
-        {
-            public const string PDF = "PDF";
-
-            public const string DXF = "DXF";
-
-            public const string MPG = "MPG";
-        }
-
         public static class FileExtension
         {
             public const string DXF = ".DXF";
@@ -68,10 +59,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 ];
                 return list;
             }
-        }
-
-        public class DevelopementFlags
-        {
         }
 
         public static class MachineTypes

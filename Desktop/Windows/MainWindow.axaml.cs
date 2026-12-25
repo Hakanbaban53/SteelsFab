@@ -6192,7 +6192,7 @@ namespace SteelsFab.Desktop.Windows
         public void OpenCAMContextMenu()
         {
             canvasContextMenu?.Close();
-            if (CurrentCommand is null or MoveCommand or RotateCommand or ManualNestingCommand or CopyCommand or CopyAsArrayCommand or ZoomCommand)
+            if (CurrentCommand is null or MoveCommand or RotateCommand or ManualNestingCommand or CopyAsArrayCommand or ZoomCommand)
             {
                 return;
             }

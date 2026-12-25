@@ -315,7 +315,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 ICommand command = CurrentCanvas.CurrentCommand;
                 Avalonia.Matrix view = target.ViewTransform;
                 float opacity = Math.Min(1f, Math.Max(.65f, strokeWidth));
-                if (command is MoveCommand or CopyCommand)
+                if (command is MoveCommand)
                 {
                     UnitPoint origin = CurrentCanvas.MCommandHelper.OriginPoint;
                     Point start = PointToScreen(new Point(origin.X, origin.Y));

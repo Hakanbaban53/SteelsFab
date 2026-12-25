@@ -20,14 +20,6 @@ namespace SteelsFab.Simulator.Core
 {
     internal sealed partial class SimulationController : IDisposable
     {
-        internal enum NavigationMode
-        {
-            Normal,
-            Next,
-            Previous,
-            Back
-        }
-
         private enum PlaybackState { Ready, Playing, Paused }
 
         private TorchRig torchRig = null!;
