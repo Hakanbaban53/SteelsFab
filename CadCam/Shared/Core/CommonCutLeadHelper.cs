@@ -1196,7 +1196,7 @@ internal class CommonCutLeadHelper
                                     select cAMShapeTool];
         if (num2 < 0)
         {
-            LeadPoint? leadPoint2 = LeadHelper.Smethod10(idrawObject_0, camshapeTool_0, unitPoint_0, toolPath_0, out int int_, num, bool_0, list_, configurationSettings, leadPointValidityInput_0);
+            LeadPoint? leadPoint2 = LeadHelper.CreateManualLeadPoint(idrawObject_0, camshapeTool_0, unitPoint_0, toolPath_0, out int int_, num, bool_0, list_, configurationSettings, leadPointValidityInput_0);
             if (leadPoint2 != null)
             {
                 toolPath_0.Insert(int_, leadPoint2);
@@ -1205,7 +1205,7 @@ internal class CommonCutLeadHelper
         }
         else
         {
-            LeadPoint? leadPoint3 = LeadHelper.Smethod_6(leadPoint, camshapeTool_0, unitPoint_0, toolPath_0, num, bool_0, list_, leadPointValidityInput_0);
+            LeadPoint? leadPoint3 = LeadHelper.CreateMovedLeadPoint(leadPoint, camshapeTool_0, unitPoint_0, toolPath_0, num, bool_0, list_, leadPointValidityInput_0);
             if (leadPoint3 != null)
             {
                 toolPath_0[num2] = leadPoint3;

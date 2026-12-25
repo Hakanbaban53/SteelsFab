@@ -289,7 +289,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (!flag)
             {
-                LeadHelper.Smethod_4(bool_2: true);
+                LeadHelper.SetLeadDistortionWarning(bool_2: true);
             }
             flag = true;
             if (configuration_0.UseManualLeadInLeadOutSettings && !bool_1)
@@ -356,7 +356,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (!flag)
             {
-                LeadHelper.Smethod_4(bool_2: true);
+                LeadHelper.SetLeadDistortionWarning(bool_2: true);
             }
             flag = true;
             ArgumentNullException.ThrowIfNull(configuration0);

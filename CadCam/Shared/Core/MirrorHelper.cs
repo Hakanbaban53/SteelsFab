@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         if (leadPoint.Clone() is OriginLeadPoint originLeadPoint)
                         {
                             originLeadPoint.ChangeOrigin(wpfcamCanvas0.OriginPoint);
-                            LeadHelper.Smethod91(wpfcamCanvas0, wpfcamCanvas0.ToolPath, leadPoint, originLeadPoint, 0);
+                            LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, leadPoint, originLeadPoint, 0);
                         }
                     }
                     for (int j = 0; j < list1.Count; j++)
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints = GetMirroredLeadPoints(eFlipType0, cAMShapeTool2, list1, wpfcamCanvas0, double_0, bool_);
                             if (mirroredLeadPoints.Item1 && !mirroredLeadPoints.Item2.IsNullOrEmpty())
                             {
-                                LeadHelper.Smethod92(wpfcamCanvas0, wpfcamCanvas0.ToolPath, mirroredLeadPoints.Item2, bool_2: false);
+                                LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, mirroredLeadPoints.Item2, bool_2: false);
                             }
                             else if (!list.Contains(cAMShapeTool2.CommoncutGroupId) || CutEdgeNotCutEdgeHelper.Smethod_3(cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer()))
                             {
@@ -97,7 +97,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints2 = GetMirroredLeadPoints(remnantTool, wpfcamCanvas0);
                             if (mirroredLeadPoints2.Item1 && !mirroredLeadPoints2.Item2.IsNullOrEmpty())
                             {
-                                LeadHelper.Smethod92(wpfcamCanvas0, wpfcamCanvas0.ToolPath, mirroredLeadPoints2.Item2, bool_2: false);
+                                LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, mirroredLeadPoints2.Item2, bool_2: false);
                             }
                             else
                             {
@@ -464,7 +464,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         return result;
                     }
-                    LeadHelper.Smethod126(leadPoint, leadPoint3);
+                    LeadHelper.KeepEditedMicroJointsOnly(leadPoint, leadPoint3);
                     leadPoint3.SetLeadObject();
                     _ = dictionary.TryAdd(num, leadPoint3);
                 }
@@ -516,7 +516,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         num2 = 3.0;
                     }
-                    LeadPoint? leadPoint6 = LeadHelper.Smethod_6(leadPoint, camshapeTool0, mirroredPoint, toolPath, num2, bool_2: false, list0, leadPointValidityInput_);
+                    LeadPoint? leadPoint6 = LeadHelper.CreateMovedLeadPoint(leadPoint, camshapeTool0, mirroredPoint, toolPath, num2, bool_2: false, list0, leadPointValidityInput_);
                     if (leadPoint6 == null)
                     {
                         return result;
@@ -596,7 +596,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             return result;
                         }
-                        LeadHelper.Smethod126(leadPoint9, leadPoint11);
+                        LeadHelper.KeepEditedMicroJointsOnly(leadPoint9, leadPoint11);
                         leadPoint11.SetLeadObject();
                         _ = dictionary.TryAdd(num, leadPoint11);
                     }
@@ -661,7 +661,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             num3 = 3.0;
                         }
-                        LeadPoint? leadPoint13 = LeadHelper.Smethod_6(leadPoint9, camshapeTool0, mirroredPoint2, toolPath, num3, bool_2: true, [], leadPointValidityInput_2);
+                        LeadPoint? leadPoint13 = LeadHelper.CreateMovedLeadPoint(leadPoint9, camshapeTool0, mirroredPoint2, toolPath, num3, bool_2: true, [], leadPointValidityInput_2);
                         if (leadPoint13 == null)
                         {
                             return result;

@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DoInvalidate();
             if (CurrentCanvas is CamCanvas)
             {
-                LeadHelper.Smethod5();
+                LeadHelper.ShowLeadDistortionWarning();
             }
         }
 
@@ -193,7 +193,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<int> list_0 = [];
 
-            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             list.ForEach(camshapeTool_0 =>
             {

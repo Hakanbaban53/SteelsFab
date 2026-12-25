@@ -201,7 +201,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             try
             {
                 BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, flag);
-                if (flag || LeadHelper.Smethod1(bevelCloseShapeLeadPoint))
+                if (flag || LeadHelper.AreLeadPointsInsideSheet(bevelCloseShapeLeadPoint))
                 {
                     bevelCloseShapeLeadPoint.SetLeadObject();
                     toolPath.Add(bevelCloseShapeLeadPoint);
@@ -269,7 +269,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     bevelCloseShapeLeadPoint2.BevelLeadPoints.AddRange(list_0);
                     bevelCloseShapeLeadPoint2.SetLeadObject();
-                    if (flag || LeadHelper.Smethod1(bevelCloseShapeLeadPoint2))
+                    if (flag || LeadHelper.AreLeadPointsInsideSheet(bevelCloseShapeLeadPoint2))
                     {
                         _ = toolPath.Remove(leadPoint);
                         toolPath.Add(bevelCloseShapeLeadPoint2);
@@ -278,7 +278,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 list_0 = Method7(bevelLeadPoint, bevelCloseShapeLeadPoint.BevelLeadPoints);
                 _ = bevelCloseShapeLeadPoint.BevelLeadPoints.RemoveAll(bevelLeadPoint_0 => !list_0.Any(bevelLeadPoint2 => bevelLeadPoint2 == bevelLeadPoint_0));
-                if (flag || LeadHelper.Smethod1(bevelCloseShapeLeadPoint))
+                if (flag || LeadHelper.AreLeadPointsInsideSheet(bevelCloseShapeLeadPoint))
                 {
                     bevelCloseShapeLeadPoint.SetLeadObject();
                     toolPath.Add(bevelCloseShapeLeadPoint);

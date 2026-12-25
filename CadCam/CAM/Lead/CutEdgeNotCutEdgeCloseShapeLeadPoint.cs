@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     if (!flag && !IsValidLeadPoint(cutEdgeNotCutEdgeCloseShapeLeadPoint_0, newLeadPointInput_0))
                     {
-                        LeadHelper.Smethod_4(bool_2: true);
+                        LeadHelper.SetLeadDistortionWarning(bool_2: true);
                     }
                     cutEdgeNotCutEdgeCloseShapeLeadPoint_0.LeadInPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.First().LeadInPoint;
                     cutEdgeNotCutEdgeCloseShapeLeadPoint_0.LiPointOnShape = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.First().LiPointOnShape;
@@ -450,7 +450,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (DeleteLeadInLeadOutHelper.DeleteLeadIn(list, leadPoint_))
                     {
                         cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints = [.. list.Cast<CutEdgeNotCutEdgeLeadPoint>()];
-                        LeadHelper.Smethod91(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
+                        LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
                     }
                 }
                 else
@@ -460,7 +460,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (DeleteLeadInLeadOutHelper.DeleteLeadOut(leadPoint_))
             {
-                LeadHelper.Smethod91(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
             }
         }
 

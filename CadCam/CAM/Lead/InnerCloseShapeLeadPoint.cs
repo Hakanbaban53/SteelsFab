@@ -151,7 +151,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             InnerCloseShapeLeadPoint? innerCloseShapeLeadPoint = Clone() as LeadPoint as InnerCloseShapeLeadPoint;
             if (DeleteLeadInLeadOutHelper.DeleteLeadOut(innerCloseShapeLeadPoint))
             {
-                LeadHelper.Smethod91(camCanvas, toolPath, this, innerCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, innerCloseShapeLeadPoint, int_);
             }
         }
 

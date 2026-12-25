@@ -1538,7 +1538,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     flag3 = false;
                     bool_1 = true;
-                    LeadHelper.Smethod_4(bool_2: true);
+                    LeadHelper.SetLeadDistortionWarning(bool_2: true);
                 }
                 if (bool_0 && flag3)
                 {

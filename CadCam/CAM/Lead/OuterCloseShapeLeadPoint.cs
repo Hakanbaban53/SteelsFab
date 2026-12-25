@@ -101,11 +101,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     if (!flag3)
                     {
-                        LeadHelper.Smethod104(ref leadPoint_, updateLeadPointInput0.Configuration.DefaultLeadSettings);
+                        LeadHelper.ApplyLeadSettings(ref leadPoint_, updateLeadPointInput0.Configuration.DefaultLeadSettings);
                     }
                     else
                     {
-                        LeadHelper.Smethod104(ref leadPoint_, updateLeadPointInput0.Configuration.AlternativeLeadSettings);
+                        LeadHelper.ApplyLeadSettings(ref leadPoint_, updateLeadPointInput0.Configuration.AlternativeLeadSettings);
                     }
                 }
                 else
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OuterCloseShapeLeadPoint? outerCloseShapeLeadPoint = Clone() as LeadPoint as OuterCloseShapeLeadPoint;
             if (DeleteLeadInLeadOutHelper.DeleteLeadOut(outerCloseShapeLeadPoint))
             {
-                LeadHelper.Smethod91(camCanvas, toolPath, this, outerCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, outerCloseShapeLeadPoint, int_);
             }
         }
 

@@ -619,7 +619,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             List<CAMShapeTool> list2 = [.. list_0.Where(cAMShapeTool => dictionary_0.ContainsKey(cAMShapeTool.UniqueID))];
-            List<LeadPoint>? list3 = LeadHelper.Smethod45(wpfcamCanvas_0, list2);
+            List<LeadPoint>? list3 = LeadHelper.GenerateToolPathForParts(wpfcamCanvas_0, list2);
             if (list3.IsNullOrEmpty())
             {
                 return;
@@ -1087,7 +1087,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             break;
                     }
                 }
-                UnitPoint item = LeadHelper.Smethod124(camshapeTool_0, camshapeTool_1, centerOfGravityPoint, value, unitPoint_, unitPoint_2, unitPoint_3, unitPoint_4, num);
+                UnitPoint item = LeadHelper.MapPointBetweenParts(camshapeTool_0, camshapeTool_1, centerOfGravityPoint, value, unitPoint_, unitPoint_2, unitPoint_3, unitPoint_4, num);
                 list.Add(item);
             }
             return list;

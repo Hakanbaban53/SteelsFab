@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
                 CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
-                LeadHelper.Smethod5();
+                LeadHelper.ShowLeadDistortionWarning();
                 CurrentCanvas.DoInvalidate();
             }
         }

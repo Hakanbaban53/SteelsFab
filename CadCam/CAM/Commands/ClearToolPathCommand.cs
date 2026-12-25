@@ -36,7 +36,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method0()
         {
             CamCanvas wpfcamCanvas_0 = (CamCanvas)CurrentCanvas;
-            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wPFCamCanvas.ToolPath.Clear();
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);

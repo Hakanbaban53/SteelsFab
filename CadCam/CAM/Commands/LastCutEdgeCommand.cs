@@ -522,56 +522,56 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadPoint? leadPoint7 = null;
             if (flag10)
             {
-                leadPoint7 = LeadHelper.Smethod41(newLeadPointInput, closeShapeTool3, multipleLastCutEdgeClickOrder_, flag2, flag3, flag4);
+                leadPoint7 = LeadHelper.CreateLastCutLeadPoint(newLeadPointInput, closeShapeTool3, multipleLastCutEdgeClickOrder_, flag2, flag3, flag4);
                 if (leadPoint7 == null)
                 {
                     Method4();
                     return false;
                 }
                 leadPoint7.OriginalDrawObject = closeShapeTool_;
-                if (!LeadHelper.Smethod1(leadPoint7))
+                if (!LeadHelper.AreLeadPointsInsideSheet(leadPoint7))
                 {
                     return false;
                 }
             }
             else
             {
-                if (flag2 && LeadHelper.Smethod43(closeShapeTool3))
+                if (flag2 && LeadHelper.HasVaryingBevelSideHeight(closeShapeTool3))
                 {
-                    leadPoint4 = LeadHelper.Smethod39(newLeadPointInput, closeShapeTool3, BevelCuttingType.Side, class2.Boolean_0);
+                    leadPoint4 = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, closeShapeTool3, BevelCuttingType.Side, class2.Boolean_0);
                     if (leadPoint4 == null)
                     {
                         Method4();
                         return false;
                     }
                     leadPoint4.OriginalDrawObject = closeShapeTool_;
-                    if (!LeadHelper.Smethod1(leadPoint4))
+                    if (!LeadHelper.AreLeadPointsInsideSheet(leadPoint4))
                     {
                         return false;
                     }
                 }
                 if (flag3)
                 {
-                    leadPoint5 = LeadHelper.Smethod39(newLeadPointInput, closeShapeTool3, BevelCuttingType.Top, class2.Boolean_0);
+                    leadPoint5 = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, closeShapeTool3, BevelCuttingType.Top, class2.Boolean_0);
                     if (leadPoint5 == null)
                     {
                         Method4();
                         return false;
                     }
-                    if (!LeadHelper.Smethod1(leadPoint5))
+                    if (!LeadHelper.AreLeadPointsInsideSheet(leadPoint5))
                     {
                         return false;
                     }
                 }
                 if (flag4)
                 {
-                    leadPoint6 = LeadHelper.Smethod39(newLeadPointInput, closeShapeTool3, BevelCuttingType.Bottom, class2.Boolean_0);
+                    leadPoint6 = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, closeShapeTool3, BevelCuttingType.Bottom, class2.Boolean_0);
                     if (leadPoint6 == null)
                     {
                         Method4();
                         return false;
                     }
-                    if (!LeadHelper.Smethod1(leadPoint5))
+                    if (!LeadHelper.AreLeadPointsInsideSheet(leadPoint5))
                     {
                         return false;
                     }

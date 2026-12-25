@@ -176,12 +176,12 @@ namespace SteelsFab.CadCam.CAM.Lead
 
                 bool matches = leadPoint0 switch
                 {
-                    BevelCloseShapeLeadPoint => !matchBevelEdge || LeadHelper.Smethod84(edited, candidate),
+                    BevelCloseShapeLeadPoint => !matchBevelEdge || LeadHelper.AreOnSameEdges(edited, candidate),
                     LastCutCloseShapeLeadPoint => edited is LastCutEdgeLeadPoint oldEdge && candidate is LastCutEdgeLeadPoint newEdge
                         && oldEdge.Type == newEdge.Type && oldEdge.HasLastCut == newEdge.HasLastCut,
                     AutoOrderedCommonCutCloseShapeLeadPoint { IsSliceCut: true } => ShapeHelper.Smethod95(
                         edited.OriginalDrawObject as CloseShapeTool, candidate.OriginalDrawObject as CloseShapeTool),
-                    AutoOrderedCommonCutCloseShapeLeadPoint => LeadHelper.Smethod84(edited, candidate),
+                    AutoOrderedCommonCutCloseShapeLeadPoint => LeadHelper.AreOnSameEdges(edited, candidate),
                     _ => MatchesSegment(selectedLeadPoint0, leadPoint0, edited, candidate, wpfcamCanvas0)
                 };
                 if (matches)
@@ -206,10 +206,10 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             return editedChild.OriginalDrawObject is CloseShapeTool contour && selection.OriginalChildLeadPoint is { } originalChild
                 && (contour.IsOuterShape
-                    ? LeadHelper.Smethod85(editedChild, candidate, originalChild.LeadInPoint, canvas)
+                    ? LeadHelper.TryFindMatchingLeadOnMirroredPart(editedChild, candidate, originalChild.LeadInPoint, canvas)
                     : selection.OriginalLeadPoint.OriginalDrawObject is CloseShapeTool sourceContour
                         && target.OriginalDrawObject is CloseShapeTool targetContour
-                        && LeadHelper.Smethod86(candidate, sourceContour, targetContour, originalChild.LeadInPoint, canvas));
+                        && LeadHelper.TryFindMatchingLeadOnContour(candidate, sourceContour, targetContour, originalChild.LeadInPoint, canvas));
         }
 
         public static SelectedLeadPoint? FindLeadPointBasedOnLeadPointOnly(CamCanvas wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)

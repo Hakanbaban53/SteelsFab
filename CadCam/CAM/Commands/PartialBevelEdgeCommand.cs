@@ -554,7 +554,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            List<LeadPoint>? list2 = LeadHelper.Smethod44(wpfcamCanvas_0, camshapeTool_0);
+            List<LeadPoint>? list2 = LeadHelper.GenerateToolPathForPart(wpfcamCanvas_0, camshapeTool_0);
             if (list2.IsNullOrEmpty())
             {
                 return;

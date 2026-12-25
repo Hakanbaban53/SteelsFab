@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
+            Tuple<bool, bool> tuple = LeadHelper.ValidateNewCommonCutLead(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
             if (!tuple.Item1 || !tuple.Item2)
             {
                 if (!bool_1 || newLeadPointInput_0.WarnIntersectionAction == null)
@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
+            Tuple<bool, bool> tuple = LeadHelper.ValidateNewCommonCutLead(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
             if (!tuple.Item1 || !tuple.Item2)
             {
                 if (!bool_1 || newLeadPointInput_0.WarnIntersectionAction == null)
@@ -300,7 +300,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 SetLeadObject();
-                Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_);
+                Tuple<bool, bool> tuple = LeadHelper.ValidateNewCommonCutLead(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_);
                 if (!tuple.Item1 || !tuple.Item2)
                 {
                     if (!bool_ || newLeadPointInput_0.WarnIntersectionAction == null)
@@ -381,7 +381,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            Tuple<bool, bool> tuple = LeadHelper.Smethod118(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
+            Tuple<bool, bool> tuple = LeadHelper.ValidateNewCommonCutLead(autoOrderedCommonCutCloseShapeLeadPoint_0, this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_1);
             if (!tuple.Item1 || !tuple.Item2)
             {
                 if (!bool_1 || newLeadPointInput_0.WarnIntersectionAction == null)

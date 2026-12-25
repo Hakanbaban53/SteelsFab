@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             Method6(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_0);
             foreach (LeadPoint item in toolPath.ToList())
             {
-                if (item is OriginLeadPoint || item is RemnantLeadPoint || selectedLeadPoint_0.Type != item.Type || LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.Smethod89(item) || camShape == item.CamShape)
+                if (item is OriginLeadPoint || item is RemnantLeadPoint || selectedLeadPoint_0.Type != item.Type || LeadHelper.GetLeadPointType(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.GetLeadPointType(item) || camShape == item.CamShape)
                 {
                     continue;
                 }
@@ -263,7 +263,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (autoOrderedCommonCutCloseShapeLeadPoint_1.AutoOrderedCommonCutLeadPoints.Count > 0)
                 {
-                    LeadHelper.Smethod91(wpfcamCanvas_0, toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0, autoOrderedCommonCutCloseShapeLeadPoint_1, int_0);
+                    LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas_0, toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0, autoOrderedCommonCutCloseShapeLeadPoint_1, int_0);
                 }
                 else
                 {
@@ -314,7 +314,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     continue;
                 }
                 LeadPoint? leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool.Id, selectedLeadPoint_0.Type);
-                if (leadPoint != null && LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) == LeadHelper.Smethod89(leadPoint))
+                if (leadPoint != null && LeadHelper.GetLeadPointType(selectedLeadPoint_0.OriginalLeadPoint) == LeadHelper.GetLeadPointType(leadPoint))
                 {
                     SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_0, leadPoint, toolPath_0, wpfcamCanvas_0);
                     if (selectedLeadPoint != null)

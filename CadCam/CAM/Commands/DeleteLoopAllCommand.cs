@@ -196,9 +196,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 Method_1(wpfcamCanvas_0, camshapeTool_0);
                 return;
             }
-            LeadPoint? leadPoint4 = LeadHelper.Smethod94(leadPoint);
-            LeadPoint? leadPoint5 = LeadHelper.Smethod94(leadPoint2);
-            LeadPoint? leadPoint6 = LeadHelper.Smethod94(leadPoint3);
+            LeadPoint? leadPoint4 = LeadHelper.CloneLeadPoint(leadPoint);
+            LeadPoint? leadPoint5 = LeadHelper.CloneLeadPoint(leadPoint2);
+            LeadPoint? leadPoint6 = LeadHelper.CloneLeadPoint(leadPoint3);
             bool flag = true;
             bool flag2 = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer);
             bool flag3 = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer.TopBevelCloseShape);
@@ -217,22 +217,22 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (leadPoint4 is LastCutCloseShapeLeadPoint)
                 {
                     flag6 = true;
-                    closeShapeTool_ = LeadHelper.Smethod93(leadPoint4, BevelCuttingType.Side);
-                    closeShapeTool_2 = LeadHelper.Smethod93(leadPoint4, BevelCuttingType.Top);
-                    closeShapeTool_3 = LeadHelper.Smethod93(leadPoint4, BevelCuttingType.Bottom);
+                    closeShapeTool_ = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Side);
+                    closeShapeTool_2 = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Top);
+                    closeShapeTool_3 = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Bottom);
                 }
                 else
                 {
-                    closeShapeTool_ = LeadHelper.Smethod93(leadPoint4, BevelCuttingType.Side);
+                    closeShapeTool_ = LeadHelper.GetBevelContour(leadPoint4, BevelCuttingType.Side);
                 }
             }
             if (leadPoint5 != null && !flag6)
             {
-                closeShapeTool_2 = LeadHelper.Smethod93(leadPoint5, BevelCuttingType.Top);
+                closeShapeTool_2 = LeadHelper.GetBevelContour(leadPoint5, BevelCuttingType.Top);
             }
             if (leadPoint6 != null && !flag6)
             {
-                closeShapeTool_3 = LeadHelper.Smethod93(leadPoint6, BevelCuttingType.Bottom);
+                closeShapeTool_3 = LeadHelper.GetBevelContour(leadPoint6, BevelCuttingType.Bottom);
             }
             bool flag7 = LoopHelper.CanDeleteLoopsFromCloseShape(closeShapeTool_);
             bool flag8 = LoopHelper.CanDeleteLoopsFromCloseShape(closeShapeTool_2);
@@ -383,17 +383,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (flag10 && leadPoint != null)
                 {
                     int int_ = toolPath.IndexOf(leadPoint);
-                    LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint, leadPoint4, int_);
+                    LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas_0, toolPath, leadPoint, leadPoint4, int_);
                 }
                 if (flag11 && leadPoint2 != null)
                 {
                     int int_2 = toolPath.IndexOf(leadPoint2);
-                    LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint2, leadPoint5, int_2);
+                    LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas_0, toolPath, leadPoint2, leadPoint5, int_2);
                 }
                 if (flag12 && leadPoint3 != null)
                 {
                     int int_3 = toolPath.IndexOf(leadPoint3);
-                    LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint3, leadPoint6, int_3);
+                    LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas_0, toolPath, leadPoint3, leadPoint6, int_3);
                 }
             }
             if (flag)

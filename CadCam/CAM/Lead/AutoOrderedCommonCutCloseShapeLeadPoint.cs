@@ -1397,7 +1397,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (DeleteLeadInLeadOutHelper.DeleteLeadIn(list, leadPoint_))
                     {
                         autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints = [.. list.Cast<AutoOrderedCommonCutLeadPoint>()];
-                        LeadHelper.Smethod91(camCanvas, toolPath, this, autoOrderedCommonCutCloseShapeLeadPoint, int_);
+                        LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, autoOrderedCommonCutCloseShapeLeadPoint, int_);
                     }
                 }
                 else
@@ -1407,7 +1407,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (DeleteLeadInLeadOutHelper.DeleteLeadOut(leadPoint_))
             {
-                LeadHelper.Smethod91(camCanvas, toolPath, this, autoOrderedCommonCutCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, autoOrderedCommonCutCloseShapeLeadPoint, int_);
             }
         }
 

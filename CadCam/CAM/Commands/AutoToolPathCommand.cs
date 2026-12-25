@@ -50,13 +50,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
-            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             LeadHelper.SetLeadValidationParameters();
             wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wpfcamCanvas0.ToolPath.GenerateToolPathAsPerSequence();
             wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            LeadHelper.Smethod5(CurrentCanvas);
+            LeadHelper.ShowLeadDistortionWarning(CurrentCanvas);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
-            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
@@ -105,7 +105,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 wPFCamCanvas.ToolPath.GenerateToolPathAsPerSequence();
                 wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
-            LeadHelper.Smethod5(CurrentCanvas);
+            LeadHelper.ShowLeadDistortionWarning(CurrentCanvas);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 

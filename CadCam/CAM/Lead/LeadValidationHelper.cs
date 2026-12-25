@@ -142,22 +142,22 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 case CommonEnums.CheckLeadPointValidation.LeadInOnly:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.Smethod97(leadPoint0, bool_2: true);
+                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: true);
                         result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.LeadOutOnly:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.Smethod97(leadPoint0, bool_2: false);
+                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: false);
                         result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.Both:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.Smethod97(leadPoint0, bool_2: true);
+                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: true);
                         if (result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0))
                         {
-                            idrawObject_ = LeadHelper.Smethod97(leadPoint0, bool_2: false);
+                            idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: false);
                             result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
                         }
                         break;

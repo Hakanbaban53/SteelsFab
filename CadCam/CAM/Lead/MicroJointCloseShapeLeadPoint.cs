@@ -437,7 +437,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (DeleteLeadInLeadOutHelper.DeleteLeadIn(list, leadPoint_))
                     {
                         microJointCloseShapeLeadPoint.MicroJointLeadPoints = [.. list.Cast<MicroJointLeadPoint>()];
-                        LeadHelper.Smethod91(camCanvas, toolPath, this, microJointCloseShapeLeadPoint, int_);
+                        LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, microJointCloseShapeLeadPoint, int_);
                     }
                 }
                 else
@@ -447,7 +447,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (DeleteLeadInLeadOutHelper.DeleteLeadOut(leadPoint_))
             {
-                LeadHelper.Smethod91(camCanvas, toolPath, this, microJointCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, microJointCloseShapeLeadPoint, int_);
             }
         }
 

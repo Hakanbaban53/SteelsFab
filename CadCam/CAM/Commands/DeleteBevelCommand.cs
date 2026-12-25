@@ -1356,7 +1356,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             break;
                     }
                 }
-                UnitPoint item = LeadHelper.Smethod124(camshapeTool_0, camshapeTool_1, centerOfGravityPoint, value, unitPoint_, unitPoint_2, unitPoint_3, unitPoint_4, num);
+                UnitPoint item = LeadHelper.MapPointBetweenParts(camshapeTool_0, camshapeTool_1, centerOfGravityPoint, value, unitPoint_, unitPoint_2, unitPoint_3, unitPoint_4, num);
                 list.Add(item);
             }
             return list;

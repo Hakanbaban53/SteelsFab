@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1(CamCanvas wpfcamCanvas_0)
         {
 
-            LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas_0);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode_0);
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
-            LeadHelper.Smethod5(CurrentCanvas);
+            LeadHelper.ShowLeadDistortionWarning(CurrentCanvas);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
     }

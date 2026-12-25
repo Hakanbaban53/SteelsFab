@@ -608,7 +608,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             LeadPoint? leadPoint = LeadPointFactory.Smethod11(newLeadPointManuallyInput_0, num12, unitPoint_1);
                             if (leadPoint != null)
                             {
-                                LeadHelper.Smethod105(ref leadPoint_1, leadPoint);
+                                LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint);
                                 return true;
                             }
                         }
@@ -676,7 +676,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             LeadPoint? leadPoint2 = LeadPointFactory.Smethod7(newLeadPointManuallyInput_0, num12, unitPoint_2);
                             if (leadPoint2 != null)
                             {
-                                LeadHelper.Smethod105(ref leadPoint_1, leadPoint2);
+                                LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint2);
                                 leadPoint_1.RequireCamShape().InvalidateOverlayGeometry();
                                 return true;
                             }
@@ -686,7 +686,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             LeadPoint? leadPoint3 = LeadPointFactory.Smethod_9(updateLeadPointInput_0, num12, unitPoint_2);
                             if (leadPoint3 != null)
                             {
-                                LeadHelper.Smethod105(ref leadPoint_1, leadPoint3);
+                                LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint3);
                                 leadPoint_1.RequireCamShape().InvalidateOverlayGeometry();
                                 return true;
                             }
@@ -1743,7 +1743,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            LeadHelper.Smethod105(ref leadPoint_1, leadPoint4);
+            LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint4);
             return true;
         }
 
@@ -2018,7 +2018,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             LeadPoint? leadPoint = LeadPointFactory.Smethod11(newLeadPointManuallyInput_0, num12, unitPoint_1);
                             if (leadPoint != null)
                             {
-                                LeadHelper.Smethod105(ref leadPoint_1, leadPoint);
+                                LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint);
                                 return true;
                             }
                         }
@@ -2073,7 +2073,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             LeadPoint? leadPoint2 = LeadPointFactory.Smethod7(newLeadPointManuallyInput_0, num12, unitPoint_2);
                             if (leadPoint2 != null)
                             {
-                                LeadHelper.Smethod105(ref leadPoint_1, leadPoint2);
+                                LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint2);
                                 leadPoint_1.RequireCamShape().InvalidateOverlayGeometry();
                                 return true;
                             }
@@ -2083,7 +2083,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             LeadPoint? leadPoint3 = LeadPointFactory.Smethod_9(updateLeadPointInput_0, num12, unitPoint_2);
                             if (leadPoint3 != null)
                             {
-                                LeadHelper.Smethod105(ref leadPoint_1, leadPoint3);
+                                LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint3);
                                 leadPoint_1.RequireCamShape().InvalidateOverlayGeometry();
                                 return true;
                             }
@@ -3168,7 +3168,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            LeadHelper.Smethod105(ref leadPoint_1, leadPoint4);
+            LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint4);
             return true;
         }
 
@@ -3416,11 +3416,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             if (!flag11)
                             {
-                                LeadHelper.Smethod104(ref leadPoint1, activeConfiguration.DefaultLeadSettings);
+                                LeadHelper.ApplyLeadSettings(ref leadPoint1, activeConfiguration.DefaultLeadSettings);
                             }
                             else
                             {
-                                LeadHelper.Smethod104(ref leadPoint1, activeConfiguration.AlternativeLeadSettings);
+                                LeadHelper.ApplyLeadSettings(ref leadPoint1, activeConfiguration.AlternativeLeadSettings);
                             }
                         }
                         leadPoint1.CuttingDirection = CommonEnums.ERotationDirection.CW;
@@ -4650,7 +4650,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            LeadHelper.Smethod105(ref leadPoint1, leadPoint3);
+            LeadHelper.CopyLeadValues(ref leadPoint1, leadPoint3);
             return true;
         }
 
@@ -14998,12 +14998,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            IDrawObject? drawObject3 = LeadHelper.Smethod97(leadPoint_1, bool_2: true);
+            IDrawObject? drawObject3 = LeadHelper.CreateLeadOutShape(leadPoint_1, bool_2: true);
             if (drawObject3 == null)
             {
                 return false;
             }
-            IDrawObject? drawObject4 = LeadHelper.Smethod97(leadPoint_1, bool_2: false);
+            IDrawObject? drawObject4 = LeadHelper.CreateLeadOutShape(leadPoint_1, bool_2: false);
             if (drawObject4 == null)
             {
                 return false;

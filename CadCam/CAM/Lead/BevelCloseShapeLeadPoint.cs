@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    List<IDrawObject>? sideEdges = bool1 && newLeadPointInput0.RequireOriginalSideCloseShape().IsOuterShape && LeadHelper.Smethod43(newLeadPointInput0.OriginalSideCloseShape)
+                    List<IDrawObject>? sideEdges = bool1 && newLeadPointInput0.RequireOriginalSideCloseShape().IsOuterShape && LeadHelper.HasVaryingBevelSideHeight(newLeadPointInput0.OriginalSideCloseShape)
                         ? (newLeadPointInput0.OriginalSideCloseShape ?? throw new UnreachableException("OriginalSideCloseShape has no value.")).CloseShapeParam.DrawingObjects.CloneWithSameId()
                         : null;
                     List<IDrawObject> bevelEdges = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -492,7 +492,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         IDrawObject? drawObject = list2.FirstOrDefault(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting);
                         drawObject ??= list2.FirstOrDefault();
-                        LeadPoint? leadPoint = LeadHelper.Smethod102(drawObject, list_1);
+                        LeadPoint? leadPoint = LeadHelper.FindLeadPointOfShape(drawObject, list_1);
                         if (leadPoint != null)
                         {
                             list_2.AddRange([.. leadPoint.DrawObjects]);
@@ -702,7 +702,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (DeleteLeadInLeadOutHelper.DeleteLeadIn(list, leadPoint_))
                     {
                         bevelCloseShapeLeadPoint.BevelLeadPoints = [.. list.Cast<BevelLeadPoint>()];
-                        LeadHelper.Smethod91(camCanvas, toolPath, this, bevelCloseShapeLeadPoint, int_);
+                        LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, bevelCloseShapeLeadPoint, int_);
                     }
                 }
                 else
@@ -712,7 +712,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (DeleteLeadInLeadOutHelper.DeleteLeadOut(leadPoint_))
             {
-                LeadHelper.Smethod91(camCanvas, toolPath, this, bevelCloseShapeLeadPoint, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, bevelCloseShapeLeadPoint, int_);
             }
         }
 

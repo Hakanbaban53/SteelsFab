@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             canvas.DoInvalidate();
-            LeadHelper.Smethod5();
+            LeadHelper.ShowLeadDistortionWarning();
             CAxisHelper.ShowInvalidCAxisWarningMessage(canvas);
         }
 
@@ -267,7 +267,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
 
-            LeadPoint edited = LeadHelper.Smethod111(selection.OriginalLeadPoint) ? selection.RequireChildLeadPoint() : selection.LeadPoint;
+            LeadPoint edited = LeadHelper.IsChildLeadContainer(selection.OriginalLeadPoint) ? selection.RequireChildLeadPoint() : selection.LeadPoint;
             if (leadOut)
             {
                 edited.LeadOutObject = geometry;
@@ -296,7 +296,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             foreach (BevelLeadPoint edge in bevel.BevelLeadPoints)
                             {
-                                if (!matchEdge || LeadHelper.Smethod84(editedChild, edge))
+                                if (!matchEdge || LeadHelper.AreOnSameEdges(editedChild, edge))
                                 {
                                     return TransferLeadGeometry(leadIn, selection.RequireOriginalChildLeadPoint(), editedChild, edge);
                                 }
@@ -323,7 +323,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         foreach (AutoOrderedCommonCutLeadPoint edge in commonCut.AutoOrderedCommonCutLeadPoints)
                         {
-                            if (editedCommonCut.IsOuterLead == edge.IsOuterLead && (LeadHelper.Smethod84(editedCommonCut, edge)
+                            if (editedCommonCut.IsOuterLead == edge.IsOuterLead && (LeadHelper.AreOnSameEdges(editedCommonCut, edge)
                                 || ShapeHelper.Smethod95(editedCommonCut.OriginalDrawObject as CloseShapeTool, edge.OriginalDrawObject as CloseShapeTool)))
                             {
                                 return TransferLeadGeometry(leadIn, selection.RequireOriginalChildLeadPoint(), editedCommonCut, edge);
@@ -358,10 +358,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (LeadPoint edge in edges)
             {
                 bool matches = contour.IsOuterShape
-                    ? LeadHelper.Smethod85(selection.ChildLeadPoint, edge, start, canvas)
+                    ? LeadHelper.TryFindMatchingLeadOnMirroredPart(selection.ChildLeadPoint, edge, start, canvas)
                     : selection.OriginalLeadPoint.OriginalDrawObject is CloseShapeTool originalContour
                         && target.OriginalDrawObject is CloseShapeTool targetContour
-                        && LeadHelper.Smethod86(edge, originalContour, targetContour, start, canvas);
+                        && LeadHelper.TryFindMatchingLeadOnContour(edge, originalContour, targetContour, start, canvas);
                 if (matches)
                 {
                     return TransferLeadGeometry(!selection.IsLeadOutSelected, selection.RequireOriginalChildLeadPoint(), selection.ChildLeadPoint, edge);
@@ -579,7 +579,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         AutoOrderedCommonCutLeadPoint item2 = list_0[num].Item1;
                         if (TransferLeadGeometry(!bool_4, leadPoint_4, autoOrderedCommonCutLeadPoint_0, item2))
                         {
-                            Tuple<bool, bool> tuple = LeadHelper.Smethod119(bool_4, autoOrderedCommonCutCloseShapeLeadPoint_1, item2, list_1, ref flag);
+                            Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(bool_4, autoOrderedCommonCutCloseShapeLeadPoint_1, item2, list_1, ref flag);
                             if (!tuple.Item1 || !tuple.Item2)
                             {
                                 break;
@@ -616,7 +616,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         continue;
                     }
                     LeadPoint? leadPoint = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool.Id, selectedLeadPoint_1.Type);
-                    if (leadPoint != null && LeadHelper.Smethod89(selectedLeadPoint_1.OriginalLeadPoint) == LeadHelper.Smethod89(leadPoint))
+                    if (leadPoint != null && LeadHelper.GetLeadPointType(selectedLeadPoint_1.OriginalLeadPoint) == LeadHelper.GetLeadPointType(leadPoint))
                     {
                         int int_ = toolPath_0.IndexOf(leadPoint);
                         if (leadPoint.Clone() is LeadPoint leadPoint2 && CopyToMatchingLead(wpfcamCanvas_0, selectedLeadPoint_1, leadPoint2))
@@ -685,7 +685,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool flag3;
                     if (flag3 = ValidateModifiedLead(leadPoint_6, flag2, bool_4))
                     {
-                        flag3 = LeadHelper.Smethod1(leadPoint_6, checkLeadPointValidation_);
+                        flag3 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_6, checkLeadPointValidation_);
                     }
                     if (flag3)
                     {
@@ -754,7 +754,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool flag5;
                     if (flag5 = ValidateModifiedLead(leadPoint_7, flag4, bool_4))
                     {
-                        flag5 = LeadHelper.Smethod1(leadPoint_7, checkLeadPointValidation_);
+                        flag5 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_7, checkLeadPointValidation_);
                     }
                     if (flag5)
                     {
@@ -812,7 +812,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 LeadPoint? leadPoint_8 = null;
                 foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                 {
-                    if (LeadHelper.Smethod84(selection.ChildLeadPoint, microJointLeadPoint))
+                    if (LeadHelper.AreOnSameEdges(selection.ChildLeadPoint, microJointLeadPoint))
                     {
                         leadPoint_8 = microJointLeadPoint;
                         break;
@@ -823,7 +823,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool flag7;
                     if (flag7 = ValidateModifiedLead(leadPoint_8, flag6, bool_4))
                     {
-                        flag7 = LeadHelper.Smethod1(leadPoint_8, checkLeadPointValidation_);
+                        flag7 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_8, checkLeadPointValidation_);
                     }
                     if (flag7)
                     {
@@ -880,7 +880,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 LeadPoint? leadPoint_9 = null;
                 foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints)
                 {
-                    if (LeadHelper.Smethod84(selection.ChildLeadPoint, cutEdgeNotCutEdgeLeadPoint))
+                    if (LeadHelper.AreOnSameEdges(selection.ChildLeadPoint, cutEdgeNotCutEdgeLeadPoint))
                     {
                         leadPoint_9 = cutEdgeNotCutEdgeLeadPoint;
                         break;
@@ -891,10 +891,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool flag9;
                     if (!(flag9 = ValidateModifiedLead(leadPoint_9, flag8, bool_4)))
                     {
-                        LeadHelper.Smethod_4(bool_2: true);
+                        LeadHelper.SetLeadDistortionWarning(bool_2: true);
                     }
                     flag9 = true;
-                    if (flag9 = LeadHelper.Smethod1(leadPoint_9, checkLeadPointValidation_))
+                    if (flag9 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_9, checkLeadPointValidation_))
                     {
                         flag9 = LeadStrategyHelper.Smethod69(leadPoint_9);
                         CAxisHelper.UpdateCAxisAngles(leadPoint_9);
@@ -947,7 +947,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 AutoOrderedCommonCutLeadPoint? leadPoint = null;
                 foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints)
                 {
-                    if (LeadHelper.Smethod84(selection.ChildLeadPoint, autoOrderedCommonCutLeadPoint))
+                    if (LeadHelper.AreOnSameEdges(selection.ChildLeadPoint, autoOrderedCommonCutLeadPoint))
                     {
                         leadPoint = autoOrderedCommonCutLeadPoint;
                         break;
@@ -955,7 +955,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (leadPoint != null)
                 {
-                    Tuple<bool, bool> tuple = LeadHelper.Smethod119(selection.IsLeadOutSelected, autoOrderedCommonCutCloseShapeLeadPoint, leadPoint, list_, ref flag10);
+                    Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(selection.IsLeadOutSelected, autoOrderedCommonCutCloseShapeLeadPoint, leadPoint, list_, ref flag10);
                     if (tuple.Item1 && tuple.Item2)
                     {
                         wpfcamCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
@@ -1004,7 +1004,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag12;
             if (flag12 = ValidateModifiedLead(leadPoint_5, flag11, bool_4))
             {
-                flag12 = LeadHelper.Smethod1(leadPoint_5, checkLeadPointValidation_);
+                flag12 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_5, checkLeadPointValidation_);
             }
             if (flag12)
             {
@@ -1061,7 +1061,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool flag3;
                     if (flag3 = ValidateModifiedLead(leadPoint_, flag2, selectedLeadPoint_1.IsLeadOutSelected))
                     {
-                        flag3 = LeadHelper.Smethod1(leadPoint_, checkLeadPointValidation_);
+                        flag3 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_, checkLeadPointValidation_);
                     }
                     if (flag3)
                     {
@@ -1108,7 +1108,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag5;
                 if (flag5 = LeadStrategyHelper.Smethod69(childLeadPoint))
                 {
-                    flag5 = LeadHelper.Smethod1(childLeadPoint, checkLeadPointValidation_);
+                    flag5 = LeadHelper.AreLeadPointsInsideSheet(childLeadPoint, checkLeadPointValidation_);
                 }
                 if (flag5)
                 {
@@ -1146,7 +1146,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag7;
                 if (flag7 = ValidateModifiedLead(leadPoint_2, flag6, selectedLeadPoint_1.IsLeadOutSelected))
                 {
-                    flag7 = LeadHelper.Smethod1(leadPoint_2, checkLeadPointValidation_);
+                    flag7 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_2, checkLeadPointValidation_);
                 }
                 if (flag7)
                 {
@@ -1203,7 +1203,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag9;
                 if (flag9 = ValidateModifiedLead(leadPoint_3, flag8, selectedLeadPoint_1.IsLeadOutSelected))
                 {
-                    flag9 = LeadHelper.Smethod1(leadPoint_3, checkLeadPointValidation_);
+                    flag9 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_3, checkLeadPointValidation_);
                 }
                 if (flag9)
                 {
@@ -1260,10 +1260,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag11;
                 if (!(flag11 = ValidateModifiedLead(leadPoint_4, flag10, selectedLeadPoint_1.IsLeadOutSelected)))
                 {
-                    LeadHelper.Smethod_4(bool_2: true);
+                    LeadHelper.SetLeadDistortionWarning(bool_2: true);
                 }
                 flag11 = true;
-                if (flag11 = LeadHelper.Smethod1(leadPoint_4, checkLeadPointValidation_))
+                if (flag11 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_4, checkLeadPointValidation_))
                 {
                     flag11 = LeadStrategyHelper.Smethod69(leadPoint_4);
                     CAxisHelper.UpdateCAxisAngles(leadPoint_4);
@@ -1316,7 +1316,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                             where camshapeTool_0.UniqueID != selectedLeadPoint_1.LeadPoint.RequireCamShape().UniqueID && camshapeTool_0.CommoncutGroupId != selectedLeadPoint_1.LeadPoint.RequireCamShape().CommoncutGroupId
                                             select camshapeTool_0];
                 bool flag12 = false;
-                Tuple<bool, bool> tuple = LeadHelper.Smethod119(selectedLeadPoint_1.IsLeadOutSelected, edited, editedChild, list_, ref flag12);
+                Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(selectedLeadPoint_1.IsLeadOutSelected, edited, editedChild, list_, ref flag12);
                 if (tuple.Item1 && tuple.Item2)
                 {
                     if (selectedLeadPoint_1.RequireChildLeadPoint().IsModified)
@@ -1366,7 +1366,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag14;
                 if (flag14 = ValidateModifiedLead(leadPoint_5, flag13, selectedLeadPoint_1.IsLeadOutSelected))
                 {
-                    flag14 = LeadHelper.Smethod1(leadPoint_5, checkLeadPointValidation_);
+                    flag14 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_5, checkLeadPointValidation_);
                 }
                 if (flag14)
                 {
@@ -1551,7 +1551,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private bool Method27(SelectedLeadPoint selection, double length)
         {
             LeadPoint? child = selection.ChildLeadPoint;
-            LeadPoint? edited = LeadHelper.Smethod111(selection.OriginalLeadPoint) ? child : selection.LeadPoint;
+            LeadPoint? edited = LeadHelper.IsChildLeadContainer(selection.OriginalLeadPoint) ? child : selection.LeadPoint;
             if (selection.LeadPointIndex < 0 || edited == null)
             {
                 return false;
@@ -1749,7 +1749,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         AutoOrderedCommonCutLeadPoint item2 = list_0[num].Item1;
                         if (Method31(bool_4, item2, double_0))
                         {
-                            Tuple<bool, bool> tuple = LeadHelper.Smethod119(bool_4, autoOrderedCommonCutCloseShapeLeadPoint_1, item2, list_1, ref flag);
+                            Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(bool_4, autoOrderedCommonCutCloseShapeLeadPoint_1, item2, list_1, ref flag);
                             if (!tuple.Item1 || !tuple.Item2)
                             {
                                 break;
@@ -1886,7 +1886,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            if (LeadHelper.Smethod89(selectedLeadPoint_1.OriginalLeadPoint) != LeadHelper.Smethod89(leadPoint_4))
+            if (LeadHelper.GetLeadPointType(selectedLeadPoint_1.OriginalLeadPoint) != LeadHelper.GetLeadPointType(leadPoint_4))
             {
                 return false;
             }

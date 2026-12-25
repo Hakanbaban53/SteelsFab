@@ -390,7 +390,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         });
                         _ = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, midPoint);
                         LeadHelper.SetLeadValidationParameters();
-                        flag = LeadHelper.Smethod130(iDrawObject_, cAMShapeTool_, midPoint, wPFCamCanvas, boolean_);
+                        flag = LeadHelper.TryAddLeadPointAt(iDrawObject_, cAMShapeTool_, midPoint, wPFCamCanvas, boolean_);
                     }
                 }
                 foreach (CloseShapeTool item2 in hashSet)
@@ -402,7 +402,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CAxisHelper.ShowInvalidCAxisWarningMessage(wPFCamCanvas);
                 }
                 configuration.PipeZeroLeadInOut = pipeZeroLeadInOut;
-                LeadHelper.Smethod5();
+                LeadHelper.ShowLeadDistortionWarning();
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {

@@ -235,7 +235,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num3 != -1)
                     {
                         leadPoint.RequireCamShape().UpdateMeasurementsAndLocation();
-                        UnitPoint unitPoint_2 = LeadHelper.Smethod124(camshapeTool_0, leadPoint.RequireCamShape(), centerOfGravityPoint, unitPoint_1, unitPoint, unitPoint2, unitPoint3, unitPoint4, num);
+                        UnitPoint unitPoint_2 = LeadHelper.MapPointBetweenParts(camshapeTool_0, leadPoint.RequireCamShape(), centerOfGravityPoint, unitPoint_1, unitPoint, unitPoint2, unitPoint3, unitPoint4, num);
                         if (idrawObject_0 is CloseShapeTool)
                         {
                             _ = Method2(wpfcamCanvas_0, leadPoint.RequireCamShape(), leadPoint.OriginalDrawObject, unitPoint_2, bool_3, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
@@ -316,7 +316,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num5 != -1)
                     {
                         autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().UpdateMeasurementsAndLocation();
-                        UnitPoint unitPoint_3 = LeadHelper.Smethod124(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape(), centerOfGravityPoint, unitPoint_1, unitPoint, unitPoint2, unitPoint3, unitPoint4, num);
+                        UnitPoint unitPoint_3 = LeadHelper.MapPointBetweenParts(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape(), centerOfGravityPoint, unitPoint_1, unitPoint, unitPoint2, unitPoint3, unitPoint4, num);
                         _ = Method2(wpfcamCanvas_0, autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape(), autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_3, bool_3: false, ref leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
                     }
                 }
@@ -402,7 +402,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 continue;
                             }
-                            UnitPoint unitPoint = LeadHelper.Smethod125(closeShapeTool, autoOrderedCommonCutLeadPoint3.OriginalSideCloseShape, closeShapeTool.CenterOfGravityPoint, unitPoint_1, tuple.Item1, tuple.Item2, tuple.Item3, tuple.Item4, camshapeTool_0.RotationAngle, camshapeTool_0.RotationAngle, camshapeTool_0.Rotation);
+                            UnitPoint unitPoint = LeadHelper.MapPointBetweenContours(closeShapeTool, autoOrderedCommonCutLeadPoint3.OriginalSideCloseShape, closeShapeTool.CenterOfGravityPoint, unitPoint_1, tuple.Item1, tuple.Item2, tuple.Item3, tuple.Item4, camshapeTool_0.RotationAngle, camshapeTool_0.RotationAngle, camshapeTool_0.Rotation);
                             if (unitPoint.IsEmpty)
                             {
                                 continue;
@@ -418,7 +418,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             }
                         }
                     }
-                    if (!LeadHelper.Smethod34(wpfcamCanvas_0, autoOrderedCommonCutCloseShapeLeadPoint2, list4, toolPath, list_1, leadPointValidityInput_0))
+                    if (!LeadHelper.TryApplyCommonCutLeadEdits(wpfcamCanvas_0, autoOrderedCommonCutCloseShapeLeadPoint2, list4, toolPath, list_1, leadPointValidityInput_0))
                     {
                         return;
                     }
@@ -460,7 +460,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    UnitPoint unitPoint2 = LeadHelper.Smethod125(closeShapeTool, autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape, (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CenterOfGravityPoint, unitPoint_1, (tuple ?? throw new UnreachableException("tuple has no value.")).Item1, tuple.Item2, tuple.Item3, tuple.Item4, camshapeTool_0.RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Rotation);
+                    UnitPoint unitPoint2 = LeadHelper.MapPointBetweenContours(closeShapeTool, autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape, (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CenterOfGravityPoint, unitPoint_1, (tuple ?? throw new UnreachableException("tuple has no value.")).Item1, tuple.Item2, tuple.Item3, tuple.Item4, camshapeTool_0.RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().RotationAngle, autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Rotation);
                     if (unitPoint2.IsEmpty)
                     {
                         continue;
@@ -475,7 +475,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                     }
                 }
-                if (list6 != null && list6.Count != 0 && !LeadHelper.Smethod34(wpfcamCanvas_0, autoOrderedCommonCutCloseShapeLeadPoint3, list6, toolPath, list_1, leadPointValidityInput_0))
+                if (list6 != null && list6.Count != 0 && !LeadHelper.TryApplyCommonCutLeadEdits(wpfcamCanvas_0, autoOrderedCommonCutCloseShapeLeadPoint3, list6, toolPath, list_1, leadPointValidityInput_0))
                 {
                     break;
                 }
@@ -507,7 +507,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (Method8(leadPoint) && (!(leadPoint.RequireCamShape().UniqueID != camshapeTool_0.UniqueID) || !(leadPoint.RequireCamShape().Id != camshapeTool_0.Id) || !(Convert.ToString(leadPoint.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture))) && (!bool_3 || ShapeHelper.Smethod93(camshapeTool_0, leadPoint.CamShape)) && !(leadPoint.RequireOriginalDrawObject().FamilyId != idrawObject_0.FamilyId))
                 {
                     leadPoint.RequireCamShape().UpdateMeasurementsAndLocation();
-                    UnitPoint unitPoint_7 = LeadHelper.Smethod124(camshapeTool_0, leadPoint.RequireCamShape(), unitPoint_1, unitPoint_2, unitPoint_3, unitPoint_4, unitPoint_5, unitPoint_6, double_0);
+                    UnitPoint unitPoint_7 = LeadHelper.MapPointBetweenParts(camshapeTool_0, leadPoint.RequireCamShape(), unitPoint_1, unitPoint_2, unitPoint_3, unitPoint_4, unitPoint_5, unitPoint_6, double_0);
                     if (idrawObject_0 is CloseShapeTool)
                     {
                         _ = Method2(wpfcamCanvas_0, leadPoint.RequireCamShape(), leadPoint.RequireOriginalDrawObject(), unitPoint_7, bool_3: true, ref leadPointValidityInput_0.IsCheckIntersectionWithOtherShapes);

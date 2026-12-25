@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
 
-                    LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+                    LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
                     LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
                     await ChangeCuttingDirection(selectedLeadPoint, iDrawObject_, cAMShapeTool_, wPFCamCanvas, boolean_, unitPoint_1, @class.BevelCuttingType_0).ConfigureAwait(true);
                 }
@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
 
-                    LeadHelper.Smethod_4(bool_2: false, bool_3: true);
+                    LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
                     LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
                     Method2(leadPointBasedOnLeadDrawingObjects, remnantTool, wPFCamCanvas, unitPoint_1);
                 }
@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (leadPoint != null)
             {
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (LeadHelper.Smethod1(leadPoint))
+                if (LeadHelper.AreLeadPointsInsideSheet(leadPoint))
                 {
                     toolPath[index] = leadPoint;
                     wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -269,7 +269,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     updateLeadPointInput2.BevelType = bevelCuttingType_0;
                     leadPoint = Method9(selectedLeadPoint_0, updateLeadPointInput2);
                 }
-                LeadHelper.Smethod5(wpfcamCanvas_0);
+                LeadHelper.ShowLeadDistortionWarning(wpfcamCanvas_0);
                 if (updateLeadPointInput2.IsValid != true)
                 {
                     CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
@@ -285,7 +285,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
 
                 ApplyOperationMode = mode;
-                if (mode == CommonEnums.ApplyOperationMode.OnlyCurrentPart && !LeadHelper.Smethod1(leadPoint))
+                if (mode == CommonEnums.ApplyOperationMode.OnlyCurrentPart && !LeadHelper.AreLeadPointsInsideSheet(leadPoint))
                 {
                     return;
                 }
@@ -493,7 +493,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     LeadPoint leadPoint_ = cutEdgeNotCutEdgeLeadPoint;
                     if (!CutEdgeNotCutEdgeCloseShapeLeadPoint.IsValidLeadPoints(cutEdgeNotCutEdgeLeadPoint.OriginalSideCloseShape, ref leadPoint_, leadPoint_.IsOuterLead ? (!leadPoint_.IsOuterLead) : leadPoint_.IsOuterLead))
                     {
-                        LeadHelper.Smethod_4(bool_2: true);
+                        LeadHelper.SetLeadDistortionWarning(bool_2: true);
                     }
                 }
                 cutEdgeNotCutEdgeCloseShapeLeadPoint.LeadInPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.First().LeadInPoint;
@@ -708,7 +708,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     updateLeadPointInput0.TargetShape = null;
                     updateLeadPointInput0.LeadObjectCuttingDirection = leadPoint.LeadCuttingDirection;
                     LeadPoint? leadPoint2 = Method3(wpfcamCanvas0, num, leadPoint, selectedLeadPoint0, updateLeadPointInput0, bool3);
-                    if (leadPoint2 == null || !LeadHelper.Smethod1(leadPoint2))
+                    if (leadPoint2 == null || !LeadHelper.AreLeadPointsInsideSheet(leadPoint2))
                     {
                         continue;
                     }
@@ -755,7 +755,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         updateLeadPointInput_0.TargetShape = null;
                         updateLeadPointInput_0.LeadObjectCuttingDirection = leadPoint.LeadCuttingDirection;
                         LeadPoint? leadPoint2 = Method3(wpfcamCanvas_0, num, leadPoint, selectedLeadPoint_0, updateLeadPointInput_0, bool_4);
-                        if (leadPoint2 == null || !LeadHelper.Smethod1(leadPoint2))
+                        if (leadPoint2 == null || !LeadHelper.AreLeadPointsInsideSheet(leadPoint2))
                         {
                             continue;
                         }
@@ -792,7 +792,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            if (LeadHelper.Smethod89(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.Smethod89(leadPoint_0))
+            if (LeadHelper.GetLeadPointType(selectedLeadPoint_0.OriginalLeadPoint) != LeadHelper.GetLeadPointType(leadPoint_0))
             {
                 return false;
             }

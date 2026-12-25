@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     int int_0 = 0;
                     List<string> list_1 = [];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    bool flag2 = LeadHelper.Smethod43(closedShapeOuterLayer);
+                    bool flag2 = LeadHelper.HasVaryingBevelSideHeight(closedShapeOuterLayer);
                     bool flag3 = LeadPoint.Smethod_3(closedShapeOuterLayer);
                     if (flag2)
                     {
@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
                     foreach (CloseShapeTool item in closedShapeInnerObjects)
                     {
-                        if (flag2 = LeadHelper.Smethod43(item))
+                        if (flag2 = LeadHelper.HasVaryingBevelSideHeight(item))
                         {
                             int_0++;
                             list_1.Add(item.Id);
@@ -174,7 +174,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         List<CloseShapeTool> closedShapeInnerObjects2 = camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool item2 in closedShapeInnerObjects2)
                         {
-                            if (LeadHelper.Smethod43(item2))
+                            if (LeadHelper.HasVaryingBevelSideHeight(item2))
                             {
                                 int_1++;
                                 list_3.Add(item2.Id);

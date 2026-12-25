@@ -187,9 +187,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return Method_1(wpfcamCanvas_0, camshapeTool_0, list_0, closeShapeTool_0, loopSetting_0);
             }
-            LeadPoint? leadPoint4 = LeadHelper.Smethod94(leadPoint);
-            LeadPoint? leadPoint5 = LeadHelper.Smethod94(leadPoint2);
-            LeadPoint? leadPoint6 = LeadHelper.Smethod94(leadPoint3);
+            LeadPoint? leadPoint4 = LeadHelper.CloneLeadPoint(leadPoint);
+            LeadPoint? leadPoint5 = LeadHelper.CloneLeadPoint(leadPoint2);
+            LeadPoint? leadPoint6 = LeadHelper.CloneLeadPoint(leadPoint3);
             bool flag = false;
             bool flag2 = false;
             bool flag3 = false;
@@ -294,17 +294,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (flag2 && leadPoint != null && leadPoint4 != null)
             {
                 int int_ = toolPath.IndexOf(leadPoint);
-                LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint, leadPoint4, int_);
+                LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas_0, toolPath, leadPoint, leadPoint4, int_);
             }
             if (flag3 && leadPoint2 != null && leadPoint5 != null)
             {
                 int int_2 = toolPath.IndexOf(leadPoint2);
-                LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint2, leadPoint5, int_2);
+                LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas_0, toolPath, leadPoint2, leadPoint5, int_2);
             }
             if (flag4 && leadPoint3 != null && leadPoint6 != null)
             {
                 int int_3 = toolPath.IndexOf(leadPoint3);
-                LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint3, leadPoint6, int_3);
+                LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas_0, toolPath, leadPoint3, leadPoint6, int_3);
             }
 
             bool flag6 = false;

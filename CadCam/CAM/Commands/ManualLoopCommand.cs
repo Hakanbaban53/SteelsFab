@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                     if (flag3)
                     {
-                        LeadHelper.Smethod90(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
+                        LeadHelper.ReplaceSelectedLeadPoint(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
                     }
                     if (flag4)
                     {
@@ -263,7 +263,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                     if (flag5)
                     {
-                        LeadHelper.Smethod90(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
+                        LeadHelper.ReplaceSelectedLeadPoint(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
                     }
                     wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }

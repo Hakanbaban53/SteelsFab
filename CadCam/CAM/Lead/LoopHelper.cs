@@ -1626,7 +1626,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             foreach (CAMShapeTool item in list0)
             {
                 CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.RequireClosedShapeOuterLayer();
-                if (LeadHelper.Smethod43(closedShapeOuterLayer))
+                if (LeadHelper.HasVaryingBevelSideHeight(closedShapeOuterLayer))
                 {
                     ArgumentNullException.ThrowIfNull(toolPath0);
                     if (toolPath0.FindLeadPointIndexByCloseShapeID(closedShapeOuterLayer.Id, BevelCuttingType.Side) != -1)
@@ -1677,7 +1677,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
 
-            LeadPoint? lead = LeadHelper.Smethod111(selectedLeadPoint0.LeadPoint)
+            LeadPoint? lead = LeadHelper.IsChildLeadContainer(selectedLeadPoint0.LeadPoint)
                 ? selectedLeadPoint0.ChildLeadPoint
                 : selectedLeadPoint0.LeadPoint;
             return lead != null && HasLoops(lead.DrawObjects);
@@ -1716,7 +1716,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
             LeadPoint parent = selectedLeadPoint_0.LeadPoint;
             List<IDrawObject> edges = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            if (!LeadHelper.Smethod111(parent))
+            if (!LeadHelper.IsChildLeadContainer(parent))
             {
                 ReplaceLeadDrawing(parent, edges);
                 return;
@@ -2439,7 +2439,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     return true;
                 }
             }
-            CloseShapeTool? closeShapeTool_ = LeadHelper.Smethod93(selectedLeadPoint0.LeadPoint, bevelCuttingType_);
+            CloseShapeTool? closeShapeTool_ = LeadHelper.GetBevelContour(selectedLeadPoint0.LeadPoint, bevelCuttingType_);
             camshapeTool0 ??= selectedLeadPoint0.LeadPoint.CamShape;
             return IsValidLoop(wpfcamCanvas0, camshapeTool0, closeShapeTool_, list0);
         }

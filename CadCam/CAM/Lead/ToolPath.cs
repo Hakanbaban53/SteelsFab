@@ -565,7 +565,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (!rotatedLeadPoints.Item2.IsNullOrEmpty())
                 {
-                    LeadHelper.Smethod92(wpfcamCanvas0, this, rotatedLeadPoints.Item2, bool0);
+                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, this, rotatedLeadPoints.Item2, bool0);
                     UpdateToolPathDrawing();
                 }
                 return true;
@@ -589,7 +589,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 num = IndexOf(item);
                 if (num != -1)
                 {
-                    LeadPoint leadPoint = LeadHelper.Smethod94(item)
+                    LeadPoint leadPoint = LeadHelper.CloneLeadPoint(item)
                         ?? throw new LeadPointFailedException();
                     if (!LeadHelper.RotateLeadPoint(leadPoint, double0, unitPoint0))
                     {
@@ -604,7 +604,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.RequireOriginalDrawObject().Id == outerTopBevelCloseShape.Id);
                 if (num2 != -1)
                 {
-                    LeadPoint leadPoint2 = LeadHelper.Smethod94(base[num2])
+                    LeadPoint leadPoint2 = LeadHelper.CloneLeadPoint(base[num2])
                         ?? throw new LeadPointFailedException();
                     if (!LeadHelper.RotateLeadPoint(leadPoint2, double0, unitPoint0))
                     {
@@ -618,7 +618,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 int num3 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.RequireOriginalDrawObject().Id == outerBottomBevelCloseShape.Id);
                 if (num3 != -1)
                 {
-                    LeadPoint leadPoint3 = LeadHelper.Smethod94(base[num3])
+                    LeadPoint leadPoint3 = LeadHelper.CloneLeadPoint(base[num3])
                         ?? throw new LeadPointFailedException();
                     if (!LeadHelper.RotateLeadPoint(leadPoint3, double0, unitPoint0))
                     {
@@ -634,7 +634,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     num = IndexOf(item2);
                     if (num != -1)
                     {
-                        LeadPoint leadPoint4 = LeadHelper.Smethod94(item2)
+                        LeadPoint leadPoint4 = LeadHelper.CloneLeadPoint(item2)
                             ?? throw new LeadPointFailedException();
                         if (!LeadHelper.RotateLeadPoint(leadPoint4, double0, unitPoint0))
                         {
@@ -648,7 +648,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     int num4 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.RequireOriginalDrawObject().Id == topBevelCloseShape.Id);
                     if (num4 != -1)
                     {
-                        LeadPoint leadPoint5 = LeadHelper.Smethod94(base[num4])
+                        LeadPoint leadPoint5 = LeadHelper.CloneLeadPoint(base[num4])
                             ?? throw new LeadPointFailedException();
                         if (!LeadHelper.RotateLeadPoint(leadPoint5, double0, unitPoint0))
                         {
@@ -664,7 +664,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 int num5 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.RequireOriginalDrawObject().Id == bottomBevelCloseShape.Id);
                 if (num5 != -1)
                 {
-                    LeadPoint leadPoint6 = LeadHelper.Smethod94(base[num5])
+                    LeadPoint leadPoint6 = LeadHelper.CloneLeadPoint(base[num5])
                         ?? throw new LeadPointFailedException();
                     if (!LeadHelper.RotateLeadPoint(leadPoint6, double0, unitPoint0))
                     {
@@ -678,7 +678,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LeadPoint? leadPoint7 = FindLeadPoint(markingShape);
                 if (leadPoint7 != null)
                 {
-                    LeadPoint leadPoint8 = LeadHelper.Smethod94(leadPoint7)
+                    LeadPoint leadPoint8 = LeadHelper.CloneLeadPoint(leadPoint7)
                         ?? throw new LeadPointFailedException();
                     if (!LeadHelper.RotateLeadPoint(leadPoint8, double0, unitPoint0))
                     {
@@ -693,7 +693,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LeadPoint? leadPoint9 = FindLeadPoint(openShape);
                 if (leadPoint9 != null)
                 {
-                    LeadPoint leadPoint10 = LeadHelper.Smethod94(leadPoint9)
+                    LeadPoint leadPoint10 = LeadHelper.CloneLeadPoint(leadPoint9)
                         ?? throw new LeadPointFailedException();
                     if (!LeadHelper.RotateLeadPoint(leadPoint10, double0, unitPoint0))
                     {
@@ -708,7 +708,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LeadPoint? leadPoint11 = FindLeadPoint(commonCutObject);
                 if (leadPoint11 != null)
                 {
-                    LeadPoint leadPoint12 = LeadHelper.Smethod94(leadPoint11)
+                    LeadPoint leadPoint12 = LeadHelper.CloneLeadPoint(leadPoint11)
                         ?? throw new LeadPointFailedException();
                     if (!LeadHelper.RotateLeadPoint(leadPoint12, double0, unitPoint0))
                     {
@@ -720,7 +720,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (dictionary != null && dictionary.Count != 0)
             {
-                LeadHelper.Smethod92(wpfcamCanvas0, this, dictionary, bool0);
+                LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, this, dictionary, bool0);
                 UpdateToolPathDrawing();
                 return true;
             }
@@ -743,7 +743,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (!mirroredLeadPoints.Item2.IsNullOrEmpty())
                 {
-                    LeadHelper.Smethod92(wpfcamCanvas0, this, mirroredLeadPoints.Item2, bool_2: true);
+                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, this, mirroredLeadPoints.Item2, bool_2: true);
                     UpdateToolPathDrawing();
                 }
                 return true;
@@ -934,11 +934,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     ?? throw new InvalidOperationException("A close-shape lead point must reference a closed shape.");
                 if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
-                    LeadHelper.Smethod98(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.EOperationMode.MicroJoint);
+                    LeadHelper.SetBevelShapesOperationMode(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.EOperationMode.MicroJoint);
                 }
                 else if (leadPoint_0 is OuterCloseShapeLeadPoint outerCloseShapeLeadPoint && leadPoint_0.LeadPointType == CommonEnums.LeadPointType.TransitBevelLeadpoint)
                 {
-                    LeadHelper.Smethod99(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.EOperationMode.MicroJoint);
+                    LeadHelper.SetOuterShapesOperationMode(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.EOperationMode.MicroJoint);
                 }
                 originalCloseShape.LeadPoint = leadPoint_0;
                 leadPoint_0.CamShape?.InvalidateOverlayGeometry();
@@ -981,11 +981,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     ?? throw new InvalidOperationException("A close-shape lead point must reference a closed shape.");
                 if (leadPoint_0 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
-                    LeadHelper.Smethod98(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.EOperationMode.Cutting);
+                    LeadHelper.SetBevelShapesOperationMode(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.OriginalSideCloseShape, CommonEnums.EOperationMode.Cutting);
                 }
                 else if (leadPoint_0 is OuterCloseShapeLeadPoint outerCloseShapeLeadPoint)
                 {
-                    LeadHelper.Smethod99(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.EOperationMode.MicroJoint);
+                    LeadHelper.SetOuterShapesOperationMode(outerCloseShapeLeadPoint, originalCloseShape, CommonEnums.EOperationMode.MicroJoint);
                 }
                 originalCloseShape.LeadPoint = null;
                 leadPoint_0.RequireCamShape().InvalidateOverlayGeometry();
@@ -1012,7 +1012,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<LeadPoint>? list = LeadHelper.GenerateToolPathInParentToChildOrder(camCanvas.GetCamShapes(), camCanvas);
             if (list != null)
             {
-                LeadHelper.Smethod42(this, list, camCanvas.ConfigurationSettings);
+                LeadHelper.MergeIntoToolPath(this, list, camCanvas.ConfigurationSettings);
             }
             camCanvas.MarkToolPathCurrent();
         }
@@ -1188,7 +1188,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<LeadPoint>? list = LeadHelper.GenerateToolPathAsPerCuttingPathStrategy(camCanvas.GetCamShapes(), camCanvas, cuttingPathStragtegyMode_0);
             if (list != null)
             {
-                LeadHelper.Smethod42(this, list, camCanvas.ConfigurationSettings);
+                LeadHelper.MergeIntoToolPath(this, list, camCanvas.ConfigurationSettings);
             }
             camCanvas.MarkToolPathCurrent();
         }

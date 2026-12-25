@@ -353,7 +353,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (FoundLeadPoint != null)
             {
-                LeadHelper.Smethod90(wpfcamCanvas_0, wpfcamCanvas_0.ToolPath, FoundLeadPoint);
+                LeadHelper.ReplaceSelectedLeadPoint(wpfcamCanvas_0, wpfcamCanvas_0.ToolPath, FoundLeadPoint);
             }
             wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }

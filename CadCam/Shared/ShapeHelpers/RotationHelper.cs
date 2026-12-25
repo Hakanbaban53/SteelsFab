@@ -261,7 +261,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         if (leadPoint.Clone() is OriginLeadPoint originLeadPoint)
                         {
                             originLeadPoint.ChangeOrigin(wpfcamCanvas0.OriginPoint);
-                            LeadHelper.Smethod91(wpfcamCanvas0, wpfcamCanvas0.ToolPath, leadPoint, originLeadPoint, 0);
+                            LeadHelper.ReplaceLeadPointWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, leadPoint, originLeadPoint, 0);
                         }
                     }
                     for (int j = 0; j < list1.Count; j++)
@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                             _ = item.Value.Move(unitPoint_1);
                                         }
                                     }
-                                    LeadHelper.Smethod92(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints.Item2, bool_2: false);
+                                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints.Item2, bool_2: false);
                                 }
                             }
                             else
@@ -326,7 +326,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                             _ = item2.Value.Move(unitPoint_1);
                                         }
                                     }
-                                    LeadHelper.Smethod92(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints2.Item2, bool_2: false);
+                                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints2.Item2, bool_2: false);
                                 }
                             }
                             else
@@ -359,7 +359,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                         _ = item3.Value.Move(unitPoint_1);
                                     }
                                 }
-                                LeadHelper.Smethod92(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints3.Item2, bool_2: false);
+                                LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints3.Item2, bool_2: false);
                             }
                         }
                     }
@@ -423,7 +423,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else
                 {
-                    if (LeadHelper.Smethod94(toolPath0[num]) is not { } leadPoint5
+                    if (LeadHelper.CloneLeadPoint(toolPath0[num]) is not { } leadPoint5
                         || !LeadHelper.RotateLeadPoint(leadPoint5, double0, unitPoint0))
                     {
                         return result;
@@ -493,7 +493,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                     else
                     {
-                        if (LeadHelper.Smethod94(toolPath0[num]) is not { } leadPoint11
+                        if (LeadHelper.CloneLeadPoint(toolPath0[num]) is not { } leadPoint11
                             || !LeadHelper.RotateLeadPoint(leadPoint11, double0, unitPoint0))
                         {
                             return result;
@@ -538,7 +538,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 LeadPoint? leadPoint14 = toolPath0.FindLeadPoint(markingShape);
                 if (leadPoint14 != null)
                 {
-                    if (LeadHelper.Smethod94(leadPoint14) is not { } leadPoint15
+                    if (LeadHelper.CloneLeadPoint(leadPoint14) is not { } leadPoint15
                         || !LeadHelper.RotateLeadPoint(leadPoint15, double0, unitPoint0))
                     {
                         return result;
@@ -551,7 +551,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 LeadPoint? leadPoint16 = toolPath0.FindLeadPoint(openShape);
                 if (leadPoint16 != null)
                 {
-                    if (LeadHelper.Smethod94(leadPoint16) is not { } leadPoint17
+                    if (LeadHelper.CloneLeadPoint(leadPoint16) is not { } leadPoint17
                         || !LeadHelper.RotateLeadPoint(leadPoint17, double0, unitPoint0))
                     {
                         return result;
@@ -564,7 +564,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 LeadPoint? leadPoint18 = toolPath0.FindLeadPoint(commonCutObject);
                 if (leadPoint18 != null)
                 {
-                    if (LeadHelper.Smethod94(leadPoint18) is not { } leadPoint19
+                    if (LeadHelper.CloneLeadPoint(leadPoint18) is not { } leadPoint19
                         || !LeadHelper.RotateLeadPoint(leadPoint19, double0, unitPoint0))
                     {
                         return result;
@@ -589,7 +589,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return result;
             }
-            if (LeadHelper.Smethod94(leadPoint) is not { } leadPoint2 || !leadPoint2.Rotate(double0, unitPoint0))
+            if (LeadHelper.CloneLeadPoint(leadPoint) is not { } leadPoint2 || !leadPoint2.Rotate(double0, unitPoint0))
             {
                 return result;
             }
@@ -612,7 +612,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 LeadPoint? leadPoint = toolPath0.FindLeadPoint(textMarkCloseShape);
                 if (leadPoint != null)
                 {
-                    if (LeadHelper.Smethod94(leadPoint) is { } leadPoint2 && leadPoint2.Rotate(double0, unitPoint0))
+                    if (LeadHelper.CloneLeadPoint(leadPoint) is { } leadPoint2 && leadPoint2.Rotate(double0, unitPoint0))
                     {
                         dictionary.Add(toolPath0.IndexOf(leadPoint), leadPoint2);
                         continue;
