@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.Shared.IWshRuntimeLibrary;
 using System.Diagnostics;
 using SteelsFab.Data;
 using System;
@@ -72,9 +71,10 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                IWshShellClass? wshShell = (IWshShellClass?)Activator.CreateInstance(Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")) ?? throw new UnreachableException("The shortcut class has no type."));
-                IWshShortcut wshShortcut = (IWshShortcut)(dynamic)(wshShell ?? throw new UnreachableException("wshShell has no value.")).CreateShortcut(string_0);
-                return wshShortcut.TargetPath;
+                // WScript.Shell, called late-bound so that no interface declarations are needed.
+                Type shellType = Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")) ?? throw new UnreachableException("The shortcut class has no type.");
+                dynamic shell = Activator.CreateInstance(shellType) ?? throw new UnreachableException("The shortcut class has no instance.");
+                return shell.CreateShortcut(string_0).TargetPath;
             }
             catch (COMException)
             {
