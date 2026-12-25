@@ -13,6 +13,11 @@ namespace SteelsFab.Tests
         private static readonly Dictionary<string, string> Renamed = new(StringComparer.Ordinal)
         {
             ["ShapeIntersectionHelperExtended"] = "ShapeIntersectionHelper",
+            ["MarkigOptionSettingValue"] = "MarkingOptionSettingValue",
+            ["ParameterePair"] = "ParameterPair",
+            ["UnDoRedoTextMarkAdd"] = "UndoRedoTextMarkAdd",
+            ["UnDoRedoTextMarkRemove"] = "UndoRedoTextMarkRemove",
+            ["MarkingFailtype"] = "MarkingFailType",
             ["ShapeHelperExtended"] = "ShapeOffsetHelper",
             ["UndoRedoBevelOffsetExtended"] = "UndoRedoBevelContourOffset",
         };

@@ -1,18 +1,16 @@
 using System;
 
 [AttributeUsage(AttributeTargets.Property, Inherited = false, AllowMultiple = false)]
-internal sealed class Attribute0 : Attribute
+internal sealed class PropertyOrderAttribute : Attribute
 {
-    public int Int32_0 { get; }
+    public int Order { get; }
 
-    public Attribute0(int int_1)
+    public PropertyOrderAttribute(int order)
     {
-        if (int_1 < 0)
+        if (order < 0)
         {
             throw new ArgumentException("Invalid argument Order");
         }
-        Int32_0 = int_1;
+        Order = order;
     }
-
-    public int Int_1 { get; }
 }

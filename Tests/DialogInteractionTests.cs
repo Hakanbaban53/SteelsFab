@@ -2286,7 +2286,7 @@ namespace SteelsFab.Tests
             {
                 VesselRadialPipes branch = new(65, 85, 105, 0, 90);
                 PipeBranchEditor content = new([branch]);
-                PipesFrm dialog = new(content) { Width = 344, Height = 312 };
+                PipesWindow dialog = new(content) { Width = 344, Height = 312 };
                 Window owner = new();
                 owner.Show();
                 try
@@ -2333,7 +2333,7 @@ namespace SteelsFab.Tests
             _ = await session.Dispatch(async () =>
             {
                 PipeBranchEditor content = new([new VesselRadialPipes(65, 85, 105, 0, 90)]);
-                PipesFrm dialog = new(content);
+                PipesWindow dialog = new(content);
                 Window owner = new();
                 owner.Show();
                 try
@@ -4599,7 +4599,7 @@ namespace SteelsFab.Tests
                 }
 
                 Window dialog = embedded ? new Window { Width = 360, Height = 640, Content = form }
-                    : new FrmConsumableCostManagment(form);
+                    : new FrmConsumableCostManagement(form);
                 TaskCompletionSource loaded = new(TaskCreationOptions.RunContinuationsAsynchronously);
                 dialog.Loaded += (_, _) => loaded.SetResult();
                 owner.Show();

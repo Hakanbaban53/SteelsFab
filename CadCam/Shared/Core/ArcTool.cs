@@ -343,9 +343,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
-                VertextSnapPoint item = new(this, ArcParam.StartPoint);
+                VertexSnapPoint item = new(this, ArcParam.StartPoint);
                 list.Add(item);
-                VertextSnapPoint item2 = new(this, ArcParam.EndPoint);
+                VertexSnapPoint item2 = new(this, ArcParam.EndPoint);
                 list.Add(item2);
             }
             if (snapPointSettings.CenterSnapPointEnable)
@@ -415,7 +415,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (snapPointSettings.MidPointSnapPointEnable)
             {
-                VertextSnapPoint item7 = new(this, ArcParam.ArcCenter);
+                VertexSnapPoint item7 = new(this, ArcParam.ArcCenter);
                 list.Add(item7);
             }
             return list;
@@ -427,9 +427,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
-                VertextSnapPoint item = new(this, ArcParam.StartPoint);
+                VertexSnapPoint item = new(this, ArcParam.StartPoint);
                 list.Add(item);
-                VertextSnapPoint item2 = new(this, ArcParam.EndPoint);
+                VertexSnapPoint item2 = new(this, ArcParam.EndPoint);
                 list.Add(item2);
                 ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             }
@@ -443,7 +443,7 @@ namespace SteelsFab.CadCam.Shared.Core
             if (snapPointSettings.MidPointSnapPointEnable)
             {
                 list = [];
-                VertextSnapPoint item4 = new(this, ArcParam.ArcCenter);
+                VertexSnapPoint item4 = new(this, ArcParam.ArcCenter);
                 list.Add(item4);
                 ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
             }

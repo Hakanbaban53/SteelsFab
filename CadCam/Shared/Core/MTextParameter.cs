@@ -11,7 +11,7 @@ using SkiaSharp;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]
     internal class MTextParameter : IShapeParameter

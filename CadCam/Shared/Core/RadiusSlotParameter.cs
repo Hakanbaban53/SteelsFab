@@ -7,7 +7,7 @@ using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     [Description("Expand to see the Oval Parameters")]
     [ProtoContract(SkipConstructor = true)]
     internal class RadiusSlotParameter : IShapeParameter

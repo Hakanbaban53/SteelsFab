@@ -186,8 +186,8 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
-                list.Add(new VertextSnapPoint(this, LineParam.StartPoint));
-                list.Add(new VertextSnapPoint(this, LineParam.EndPoint));
+                list.Add(new VertexSnapPoint(this, LineParam.StartPoint));
+                list.Add(new VertexSnapPoint(this, LineParam.EndPoint));
             }
             if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
             {
@@ -221,7 +221,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (snapPointSettings.MidPointSnapPointEnable)
             {
-                VertextSnapPoint item = new(this, LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint));
+                VertexSnapPoint item = new(this, LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint));
                 list.Add(item);
             }
             return list;
@@ -229,10 +229,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
-            List<ISnapPoint> list = [new VertextSnapPoint(this, LineParam.StartPoint), new VertextSnapPoint(this, LineParam.EndPoint)];
+            List<ISnapPoint> list = [new VertexSnapPoint(this, LineParam.StartPoint), new VertexSnapPoint(this, LineParam.EndPoint)];
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             list = [];
-            VertextSnapPoint item = new(this, LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint));
+            VertexSnapPoint item = new(this, LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint));
             list.Add(item);
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
         }

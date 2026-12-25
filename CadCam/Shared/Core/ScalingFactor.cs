@@ -4,7 +4,7 @@ using SteelsFab.CommonResources.Properties;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [TypeConverter(typeof(ScalingFactorTypeConvertor))]
+    [TypeConverter(typeof(ScalingFactorTypeConverter))]
     [Description("Expand to see the Scaling Factors")]
     internal class ScalingFactor
     {

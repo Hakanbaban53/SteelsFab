@@ -10,8 +10,8 @@ namespace SteelsFab.CadCam.Shared.Core
     internal class TextToolInputData
     {
         [field: CompilerGenerated]
-        [Attribute0(0)]
-        [TypeConverter(typeof(TextStringConvertor))]
+        [PropertyOrderAttribute(0)]
+        [TypeConverter(typeof(TextStringConverter))]
         [LocalizedDisplayName("EnterText")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocCategory("EnterText")]
@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [field: CompilerGenerated]
         [LocalizedDisplayName("TEXT_HEIGHT")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        [Attribute0(1)]
+        [PropertyOrderAttribute(1)]
         public double FontSize
         {
             [CompilerGenerated]
@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [field: CompilerGenerated]
-        [Attribute0(2)]
+        [PropertyOrderAttribute(2)]
         [LocalizedDisplayName("TEXT_WIDTH")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public double TextWidth
@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [field: CompilerGenerated]
         [LocalizedDisplayName("SLANT")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        [Attribute0(3)]
+        [PropertyOrderAttribute(3)]
         public double SkewAngle
         {
             [CompilerGenerated]
@@ -58,7 +58,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("TEXT_STYLE")]
-        [Attribute0(4)]
+        [PropertyOrderAttribute(4)]
         public CadFontStyle FontStyle
         {
             [CompilerGenerated]
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [ReadOnly(true)]
-        [Attribute0(5)]
+        [PropertyOrderAttribute(5)]
         [LocalizedDisplayName("UNITS")]
         public CommonEnums.EMeasurementUnit Units
         {
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [field: CompilerGenerated]
-        [Attribute0(6)]
+        [PropertyOrderAttribute(6)]
         [LocalizedDisplayName("TEXT_FONT")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public CadFont Font

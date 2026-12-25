@@ -362,7 +362,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     UnitPoint pointOnEllipseUsingLinearEqn = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num4));
                     if (EllipseHelper.IsPointOnEllipse(EllipseParam, pointOnEllipseUsingLinearEqn))
                     {
-                        ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? new VertextSnapPoint(this, pointOnEllipseUsingLinearEqn) : ((SnapPointBase)new QuadrantSnapPoint(this, pointOnEllipseUsingLinearEqn));
+                        ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn) : ((SnapPointBase)new QuadrantSnapPoint(this, pointOnEllipseUsingLinearEqn));
                         list.Add(snapPoint);
                     }
                     num += num3;
@@ -372,10 +372,10 @@ namespace SteelsFab.CadCam.Shared.Core
             if (!EllipseParam.IsFullEllipse && (snapPointSettings.QuadrantSnapPointEnable || snapPointSettings.DivisionSnapPointEnable))
             {
                 UnitPoint pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num));
-                VertextSnapPoint item = new(this, pointOnEllipseUsingLinearEqn2);
+                VertexSnapPoint item = new(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(item);
                 pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num2));
-                item = new VertextSnapPoint(this, pointOnEllipseUsingLinearEqn2);
+                item = new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(item);
             }
             if (snapPointSettings.CenterSnapPointEnable)
@@ -439,7 +439,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint pointOnEllipseUsingLinearEqn = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num4));
                 if (EllipseHelper.IsPointOnEllipse(EllipseParam, pointOnEllipseUsingLinearEqn))
                 {
-                    VertextSnapPoint item = new(this, pointOnEllipseUsingLinearEqn);
+                    VertexSnapPoint item = new(this, pointOnEllipseUsingLinearEqn);
                     list.Add(item);
                 }
                 num += num3;
@@ -449,10 +449,10 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 list = [];
                 UnitPoint pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num));
-                VertextSnapPoint item2 = new(this, pointOnEllipseUsingLinearEqn2);
+                VertexSnapPoint item2 = new(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(item2);
                 pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num2));
-                item2 = new VertextSnapPoint(this, pointOnEllipseUsingLinearEqn2);
+                item2 = new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(item2);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);

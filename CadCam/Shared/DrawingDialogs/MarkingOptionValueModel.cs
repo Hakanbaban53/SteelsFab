@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        public MarkingOptionValueModel(MarkigOptionSettingValue markigOptionSettingValue0)
+        public MarkingOptionValueModel(MarkingOptionSettingValue markigOptionSettingValue0)
         {
             ArgumentNullException.ThrowIfNull(markigOptionSettingValue0);
             MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.MarkDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
@@ -102,16 +102,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             MarkCenterCross = $"{GetValidValue(markigOptionSettingValue0.MarkCenterCross.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
         }
 
-        public MarkigOptionSettingValue GetConfigurableValue()
+        public MarkingOptionSettingValue GetConfigurableValue()
         {
-            MarkigOptionSettingValue markigOptionSettingValue = new()
+            MarkingOptionSettingValue markingOptionSettingValue = new()
             {
                 MarkDrillingPoint = Convert.ToDouble(NonNumericCharacters().Replace(MarkDrillingPoint, string.Empty), System.Globalization.CultureInfo.CurrentCulture),
                 PierceDrillingPoint = Convert.ToDouble(NonNumericCharacters().Replace(PierceDrillingPoint, string.Empty), System.Globalization.CultureInfo.CurrentCulture),
                 MarkCirclePoint = Convert.ToDouble(NonNumericCharacters().Replace(MarkCirclePoint, string.Empty), System.Globalization.CultureInfo.CurrentCulture),
                 MarkCenterCross = Convert.ToDouble(NonNumericCharacters().Replace(MarkCenterCross, string.Empty), System.Globalization.CultureInfo.CurrentCulture)
             };
-            return markigOptionSettingValue;
+            return markingOptionSettingValue;
         }
 
         [GeneratedRegex("[^0-9.]")]

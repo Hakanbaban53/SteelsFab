@@ -258,7 +258,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint[] points = RectangleParam.Points;
                 foreach (UnitPoint unitPoint_ in points)
                 {
-                    list.Add(new VertextSnapPoint(this, unitPoint_));
+                    list.Add(new VertexSnapPoint(this, unitPoint_));
                 }
             }
             if (snapPointSettings.CenterSnapPointEnable)
@@ -281,7 +281,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        list.Add(new VertextSnapPoint(this, unitPoint_4));
+                        list.Add(new VertexSnapPoint(this, unitPoint_4));
                     }
                 }
             }
@@ -317,7 +317,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint[] points = RectangleParam.Points;
             foreach (UnitPoint unitPoint_ in points)
             {
-                list.Add(new VertextSnapPoint(this, unitPoint_));
+                list.Add(new VertexSnapPoint(this, unitPoint_));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             list = [];
@@ -332,7 +332,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint unitPoint_2 = list2[j];
                 UnitPoint unitPoint_3 = list2[nextIndex];
                 UnitPoint unitPoint_4 = LineHelper.LineMidpoint(unitPoint_2, unitPoint_3);
-                list.Add(new VertextSnapPoint(this, unitPoint_4));
+                list.Add(new VertexSnapPoint(this, unitPoint_4));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
         }

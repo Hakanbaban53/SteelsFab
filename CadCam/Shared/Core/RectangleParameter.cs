@@ -6,7 +6,7 @@ using System.ComponentModel;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the Rectangle Parameters")]
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     internal partial class RectangleParameter : IShapeParameter
     {
         [LocalizedDisplayName("Height")]

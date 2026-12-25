@@ -135,7 +135,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                _ = LeadConvertionHelper.ConvertBevelLead(bevelCloseShapeLeadPoint, bevelLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
+                _ = LeadConversionHelper.ConvertBevelLead(bevelCloseShapeLeadPoint, bevelLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
                 flag = LeadStrategyHelper.Smethod69(bevelLeadPoint);
                 if (!LeadHelper.Smethod1(bevelLeadPoint, checkLeadPointValidation_))
                 {
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                _ = LeadConvertionHelper.ConvertLastCutLead(lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
+                _ = LeadConversionHelper.ConvertLastCutLead(lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
                 flag = LeadStrategyHelper.Smethod69(lastCutEdgeLeadPoint);
                 if (!LeadHelper.Smethod1(lastCutEdgeLeadPoint, checkLeadPointValidation_))
                 {
@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                _ = LeadConvertionHelper.ConvertMicroJointLead(microJointCloseShapeLeadPoint, microJointLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
+                _ = LeadConversionHelper.ConvertMicroJointLead(microJointCloseShapeLeadPoint, microJointLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
                 flag = LeadStrategyHelper.Smethod69(microJointLeadPoint);
                 if (!LeadHelper.Smethod1(microJointLeadPoint, checkLeadPointValidation_))
                 {
@@ -226,7 +226,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     Method3(wpfcamCanvas_0, selectedLeadPoint_0);
                     return;
                 }
-                _ = LeadConvertionHelper.ConvertCutEdgeNotCutEdgeLead(cutEdgeCloseShapeLeadPoint, cutEdgeLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
+                _ = LeadConversionHelper.ConvertCutEdgeNotCutEdgeLead(cutEdgeCloseShapeLeadPoint, cutEdgeLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
                 flag = LeadStrategyHelper.Smethod69(cutEdgeLeadPoint);
                 if (!LeadHelper.Smethod1(cutEdgeLeadPoint, checkLeadPointValidation_))
                 {
@@ -252,7 +252,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     Method3(wpfcamCanvas_0, selectedLeadPoint_0);
                     return;
                 }
-                _ = LeadConvertionHelper.ConvertLead(selectedLeadPoint_0.LeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
+                _ = LeadConversionHelper.ConvertLead(selectedLeadPoint_0.LeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
                 flag = LeadStrategyHelper.Smethod69(selectedLeadPoint_0.LeadPoint);
                 if (!LeadHelper.Smethod1(selectedLeadPoint_0.LeadPoint, checkLeadPointValidation_))
                 {
@@ -299,7 +299,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             bool flag = leadPoint.IsModified;
             CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_0.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
-            if (!LeadConvertionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
+            if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
             {
                 return;
             }
@@ -328,7 +328,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (flag)
             {
                 flag = false;
-                if (!LeadConvertionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, bool2: false))
+                if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, bool2: false))
                 {
                     return;
                 }
@@ -355,7 +355,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             LeadSettings defaultLeadSettings = wpfcamCanvas_0.ConfigurationSettings.AlternativeLeadSettings;
-            if (!LeadConvertionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, defaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
+            if (!LeadConversionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, geometry, defaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
             {
                 return;
             }

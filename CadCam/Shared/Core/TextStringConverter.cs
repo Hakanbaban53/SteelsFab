@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class TextStringConvertor : TypeConverter
+    internal class TextStringConverter : TypeConverter
     {
         public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType)
         {

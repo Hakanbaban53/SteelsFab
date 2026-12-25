@@ -200,7 +200,7 @@ namespace SteelsFab.Pipe.Editors
         {
             if (TopLevel.GetTopLevel(this) is Window owner)
             {
-                PipesFrm dialog = new(editor);
+                PipesWindow dialog = new(editor);
                 DialogHelper.FitToWorkingArea(owner, dialog);
                 return dialog.ShowDialog(owner);
             }

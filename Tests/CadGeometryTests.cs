@@ -1392,7 +1392,7 @@ namespace SteelsFab.Tests
         [InlineData(0, 0, 0, 0)]
         public void LxdCoordinateRotationPreservesTheArcBulge(double x, double y, double expectedX, double expectedY)
         {
-            LXDCordinates coordinate = new(new UnitPoint(x, y), -0.5);
+            LXDCoordinates coordinate = new(new UnitPoint(x, y), -0.5);
             coordinate.Rotate(Matrix.CreateRotation(Math.PI / 2));
 
             Assert.Equal(expectedX, coordinate.X, 10);
@@ -2216,8 +2216,8 @@ namespace SteelsFab.Tests
         {
             ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, 0, 90));
 
-            Assert.Equal(Math.Sqrt(50), LeadConvertionHelper.MeasureLeadChord(arc), precision: 4);
-            Assert.Equal(0, LeadConvertionHelper.MeasureLeadChord(null));
+            Assert.Equal(Math.Sqrt(50), LeadConversionHelper.MeasureLeadChord(arc), precision: 4);
+            Assert.Equal(0, LeadConversionHelper.MeasureLeadChord(null));
         }
 
         /// <summary>Checks the fixed endpoint and edited length of a copied lead on a different contour.</summary>

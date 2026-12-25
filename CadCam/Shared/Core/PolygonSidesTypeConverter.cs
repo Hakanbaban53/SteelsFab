@@ -5,7 +5,7 @@ using System.Threading;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class PolygonSidesTypeConvertor : ExpandableObjectConverter
+    internal class PolygonSidesTypeConverter : ExpandableObjectConverter
     {
         public override bool CanConvertTo(ITypeDescriptorContext? context, Type? destinationType)
         {

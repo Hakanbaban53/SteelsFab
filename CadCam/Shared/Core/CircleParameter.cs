@@ -4,7 +4,7 @@ using System.ComponentModel;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     [Description("Expand to see the Circle Parameters")]
     internal partial class CircleParameter : IShapeParameter
     {

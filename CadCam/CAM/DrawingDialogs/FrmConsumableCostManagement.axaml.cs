@@ -3,13 +3,13 @@ using Avalonia.Controls;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
-    internal partial class FrmConsumableCostManagment : Window
+    internal partial class FrmConsumableCostManagement : Window
     {
-        public FrmConsumableCostManagment() : this(new ConsumableCostForm())
+        public FrmConsumableCostManagement() : this(new ConsumableCostForm())
         {
         }
 
-        internal FrmConsumableCostManagment(ConsumableCostForm form)
+        internal FrmConsumableCostManagement(ConsumableCostForm form)
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this);

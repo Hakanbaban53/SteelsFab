@@ -397,7 +397,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     if (!list.Exists(x => x.SnapPoint.EqualsInPrecision4(currentPoint)))
                     {
-                        list.Add(new VertextSnapPoint(this, currentPoint));
+                        list.Add(new VertexSnapPoint(this, currentPoint));
                     }
                 }
                 ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
@@ -413,7 +413,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (!list.Exists(x => x.SnapPoint.EqualsInPrecision4(currentPoint)))
                 {
-                    list.Add(new VertextSnapPoint(this, currentPoint));
+                    list.Add(new VertexSnapPoint(this, currentPoint));
                 }
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);

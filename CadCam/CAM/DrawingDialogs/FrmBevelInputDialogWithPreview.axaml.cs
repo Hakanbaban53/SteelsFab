@@ -4,11 +4,11 @@ using Avalonia.Controls;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
-    internal partial class FrmBevelInputDialogWithPriview : Window
+    internal partial class FrmBevelInputDialogWithPreview : Window
     {
         private readonly BevelInputWithPreview form;
 
-        internal FrmBevelInputDialogWithPriview(BevelInputWithPreview form)
+        internal FrmBevelInputDialogWithPreview(BevelInputWithPreview form)
         {
             InitializeComponent();
             this.form = form;

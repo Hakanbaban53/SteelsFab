@@ -2110,7 +2110,7 @@ namespace SteelsFab.Desktop.Windows
             BindTopCommand(topTools.btnDeleteTextMark, DeleteTextMarkButton_Click);
             BindTopCommand(topTools.btnSimulation, SimulationButton_Click);
             BindTopCommand(topTools.btnSimulationEssi, SimulationEssiButton_Click);
-            BindTopCommand(topTools.btnStockManagment, StockManagmentButton_Click);
+            BindTopCommand(topTools.btnStockManagement, StockManagementButton_Click);
             BindTopCommand(topTools.btnMaterialMgmt, MaterialMgmtButton_Click);
             BindTopCommand(topTools.btnCost, CostButton_Click);
             BindTopCommand(topTools.TopCamSettings, OpenGeneralOptions);
@@ -3170,7 +3170,7 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private async void StockManagmentButton_Click(object? sender, RoutedEventArgs e)
+        private async void StockManagementButton_Click(object? sender, RoutedEventArgs e)
         {
             StockSheetInfo? selected;
             if (OwnerWindow is { } owner)

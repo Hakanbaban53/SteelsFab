@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     internal class TextParameter : IShapeParameter
     {
         [ProtoMember(1)]

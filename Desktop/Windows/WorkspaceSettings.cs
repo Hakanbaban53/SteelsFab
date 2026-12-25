@@ -40,7 +40,7 @@ namespace SteelsFab.Desktop.Windows
             ConsumableCostForm form = new();
             if (owner != null)
             {
-                FrmConsumableCostManagment window = new(form);
+                FrmConsumableCostManagement window = new(form);
                 DialogHelper.FitToWorkingArea(owner, window);
                 await window.ShowDialog(owner).ConfigureAwait(true);
                 return;

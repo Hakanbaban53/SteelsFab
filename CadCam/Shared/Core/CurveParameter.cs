@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the Arc Parameters")]
     [ProtoContract(SkipConstructor = true)]
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     internal class CurveParameter : IShapeParameter
     {
         [ProtoMember(1)]

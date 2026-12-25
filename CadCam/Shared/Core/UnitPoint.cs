@@ -8,7 +8,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [LocalizedDescription("Expand_to_see_Line_Points")]
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     [ProtoContract]
     internal partial struct UnitPoint : IEquatable<UnitPoint>
     {

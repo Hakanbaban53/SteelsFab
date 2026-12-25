@@ -206,7 +206,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            MarkingFailtype markingFailtype_ = MarkingFailtype.None;
+            MarkingFailType markingFailtype_ = MarkingFailType.None;
             List<CloseShapeTool>? list_ = [];
             UnitPoint unitPoint_ = new(textToolInputData.XLocation, textToolInputData.YLocation);
             CommonEnums.ApplyOperationMode mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode).ConfigureAwait(true);
@@ -256,7 +256,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             VectorTextParam? vectorTextParam = Method17(textToolInputData);
-            MarkingFailtype markingFailtype_ = MarkingFailtype.None;
+            MarkingFailType markingFailtype_ = MarkingFailType.None;
             _ = new List<CloseShapeTool>();
             if (vectorTextParam == null)
             {
@@ -290,9 +290,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list = MarkingHelper.GetMarkingShapes(list2);
                 if (!list.IsNullOrEmpty())
                 {
-                    if (!Method2(wpfcamCanvas_0, list, out markingFailtype_) && markingFailtype_ != MarkingFailtype.None)
+                    if (!Method2(wpfcamCanvas_0, list, out markingFailtype_) && markingFailtype_ != MarkingFailType.None)
                     {
-                        string string_ = (markingFailtype_ == MarkingFailtype.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT");
+                        string string_ = (markingFailtype_ == MarkingFailType.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT");
                         _ = CurrentCanvas.ShowCommandDialog(string_, CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                         _ = list.ToList();
                         list.Clear();
@@ -370,9 +370,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private bool Method2(CamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_0, out MarkingFailtype markingFailtype_0)
+        private bool Method2(CamCanvas wpfcamCanvas_0, List<CloseShapeTool> list_0, out MarkingFailType markingFailType_0)
         {
-            markingFailtype_0 = MarkingFailtype.None;
+            markingFailType_0 = MarkingFailType.None;
             if (list_0.IsNullOrEmpty())
             {
                 return false;
@@ -382,13 +382,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool result = false;
             if (dummyUsedSheetInfo == null)
             {
-                markingFailtype_0 = MarkingFailtype.MarkingTextFailed;
+                markingFailType_0 = MarkingFailType.MarkingTextFailed;
                 return false;
             }
             foreach (CloseShapeTool reusableCloseShape in dummyUsedSheetInfo.ReusableCloseShapes)
             {
                 CAMShapeTool? camshapeTool_ = CAMShapeTool.CreateCAMShape(reusableCloseShape);
-                if (camshapeTool_ != null && Method5(boundingRectangleLightCached, camshapeTool_, out markingFailtype_0))
+                if (camshapeTool_ != null && Method5(boundingRectangleLightCached, camshapeTool_, out markingFailType_0))
                 {
                     result = true;
                 }
@@ -420,18 +420,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private bool Method5(RectangleLight rectangleLight_0, CAMShapeTool camshapeTool_0, out MarkingFailtype markingFailtype_0)
+        private bool Method5(RectangleLight rectangleLight_0, CAMShapeTool camshapeTool_0, out MarkingFailType markingFailType_0)
         {
-            markingFailtype_0 = MarkingFailtype.None;
+            markingFailType_0 = MarkingFailType.None;
             CamCanvas sheetRectange = (CamCanvas)CurrentCanvas;
             RectangleLight rectangleLight_1 = CanvasCommandHelper.SetSheetRectange(sheetRectange);
-            return Smethod0(camshapeTool_0, rectangleLight_0, rectangleLight_1, out markingFailtype_0);
+            return Smethod0(camshapeTool_0, rectangleLight_0, rectangleLight_1, out markingFailType_0);
         }
 
-        private bool Method7(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1, out MarkingFailtype markingFailtype_0, out List<CloseShapeTool>? list_0)
+        private bool Method7(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_1, out MarkingFailType markingFailType_0, out List<CloseShapeTool>? list_0)
         {
             list_0 = [];
-            markingFailtype_0 = MarkingFailtype.None;
+            markingFailType_0 = MarkingFailType.None;
             Dictionary<string, List<CloseShapeTool>> dictionary = [];
             try
             {
@@ -453,10 +453,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list_0.Clear();
                 list_0.AddRange(list_1);
                 RectangleLight boundingRectangleLightCached = RectangleHelper.GetBoundingRectangleLightCached(list_0.Cast<CloseShapeTool>().ToList());
-                if (!Method5(boundingRectangleLightCached, camshapeTool_0, out markingFailtype_0))
+                if (!Method5(boundingRectangleLightCached, camshapeTool_0, out markingFailType_0))
                 {
                     camshapeTool_0.RotateShape(num, camshapeTool_0.CenterOfGravityPoint);
-                    if (markingFailtype_0 == MarkingFailtype.MarkingShapeIsBigger)
+                    if (markingFailType_0 == MarkingFailType.MarkingShapeIsBigger)
                     {
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                         List<CloseShapeTool> list_2 = [.. list_0];
@@ -465,7 +465,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                         return false;
                     }
-                    if (markingFailtype_0 == MarkingFailtype.MarkingShapeInterSectWithHole)
+                    if (markingFailType_0 == MarkingFailType.MarkingShapeInterSectWithHole)
                     {
                         MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OkCancel, MessageBoxIcon.Warning);
                         if (dialogResult == MessageBoxResult.Cancel)
@@ -476,7 +476,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             return false;
                         }
                     }
-                    else if (markingFailtype_0 == MarkingFailtype.MarkingShapeIsOutOfShape)
+                    else if (markingFailType_0 == MarkingFailType.MarkingShapeIsOutOfShape)
                     {
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                         List<CloseShapeTool> list_4 = [.. list_0];
@@ -683,9 +683,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
         }
 
-        private static bool Smethod0(CAMShapeTool camshapeTool_0, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1, out MarkingFailtype markingFailtype_0)
+        private static bool Smethod0(CAMShapeTool camshapeTool_0, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1, out MarkingFailType markingFailType_0)
         {
-            markingFailtype_0 = MarkingFailtype.None;
+            markingFailType_0 = MarkingFailType.None;
             List<IDrawObject> list =
             [
                 LineTool.GetLine(new LineParameter(new UnitPoint(rectangleLight_0.Left, rectangleLight_0.Top), new UnitPoint(rectangleLight_0.Right, rectangleLight_0.Top))),
@@ -699,15 +699,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             double degree = camshapeTool_0.RotationAngle + camshapeTool_0.RotationAngleAdjusted;
             UnitPoint referencePoint = new(rectangleLight_0.Left, rectangleLight_0.Top);
             closeShapeTool.RotateShape(degree, referencePoint);
-            return Smethod1(closeShapeTool_, closeShapeTool, [camshapeTool_0], rectangleLight_0, rectangleLight_1, out markingFailtype_0);
+            return Smethod1(closeShapeTool_, closeShapeTool, [camshapeTool_0], rectangleLight_0, rectangleLight_1, out markingFailType_0);
         }
 
-        private static bool Smethod1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool>? list_0, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1, out MarkingFailtype markingFailtype_0)
+        private static bool Smethod1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool>? list_0, RectangleLight rectangleLight_0, RectangleLight rectangleLight_1, out MarkingFailType markingFailType_0)
         {
-            markingFailtype_0 = MarkingFailtype.None;
+            markingFailType_0 = MarkingFailType.None;
             if (!Utils.IsInsideSheet(rectangleLight_0, rectangleLight_1))
             {
-                markingFailtype_0 = MarkingFailtype.MarkingShapeIsBigger;
+                markingFailType_0 = MarkingFailType.MarkingShapeIsBigger;
                 return false;
             }
             if (list_0 == null)
@@ -745,23 +745,23 @@ namespace SteelsFab.CadCam.CAM.Commands
                 switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, outer2.SideShape, outer2.SideBevelShape, checkBothSideShapes, flag, outer2.CheckBothSideShapes, outer2.ShapeHasBottomBevel))
                 {
                     case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                        markingFailtype_0 = MarkingFailtype.MarkingShapeIsOutOfShape;
+                        markingFailType_0 = MarkingFailType.MarkingShapeIsOutOfShape;
                         break;
                     case IntersectionDetectionHelper.IntersectionResult.IsInside:
-                        markingFailtype_0 = MarkingFailtype.None;
+                        markingFailType_0 = MarkingFailType.None;
                         result = true;
                         foreach (CanvasCommandHelper.PreparedData item in preparedDataShape2.Inner)
                         {
                             switch (CanvasCommandHelper.CheckIntersection(closeShapeTool_1, closeShapeTool, item.SideShape, item.SideBevelShape, checkBothSideShapes, flag, item.CheckBothSideShapes, item.ShapeHasBottomBevel))
                             {
                                 case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
-                                    markingFailtype_0 = MarkingFailtype.None;
+                                    markingFailType_0 = MarkingFailType.None;
                                     break;
                                 case IntersectionDetectionHelper.IntersectionResult.Intersection:
-                                    markingFailtype_0 = MarkingFailtype.MarkingShapeInterSectWithHole;
+                                    markingFailType_0 = MarkingFailType.MarkingShapeInterSectWithHole;
                                     return false;
                                 case IntersectionDetectionHelper.IntersectionResult.IsInside:
-                                    markingFailtype_0 = MarkingFailtype.MarkingShapeIsOutOfShape;
+                                    markingFailType_0 = MarkingFailType.MarkingShapeIsOutOfShape;
                                     return false;
                                 case IntersectionDetectionHelper.IntersectionResult.Parallel:
                                 default:
@@ -770,7 +770,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         break;
                     case IntersectionDetectionHelper.IntersectionResult.Intersection:
-                        markingFailtype_0 = MarkingFailtype.MarkingShapeIsBigger;
+                        markingFailType_0 = MarkingFailType.MarkingShapeIsBigger;
                         return false;
                     case IntersectionDetectionHelper.IntersectionResult.Parallel:
                     default:

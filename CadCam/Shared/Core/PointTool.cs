@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
                 {
-                    list.Add(new VertextSnapPoint(this, PointParam.Point));
+                    list.Add(new VertexSnapPoint(this, PointParam.Point));
                 }
                 else
                 {
@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
-            List<ISnapPoint> list = [new VertextSnapPoint(this, PointParam.Point)];
+            List<ISnapPoint> list = [new VertexSnapPoint(this, PointParam.Point)];
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.NodeSnapPoint, list);
         }
     }

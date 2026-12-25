@@ -2,7 +2,7 @@ using SteelsFab.CadCam.Shared.Core;
 
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
-    internal class ParameterePair
+    internal class ParameterPair
     {
         public string? ShapeId { get; set; }
 

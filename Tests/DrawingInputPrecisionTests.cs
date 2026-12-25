@@ -44,7 +44,7 @@ namespace SteelsFab.Tests
         public void TextStringConverterUsesTheRequestedCulture()
         {
             CultureInfo culture = CultureInfo.GetCultureInfo("de-DE");
-            TextStringConvertor converter = new();
+            TextStringConverter converter = new();
 
             Assert.Equal("1,5", converter.ConvertTo(null, culture, 1.5, typeof(string)));
         }

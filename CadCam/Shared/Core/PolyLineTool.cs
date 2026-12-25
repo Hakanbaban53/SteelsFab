@@ -410,15 +410,15 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
                 {
-                    list.Add(new VertextSnapPoint(this, PolyLineParam.Points.First()));
-                    list.Add(new VertextSnapPoint(this, PolyLineParam.Points.Last()));
+                    list.Add(new VertexSnapPoint(this, PolyLineParam.Points.First()));
+                    list.Add(new VertexSnapPoint(this, PolyLineParam.Points.Last()));
                 }
                 else
                 {
                     UnitPoint[] points = PolyLineParam.Points;
                     foreach (UnitPoint unitPoint_ in points)
                     {
-                        list.Add(new VertextSnapPoint(this, unitPoint_));
+                        list.Add(new VertexSnapPoint(this, unitPoint_));
                     }
                 }
             }
@@ -435,7 +435,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        list.Add(new VertextSnapPoint(this, unitPoint_2));
+                        list.Add(new VertexSnapPoint(this, unitPoint_2));
                     }
                 }
             }
@@ -471,7 +471,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint[] points = PolyLineParam.Points;
             foreach (UnitPoint unitPoint_ in points)
             {
-                list.Add(new VertextSnapPoint(this, unitPoint_));
+                list.Add(new VertexSnapPoint(this, unitPoint_));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             List<UnitPoint> list2 = [.. GetPolylinePoints(isAllPoints: true).Distinct()];
@@ -480,7 +480,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 int nextIndex = ShapeHelper.GetNextIndex(j, list2.Count);
                 UnitPoint unitPoint_2 = LineHelper.LineMidpoint(list2[j], list2[nextIndex]);
-                list.Add(new VertextSnapPoint(this, unitPoint_2));
+                list.Add(new VertexSnapPoint(this, unitPoint_2));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
         }

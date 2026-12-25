@@ -146,7 +146,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     foreach (UnitPoint item in list2)
                     {
-                        list.Add(new VertextSnapPoint(this, item));
+                        list.Add(new VertexSnapPoint(this, item));
                     }
                     return list;
                 }
@@ -173,7 +173,7 @@ namespace SteelsFab.CadCam.Shared.Core
             list2 = [.. list2.Distinct()];
             foreach (UnitPoint item in list2)
             {
-                list.Add(new VertextSnapPoint(this, item));
+                list.Add(new VertexSnapPoint(this, item));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
         }

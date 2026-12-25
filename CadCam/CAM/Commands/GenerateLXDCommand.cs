@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void Method4(List<LXDEntity> list_0, StreamWriter streamWriter_0, bool bool_4 = false)
         {
-            List<LXDCordinates> list = [];
+            List<LXDCoordinates> list = [];
             int_1++;
             foreach (LXDEntity item in list_0)
             {
@@ -254,7 +254,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 streamWriter_0.WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, "<Polyline2D ChannelPort=\"2\" Handle=\"{1}\" PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
             }
-            foreach (LXDCordinates item2 in list)
+            foreach (LXDCoordinates item2 in list)
             {
                 item2.Rotate(ExportRotation);
                 streamWriter_0.WriteLine(item2.ToString());

@@ -4,7 +4,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract]
-    internal class MarkigOptionSettingValue
+    internal class MarkingOptionSettingValue
     {
         [ProtoMember(1)]
         public double MarkDrillingPoint { get; set; }
@@ -26,17 +26,17 @@ namespace SteelsFab.CadCam.Shared.Core
             MarkCenterCross = configMeasurementUnitConverter_0.GetConvertedValue(MarkCenterCross);
         }
 
-        public static MarkigOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter0)
+        public static MarkingOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter0)
         {
             ArgumentNullException.ThrowIfNull(configMeasurementUnitConverter0);
-            MarkigOptionSettingValue markigOptionSettingValue = new()
+            MarkingOptionSettingValue markingOptionSettingValue = new()
             {
                 MarkDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter0.GetConvertedValue(30.0),
                 PierceDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
                 MarkCirclePoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
                 MarkCenterCross = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0)
             };
-            return markigOptionSettingValue;
+            return markingOptionSettingValue;
         }
     }
 }

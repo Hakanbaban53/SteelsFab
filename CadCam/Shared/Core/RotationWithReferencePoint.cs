@@ -4,9 +4,9 @@ using System.Runtime.CompilerServices;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [DefaultValue(0)]
-    [TypeConverter(typeof(RotationTypeConvertor))]
+    [TypeConverter(typeof(RotationTypeConverter))]
     [Description("Expand to see the Rotation Degree")]
-    internal class RotationWithReferancePoint
+    internal class RotationWithReferencePoint
     {
         [field: CompilerGenerated]
         [DefaultValue(0)]

@@ -6,7 +6,7 @@ using System.ComponentModel;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the PolyLine Parameters")]
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     internal partial class PolyLineParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.

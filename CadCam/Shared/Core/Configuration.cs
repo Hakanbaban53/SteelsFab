@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.Shared.Core
         private bool? mGenerateLeadOppositeToCuttingStrategy = null;
 
         [ProtoMember(114)]
-        private MarkigOptionSettingValue? _markigOptionValueSetting;
+        private MarkingOptionSettingValue? _markingOptionValueSetting;
         [ProtoMember(120, IsRequired = true)]
         private double mPipeSegmentLength = 2.0;
         [ProtoMember(123, AsReference = true)]
@@ -157,20 +157,20 @@ namespace SteelsFab.CadCam.Shared.Core
         [ProtoMember(113)]
         public bool SuppressHardwareFailWarning { get; set; }
 
-        public MarkigOptionSettingValue MarkigOptionValueSetting
+        public MarkingOptionSettingValue MarkingOptionValueSetting
         {
             get
             {
-                if (_markigOptionValueSetting != null)
+                if (_markingOptionValueSetting != null)
                 {
-                    return _markigOptionValueSetting;
+                    return _markingOptionValueSetting;
                 }
-                _markigOptionValueSetting = new MarkigOptionSettingValue();
-                _markigOptionValueSetting = MarkigOptionSettingValue.GetDefaultSettingValue(mMUnitConverter);
-                return _markigOptionValueSetting;
+                _markingOptionValueSetting = new MarkingOptionSettingValue();
+                _markingOptionValueSetting = MarkingOptionSettingValue.GetDefaultSettingValue(mMUnitConverter);
+                return _markingOptionValueSetting;
             }
 
-            set => _markigOptionValueSetting = value;
+            set => _markingOptionValueSetting = value;
         }
 
         [field: ProtoMember(115)]
@@ -851,7 +851,7 @@ namespace SteelsFab.CadCam.Shared.Core
             destination.LeadOutColor = source.LeadOutColor;
             destination.LoopSetting = source.LoopSetting;
             destination.MachineId = source.MachineId;
-            destination.MarkigOptionValueSetting = source.MarkigOptionValueSetting;
+            destination.MarkingOptionValueSetting = source.MarkingOptionValueSetting;
             destination.MarkingColor = source.MarkingColor;
             destination.MaterialId = source.MaterialId;
             destination.MaterialThicknessId = source.MaterialThicknessId;
@@ -959,7 +959,7 @@ namespace SteelsFab.CadCam.Shared.Core
             destination.LeadInOutThickness = source.LeadInOutThickness;
             destination.LeadOutColor = source.LeadOutColor;
             destination.LoopSetting = source.LoopSetting;
-            destination.MarkigOptionValueSetting = source.MarkigOptionValueSetting;
+            destination.MarkingOptionValueSetting = source.MarkingOptionValueSetting;
             destination.MarkingColor = source.MarkingColor;
             destination.SimulationMeasurementUnit = source.MeasurementUnit;
             destination.MicroJointLength = source.MicroJointLength;
@@ -1321,7 +1321,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 SnapPointSettings.PolarDistance = mMUnitConverter.GetConvertedValue(SnapPointSettings.PolarDistance, 1, 3);
             }
-            MarkigOptionValueSetting.Method_0(mMUnitConverter);
+            MarkingOptionValueSetting.Method_0(mMUnitConverter);
             mPointRadius = mMUnitConverter.GetConvertedValue(mPointRadius, 1, 3);
             mPipeSegmentLength = mMUnitConverter.GetConvertedValue(mPipeSegmentLength, 1, 3);
             mOffsetInputCadParam.OffsetBy = mMUnitConverter.GetConvertedValue(mOffsetInputCadParam.OffsetBy);

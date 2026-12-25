@@ -312,7 +312,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Length - 1);
                 foreach (UnitPoint item3 in enumerable)
                 {
-                    VertextSnapPoint item = new(this, item3);
+                    VertexSnapPoint item = new(this, item3);
                     list.Add(item);
                 }
             }
@@ -336,7 +336,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        list.Add(new VertextSnapPoint(this, unitPoint_3));
+                        list.Add(new VertexSnapPoint(this, unitPoint_3));
                     }
                 }
             }
@@ -372,7 +372,7 @@ namespace SteelsFab.CadCam.Shared.Core
             IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Length - 1);
             foreach (UnitPoint item3 in enumerable)
             {
-                VertextSnapPoint item = new(this, item3);
+                VertexSnapPoint item = new(this, item3);
                 list.Add(item);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
@@ -388,7 +388,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint unitPoint_ = list2[i];
                 UnitPoint unitPoint_2 = list2[nextIndex];
                 UnitPoint unitPoint_3 = LineHelper.LineMidpoint(unitPoint_, unitPoint_2);
-                list.Add(new VertextSnapPoint(this, unitPoint_3));
+                list.Add(new VertexSnapPoint(this, unitPoint_3));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
         }

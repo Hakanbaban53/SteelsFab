@@ -299,13 +299,13 @@ namespace SteelsFab.CadCam.Shared.Core
                     UnitPoint[] points = ShapeParam.Points;
                     foreach (UnitPoint unitPoint_ in points)
                     {
-                        list.Add(new VertextSnapPoint(this, unitPoint_));
+                        list.Add(new VertexSnapPoint(this, unitPoint_));
                     }
                 }
                 else
                 {
-                    list.Add(new VertextSnapPoint(this, ShapeParam.Points.First()));
-                    list.Add(new VertextSnapPoint(this, ShapeParam.Points.Last()));
+                    list.Add(new VertexSnapPoint(this, ShapeParam.Points.First()));
+                    list.Add(new VertexSnapPoint(this, ShapeParam.Points.Last()));
                 }
             }
             return list;
@@ -317,7 +317,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint[] points = ShapeParam.Points;
             foreach (UnitPoint unitPoint_ in points)
             {
-                list.Add(new VertextSnapPoint(this, unitPoint_));
+                list.Add(new VertexSnapPoint(this, unitPoint_));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
         }

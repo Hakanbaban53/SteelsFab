@@ -382,9 +382,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
-                VertextSnapPoint item = new(this, Arc3Param.P1);
+                VertexSnapPoint item = new(this, Arc3Param.P1);
                 list.Add(item);
-                VertextSnapPoint item2 = new(this, Arc3Param.P3);
+                VertexSnapPoint item2 = new(this, Arc3Param.P3);
                 list.Add(item2);
             }
             if (snapPointSettings.CenterSnapPointEnable)
@@ -454,7 +454,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (snapPointSettings.MidPointSnapPointEnable)
             {
-                VertextSnapPoint item7 = new(this, Arc3Param.ArcCenter);
+                VertexSnapPoint item7 = new(this, Arc3Param.ArcCenter);
                 list.Add(item7);
             }
             return list;
@@ -463,12 +463,12 @@ namespace SteelsFab.CadCam.Shared.Core
         protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
-            VertextSnapPoint vertextSnapPoint = new(this, Arc3Param.P1);
+            VertexSnapPoint vertextSnapPoint = new(this, Arc3Param.P1);
             if (!vertextSnapPoint.SnapPoint.IsNullOrEmpty())
             {
                 list.Add(vertextSnapPoint);
             }
-            VertextSnapPoint vertextSnapPoint2 = new(this, Arc3Param.P3);
+            VertexSnapPoint vertextSnapPoint2 = new(this, Arc3Param.P3);
             if (!vertextSnapPoint2.SnapPoint.IsNullOrEmpty())
             {
                 list.Add(vertextSnapPoint2);
@@ -482,7 +482,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
             list = [];
-            VertextSnapPoint vertextSnapPoint3 = new(this, Arc3Param.ArcCenter);
+            VertexSnapPoint vertextSnapPoint3 = new(this, Arc3Param.ArcCenter);
             if (!vertextSnapPoint3.SnapPoint.IsNullOrEmpty())
             {
                 list.Add(vertextSnapPoint3);

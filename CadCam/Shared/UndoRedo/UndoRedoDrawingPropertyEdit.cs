@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private readonly List<IShapeParameter> _newShapeParam;
 
-        public List<ParameterePair> ParameterePairs;
+        public List<ParameterPair> ParameterPairs;
 
         [ProtoMember(3)]
         private readonly List<string> _shapeIdList;
@@ -25,19 +25,19 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _oldShapeParam = list1;
             _newShapeParam = list2;
             _shapeIdList = list0;
-            ParameterePairs = [];
+            ParameterPairs = [];
             for (int i = 0; i < _shapeIdList.Count; i++)
             {
                 string ShapeId = _shapeIdList[i];
                 IShapeParameter oldShapeParam = _oldShapeParam[i];
                 IShapeParameter newShapeParam = _newShapeParam[i];
-                ParameterePair item = new()
+                ParameterPair item = new()
                 {
                     ShapeId = ShapeId,
                     NewShapeParam = newShapeParam,
                     OldShapeParam = oldShapeParam
                 };
-                ParameterePairs.Add(item);
+                ParameterPairs.Add(item);
             }
         }
 
@@ -59,11 +59,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private bool Method0(IModel imodel_0)
         {
-            using List<ParameterePair>.Enumerator enumerator = ParameterePairs.GetEnumerator();
+            using List<ParameterPair>.Enumerator enumerator = ParameterPairs.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Predicate<IDrawObject>? predicate = null;
-                ParameterePair pair = enumerator.Current;
+                ParameterPair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
                 predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.ShapeId, StringComparison.Ordinal);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);
@@ -87,11 +87,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private bool Method_1(IModel imodel_0)
         {
-            using List<ParameterePair>.Enumerator enumerator = ParameterePairs.GetEnumerator();
+            using List<ParameterPair>.Enumerator enumerator = ParameterPairs.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Predicate<IDrawObject>? predicate = null;
-                ParameterePair pair = enumerator.Current;
+                ParameterPair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
                 predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.ShapeId, StringComparison.Ordinal);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);

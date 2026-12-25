@@ -332,7 +332,7 @@
               <local:CommandToolButton.Flyout>
                 <Flyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="command-menu" OverlayDismissEventPassThrough="True">
                   <StackPanel>
-                    <local:CommandToolButton Name="btnStockManagment" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource Stockmanagment}" ToolTip.Tip="{DynamicResource Stockmanagment}" IconName="stockmanagment" IsMomentary="True"/>
+                    <local:CommandToolButton Name="btnStockManagement" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource Stockmanagment}" ToolTip.Tip="{DynamicResource Stockmanagment}" IconName="stockmanagment" IsMomentary="True"/>
                     <local:CommandToolButton Name="btnMaterialMgmt" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource MaterialManagement}" ToolTip.Tip="{DynamicResource MaterialManagement}" IconName="database" IsMomentary="True"/>
                     <local:CommandToolButton Name="btnCost" AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource Self}}" Header="{DynamicResource Cost}" ToolTip.Tip="{DynamicResource Cost}" IconName="cost" IsMomentary="True"/>
                     <local:CommandToolButton Name="TopCamSettings" Header="{DynamicResource Settings}" AutomationProperties.Name="{DynamicResource Settings}" IconName="setting" IsMomentary="True"/>

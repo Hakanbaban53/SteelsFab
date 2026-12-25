@@ -5,7 +5,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UnDoRedoTextMarkAdd(TextMarkTool textMarkTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
+    internal class UndoRedoTextMarkAdd(TextMarkTool textMarkTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
     {
         [ProtoMember(1, AsReference = true)]
         private readonly TextMarkTool _TextMarkTool = textMarkTool0;

@@ -5,7 +5,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     [DefaultValue(0)]
     [Description("Expand to see the Rotation Degree")]
-    [TypeConverter(typeof(RotationTypeConvertor))]
+    [TypeConverter(typeof(RotationTypeConverter))]
     internal class Rotation
     {
         [field: CompilerGenerated]

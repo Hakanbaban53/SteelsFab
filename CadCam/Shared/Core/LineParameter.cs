@@ -5,7 +5,7 @@ using System.ComponentModel;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     [Description("Expand to see the Line Parameters")]
     internal partial class LineParameter : IShapeParameter
     {

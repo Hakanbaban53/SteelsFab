@@ -130,13 +130,13 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 }
                 else if (GetOwnerWindow() is { IsVisible: true } owner)
                 {
-                    FrmBevelInputDialogWithPriview dialog = new(form);
+                    FrmBevelInputDialogWithPreview dialog = new(form);
                     DialogHelper.FitToWorkingArea(owner, dialog);
                     await dialog.ShowDialog(owner).ConfigureAwait(true);
                 }
                 else
                 {
-                    DialogHelper.ShowAvaloniaDialog(null, new FrmBevelInputDialogWithPriview(form));
+                    DialogHelper.ShowAvaloniaDialog(null, new FrmBevelInputDialogWithPreview(form));
                 }
             }
             finally
@@ -1247,7 +1247,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 DataModel.ActiveLayer.IsDirty = true;
                 if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UnDoRedoTextMarkAdd iundoRedoBase_ = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
+                    UndoRedoTextMarkAdd iundoRedoBase_ = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
                     DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
             }
@@ -1280,7 +1280,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             {
                 if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UnDoRedoTextMarkRemove iundoRedoBase_ = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
+                    UndoRedoTextMarkRemove iundoRedoBase_ = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
                     DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
                 _ = remanantMarkingTexts.Remove(textMarkTool0);
@@ -1437,7 +1437,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     list2.Add(new SnapPointData
                     {
                         Mode = CommonEnums.SnapPointMode.Calculative,
-                        SnapPoint = new VertextSnapPoint(null, DefaultOriginPoint)
+                        SnapPoint = new VertexSnapPoint(null, DefaultOriginPoint)
                     });
                 }
             }

@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Configuration configuration = Configuration.GetConfiguration();
             IsTurkishLayout = configuration.CurrentLanguage == CommonEnums.ELanguare.Turkey;
             CurrentUnitType = configuration.MeasurementUnit.ToString();
-            MarkingOptionsValue = new MarkingOptionValueModel(configuration.MarkigOptionValueSetting);
+            MarkingOptionsValue = new MarkingOptionValueModel(configuration.MarkingOptionValueSetting);
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DataContext = this;
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             try
             {
-                MarkigOptionSettingValue settings = MarkingOptionsValue.GetConfigurableValue();
+                MarkingOptionSettingValue settings = MarkingOptionsValue.GetConfigurableValue();
                 SelectedMarkingValue = SelectedMarkingOption switch
                 {
                     MarkingOptions.MarkDrillingPoint => settings.MarkDrillingPoint,
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     _ => throw new InvalidOperationException($"Unsupported marking option: {SelectedMarkingOption}.")
                 };
                 Configuration configuration = Configuration.GetConfiguration();
-                configuration.MarkigOptionValueSetting = settings;
+                configuration.MarkingOptionValueSetting = settings;
                 Configuration.Save(configuration);
                 Configuration.ReadAndUpdateLastJobConfig();
                 CurrentOperationType = operation;

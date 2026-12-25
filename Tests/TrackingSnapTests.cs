@@ -193,8 +193,8 @@ namespace SteelsFab.Tests
             _ = await session.Dispatch(() =>
             {
                 UnitPoint acquiredPoint = new(100, 110);
-                VertextSnapPoint acquired = new(null, acquiredPoint) { IsAcquired = true };
-                VertextSnapPoint candidate = new(null, new UnitPoint(101, 110));
+                VertexSnapPoint acquired = new(null, acquiredPoint) { IsAcquired = true };
+                VertexSnapPoint candidate = new(null, new UnitPoint(101, 110));
                 CandidateSnapCanvas canvas = new(candidate);
                 canvas.Initialize();
                 canvas.CurrentCommand = new DrawCommand { CurrentCanvas = canvas };

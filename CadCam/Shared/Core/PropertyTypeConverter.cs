@@ -4,7 +4,7 @@ using System.ComponentModel.Design.Serialization;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class PropertyTypeConvertor : ExpandableObjectConverter
+    internal class PropertyTypeConverter : ExpandableObjectConverter
     {
         public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType)
         {

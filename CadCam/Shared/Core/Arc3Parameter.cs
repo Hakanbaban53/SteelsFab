@@ -7,7 +7,7 @@ using System.ComponentModel;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the Arc3 Parameters")]
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     internal partial class Arc3Parameter : IShapeParameter
     {
         [field: ProtoMember(1)]

@@ -5,7 +5,7 @@ using SteelsFab.CommonResources.Properties;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class SidesConvertor : TypeConverter
+    internal class SidesConverter : TypeConverter
     {
         public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType)
         {

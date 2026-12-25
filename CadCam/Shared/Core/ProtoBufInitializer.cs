@@ -116,9 +116,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 .AddSubType(235, runtimeTypeModel.Add<UndoRedoWholeSheet>().Type)
                 .AddSubType(236, runtimeTypeModel.Add<UndoRedoAddMarkingOption>().Type)
                 .AddSubType(237, runtimeTypeModel.Add<UndoRedoRemoveMarkingOption>().Type)
-                .AddSubType(238, runtimeTypeModel.Add<UnDoRedoTextMarkAdd>().Type)
+                .AddSubType(238, runtimeTypeModel.Add<UndoRedoTextMarkAdd>().Type)
                 .AddSubType(239, runtimeTypeModel.Add<UndoRedoTextMark>().Type)
-                .AddSubType(240, runtimeTypeModel.Add<UnDoRedoTextMarkRemove>().Type);
+                .AddSubType(240, runtimeTypeModel.Add<UndoRedoTextMarkRemove>().Type);
             _ = runtimeTypeModel.Add<IRevertConnectionType>().AddSubType(238, runtimeTypeModel.Add<Meet>().Type).AddSubType(239, runtimeTypeModel.Add<Merge>().Type);
         }
     }

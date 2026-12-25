@@ -3,13 +3,13 @@ using Avalonia.Controls;
 
 namespace SteelsFab.Pipe.Editors
 {
-    internal sealed partial class PipesFrm : Window
+    internal sealed partial class PipesWindow : Window
     {
-        public PipesFrm() : this(new PipeBranchEditor())
+        public PipesWindow() : this(new PipeBranchEditor())
         {
         }
 
-        internal PipesFrm(PipeBranchEditor editor)
+        internal PipesWindow(PipeBranchEditor editor)
         {
             InitializeComponent();
             Title = PipeEditorText.PipeText("ConnectionBranches");

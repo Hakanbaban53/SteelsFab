@@ -175,7 +175,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     UnitPoint unitPoint_0 = list2[i];
                     if (!list.Exists(isnapPoint_0 => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
                     {
-                        list.Add(new VertextSnapPoint(this, unitPoint_0));
+                        list.Add(new VertexSnapPoint(this, unitPoint_0));
                     }
                 }
             }
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint unitPoint_0 = list2[i];
                 if (!list.Exists(isnapPoint_0 => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
                 {
-                    list.Add(new VertextSnapPoint(this, unitPoint_0));
+                    list.Add(new VertexSnapPoint(this, unitPoint_0));
                 }
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);

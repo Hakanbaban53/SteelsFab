@@ -8,7 +8,7 @@ using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    internal static class LeadConvertionHelper
+    internal static class LeadConversionHelper
     {
         public static bool ConvertLead(LeadPoint leadPoint0, IDrawObject idrawObject0, bool bool0)
         {

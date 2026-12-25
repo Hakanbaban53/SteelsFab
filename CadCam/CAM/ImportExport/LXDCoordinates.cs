@@ -4,7 +4,7 @@ using Avalonia;
 
 namespace SteelsFab.CadCam.CAM.ImportExport
 {
-    internal class LXDCordinates
+    internal class LXDCoordinates
     {
         [field: CompilerGenerated]
         public double X
@@ -30,14 +30,14 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             set;
         }
 
-        public LXDCordinates(UnitPoint unitPoint0)
+        public LXDCoordinates(UnitPoint unitPoint0)
         {
             X = unitPoint0.X;
             Y = unitPoint0.Y;
             Bulge = double.NaN;
         }
 
-        public LXDCordinates(UnitPoint unitPoint0, double double3)
+        public LXDCoordinates(UnitPoint unitPoint0, double double3)
         {
             X = unitPoint0.X;
             Y = unitPoint0.Y;

@@ -8,7 +8,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the Polygon Parameters")]
     [ProtoContract(SkipConstructor = true)]
-    [TypeConverter(typeof(PropertyTypeConvertor))]
+    [TypeConverter(typeof(PropertyTypeConverter))]
     internal class PolygonParameter : IShapeParameter
     {
         // Empty lists are not stored, and loading skips the field initializers.
