@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CanExecute())
             {
-                StartPicking();
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
             }
         }
 
@@ -89,10 +89,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return;
             }
-            List<IDrawObject> before = [];
             IDrawObject copy = target.Clone();
             copy.Id = target.Id;
-            before.Add(copy);
+            List<IDrawObject> before = [copy];
             changedCuttingLine = null;
             originalCuttingLine = null;
             CuttingObjects = BreakIntoSimpleEdges(CuttingObjects);
@@ -109,22 +108,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (extended)
             {
                 target.UpdateInRTreeDirect();
-                List<IDrawObject> after = [];
                 IDrawObject changedCopy = target.Clone();
                 changedCopy.Id = target.Id;
-                after.Add(changedCopy);
-                UndoRedoAdd add = new(CurrentCanvas.DataModel.ActiveLayer, after);
-                UndoRedoRemove remove = new(CurrentCanvas.DataModel.ActiveLayer, before);
-                List<IUndoRedoBase> changes = [add, remove];
-                List<IUndoRedoBase> otherUndoRedoBases = changes;
+                List<IUndoRedoBase> changes =
+                [
+                    new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [changedCopy]),
+                    new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, before)
+                ];
                 if (originalCuttingLine != null && changedCuttingLine != null)
                 {
-                    UndoRedoAdd addCuttingLine = new(CurrentCanvas.DataModel.ActiveLayer, [changedCuttingLine]);
-                    UndoRedoRemove removeCuttingLine = new(CurrentCanvas.DataModel.ActiveLayer, [originalCuttingLine]);
-                    otherUndoRedoBases.Add(addCuttingLine);
-                    otherUndoRedoBases.Add(removeCuttingLine);
+                    changes.Add(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [changedCuttingLine]));
+                    changes.Add(new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, [originalCuttingLine]));
                 }
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBunch(otherUndoRedoBases));
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBunch(changes));
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             CurrentCanvas.DoInvalidate();
@@ -139,39 +135,21 @@ namespace SteelsFab.CadCam.CAD.Commands
                 IDrawObject drawObject = sources[i];
                 switch (drawObject)
                 {
-                    case { ObjectType: CommonEnums.EShape.Curve }:
+                    case { ObjectType: CommonEnums.EShape.Curve or CommonEnums.EShape.Line or CommonEnums.EShape.Ellipse }:
                         edges.Add(drawObject);
                         continue;
                     case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
-                        {
-                            CurveTool curve = CurveTool.GetCurve(arc3.Arc3Param.GetCurveParameter());
-                            edges.Add(curve);
-                            continue;
-                        }
-                    case { ObjectType: CommonEnums.EShape.Line }:
-                        edges.Add(drawObject);
+                        edges.Add(CurveTool.GetCurve(arc3.Arc3Param.GetCurveParameter()));
                         continue;
                     case { ObjectType: CommonEnums.EShape.Circle }:
-                        {
-                            CircleParameter circle = (CircleParameter)drawObject.ShapeParam;
-                            edges.Add(CircleTool.GetCircle(circle));
-                            continue;
-                        }
+                        edges.Add(CircleTool.GetCircle((CircleParameter)drawObject.ShapeParam));
+                        continue;
                     case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
-                        {
-                            CurveTool curve = ArcHelper.ConvertArcToCurve(arc);
-                            edges.Add(curve);
-                            continue;
-                        }
-                    case { ObjectType: CommonEnums.EShape.Ellipse }:
-                        edges.Add(drawObject);
+                        edges.Add(ArcHelper.ConvertArcToCurve(arc));
                         continue;
                     case { ObjectType: CommonEnums.EShape.Polygon }:
-                        {
-                            List<LineTool> sides = PolylineHelper.DividePolyLineToLines(drawObject.GetPolyLine());
-                            sides.ForEach(edges.Add);
-                            continue;
-                        }
+                        PolylineHelper.DividePolyLineToLines(drawObject.GetPolyLine()).ForEach(edges.Add);
+                        continue;
                     default:
                         break;
                 }
@@ -186,8 +164,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     points = [.. polylinePoints.Distinct()];
                 }
-                List<IDrawObject> lines = PolyLineTool.GetLines(points);
-                lines.ForEach(edges.Add);
+                PolyLineTool.GetLines(points).ForEach(edges.Add);
             }
             return edges;
         }
@@ -252,13 +229,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         {
-                            List<UnitPoint> ellipseHits = [];
-                            count = IntersectWithEllipse(ellipse, target, ref ellipseHits);
-                            if (count > 0)
-                            {
-                                candidates.AddRange(ellipseHits);
-                                count = 0;
-                            }
+                            candidates.AddRange(EllipseHelper.GetIntersectionPoint(ellipse, target, bool0: true, bool1: false));
                             break;
                         }
                     default:
@@ -278,77 +249,59 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return false;
             }
-            if (PointHelper.Distance(lineParam.StartPoint, MousePoint) > PointHelper.Distance(MousePoint, lineParam.EndPoint))
+            // The end nearer to the click moves, the other one stays.
+            bool moveEnd = PointHelper.Distance(lineParam.StartPoint, MousePoint) > PointHelper.Distance(MousePoint, lineParam.EndPoint);
+            UnitPoint fixedPoint = moveEnd ? lineParam.StartPoint : lineParam.EndPoint;
+            UnitPoint movingPoint = moveEnd ? lineParam.EndPoint : lineParam.StartPoint;
+            double direction = LineHelper.LineAngle(fixedPoint, movingPoint).Round();
+            _ = candidates.RemoveAll(point => LineHelper.LineAngle(fixedPoint, point).Round() != direction);
+            foreach (UnitPoint point in candidates.OrderBy(point => PointHelper.Distance(movingPoint, point)))
             {
-                _ = candidates.RemoveAll(point => LineHelper.LineAngle(target.LineParam.StartPoint, point).Round() != LineHelper.LineAngle(target.LineParam.StartPoint, target.LineParam.EndPoint).Round());
-                candidates = [.. candidates.OrderBy(point => PointHelper.Distance(target.LineParam.EndPoint, point))];
-                for (int i = 0; i < candidates.Count; i++)
+                if (!LineHelper.IsFloatingPointInLine(lineParam, point, intersectionTestTolerance))
                 {
-                    UnitPoint point = candidates[i];
-                    if (!LineHelper.IsFloatingPointInLine(target.LineParam, point, intersectionTestTolerance))
+                    if (moveEnd)
                     {
-                        target.LineParam.EndPoint = point;
-                        break;
+                        lineParam.EndPoint = point;
                     }
-                }
-                ExtendCuttingLineTo(cuttingLines, target.LineParam.EndPoint);
-            }
-            else
-            {
-                _ = candidates.RemoveAll(point => LineHelper.LineAngle(target.LineParam.EndPoint, point).Round() != LineHelper.LineAngle(target.LineParam.EndPoint, target.LineParam.StartPoint).Round());
-                candidates = [.. candidates.OrderBy(point => PointHelper.Distance(target.LineParam.StartPoint, point))];
-                for (int i = 0; i < candidates.Count; i++)
-                {
-                    UnitPoint point = candidates[i];
-                    if (!LineHelper.IsFloatingPointInLine(target.LineParam, point, intersectionTestTolerance))
+                    else
                     {
-                        target.LineParam.StartPoint = point;
-                        break;
+                        lineParam.StartPoint = point;
                     }
+                    break;
                 }
-                ExtendCuttingLineTo(cuttingLines, target.LineParam.StartPoint);
             }
+            ExtendCuttingLineTo(cuttingLines, moveEnd ? lineParam.EndPoint : lineParam.StartPoint);
             return true;
         }
 
         private bool ExtendArc3(Arc3Tool arc)
         {
-            CurveTool curve = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, arc.Arc3Param.GetCurveParameter());
-            if (ExtendCurve(curve))
+            if (ExtendedAsCurve(arc.Arc3Param.GetCurveParameter()) is not CurveParameter curve)
             {
-                if (curve.CurveParam.Direction == arc.Arc3Param.Direction)
-                {
-                    arc.Arc3Param.StartAngle = curve.CurveParam.StartAngle;
-                    arc.Arc3Param.EndAngle = curve.CurveParam.EndAngle;
-                }
-                else
-                {
-                    arc.Arc3Param.StartAngle = curve.CurveParam.EndAngle;
-                    arc.Arc3Param.EndAngle = curve.CurveParam.StartAngle;
-                }
-                return true;
+                return false;
             }
-            return false;
+            bool sameDirection = curve.Direction == arc.Arc3Param.Direction;
+            arc.Arc3Param.StartAngle = sameDirection ? curve.StartAngle : curve.EndAngle;
+            arc.Arc3Param.EndAngle = sameDirection ? curve.EndAngle : curve.StartAngle;
+            return true;
         }
 
         private bool ExtendArc(ArcTool arc)
         {
-            CurveTool curve = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, arc.ArcParam.GetCurveParameter());
-            if (ExtendCurve(curve))
+            if (ExtendedAsCurve(arc.ArcParam.GetCurveParameter()) is not CurveParameter curve)
             {
-                if (curve.CurveParam.Direction == arc.ArcParam.Direction)
-                {
-                    arc.ArcParam.StartAngle = curve.CurveParam.StartAngle;
-                    arc.ArcParam.EndAngle = curve.CurveParam.EndAngle;
-                }
-                else
-                {
-                    arc.ArcParam.StartAngle = curve.CurveParam.EndAngle;
-                    arc.ArcParam.EndAngle = curve.CurveParam.StartAngle;
-                }
-                return true;
+                return false;
             }
-            return false;
+            bool sameDirection = curve.Direction == arc.ArcParam.Direction;
+            arc.ArcParam.StartAngle = sameDirection ? curve.StartAngle : curve.EndAngle;
+            arc.ArcParam.EndAngle = sameDirection ? curve.EndAngle : curve.StartAngle;
+            return true;
+        }
+
+        private CurveParameter? ExtendedAsCurve(CurveParameter source)
+        {
+            CurveTool curve = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, source);
+            return ExtendCurve(curve) ? curve.CurveParam : null;
         }
 
         private bool ExtendCurve(CurveTool target)
@@ -384,13 +337,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         {
-                            List<UnitPoint> ellipseHits = [];
-                            count = IntersectWithEllipse(ellipse, target, ref ellipseHits);
-                            if (count > 0)
-                            {
-                                candidates.AddRange(ellipseHits);
-                                count = 0;
-                            }
+                            candidates.AddRange(EllipseHelper.GetIntersectionPoint(ellipse, target, bool0: true, bool1: false));
                             break;
                         }
                     default:
@@ -454,39 +401,33 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (Math.Abs(mouse - start) < Math.Abs(mouse - end))
             {
-                CurveTool shortest = (CurveTool)target.Clone();
-                shortest.CurveParam.StartAngle = angles[0];
-                for (int i = 1; i < angles.Count; i++)
-                {
-                    double startAngle = angles[i];
-                    CurveTool candidate = (CurveTool)shortest.Clone();
-                    candidate.CurveParam.StartAngle = startAngle;
-                    if (ArcHelper.GetCurveLenght(shortest.CurveParam) > ArcHelper.GetCurveLenght(candidate.CurveParam))
-                    {
-                        shortest.CurveParam.StartAngle = startAngle;
-                    }
-                }
-                target.CurveParam.StartAngle = shortest.CurveParam.StartAngle;
-                target.CurveParam.UpdatePointFromRAndPoints();
+                target.CurveParam.StartAngle = ShortestAngle(target, angles, (curve, angle) => curve.StartAngle = angle);
             }
             else
             {
-                CurveTool shortest = (CurveTool)target.Clone();
-                shortest.CurveParam.EndAngle = angles[0];
-                for (int i = 1; i < angles.Count; i++)
-                {
-                    double endAngle = angles[i];
-                    CurveTool candidate = (CurveTool)shortest.Clone();
-                    candidate.CurveParam.EndAngle = endAngle;
-                    if (ArcHelper.GetCurveLenght(shortest.CurveParam) > ArcHelper.GetCurveLenght(candidate.CurveParam))
-                    {
-                        shortest.CurveParam.EndAngle = endAngle;
-                    }
-                }
-                target.CurveParam.EndAngle = shortest.CurveParam.EndAngle;
-                target.CurveParam.UpdatePointFromRAndPoints();
+                target.CurveParam.EndAngle = ShortestAngle(target, angles, (curve, angle) => curve.EndAngle = angle);
             }
+            target.CurveParam.UpdatePointFromRAndPoints();
             return true;
+        }
+
+        // The candidate angle that gives the shortest curve when written to one end.
+        private static double ShortestAngle(CurveTool target, List<double> angles, Action<CurveParameter, double> setAngle)
+        {
+            CurveTool shortest = (CurveTool)target.Clone();
+            setAngle(shortest.CurveParam, angles[0]);
+            double result = angles[0];
+            foreach (double angle in angles.Skip(1))
+            {
+                CurveTool candidate = (CurveTool)shortest.Clone();
+                setAngle(candidate.CurveParam, angle);
+                if (ArcHelper.GetCurveLenght(shortest.CurveParam) > ArcHelper.GetCurveLenght(candidate.CurveParam))
+                {
+                    setAngle(shortest.CurveParam, angle);
+                    result = angle;
+                }
+            }
+            return result;
         }
 
         private bool ExtendPolyLine(PolyLineTool polyLine)
@@ -541,46 +482,20 @@ namespace SteelsFab.CadCam.CAD.Commands
             double mouseAngle = EllipseHelper.GetAngleOnEllipse(ellipse.EllipseParam, MousePoint);
             double startAngle = ellipse.EllipseParam.StartAngleR * (180.0 / Math.PI);
             double endAngle = ellipse.EllipseParam.EndAngleR * (180.0 / Math.PI);
-            bool extendEnd = false;
-            if (Math.Abs(mouseAngle - startAngle) > Math.Abs(mouseAngle - endAngle))
-            {
-                extendEnd = true;
-            }
             List<double> angles = [.. candidates.Select(point => EllipseHelper.GetAngleOnEllipse(ellipse.EllipseParam, point))];
+            bool extendEnd = Math.Abs(mouseAngle - startAngle) > Math.Abs(mouseAngle - endAngle);
+            double fixedAngle = extendEnd ? endAngle : startAngle;
+            double nearest = angles.Min(angle => Math.Abs(angle - fixedAngle));
+            double newAngle = angles.First(angle => Math.Abs(angle - fixedAngle).EqualsInPrecision4(nearest));
             if (extendEnd)
             {
-                for (int i = 0; i < angles.Count; i++)
-                {
-                    double angle = angles[i];
-                    if (angle < endAngle)
-                    {
-                        angle += 360.0;
-                    }
-                }
-                double nearest = angles.Min(angle => Math.Abs(angle - endAngle));
-                double newEnd = angles.First(angle => Math.Abs(angle - endAngle).EqualsInPrecision4(nearest));
-                ellipse.EllipseParam.EndAngleR = newEnd * (Math.PI / 180.0);
+                ellipse.EllipseParam.EndAngleR = newAngle * (Math.PI / 180.0);
             }
             else
             {
-                for (int i = 0; i < angles.Count; i++)
-                {
-                    double angle = angles[i];
-                    if (angle > startAngle)
-                    {
-                        angle -= 360.0;
-                    }
-                }
-                double nearest = angles.Min(angle => Math.Abs(startAngle - angle));
-                double newStart = angles.First(angle => Math.Abs(startAngle - angle).EqualsInPrecision4(nearest));
-                ellipse.EllipseParam.StartAngleR = newStart * (Math.PI / 180.0);
+                ellipse.EllipseParam.StartAngleR = newAngle * (Math.PI / 180.0);
             }
             return true;
-        }
-
-        private void StartPicking()
-        {
-            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
         }
 
         private static int WillCurveLineIntersect(CurveParameter arc, LineParameter line, double tolerance, ref UnitPoint iP1, ref UnitPoint iP2, bool isLineToExtend)
@@ -596,37 +511,24 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             iP1 = new UnitPoint(firstX, firstY);
             iP2 = new UnitPoint(secondX, secondY);
-            if (isLineToExtend)
-            {
-                if (count == 1)
-                {
-                    return !ArcHelper.IsPointOnCurve(arc, iP1, tolerance) ? 0 : 1;
-                }
-                int onArc = 0;
-                if (ArcHelper.IsPointOnCurve(arc, iP1, tolerance))
-                {
-                    onArc++;
-                }
-                else
-                {
-                    iP1 = iP2;
-                }
-                return onArc + (ArcHelper.IsPointOnCurve(arc, iP2, tolerance) ? 1 : 0);
-            }
+            UnitPoint second = iP2;
+            Func<UnitPoint, bool> isOnOther = isLineToExtend
+                ? point => ArcHelper.IsPointOnCurve(arc, point, tolerance)
+                : point => LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, point, 0.0);
             if (count == 1)
             {
-                return !LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP1, 0.0) ? 0 : 1;
+                return isOnOther(iP1) ? 1 : 0;
             }
-            int onLine = 0;
-            if (LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP1, 0.0))
+            int onOther = 0;
+            if (isOnOther(iP1))
             {
-                onLine++;
+                onOther++;
             }
             else
             {
-                iP1 = iP2;
+                iP1 = second;
             }
-            return onLine + (LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP2, 0.0) ? 1 : 0);
+            return onOther + (isOnOther(second) ? 1 : 0);
         }
 
         private static int WillCircleLineIntersect(CircleParameter circle, LineParameter line, ref UnitPoint iP1, ref UnitPoint iP2)
@@ -695,12 +597,6 @@ namespace SteelsFab.CadCam.CAD.Commands
                 count++;
             }
             return count;
-        }
-
-        private static int IntersectWithEllipse(EllipseTool ellipse, IDrawObject drawObject, ref List<UnitPoint> unitPoints)
-        {
-            unitPoints = EllipseHelper.GetIntersectionPoint(ellipse, drawObject, bool0: true, bool1: false);
-            return unitPoints.Count;
         }
     }
 }
