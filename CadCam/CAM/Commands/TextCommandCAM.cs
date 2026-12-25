@@ -118,10 +118,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 DeleteTextMarkAt(mousePoint);
             }
-            else
-            {
-                _ = OperationType;
-            }
             CurrentCanvas.SetCommand(new SelectCommand());
         }
 
@@ -226,7 +222,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             VectorTextParam? vectorTextParam = ToVectorTextParam(textToolInputData);
             MarkingFailType failType = MarkingFailType.None;
-            _ = new List<CloseShapeTool>();
             if (vectorTextParam == null)
             {
                 return;
@@ -263,7 +258,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         string message = (failType == MarkingFailType.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT");
                         _ = CurrentCanvas.ShowCommandDialog(message, CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                        _ = markings.ToList();
                         markings.Clear();
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                         CurrentCanvas.SetCommand(new SelectCommand());
@@ -428,9 +422,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (markingFailType == MarkingFailType.MarkingShapeIsBigger)
                     {
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                        List<CloseShapeTool> tooBig = [.. closeShapes];
-                        _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(shape => tooBig.Any(markingShape => markingShape.Id == shape.Id));
-                        closeShapes.Clear();
+                        RemoveMarkings(camShape, closeShapes);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                         return false;
                     }
@@ -439,18 +431,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                         MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OkCancel, MessageBoxIcon.Warning);
                         if (dialogResult == MessageBoxResult.Cancel)
                         {
-                            List<CloseShapeTool> rejected = [.. closeShapes];
-                            _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(shape => rejected.Any(markingShape => markingShape.Id == shape.Id));
-                            closeShapes.Clear();
+                            RemoveMarkings(camShape, closeShapes);
                             return false;
                         }
                     }
                     else if (markingFailType == MarkingFailType.MarkingShapeIsOutOfShape)
                     {
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                        List<CloseShapeTool> outside = [.. closeShapes];
-                        _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(shape => outside.Any(markingShape => markingShape.Id == shape.Id));
-                        closeShapes.Clear();
+                        RemoveMarkings(camShape, closeShapes);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                         return false;
                     }
@@ -471,6 +459,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
             return true;
+        }
+
+        private static void RemoveMarkings(CAMShapeTool camShape, List<CloseShapeTool> markings)
+        {
+            _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(shape => markings.Any(marking => marking.Id == shape.Id));
+            markings.Clear();
         }
 
         private void MarkOtherParts(CAMShapeTool camShape, List<CAMShapeTool>? camShapes, bool requireSameRotation, List<CloseShapeTool> closeShapes, UnitPoint unitPoint)
@@ -766,8 +760,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     break;
                 }
-                _ = RectangleHelper.GetBoundingRectangle(textMark.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
-                _ = RectangleHelper.GetBoundingRectangleLightCached(textMark.TextMarkToolParam.TextMarkCloseShapes.ToList());
                 foreach (CloseShapeTool textMarkCloseShape in textMark.TextMarkToolParam.TextMarkCloseShapes)
                 {
                     if (textMarkCloseShape.CloseShapeParam.DrawingObjects.Any(drawObject => ShapeHelper.IsPointOnGeometry(drawObject, unitPoint, 0.5)))
