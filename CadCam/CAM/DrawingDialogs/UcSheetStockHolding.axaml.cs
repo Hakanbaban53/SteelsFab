@@ -1,5 +1,5 @@
 using SteelsFab.CadCam.CAM.Canvases;
-using SteelsFab.CadCam.Shared.Compat;
+using System.IO.Compression;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
@@ -289,10 +289,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 string staging = ApplicationPaths.TempSheetStocksDirectory(Guid.NewGuid().ToString("N"));
                 try
                 {
-                    using (ZipFile zip = new(archive))
-                    {
-                        zip.ExtractAll(staging, ExtractExistingFileAction.OverwriteSilently);
-                    }
+                    ZipFile.ExtractToDirectory(archive, staging, overwriteFiles: true);
 
                     Method6(staging, token);
                 }
@@ -372,14 +369,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 await RunArchiveOperation(ResourceText("ExportInProgress"), title, ResourceText("SheetStocksExported"), token =>
             {
-                using ZipFile zip = new();
+                using ZipArchive zip = new(File.Create(archive), ZipArchiveMode.Create);
                 for (int i = 0; i < files.Length; i++)
                 {
                     token.ThrowIfCancellationRequested();
                     ReportProgress((i + 1) * 100.0 / files.Length, files[i].Name);
-                    zip.AddFile(files[i].FullName, string.Empty);
+                    _ = zip.CreateEntryFromFile(files[i].FullName, files[i].Name, CompressionLevel.Optimal);
                 }
-                zip.Save(archive);
             }, refresh: false, afterOperation: target == null ? null : async () =>
             {
                 FileStream input = File.OpenRead(archive);
