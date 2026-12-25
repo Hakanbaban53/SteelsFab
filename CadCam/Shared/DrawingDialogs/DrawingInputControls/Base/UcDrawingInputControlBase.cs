@@ -161,6 +161,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             return control?.IsEnabled == true;
         }
 
+        /// <summary>Whether an enabled field holds a number that differs from the current value.</summary>
+        protected static bool HasNewValue(TextBox field, double current)
+        {
+            return IsLostFocusEligible(field) && !current.EqualsInPrecision4(field.Text.ConvertToDoubleSafe());
+        }
+
         protected static void SelectAllText(Control? control)
         {
             if (control is TextBox textBox)
