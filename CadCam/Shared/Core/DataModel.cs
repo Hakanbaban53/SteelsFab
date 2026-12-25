@@ -757,11 +757,6 @@ namespace SteelsFab.CadCam.Shared.Core
         public override void DeleteSelectedObject(ICanvasLayer canvasLayer)
         {
             ArgumentNullException.ThrowIfNull(canvasLayer);
-            DeleteSelectedOnLayer(canvasLayer);
-        }
-
-        private void DeleteSelectedOnLayer(ICanvasLayer canvasLayer)
-        {
             lock (drawingLock)
             {
                 if (!SelectedObjects.IsNullOrEmpty())
