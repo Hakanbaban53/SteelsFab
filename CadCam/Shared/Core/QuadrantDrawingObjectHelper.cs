@@ -1,3 +1,4 @@
+using System;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,151 +14,52 @@ namespace SteelsFab.CadCam.Shared.Core
                 ? null
                 : quadrantWiseOperationType0 switch
                 {
-                    CommonEnums.QuadrantWiseOperationType.DetectError => Smethod0(list0),
-                    CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => Smethod2(list0),
-                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => Smethod4(list0),
-                    CommonEnums.QuadrantWiseOperationType.GetContour => Smethod8(list0),
+                    CommonEnums.QuadrantWiseOperationType.DetectError => Describe(list0, static (result, drawObject) => AddErrorData(result, drawObject)),
+                    CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => Describe(list0, static (result, drawObject) => result.CloseShapeData = Smethod12(AddErrorData(result, drawObject), drawObject)),
+                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => Describe(list0, static (result, drawObject) => result.CloseShapeData = Smethod11(drawObject)),
+                    CommonEnums.QuadrantWiseOperationType.GetContour => Describe(list0, static (result, drawObject) => result.CloseShapeData = Smethod10(drawObject)),
                     CommonEnums.QuadrantWiseOperationType.CreateCamShape => null,
                     _ => null,
                 };
         }
 
-        private static List<QuadrantDrawingObject> Smethod0(IReadOnlyList<IDrawObject> list_0)
+        private static List<QuadrantDrawingObject> Describe(IReadOnlyList<IDrawObject> drawObjects, Action<QuadrantDrawingObject, IDrawObject> addDetails)
         {
-            QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
-            _ = Parallel.For(0, list_0.Count, int_0 =>
+            QuadrantDrawingObject?[] described = new QuadrantDrawingObject?[drawObjects.Count];
+            _ = Parallel.For(0, drawObjects.Count, index =>
             {
-                IDrawObject drawObject = list_0[int_0];
+                IDrawObject drawObject = drawObjects[index];
                 if (drawObject != null && !Smethod16(drawObject))
                 {
-                    quadrantDrawingObject_0[int_0] = Smethod1(int_0, drawObject);
+                    QuadrantDrawingObject result = new()
+                    {
+                        Id = index.ToString(System.Globalization.CultureInfo.CurrentCulture),
+                        ObjectType = drawObject.ObjectType,
+                        BoundingBox = drawObject.GetBoundingRect(),
+                        DrawingObject = drawObject,
+                        IsCloseShape = drawObject.IsCloseShape
+                    };
+                    addDetails(result, drawObject);
+                    described[index] = result;
                 }
             });
-            return [.. quadrantDrawingObject_0.OfType<QuadrantDrawingObject>()];
+            return [.. described.OfType<QuadrantDrawingObject>()];
         }
 
-        private static QuadrantDrawingObject Smethod1(int int_0, IDrawObject idrawObject_0)
+        // Returns the perimeter.
+        private static double AddErrorData(QuadrantDrawingObject result, IDrawObject drawObject)
         {
-            List<UnitPoint> list = [.. idrawObject_0.GetPolylinePoints(isAllPoints: false)];
-            QuadrantDrawingObject quadrantDrawingObject = new()
+            List<UnitPoint> points = [.. drawObject.GetPolylinePoints(isAllPoints: false)];
+            double perimeter = Smethod14(points);
+            result.PolyPoints = points;
+            result.DetectErrorData = new DetectErrorData
             {
-                Id = int_0.ToString(System.Globalization.CultureInfo.CurrentCulture),
-                ObjectType = idrawObject_0.ObjectType,
-                BoundingBox = idrawObject_0.GetBoundingRect(),
-                DrawingObject = idrawObject_0,
-                IsCloseShape = idrawObject_0.IsCloseShape,
-                PolyPoints = list,
-                DetectErrorData = new DetectErrorData
-                {
-                    Points = [.. idrawObject_0.ShapeParam.Points],
-                    Perimeter = Smethod14(list),
-                    PolyPointsToCheck =
-                    [
-                        list.First(),
-                        list.Last()
-                    ],
-                    ConnectionData = new QuadrantDrawingObjectConnectionData()
-                }
+                Points = [.. drawObject.ShapeParam.Points],
+                Perimeter = perimeter,
+                PolyPointsToCheck = [points.First(), points.Last()],
+                ConnectionData = new QuadrantDrawingObjectConnectionData()
             };
-            return quadrantDrawingObject;
-        }
-
-        private static List<QuadrantDrawingObject> Smethod2(IReadOnlyList<IDrawObject> list_0)
-        {
-            QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
-            _ = Parallel.For(0, list_0.Count, int_0 =>
-            {
-                IDrawObject drawObject = list_0[int_0];
-                if (drawObject != null && !Smethod16(drawObject))
-                {
-                    quadrantDrawingObject_0[int_0] = Smethod3(int_0, drawObject);
-                }
-            });
-            return [.. quadrantDrawingObject_0.OfType<QuadrantDrawingObject>()];
-        }
-
-        private static QuadrantDrawingObject Smethod3(int int_0, IDrawObject idrawObject_0)
-        {
-            List<UnitPoint> list = [.. idrawObject_0.GetPolylinePoints(isAllPoints: false)];
-            double num = Smethod14(list);
-            QuadrantDrawingObject quadrantDrawingObject = new()
-            {
-                Id = int_0.ToString(System.Globalization.CultureInfo.CurrentCulture),
-                ObjectType = idrawObject_0.ObjectType,
-                BoundingBox = idrawObject_0.GetBoundingRect(),
-                DrawingObject = idrawObject_0,
-                IsCloseShape = idrawObject_0.IsCloseShape,
-                PolyPoints = list,
-                DetectErrorData = new DetectErrorData
-                {
-                    Points = [.. idrawObject_0.ShapeParam.Points],
-                    Perimeter = num,
-                    PolyPointsToCheck =
-                    [
-                        list.First(),
-                        list.Last()
-                    ],
-                    ConnectionData = new QuadrantDrawingObjectConnectionData()
-                },
-                CloseShapeData = Smethod12(num, idrawObject_0)
-            };
-            return quadrantDrawingObject;
-        }
-
-        private static List<QuadrantDrawingObject> Smethod4(IReadOnlyList<IDrawObject> list_0)
-        {
-            QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
-            _ = Parallel.For(0, list_0.Count, int_0 =>
-            {
-                IDrawObject drawObject = list_0[int_0];
-                if (drawObject != null && !Smethod16(drawObject))
-                {
-                    quadrantDrawingObject_0[int_0] = Smethod5(int_0, drawObject);
-                }
-            });
-            return [.. quadrantDrawingObject_0.OfType<QuadrantDrawingObject>()];
-        }
-
-        private static QuadrantDrawingObject Smethod5(int int_0, IDrawObject idrawObject_0)
-        {
-            QuadrantDrawingObject quadrantDrawingObject = new()
-            {
-                Id = int_0.ToString(System.Globalization.CultureInfo.CurrentCulture),
-                ObjectType = idrawObject_0.ObjectType,
-                BoundingBox = idrawObject_0.GetBoundingRect(),
-                DrawingObject = idrawObject_0,
-                IsCloseShape = idrawObject_0.IsCloseShape,
-                CloseShapeData = Smethod11(idrawObject_0)
-            };
-            return quadrantDrawingObject;
-        }
-
-        private static List<QuadrantDrawingObject> Smethod8(IReadOnlyList<IDrawObject> list_0)
-        {
-            QuadrantDrawingObject?[] quadrantDrawingObject_0 = new QuadrantDrawingObject?[list_0.Count];
-            _ = Parallel.For(0, list_0.Count, int_0 =>
-            {
-                IDrawObject drawObject = list_0[int_0];
-                if (drawObject != null && !Smethod16(drawObject))
-                {
-                    quadrantDrawingObject_0[int_0] = Smethod9(int_0, drawObject);
-                }
-            });
-            return [.. quadrantDrawingObject_0.OfType<QuadrantDrawingObject>()];
-        }
-
-        private static QuadrantDrawingObject Smethod9(int int_0, IDrawObject idrawObject_0)
-        {
-            QuadrantDrawingObject quadrantDrawingObject = new()
-            {
-                Id = int_0.ToString(System.Globalization.CultureInfo.CurrentCulture),
-                ObjectType = idrawObject_0.ObjectType,
-                BoundingBox = idrawObject_0.GetBoundingRect(),
-                DrawingObject = idrawObject_0,
-                IsCloseShape = idrawObject_0.IsCloseShape,
-                CloseShapeData = Smethod10(idrawObject_0)
-            };
-            return quadrantDrawingObject;
+            return perimeter;
         }
 
         private static CloseShapeData Smethod10(IDrawObject idrawObject_0)

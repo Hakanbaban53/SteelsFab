@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return null;
             }
-            RectangleF rectangleF_ = Smethod5(list0);
+            RectangleF rectangleF_ = QuadrantHelper.UnionBounds(list0, 100.0 * CommonConstants.MMScan);
             if (rectangleF_.IsEmpty)
             {
                 return null;
@@ -124,32 +124,6 @@ namespace SteelsFab.CadCam.Shared.Core
         private static RectangleF Smethod4(double double_2, double double_3, SizeF sizeF_0)
         {
             return new RectangleF(double_2, double_3, sizeF_0.Width, sizeF_0.Height);
-        }
-
-        private static RectangleF Smethod5(IReadOnlyList<QuadrantDrawingObject>? list_0)
-        {
-            if (list_0 is not { Count: > 0 })
-            {
-                return RectangleF.Empty;
-            }
-            RectangleF rectangleF = list_0[0].BoundingBox;
-            for (int i = 1; i < list_0.Count; i++)
-            {
-                RectangleF boundingBox = list_0[i].BoundingBox;
-                if (!boundingBox.IsNaN)
-                {
-                    rectangleF = RectangleF.Union(rectangleF, boundingBox);
-                }
-            }
-            if (rectangleF.Width.EqualsInPrecision4(0.0))
-            {
-                rectangleF = new RectangleF(rectangleF.X, rectangleF.Y, 100.0 * CommonConstants.MMScan, rectangleF.Height);
-            }
-            if (rectangleF.Height.EqualsInPrecision4(0.0))
-            {
-                rectangleF = new RectangleF(rectangleF.X, rectangleF.Y, rectangleF.Width, 100.0 * CommonConstants.MMScan);
-            }
-            return rectangleF;
         }
 
         private static SizeF Smethod6(RectangleF rectangleF_0)

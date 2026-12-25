@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return null;
             }
-            RectangleF rectangleF = Smethod10(list0);
+            RectangleF rectangleF = UnionBounds(list0, 50.0 * CommonConstants.MMScan);
             if (rectangleF.IsEmpty)
             {
                 return null;
@@ -318,30 +318,31 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static RectangleF Smethod10(IReadOnlyList<QuadrantDrawingObject>? list_0)
+        /// <summary>Bounds of all the objects; a flat side is widened to <paramref name="flatSide"/>.</summary>
+        internal static RectangleF UnionBounds(IReadOnlyList<QuadrantDrawingObject>? objects, double flatSide)
         {
-            if (list_0 is not { Count: > 0 })
+            if (objects is not { Count: > 0 })
             {
                 return RectangleF.Empty;
             }
-            RectangleF rectangleF = list_0[0].BoundingBox;
-            for (int i = 1; i < list_0.Count; i++)
+            RectangleF bounds = objects[0].BoundingBox;
+            for (int i = 1; i < objects.Count; i++)
             {
-                RectangleF boundingBox = list_0[i].BoundingBox;
-                if (!boundingBox.IsNaN)
+                RectangleF next = objects[i].BoundingBox;
+                if (!next.IsNaN)
                 {
-                    rectangleF = RectangleF.Union(rectangleF, boundingBox);
+                    bounds = RectangleF.Union(bounds, next);
                 }
             }
-            if (rectangleF.Width.EqualsInPrecision4(0.0))
+            if (bounds.Width.EqualsInPrecision4(0.0))
             {
-                rectangleF = new RectangleF(rectangleF.X, rectangleF.Y, 50.0 * CommonConstants.MMScan, rectangleF.Height);
+                bounds = new RectangleF(bounds.X, bounds.Y, flatSide, bounds.Height);
             }
-            if (rectangleF.Height.EqualsInPrecision4(0.0))
+            if (bounds.Height.EqualsInPrecision4(0.0))
             {
-                rectangleF = new RectangleF(rectangleF.X, rectangleF.Y, rectangleF.Width, 50.0 * CommonConstants.MMScan);
+                bounds = new RectangleF(bounds.X, bounds.Y, bounds.Width, flatSide);
             }
-            return rectangleF;
+            return bounds;
         }
 
     }
