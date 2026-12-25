@@ -2458,7 +2458,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            double num = ShapeHelper.Smethod86(idrawObject_0);
+            double num = ShapeHelper.GetShapeLength(idrawObject_0);
             return num != -1.0 && !num.EqualsInPrecision4(0.0);
         }
 

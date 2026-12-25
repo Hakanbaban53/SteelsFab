@@ -989,18 +989,18 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     continue;
                 }
-                IDrawObject? drawObject = ShapeHelper.Smethod64(item.First(), list, bool_0: false);
+                IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(item.First(), list, bool_0: false);
                 if (drawObject == null)
                 {
                     continue;
                 }
-                IDrawObject? drawObject2 = ShapeHelper.Smethod65(item.Last(), list, bool_0: false);
+                IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(item.Last(), list, bool_0: false);
                 if (drawObject2 == null || !LoopHelper.DeleteLoopsManually(BevelCuttingType.Side, closeShapeTool_0, item))
                 {
                     continue;
                 }
                 list = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-                IDrawObject? drawObject3 = ShapeHelper.Smethod65(drawObject, list, bool_0: false);
+                IDrawObject? drawObject3 = ShapeHelper.GetNextNonLoopShape(drawObject, list, bool_0: false);
                 if (drawObject3 != null)
                 {
                     int num = (drawObject2 != drawObject3) ? list.IndexOf(drawObject3) : list.IndexOf(drawObject);

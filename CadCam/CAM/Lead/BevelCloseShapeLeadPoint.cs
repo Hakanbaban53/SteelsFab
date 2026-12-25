@@ -296,7 +296,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private List<IDrawObject> StartShapesAtPoint(double double_0, ref UnitPoint unitPoint_0, ref bool bool_0)
         {
             List<IDrawObject> list = [.. DrawObjects];
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list, unitPoint_0, double_0);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list, unitPoint_0, double_0);
             if (tuple == null)
             {
                 return list;

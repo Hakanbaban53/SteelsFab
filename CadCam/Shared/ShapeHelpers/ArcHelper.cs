@@ -520,8 +520,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 CutEdgeNotCutEdgeInfo = arcTool0.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
             };
             ArcTool arc2 = ArcTool.GetArc(arcParameter2);
-            ShapeHelper.Smethod83(arcTool0, arc);
-            ShapeHelper.Smethod83(arcTool0, arc2);
+            ShapeHelper.CopyFamilyId(arcTool0, arc);
+            ShapeHelper.CopyFamilyId(arcTool0, arc2);
             List<ArcTool> list = [arc, arc2];
             return list;
         }
@@ -549,8 +549,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 CutEdgeNotCutEdgeInfo = curveTool0.CurveParam.CutEdgeNotCutEdgeInfo.Clone()
             };
             CurveTool curve2 = CurveTool.GetCurve(curveParameter2);
-            ShapeHelper.Smethod83(curveTool0, curve);
-            ShapeHelper.Smethod83(curveTool0, curve2);
+            ShapeHelper.CopyFamilyId(curveTool0, curve);
+            ShapeHelper.CopyFamilyId(curveTool0, curve2);
             List<CurveTool> list = [curve, curve2];
             return list;
         }

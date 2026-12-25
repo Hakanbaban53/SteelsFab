@@ -241,7 +241,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     };
                     ArcTool arc = ArcTool.GetArc(arcParameter);
                     arc.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.Smethod83(circleTool0, arc);
+                    ShapeHelper.CopyFamilyId(circleTool0, arc);
                     list.Add(arc);
                     num2 += num;
                     double_ = num2 + num;
@@ -278,7 +278,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
                     curve.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.Smethod83(circleTool0, curve);
+                    ShapeHelper.CopyFamilyId(circleTool0, curve);
                     list.Add(curve);
                     num2 = (num2 + num) % 360.0;
                     num3 = (num3 + num) % 360.0;
@@ -315,7 +315,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
                     curve.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.Smethod83(circleTool0, curve);
+                    ShapeHelper.CopyFamilyId(circleTool0, curve);
                     list.Add(curve);
                     num2 = (num2 + num) % 360.0;
                     num3 = (num3 + num) % 360.0;

@@ -796,8 +796,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     list_0.AddRange(list);
                 }
-                List<CloseShapeTool>? list_2 = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool, BevelCuttingType.Side);
-                List<CloseShapeTool>? list2 = list_2 == null ? null : ShapeHelper.Smethod75(camshapeTool_0, list_2, BevelCuttingType.Side);
+                List<CloseShapeTool>? list_2 = ShapeHelper.GetOtherInnerContours(camshapeTool_0, closeShapeTool, BevelCuttingType.Side);
+                List<CloseShapeTool>? list2 = list_2 == null ? null : ShapeHelper.ApplyRotationToInnerContours(camshapeTool_0, list_2, BevelCuttingType.Side);
                 if (!list2.IsNullOrEmpty())
                 {
                     list_1 = Method20(value2, camshapeTool_0, camshapeTool_0);
@@ -808,7 +808,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         list_0.AddRange(collection2);
                     }
                 }
-                ShapeHelper.Smethod79(list_2);
+                ShapeHelper.ResetRotationAngles(list_2);
             }
             return !list_0.IsNullOrEmpty() && Method21(camshapeTool_0, list_0, ibevel_0) && Method22(canvas, camshapeTool_0, list_0, ibevel_0);
         }
@@ -939,7 +939,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         unitPoint3 = PointHelper.GetRotatedPoint(unitPoint3, closeShapeTool_1.CenterOfGravityPoint, 0.0 - closeShapeTool_0.RotationAngle);
                     }
                     UnitPoint unitPoint4 = unitPoint3 + unitPoint2;
-                    Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(drawingObjects, unitPoint4, hitWidth);
+                    Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(drawingObjects, unitPoint4, hitWidth);
                     if (tuple != null)
                     {
                         int item = tuple.Item1;
@@ -1000,8 +1000,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             list_1.AddRange(list4);
                         }
-                        List<CloseShapeTool>? list_4 = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool_0, BevelCuttingType.Side);
-                        List<CloseShapeTool>? list5 = list_4 == null ? null : ShapeHelper.Smethod75(cAMShapeTool, list_4, BevelCuttingType.Side);
+                        List<CloseShapeTool>? list_4 = ShapeHelper.GetOtherInnerContours(camshapeTool_0, closeShapeTool_0, BevelCuttingType.Side);
+                        List<CloseShapeTool>? list5 = list_4 == null ? null : ShapeHelper.ApplyRotationToInnerContours(cAMShapeTool, list_4, BevelCuttingType.Side);
                         if (!list5.IsNullOrEmpty())
                         {
                             list_3 = Method20(value2, camshapeTool_0, cAMShapeTool);
@@ -1012,8 +1012,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 list_1.AddRange(collection);
                             }
                         }
-                        ShapeHelper.Smethod79(list_4);
-                        ShapeHelper.Smethod79(list5);
+                        ShapeHelper.ResetRotationAngles(list_4);
+                        ShapeHelper.ResetRotationAngles(list5);
                     }
                     _ = Method22(canvas, cAMShapeTool, list_1, ibevel_0);
                     if (!list.Contains(cAMShapeTool.UniqueID))

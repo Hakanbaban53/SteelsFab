@@ -366,7 +366,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list);
             foreach (IDrawObject item in list)
             {
-                IDrawObject? drawObject = ShapeHelper.Smethod65(item, list, bool_0: false);
+                IDrawObject? drawObject = ShapeHelper.GetNextNonLoopShape(item, list, bool_0: false);
                 if (drawObject != null && ShapeHelper.IsObjectsConnected(item, drawObject, bool0: false, bool1: true))
                 {
                     if (item.ShapeParam.Bevel is not { } firstBevel || drawObject.ShapeParam.Bevel is not { } nextBevel)

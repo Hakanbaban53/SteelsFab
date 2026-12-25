@@ -1791,7 +1791,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     list4.Clear();
                 }
                 IDrawObject? openShape = list_0.FirstOrDefault(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
-                IDrawObject? idrawObject_0 = openShape is null ? null : ShapeHelper.Smethod64(openShape, list_0);
+                IDrawObject? idrawObject_0 = openShape is null ? null : ShapeHelper.GetPreviousNonLoopShape(openShape, list_0);
                 if (openShape is not null && idrawObject_0 != null)
                 {
                     List<IDrawObject>? matchingGroup = list3.FirstOrDefault(source => source.Any(drawObject2 => drawObject2.Id == idrawObject_0.Id || drawObject2.FamilyId == idrawObject_0.FamilyId));
@@ -1871,7 +1871,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     {
                                         continue;
                                     }
-                                    List<IDrawObject> list2 = ShapeHelper.Smethod53(drawObject, bool_, bool_2, list_1, CommonConstants.MeetTolerance);
+                                    List<IDrawObject> list2 = ShapeHelper.GetConnectedChain(drawObject, bool_, bool_2, list_1, CommonConstants.MeetTolerance);
                                     if (list2 != null && list2.Count != 0)
                                     {
                                         CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list2)

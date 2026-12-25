@@ -460,8 +460,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return false;
             }
 
-            bool previousAtStart = ShapeHelper.Smethod66(previous, previousConnection);
-            bool nextAtStart = ShapeHelper.Smethod66(next, nextConnection);
+            bool previousAtStart = ShapeHelper.IsStartPoint(previous, previousConnection);
+            bool nextAtStart = ShapeHelper.IsStartPoint(next, nextConnection);
             double previousDistance = MeasureEndpointExtension(previous, intersection, previousConnection, previousAtStart);
             double nextDistance = MeasureEndpointExtension(next, intersection, nextConnection, nextAtStart);
             SetRestoredEndpoint(previous.ShapeParam, intersection, previousAtStart, previousDistance);
@@ -792,8 +792,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return false;
             }
 
-            bool previousAtStart = ShapeHelper.Smethod66(previous, previousConnection);
-            bool nextAtStart = ShapeHelper.Smethod66(next, nextConnection);
+            bool previousAtStart = ShapeHelper.IsStartPoint(previous, previousConnection);
+            bool nextAtStart = ShapeHelper.IsStartPoint(next, nextConnection);
             SetRestoredEndpoint(previous.ShapeParam, start, previousAtStart, PointHelper.Distance(start, previousConnection));
             SetRestoredEndpoint(next.ShapeParam, end, nextAtStart, PointHelper.Distance(nextConnection, end));
             first.LineParam.StartPoint = start;

@@ -2164,8 +2164,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static bool IsPointOnOuterSideOfCorner(List<IDrawObject> list_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0)
         {
             if (idrawObject_0 is not (LineTool or CurveTool or ArcTool)
-                || ShapeHelper.Smethod64(idrawObject_0, list_0, bool_0: false) is not LineTool lineTool
-                || ShapeHelper.Smethod65(idrawObject_0, list_0, bool_0: false) is not LineTool lineTool2)
+                || ShapeHelper.GetPreviousNonLoopShape(idrawObject_0, list_0, bool_0: false) is not LineTool lineTool
+                || ShapeHelper.GetNextNonLoopShape(idrawObject_0, list_0, bool_0: false) is not LineTool lineTool2)
             {
                 return false;
             }
@@ -2266,14 +2266,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return;
             }
-            IDrawObject? drawObject = ShapeHelper.Smethod64(middleLoopObject, list0, bool_0: false);
-            IDrawObject? drawObject2 = ShapeHelper.Smethod65(middleLoopObject, list0, bool_0: false);
+            IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject, list0, bool_0: false);
+            IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(middleLoopObject, list0, bool_0: false);
             if (drawObject == null || drawObject2 == null)
             {
                 return;
             }
-            IDrawObject? drawObject3 = ShapeHelper.Smethod64(middleLoopObject2, list1, bool_0: false);
-            IDrawObject? drawObject4 = ShapeHelper.Smethod65(middleLoopObject2, list1, bool_0: false);
+            IDrawObject? drawObject3 = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject2, list1, bool_0: false);
+            IDrawObject? drawObject4 = ShapeHelper.GetNextNonLoopShape(middleLoopObject2, list1, bool_0: false);
             if (drawObject3 != null && drawObject4 != null)
             {
                 if (middleLoopObject.ObjectType == middleLoopObject2.ObjectType)

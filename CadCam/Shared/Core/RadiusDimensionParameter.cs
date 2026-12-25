@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return [];
             }
-            double num = ShapeHelper.Smethod87(targetObject);
+            double num = ShapeHelper.GetShapeRadius(targetObject);
             List<IDrawObject> list = [];
             UnitPoint unitPoint = CircleHelper.PointOnCircle(centerPoint, num, ConversionHelper.DegressToRadians(LineHelper.LineAngle(centerPoint, MousePoint)));
             double num2 = LineHelper.LineAngle(MousePoint, unitPoint);

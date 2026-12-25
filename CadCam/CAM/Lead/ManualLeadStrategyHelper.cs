@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LeadHelper.RemoveLoop(loopDetails2, list_1);
                 closeShapeTool.InvalidateContourRegion();
                 unitPoint0 = loopDetails2.MeetPoint;
-                int0 = ShapeHelper.Smethod85(list_1, unitPoint0);
+                int0 = ShapeHelper.FindShapeIndexAtPoint(list_1, unitPoint0);
                 if (int0 == -1)
                 {
                     int0 = num;
@@ -261,7 +261,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.TryLeadAt.PointAt315Angle:
                         {
                             UnitPoint unitPoint = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy_0, drawObject2);
-                            if (unitPoint != UnitPoint.Empty && !ShapeHelper.Smethod68(drawObject2, unitPoint, double_) && unitPoint_0.EqualsInPrecision4(unitPoint))
+                            if (unitPoint != UnitPoint.Empty && !ShapeHelper.IsStartOrEndPoint(drawObject2, unitPoint, double_) && unitPoint_0.EqualsInPrecision4(unitPoint))
                             {
                                 flag2 = false;
                             }
@@ -494,7 +494,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     UnitPoint unitPoint3 = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy_0, curveTool);
                                     if (!unitPoint3.IsEmpty || unitPoint3 != UnitPoint.Empty)
                                     {
-                                        bool_0 = !ShapeHelper.Smethod68(curveTool, unitPoint3) && unitPoint_0.EqualsInPrecision4(unitPoint3);
+                                        bool_0 = !ShapeHelper.IsStartOrEndPoint(curveTool, unitPoint3) && unitPoint_0.EqualsInPrecision4(unitPoint3);
                                     }
                                     break;
                                 }
@@ -605,7 +605,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     UnitPoint unitPoint3 = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy_0, curveTool);
                                     if (!unitPoint3.IsEmpty || unitPoint3 != UnitPoint.Empty)
                                     {
-                                        bool_0 = !ShapeHelper.Smethod68(curveTool, unitPoint3) && unitPoint_0.EqualsInPrecision4(unitPoint3);
+                                        bool_0 = !ShapeHelper.IsStartOrEndPoint(curveTool, unitPoint3) && unitPoint_0.EqualsInPrecision4(unitPoint3);
                                     }
                                     break;
                                 }

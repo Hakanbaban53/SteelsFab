@@ -530,8 +530,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                 }
                                 IDrawObject? idrawObject_ = list6.FirstOrDefault();
                                 IDrawObject? idrawObject_2 = list6.LastOrDefault();
-                                IDrawObject? drawObject2 = ShapeHelper.Smethod52(idrawObject_, bool_0: true, bool_1: false, list_0, CommonConstants.MeetTolerance);
-                                IDrawObject? drawObject3 = ShapeHelper.Smethod52(idrawObject_2, bool_0: false, bool_1: true, list_0, CommonConstants.MeetTolerance);
+                                IDrawObject? drawObject2 = ShapeHelper.FindConnectedShape(idrawObject_, bool_0: true, bool_1: false, list_0, CommonConstants.MeetTolerance);
+                                IDrawObject? drawObject3 = ShapeHelper.FindConnectedShape(idrawObject_2, bool_0: false, bool_1: true, list_0, CommonConstants.MeetTolerance);
                                 if (drawObject2 != null && drawObject3 != null)
                                 {
                                     Smethod14(drawObject2, drawObject3, list6);
@@ -554,8 +554,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                                 IDrawObject drawObject4 = list7[num3];
                                 if (drawObject4 != null)
                                 {
-                                    IDrawObject? drawObject5 = ShapeHelper.Smethod52(drawObject4, bool_0: true, bool_1: false, list_0, CommonConstants.MeetTolerance);
-                                    IDrawObject? drawObject6 = ShapeHelper.Smethod52(drawObject4, bool_0: false, bool_1: true, list_0, CommonConstants.MeetTolerance);
+                                    IDrawObject? drawObject5 = ShapeHelper.FindConnectedShape(drawObject4, bool_0: true, bool_1: false, list_0, CommonConstants.MeetTolerance);
+                                    IDrawObject? drawObject6 = ShapeHelper.FindConnectedShape(drawObject4, bool_0: false, bool_1: true, list_0, CommonConstants.MeetTolerance);
                                     if (drawObject5 != null && drawObject6 != null)
                                     {
                                         Smethod16(drawObject5, drawObject6, drawObject4);

@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     BevelCloseShapeLeadPoint => !matchBevelEdge || LeadHelper.AreOnSameEdges(edited, candidate),
                     LastCutCloseShapeLeadPoint => edited is LastCutEdgeLeadPoint oldEdge && candidate is LastCutEdgeLeadPoint newEdge
                         && oldEdge.Type == newEdge.Type && oldEdge.HasLastCut == newEdge.HasLastCut,
-                    AutoOrderedCommonCutCloseShapeLeadPoint { IsSliceCut: true } => ShapeHelper.Smethod95(
+                    AutoOrderedCommonCutCloseShapeLeadPoint { IsSliceCut: true } => ShapeHelper.SharesAnyFamily(
                         edited.OriginalDrawObject as CloseShapeTool, candidate.OriginalDrawObject as CloseShapeTool),
                     AutoOrderedCommonCutCloseShapeLeadPoint => LeadHelper.AreOnSameEdges(edited, candidate),
                     _ => MatchesSegment(selectedLeadPoint0, leadPoint0, edited, candidate, wpfcamCanvas0)
@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (parent is CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
-                    double length = ShapeHelper.Smethod86(child.LeadOutObject);
+                    double length = ShapeHelper.GetShapeLength(child.LeadOutObject);
                     if (length == -1.0 || length.EqualsInPrecision4(0.0))
                     {
                         return null;

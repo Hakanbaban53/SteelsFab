@@ -477,13 +477,13 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (!closeShapeTool_0.IsOuterShape)
             {
-                List<CloseShapeTool>? list_ = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool_0, bevelCuttingType_0);
-                List<CloseShapeTool>? list = ShapeHelper.Smethod75(camshapeTool_0, list_, bevelCuttingType_0);
+                List<CloseShapeTool>? list_ = ShapeHelper.GetOtherInnerContours(camshapeTool_0, closeShapeTool_0, bevelCuttingType_0);
+                List<CloseShapeTool>? list = ShapeHelper.ApplyRotationToInnerContours(camshapeTool_0, list_, bevelCuttingType_0);
                 if (!list.IsNullOrEmpty())
                 {
                     Method9(list);
                 }
-                ShapeHelper.Smethod79(list_);
+                ShapeHelper.ResetRotationAngles(list_);
             }
             return true;
         }

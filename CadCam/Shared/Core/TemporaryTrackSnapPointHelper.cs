@@ -401,7 +401,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     continue;
                 }
-                List<IDrawObject>? list3 = ShapeHelper.Smethod89(drawObject);
+                List<IDrawObject>? list3 = ShapeHelper.ExplodeToLines(drawObject);
                 if (list3 == null || list3.Count == 0)
                 {
                     continue;
@@ -411,11 +411,11 @@ namespace SteelsFab.CadCam.Shared.Core
                     IDrawObject drawObject2 = list3[j];
                     if (drawObject2 != null && Smethod18(drawObject2) && !HasArcExtensionTracking(drawObject2, wpfcadCanvas_0.TemporaryTrackPointData))
                     {
-                        if (ShapeHelper.Smethod66(drawObject2, isnapPoint_0.SnapPoint))
+                        if (ShapeHelper.IsStartPoint(drawObject2, isnapPoint_0.SnapPoint))
                         {
                             list2.Add(Tuple.Create(drawObject2, item2: true));
                         }
-                        else if (ShapeHelper.Smethod67(drawObject2, isnapPoint_0.SnapPoint))
+                        else if (ShapeHelper.IsEndPoint(drawObject2, isnapPoint_0.SnapPoint))
                         {
                             list2.Add(Tuple.Create(drawObject2, item2: false));
                         }

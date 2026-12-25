@@ -412,7 +412,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     if (!ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, bool0: false, bool1: true))
                     {
-                        IDrawObject? drawObject = ShapeHelper.Smethod52(idrawObject_, bool_0: false, bool_1: true, list0);
+                        IDrawObject? drawObject = ShapeHelper.FindConnectedShape(idrawObject_, bool_0: false, bool_1: true, list0);
                         if (drawObject != null)
                         {
                             possibleCloseShape0.SheetObjects.Insert(index, drawObject);
@@ -424,7 +424,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else if (!ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, bool0: true, bool1: false))
                 {
-                    IDrawObject? drawObject2 = ShapeHelper.Smethod52(idrawObject_, bool_0: true, bool_1: false, list0);
+                    IDrawObject? drawObject2 = ShapeHelper.FindConnectedShape(idrawObject_, bool_0: true, bool_1: false, list0);
                     if (drawObject2 != null)
                     {
                         possibleCloseShape0.SheetObjects.Insert(index, drawObject2);
@@ -498,7 +498,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             foreach (IDrawObject item5 in list_2)
             {
                 bool flag = false;
-                IDrawObject? drawObject = ShapeHelper.Smethod52(item5, bool_0: true, bool_1: true, list_);
+                IDrawObject? drawObject = ShapeHelper.FindConnectedShape(item5, bool_0: true, bool_1: true, list_);
                 if (drawObject != null)
                 {
                     flag = true;
@@ -513,7 +513,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     list4.Add(item);
                     _ = list_.Remove(drawObject);
                 }
-                drawObject = ShapeHelper.Smethod52(item5, bool_0: false, bool_1: false, list_);
+                drawObject = ShapeHelper.FindConnectedShape(item5, bool_0: false, bool_1: false, list_);
                 if (drawObject != null)
                 {
                     flag = true;
@@ -559,7 +559,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     bool flag3 = true;
                     while (flag3)
                     {
-                        IDrawObject? drawObject2 = ShapeHelper.Smethod52(idrawObject_, bool_0: false, bool_1: true, list3);
+                        IDrawObject? drawObject2 = ShapeHelper.FindConnectedShape(idrawObject_, bool_0: false, bool_1: true, list3);
                         if (drawObject2 != null)
                         {
                             possibleCloseShape_.OuterObjects.Add(drawObject2);
@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     bool flag4 = true;
                     while (flag4)
                     {
-                        IDrawObject? drawObject3 = ShapeHelper.Smethod52(idrawObject_3, bool_0: true, bool_1: false, list3);
+                        IDrawObject? drawObject3 = ShapeHelper.FindConnectedShape(idrawObject_3, bool_0: true, bool_1: false, list3);
                         if (drawObject3 != null)
                         {
                             possibleCloseShape_.OuterObjects.Add(drawObject3);

@@ -548,7 +548,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             IDrawObject? drawObject5 = null;
             int num12 = -1;
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list_, unitPoint_0, double_2);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list_, unitPoint_0, double_2);
             if (tuple == null)
             {
                 return false;
@@ -561,8 +561,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             Configuration configuration = Configuration.GetConfiguration();
             double num13 = LeadFormulas.Smethod1(configuration, !bool_0);
-            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_);
-            _ = ShapeHelper.Smethod98(eShape_, list_);
+            CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_);
+            _ = ShapeHelper.GetShapeReferencePoint(eShape_, list_);
             bool flag13 = false;
             while (true)
             {
@@ -662,7 +662,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.Smethod100(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
+                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.GetCollectionType(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
                 {
                     UnitPoint unitPoint_2 = UnitPoint.Empty;
                     if (LeadHelper.CanGenerateLeadPointUsingExtensionMethod(drawObject5, unitPoint_0, double_2, ref unitPoint_2))
@@ -1958,7 +1958,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             IDrawObject? drawObject5 = null;
             int num12 = -1;
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list_, unitPoint_0, double_2);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list_, unitPoint_0, double_2);
             if (tuple == null)
             {
                 return false;
@@ -1971,8 +1971,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             Configuration configuration = Configuration.GetConfiguration();
             double num13 = LeadFormulas.Smethod1(configuration, !bool_0);
-            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_);
-            _ = ShapeHelper.Smethod98(eShape_, list_);
+            CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_);
+            _ = ShapeHelper.GetShapeReferencePoint(eShape_, list_);
             bool flag13 = false;
             while (true)
             {
@@ -2059,7 +2059,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.Smethod100(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
+                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.GetCollectionType(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
                 {
                     UnitPoint unitPoint_2 = UnitPoint.Empty;
                     if (LeadHelper.CanGenerateLeadPointUsingExtensionMethod(drawObject5, unitPoint_0, double_2, ref unitPoint_2))
@@ -3236,7 +3236,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     cuttingObjects.AddRange(collection);
                     closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(collection);
                 }
-                Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(collection, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, double2);
+                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(collection, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, double2);
                 if (tuple == null)
                 {
                     return false;
@@ -3350,7 +3350,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             IDrawObject? drawObject = null;
             int num2 = -1;
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list3, unitPoint0, double2);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list3, unitPoint0, double2);
             if (tuple == null)
             {
                 return false;
@@ -3373,8 +3373,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = optionalConfiguration ?? throw new InvalidOperationException();
             Configuration activeConfiguration = configuration;
             double num3 = LeadFormulas.Smethod1(configuration, !bool0);
-            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list3);
-            _ = ShapeHelper.Smethod98(eShape_, list3);
+            CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list3);
+            _ = ShapeHelper.GetShapeReferencePoint(eShape_, list3);
             bool flag11 = false;
             LeadPoint? oldLeadPoint = null;
             while (true)
@@ -4891,7 +4891,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         leadPoint1.LiloPointOnShape = updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape;
                     }
-                    Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list_3, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, 3.0);
+                    Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list_3, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, 3.0);
                     if (tuple == null)
                     {
                         return false;
@@ -4968,7 +4968,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref list_1);
             }
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list_1, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, 3.0);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list_1, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, 3.0);
             if (tuple == null)
             {
                 return false;
@@ -5131,7 +5131,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LeadHelper.RemoveLoop(loopDetails2, list_1);
                 closeShapeTool.InvalidateContourRegion();
                 unitPoint0 = loopDetails2.MeetPoint;
-                int0 = ShapeHelper.Smethod85(list_1, unitPoint0);
+                int0 = ShapeHelper.FindShapeIndexAtPoint(list_1, unitPoint0);
                 if (int0 == -1)
                 {
                     int0 = num;
@@ -5197,7 +5197,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.TryLeadAt.PointAt315Angle:
                         {
                             UnitPoint unitPoint = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy_0, idrawObject_0);
-                            if (unitPoint != UnitPoint.Empty && !ShapeHelper.Smethod68(idrawObject_0, unitPoint) && unitPoint_0.EqualsInPrecision4(unitPoint))
+                            if (unitPoint != UnitPoint.Empty && !ShapeHelper.IsStartOrEndPoint(idrawObject_0, unitPoint) && unitPoint_0.EqualsInPrecision4(unitPoint))
                             {
                                 return false;
                             }
@@ -7586,14 +7586,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint1.DrawObjects.AddRange(list_1);
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_1);
-            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_1);
-            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.Smethod100(list_1, bool_0: true);
-            UnitPoint unitPoint_ = ShapeHelper.Smethod98(eShape_, list_1);
+            CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_1);
+            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.GetCollectionType(list_1, bool_0: true);
+            UnitPoint unitPoint_ = ShapeHelper.GetShapeReferencePoint(eShape_, list_1);
             List<IDrawObject> list_2 = [];
             list_2 = drawingObjectCollectionType switch
             {
                 CommonEnums.DrawingObjectCollectionType.OnlyLines => CuttingOrderHelper.ArrangeLineObjectsAccordingToWiderAngle(bool0: false, list_1),
-                CommonEnums.DrawingObjectCollectionType.OnlyArcs or CommonEnums.DrawingObjectCollectionType.LinesAndArcs => ShapeHelper.Smethod102(closeShapeTool, list_1)
+                CommonEnums.DrawingObjectCollectionType.OnlyArcs or CommonEnums.DrawingObjectCollectionType.LinesAndArcs => ShapeHelper.HasConvexArc(closeShapeTool, list_1)
                                         ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToConvexArcOrCurve(closeShapeTool, list_1)
                                         : drawingObjectCollectionType == CommonEnums.DrawingObjectCollectionType.LinesAndArcs
                                             ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToLongestLine(list_1)
@@ -7688,7 +7688,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> list_1 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
             ShapeHelper.ConnectShapes(ref list_1);
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list_1, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, 3.0);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list_1, updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, 3.0);
             if (tuple == null)
             {
                 return false;
@@ -7698,9 +7698,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 _ = list_1.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(updateLeadPointInput0.RequireOldLeadPoint().DrawObjects.First().Id, StringComparison.Ordinal));
             }
-            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_1);
-            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.Smethod100(list_1, bool_0: true);
-            UnitPoint unitPoint_ = ShapeHelper.Smethod98(eShape_, list_1);
+            CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_1);
+            CommonEnums.DrawingObjectCollectionType drawingObjectCollectionType = ShapeHelper.GetCollectionType(list_1, bool_0: true);
+            UnitPoint unitPoint_ = ShapeHelper.GetShapeReferencePoint(eShape_, list_1);
             CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
             closeShapeTool2.Id = id;
             closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
@@ -7766,8 +7766,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_1);
             bool bool_2 = false;
-            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_1);
-            UnitPoint unitPoint_1 = ShapeHelper.Smethod98(eShape_, list_1);
+            CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_1);
+            UnitPoint unitPoint_1 = ShapeHelper.GetShapeReferencePoint(eShape_, list_1);
             List<IDrawObject> list = list_1;
             int count = list.Count;
             int num = 0;
@@ -9361,7 +9361,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool bool_2 = false;
             if (eShape_0 is CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle)
             {
-                bool_2 = list_0.Exists(idrawObject_2 => ShapeHelper.Smethod86(idrawObject_2).LessOrEqualsInPrecision4(20.0 * CommonConstants.MMScan));
+                bool_2 = list_0.Exists(idrawObject_2 => ShapeHelper.GetShapeLength(idrawObject_2).LessOrEqualsInPrecision4(20.0 * CommonConstants.MMScan));
             }
             IDrawObject? drawObject5 = null;
             IDrawObject? drawObject6 = null;
@@ -9450,7 +9450,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool bool_2 = false;
             if (eShape_0 is CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle)
             {
-                bool_2 = list_0.Exists(idrawObject_2 => ShapeHelper.Smethod86(idrawObject_2).LessOrEqualsInPrecision4(20.0 * CommonConstants.MMScan));
+                bool_2 = list_0.Exists(idrawObject_2 => ShapeHelper.GetShapeLength(idrawObject_2).LessOrEqualsInPrecision4(20.0 * CommonConstants.MMScan));
             }
             IDrawObject? drawObject3 = null;
             IDrawObject? drawObject4 = null;

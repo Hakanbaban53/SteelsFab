@@ -746,7 +746,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public virtual bool IsZeroLeadIn()
         {
-            double num = ShapeHelper.Smethod86(LeadInObject);
+            double num = ShapeHelper.GetShapeLength(LeadInObject);
             return num >= 0.0 && num.EqualsInPrecision4(0.0);
         }
 
@@ -2128,7 +2128,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LoopSetting loopSetting = LoopSetting.DefaultSetting();
             if (middleLoopObject.ObjectType == CommonEnums.EShape.Line)
             {
-                IDrawObject? drawObject3 = ShapeHelper.Smethod64(middleLoopObject, list, bool_0: false);
+                IDrawObject? drawObject3 = ShapeHelper.GetPreviousNonLoopShape(middleLoopObject, list, bool_0: false);
                 if (drawObject3 == null || drawObject3.ObjectType != CommonEnums.EShape.Line)
                 {
                     return;

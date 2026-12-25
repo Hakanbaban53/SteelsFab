@@ -134,7 +134,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return edge switch
             {
                 { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } => [line.StartPoint, line.EndPoint],
-                { ObjectType: CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve } => [ShapeHelper.Smethod88(edge)],
+                { ObjectType: CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve } => [ShapeHelper.GetShapeCenter(edge)],
                 _ => []
             };
         }

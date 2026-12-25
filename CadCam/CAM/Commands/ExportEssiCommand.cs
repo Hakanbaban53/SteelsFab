@@ -3473,7 +3473,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            double length = ShapeHelper.Smethod86(edge);
+            double length = ShapeHelper.GetShapeLength(edge);
             return length != -1.0 && !length.EqualsInPrecision4(0.0);
         }
 

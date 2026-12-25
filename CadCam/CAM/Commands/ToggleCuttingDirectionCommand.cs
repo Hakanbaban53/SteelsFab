@@ -726,7 +726,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.RequireCamShape();
             CloseShapeTool closeShapeTool = selectedLeadPoint_0.OriginalLeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
             bool bool_4 = !closeShapeTool.IsOuterShape;
-            List<CloseShapeTool>? list_ = ShapeHelper.Smethod72(camShape, closeShapeTool, selectedLeadPoint_0.Type);
+            List<CloseShapeTool>? list_ = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, selectedLeadPoint_0.Type);
             flag = ModifyInnerLeadPoints(wpfcamCanvas_0, list_, updateLeadPointInput_0, selectedLeadPoint_0, bool_4);
             int num = -1;
             num = -1;
@@ -760,9 +760,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                             continue;
                         }
                         toolPath[num] = leadPoint2;
-                        List<CloseShapeTool>? list_2 = ShapeHelper.Smethod72(leadPoint.RequireCamShape(), closeShapeTool2, selectedLeadPoint_0.Type);
+                        List<CloseShapeTool>? list_2 = ShapeHelper.GetOtherInnerContours(leadPoint.RequireCamShape(), closeShapeTool2, selectedLeadPoint_0.Type);
                         flag = ModifyInnerLeadPoints(wpfcamCanvas_0, list_2, updateLeadPointInput_0, selectedLeadPoint_0, bool_4);
-                        ShapeHelper.Smethod79(list_2);
+                        ShapeHelper.ResetRotationAngles(list_2);
                     }
                     flag = true;
                 }

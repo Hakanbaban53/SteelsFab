@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         CollisionStatus collisionStatus = Smethod8(idrawObject_0, idrawObject_1);
                         IDrawObject? drawObject2 = list_0.FirstOrDefault(drawObject4 => drawObject4.Id == idrawObject_0.Id || drawObject4.FamilyId == idrawObject_0.FamilyId);
                         IDrawObject? drawObject3 = list_0.FirstOrDefault(drawObject4 => drawObject4.Id == idrawObject_1.Id || drawObject4.FamilyId == idrawObject_1.FamilyId);
-                        if (drawObject2 != null && drawObject3 != null && (ShapeHelper.Smethod63(drawObject2, drawObject3, list_0) || collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection))
+                        if (drawObject2 != null && drawObject3 != null && (ShapeHelper.IsBetweenNeighbours(drawObject2, drawObject3, list_0) || collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection))
                         {
                             List<IDrawObject> list = [drawObject2, drawObject3];
                             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
@@ -121,8 +121,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
         {
             IDrawObject drawObject = idrawObject_0.Clone();
             IDrawObject drawObject2 = idrawObject_1.Clone();
-            ShapeHelper.Smethod71(drawObject, unitPoint_0, bool_0: false);
-            ShapeHelper.Smethod71(drawObject2, unitPoint_0, bool_0: true);
+            ShapeHelper.SetShapeEndPoint(drawObject, unitPoint_0, bool_0: false);
+            ShapeHelper.SetShapeEndPoint(drawObject2, unitPoint_0, bool_0: true);
             List<IDrawObject> list = [drawObject, drawObject2];
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
             if (direction == eArc3PDirection_0)
@@ -131,8 +131,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             drawObject = idrawObject_0.Clone();
             drawObject2 = idrawObject_1.Clone();
-            ShapeHelper.Smethod71(drawObject, unitPoint_0, bool_0: true);
-            ShapeHelper.Smethod71(drawObject2, unitPoint_0, bool_0: false);
+            ShapeHelper.SetShapeEndPoint(drawObject, unitPoint_0, bool_0: true);
+            ShapeHelper.SetShapeEndPoint(drawObject2, unitPoint_0, bool_0: false);
             List<IDrawObject> list2 = [drawObject, drawObject2];
             direction = ShapeHelper.GetDirection(list2);
             return direction == eArc3PDirection_0
@@ -372,7 +372,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             for (int num = 0; num < list_1.Count; num++)
             {
                 IDrawObject gparam_ = list_1[num];
-                Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod106(gparam_, list_0, Smethod11);
+                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(gparam_, list_0, Smethod11);
                 if (tuple != null)
                 {
                     list_1[num] = tuple.Item2;
@@ -397,7 +397,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         continue;
                     }
-                    List<int> list = ShapeHelper.Smethod51(item2, list_1);
+                    List<int> list = ShapeHelper.GetConnectedShapeIndices(item2, list_1);
                     if (list.IsNullOrEmpty())
                     {
                         continue;
@@ -421,10 +421,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     IDrawObject idrawObject_ = item3.First();
                     IDrawObject idrawObject_2 = item3.Last();
-                    List<int> list2 = ShapeHelper.Smethod51(idrawObject_, list_1);
+                    List<int> list2 = ShapeHelper.GetConnectedShapeIndices(idrawObject_, list_1);
                     if (list2.IsNullOrEmpty())
                     {
-                        list2 = ShapeHelper.Smethod51(idrawObject_2, list_1);
+                        list2 = ShapeHelper.GetConnectedShapeIndices(idrawObject_2, list_1);
                         if (!list2.IsNullOrEmpty())
                         {
                             list_1.InsertRange(list2.First(), item3);
@@ -452,7 +452,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             for (int i = 0; i < list_0.Count; i++)
             {
                 IDrawObject drawObject = list_0[i];
-                IDrawObject? drawObject2 = ShapeHelper.Smethod65(drawObject, list_0, bool_0: false);
+                IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(drawObject, list_0, bool_0: false);
                 if (drawObject == null || drawObject2 == null || ShapeHelper.IsObjectsConnected(drawObject, drawObject2))
                 {
                     continue;
@@ -463,14 +463,14 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     if (drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        ShapeHelper.Smethod71(drawObject2, endPoint, bool_0: true);
+                        ShapeHelper.SetShapeEndPoint(drawObject2, endPoint, bool_0: true);
                     }
                 }
                 else if (IntersectionHelper.ContainsPointOnEdge(drawObject, startPoint))
                 {
                     if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        ShapeHelper.Smethod71(drawObject, startPoint, bool_0: false);
+                        ShapeHelper.SetShapeEndPoint(drawObject, startPoint, bool_0: false);
                     }
                 }
                 else
@@ -539,10 +539,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             break;
                         case HitUtil.ResolveIntersectionStatus.IsIntersecting:
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
-                            if (ShapeHelper.Smethod7(list_0, i, j))
+                            if (ShapeHelper.IsInnerPathShorter(list_0, i, j))
                             {
-                                ShapeHelper.Smethod71(drawObject, unitPoint_, bool_0: false);
-                                ShapeHelper.Smethod71(drawObject2, unitPoint_, bool_0: true);
+                                ShapeHelper.SetShapeEndPoint(drawObject, unitPoint_, bool_0: false);
+                                ShapeHelper.SetShapeEndPoint(drawObject2, unitPoint_, bool_0: true);
                                 for (int k = i + 1; k < j; k++)
                                 {
                                     list_0.RemoveAt(i + 1);
@@ -550,13 +550,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             }
                             else
                             {
-                                ShapeHelper.Smethod71(drawObject, unitPoint_, bool_0: true);
-                                ShapeHelper.Smethod71(drawObject2, unitPoint_, bool_0: false);
+                                ShapeHelper.SetShapeEndPoint(drawObject, unitPoint_, bool_0: true);
+                                ShapeHelper.SetShapeEndPoint(drawObject2, unitPoint_, bool_0: false);
                                 if (i == 0 && j == list_0.Count - 1)
                                 {
                                     break;
                                 }
-                                ShapeHelper.Smethod_6(list_0, i, j);
+                                ShapeHelper.KeepShapesBetween(list_0, i, j);
                             }
                             flag = true;
                             break;
@@ -589,7 +589,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     IDrawObject? drawObject = list_1.FirstOrDefault(drawObject3 => drawObject3.Id == idrawObject_0.Id || drawObject3.FamilyId == idrawObject_0.FamilyId);
                     IDrawObject? drawObject2 = list_1.FirstOrDefault(drawObject3 => drawObject3.Id == idrawObject_1.Id || drawObject3.FamilyId == idrawObject_1.FamilyId);
-                    if (drawObject != null && drawObject2 != null && ShapeHelper.Smethod63(drawObject, drawObject2, list_1) && !ShapeHelper.IsObjectsConnected(idrawObject_0, idrawObject_1))
+                    if (drawObject != null && drawObject2 != null && ShapeHelper.IsBetweenNeighbours(drawObject, drawObject2, list_1) && !ShapeHelper.IsObjectsConnected(idrawObject_0, idrawObject_1))
                     {
                         List<IDrawObject> list = [drawObject, drawObject2];
                         CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
@@ -606,8 +606,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 IDrawObject? drawObject = list_0.FirstOrDefault(drawObject2 => drawObject2.Id == idrawObject_0.Id || drawObject2.FamilyId == idrawObject_0.FamilyId);
                 if (drawObject != null && drawObject.ObjectType == CommonEnums.EShape.Line)
                 {
-                    IDrawObject? idrawObject_1 = ShapeHelper.Smethod64(drawObject, list_0);
-                    IDrawObject? idrawObject_2 = ShapeHelper.Smethod65(drawObject, list_0);
+                    IDrawObject? idrawObject_1 = ShapeHelper.GetPreviousNonLoopShape(drawObject, list_0);
+                    IDrawObject? idrawObject_2 = ShapeHelper.GetNextNonLoopShape(drawObject, list_0);
                     LineTool lineTool = (LineTool)ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_0);
                     bool flag = Smethod16(lineTool, drawObject, idrawObject_1, bool_0: true);
                     bool flag2 = Smethod16(lineTool, drawObject, idrawObject_2, bool_0: false);

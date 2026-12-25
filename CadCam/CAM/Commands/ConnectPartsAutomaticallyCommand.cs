@@ -556,8 +556,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> edges = [.. shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             if (skipNeighbors)
             {
-                IDrawObject? previous = ShapeHelper.Smethod64(contact, edges);
-                IDrawObject? next = ShapeHelper.Smethod65(contact, edges);
+                IDrawObject? previous = ShapeHelper.GetPreviousNonLoopShape(contact, edges);
+                IDrawObject? next = ShapeHelper.GetNextNonLoopShape(contact, edges);
                 if (previous != null)
                 {
                     _ = edges.Remove(previous);

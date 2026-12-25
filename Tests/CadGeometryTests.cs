@@ -354,12 +354,12 @@ namespace SteelsFab.Tests
             ArcTool arc = ArcTool.GetArc(new ArcParameter(center, 5, 0, 90));
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
 
-            Assert.Equal(5, ShapeHelper.Smethod87(arc));
-            Assert.Equal(center, ShapeHelper.Smethod88(arc));
-            Assert.Equal(5 * Math.PI / 2, ShapeHelper.Smethod86(arc), 4);
-            Assert.Equal(10, ShapeHelper.Smethod86(line));
-            Assert.Equal(-1, ShapeHelper.Smethod86(null));
-            Assert.Equal(-1, ShapeHelper.Smethod87(line));
+            Assert.Equal(5, ShapeHelper.GetShapeRadius(arc));
+            Assert.Equal(center, ShapeHelper.GetShapeCenter(arc));
+            Assert.Equal(5 * Math.PI / 2, ShapeHelper.GetShapeLength(arc), 4);
+            Assert.Equal(10, ShapeHelper.GetShapeLength(line));
+            Assert.Equal(-1, ShapeHelper.GetShapeLength(null));
+            Assert.Equal(-1, ShapeHelper.GetShapeRadius(line));
         }
 
         [Fact]
@@ -2262,7 +2262,7 @@ namespace SteelsFab.Tests
                 Assert.NotSame(targetGeometry, result);
                 Assert.Same(targetGeometry, leadIn ? target.LeadOutObject : target.LeadInObject);
                 Assert.Equal(targetGeometry.Id, result.Id);
-                Assert.Equal(ShapeHelper.Smethod86(editedGeometry), ShapeHelper.Smethod86(result), precision: 6);
+                Assert.Equal(ShapeHelper.GetShapeLength(editedGeometry), ShapeHelper.GetShapeLength(result), precision: 6);
                 Assert.Equal(leadIn ? ShapeHelper.GetEndPoint(targetGeometry) : ShapeHelper.GetStartPoint(targetGeometry),
                     leadIn ? ShapeHelper.GetEndPoint(result) : ShapeHelper.GetStartPoint(result));
                 return true;

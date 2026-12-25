@@ -2886,8 +2886,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     for (int num = 0; num < list.Count; num++)
                     {
                         IDrawObject drawObject = list[num];
-                        IDrawObject? idrawObject_ = ShapeHelper.Smethod64(drawObject, list, bool_0: false);
-                        IDrawObject? idrawObject_2 = ShapeHelper.Smethod65(drawObject, list, bool_0: false);
+                        IDrawObject? idrawObject_ = ShapeHelper.GetPreviousNonLoopShape(drawObject, list, bool_0: false);
+                        IDrawObject? idrawObject_2 = ShapeHelper.GetNextNonLoopShape(drawObject, list, bool_0: false);
                         if (drawObject.ShapeParam.IsGeneratedObject() && (!ShapeHelper.IsObjectsConnected(drawObject, idrawObject_2) || !ShapeHelper.IsObjectsConnected(drawObject, idrawObject_)))
                         {
                             list_0.Add(drawObject.Id);

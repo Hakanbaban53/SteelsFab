@@ -2712,7 +2712,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     if (drawObject2.ShapeParam.IsGeneratedObject())
                     {
-                        IDrawObject? drawObject3 = ShapeHelper.Smethod64(drawObject2, list0);
+                        IDrawObject? drawObject3 = ShapeHelper.GetPreviousNonLoopShape(drawObject2, list0);
                         if ((drawObject3 ?? throw new UnreachableException("drawObject3 has no value.")).ObjectType == CommonEnums.EShape.Line)
                         {
                             lineTool = drawObject as LineTool;
@@ -2722,7 +2722,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else if (drawObject.ObjectType == CommonEnums.EShape.Curve && drawObject2.ObjectType == CommonEnums.EShape.Line && drawObject.ShapeParam.IsGeneratedObject())
                 {
-                    IDrawObject? drawObject4 = ShapeHelper.Smethod65(drawObject, list0);
+                    IDrawObject? drawObject4 = ShapeHelper.GetNextNonLoopShape(drawObject, list0);
                     if ((drawObject4 ?? throw new UnreachableException("drawObject4 has no value.")).ObjectType == CommonEnums.EShape.Line)
                     {
                         lineTool = drawObject4 as LineTool;

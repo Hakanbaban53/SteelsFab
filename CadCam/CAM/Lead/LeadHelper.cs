@@ -1721,7 +1721,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 num = (list3.Count > 3) ? (num + 1) : num;
                 IDrawObject? firstLoopObject = (list3.Count > 3) ? list3.First() : null;
                 IDrawObject? lastLoopObject = (list3.Count > 3) ? list3.Last() : null;
-                IDrawObject? cuttingObject = ShapeHelper.Smethod64(list3.First(), drawingObjects);
+                IDrawObject? cuttingObject = ShapeHelper.GetPreviousNonLoopShape(list3.First(), drawingObjects);
                 List<IDrawObject> list4 = RemoveFirstAndLast(list3);
                 UnitPoint meetPoint = UnitPoint.Empty;
                 if (list4.First().ObjectType == CommonEnums.EShape.Line && list4.Last().ObjectType == CommonEnums.EShape.Line)
@@ -4320,7 +4320,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             SelectedLeadPoint? leadPoint = LeadSelectionHelper.GetLeadPoint(wpfcamCanvas_1, unitPoint_5);
-            return leadPoint != null && IsLeadEditable(leadPoint.OriginalLeadPoint) && (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.Smethod86(leadPoint.RequireOriginalChildLeadPoint().LeadOutObject).EqualsInPrecision4(0.0)) && HasSameChildLeadIn(leadPoint, leadPoint_1);
+            return leadPoint != null && IsLeadEditable(leadPoint.OriginalLeadPoint) && (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.GetShapeLength(leadPoint.RequireOriginalChildLeadPoint().LeadOutObject).EqualsInPrecision4(0.0)) && HasSameChildLeadIn(leadPoint, leadPoint_1);
         }
 
         internal static bool TryFindMatchingLeadOnContour(LeadPoint leadPoint_1, CloseShapeTool? closeShapeTool_0, CloseShapeTool? closeShapeTool_1, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
@@ -4339,7 +4339,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     return false;
                 }
                 SelectedLeadPoint? leadPoint = LeadSelectionHelper.GetLeadPoint(wpfcamCanvas_1, unitPoint_1);
-                return leadPoint != null && IsLeadEditable(leadPoint.OriginalLeadPoint) && (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.Smethod86(leadPoint.RequireOriginalChildLeadPoint().LeadOutObject).EqualsInPrecision4(0.0)) && HasSameChildLeadIn(leadPoint, leadPoint_1);
+                return leadPoint != null && IsLeadEditable(leadPoint.OriginalLeadPoint) && (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.GetShapeLength(leadPoint.RequireOriginalChildLeadPoint().LeadOutObject).EqualsInPrecision4(0.0)) && HasSameChildLeadIn(leadPoint, leadPoint_1);
             }
             return false;
         }
@@ -4453,7 +4453,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     : leadPoint_0 is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_
                     ? MicroJointHelper.Smethod_6(microJointCloseShapeLeadPoint_)
                     : leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_
-                    ? ShapeHelper.Smethod62(autoOrderedCommonCutCloseShapeLeadPoint_)
+                    ? ShapeHelper.GetChildLeadObjects(autoOrderedCommonCutCloseShapeLeadPoint_)
                     : leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint
                     ? cutEdgeNotCutEdgeCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(BevelCuttingType.Side)
                     : leadPoint_0.DrawObjects;
@@ -5033,7 +5033,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     list_2.Add(list_3.CloneWithSameId());
                 });
-                list_1 = ShapeHelper.Smethod55(list_0, list_1, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
+                list_1 = ShapeHelper.ChainSegmentGroups(list_0, list_1, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
                 if (list_1 != null && list_1.Count != 0)
                 {
                     if (list_1.Count == list_2.Count)
@@ -5240,8 +5240,8 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool IsCommonCutLeadClear(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, bool bool_2, bool bool_3, bool bool_4)
         {
-            double double_ = ShapeHelper.Smethod86(leadPoint_0.LeadInObject);
-            double double_2 = ShapeHelper.Smethod86(leadPoint_0.LeadOutObject);
+            double double_ = ShapeHelper.GetShapeLength(leadPoint_0.LeadInObject);
+            double double_2 = ShapeHelper.GetShapeLength(leadPoint_0.LeadOutObject);
             bool flag = true;
             if (double_.EqualsInPrecision4(-1.0) || double_.EqualsInPrecision4(0.0))
             {

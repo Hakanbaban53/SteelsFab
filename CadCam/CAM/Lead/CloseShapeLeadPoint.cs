@@ -302,7 +302,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             IDrawObject? drawObject5 = null;
             int num11 = -1;
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list_, unitPoint_0, double_0);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list_, unitPoint_0, double_0);
             if (tuple == null)
             {
                 return false;
@@ -317,8 +317,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ?? newLeadPointManuallyInput_0?.Configuration
                 ?? throw new InvalidOperationException("The lead input has no configuration.");
             double num12 = LeadFormulas.Smethod1(configuration, !bool_0);
-            CommonEnums.EShape eShape_ = ShapeHelper.Smethod97(list_);
-            _ = ShapeHelper.Smethod98(eShape_, list_);
+            CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_);
+            _ = ShapeHelper.GetShapeReferencePoint(eShape_, list_);
             bool flag13 = false;
             while (true)
             {
@@ -449,7 +449,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (bool_0 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings && ShapeHelper.Smethod100(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
+                if (bool_0 && !(configuration ?? throw new UnreachableException("configuration has no value.")).UseManualLeadInLeadOutSettings && ShapeHelper.GetCollectionType(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
                 {
                     UnitPoint unitPoint_3 = UnitPoint.Empty;
                     if (LeadHelper.CanGenerateLeadPointUsingExtensionMethod(drawObject5, unitPoint_0, double_0, ref unitPoint_3))

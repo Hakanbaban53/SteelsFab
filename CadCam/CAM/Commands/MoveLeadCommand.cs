@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<CloseShapeTool>? list = null;
                 if (idrawObject_0 is CloseShapeTool closeShapeTool_)
                 {
-                    list = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool_, BevelCuttingType.Side);
+                    list = ShapeHelper.GetOtherInnerContours(camshapeTool_0, closeShapeTool_, BevelCuttingType.Side);
                     Method7(wpfcamCanvas_0, toolPath, list, closeShapeTool_, unitPoint_1, leadPointValidityInput.IsCheckIntersectionWithOtherShapes, bool_3);
                 }
                 if (BevelShapeHelper.HasAnyBevelCloseShape(camshapeTool_0))
@@ -242,14 +242,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         if (list != null)
                         {
-                            List<CloseShapeTool>? list_ = ShapeHelper.Smethod75(leadPoint.RequireCamShape(), list, BevelCuttingType.Side);
+                            List<CloseShapeTool>? list_ = ShapeHelper.ApplyRotationToInnerContours(leadPoint.RequireCamShape(), list, BevelCuttingType.Side);
                             CloseShapeTool? closeShapeTool_2 = leadPoint.OriginalDrawObject as CloseShapeTool;
                             Method7(wpfcamCanvas_0, toolPath, list_, closeShapeTool_2, unitPoint_2, leadPointValidityInput.IsCheckIntersectionWithOtherShapes);
-                            ShapeHelper.Smethod79(list_);
+                            ShapeHelper.ResetRotationAngles(list_);
                         }
                     }
                 }
-                ShapeHelper.Smethod79(list);
+                ShapeHelper.ResetRotationAngles(list);
             }
             if (!flag)
             {
@@ -310,7 +310,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     break;
                 }
-                if ((!(autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().UniqueID != camshapeTool_0.UniqueID) || !(autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().Id != camshapeTool_0.Id) || !(Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture))) && (!bool_4 || ShapeHelper.Smethod93(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape)) && !(autoOrderedCommonCutCloseShapeLeadPoint2.RequireOriginalDrawObject().FamilyId != idrawObject_0.FamilyId))
+                if ((!(autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().UniqueID != camshapeTool_0.UniqueID) || !(autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().Id != camshapeTool_0.Id) || !(Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint2.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture))) && (!bool_4 || ShapeHelper.HasSameRotation(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape)) && !(autoOrderedCommonCutCloseShapeLeadPoint2.RequireOriginalDrawObject().FamilyId != idrawObject_0.FamilyId))
                 {
                     int num5 = toolPath.FindLeadPointIndex(autoOrderedCommonCutCloseShapeLeadPoint2.OriginalDrawObject);
                     if (num5 != -1)
@@ -398,7 +398,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             }
                             CloseShapeTool? closeShapeTool3 = autoOrderedCommonCutLeadPoint3.OriginalSideCloseShape;
                             closeShapeTool3 ??= autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool;
-                            if (closeShapeTool3 == null || !ShapeHelper.Smethod95(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool3))
+                            if (closeShapeTool3 == null || !ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint3.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool3))
                             {
                                 continue;
                             }
@@ -441,7 +441,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     break;
                 }
-                if ((autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().UniqueID != camshapeTool_0.UniqueID && autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Id != camshapeTool_0.Id && Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture)) || (bool_3 && !ShapeHelper.Smethod93(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint3.CamShape)) || autoOrderedCommonCutCloseShapeLeadPoint3.RequireOriginalDrawObject().FamilyId != idrawObject_0.FamilyId)
+                if ((autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().UniqueID != camshapeTool_0.UniqueID && autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Id != camshapeTool_0.Id && Convert.ToString(autoOrderedCommonCutCloseShapeLeadPoint3.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture)) || (bool_3 && !ShapeHelper.HasSameRotation(camshapeTool_0, autoOrderedCommonCutCloseShapeLeadPoint3.CamShape)) || autoOrderedCommonCutCloseShapeLeadPoint3.RequireOriginalDrawObject().FamilyId != idrawObject_0.FamilyId)
                 {
                     continue;
                 }
@@ -456,7 +456,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     CloseShapeTool? closeShapeTool4 = autoOrderedCommonCutLeadPoint4.OriginalSideCloseShape;
                     closeShapeTool4 ??= autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool;
-                    if (closeShapeTool4 == null || !ShapeHelper.Smethod95(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool4))
+                    if (closeShapeTool4 == null || !ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint4.OriginalDrawObject as CloseShapeTool) || MicroJointHelper.HasMicroJoint(closeShapeTool4))
                     {
                         continue;
                     }
@@ -490,7 +490,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            list = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool, BevelCuttingType.Side);
+            list = ShapeHelper.GetOtherInnerContours(camshapeTool_0, closeShapeTool, BevelCuttingType.Side);
             if (list != null && list.Count > 0)
             {
                 list.Add(closeShapeTool);
@@ -504,7 +504,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     break;
                 }
                 LeadPoint leadPoint = list2[num];
-                if (Method8(leadPoint) && (!(leadPoint.RequireCamShape().UniqueID != camshapeTool_0.UniqueID) || !(leadPoint.RequireCamShape().Id != camshapeTool_0.Id) || !(Convert.ToString(leadPoint.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture))) && (!bool_3 || ShapeHelper.Smethod93(camshapeTool_0, leadPoint.CamShape)) && !(leadPoint.RequireOriginalDrawObject().FamilyId != idrawObject_0.FamilyId))
+                if (Method8(leadPoint) && (!(leadPoint.RequireCamShape().UniqueID != camshapeTool_0.UniqueID) || !(leadPoint.RequireCamShape().Id != camshapeTool_0.Id) || !(Convert.ToString(leadPoint.RequireCamShape().Data, CultureInfo.CurrentCulture) != Convert.ToString(camshapeTool_0.Data, CultureInfo.CurrentCulture))) && (!bool_3 || ShapeHelper.HasSameRotation(camshapeTool_0, leadPoint.CamShape)) && !(leadPoint.RequireOriginalDrawObject().FamilyId != idrawObject_0.FamilyId))
                 {
                     leadPoint.RequireCamShape().UpdateMeasurementsAndLocation();
                     UnitPoint unitPoint_7 = LeadHelper.MapPointBetweenParts(camshapeTool_0, leadPoint.RequireCamShape(), unitPoint_1, unitPoint_2, unitPoint_3, unitPoint_4, unitPoint_5, unitPoint_6, double_0);
@@ -514,14 +514,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (list != null)
                     {
-                        List<CloseShapeTool>? list_ = ShapeHelper.Smethod75(leadPoint.RequireCamShape(), list, BevelCuttingType.Side);
+                        List<CloseShapeTool>? list_ = ShapeHelper.ApplyRotationToInnerContours(leadPoint.RequireCamShape(), list, BevelCuttingType.Side);
                         CloseShapeTool? closeShapeTool_ = leadPoint.OriginalDrawObject as CloseShapeTool;
                         Method7(wpfcamCanvas_0, toolPath, list_, closeShapeTool_, unitPoint_7, leadPointValidityInput_0.IsCheckIntersectionWithOtherShapes);
-                        ShapeHelper.Smethod79(list_);
+                        ShapeHelper.ResetRotationAngles(list_);
                     }
                 }
             }
-            ShapeHelper.Smethod79(list);
+            ShapeHelper.ResetRotationAngles(list);
         }
 
         private static void Method7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool>? list_0, CloseShapeTool? closeShapeTool_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4 = true)

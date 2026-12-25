@@ -122,7 +122,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 list_1.Add(ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true));
             });
             List<CloseShapeTool> list_2 = [];
-            list_2 = ShapeHelper.Smethod56(list_1, list_2, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
+            list_2 = ShapeHelper.ChainContours(list_1, list_2, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
             if (list_2 != null && list_2.Count != 0)
             {
                 if (list_2.Count == list_0.Count)

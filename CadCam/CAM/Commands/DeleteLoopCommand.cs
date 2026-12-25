@@ -342,8 +342,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CurrentLoop = clickedLoop;
                     if (selectedLeadPoint_0.IsOuterCloseShapeLead && LeadPoint.HasSideAndBevelTransition(closeShapeTool))
                     {
-                        IDrawObject? idrawObject_0 = ShapeHelper.Smethod64(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
-                        IDrawObject? idrawObject_1 = ShapeHelper.Smethod65(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
+                        IDrawObject? idrawObject_0 = ShapeHelper.GetPreviousNonLoopShape(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
+                        IDrawObject? idrawObject_1 = ShapeHelper.GetNextNonLoopShape(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         bool flag = (idrawObject_0 ?? throw new UnreachableException("idrawObject_0 has no value.")).ShapeParam.HasBevel() || (idrawObject_0.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
                         bool flag2 = (idrawObject_1 ?? throw new UnreachableException("idrawObject_1 has no value.")).ShapeParam.HasBevel() || (idrawObject_1.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
                         if (flag || flag2)
@@ -359,12 +359,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                             list_1 = [];
                             if (idrawObject_2 != null)
                             {
-                                IDrawObject? drawObject2 = ShapeHelper.Smethod65(idrawObject_2, list, bool_0: false);
+                                IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(idrawObject_2, list, bool_0: false);
                                 while (drawObject != drawObject2 && drawObject2 != null)
                                 {
                                     list_1.Add(drawObject2);
                                     _ = list.Remove(drawObject2);
-                                    drawObject2 = ShapeHelper.Smethod65(idrawObject_2, list, bool_0: false);
+                                    drawObject2 = ShapeHelper.GetNextNonLoopShape(idrawObject_2, list, bool_0: false);
                                 }
                             }
                         }

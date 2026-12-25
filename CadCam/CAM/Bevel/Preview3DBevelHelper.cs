@@ -819,7 +819,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     continue;
                 }
-                IDrawObject? drawObject = ShapeHelper.Smethod52(idrawObject_0, bool_0: false, bool_1: true, closeShapeTool_0.CloseShapeParam.DrawingObjects);
+                IDrawObject? drawObject = ShapeHelper.FindConnectedShape(idrawObject_0, bool_0: false, bool_1: true, closeShapeTool_0.CloseShapeParam.DrawingObjects);
                 if (drawObject == null || !ShapeHelper.IsObjectsConnected(drawObject, idrawObject_1, bool0: false, bool1: true))
                 {
                     continue;
@@ -3048,7 +3048,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             {
                                 IDrawObject? drawObject = drawingObjects2.FirstOrDefault(drawObject3 => drawObject3.Id == idrawObject_0.Id || drawObject3.FamilyId == idrawObject_0.FamilyId);
                                 IDrawObject? drawObject2 = drawingObjects2.FirstOrDefault(drawObject3 => drawObject3.Id == idrawObject_1.Id || drawObject3.FamilyId == idrawObject_1.FamilyId);
-                                if (drawObject != null && drawObject2 != null && !ShapeHelper.Smethod63(drawObject, drawObject2, drawingObjects2))
+                                if (drawObject != null && drawObject2 != null && !ShapeHelper.IsBetweenNeighbours(drawObject, drawObject2, drawingObjects2))
                                 {
                                     break;
                                 }

@@ -384,7 +384,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.RequireCamShape();
             CloseShapeTool closeShapeTool = selectedLeadPoint_0.OriginalLeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
-            List<CloseShapeTool>? list_ = ShapeHelper.Smethod72(camShape, closeShapeTool, selectedLeadPoint_0.Type);
+            List<CloseShapeTool>? list_ = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, selectedLeadPoint_0.Type);
             Method5(wpfcamCanvas_0, toolPath, list_, selectedLeadPoint_0);
             foreach (LeadPoint item in toolPath.ToList())
             {
@@ -408,13 +408,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (selectedLeadPoint != null)
                     {
                         Method2(wpfcamCanvas_0, selectedLeadPoint);
-                        List<CloseShapeTool>? list_2 = ShapeHelper.Smethod75(item.RequireCamShape(), list_, selectedLeadPoint_0.Type);
+                        List<CloseShapeTool>? list_2 = ShapeHelper.ApplyRotationToInnerContours(item.RequireCamShape(), list_, selectedLeadPoint_0.Type);
                         Method5(wpfcamCanvas_0, toolPath, list_2, selectedLeadPoint_0);
-                        ShapeHelper.Smethod79(list_2);
+                        ShapeHelper.ResetRotationAngles(list_2);
                     }
                 }
             }
-            ShapeHelper.Smethod79(list_);
+            ShapeHelper.ResetRotationAngles(list_);
         }
 
         private void Method5(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, List<CloseShapeTool>? list_0, SelectedLeadPoint selectedLeadPoint_0)

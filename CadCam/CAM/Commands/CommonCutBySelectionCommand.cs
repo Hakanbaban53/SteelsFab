@@ -416,10 +416,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return true;
             }
             double double_ = 0.5;
-            IDrawObject? drawObject = ShapeHelper.Smethod64(lineTool_3, camshapeTool_3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            IDrawObject? drawObject2 = ShapeHelper.Smethod65(lineTool_3, camshapeTool_3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            IDrawObject? drawObject3 = ShapeHelper.Smethod64(lineTool_4, camshapeTool_4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            IDrawObject? drawObject4 = ShapeHelper.Smethod65(lineTool_4, camshapeTool_4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
+            IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(lineTool_3, camshapeTool_3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
+            IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(lineTool_3, camshapeTool_3.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
+            IDrawObject? drawObject3 = ShapeHelper.GetPreviousNonLoopShape(lineTool_4, camshapeTool_4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
+            IDrawObject? drawObject4 = ShapeHelper.GetNextNonLoopShape(lineTool_4, camshapeTool_4.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             return (drawObject is not LineTool || drawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)drawObject).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject2 is not LineTool || drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)drawObject2).LineParam.Angle.EqualsInPrecision(lineTool_3.LineParam.Angle, double_)) && (drawObject3 is not LineTool || drawObject3.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)drawObject3).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_)) && (drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)drawObject4).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_));
         }
 

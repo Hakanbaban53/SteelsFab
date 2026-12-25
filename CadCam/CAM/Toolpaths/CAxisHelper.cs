@@ -715,8 +715,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     continue;
                 }
-                IDrawObject? drawObject = ShapeHelper.Smethod64(item, list0, bool_0: false);
-                IDrawObject? drawObject2 = ShapeHelper.Smethod65(item, list0, bool_0: false);
+                IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(item, list0, bool_0: false);
+                IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(item, list0, bool_0: false);
                 if (drawObject != null && drawObject2 != null && drawObject.ShapeParam.Bevel != null && drawObject2.ShapeParam.Bevel != null)
                 {
                     if (item.ObjectType == CommonEnums.EShape.Line)
@@ -1276,7 +1276,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
-                            IDrawObject? drawObject5 = ShapeHelper.Smethod64(idrawObject_4, list_3);
+                            IDrawObject? drawObject5 = ShapeHelper.GetPreviousNonLoopShape(idrawObject_4, list_3);
                             if (drawObject5 == null)
                             {
                                 continue;
@@ -1438,7 +1438,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
-                            IDrawObject? drawObject5 = ShapeHelper.Smethod64(idrawObject_4, list_5);
+                            IDrawObject? drawObject5 = ShapeHelper.GetPreviousNonLoopShape(idrawObject_4, list_5);
                             if (drawObject5 == null)
                             {
                                 continue;
@@ -1704,7 +1704,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             for (int num2 = 0; num2 < list_1.Count; num2++)
             {
                 IDrawObject gparam_ = list_1[num2];
-                Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod106(gparam_, list_0, Smethod21);
+                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(gparam_, list_0, Smethod21);
                 if (tuple != null)
                 {
                     list_1[num2] = tuple.Item2;
@@ -1729,7 +1729,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         continue;
                     }
-                    List<int> list2 = ShapeHelper.Smethod51(item2, list_1);
+                    List<int> list2 = ShapeHelper.GetConnectedShapeIndices(item2, list_1);
                     if (list2.IsNullOrEmpty())
                     {
                         continue;
@@ -1753,10 +1753,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     IDrawObject idrawObject_ = item3.First();
                     IDrawObject idrawObject_2 = item3.Last();
-                    List<int> list3 = ShapeHelper.Smethod51(idrawObject_, list_1);
+                    List<int> list3 = ShapeHelper.GetConnectedShapeIndices(idrawObject_, list_1);
                     if (list3.IsNullOrEmpty())
                     {
-                        list3 = ShapeHelper.Smethod51(idrawObject_2, list_1);
+                        list3 = ShapeHelper.GetConnectedShapeIndices(idrawObject_2, list_1);
                         if (!list3.IsNullOrEmpty())
                         {
                             list_1.InsertRange(list3.First(), item3);

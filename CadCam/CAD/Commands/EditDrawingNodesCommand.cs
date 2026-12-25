@@ -623,9 +623,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private static CommonEnums.DrawingObjectPointType ClassifyPoint(UnitPoint point, IDrawObject drawing)
         {
-            return ShapeHelper.Smethod66(drawing, point)
+            return ShapeHelper.IsStartPoint(drawing, point)
                 ? CommonEnums.DrawingObjectPointType.StartPoint
-                : ShapeHelper.Smethod67(drawing, point)
+                : ShapeHelper.IsEndPoint(drawing, point)
                 ? CommonEnums.DrawingObjectPointType.EndPoint
                 : CommonEnums.DrawingObjectPointType.MidPoint;
         }

@@ -360,7 +360,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             UnitPoint unitPoint = iP;
             UnitPoint unitPoint2 = Method11(arcTool_0, lineTool_1);
-            if (ShapeHelper.Smethod66(arcTool_0, unitPoint2))
+            if (ShapeHelper.IsStartPoint(arcTool_0, unitPoint2))
             {
                 UnitPoint unitPoint3 = Method13(arcTool_0, unitPoint);
                 UnitPoint unitPoint4 = Method15(lineTool_1, unitPoint, double_0);
@@ -370,7 +370,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint4, unitPoint3, CommonEnums.EArc3PDirection.kCCW));
                 }
                 arcTool_0.ArcParam.StartPoint = unitPoint3;
-                if (ShapeHelper.Smethod66(lineTool_1, unitPoint2))
+                if (ShapeHelper.IsStartPoint(lineTool_1, unitPoint2))
                 {
                     lineTool_1.LineParam.StartPoint = unitPoint4;
                 }
@@ -389,7 +389,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint6, unitPoint5, CommonEnums.EArc3PDirection.kCCW));
                 }
-                if (ShapeHelper.Smethod66(lineTool_1, unitPoint2))
+                if (ShapeHelper.IsStartPoint(lineTool_1, unitPoint2))
                 {
                     lineTool_1.LineParam.StartPoint = unitPoint5;
                 }
@@ -422,8 +422,8 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             LineTool lineTool = (LineTool)lineTool_1.Clone();
             UnitPoint unitPoint = Method11(arcTool_0, lineTool_1);
-            bool flag = ShapeHelper.Smethod66(arcTool_0, unitPoint);
-            bool flag2 = ShapeHelper.Smethod66(lineTool, unitPoint);
+            bool flag = ShapeHelper.IsStartPoint(arcTool_0, unitPoint);
+            bool flag2 = ShapeHelper.IsStartPoint(lineTool, unitPoint);
             if (flag)
             {
                 if (flag2)
