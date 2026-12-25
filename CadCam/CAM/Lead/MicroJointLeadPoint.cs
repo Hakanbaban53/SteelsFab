@@ -441,14 +441,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (LeadHelper.HasLeadInPoint(leadPoint))
             {
                 configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
             }
         }
 
         private static void PlaceLeadIn(IDrawObject drawObject, LeadPoint leadPoint, bool bool_0, Configuration configuration, bool canUseAlternativeLeadSettings)
         {
             double num = leadPoint.LeadInLength;
-            double num2 = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num2 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             leadPoint.IsLeadInAsArcSelected = false;
             switch (drawObject)
             {

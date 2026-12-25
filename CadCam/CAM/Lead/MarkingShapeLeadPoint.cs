@@ -290,7 +290,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInRadius = leadPoint.LeadInRadius;
             double leadInAngle = leadPoint.LeadInAngle;
             double leadInLength = leadPoint.LeadInLength;
-            double num4 = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num4 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings))
             {
@@ -356,7 +356,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CurveTool? curveTool = drawObject as CurveTool;
             _ = leadPoint.LeadInLength;
             _ = leadPoint.LeadInRadius;
-            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             double lineAngle = LineHelper.LineAngle((curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam.CenterPoint, leadPoint.LiPointOnShape);
             if (configuration.UseManualLeadInLeadOutSettings)
             {
@@ -425,7 +425,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num;
             double leadInLength;
             int num3 = 0;
-            double num4 = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num4 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (configuration.UseManualLeadInLeadOutSettings)
             {
                 leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle((circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
@@ -495,7 +495,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num;
             leadPoint.LeadInRadius = leadInRadius;
             int num2 = 0;
-            double cuttingOffset = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             _ = configuration.UseManualLeadInLeadOutSettings;
             leadPoint.IsLeadInAsArcSelected = true;
             leadInRadius = 3.0 * cuttingOffset;

@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterLeadBetweenLines(LeadPoint leadPoint, IDrawObject drawObject, LineTool firstLine, LineTool secondLine, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (drawObject.ObjectType != CommonEnums.EShape.Line)
             {
                 if (bool_0)
@@ -199,7 +199,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterLeadFromLineToCurve(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject drawObject, LineTool line, CurveTool curve, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             bool flag = true;
             if (bool_0)
             {
@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterLeadFromCurveToLine(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject drawObject, CurveTool curve, LineTool line, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             bool flag = true;
             if (bool_0)
             {
@@ -386,7 +386,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterLeadBetweenCurves(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject drawObject, CurveTool firstCurve, CurveTool secondCurve, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             bool flag = true;
             if (drawObject.ObjectType == CommonEnums.EShape.Line)
             {
@@ -517,7 +517,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertInnerLeadIn(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject firstDrawObject, IDrawObject secondDrawObject, Configuration configuration)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             bool flag = true;
             if (firstDrawObject.ObjectType == CommonEnums.EShape.Line)
             {
@@ -628,7 +628,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertInnerLeadOut(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject firstDrawObject, IDrawObject secondDrawObject, Configuration configuration)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             bool flag = true;
             if (firstDrawObject.ObjectType == CommonEnums.EShape.Line)
             {
@@ -798,7 +798,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterBevelEdgeLeadOnLine(BevelLeadPoint bevelLeadPoint, IDrawObject drawObject, LineTool line, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (drawObject.ObjectType != CommonEnums.EShape.Line)
             {
                 if (bool_0)
@@ -868,7 +868,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterBevelEdgeLeadOnCurve(BevelLeadPoint bevelLeadPoint, IDrawObject drawObject, CurveTool curve, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             bool flag = true;
             if (drawObject.ObjectType == CommonEnums.EShape.Line)
             {
@@ -1317,7 +1317,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterLastCutLeadOnLine(LastCutEdgeLeadPoint lastCutEdgeLeadPoint, IDrawObject drawObject, LineTool line, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (drawObject.ObjectType != CommonEnums.EShape.Line)
             {
                 if (bool_0)
@@ -1387,7 +1387,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterLastCutSideLeadOnCurve(LastCutEdgeLeadPoint lastCutEdgeLeadPoint, IDrawObject drawObject, CurveTool curve, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             bool flag = true;
             if (drawObject.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
             {
@@ -1483,7 +1483,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertOuterLastCutLeadOnCurve(LastCutEdgeLeadPoint lastCutEdgeLeadPoint, IDrawObject drawObject, CurveTool curve, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             bool flag = true;
             if (drawObject.ObjectType == CommonEnums.EShape.Line)
             {
@@ -1660,7 +1660,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertInnerLastCutLeadOnLine(LastCutEdgeLeadPoint lastCutEdgeLeadPoint, IDrawObject drawObject, LineTool line, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             bool flag = true;
             if (drawObject.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
             {
@@ -1712,7 +1712,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool ConvertInnerLastCutLeadOnCurve(LastCutEdgeLeadPoint lastCutEdgeLeadPoint, IDrawObject drawObject, CurveTool curve, Configuration configuration, bool bool_0)
         {
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             bool flag = true;
             if (drawObject.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
             {
@@ -1774,7 +1774,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (LeadHelper.HasLeadInPoint(leadPoint))
             {
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
             }
         }
 
@@ -1784,7 +1784,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return double_2;
             }
-            double num = LeadFormulas.Smethod14(drawObject);
+            double num = LeadFormulas.GetRadius(drawObject);
             double num2 = num * 2.0;
             if (num2.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
             {

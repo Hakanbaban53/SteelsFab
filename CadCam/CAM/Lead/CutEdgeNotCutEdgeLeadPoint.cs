@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = TargetCloseShape;
             IsOuterLead = !isInnerCloseShape;
-            cuttingOffset = LeadFormulas.Smethod1(newLeadPointInput0.Configuration, IsOuterLead);
+            cuttingOffset = LeadFormulas.GetCuttingOffset(newLeadPointInput0.Configuration, IsOuterLead);
             if (!TryPlaceLeads(newLeadPointInput0, this, bool0, bool1))
             {
                 throw new LeadPointFailedException();
@@ -96,7 +96,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = bool1 ? TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = TargetCloseShape;
             IsOuterLead = !isInnerCloseShape;
-            cuttingOffset = LeadFormulas.Smethod1(newLeadPointInput0.Configuration, IsOuterLead);
+            cuttingOffset = LeadFormulas.GetCuttingOffset(newLeadPointInput0.Configuration, IsOuterLead);
             List<IDrawObject> cuttingObjects = CuttingDrawingObjects ??= [];
             cuttingObjects.AddRange(DrawObjects.CloneWithSameId());
             if (leadPoint0 != null && leadPoint0.IsModified)
@@ -163,7 +163,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (bool_1)
             {
-                return TryTrimLeadOut(leadPoint, LeadFormulas.Smethod1(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
+                return TryTrimLeadOut(leadPoint, LeadFormulas.GetCuttingOffset(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
             }
             if (bool_0)
             {
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (bool_1)
             {
-                return TryTrimReversedLeadOut(leadPoint, LeadFormulas.Smethod1(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
+                return TryTrimReversedLeadOut(leadPoint, LeadFormulas.GetCuttingOffset(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
             }
             if (bool_0)
             {
@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (LeadHelper.HasLeadInPoint(leadPoint))
             {
                 configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
             }
         }
 
@@ -296,7 +296,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_, ref leadInLength, ref leadOutRadius, ref double_5, ref leadOutLength);
             }
-            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings))
             {
@@ -360,7 +360,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_ = leadPoint.LeadOutLength;
             double leadOutRadius = leadPoint.LeadOutRadius;
             double leadOutLength = leadPoint.LeadOutLength;
-            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (configuration.IsLaserMachine)
             {
                 LeadStrategyHelper.ResetValues(ref double_, ref leadOutRadius, ref leadOutLength);
@@ -611,7 +611,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_5, ref leadInLength, ref leadOutRadius, ref double_, ref leadOutLength);
             }
-            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
             double lineAngle = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LoPointOnShape);
             CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
@@ -951,7 +951,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_, ref leadInLength, ref leadOutRadius, ref double_5, ref leadOutLength);
             }
-            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool = null;
             LineTool? lineTool_ = null;
@@ -1007,7 +1007,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_, ref leadInLength, ref leadOutRadius, ref double_5, ref leadOutLength);
             }
-            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool_ = null;
             LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);

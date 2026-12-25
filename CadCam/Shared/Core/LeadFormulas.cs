@@ -15,62 +15,62 @@ internal class LeadFormulas
 
     internal static double Smethod_0(Configuration configuration)
     {
-        double num = Smethod1(configuration, isOuterLead: false);
+        double num = GetCuttingOffset(configuration, isOuterLead: false);
         double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(num);
         return piercingHoleRadius * 2.0 * 2.0;
     }
 
-    internal static double Smethod1(Configuration configuration, bool isOuterLead)
+    internal static double GetCuttingOffset(Configuration configuration, bool isOuterLead)
     {
         double result = configuration.LeadCuttingOffset;
         if (configuration.IsLaserMachine)
         {
-            result = Smethod2(isOuterLead);
+            result = GetLaserCuttingOffset(isOuterLead);
         }
         return result;
     }
 
-    internal static double Smethod2(bool isOuterLead)
+    internal static double GetLaserCuttingOffset(bool isOuterLead)
     {
         return isOuterLead ? 0.3 * CommonConstants.MMScan : 0.1 * CommonConstants.MMScan;
     }
 
-    internal static LeadFormulaOutput? Smethod_3(LeadFormulaInput class209_0)
+    internal static LeadFormulaOutput? CreateLeadIn(LeadFormulaInput input)
     {
-        return class209_0 == null ? null : class209_0.IsOuter ? Smethod8(class209_0) : Smethod11(class209_0);
+        return input == null ? null : input.IsOuter ? CreateOuterLeadIn(input) : CreateInnerLeadIn(input);
     }
 
-    internal static LeadFormulaOutput? Smethod_4(LeadFormulaInput class209_0)
+    internal static LeadFormulaOutput? CreateLeadOut(LeadFormulaInput input)
     {
-        return class209_0 == null ? null : class209_0.IsOuter ? Smethod9(class209_0) : Smethod12(class209_0);
+        return input == null ? null : input.IsOuter ? CreateOuterLeadOut(input) : CreateInnerLeadOut(input);
     }
 
-    internal static LeadFormulaOutput? Smethod5(LeadFormulaInput class209_0)
+    internal static LeadFormulaOutput? CreateLeadInAndOut(LeadFormulaInput input)
     {
-        return class209_0 == null ? null : class209_0.IsOuter ? Smethod10(class209_0) : Smethod13(class209_0);
+        return input == null ? null : input.IsOuter ? CreateOuterLeadInAndOut(input) : CreateInnerLeadInAndOut(input);
     }
 
     internal static double Smethod_6(Configuration configuration, bool isOuterLead)
     {
-        return Smethod1(configuration, isOuterLead) * 1.5 / 2.0;
+        return GetCuttingOffset(configuration, isOuterLead) * 1.5 / 2.0;
     }
 
-    private static LeadFormulaOutput Smethod8(LeadFormulaInput class209_0)
+    private static LeadFormulaOutput CreateOuterLeadIn(LeadFormulaInput input)
     {
-        double num = 0.0;
-        double num2 = 0.0;
-        switch (class209_0.FormulaType)
+        double length = 0.0;
+        double radius = 0.0;
+        switch (input.FormulaType)
         {
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 2.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.ExtraOffset;
+                radius = 2.0 * input.LeadSize;
+                length = (radius * 2.0 * 3.14 / 2.0) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                length = (2.0 * input.LeadSize) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyArc:
-                num2 = 3.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
+                radius = 3.0 * input.LeadSize;
+                length = (radius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.LineLine:
             case CommonEnums.LeadFormulaType.LineArc:
@@ -82,27 +82,27 @@ internal class LeadFormulas
         }
         LeadFormulaOutput leadFormulaOutput = new()
         {
-            LeadIn = new LeadMeasurement(num, num2)
+            LeadIn = new LeadMeasurement(length, radius)
         };
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod9(LeadFormulaInput class209_0)
+    private static LeadFormulaOutput CreateOuterLeadOut(LeadFormulaInput input)
     {
-        double num = 0.0;
-        double num2 = 0.0;
-        switch (class209_0.FormulaType)
+        double length = 0.0;
+        double radius = 0.0;
+        switch (input.FormulaType)
         {
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 2.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 4.0) + class209_0.ExtraOffset;
+                radius = 2.0 * input.LeadSize;
+                length = (radius * 2.0 * 3.14 / 4.0) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = class209_0.LeadSize + class209_0.ExtraOffset;
+                length = input.LeadSize + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyArc:
-                num2 = 3.0 * class209_0.LeadSize;
-                num = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                radius = 3.0 * input.LeadSize;
+                length = (1.5 * input.LeadSize) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.LineLine:
             case CommonEnums.LeadFormulaType.LineArc:
@@ -112,57 +112,57 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.IsLaser)
+        if (input.IsLaser)
         {
-            num2 = 0.0;
-            num = 0.0;
+            radius = 0.0;
+            length = 0.0;
         }
         LeadFormulaOutput leadFormulaOutput = new()
         {
-            LeadOut = new LeadMeasurement(num, num2)
+            LeadOut = new LeadMeasurement(length, radius)
         };
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod10(LeadFormulaInput class209_0)
+    private static LeadFormulaOutput CreateOuterLeadInAndOut(LeadFormulaInput input)
     {
-        double num = 0.0;
-        double num2 = 0.0;
-        double num3 = 0.0;
-        double num4 = 0.0;
-        switch (class209_0.FormulaType)
+        double inLength = 0.0;
+        double inRadius = 0.0;
+        double outLength = 0.0;
+        double outRadius = 0.0;
+        switch (input.FormulaType)
         {
             case CommonEnums.LeadFormulaType.LineLine:
-                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
-                num3 = class209_0.LeadSize + class209_0.ExtraOffset;
+                inLength = (2.0 * input.LeadSize) + input.ExtraOffset;
+                outLength = input.LeadSize + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.LineArc:
-                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
-                if (class209_0.SecondObject != null)
+                inLength = (2.0 * input.LeadSize) + input.ExtraOffset;
+                if (input.SecondObject != null)
                 {
-                    num4 = Smethod14(class209_0.SecondObject);
+                    outRadius = GetRadius(input.SecondObject);
                 }
-                num3 = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                outLength = (1.5 * input.LeadSize) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.ArcLine:
-                if (class209_0.FirstObject != null)
+                if (input.FirstObject != null)
                 {
-                    num2 = Smethod14(class209_0.FirstObject);
+                    inRadius = GetRadius(input.FirstObject);
                 }
-                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
-                num3 = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                inLength = (2.0 * input.LeadSize) + input.ExtraOffset;
+                outLength = (1.5 * input.LeadSize) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.ArcArc:
-                num2 = 3.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
-                num4 = 3.0 * class209_0.LeadSize;
-                num3 = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                inRadius = 3.0 * input.LeadSize;
+                inLength = (inRadius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
+                outRadius = 3.0 * input.LeadSize;
+                outLength = (1.5 * input.LeadSize) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 2.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.ExtraOffset;
-                num4 = 2.0 * class209_0.LeadSize;
-                num3 = (num4 * 2.0 * 3.14 / 4.0) + class209_0.ExtraOffset;
+                inRadius = 2.0 * input.LeadSize;
+                inLength = (inRadius * 2.0 * 3.14 / 2.0) + input.ExtraOffset;
+                outRadius = 2.0 * input.LeadSize;
+                outLength = (outRadius * 2.0 * 3.14 / 4.0) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.Ellipse:
             case CommonEnums.LeadFormulaType.OnlyLine:
@@ -170,54 +170,54 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.IsLaser)
+        if (input.IsLaser)
         {
-            num4 = 0.0;
-            num3 = 0.0;
+            outRadius = 0.0;
+            outLength = 0.0;
         }
         LeadFormulaOutput leadFormulaOutput = new()
         {
-            LeadIn = new LeadMeasurement(num, num2),
-            LeadOut = new LeadMeasurement(num3, num4)
+            LeadIn = new LeadMeasurement(inLength, inRadius),
+            LeadOut = new LeadMeasurement(outLength, outRadius)
         };
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod11(LeadFormulaInput class209_0)
+    private static LeadFormulaOutput CreateInnerLeadIn(LeadFormulaInput input)
     {
-        double num = 0.0;
-        double num2 = 0.0;
-        double mMScan = CommonConstants.MMScan;
-        switch (class209_0.FormulaType)
+        double length = 0.0;
+        double radius = 0.0;
+        double millimeter = CommonConstants.MMScan;
+        switch (input.FormulaType)
         {
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                length = (2.0 * input.LeadSize) + input.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.Circle:
             case CommonEnums.LeadFormulaType.OnlyArc:
-                num2 = 3.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
-                if (class209_0.FirstObject == null)
+                radius = 3.0 * input.LeadSize;
+                length = (radius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
+                if (input.FirstObject == null)
                 {
                     break;
                 }
-                if (class209_0.IsLaser)
+                if (input.IsLaser)
                 {
-                    double num3 = Smethod14(class209_0.FirstObject);
-                    double num4 = num3 * 2.0;
-                    if (num4 <= 3.0 * CommonConstants.MMScan)
+                    double holeRadius = GetRadius(input.FirstObject);
+                    double holeDiameter = holeRadius * 2.0;
+                    if (holeDiameter <= 3.0 * CommonConstants.MMScan)
                     {
-                        num2 = num3 / 2.0;
-                        num = Math.PI * 2.0 * num2 / 2.0;
+                        radius = holeRadius / 2.0;
+                        length = Math.PI * 2.0 * radius / 2.0;
                     }
                 }
                 else
                 {
-                    double num5 = Smethod14(class209_0.FirstObject) * 2.0;
-                    if (num5.LessOrEqualsInPrecision4(25.0 * mMScan))
+                    double diameter = GetRadius(input.FirstObject) * 2.0;
+                    if (diameter.LessOrEqualsInPrecision4(25.0 * millimeter))
                     {
-                        num2 = num5 / 4.0;
-                        num = 0.79 * num5;
+                        radius = diameter / 4.0;
+                        length = 0.79 * diameter;
                     }
                 }
                 break;
@@ -231,25 +231,25 @@ internal class LeadFormulas
         }
         LeadFormulaOutput leadFormulaOutput = new()
         {
-            LeadIn = new LeadMeasurement(num, num2)
+            LeadIn = new LeadMeasurement(length, radius)
         };
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod12(LeadFormulaInput class209_0)
+    private static LeadFormulaOutput CreateInnerLeadOut(LeadFormulaInput input)
     {
-        double num = 0.0;
-        double num2 = 0.0;
-        double mMScan = CommonConstants.MMScan;
-        switch (class209_0.FormulaType)
+        double length = 0.0;
+        double radius = 0.0;
+        double millimeter = CommonConstants.MMScan;
+        switch (input.FormulaType)
         {
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = mMScan;
+                length = millimeter;
                 break;
             case CommonEnums.LeadFormulaType.Circle:
             case CommonEnums.LeadFormulaType.OnlyArc:
-                num2 = mMScan;
-                num = mMScan;
+                radius = millimeter;
+                length = millimeter;
                 break;
             case CommonEnums.LeadFormulaType.LineLine:
             case CommonEnums.LeadFormulaType.LineArc:
@@ -259,91 +259,91 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.IsLaser)
+        if (input.IsLaser)
         {
-            num2 = 0.0;
-            num = 0.0;
+            radius = 0.0;
+            length = 0.0;
         }
         LeadFormulaOutput leadFormulaOutput = new()
         {
-            LeadOut = new LeadMeasurement(num, num2)
+            LeadOut = new LeadMeasurement(length, radius)
         };
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput Smethod13(LeadFormulaInput class209_0)
+    private static LeadFormulaOutput CreateInnerLeadInAndOut(LeadFormulaInput input)
     {
-        double num = 0.0;
-        double num2 = 0.0;
-        double num3 = 0.0;
-        double num4 = 0.0;
-        double mMScan = CommonConstants.MMScan;
-        switch (class209_0.FormulaType)
+        double inLength = 0.0;
+        double inRadius = 0.0;
+        double outLength = 0.0;
+        double outRadius = 0.0;
+        double millimeter = CommonConstants.MMScan;
+        switch (input.FormulaType)
         {
             case CommonEnums.LeadFormulaType.LineLine:
-                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
-                num3 = mMScan;
+                inLength = (2.0 * input.LeadSize) + input.ExtraOffset;
+                outLength = millimeter;
                 break;
             case CommonEnums.LeadFormulaType.LineArc:
-                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
-                num4 = mMScan;
-                num3 = mMScan;
+                inLength = (2.0 * input.LeadSize) + input.ExtraOffset;
+                outRadius = millimeter;
+                outLength = millimeter;
                 break;
             case CommonEnums.LeadFormulaType.ArcLine:
-                num2 = 3.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
-                if (class209_0.FirstObject != null)
+                inRadius = 3.0 * input.LeadSize;
+                inLength = (inRadius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
+                if (input.FirstObject != null)
                 {
-                    if (class209_0.IsLaser)
+                    if (input.IsLaser)
                     {
-                        double num8 = Smethod14(class209_0.FirstObject);
-                        double num9 = num8 * 2.0;
-                        if (num9 <= 3.0 * CommonConstants.MMScan)
+                        double arcRadius = GetRadius(input.FirstObject);
+                        double arcDiameter = arcRadius * 2.0;
+                        if (arcDiameter <= 3.0 * CommonConstants.MMScan)
                         {
-                            num2 = num8 / 2.0;
-                            num = Math.PI * 2.0 * num2 / 2.0;
+                            inRadius = arcRadius / 2.0;
+                            inLength = Math.PI * 2.0 * inRadius / 2.0;
                         }
                     }
                     else
                     {
-                        double num10 = Smethod14(class209_0.FirstObject) * 2.0;
-                        if (num10.LessOrEqualsInPrecision4(25.0 * mMScan))
+                        double arcSpan = GetRadius(input.FirstObject) * 2.0;
+                        if (arcSpan.LessOrEqualsInPrecision4(25.0 * millimeter))
                         {
-                            num2 = num10 / 4.0;
-                            num = 0.79 * num10;
+                            inRadius = arcSpan / 4.0;
+                            inLength = 0.79 * arcSpan;
                         }
                     }
                 }
-                num3 = mMScan;
+                outLength = millimeter;
                 break;
             case CommonEnums.LeadFormulaType.ArcArc:
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 3.0 * class209_0.LeadSize;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
-                if (class209_0.FirstObject != null)
+                inRadius = 3.0 * input.LeadSize;
+                inLength = (inRadius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
+                if (input.FirstObject != null)
                 {
-                    if (class209_0.IsLaser)
+                    if (input.IsLaser)
                     {
-                        double num5 = Smethod14(class209_0.FirstObject);
-                        double num6 = num5 * 2.0;
-                        if (num6 <= 3.0 * CommonConstants.MMScan)
+                        double holeRadius = GetRadius(input.FirstObject);
+                        double holeDiameter = holeRadius * 2.0;
+                        if (holeDiameter <= 3.0 * CommonConstants.MMScan)
                         {
-                            num2 = num5 / 2.0;
-                            num = Math.PI * 2.0 * num2 / 2.0;
+                            inRadius = holeRadius / 2.0;
+                            inLength = Math.PI * 2.0 * inRadius / 2.0;
                         }
                     }
                     else
                     {
-                        double num7 = Smethod14(class209_0.FirstObject) * 2.0;
-                        if (num7.LessOrEqualsInPrecision4(25.0 * mMScan))
+                        double diameter = GetRadius(input.FirstObject) * 2.0;
+                        if (diameter.LessOrEqualsInPrecision4(25.0 * millimeter))
                         {
-                            num2 = num7 / 4.0;
-                            num = 0.79 * num7;
+                            inRadius = diameter / 4.0;
+                            inLength = 0.79 * diameter;
                         }
                     }
                 }
-                num4 = mMScan;
-                num3 = mMScan;
+                outRadius = millimeter;
+                outLength = millimeter;
                 break;
             case CommonEnums.LeadFormulaType.Ellipse:
             case CommonEnums.LeadFormulaType.OnlyLine:
@@ -351,27 +351,27 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.IsLaser)
+        if (input.IsLaser)
         {
-            num4 = 0.0;
-            num3 = 0.0;
+            outRadius = 0.0;
+            outLength = 0.0;
         }
         if (ApplicationInfo.IsPipeCAM() && Configuration.GetConfiguration().PipeZeroLeadInOut)
         {
-            num = 0.0;
-            num2 = 0.0;
-            num4 = 0.0;
-            num3 = 0.0;
+            inLength = 0.0;
+            inRadius = 0.0;
+            outRadius = 0.0;
+            outLength = 0.0;
         }
         LeadFormulaOutput leadFormulaOutput = new()
         {
-            LeadIn = new LeadMeasurement(num, num2),
-            LeadOut = new LeadMeasurement(num3, num4)
+            LeadIn = new LeadMeasurement(inLength, inRadius),
+            LeadOut = new LeadMeasurement(outLength, outRadius)
         };
         return leadFormulaOutput;
     }
 
-    internal static double Smethod14(IDrawObject drawObject)
+    internal static double GetRadius(IDrawObject drawObject)
     {
         return drawObject == null
             ? 0.0

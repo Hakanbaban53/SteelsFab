@@ -525,7 +525,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            double cuttingOffset = LeadFormulas.Smethod1(configuration, !bool_0);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, !bool_0);
             CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_);
             _ = ShapeHelper.GetShapeReferencePoint(eShape_, list_);
             bool flag13 = false;
@@ -1930,7 +1930,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             Configuration configuration = optionalConfiguration ?? throw new InvalidOperationException();
             Configuration activeConfiguration = configuration;
-            double cuttingOffset = LeadFormulas.Smethod1(configuration, !bool0);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, !bool0);
             CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(otherDrawObjects);
             _ = ShapeHelper.GetShapeReferencePoint(eShape_, otherDrawObjects);
             bool flag11 = false;
@@ -4147,7 +4147,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num = 0.0;
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
             ShapeHelper.ConnectShapes(ref list_);
-            double num2 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num2 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (leadPoint.IsModified)
             {
                 GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint, list_, ref leadInRadius, ref leadInLength, ref double_3, ref double_, ref leadOutRadius, ref leadOutLength, ref double_4, ref leadOutAngle);
@@ -4286,7 +4286,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 if (!useAlternativeSettings && lengthsModified)
                 {
-                    double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                    double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                     leadInLength = (2.0 * num4) + MExtraOffsetDistance;
                     leadOutLength = num4 + MExtraOffsetDistance;
                     if (configuration.IsLaserMachine)
@@ -4398,7 +4398,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 if (!useAlternativeSettings && lengthsModified)
                 {
-                    double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                    double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                     leadInLength = (2.0 * num4) + MExtraOffsetDistance;
                     leadOutLength = num4 + MExtraOffsetDistance;
                     if (configuration.IsLaserMachine)
@@ -4516,7 +4516,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (!useAlternativeSettings && lengthsModified)
                 {
-                    double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                    double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                     leadInLength = (2.0 * num3) + MExtraOffsetDistance;
                     leadOutRadius = precedingCurve.CurveParam.Radius;
                     leadOutLength = (1.5 * num3) + MExtraOffsetDistance;
@@ -4679,7 +4679,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     flag3 = true;
                 }
-                double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                 if (!useAlternativeSettings && lengthsModified && !leadPoint.IsModified)
                 {
                     leadInLength = (2.0 * num3) + MExtraOffsetDistance;
@@ -4844,7 +4844,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (meetPoint != UnitPoint.Empty)
             {
-                double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 bool flag3 = false;
@@ -4995,7 +4995,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool placed = false;
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
-            double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             switch (tryLeadAt)
             {
                 case CommonEnums.TryLeadAt.PointAt315Angle:
@@ -5453,7 +5453,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool placed;
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             List<IDrawObject> drawingObjects = contour.CloseShapeParam.DrawingObjects;
             if (leadPoint.IsModified)
             {
@@ -5621,7 +5621,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useAlternativeSettings && lengthsModified)
             {
                 leadInRadius = 2.0 * num4;
@@ -5782,7 +5782,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useAlternativeSettings && lengthsModified)
             {
                 leadInRadius = 2.0 * num4;
@@ -5889,7 +5889,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useAlternativeSettings && lengthsModified)
             {
                 leadInRadius = 3.0 * num4;
@@ -6294,7 +6294,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadOutLength = leadPoint.LeadOutLength;
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
-            double num3 = LeadFormulas.Smethod1(configuration_0, isOuterLead: false);
+            double num3 = LeadFormulas.GetCuttingOffset(configuration_0, isOuterLead: false);
             if (!canUseAlternativeLeadSettings)
             {
                 leadInRadius = 3.0 * num3;
@@ -6785,7 +6785,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_7 = 0.0;
             secondLeadPoint.IsLeadInAsArcSelected = true;
             secondLeadPoint.IsLeadOutAsArcSelected = false;
-            double num = LeadFormulas.Smethod1(configuration_0, isOuterLead: false);
+            double num = LeadFormulas.GetCuttingOffset(configuration_0, isOuterLead: false);
             if (!bool_2 && !firstLeadPoint.IsModified)
             {
                 leadInRadius = 3.0 * num;
@@ -7409,7 +7409,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = leadPoint.LeadOutLength;
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
-            double num = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double num = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             double leadInRadius = 3.0 * num;
             double leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
             leadPoint.IsLeadOutAsArcSelected = false;
@@ -8355,7 +8355,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LiloPointOnShape = meetPoint;
                 if (TryCopyModifiedState(leadPoint, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration, isOuterLead: false), MExtraOffsetDistance, edgeLine, precedingLine, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false), MExtraOffsetDistance, edgeLine, precedingLine, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -8462,7 +8462,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-                double leadSize = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+                double leadSize = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(precedingCurve))
                 {
@@ -8470,7 +8470,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (lengthsModified)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, leadSize, MExtraOffsetDistance, edgeLine, precedingCurve, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, leadSize, MExtraOffsetDistance, edgeLine, precedingCurve, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -8623,7 +8623,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-                double leadSize = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+                double leadSize = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(edgeCurve))
                 {
@@ -8631,7 +8631,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (lengthsModified)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, leadSize, MExtraOffsetDistance, edgeCurve, precedingLine, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, leadSize, MExtraOffsetDistance, edgeCurve, precedingLine, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -8772,7 +8772,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-                double leadSize = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+                double leadSize = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
                 bool flag3 = false;
                 bool flag4 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(edgeCurve))
@@ -8785,7 +8785,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (lengthsModified)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, leadSize, MExtraOffsetDistance, edgeCurve, precedingCurve, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, leadSize, MExtraOffsetDistance, edgeCurve, precedingCurve, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -8946,10 +8946,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double double_ = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double double_ = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             if (lengthsModified)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circle, null, isOuter: false, configuration.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circle, null, isOuter: false, configuration.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -9097,10 +9097,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = true;
             leadPoint.IsLeadOutAsArcSelected = true;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double double_ = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double double_ = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             if (lengthsModified)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipse, null, isOuter: false, configuration.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipse, null, isOuter: false, configuration.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -9746,7 +9746,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 if (!useAlternativeSettings && lengthsModified)
                 {
-                    double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                    double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                     leadInLength = (2.0 * num4) + MExtraOffsetDistance;
                     leadOutLength = num4 + MExtraOffsetDistance;
                 }
@@ -9857,7 +9857,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 if (!useAlternativeSettings && lengthsModified)
                 {
-                    double num4 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                    double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                     leadInLength = (2.0 * num4) + MExtraOffsetDistance;
                     leadOutLength = num4 + MExtraOffsetDistance;
                 }
@@ -9950,7 +9950,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 if (!useAlternativeSettings && lengthsModified)
                 {
-                    double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                    double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                     leadInLength = (2.0 * num3) + MExtraOffsetDistance;
                     leadOutLength = num3 + MExtraOffsetDistance;
                     if (configuration.IsLaserMachine)
@@ -10068,7 +10068,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 if (!useAlternativeSettings && lengthsModified)
                 {
-                    double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                    double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                     leadInLength = (2.0 * num3) + MExtraOffsetDistance;
                     leadOutLength = num3 + MExtraOffsetDistance;
                     if (configuration.IsLaserMachine)
@@ -10191,7 +10191,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-                double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                 if (!useAlternativeSettings && lengthsModified)
                 {
                     leadInLength = (2.0 * num3) + MExtraOffsetDistance;
@@ -10309,7 +10309,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool placed = false;
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
-            double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!bool_0)
             {
                 if (meetPoint != UnitPoint.Empty)
@@ -10472,7 +10472,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool placed;
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
-            double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (leadPoint.LiloPointOnShape.IsEmpty || leadPoint.LiloPointOnShape.IsNull || leadPoint.LiloPointOnShape.IsNaN || leadPoint.LiloPointOnShape.IsZero)
             {
                 leadPoint.LiloPointOnShape = curve.CurveParam.ArcCenter;
@@ -10566,7 +10566,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useAlternativeSettings && lengthsModified)
             {
                 leadInLength = (2.0 * num3) + MExtraOffsetDistance;
@@ -10695,7 +10695,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useAlternativeSettings && lengthsModified)
             {
                 leadInLength = (2.0 * num3) + MExtraOffsetDistance;
@@ -10805,7 +10805,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double num3 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+            double num3 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useAlternativeSettings && lengthsModified)
             {
                 leadInLength = (2.0 * num3) + MExtraOffsetDistance;
@@ -10930,7 +10930,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(drawObjects);
             IDrawObject drawObject = drawObjects[int0];
             ArgumentNullException.ThrowIfNull(leadPoint);
-            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            double num = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             _ = LeadHelper.MaterialThickness;
             MExtraOffsetDistance = GetExtraOffsetDistance(drawObject, bevelCuttingType0);
             double leadInRadius = leadPoint.LeadInRadius;
@@ -11628,7 +11628,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-                double double_ = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+                double double_ = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(precedingCurve))
                 {
@@ -11636,7 +11636,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (lengthsModified)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, double_, MExtraOffsetDistance, edgeLine, precedingCurve, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, double_, MExtraOffsetDistance, edgeLine, precedingCurve, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -11758,7 +11758,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-                double leadSize = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+                double leadSize = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(precedingCurve))
                 {
@@ -11766,7 +11766,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (lengthsModified)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, leadSize, MExtraOffsetDistance, edgeLine, precedingCurve, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, leadSize, MExtraOffsetDistance, edgeLine, precedingCurve, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -11888,7 +11888,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-                double leadSize = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+                double leadSize = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
                 bool flag3 = false;
                 if (LeadPoint.IsSideAndBevelTransitionApplicable(edgeCurve))
                 {
@@ -11896,7 +11896,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (lengthsModified)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, leadSize, MExtraOffsetDistance, edgeCurve, precedingLine, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, leadSize, MExtraOffsetDistance, edgeCurve, precedingLine, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12007,7 +12007,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LiloPointOnShape = meetPoint;
                 if (TryCopyModifiedState(leadPoint, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration, isOuterLead: false), MExtraOffsetDistance, edgeCurve, precedingCurve, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false), MExtraOffsetDistance, edgeCurve, precedingCurve, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12104,7 +12104,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LiloPointOnShape = meetPoint;
                 if (TryCopyModifiedState(leadPoint, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration, isOuterLead: false), MExtraOffsetDistance, edgeCurve, precedingCurve, isOuter: false, configuration.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false), MExtraOffsetDistance, edgeCurve, precedingCurve, isOuter: false, configuration.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12221,10 +12221,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double double_ = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double double_ = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             if (lengthsModified)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circle, null, isOuter: false, configuration.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circle, null, isOuter: false, configuration.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -12377,10 +12377,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double double_ = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double double_ = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             if (lengthsModified)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circle, null, isOuter: false, configuration.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circle, null, isOuter: false, configuration.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -12508,10 +12508,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsLeadInAsArcSelected = false;
             leadPoint.IsLeadOutAsArcSelected = false;
             bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
-            double double_ = LeadFormulas.Smethod1(configuration, isOuterLead: false);
+            double double_ = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: false);
             if (lengthsModified)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipse, null, isOuter: false, configuration.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadInAndOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipse, null, isOuter: false, configuration.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -12705,7 +12705,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (LeadHelper.HasLeadInPoint(leadPoint))
             {
                 configuration ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
             }
         }
 
@@ -12836,7 +12836,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (meetPoint != UnitPoint.Empty)
             {
-                double num2 = LeadFormulas.Smethod1(configuration, isOuterLead: true);
+                double num2 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
                 leadPoint.LiloPointOnShape = meetPoint;
                 bool lengthsModified = TryCopyModifiedState(leadPoint, MOldLeadPoint);
                 bool flag3 = false;

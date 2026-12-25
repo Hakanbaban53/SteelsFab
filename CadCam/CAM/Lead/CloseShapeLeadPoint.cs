@@ -316,7 +316,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = updateLeadPointInput?.Configuration
                 ?? newLeadPointManuallyInput?.Configuration
                 ?? throw new InvalidOperationException("The lead input has no configuration.");
-            double cuttingOffset = LeadFormulas.Smethod1(configuration, !bool_0);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, !bool_0);
             CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_);
             _ = ShapeHelper.GetShapeReferencePoint(eShape_, list_);
             bool flag13 = false;

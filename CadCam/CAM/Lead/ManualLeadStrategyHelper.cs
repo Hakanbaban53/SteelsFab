@@ -1886,7 +1886,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (LeadHelper.HasLeadInPoint(leadPoint))
             {
                 Configuration configuration = Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
             }
         }
 
