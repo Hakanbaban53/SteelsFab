@@ -11,11 +11,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcDrawPointInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcDrawPointInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatus);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -74,13 +74,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method0(bool_1: true);
-        }
-
-        private void Method0(bool bool_1)
-        {
-            txtCenterPointX.IsEnabled = bool_1;
-            txtCenterPointY.IsEnabled = bool_1;
+            EnableDisableControls(true, txtCenterPointX, txtCenterPointY);
         }
     }
 }

@@ -14,11 +14,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcDrawSplineInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcDrawSplineInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatus);
             DataContext = this;
         }
 
@@ -218,8 +218,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(bool_1: true);
-            Method0(false);
+            EnableDisableControls(true, txtStartPointX, txtStartPointY, txtLength, txtAngle);
+            ShowInputs(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     SetFocus(txtStartPointX);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    Method0(true);
+                    ShowInputs(true);
                     EnableDisableControls(false, txtStartPointX, txtStartPointY);
                     SetFocus(txtLength);
                     break;
@@ -242,21 +242,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method0(bool visible)
+        private void ShowInputs(bool visible)
         {
             txtStartPointX.IsVisible = visible;
             txtStartPointY.IsVisible = visible;
             txtLength.IsVisible = visible;
             txtAngle.IsVisible = visible;
             IsVisible = visible;
-        }
-
-        private void Method_1(bool bool_1)
-        {
-            txtStartPointX.IsEnabled = bool_1;
-            txtStartPointY.IsEnabled = bool_1;
-            txtLength.IsEnabled = bool_1;
-            txtAngle.IsEnabled = bool_1;
         }
     }
 }

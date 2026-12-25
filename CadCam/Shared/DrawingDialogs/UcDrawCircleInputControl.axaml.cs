@@ -13,11 +13,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcDrawCircleInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcDrawCircleInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatus);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -180,8 +180,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(bool_1: true);
-            Method0(false);
+            EnableDisableControls(true, txtCenterPointX, txtCenterPointY, txtRadius, txtDiameter);
+            ShowInputs(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -189,7 +189,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     SetFocus(txtCenterPointX);
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
-                    Method0(true);
+                    ShowInputs(true);
                     EnableDisableControls(false, txtCenterPointX, txtCenterPointY);
                     SetFocus(txtDiameter);
                     break;
@@ -204,7 +204,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method0(bool visible)
+        private void ShowInputs(bool visible)
         {
             txtCenterPointX.IsVisible = visible;
             txtCenterPointY.IsVisible = visible;
@@ -212,14 +212,5 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             txtDiameter.IsVisible = visible;
             IsVisible = visible;
         }
-
-        private void Method_1(bool bool_1)
-        {
-            txtCenterPointX.IsEnabled = bool_1;
-            txtCenterPointY.IsEnabled = bool_1;
-            txtRadius.IsEnabled = bool_1;
-            txtDiameter.IsEnabled = bool_1;
-        }
-
     }
 }

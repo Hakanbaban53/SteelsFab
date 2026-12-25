@@ -14,11 +14,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcDrawArc2InputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcDrawArc2InputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatus);
             DataContext = this;
         }
 
@@ -151,10 +151,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         double num = LineHelper.LineAngle(arc3Parameter.P1, arc3Parameter.P3);
                         double x = PointHelper.Distance(arc3Parameter.P1, arc3Parameter.P3) / 2.0;
-                        double double_ = Math.Sqrt(Math.Pow(Radius.Value, 2.0) - Math.Pow(x, 2.0));
-                        UnitPoint unitPoint_ = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
-                        UnitPoint start = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num + 90.0), double_, roundToWhole: false);
-                        UnitPoint otherStart = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num - 90.0), double_, roundToWhole: false);
+                        double halfChordHeight = Math.Sqrt(Math.Pow(Radius.Value, 2.0) - Math.Pow(x, 2.0));
+                        UnitPoint chordMidpoint = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
+                        UnitPoint start = HitUtil.LineEndpointFloating(chordMidpoint, ConversionHelper.DegressToRadians(num + 90.0), halfChordHeight, roundToWhole: false);
+                        UnitPoint otherStart = HitUtil.LineEndpointFloating(chordMidpoint, ConversionHelper.DegressToRadians(num - 90.0), halfChordHeight, roundToWhole: false);
                         UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, roundToWhole: false);
                         UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, roundToWhole: false);
                         List<UnitPoint> list = [arc3Parameter.P1, unitPoint, arc3Parameter.P3, arc3Parameter.P1];
@@ -232,8 +232,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method_1(bool_1: true);
-            Method0(false);
+            EnableDisableControls(true, txtStartPointX, txtStartPointY, txtLength, txtAngle, txtRadius);
+            ShowInputs(false);
             switch (commandStatus)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     SetFocus(txtLength);
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
-                    Method0(true);
+                    ShowInputs(true);
                     EnableDisableControls(false, txtStartPointX, txtStartPointY, txtLength, txtAngle);
                     SetFocus(txtRadius);
                     break;
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method0(bool visible)
+        private void ShowInputs(bool visible)
         {
             txtStartPointX.IsVisible = visible;
             txtStartPointY.IsVisible = visible;
@@ -269,15 +269,5 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             txtRadius.IsVisible = visible;
             IsVisible = visible;
         }
-
-        private void Method_1(bool bool_1)
-        {
-            txtStartPointX.IsEnabled = bool_1;
-            txtStartPointY.IsEnabled = bool_1;
-            txtLength.IsEnabled = bool_1;
-            txtAngle.IsEnabled = bool_1;
-            txtRadius.IsEnabled = bool_1;
-        }
-
     }
 }

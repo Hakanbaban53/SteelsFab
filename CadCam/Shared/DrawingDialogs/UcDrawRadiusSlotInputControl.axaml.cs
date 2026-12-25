@@ -9,14 +9,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcDrawRadiusSlotInputControl : UcDrawingInputControlBase
     {
-        private UnitPointProperty? unitPointProperty;
+        private UnitPointProperty? centerPointProperty;
 
         public UnitPointProperty CenterPoint
         {
-            get => unitPointProperty ?? throw new UnreachableException("CenterPoint has no value.");
+            get => centerPointProperty ?? throw new UnreachableException("CenterPoint has no value.");
             private set
             {
-                unitPointProperty = value;
+                centerPointProperty = value;
                 OnPropertyChanged(nameof(CenterPoint));
             }
         }
@@ -25,11 +25,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcDrawRadiusSlotInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcDrawRadiusSlotInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatus);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -40,17 +40,23 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void OnCenterPointXLostFocus(object sender, RoutedEventArgs e)
         {
-            Method5();
+            if (IsLostFocusEligible(txtCenterPointX))
+            {
+                CenterPoint.UpdatePointX();
+            }
         }
 
         private void OnCenterPointYLostFocus(object sender, RoutedEventArgs e)
         {
-            Method6();
+            if (IsLostFocusEligible(txtCenterPointY))
+            {
+                CenterPoint.UpdatePointY();
+            }
         }
 
         protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method0();
+            ResetInputs();
             UpdateControl(commandStatus);
         }
 
@@ -67,7 +73,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (focusedElement.Equals(txtCenterPointX))
             {
-                MoveFocus(txtCenterPointX, txtCenterPointY, Method3());
+                MoveFocus(txtCenterPointX, txtCenterPointY, HasNewValue(txtCenterPointX, CenterPoint.Point.X));
                 if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
                 {
                     MoveFocus(txtCenterPointY, null);
@@ -86,7 +92,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public override void OnCompleteAndRepeateNew(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method0();
+            ResetInputs();
             UpdateControl(commandStatus);
         }
 
@@ -108,50 +114,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            Method2(bool_1: true);
+            EnableDisableControls(true, txtCenterPointX, txtCenterPointY);
         }
 
-        private void Method0()
+        private void ResetInputs()
         {
-            if (unitPointProperty == null)
+            if (centerPointProperty == null)
             {
                 CenterPoint = new UnitPointProperty(txtCenterPointX, txtCenterPointY);
             }
             else
             {
-                unitPointProperty.ResetStatus();
-            }
-        }
-
-        private void Method2(bool bool_1)
-        {
-            txtCenterPointX.IsEnabled = bool_1;
-            txtCenterPointY.IsEnabled = bool_1;
-        }
-
-        private bool Method3()
-        {
-            if (!IsLostFocusEligible(txtCenterPointX))
-            {
-                return false;
-            }
-            double double_ = txtCenterPointX.Text.ConvertToDoubleSafe();
-            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(double_);
-        }
-
-        private void Method5()
-        {
-            if (IsLostFocusEligible(txtCenterPointX))
-            {
-                CenterPoint.UpdatePointX();
-            }
-        }
-
-        private void Method6()
-        {
-            if (IsLostFocusEligible(txtCenterPointY))
-            {
-                CenterPoint.UpdatePointY();
+                centerPointProperty.ResetStatus();
             }
         }
     }
