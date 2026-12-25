@@ -191,27 +191,10 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new RadiusSlotParameter(radiusSlotParameter_0);
         }
 
+
         public override EntityObject? GetNetDXFEntity()
         {
-            UnitPoint[] points = GetPolylinePoints(isAllPoints: true);
-            if (points.Length < 2)
-            {
-                return null;
-            }
-
-            Polyline3D polyline = new();
-            foreach (UnitPoint point in points)
-            {
-                polyline.Vertexes.Add(new Vector3(point.XWhole, point.YWhole, 0.0));
-            }
-
-            if (!points[0].IsEqual(points[^1]))
-            {
-                polyline.Vertexes.Add(new Vector3(points[0].XWhole, points[0].YWhole, 0.0));
-            }
-
-            polyline.Color = new AciColor(OperationMode.ToColorCode());
-            return polyline;
+            return OvalTool.ClosedDxfPolyline(GetPolylinePoints(isAllPoints: true), new AciColor(OperationMode.ToColorCode()));
         }
 
     }

@@ -128,28 +128,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return isAllPoints ? BezierCurveParam.Points : GeometryMath.SampleBezier(BezierCurveParam.Points);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
-        {
-            UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
-            if (points.Length == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            UnitPoint nearest = points[0];
-            double distance = PointHelper.Distance(referencePoint, nearest);
-            for (int i = 1; i < points.Length; i++)
-            {
-                double candidateDistance = PointHelper.Distance(referencePoint, points[i]);
-                if (candidateDistance < distance)
-                {
-                    nearest = points[i];
-                    distance = candidateDistance;
-                }
-            }
-            return nearest;
-        }
-
         public override UnitPoint Minimum()
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
@@ -172,6 +150,32 @@ namespace SteelsFab.CadCam.Shared.Core
                 Color = new netDxf.AciColor(OperationMode.ToColorCode())
             };
             return spline;
+        }
+
+        internal static UnitPoint Nearest(UnitPoint[] points, UnitPoint referencePoint)
+        {
+            if (points.Length == 0)
+            {
+                return UnitPoint.Empty;
+            }
+
+            UnitPoint nearest = points[0];
+            double distance = PointHelper.Distance(referencePoint, nearest);
+            for (int i = 1; i < points.Length; i++)
+            {
+                double candidateDistance = PointHelper.Distance(referencePoint, points[i]);
+                if (candidateDistance < distance)
+                {
+                    nearest = points[i];
+                    distance = candidateDistance;
+                }
+            }
+            return nearest;
+        }
+
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
+        {
+            return Nearest(GetPolylinePoints(isAllPoints: false), referencePoint);
         }
     }
 }

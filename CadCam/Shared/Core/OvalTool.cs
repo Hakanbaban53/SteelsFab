@@ -200,9 +200,15 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new OvalParameter(ovalParameter_0);
         }
 
+
+
         public override EntityObject? GetNetDXFEntity()
         {
-            UnitPoint[] points = GetPolylinePoints(isAllPoints: true);
+            return ClosedDxfPolyline(GetPolylinePoints(isAllPoints: true), new AciColor(OperationMode.ToColorCode()));
+        }
+
+        internal static EntityObject? ClosedDxfPolyline(UnitPoint[] points, AciColor color)
+        {
             if (points.Length < 2)
             {
                 return null;
@@ -219,9 +225,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 polyline.Vertexes.Add(new Vector3(points[0].XWhole, points[0].YWhole, 0.0));
             }
 
-            polyline.Color = new AciColor(OperationMode.ToColorCode());
+            polyline.Color = color;
             return polyline;
         }
-
     }
 }

@@ -1,6 +1,5 @@
-using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using System.Diagnostics;
-using System;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -44,25 +43,9 @@ namespace SteelsFab.CadCam.Shared.Core
         private void CreateErrorIndicatorDrawingObjects()
         {
             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolygonUsingInputDialog, new PolygonParameter(OverlappingPoint, GetToolLength(), 3));
-            CalculatePolygonPoints((PolygonParameter)drawObject.ShapeParam);
+            PolygonInputParameter.CalculatePolygonPoints((PolygonParameter)drawObject.ShapeParam);
             OuterDrawingObject = drawObject;
         }
 
-        private static void CalculatePolygonPoints(PolygonParameter polygonParameter)
-        {
-            int num = 360 / polygonParameter.Sides;
-            UnitPoint[] array = new UnitPoint[polygonParameter.Sides];
-            for (int i = 0; i < polygonParameter.Sides; i++)
-            {
-                double double_ = polygonParameter.InclinedAngle + (i * num);
-                double num2 = ConversionHelper.DegressToRadians(double_);
-                double double_2 = polygonParameter.CenterPoint.XWhole + (polygonParameter.Radius * Math.Cos(num2));
-                double double_3 = polygonParameter.CenterPoint.YWhole + (polygonParameter.Radius * Math.Sin(num2));
-                ref UnitPoint reference = ref array[i];
-                reference = new UnitPoint(double_2, double_3);
-            }
-            polygonParameter.PolygonPoints = [.. array];
-            polygonParameter.PolygonPoints.Add(polygonParameter.CenterPoint);
-        }
     }
 }

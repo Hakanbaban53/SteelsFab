@@ -46,7 +46,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             set
             {
                 mStartPoint = value;
-                SetPointInternal(ref mStartPoint, ref mEndPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mStartPoint);
+                RectangleParameter.DragCorner(ref mStartPoint, ref mEndPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mStartPoint);
                 SetHeightWidth();
             }
         }
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             set
             {
                 mEndPoint = value;
-                SetPointInternal(ref mEndPoint, ref mStartPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mEndPoint);
+                RectangleParameter.DragCorner(ref mEndPoint, ref mStartPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mEndPoint);
                 SetHeightWidth();
             }
         }
@@ -316,29 +316,6 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             {
                 mHeight = PointHelper.Distance(mFirstPoint, mEndPoint, bool0: true);
                 mWidth = PointHelper.Distance(mStartPoint, mFirstPoint, bool0: true);
-            }
-        }
-
-        private static void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
-        {
-            if (LineReferencePoint == Point2 && PreviousP2 != UnitPoint.Empty)
-            {
-                Point2 = new UnitPoint(PreviousP2.Point);
-            }
-            if (LineReferencePoint == Point1 && PreviousP1 != UnitPoint.Empty)
-            {
-                Point1 = new UnitPoint(PreviousP1.Point);
-            }
-            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool0: true);
-            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool0: true);
-            PointToChange = NewPointToAssign;
-            if (LineReferencePoint != Point2)
-            {
-                PreviousP2 = new UnitPoint(Point2.Point);
-            }
-            if (LineReferencePoint != Point1)
-            {
-                PreviousP1 = new UnitPoint(Point1.Point);
             }
         }
 

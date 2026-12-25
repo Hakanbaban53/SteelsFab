@@ -168,28 +168,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return isAllPoints ? PolybezierCurveParam.Points : GeometryMath.SampleBezier(PolybezierCurveParam.Points);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
-        {
-            UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
-            if (points.Length == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            UnitPoint nearest = points[0];
-            double distance = PointHelper.Distance(referencePoint, nearest);
-            for (int i = 1; i < points.Length; i++)
-            {
-                double candidateDistance = PointHelper.Distance(referencePoint, points[i]);
-                if (candidateDistance < distance)
-                {
-                    nearest = points[i];
-                    distance = candidateDistance;
-                }
-            }
-            return nearest;
-        }
-
         public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
         {
             if (key == Avalonia.Input.Key.Enter)
@@ -244,6 +222,11 @@ namespace SteelsFab.CadCam.Shared.Core
                 Color = new AciColor(OperationMode.ToColorCode())
             };
             return spline;
+        }
+
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
+        {
+            return BezierCurve.Nearest(GetPolylinePoints(isAllPoints: false), referencePoint);
         }
     }
 }

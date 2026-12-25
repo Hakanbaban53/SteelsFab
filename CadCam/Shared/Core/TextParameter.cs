@@ -397,35 +397,12 @@ namespace SteelsFab.CadCam.Shared.Core
             lstShapePolyLines ??= [];
         }
 
-        private void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
-        {
-            if (LineReferencePoint == Point2 && PreviousP2 != UnitPoint.Empty)
-            {
-                Point2 = new UnitPoint(PreviousP2.Point);
-            }
-            if (LineReferencePoint == Point1 && PreviousP1 != UnitPoint.Empty)
-            {
-                Point1 = new UnitPoint(PreviousP1.Point);
-            }
-            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool0: true);
-            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool0: true);
-            PointToChange = NewPointToAssign;
-            if (LineReferencePoint != Point2)
-            {
-                PreviousP2 = new UnitPoint(Point2.Point);
-            }
-            if (LineReferencePoint != Point1)
-            {
-                PreviousP1 = new UnitPoint(Point1.Point);
-            }
-            CalculatePoints();
-        }
-
         public override void SetPoint(int pointToChange, UnitPoint point)
         {
             if (pointToChange == 0)
             {
-                SetPointInternal(ref mFirstPoint, ref mThirdPoint, ref mSecondPoint, ref mFourthPoint, ref PreviousPF, ref PreviousPC, point);
+                RectangleParameter.DragCorner(ref mFirstPoint, ref mThirdPoint, ref mSecondPoint, ref mFourthPoint, ref PreviousPF, ref PreviousPC, point);
+                CalculatePoints();
             }
             switch (pointToChange)
             {
@@ -445,13 +422,16 @@ namespace SteelsFab.CadCam.Shared.Core
                     PreviousPC = FourthPoint;
                     break;
                 case 2:
-                    SetPointInternal(ref mThirdPoint, ref mFirstPoint, ref mSecondPoint, ref mFourthPoint, ref PreviousPF, ref PreviousPC, point);
+                    RectangleParameter.DragCorner(ref mThirdPoint, ref mFirstPoint, ref mSecondPoint, ref mFourthPoint, ref PreviousPF, ref PreviousPC, point);
+                    CalculatePoints();
                     break;
                 case 3:
-                    SetPointInternal(ref mFourthPoint, ref mSecondPoint, ref mThirdPoint, ref mFirstPoint, ref PreviousPE, ref PreviousPS, point);
+                    RectangleParameter.DragCorner(ref mFourthPoint, ref mSecondPoint, ref mThirdPoint, ref mFirstPoint, ref PreviousPE, ref PreviousPS, point);
+                    CalculatePoints();
                     break;
                 case 4:
-                    SetPointInternal(ref mSecondPoint, ref mFourthPoint, ref mThirdPoint, ref mFirstPoint, ref PreviousPE, ref PreviousPS, point);
+                    RectangleParameter.DragCorner(ref mSecondPoint, ref mFourthPoint, ref mThirdPoint, ref mFirstPoint, ref PreviousPE, ref PreviousPS, point);
+                    CalculatePoints();
                     break;
                 default:
                     break;

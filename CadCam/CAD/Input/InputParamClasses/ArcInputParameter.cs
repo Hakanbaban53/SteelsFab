@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
         public CommonEnums.EArc3PDirection Direction { get; set; } = CommonEnums.EArc3PDirection.kCCW;
 
         [LocalizedDisplayName("SweepAngle")]
-        public double SweepAngle => GetSweep(StartAngle, EndAngle, Direction);
+        public double SweepAngle => ArcParameter.GetSweep(StartAngle, EndAngle, Direction);
 
         [LocCategory("")]
         [LocalizedDisplayName("StartAngle")]
@@ -285,24 +285,6 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             {
                 Direction = (!(mStartAngle > mEndAngle)) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             }
-        }
-
-        public static double GetSweep(double start, double end, CommonEnums.EArc3PDirection direction)
-        {
-            double result = 360.0;
-            if (start == end)
-            {
-                return 0.0;
-            }
-            if (direction == CommonEnums.EArc3PDirection.kCCW)
-            {
-                result = (!(end >= start)) ? (360.0 - (start - end)) : (end - start);
-            }
-            if (direction == CommonEnums.EArc3PDirection.kCW)
-            {
-                result = (!(end >= start)) ? (0.0 - (start - end)) : (0.0 - (360.0 - (end - start)));
-            }
-            return result;
         }
 
         public void UpdatePointFromRAndPoints()

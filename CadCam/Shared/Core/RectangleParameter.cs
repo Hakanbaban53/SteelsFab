@@ -150,7 +150,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 mStartPoint = value;
                 if (Status == 0)
                 {
-                    SetPointInternal(ref mStartPoint, ref mEndPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mStartPoint);
+                    DragCorner(ref mStartPoint, ref mEndPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mStartPoint);
                 }
                 SetHeightWidth();
                 SetDirty(isDirty: true);
@@ -169,7 +169,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 mEndPoint = value;
                 if (Status == 0)
                 {
-                    SetPointInternal(ref mEndPoint, ref mStartPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mEndPoint);
+                    DragCorner(ref mEndPoint, ref mStartPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, mEndPoint);
                 }
                 SetHeightWidth();
                 SetDirty(isDirty: true);
@@ -262,35 +262,12 @@ namespace SteelsFab.CadCam.Shared.Core
             mWidth = PointHelper.Distance(StartPoint, FirstPoint, bool0: true);
         }
 
-        private static void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
-        {
-            if (LineReferencePoint == Point2 && PreviousP2 != UnitPoint.Empty)
-            {
-                Point2 = new UnitPoint(PreviousP2.Point);
-            }
-            if (LineReferencePoint == Point1 && PreviousP1 != UnitPoint.Empty)
-            {
-                Point1 = new UnitPoint(PreviousP1.Point);
-            }
-            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool0: true);
-            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool0: true);
-            PointToChange = NewPointToAssign;
-            if (LineReferencePoint != Point2)
-            {
-                PreviousP2 = new UnitPoint(Point2.Point);
-            }
-            if (LineReferencePoint != Point1)
-            {
-                PreviousP1 = new UnitPoint(Point1.Point);
-            }
-        }
-
         public override void SetPoint(int pointToChange, UnitPoint point)
         {
             switch (pointToChange)
             {
                 case 0:
-                    SetPointInternal(ref mStartPoint, ref mEndPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, point);
+                    DragCorner(ref mStartPoint, ref mEndPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, point);
                     break;
                 case 1:
                     EndPoint = new UnitPoint(point.X, point.Y);
@@ -302,13 +279,13 @@ namespace SteelsFab.CadCam.Shared.Core
                     PreviousPC = SecondPoint;
                     break;
                 case 2:
-                    SetPointInternal(ref mEndPoint, ref mStartPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, point);
+                    DragCorner(ref mEndPoint, ref mStartPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, point);
                     break;
                 case 3:
-                    SetPointInternal(ref mSecondPoint, ref mFirstPoint, ref mEndPoint, ref mStartPoint, ref PreviousPE, ref PreviousPS, point);
+                    DragCorner(ref mSecondPoint, ref mFirstPoint, ref mEndPoint, ref mStartPoint, ref PreviousPE, ref PreviousPS, point);
                     break;
                 case 4:
-                    SetPointInternal(ref mFirstPoint, ref mSecondPoint, ref mEndPoint, ref mStartPoint, ref PreviousPE, ref PreviousPS, point);
+                    DragCorner(ref mFirstPoint, ref mSecondPoint, ref mEndPoint, ref mStartPoint, ref PreviousPE, ref PreviousPS, point);
                     break;
                 default:
                     break;
@@ -350,6 +327,30 @@ namespace SteelsFab.CadCam.Shared.Core
             LineParameters.Add(new LineParameter(EndPoint, SecondPoint));
             LineParameters.Add(new LineParameter(SecondPoint, StartPoint));
             return LineParameters;
+        }
+
+        /// <summary>Moves one corner, keeping the two beside it on their lines through the fixed one.</summary>
+        internal static void DragCorner(ref UnitPoint dragged, ref UnitPoint fixedCorner, ref UnitPoint side1, ref UnitPoint side2, ref UnitPoint previous1, ref UnitPoint previous2, UnitPoint target)
+        {
+            if (fixedCorner == side2 && previous2 != UnitPoint.Empty)
+            {
+                side2 = new UnitPoint(previous2.Point);
+            }
+            if (fixedCorner == side1 && previous1 != UnitPoint.Empty)
+            {
+                side1 = new UnitPoint(previous1.Point);
+            }
+            side1 = LineHelper.NearestPointOnLine(fixedCorner, side1, target, bool0: true);
+            side2 = LineHelper.NearestPointOnLine(fixedCorner, side2, target, bool0: true);
+            dragged = target;
+            if (fixedCorner != side2)
+            {
+                previous2 = new UnitPoint(side2.Point);
+            }
+            if (fixedCorner != side1)
+            {
+                previous1 = new UnitPoint(side1.Point);
+            }
         }
     }
 }

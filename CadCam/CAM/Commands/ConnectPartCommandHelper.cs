@@ -213,7 +213,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     collection = Smethod5(curve, lineTool_0, lineTool_1, double_1);
                     break;
                 case LineTool { ObjectType: CommonEnums.EShape.Line } line:
-                    collection = Smethod11(line, lineTool_0, lineTool_1, double_1);
+                    collection = SplitAroundConnection(line, lineTool_0, lineTool_1, double_1);
                     break;
                 case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                     collection = Smethod4(circle, lineTool_0, lineTool_1, double_1);
@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> collection = idrawObject0 switch
             {
                 CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => Smethod5(curve, lineTool0, lineTool1, double1),
-                LineTool { ObjectType: CommonEnums.EShape.Line } line => Smethod12(line, lineTool0, lineTool1, double1),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => SplitAroundConnection(line, lineTool0, lineTool1, double1),
                 CircleTool { ObjectType: CommonEnums.EShape.Circle } circle => Smethod4(circle, lineTool0, lineTool1, double1),
                 ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => Smethod8(arc, lineTool0, lineTool1, double1),
                 EllipseTool { ObjectType: CommonEnums.EShape.Ellipse } ellipse => Smethod3(ellipse, lineTool0, lineTool1),
@@ -1016,27 +1016,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod11(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1)
-        {
-            LineTool lineTool = (LineTool)lineTool_0.Clone();
-            UnitPoint empty = !LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_1.LineParam.StartPoint, double_1) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint;
-            UnitPoint empty2 = !LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_2.LineParam.StartPoint, double_1) ? lineTool_2.LineParam.EndPoint : lineTool_2.LineParam.StartPoint;
-            LineParameter lineParameter = new(lineTool.LineParam.StartPoint, empty);
-            LineParameter lineParameter2 = new(empty2, lineTool.LineParam.EndPoint);
-            if (LineHelper.IsFloatingPointInLine(lineParameter, empty2, double_1))
-            {
-                lineParameter.EndPoint = empty2;
-                lineParameter2.StartPoint = empty;
-            }
-            List<IDrawObject> list = [];
-            IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-            IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter2);
-            list.Add(item);
-            list.Add(item2);
-            return list;
-        }
-
-        private static List<IDrawObject> Smethod12(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1)
+        private static List<IDrawObject> SplitAroundConnection(LineTool lineTool_0, LineTool lineTool_1, LineTool lineTool_2, double double_1)
         {
             LineTool lineTool = (LineTool)lineTool_0.Clone();
             UnitPoint empty = !LineHelper.IsFloatingPointInLine(lineTool.LineParam, lineTool_1.LineParam.StartPoint, double_1) ? lineTool_1.LineParam.EndPoint : lineTool_1.LineParam.StartPoint;
