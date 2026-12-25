@@ -1350,7 +1350,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                 polylinePoints = [.. polylinePoints.Distinct()];
                             }
                             polylinePoints = [.. DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints], 0.001)];
-                            list.AddRange(SplineTool.GetLines(polylinePoints));
+                            list.AddRange(PolyLineTool.GetLines(polylinePoints));
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -1633,7 +1633,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             }
                             List<UnitPoint> list5 = DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints2], 0.001);
                             polylinePoints2 = [.. list5];
-                            list2.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list2.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -2109,7 +2109,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             }
                             List<UnitPoint> list12 = DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints2], 0.001);
                             polylinePoints2 = [.. list12];
-                            list9.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list9.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -2582,7 +2582,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             }
                             List<UnitPoint> list11 = DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints2], 0.001);
                             polylinePoints2 = [.. list11];
-                            list_1.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list_1.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -4037,7 +4037,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             }
                             List<UnitPoint> list4 = DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints2], 0.001);
                             polylinePoints2 = [.. list4];
-                            list_2.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list_2.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -5501,7 +5501,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             }
                             List<UnitPoint> list3 = DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints2], 0.001);
                             polylinePoints2 = [.. list3];
-                            list_2.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list_2.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -5892,7 +5892,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             }
                             List<UnitPoint> list5 = DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints2], 0.001);
                             polylinePoints2 = [.. list5];
-                            list_.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list_.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -6356,7 +6356,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             }
                             List<UnitPoint> list11 = DouglasPeucker.DouglasPeuckerReduction([.. polylinePoints2], 0.001);
                             polylinePoints2 = [.. list11];
-                            list_1.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list_1.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:

@@ -416,49 +416,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override double Area()
         {
-            return JointToolParameter.DrawingObjects.Count != 1 ? Method2() : JointToolParameter.DrawingObjects[0].Area();
-        }
-
-        private double Method2()
-        {
-            int count = PolylinePoints.Count;
-            double num = 0.0;
-            for (int i = 0; i < count; i++)
-            {
-                int index = (i + 1) % count;
-                num += PolylinePoints[i].X * PolylinePoints[index].Y;
-                num -= PolylinePoints[i].Y * PolylinePoints[index].X;
-            }
-            num /= 2.0;
-            mIsCogAreaPositive = num >= 0.0;
-            return !(num < 0.0) ? num : 0.0 - num;
-        }
-
-        private UnitPoint Method3()
-        {
-            double num = 0.0;
-            double num2 = 0.0;
-            int count = PolylinePoints.Count;
-            double num3;
-            for (int i = 0; i < count; i++)
-            {
-                int index = (i + 1) % count;
-                num3 = (PolylinePoints[i].X * PolylinePoints[index].Y) - (PolylinePoints[index].X * PolylinePoints[i].Y);
-                num += (PolylinePoints[i].X + PolylinePoints[index].X) * num3;
-                num2 += (PolylinePoints[i].Y + PolylinePoints[index].Y) * num3;
-            }
-            double boundingArea = BoundingArea;
-            boundingArea = mIsCogAreaPositive ? boundingArea : (0.0 - boundingArea);
-            boundingArea *= 6.0;
-            num3 = 1.0 / boundingArea;
-            num *= num3;
-            num2 *= num3;
-            return new UnitPoint(num, num2);
+            return JointToolParameter.DrawingObjects.Count != 1 ? CloseShapeTool.PolygonArea(PolylinePoints, out mIsCogAreaPositive) : JointToolParameter.DrawingObjects[0].Area();
         }
 
         public override UnitPoint CenterOfGravity()
         {
-            return JointToolParameter.DrawingObjects.Count != 1 ? Method3() : JointToolParameter.DrawingObjects[0].CenterOfGravity();
+            return JointToolParameter.DrawingObjects.Count != 1 ? CloseShapeTool.PolygonCenterOfGravity(PolylinePoints, BoundingArea, mIsCogAreaPositive) : JointToolParameter.DrawingObjects[0].CenterOfGravity();
         }
 
         public static JoinTool? CreateJoinToolFromShapes(IReadOnlyList<IDrawObject> list0)

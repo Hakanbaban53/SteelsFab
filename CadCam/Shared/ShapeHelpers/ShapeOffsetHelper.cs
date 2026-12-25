@@ -1199,7 +1199,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             {
                                 polylinePoints2 = [.. polylinePoints2.Distinct()];
                             }
-                            list_.AddRange(SplineTool.GetLines(polylinePoints2));
+                            list_.AddRange(PolyLineTool.GetLines(polylinePoints2));
                             break;
                         }
                     case CommonEnums.EShape.Arc:

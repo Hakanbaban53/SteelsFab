@@ -4687,20 +4687,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool IsEitherLeadIntersecting(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
         {
-            List<IShapeParameter> list = [];
-            if (closeShapeTool_0.IsCircle)
-            {
-                list.Add(closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam);
-            }
-            else
-            {
-                list = closeShapeTool_0.LineCurvesLight;
-            }
-            return bool_0 && bool_1
-                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0)
-                : bool_0 && !bool_1
-                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
-                : !bool_0 && bool_1 && IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0);
+            return IsEitherLeadIntersectingFromOwnPoint(closeShapeTool_0, ishapeParameter_0, ishapeParameter_1, unitPoint_0, unitPoint_0, bool_0, bool_1);
         }
 
         private static bool IsEitherLeadIntersectingFromOwnPoint(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, bool bool_1)

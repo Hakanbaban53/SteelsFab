@@ -243,21 +243,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return new SplineTool(splineParameter0);
         }
 
-        public static IReadOnlyList<IDrawObject> GetLines(UnitPoint[] unitPoint0)
-        {
-            List<IDrawObject> list = [];
-            ArgumentNullException.ThrowIfNull(unitPoint0);
-            if (unitPoint0.Length < 2)
-            {
-                return list;
-            }
-            for (int i = 1; i < unitPoint0.Length; i++)
-            {
-                list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0[i - 1], unitPoint0[i])));
-            }
-            return list;
-        }
-
         public override EntityObject GetNetDXFEntity()
         {
             // netDxf writes the repeated leading controls when exporting a periodic spline.

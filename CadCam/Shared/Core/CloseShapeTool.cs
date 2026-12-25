@@ -1020,24 +1020,22 @@ namespace SteelsFab.CadCam.Shared.Core
             return true;
         }
 
-        private double PolygonArea()
+        /// <summary>The area inside the points; <paramref name="anticlockwise"/> tells which way they run.</summary>
+        internal static double PolygonArea(IReadOnlyList<UnitPoint> points, out bool anticlockwise)
         {
-            int count = PolylinePoints.Count;
-            double num = 0.0;
-            for (int i = 0; i < count; i++)
+            double twice = 0.0;
+            for (int i = 0; i < points.Count; i++)
             {
-                int index = (i + 1) % count;
-                num += PolylinePoints[i].X * PolylinePoints[index].Y;
-                num -= PolylinePoints[i].Y * PolylinePoints[index].X;
+                UnitPoint next = points[(i + 1) % points.Count];
+                twice += (points[i].X * next.Y) - (points[i].Y * next.X);
             }
-            num /= 2.0;
-            mIsCogAreaPositive = num >= 0.0;
-            return !(num < 0.0) ? num : 0.0 - num;
+            anticlockwise = twice >= 0.0;
+            return Math.Abs(twice / 2.0);
         }
 
         public override double Area()
         {
-            return CloseShapeParam.DrawingObjects.Count != 1 ? PolygonArea() : CloseShapeParam.DrawingObjects[0].Area();
+            return CloseShapeParam.DrawingObjects.Count != 1 ? PolygonArea(PolylinePoints, out mIsCogAreaPositive) : CloseShapeParam.DrawingObjects[0].Area();
         }
 
         public override UnitPoint Minimum()
@@ -1081,31 +1079,24 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Abs(num * 0.5);
         }
 
-        private UnitPoint PolygonCenterOfGravity()
+        internal static UnitPoint PolygonCenterOfGravity(IReadOnlyList<UnitPoint> points, double area, bool anticlockwise)
         {
-            double num = 0.0;
-            double num2 = 0.0;
-            int count = PolylinePoints.Count;
-            double num3;
-            for (int i = 0; i < count; i++)
+            double x = 0.0;
+            double y = 0.0;
+            for (int i = 0; i < points.Count; i++)
             {
-                int index = (i + 1) % count;
-                num3 = (PolylinePoints[i].X * PolylinePoints[index].Y) - (PolylinePoints[index].X * PolylinePoints[i].Y);
-                num += (PolylinePoints[i].X + PolylinePoints[index].X) * num3;
-                num2 += (PolylinePoints[i].Y + PolylinePoints[index].Y) * num3;
+                UnitPoint next = points[(i + 1) % points.Count];
+                double cross = (points[i].X * next.Y) - (next.X * points[i].Y);
+                x += (points[i].X + next.X) * cross;
+                y += (points[i].Y + next.Y) * cross;
             }
-            double boundingArea = BoundingArea;
-            boundingArea = mIsCogAreaPositive ? boundingArea : (0.0 - boundingArea);
-            boundingArea *= 6.0;
-            num3 = 1.0 / boundingArea;
-            num *= num3;
-            num2 *= num3;
-            return new UnitPoint(num, num2);
+            double scale = 1.0 / ((anticlockwise ? area : -area) * 6.0);
+            return new UnitPoint(x * scale, y * scale);
         }
 
         public override UnitPoint CenterOfGravity()
         {
-            return CloseShapeParam.DrawingObjects.Count != 1 ? PolygonCenterOfGravity() : CloseShapeParam.DrawingObjects[0].CenterOfGravity();
+            return CloseShapeParam.DrawingObjects.Count != 1 ? PolygonCenterOfGravity(PolylinePoints, BoundingArea, mIsCogAreaPositive) : CloseShapeParam.DrawingObjects[0].CenterOfGravity();
         }
 
         public static CloseShapeTool CreateCloseShapeFromDrawObject(IDrawObject idrawObject0)

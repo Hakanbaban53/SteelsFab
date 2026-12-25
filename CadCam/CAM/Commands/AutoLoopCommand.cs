@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class AutoLoopCommand : BaseCommand
     {
-        private readonly bool bool_3 = true;
+        private readonly bool loopLeadPoints = true;
 
         public override async void Execute()
         {
@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
-            if (!bool_3 && LoopHelper.IsToolPathExist(canvas))
+            if (!loopLeadPoints && LoopHelper.IsToolPathExist(canvas))
             {
                 await canvas.ShowCommandMessage(canvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), canvas.GetUIMessage("INVALID_OPERATION"), MessageBoxIcon.Information).ConfigureAwait(true);
                 canvas.DataModel.RemoveSelectedObjects();
@@ -49,14 +49,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 Configuration.Save(configuration);
                 Configuration.ReadAndUpdateLastJobConfig();
-                if (!bool_3)
-                {
-                    Method0(canvas);
-                }
-                else
-                {
-                    Method2(canvas);
-                }
+                ForEachSelectedShape(canvas, loopLeadPoints ? AddLoopsToLeadPoints : AddLoopsToContours);
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
             }
             else
@@ -70,29 +63,21 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is CamCanvas;
         }
 
-        private static void Method0(CamCanvas wPFCamCanvas)
+        private static void ForEachSelectedShape(CamCanvas canvas, Func<CamCanvas, CAMShapeTool, List<CAMShapeTool>, CloseShapeTool, LoopSetting, bool> addLoops)
         {
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-            List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
-            IEnumerable<CAMShapeTool> camShapes = wPFCamCanvas.GetCamShapes();
-            wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            using (List<CAMShapeTool>.Enumerator enumerator = selectedCAMShapes.GetEnumerator())
+            IEnumerable<CAMShapeTool> shapes = canvas.GetCamShapes();
+            canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            foreach (CAMShapeTool shape in canvas.GetSelectedCAMShapes())
             {
-                while (enumerator.MoveNext())
-                {
-                    Func<CAMShapeTool, bool>? func = null;
-                    CAMShapeTool camshapeTool_0 = enumerator.Current;
-                    func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
-                    List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
-                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    _ = Method_1(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
-                }
+                List<CAMShapeTool> others = [.. shapes.Where(other => other.UniqueID != shape.UniqueID)];
+                _ = addLoops(canvas, shape, others, shape.CAMShapeParam.RequireClosedShapeOuterLayer(), loopSetting);
             }
-            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            wPFCamCanvas.DoInvalidate();
+            canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            canvas.DoInvalidate();
         }
 
-        private static bool Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
+        private static bool AddLoopsToContours(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
         {
             bool flag2 = false;
             bool flag3 = false;
@@ -155,29 +140,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return flag || flag2 || flag3;
         }
 
-        private static void Method2(CamCanvas wPFCamCanvas)
-        {
-            LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-            List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
-            IEnumerable<CAMShapeTool> camShapes = wPFCamCanvas.GetCamShapes();
-            wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            using (List<CAMShapeTool>.Enumerator enumerator = selectedCAMShapes.GetEnumerator())
-            {
-                while (enumerator.MoveNext())
-                {
-                    Func<CAMShapeTool, bool>? func = null;
-                    CAMShapeTool camshapeTool_0 = enumerator.Current;
-                    func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
-                    List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
-                    CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    _ = Method3(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
-                }
-            }
-            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            wPFCamCanvas.DoInvalidate();
-        }
-
-        private static bool Method3(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
+        private static bool AddLoopsToLeadPoints(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             LeadPoint? leadPoint = toolPath.FindLeadPoint(closeShapeTool_0);
@@ -185,7 +148,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadPoint? leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closeShapeTool_0.BottomBevelCloseShape, BevelCuttingType.Bottom);
             if (leadPoint == null && leadPoint2 == null && leadPoint3 == null)
             {
-                return Method_1(wpfcamCanvas_0, camshapeTool_0, list_0, closeShapeTool_0, loopSetting_0);
+                return AddLoopsToContours(wpfcamCanvas_0, camshapeTool_0, list_0, closeShapeTool_0, loopSetting_0);
             }
             LeadPoint? leadPoint4 = LeadHelper.CloneLeadPoint(leadPoint);
             LeadPoint? leadPoint5 = LeadHelper.CloneLeadPoint(leadPoint2);
