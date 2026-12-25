@@ -8005,7 +8005,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LiloPointOnShape = liloPointOnShape;
                 if (TryCopyModifiedState(leadPoint, MOldLeadPoint))
                 {
-                    leadInLength = (!bool_0) ? LeadFormulas.Smethod_0(configuration) : PointHelper.Distance(leadPoint.LiloPointOnShape, unitPoint);
+                    leadInLength = (!bool_0) ? LeadFormulas.GetMovedLeadInLength(configuration) : PointHelper.Distance(leadPoint.LiloPointOnShape, unitPoint);
                     if (configuration.IsLaserMachine)
                     {
                         ResetValues(ref leadOutLength);
@@ -8087,7 +8087,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint.LiloPointOnShape = meetPoint;
                 if (TryCopyModifiedState(leadPoint, MOldLeadPoint))
                 {
-                    leadInLength = LeadFormulas.Smethod_0(configuration);
+                    leadInLength = LeadFormulas.GetMovedLeadInLength(configuration);
                     if (configuration.IsLaserMachine)
                     {
                         ResetValues(ref leadOutLength);

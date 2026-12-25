@@ -5,19 +5,10 @@ using SteelsFab.CadCam.CAM.Lead;
 
 internal class LeadFormulas
 {
-    internal const double double_2 = 90.0;
-
-    internal const double double_3 = 45.0;
-
-    internal const double double_4 = 25.0;
-
-    internal const double double_5 = 20.0;
-
-    internal static double Smethod_0(Configuration configuration)
+    internal static double GetMovedLeadInLength(Configuration configuration)
     {
-        double num = GetCuttingOffset(configuration, isOuterLead: false);
-        double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(num);
-        return piercingHoleRadius * 2.0 * 2.0;
+        double cuttingOffset = GetCuttingOffset(configuration, isOuterLead: false);
+        return LeadHelper.GetPiercingHoleRadius(cuttingOffset) * 2.0 * 2.0;
     }
 
     internal static double GetCuttingOffset(Configuration configuration, bool isOuterLead)
@@ -50,7 +41,7 @@ internal class LeadFormulas
         return input == null ? null : input.IsOuter ? CreateOuterLeadInAndOut(input) : CreateInnerLeadInAndOut(input);
     }
 
-    internal static double Smethod_6(Configuration configuration, bool isOuterLead)
+    internal static double GetCommonCutLeadLength(Configuration configuration, bool isOuterLead)
     {
         return GetCuttingOffset(configuration, isOuterLead) * 1.5 / 2.0;
     }
@@ -187,7 +178,6 @@ internal class LeadFormulas
     {
         double length = 0.0;
         double radius = 0.0;
-        double millimeter = CommonConstants.MMScan;
         switch (input.FormulaType)
         {
             case CommonEnums.LeadFormulaType.OnlyLine:
@@ -197,29 +187,7 @@ internal class LeadFormulas
             case CommonEnums.LeadFormulaType.OnlyArc:
                 radius = 3.0 * input.LeadSize;
                 length = (radius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
-                if (input.FirstObject == null)
-                {
-                    break;
-                }
-                if (input.IsLaser)
-                {
-                    double holeRadius = GetRadius(input.FirstObject);
-                    double holeDiameter = holeRadius * 2.0;
-                    if (holeDiameter <= 3.0 * CommonConstants.MMScan)
-                    {
-                        radius = holeRadius / 2.0;
-                        length = Math.PI * 2.0 * radius / 2.0;
-                    }
-                }
-                else
-                {
-                    double diameter = GetRadius(input.FirstObject) * 2.0;
-                    if (diameter.LessOrEqualsInPrecision4(25.0 * millimeter))
-                    {
-                        radius = diameter / 4.0;
-                        length = 0.79 * diameter;
-                    }
-                }
+                FitLeadInToHole(input, ref radius, ref length);
                 break;
             case CommonEnums.LeadFormulaType.LineLine:
             case CommonEnums.LeadFormulaType.LineArc:
@@ -292,56 +260,14 @@ internal class LeadFormulas
             case CommonEnums.LeadFormulaType.ArcLine:
                 inRadius = 3.0 * input.LeadSize;
                 inLength = (inRadius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
-                if (input.FirstObject != null)
-                {
-                    if (input.IsLaser)
-                    {
-                        double arcRadius = GetRadius(input.FirstObject);
-                        double arcDiameter = arcRadius * 2.0;
-                        if (arcDiameter <= 3.0 * CommonConstants.MMScan)
-                        {
-                            inRadius = arcRadius / 2.0;
-                            inLength = Math.PI * 2.0 * inRadius / 2.0;
-                        }
-                    }
-                    else
-                    {
-                        double arcSpan = GetRadius(input.FirstObject) * 2.0;
-                        if (arcSpan.LessOrEqualsInPrecision4(25.0 * millimeter))
-                        {
-                            inRadius = arcSpan / 4.0;
-                            inLength = 0.79 * arcSpan;
-                        }
-                    }
-                }
+                FitLeadInToHole(input, ref inRadius, ref inLength);
                 outLength = millimeter;
                 break;
             case CommonEnums.LeadFormulaType.ArcArc:
             case CommonEnums.LeadFormulaType.Circle:
                 inRadius = 3.0 * input.LeadSize;
                 inLength = (inRadius * 2.0 * 3.14 / 5.0) + input.ExtraOffset;
-                if (input.FirstObject != null)
-                {
-                    if (input.IsLaser)
-                    {
-                        double holeRadius = GetRadius(input.FirstObject);
-                        double holeDiameter = holeRadius * 2.0;
-                        if (holeDiameter <= 3.0 * CommonConstants.MMScan)
-                        {
-                            inRadius = holeRadius / 2.0;
-                            inLength = Math.PI * 2.0 * inRadius / 2.0;
-                        }
-                    }
-                    else
-                    {
-                        double diameter = GetRadius(input.FirstObject) * 2.0;
-                        if (diameter.LessOrEqualsInPrecision4(25.0 * millimeter))
-                        {
-                            inRadius = diameter / 4.0;
-                            inLength = 0.79 * diameter;
-                        }
-                    }
-                }
+                FitLeadInToHole(input, ref inRadius, ref inLength);
                 outRadius = millimeter;
                 outLength = millimeter;
                 break;
@@ -369,6 +295,30 @@ internal class LeadFormulas
             LeadOut = new LeadMeasurement(outLength, outRadius)
         };
         return leadFormulaOutput;
+    }
+
+    // A small hole has no room for the normal lead-in arc, so the arc is sized from the hole.
+    private static void FitLeadInToHole(LeadFormulaInput input, ref double radius, ref double length)
+    {
+        if (input.FirstObject == null)
+        {
+            return;
+        }
+        double holeRadius = GetRadius(input.FirstObject);
+        double holeDiameter = holeRadius * 2.0;
+        if (input.IsLaser)
+        {
+            if (holeDiameter <= 3.0 * CommonConstants.MMScan)
+            {
+                radius = holeRadius / 2.0;
+                length = Math.PI * 2.0 * radius / 2.0;
+            }
+        }
+        else if (holeDiameter.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
+        {
+            radius = holeDiameter / 4.0;
+            length = 0.79 * holeDiameter;
+        }
     }
 
     internal static double GetRadius(IDrawObject drawObject)

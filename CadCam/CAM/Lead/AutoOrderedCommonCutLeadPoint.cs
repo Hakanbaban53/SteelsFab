@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject_0;
             OriginalSideCloseShape = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput_0.OriginalSideCloseShape);
-            double double_ = LeadFormulas.Smethod_6(newLeadPointInput_0.Configuration, isOuterLead: true);
+            double double_ = LeadFormulas.GetCommonCutLeadLength(newLeadPointInput_0.Configuration, isOuterLead: true);
             if (closeShapeTool.IsOuterShape)
             {
                 if (!TryPlaceSliceLeads(bool_0, this, double_, list_0))
@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject_0;
             OriginalSideCloseShape = ShapeHelper.CloneCloseShapeWithSameId(newLeadPointInput_0.OriginalSideCloseShape);
-            double double_ = LeadFormulas.Smethod_6(newLeadPointInput_0.Configuration, isOuterLead: true);
+            double double_ = LeadFormulas.GetCommonCutLeadLength(newLeadPointInput_0.Configuration, isOuterLead: true);
             if (closeShapeTool.IsOuterShape)
             {
                 if (!TryPlaceSliceLeads(bool_0, this, double_))
@@ -275,7 +275,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 DrawObjects = otherDrawObjects;
-                double double_ = LeadFormulas.Smethod_6(newLeadPointInput_0.Configuration, isOuterLead: true);
+                double double_ = LeadFormulas.GetCommonCutLeadLength(newLeadPointInput_0.Configuration, isOuterLead: true);
                 if (closeShapeTool.IsOuterShape)
                 {
                     IsOuterLead = true;
@@ -357,7 +357,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 CopyValuesFromLeadPoint(leadPoint_0);
             }
-            double double_ = LeadFormulas.Smethod_6(newLeadPointInput_0.Configuration, isOuterLead: true);
+            double double_ = LeadFormulas.GetCommonCutLeadLength(newLeadPointInput_0.Configuration, isOuterLead: true);
             SetManualCuttingDirectionSettings(newLeadPointInput_0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
             IDrawObject firstDrawObject = DrawObjects.First();
@@ -431,7 +431,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             ArgumentNullException.ThrowIfNull(newLeadPointInput0);
             CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
-            _ = LeadFormulas.Smethod_6(newLeadPointInput0.Configuration, isOuterLead: true);
             ArgumentNullException.ThrowIfNull(leadPoint);
             DrawObjects = leadPoint.DrawObjects.CloneWithSameId();
             if (closeShapeTool.IsOuterShape)
