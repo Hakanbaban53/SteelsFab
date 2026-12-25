@@ -44,14 +44,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 IsCloseShapeOffset = true;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
-                await Method_1(UnitPoint.Empty).ConfigureAwait(true);
+                await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
             }
             else if (CurrentCanvas.DataModel.SelectedCount == 1 && list.First().IsCloseShape)
             {
                 IsCloseShapeOffset = true;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 HitList = list;
-                await Method_1(UnitPoint.Empty).ConfigureAwait(true);
+                await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
             }
             else if (CurrentCanvas.DataModel.SelectedCount == 1)
             {
@@ -60,14 +60,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                     IsCloseShapeOffset = true;
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     HitList = list;
-                    await Method_1(UnitPoint.Empty).ConfigureAwait(true);
+                    await OffsetShapes(UnitPoint.Empty).ConfigureAwait(true);
                 }
                 else
                 {
                     IsCloseShapeOffset = false;
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     HitList = list;
-                    await Method0(UnitPoint.Empty).ConfigureAwait(true);
+                    await OffsetSingleShape(UnitPoint.Empty).ConfigureAwait(true);
                 }
             }
             else
@@ -85,12 +85,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                 MousePoint = mousePoint;
                 if (IsCloseShapeOffset)
                 {
-                    await Method_1(MousePoint).ConfigureAwait(true);
+                    await OffsetShapes(MousePoint).ConfigureAwait(true);
                 }
                 else
                 {
                     HitList = hitList;
-                    await Method0(MousePoint).ConfigureAwait(true);
+                    await OffsetSingleShape(MousePoint).ConfigureAwait(true);
                 }
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<IDrawObject> results = [];
             foreach (OffsetCadParameter.OffsetData offset in offsetParam.Data.OffsetDrawObjs)
             {
-                if (Smethod0(offset.DrawingObject, offset.OffsetBy, offset.OffsetSide, CurrentCanvas) is not IDrawObject shape)
+                if (OffsetObject(offset.DrawingObject, offset.OffsetBy, offset.OffsetSide, CurrentCanvas) is not IDrawObject shape)
                 {
                     return false;
                 }
@@ -128,181 +128,181 @@ namespace SteelsFab.CadCam.CAD.Commands
             return results.Count > 0;
         }
 
-        private static IDrawObject? Smethod0(IDrawObject drawObject, double offsetBy, UnitPoint unitPoint, ICanvas canvas)
+        private static IDrawObject? OffsetObject(IDrawObject drawObject, double offsetBy, UnitPoint unitPoint, ICanvas canvas)
         {
             return drawObject switch
             {
-                PointTool { ObjectType: CommonEnums.EShape.Point } point => Smethod9(point, offsetBy, unitPoint),
-                OvalTool { ObjectType: CommonEnums.EShape.Oval } oval => Smethod6(oval, offsetBy, unitPoint),
-                SplineTool { ObjectType: CommonEnums.EShape.Spline } spline => Smethod1(spline, offsetBy, unitPoint),
-                LineTool { ObjectType: CommonEnums.EShape.Line } line => Smethod2(line, offsetBy, unitPoint),
-                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => Smethod3(arc, offsetBy, unitPoint),
-                RectangleTool { ObjectType: CommonEnums.EShape.Rectangle } rectangle => Smethod5(rectangle, offsetBy, unitPoint, canvas),
-                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyLine => Smethod8(polyLine, offsetBy, unitPoint),
-                { ObjectType: CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Polygon or CommonEnums.EShape.ClosedShape } => Smethod7(drawObject, offsetBy, unitPoint),
-                Arc3Tool { ObjectType: CommonEnums.EShape.Arc3 } arc3 => Smethod4(arc3, offsetBy, unitPoint),
+                PointTool { ObjectType: CommonEnums.EShape.Point } point => OffsetPoint(point, offsetBy, unitPoint),
+                OvalTool { ObjectType: CommonEnums.EShape.Oval } oval => OffsetOval(oval, offsetBy, unitPoint),
+                SplineTool { ObjectType: CommonEnums.EShape.Spline } spline => OffsetSpline(spline, offsetBy, unitPoint),
+                LineTool { ObjectType: CommonEnums.EShape.Line } line => OffsetLine(line, offsetBy, unitPoint),
+                ArcTool { ObjectType: CommonEnums.EShape.Arc } arc => OffsetArc(arc, offsetBy, unitPoint),
+                RectangleTool { ObjectType: CommonEnums.EShape.Rectangle } rectangle => OffsetRectangle(rectangle, offsetBy, unitPoint, canvas),
+                PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyLine => OffsetPolyLine(polyLine, offsetBy, unitPoint),
+                { ObjectType: CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Polygon or CommonEnums.EShape.ClosedShape } => OffsetContour(drawObject, offsetBy, unitPoint),
+                Arc3Tool { ObjectType: CommonEnums.EShape.Arc3 } arc3 => OffsetArc3(arc3, offsetBy, unitPoint),
                 _ => null,
             };
         }
 
-        private static SplineTool? Smethod1(SplineTool spline, double offsetBy, UnitPoint unitPoint_1)
+        private static SplineTool? OffsetSpline(SplineTool spline, double offsetBy, UnitPoint sidePoint)
         {
-            List<LineTool> list = [.. PolyLineTool.GetLines(spline.SplineParam.ControlPoints).OfType<LineTool>()];
-            if (list.Count == 0)
+            List<LineTool> segments = [.. PolyLineTool.GetLines(spline.SplineParam.ControlPoints).OfType<LineTool>()];
+            if (segments.Count == 0)
             {
                 return null;
             }
-            LineParameter lineParameter_ = new(unitPoint_1, new UnitPoint(unitPoint_1.XWhole, unitPoint_1.YWhole + 1.0));
-            LineTool line = LineTool.GetLine(lineParameter_);
-            double num = 0.0;
-            for (int i = 0; i < list.Count; i++)
+            LineParameter verticalParam = new(sidePoint, new UnitPoint(sidePoint.XWhole, sidePoint.YWhole + 1.0));
+            LineTool vertical = LineTool.GetLine(verticalParam);
+            double turnDegrees = 0.0;
+            for (int i = 0; i < segments.Count; i++)
             {
-                LineTool lineTool = list[i];
-                if (!LineHelper.FindApparentIntersectPoint(lineTool, line, bool0: false, bool1: true).IsEmpty)
+                LineTool segment = segments[i];
+                if (!LineHelper.FindApparentIntersectPoint(segment, vertical, bool0: false, bool1: true).IsEmpty)
                 {
-                    UnitPoint unitPoint = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                    num = LineHelper.LineAngle(unitPoint, unitPoint_1);
-                    num -= lineTool.LineParam.Angle;
+                    UnitPoint midpoint = LineHelper.LineMidpoint(segment.LineParam.StartPoint, segment.LineParam.EndPoint);
+                    turnDegrees = LineHelper.LineAngle(midpoint, sidePoint);
+                    turnDegrees -= segment.LineParam.Angle;
                     break;
                 }
             }
-            if (num == 0.0)
+            if (turnDegrees == 0.0)
             {
-                double num2 = spline.SplineParam.ControlPoints.Min(unitPoint4 => unitPoint4.XWhole);
-                if (unitPoint_1.XWhole < num2)
+                double minX = spline.SplineParam.ControlPoints.Min(point => point.XWhole);
+                if (sidePoint.XWhole < minX)
                 {
-                    LineTool otherLine = list[0];
-                    UnitPoint otherUnitPoint = LineHelper.LineMidpoint(otherLine.LineParam.StartPoint, otherLine.LineParam.EndPoint);
-                    UnitPoint secondUnitPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(otherLine.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
-                    if (secondUnitPoint.XWhole > otherUnitPoint.XWhole)
+                    LineTool firstSegment = segments[0];
+                    UnitPoint firstMidpoint = LineHelper.LineMidpoint(firstSegment.LineParam.StartPoint, firstSegment.LineParam.EndPoint);
+                    UnitPoint firstOffsetPoint = HitUtil.LineEndpoint(firstMidpoint, ConversionHelper.DegressToRadians(firstSegment.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
+                    if (firstOffsetPoint.XWhole > firstMidpoint.XWhole)
                     {
-                        secondUnitPoint = HitUtil.LineEndpoint(otherUnitPoint, ConversionHelper.DegressToRadians(otherLine.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
+                        firstOffsetPoint = HitUtil.LineEndpoint(firstMidpoint, ConversionHelper.DegressToRadians(firstSegment.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
                     }
-                    num = 0.0 - (LineHelper.LineAngle(otherUnitPoint, secondUnitPoint) - otherLine.LineParam.Angle);
+                    turnDegrees = 0.0 - (LineHelper.LineAngle(firstMidpoint, firstOffsetPoint) - firstSegment.LineParam.Angle);
                 }
                 else
                 {
-                    LineTool thirdLine = list.Last();
-                    UnitPoint thirdUnitPoint = LineHelper.LineMidpoint(thirdLine.LineParam.StartPoint, thirdLine.LineParam.EndPoint);
-                    UnitPoint otherSecondUnitPoint = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(thirdLine.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
-                    if (otherSecondUnitPoint.XWhole < thirdUnitPoint.XWhole)
+                    LineTool lastSegment = segments.Last();
+                    UnitPoint lastMidpoint = LineHelper.LineMidpoint(lastSegment.LineParam.StartPoint, lastSegment.LineParam.EndPoint);
+                    UnitPoint lastOffsetPoint = HitUtil.LineEndpoint(lastMidpoint, ConversionHelper.DegressToRadians(lastSegment.LineParam.Angle) - (Math.PI / 2.0), offsetBy);
+                    if (lastOffsetPoint.XWhole < lastMidpoint.XWhole)
                     {
-                        otherSecondUnitPoint = HitUtil.LineEndpoint(thirdUnitPoint, ConversionHelper.DegressToRadians(thirdLine.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
+                        lastOffsetPoint = HitUtil.LineEndpoint(lastMidpoint, ConversionHelper.DegressToRadians(lastSegment.LineParam.Angle) + (Math.PI / 2.0), offsetBy);
                     }
-                    num = LineHelper.LineAngle(thirdUnitPoint, otherSecondUnitPoint) - thirdLine.LineParam.Angle;
+                    turnDegrees = LineHelper.LineAngle(lastMidpoint, lastOffsetPoint) - lastSegment.LineParam.Angle;
                 }
             }
-            List<LineTool> lines = [];
-            double double_1 = ConversionHelper.DegressToRadians(num);
-            foreach (LineTool fourthLine in list)
+            List<LineTool> offsetSegments = [];
+            double turn = ConversionHelper.DegressToRadians(turnDegrees);
+            foreach (LineTool source in segments)
             {
-                LineParameter lineParam = fourthLine.LineParam;
-                double double_2 = ConversionHelper.DegressToRadians(lineParam.Angle) + double_1;
-                UnitPoint fourthUnitPoint = LineHelper.LineMidpoint(lineParam.StartPoint, lineParam.EndPoint);
-                UnitPoint unitPoint_4 = HitUtil.LineEndpoint(fourthUnitPoint, double_2, offsetBy);
-                if (Smethod2(fourthLine, offsetBy, unitPoint_4) is not LineTool offsetSegment)
+                LineParameter lineParam = source.LineParam;
+                double direction = ConversionHelper.DegressToRadians(lineParam.Angle) + turn;
+                UnitPoint sourceMidpoint = LineHelper.LineMidpoint(lineParam.StartPoint, lineParam.EndPoint);
+                UnitPoint target = HitUtil.LineEndpoint(sourceMidpoint, direction, offsetBy);
+                if (OffsetLine(source, offsetBy, target) is not LineTool offsetSegment)
                 {
                     return null;
                 }
-                lines.Add(offsetSegment);
+                offsetSegments.Add(offsetSegment);
             }
-            UnitPoint startPoint = lines.First().LineParam.StartPoint;
-            UnitPoint endPoint = lines.Last().LineParam.EndPoint;
-            List<UnitPoint> unitPoints = [startPoint];
-            List<UnitPoint> otherUnitPoints = unitPoints;
-            for (int index = 0; index < lines.Count - 1; index++)
+            UnitPoint startPoint = offsetSegments.First().LineParam.StartPoint;
+            UnitPoint endPoint = offsetSegments.Last().LineParam.EndPoint;
+            List<UnitPoint> points = [startPoint];
+            List<UnitPoint> corners = points;
+            for (int index = 0; index < offsetSegments.Count - 1; index++)
             {
-                LineTool firstLine = lines[index];
-                LineTool lineTool_ = lines[index + 1];
-                UnitPoint item = LineHelper.FindApparentIntersectPoint(firstLine, lineTool_, bool0: true, bool1: true);
-                otherUnitPoints.Add(item);
+                LineTool current = offsetSegments[index];
+                LineTool next = offsetSegments[index + 1];
+                UnitPoint corner = LineHelper.FindApparentIntersectPoint(current, next, bool0: true, bool1: true);
+                corners.Add(corner);
             }
-            otherUnitPoints.Add(endPoint);
+            corners.Add(endPoint);
             IShapeParameter shapeParameter = spline.SplineParam.CloneParameter();
-            shapeParameter.Points = [.. otherUnitPoints];
+            shapeParameter.Points = [.. corners];
             return (SplineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Spline, shapeParameter);
         }
 
-        private static LineTool? Smethod2(LineTool line, double offsetBy, UnitPoint unitPoint_1)
+        private static LineTool? OffsetLine(LineTool line, double offsetBy, UnitPoint sidePoint)
         {
-            UnitPoint unitPoint = new(line.LineParam.StartPoint);
-            UnitPoint secondUnitPoint = new(line.LineParam.EndPoint);
-            UnitPoint otherSecondUnitPoint = new(unitPoint_1);
-            double distance = PointHelper.Distance(unitPoint, secondUnitPoint);
-            double num = LineHelper.LineAngleR(unitPoint, secondUnitPoint, 0.0);
-            double num2 = num;
-            bool flag;
-            double num3;
-            double num4;
-            UnitPoint otherUnitPoint;
-            if (flag = num2 >= Math.PI)
+            UnitPoint start = new(line.LineParam.StartPoint);
+            UnitPoint end = new(line.LineParam.EndPoint);
+            UnitPoint side = new(sidePoint);
+            double distance = PointHelper.Distance(start, end);
+            double lineAngle = LineHelper.LineAngleR(start, end, 0.0);
+            double baseAngle = lineAngle;
+            bool reversed;
+            double halfStart;
+            double halfEnd;
+            UnitPoint anchor;
+            if (reversed = baseAngle >= Math.PI)
             {
-                num3 = num2 - Math.PI;
-                num4 = num2;
-                otherUnitPoint = secondUnitPoint;
-                num2 = num3;
+                halfStart = baseAngle - Math.PI;
+                halfEnd = baseAngle;
+                anchor = end;
+                baseAngle = halfStart;
             }
             else
             {
-                num3 = num2;
-                num4 = num2 + Math.PI;
-                otherUnitPoint = unitPoint;
+                halfStart = baseAngle;
+                halfEnd = baseAngle + Math.PI;
+                anchor = start;
             }
-            if (unitPoint_1 != UnitPoint.Empty)
+            if (sidePoint != UnitPoint.Empty)
             {
-                double num5 = LineHelper.LineAngleR(otherUnitPoint, otherSecondUnitPoint, 0.0);
-                double num6 = num5;
-                double num7 = (!(num6 >= num3) || num6 > num4) ? 4.71238898038469 : (Math.PI / 2.0);
-                num7 += num2;
-                double double_2 = num2;
-                UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(otherUnitPoint, num7, offsetBy, bool0: false);
-                UnitPoint fourthUnitPoint = HitUtil.LineEndpoint(thirdUnitPoint, double_2, distance, bool0: false);
-                LineParameter shapeParam = flag ? new LineParameter(fourthUnitPoint, thirdUnitPoint) : new LineParameter(thirdUnitPoint, fourthUnitPoint);
+                double sideAngle = LineHelper.LineAngleR(anchor, side, 0.0);
+                double testAngle = sideAngle;
+                double offsetDirection = (!(testAngle >= halfStart) || testAngle > halfEnd) ? 4.71238898038469 : (Math.PI / 2.0);
+                offsetDirection += baseAngle;
+                double alongAngle = baseAngle;
+                UnitPoint offsetStart = HitUtil.LineEndpoint(anchor, offsetDirection, offsetBy, bool0: false);
+                UnitPoint offsetEnd = HitUtil.LineEndpoint(offsetStart, alongAngle, distance, bool0: false);
+                LineParameter shapeParam = reversed ? new LineParameter(offsetEnd, offsetStart) : new LineParameter(offsetStart, offsetEnd);
                 return (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
             }
             return null;
         }
 
-        private static ArcTool? Smethod3(ArcTool arc, double offsetBy, UnitPoint unitPoint)
+        private static ArcTool? OffsetArc(ArcTool arc, double offsetBy, UnitPoint sidePoint)
         {
-            double num = PointHelper.Distance(arc.ArcParam.CenterPoint, unitPoint);
+            double distance = PointHelper.Distance(arc.ArcParam.CenterPoint, sidePoint);
             CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromDrawObject(arc);
-            return arc.Offset(offsetBy, num < arc.ArcParam.Radius, closeShape) as ArcTool;
+            return arc.Offset(offsetBy, distance < arc.ArcParam.Radius, closeShape) as ArcTool;
         }
 
-        private static Arc3Tool? Smethod4(Arc3Tool arc3Tool_0, double offsetBy, UnitPoint unitPoint)
+        private static Arc3Tool? OffsetArc3(Arc3Tool arc, double offsetBy, UnitPoint sidePoint)
         {
-            double num = PointHelper.Distance(arc3Tool_0.Arc3Param.CenterPoint, unitPoint);
-            CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromDrawObject(arc3Tool_0);
-            return arc3Tool_0.Offset(offsetBy, num < arc3Tool_0.Arc3Param.Radius, closeShape) as Arc3Tool;
+            double distance = PointHelper.Distance(arc.Arc3Param.CenterPoint, sidePoint);
+            CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromDrawObject(arc);
+            return arc.Offset(offsetBy, distance < arc.Arc3Param.Radius, closeShape) as Arc3Tool;
         }
 
-        private static RectangleTool? Smethod5(RectangleTool rectangle, double offsetBy, UnitPoint unitPoint, ICanvas canvas)
+        private static RectangleTool? OffsetRectangle(RectangleTool rectangle, double offsetBy, UnitPoint sidePoint, ICanvas canvas)
         {
-            bool isInsideOffset = Smethod10(rectangle, unitPoint, canvas.CoOrdinateSys.GetHitWidth());
+            bool isInsideOffset = IsInsideOrOnRectangle(rectangle, sidePoint, canvas.CoOrdinateSys.GetHitWidth());
             return OffsetHelper.OffsetRectangle(rectangle.RectangleParam, offsetBy, isInsideOffset) is RectangleParameter offset
                 ? (RectangleTool)ShapeFactory.CreateShape(CommonEnums.EShape.Rectangle, offset)
                 : null;
         }
 
-        private static OvalTool? Smethod6(OvalTool oval, double offsetBy, UnitPoint unitPoint)
+        private static OvalTool? OffsetOval(OvalTool oval, double offsetBy, UnitPoint sidePoint)
         {
             CloseShapeTool? contour = CloseShapeTool.CreateCloseShapeFromShapes(oval.OvalParam.DrawingObjects);
             if (contour is null)
             {
                 return null;
             }
-            bool isInsideOffset = contour.IsPointInside(unitPoint);
+            bool isInsideOffset = contour.IsPointInside(sidePoint);
             return OffsetHelper.OffsetOval(oval.OvalParam, offsetBy, isInsideOffset) is OvalParameter offset
                 ? (OvalTool)ShapeFactory.CreateShape(CommonEnums.EShape.Oval, offset)
                 : null;
         }
 
-        private static IDrawObject? Smethod7(IDrawObject drawObject, double offsetBy, UnitPoint unitPoint)
+        private static IDrawObject? OffsetContour(IDrawObject drawObject, double offsetBy, UnitPoint sidePoint)
         {
             if (drawObject is CloseShapeTool closeShapeTool)
             {
-                bool isInsideOffset = closeShapeTool.IsPointOnOrInside(unitPoint);
+                bool isInsideOffset = closeShapeTool.IsPointOnOrInside(sidePoint);
                 return closeShapeTool.Offset(offsetBy, isInsideOffset, bool1: true);
             }
             List<IDrawObject> list = [drawObject];
@@ -310,56 +310,56 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return null;
             }
-            bool isInsideOffset2 = closeShape.IsPointOnOrInside(unitPoint);
-            return closeShape.Offset(offsetBy, isInsideOffset2, closeShape) is CloseShapeTool otherCloseShape
-                ? otherCloseShape.CloseShapeParam.DrawingObjects.FirstOrDefault()
+            bool isInside = closeShape.IsPointOnOrInside(sidePoint);
+            return closeShape.Offset(offsetBy, isInside, closeShape) is CloseShapeTool offsetContour
+                ? offsetContour.CloseShapeParam.DrawingObjects.FirstOrDefault()
                 : null;
         }
 
-        private static PolyLineTool? Smethod8(PolyLineTool polyLine, double offsetBy, UnitPoint unitPoint)
+        private static PolyLineTool? OffsetPolyLine(PolyLineTool polyLine, double offsetBy, UnitPoint sidePoint)
         {
-            PolyLineTool idrawObject_ = (PolyLineTool)polyLine.Clone();
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(idrawObject_);
-            bool isInsideOffset = closeShapeTool.IsPointInside(unitPoint);
+            PolyLineTool copy = (PolyLineTool)polyLine.Clone();
+            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(copy);
+            bool isInsideOffset = closeShapeTool.IsPointInside(sidePoint);
             return polyLine.Offset(offsetBy, isInsideOffset, closeShapeTool) as PolyLineTool;
         }
 
-        private static PointTool Smethod9(PointTool point, double length, UnitPoint unitPoint)
+        private static PointTool OffsetPoint(PointTool point, double length, UnitPoint sidePoint)
         {
-            PointTool pointTool = (PointTool)point.Clone();
-            double angle = LineHelper.LineAngleR(pointTool.PointParam.Point, unitPoint, 0.0);
-            pointTool.PointParam.Point = HitUtil.LineEndpointFloating(pointTool.PointParam.Point, angle, length, roundToWhole: false);
-            return pointTool;
+            PointTool moved = (PointTool)point.Clone();
+            double angle = LineHelper.LineAngleR(moved.PointParam.Point, sidePoint, 0.0);
+            moved.PointParam.Point = HitUtil.LineEndpointFloating(moved.PointParam.Point, angle, length, roundToWhole: false);
+            return moved;
         }
 
-        private static bool Smethod10(RectangleTool rectangle, UnitPoint unitPoint, double pointTolerance)
+        private static bool IsInsideOrOnRectangle(RectangleTool rectangle, UnitPoint sidePoint, double pointTolerance)
         {
             RectangleParameter rectangleParam = rectangle.RectangleParam;
-            if (ScreenUtils.GetRect(rectangleParam.Points).Contains(new PointF(unitPoint.XWhole, unitPoint.YWhole)))
+            if (ScreenUtils.GetRect(rectangleParam.Points).Contains(new PointF(sidePoint.XWhole, sidePoint.YWhole)))
             {
                 return true;
             }
-            if (CircleHelper.PointInPoint(rectangle.GetCenterPoint(), unitPoint, pointTolerance))
+            if (CircleHelper.PointInPoint(rectangle.GetCenterPoint(), sidePoint, pointTolerance))
             {
                 return true;
             }
-            int num = 0;
+            int i = 0;
             while (true)
             {
-                if (num < rectangleParam.Points.Length)
+                if (i < rectangleParam.Points.Length)
                 {
-                    if (num < rectangleParam.Points.Length - 1)
+                    if (i < rectangleParam.Points.Length - 1)
                     {
-                        if (LineHelper.IsPointInLine(rectangleParam.Points[num], rectangleParam.Points[num + 1], unitPoint, pointTolerance))
+                        if (LineHelper.IsPointInLine(rectangleParam.Points[i], rectangleParam.Points[i + 1], sidePoint, pointTolerance))
                         {
                             return true;
                         }
                     }
-                    else if (LineHelper.IsPointInLine(rectangleParam.Points[num], rectangleParam.Points[0], unitPoint, pointTolerance))
+                    else if (LineHelper.IsPointInLine(rectangleParam.Points[i], rectangleParam.Points[0], sidePoint, pointTolerance))
                     {
                         break;
                     }
-                    num++;
+                    i++;
                     continue;
                 }
                 return false;
@@ -367,7 +367,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
-        private async Task Method0(UnitPoint offsetSide)
+        private async Task OffsetSingleShape(UnitPoint offsetSide)
         {
             switch (CurrentCommandStatusExtended)
             {
@@ -408,8 +408,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                         else
                         {
-                            OffsetCadParameter.OffsetData? offsetData2 = CommandParam.Data.OffsetDrawObjs.FirstOrDefault(offsetData_0 => offsetData_0.DrawingObject == drawingObject);
-                            if (offsetData2 == null)
+                            OffsetCadParameter.OffsetData? existing = CommandParam.Data.OffsetDrawObjs.FirstOrDefault(data => data.DrawingObject == drawingObject);
+                            if (existing == null)
                             {
                                 CommandParam.Data.OffsetDrawObjs.Add(new OffsetCadParameter.OffsetData
                                 {
@@ -420,7 +420,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                             }
                             else
                             {
-                                _ = CommandParam.Data.OffsetDrawObjs.Remove(offsetData2);
+                                _ = CommandParam.Data.OffsetDrawObjs.Remove(existing);
                                 drawingObject.IsSelected = false;
                             }
                         }
@@ -457,7 +457,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private async Task Method_1(UnitPoint unitPoint)
+        private async Task OffsetShapes(UnitPoint sidePoint)
         {
             switch (CurrentCommandStatusExtended)
             {
@@ -485,9 +485,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        List<IDrawObject> list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(HitList, bool0: false);
-                        CAMShapeTool? cAMShapeTool = CommonCanvas.CreateCAMShape(list);
-                        if (cAMShapeTool == null)
+                        List<IDrawObject> contourShapes = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(HitList, bool0: false);
+                        CAMShapeTool? camShape = CommonCanvas.CreateCAMShape(contourShapes);
+                        if (camShape == null)
                         {
                             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
                                 CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(true);
@@ -495,7 +495,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
                             break;
                         }
-                        bool offsetInside = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideContour(unitPoint);
+                        bool offsetInside = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideContour(sidePoint);
                         CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                         OffsetShape offsetShape = new()
                         {
@@ -503,8 +503,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                             OffsetBy = CommandParam.OffsetBy,
                             OffsetInside = offsetInside
                         };
-                        OffsetShape offsetShape_ = offsetShape;
-                        OffsetCAD.ProcessOffsetSharpCorner(CurrentCanvas, cAMShapeTool, offsetShape_);
+                        OffsetShape settings = offsetShape;
+                        OffsetCAD.ProcessOffsetSharpCorner(CurrentCanvas, camShape, settings);
                         CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                         CurrentCanvas.DeselectShapes();
                         CurrentCanvas.SetCommand(new NoneCommand());
