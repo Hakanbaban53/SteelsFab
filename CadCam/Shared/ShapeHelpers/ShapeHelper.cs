@@ -3794,18 +3794,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     LeadPoint leadPoint = list7[i];
                     LeadPoint leadPoint2 = list7[i - 1];
-                    UnitPoint empty = UnitPoint.Empty;
-                    UnitPoint empty2 = UnitPoint.Empty;
-                    empty = leadPoint2 is LastCutCloseShapeLeadPoint
-                        ? GetLastCutLeadOutPoint(leadPoint2 as LastCutCloseShapeLeadPoint, bool0, bool1, bool2)
-                        : leadPoint2 is CutEdgeNotCutEdgeCloseShapeLeadPoint
-                            ? GetCutEdgeLeadOutPoint(leadPoint2 as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool0, bool1, bool2)
-                            : (leadPoint2 is not AutoOrderedCommonCutCloseShapeLeadPoint) ? GetLeadOutPoint(leadPoint2) : GetCommonCutLeadOutPoint(leadPoint2 as AutoOrderedCommonCutCloseShapeLeadPoint, bool0);
-                    empty2 = leadPoint is LastCutCloseShapeLeadPoint
-                        ? GetLastCutLeadInPoint(leadPoint as LastCutCloseShapeLeadPoint, bool0, bool1, bool2)
-                        : leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint
-                            ? GetCutEdgeLeadInPoint(leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool0, bool1, bool2)
-                            : (leadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint) ? GetFirstLeadInPoint(leadPoint) : GetCommonCutLeadInPoint(leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint, bool0);
+                    UnitPoint empty = GetShownLeadOutPoint(leadPoint2, bool0, bool1, bool2);
+                    UnitPoint empty2 = GetShownLeadInPoint(leadPoint, bool0, bool1, bool2);
                     if (leadPoint is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                     {
                         for (int j = 0; j < bevelCloseShapeLeadPoint.BevelLeadPoints.Count; j++)
@@ -4039,19 +4029,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static void GetLeadInOutPointPair(LeadPoint leadPoint0, out UnitPoint unitPoint0, out UnitPoint unitPoint1)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
-            UnitPoint empty = leadPoint0 is LastCutCloseShapeLeadPoint
-                ? GetLastCutLeadOutPoint(leadPoint0 as LastCutCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
-                : leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
-                    ? GetCutEdgeLeadOutPoint(leadPoint0 as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
-                    : (leadPoint0 is not AutoOrderedCommonCutCloseShapeLeadPoint) ? GetLeadOutPoint(leadPoint0) : GetCommonCutLeadOutPoint(leadPoint0 as AutoOrderedCommonCutCloseShapeLeadPoint, bool_0: true);
-
-            UnitPoint empty2 = leadPoint0 is LastCutCloseShapeLeadPoint
-                ? GetLastCutLeadInPoint(leadPoint0 as LastCutCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
-                : leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
-                    ? GetCutEdgeLeadInPoint(leadPoint0 as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
-                    : (leadPoint0 is not AutoOrderedCommonCutCloseShapeLeadPoint) ? GetFirstLeadInPoint(leadPoint0) : GetCommonCutLeadInPoint(leadPoint0 as AutoOrderedCommonCutCloseShapeLeadPoint, bool_0: true);
-            unitPoint0 = empty;
-            unitPoint1 = empty2;
+            unitPoint0 = GetShownLeadOutPoint(leadPoint0, side: true, top: true, bottom: true);
+            unitPoint1 = GetShownLeadInPoint(leadPoint0, side: true, top: true, bottom: true);
         }
 
         private static List<LeadPoint> FilterLeadPointsBySide(IReadOnlyList<LeadPoint>? list_0, bool bool_0, bool bool_1, bool bool_2)
@@ -4095,6 +4074,44 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : leadPoint_0.LeadInPoint;
         }
 
+        /// <summary>
+        /// Where the lead-in of a lead point is, looking only at the child leads of the sides asked for.
+        /// </summary>
+        private static UnitPoint GetShownLeadInPoint(LeadPoint lead, bool side, bool top, bool bottom)
+        {
+            return GetChildLeadPoints(lead) is not { } children
+                ? GetFirstLeadInPoint(lead)
+                : children.Count == 0 ? UnitPoint.Empty
+                : (children.FirstOrDefault(child => IsShown(lead, child, side, top, bottom)) ?? children[0]).LeadInPoint;
+        }
+
+        private static UnitPoint GetShownLeadOutPoint(LeadPoint lead, bool side, bool top, bool bottom)
+        {
+            return GetChildLeadPoints(lead) is not { } children
+                ? GetLeadOutPoint(lead)
+                : children.Count == 0 ? UnitPoint.Empty
+                : (children.LastOrDefault(child => IsShown(lead, child, side, top, bottom)) ?? children[^1]).LeadOutPoint;
+        }
+
+        private static IReadOnlyList<LeadPoint>? GetChildLeadPoints(LeadPoint lead)
+        {
+            return lead switch
+            {
+                LastCutCloseShapeLeadPoint lastCut => lastCut.LastCutEdgeLeadPoints,
+                CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdge => cutEdge.CutEdgeNotCutEdgeLeadPoints,
+                AutoOrderedCommonCutCloseShapeLeadPoint commonCut => commonCut.AutoOrderedCommonCutLeadPoints,
+                _ => null
+            };
+        }
+
+        private static bool IsShown(LeadPoint parent, LeadPoint child, bool side, bool top, bool bottom)
+        {
+            // A common cut has no top or bottom leads to hide.
+            return (child.Type != BevelCuttingType.Side || side)
+                && (parent is AutoOrderedCommonCutCloseShapeLeadPoint
+                    || ((child.Type != BevelCuttingType.Top || top) && (child.Type != BevelCuttingType.Bottom || bottom)));
+        }
+
         public static UnitPoint GetLeadOutPoint(LeadPoint leadPoint0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
@@ -4112,150 +4129,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     ? microJointCloseShapeLeadPoint.MicroJointLeadPoints.Last().LeadOutPoint
                     : empty
                 : leadPoint0.LeadOutPoint;
-        }
-
-        private static UnitPoint GetLastCutLeadInPoint(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint_0, bool bool_0, bool bool_1, bool bool_2)
-        {
-            UnitPoint empty = UnitPoint.Empty;
-            if (lastCutCloseShapeLeadPoint_0 == null)
-            {
-                return empty;
-            }
-            if (lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints != null && lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Count != 0)
-            {
-                List<LeadPoint> list = [];
-                foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints)
-                {
-                    if ((lastCutEdgeLeadPoint.Type != BevelCuttingType.Side || bool_0) && (lastCutEdgeLeadPoint.Type != BevelCuttingType.Top || bool_1) && (lastCutEdgeLeadPoint.Type != BevelCuttingType.Bottom || bool_2))
-                    {
-                        list.Add(lastCutEdgeLeadPoint);
-                    }
-                }
-                return list != null && list.Count != 0
-                    ? list.First().LeadInPoint
-                    : lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.First().LeadInPoint;
-            }
-            return empty;
-        }
-
-        private static UnitPoint GetLastCutLeadOutPoint(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint_0, bool bool_0, bool bool_1, bool bool_2)
-        {
-            UnitPoint empty = UnitPoint.Empty;
-            if (lastCutCloseShapeLeadPoint_0 == null)
-            {
-                return empty;
-            }
-            if (lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints != null && lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Count != 0)
-            {
-                List<LeadPoint> list = [];
-                foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints)
-                {
-                    if ((lastCutEdgeLeadPoint.Type != BevelCuttingType.Side || bool_0) && (lastCutEdgeLeadPoint.Type != BevelCuttingType.Top || bool_1) && (lastCutEdgeLeadPoint.Type != BevelCuttingType.Bottom || bool_2))
-                    {
-                        list.Add(lastCutEdgeLeadPoint);
-                    }
-                }
-                return list != null && list.Count != 0
-                    ? list.Last().LeadOutPoint
-                    : lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Last().LeadOutPoint;
-            }
-            return empty;
-        }
-
-        private static UnitPoint GetCutEdgeLeadInPoint(CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint_0, bool bool_0, bool bool_1, bool bool_2)
-        {
-            UnitPoint empty = UnitPoint.Empty;
-            if (cutEdgeNotCutEdgeCloseShapeLeadPoint_0 == null)
-            {
-                return empty;
-            }
-            if (cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints != null && cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Count != 0)
-            {
-                List<LeadPoint> list = [];
-                foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints)
-                {
-                    if ((cutEdgeNotCutEdgeLeadPoint.Type != BevelCuttingType.Side || bool_0) && (cutEdgeNotCutEdgeLeadPoint.Type != BevelCuttingType.Top || bool_1) && (cutEdgeNotCutEdgeLeadPoint.Type != BevelCuttingType.Bottom || bool_2))
-                    {
-                        list.Add(cutEdgeNotCutEdgeLeadPoint);
-                    }
-                }
-                return list != null && list.Count != 0
-                    ? list.First().LeadInPoint
-                    : cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.First().LeadInPoint;
-            }
-            return empty;
-        }
-
-        private static UnitPoint GetCutEdgeLeadOutPoint(CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint_0, bool bool_0, bool bool_1, bool bool_2)
-        {
-            UnitPoint empty = UnitPoint.Empty;
-            if (cutEdgeNotCutEdgeCloseShapeLeadPoint_0 == null)
-            {
-                return empty;
-            }
-            if (cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints != null && cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Count != 0)
-            {
-                List<LeadPoint> list = [];
-                foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints)
-                {
-                    if ((cutEdgeNotCutEdgeLeadPoint.Type != BevelCuttingType.Side || bool_0) && (cutEdgeNotCutEdgeLeadPoint.Type != BevelCuttingType.Top || bool_1) && (cutEdgeNotCutEdgeLeadPoint.Type != BevelCuttingType.Bottom || bool_2))
-                    {
-                        list.Add(cutEdgeNotCutEdgeLeadPoint);
-                    }
-                }
-                return list != null && list.Count != 0
-                    ? list.Last().LeadOutPoint
-                    : cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Last().LeadOutPoint;
-            }
-            return empty;
-        }
-
-        private static UnitPoint GetCommonCutLeadInPoint(AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_0, bool bool_0)
-        {
-            UnitPoint empty = UnitPoint.Empty;
-            if (autoOrderedCommonCutCloseShapeLeadPoint_0 == null)
-            {
-                return empty;
-            }
-            if (autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints != null && autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Count != 0)
-            {
-                List<LeadPoint> list = [];
-                foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints)
-                {
-                    if (autoOrderedCommonCutLeadPoint.Type != BevelCuttingType.Side || bool_0)
-                    {
-                        list.Add(autoOrderedCommonCutLeadPoint);
-                    }
-                }
-                return list != null && list.Count != 0
-                    ? list.First().LeadInPoint
-                    : autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.First().LeadInPoint;
-            }
-            return empty;
-        }
-
-        private static UnitPoint GetCommonCutLeadOutPoint(AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint_0, bool bool_0)
-        {
-            UnitPoint empty = UnitPoint.Empty;
-            if (autoOrderedCommonCutCloseShapeLeadPoint_0 == null)
-            {
-                return empty;
-            }
-            if (autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints != null && autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Count != 0)
-            {
-                List<LeadPoint> list = [];
-                foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints)
-                {
-                    if (autoOrderedCommonCutLeadPoint.Type != BevelCuttingType.Side || bool_0)
-                    {
-                        list.Add(autoOrderedCommonCutLeadPoint);
-                    }
-                }
-                return list != null && list.Count != 0
-                    ? list.Last().LeadOutPoint
-                    : autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Last().LeadOutPoint;
-            }
-            return empty;
         }
 
         public static void BevelOffsetCloseShape(BevelCuttingType bevelCuttingType0, ref CloseShapeTool? closeShapeTool0, OffsetShape offsetShape0, bool bool0, bool bool1)

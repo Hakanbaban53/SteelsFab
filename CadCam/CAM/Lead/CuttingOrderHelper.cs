@@ -1563,7 +1563,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (list_0.Count != 0)
             {
-                list_0 = SortByRoundedCoordinates(leadLocationStrategy_0, list_0);
+                list_0 = SortByCoordinates(leadLocationStrategy_0, list_0, 0);
                 return list_0;
             }
             return list_0;
@@ -1573,85 +1573,42 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (list_0.Count != 0)
             {
-                list_0 = SortByPreciseCoordinates(leadLocationStrategy_0, list_0);
+                list_0 = SortByCoordinates(leadLocationStrategy_0, list_0, 6);
                 return list_0;
             }
             return list_0;
         }
 
-        private static List<UnitPoint> SortByRoundedCoordinates(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
+        private static List<UnitPoint> SortByCoordinates(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0, int int_0)
         {
             return leadLocationStrategy_0 switch
             {
                 CommonEnums.LeadLocationStrategy.BottomRight => [.. from unitPoint_0 in list_0
-                                                                 orderby RoundCoordinate(unitPoint_0.YWhole), RoundCoordinate(unitPoint_0.XWhole) descending
+                                                                 orderby unitPoint_0.YWhole.Round(int_0), unitPoint_0.XWhole.Round(int_0) descending
                                                                  select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.RightBottom => [.. from unitPoint_0 in list_0
-                                                                 orderby RoundCoordinate(unitPoint_0.XWhole) descending, RoundCoordinate(unitPoint_0.YWhole)
+                                                                 orderby unitPoint_0.XWhole.Round(int_0) descending, unitPoint_0.YWhole.Round(int_0)
                                                                  select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.BottomLeft => [.. from unitPoint_0 in list_0
-                                                                orderby RoundCoordinate(unitPoint_0.YWhole), RoundCoordinate(unitPoint_0.XWhole)
+                                                                orderby unitPoint_0.YWhole.Round(int_0), unitPoint_0.XWhole.Round(int_0)
                                                                 select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.LeftBottom => [.. from unitPoint_0 in list_0
-                                                                orderby RoundCoordinate(unitPoint_0.XWhole), RoundCoordinate(unitPoint_0.YWhole)
+                                                                orderby unitPoint_0.XWhole.Round(int_0), unitPoint_0.YWhole.Round(int_0)
                                                                 select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.TopLeft => [.. from unitPoint_0 in list_0
-                                                             orderby RoundCoordinate(unitPoint_0.YWhole) descending, RoundCoordinate(unitPoint_0.XWhole)
+                                                             orderby unitPoint_0.YWhole.Round(int_0) descending, unitPoint_0.XWhole.Round(int_0)
                                                              select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.LeftTop => [.. from unitPoint_0 in list_0
-                                                             orderby RoundCoordinate(unitPoint_0.XWhole), RoundCoordinate(unitPoint_0.YWhole) descending
+                                                             orderby unitPoint_0.XWhole.Round(int_0), unitPoint_0.YWhole.Round(int_0) descending
                                                              select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.TopRight => [.. from unitPoint_0 in list_0
-                                                              orderby RoundCoordinate(unitPoint_0.YWhole) descending, RoundCoordinate(unitPoint_0.XWhole) descending
+                                                              orderby unitPoint_0.YWhole.Round(int_0) descending, unitPoint_0.XWhole.Round(int_0) descending
                                                               select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.RightTop => [.. from unitPoint_0 in list_0
-                                                              orderby RoundCoordinate(unitPoint_0.XWhole) descending, RoundCoordinate(unitPoint_0.YWhole) descending
+                                                              orderby unitPoint_0.XWhole.Round(int_0) descending, unitPoint_0.YWhole.Round(int_0) descending
                                                               select unitPoint_0],
                 _ => list_0,
             };
-        }
-
-        private static List<UnitPoint> SortByPreciseCoordinates(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
-        {
-            int int_0 = 6;
-            return leadLocationStrategy_0 switch
-            {
-                CommonEnums.LeadLocationStrategy.BottomRight => [.. from unitPoint_0 in list_0
-                                                                 orderby RoundCoordinate(unitPoint_0.YWhole, int_0), RoundCoordinate(unitPoint_0.XWhole, int_0) descending
-                                                                 select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.RightBottom => [.. from unitPoint_0 in list_0
-                                                                 orderby RoundCoordinate(unitPoint_0.XWhole, int_0) descending, RoundCoordinate(unitPoint_0.YWhole, int_0)
-                                                                 select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.BottomLeft => [.. from unitPoint_0 in list_0
-                                                                orderby RoundCoordinate(unitPoint_0.YWhole, int_0), RoundCoordinate(unitPoint_0.XWhole, int_0)
-                                                                select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.LeftBottom => [.. from unitPoint_0 in list_0
-                                                                orderby RoundCoordinate(unitPoint_0.XWhole, int_0), RoundCoordinate(unitPoint_0.YWhole, int_0)
-                                                                select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.TopLeft => [.. from unitPoint_0 in list_0
-                                                             orderby RoundCoordinate(unitPoint_0.YWhole, int_0) descending, RoundCoordinate(unitPoint_0.XWhole, int_0)
-                                                             select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.LeftTop => [.. from unitPoint_0 in list_0
-                                                             orderby RoundCoordinate(unitPoint_0.XWhole, int_0), RoundCoordinate(unitPoint_0.YWhole, int_0) descending
-                                                             select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.TopRight => [.. from unitPoint_0 in list_0
-                                                              orderby RoundCoordinate(unitPoint_0.YWhole, int_0) descending, RoundCoordinate(unitPoint_0.XWhole, int_0) descending
-                                                              select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.RightTop => [.. from unitPoint_0 in list_0
-                                                              orderby RoundCoordinate(unitPoint_0.XWhole, int_0) descending, RoundCoordinate(unitPoint_0.YWhole, int_0) descending
-                                                              select unitPoint_0],
-                _ => list_0,
-            };
-        }
-
-        private static double RoundCoordinate(double double_0)
-        {
-            return double_0.Round();
-        }
-
-        private static double RoundCoordinate(double double_0, int int_0)
-        {
-            return double_0.Round(int_0);
         }
 
         private static Tuple<double, LineTool> GetDirectionLine(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, RectangleF rectangleF_0)
