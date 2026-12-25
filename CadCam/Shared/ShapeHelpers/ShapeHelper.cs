@@ -9115,7 +9115,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         internal static List<CloseShapeTool> SortBySimilarity(List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0)
         {
-            return CompareShapeHelper.Smethod_0(list_0, closeShapeTool_0);
+            return CompareShapeHelper.FindMatchingContours(list_0, closeShapeTool_0);
         }
 
         internal static void ResetRotationAngles(List<CloseShapeTool>? list_0)
