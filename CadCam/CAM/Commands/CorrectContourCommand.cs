@@ -14,16 +14,16 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class CorrectContourCommand(IBusyIndicator ibusyIndicator1) : BaseCommand
+    internal class CorrectContourCommand(IBusyIndicator busyIndicatorService) : BaseCommand
     {
-        public delegate void DelAssignContourNodes(int int0, int int1);
+        public delegate void DelAssignContourNodes(int contourCount, int nodesCount);
 
         public DelAssignContourNodes? HandleAssignContourNodes { get; set; }
 
         private Avalonia.Controls.Window? window;
 
-        private readonly IBusyIndicator busyIndicator = ibusyIndicator1;
-        private List<List<IDrawObject>> list_0 = [];
+        private readonly IBusyIndicator busyIndicator = busyIndicatorService;
+        private List<List<IDrawObject>> foundContours = [];
 
         public NestingTaskContext? CorrectContourTaskContext { get; set; }
 
@@ -65,14 +65,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     taskContext.StartNestingTask(() =>
                     {
-                        Method_1();
+                        AnalyzeContours();
                     });
                 }
                 else
                 {
                     taskContext.StartNestingTask(() =>
                     {
-                        Method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
+                        AnalyzeContours([.. CurrentCanvas.DataModel.SelectedObjects]);
                     });
                 }
             }
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 taskContext.ReportProgress(0.0, null, null);
                 taskContext.StartNestingTask(() =>
                 {
-                    _ = Method0();
+                    _ = ReduceNodes();
                 });
                 CurrentCanvas.SetCommand(new NoneCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
@@ -118,71 +118,71 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
-                Method_1();
+                AnalyzeContours();
             }
             else
             {
-                Method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
+                AnalyzeContours([.. CurrentCanvas.DataModel.SelectedObjects]);
             }
         }
 
         public static List<IDrawObject> CorrectShapesForCam(IReadOnlyList<IDrawObject> drawObjects)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
-            return Smethod0(drawObjects);
+            return CorrectPolyLines(drawObjects);
         }
 
-        private static List<IDrawObject> Smethod0(IReadOnlyList<IDrawObject> drawObjects)
+        private static List<IDrawObject> CorrectPolyLines(IReadOnlyList<IDrawObject> drawObjects)
         {
-            List<IDrawObject> list = [];
-            foreach (IDrawObject otherDrawObject in drawObjects)
+            List<IDrawObject> result = [];
+            foreach (IDrawObject source in drawObjects)
             {
-                if (otherDrawObject.ObjectType == CommonEnums.EShape.PolyLine)
+                if (source.ObjectType == CommonEnums.EShape.PolyLine)
                 {
-                    List<IDrawObject> firstDrawObjects = [otherDrawObject];
-                    List<IDrawObject> otherDrawObjects = Smethod2(firstDrawObjects, CommonConstants.CamCorrectCountourTolerance, null, null);
-                    if (otherDrawObjects.IsNullOrEmpty())
+                    List<IDrawObject> single = [source];
+                    List<IDrawObject> simplified = SimplifyContours(single, CommonConstants.CamCorrectCountourTolerance, null, null);
+                    if (simplified.IsNullOrEmpty())
                     {
-                        list.Add(otherDrawObject);
+                        result.Add(source);
                         continue;
                     }
-                    otherDrawObjects.ForEach(drawObject =>
+                    simplified.ForEach(drawObject =>
                     {
-                        drawObject.OperationMode.Mode = otherDrawObject.OperationMode.Mode;
+                        drawObject.OperationMode.Mode = source.OperationMode.Mode;
                         drawObject.IsSelected = false;
                     });
-                    list.AddRange(otherDrawObjects);
+                    result.AddRange(simplified);
                 }
                 else
                 {
-                    list.Add(otherDrawObject);
+                    result.Add(source);
                 }
             }
-            return list;
+            return result;
         }
 
-        private bool Method0()
+        private bool ReduceNodes()
         {
-            int int_0 = NodesCount;
+            int oldNodesCount = NodesCount;
             try
             {
-                List<IDrawObject> list = (CurrentCanvas.DataModel.SelectedCount != 0) ? [.. CurrentCanvas.DataModel.SelectedObjects] : CurrentCanvas.DataModel.DrawingObjects;
-                if (list.Count == 0)
+                List<IDrawObject> targets = (CurrentCanvas.DataModel.SelectedCount != 0) ? [.. CurrentCanvas.DataModel.SelectedObjects] : CurrentCanvas.DataModel.DrawingObjects;
+                if (targets.Count == 0)
                 {
                     return false;
                 }
-                List<IDrawObject> drawObjects = [.. list.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Text || drawObject.ObjectType == CommonEnums.EShape.Insert || drawObject.ObjectType == CommonEnums.EShape.Dimension || drawObject.ObjectType == CommonEnums.EShape.MText || drawObject.ObjectType == CommonEnums.EShape.ErrorTool || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
-                drawObjects.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
-                List<IDrawObject> drawobjects = Smethod2(list, Tolerance, list_0, CorrectContourTaskContext);
-                Method_1(drawobjects);
+                List<IDrawObject> excluded = [.. targets.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Text || drawObject.ObjectType == CommonEnums.EShape.Insert || drawObject.ObjectType == CommonEnums.EShape.Dimension || drawObject.ObjectType == CommonEnums.EShape.MText || drawObject.ObjectType == CommonEnums.EShape.ErrorTool || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
+                excluded.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
+                List<IDrawObject> simplified = SimplifyContours(targets, Tolerance, foundContours, CorrectContourTaskContext);
+                AnalyzeContours(simplified);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                list.ForEach(CurrentCanvas.DataModel.DeleteObject);
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawobjects);
+                targets.ForEach(CurrentCanvas.DataModel.DeleteObject);
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, simplified);
                 CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 Shared.Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
                 {
                     _ = DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -193,192 +193,192 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.DoInvalidate();
             Shared.Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
-                _ = DialogHelper.ShowMessage(ParentWindow, string.Format(System.Globalization.CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO")), int_0, NodesCount), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                _ = DialogHelper.ShowMessage(ParentWindow, string.Format(System.Globalization.CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO")), oldNodesCount, NodesCount), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
             });
             return true;
         }
 
-        private static void Smethod1(NestingTaskContext? nestingTaskContext, ProgressReport? class2047_0)
+        private static void ThrowIfCancelled(NestingTaskContext? nestingTaskContext, ProgressReport? progress)
         {
             if (nestingTaskContext != null && nestingTaskContext.CancellationToken.IsCancellationRequested)
             {
                 nestingTaskContext.CancellationToken.ThrowIfCancellationRequested();
-                if (class2047_0 != null)
+                if (progress != null)
                 {
-                    nestingTaskContext.ReportProgress(class2047_0.Percent, class2047_0.Detail, class2047_0.Message);
+                    nestingTaskContext.ReportProgress(progress.Percent, progress.Detail, progress.Message);
                 }
             }
         }
 
-        private static List<IDrawObject> Smethod2(List<IDrawObject> firstDrawObjects, double double_1, List<List<IDrawObject>>? secondDrawObjects, NestingTaskContext? nestingTaskContext)
+        private static List<IDrawObject> SimplifyContours(List<IDrawObject> drawObjects, double tolerance, List<List<IDrawObject>>? contours, NestingTaskContext? nestingTaskContext)
         {
-            return Smethod3(firstDrawObjects, double_1, secondDrawObjects, nestingTaskContext);
+            return SimplifyContoursCore(drawObjects, tolerance, contours, nestingTaskContext);
         }
 
-        private static List<IDrawObject> Smethod3(List<IDrawObject> firstDrawObjects, double double_1, List<List<IDrawObject>>? secondDrawObjects, NestingTaskContext? nestingTaskContext)
+        private static List<IDrawObject> SimplifyContoursCore(List<IDrawObject> drawObjects, double tolerance, List<List<IDrawObject>>? contours, NestingTaskContext? nestingTaskContext)
         {
-            firstDrawObjects = firstDrawObjects.ExcludeDrawingObjects(CommonEnums.EShape.Text, CommonEnums.EShape.Insert, CommonEnums.EShape.Dimension, CommonEnums.EShape.MText, CommonEnums.EShape.ErrorTool);
-            List<IDrawObject> drawObjects = [];
-            float float_0 = (float)double_1;
-            double double_2 = 0.1 * CommonConstants.MMScan;
-            float float_1 = Convert.ToSingle(0.1 * CommonConstants.MMScan);
-            if (double_1 < (double)float_1)
+            drawObjects = drawObjects.ExcludeDrawingObjects(CommonEnums.EShape.Text, CommonEnums.EShape.Insert, CommonEnums.EShape.Dimension, CommonEnums.EShape.MText, CommonEnums.EShape.ErrorTool);
+            List<IDrawObject> simplified = [];
+            float finalTolerance = (float)tolerance;
+            double joinTolerance = 0.1 * CommonConstants.MMScan;
+            float firstPassTolerance = Convert.ToSingle(0.1 * CommonConstants.MMScan);
+            if (tolerance < (double)firstPassTolerance)
             {
-                float_1 = float_0;
+                firstPassTolerance = finalTolerance;
             }
-            if (secondDrawObjects.IsNullOrEmpty())
+            if (contours.IsNullOrEmpty())
             {
-                secondDrawObjects = Smethod11(firstDrawObjects, nestingTaskContext);
+                contours = FindContours(drawObjects, nestingTaskContext);
             }
-            secondDrawObjects.ForEach(list =>
+            contours.ForEach(contour =>
             {
-                drawObjects.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_1));
+                simplified.AddRange(DouglasPeucker.DouglasPeuckerSimplify(contour, firstPassTolerance));
             });
-            drawObjects = Smethod6(drawObjects, nestingTaskContext);
-            secondDrawObjects = Smethod4(drawObjects, double_2, nestingTaskContext);
-            drawObjects.Clear();
-            drawObjects = [];
-            secondDrawObjects.ForEach(list =>
+            simplified = RemoveOverlappingObjects(simplified, nestingTaskContext);
+            contours = ChainContours(simplified, joinTolerance, nestingTaskContext);
+            simplified.Clear();
+            simplified = [];
+            contours.ForEach(contour =>
             {
-                drawObjects.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_0));
+                simplified.AddRange(DouglasPeucker.DouglasPeuckerSimplify(contour, finalTolerance));
             });
-            return drawObjects;
+            return simplified;
         }
 
-        private static List<List<IDrawObject>> Smethod4(List<IDrawObject> drawObjects, double double_1, NestingTaskContext? nestingTaskContext)
+        private static List<List<IDrawObject>> ChainContours(List<IDrawObject> drawObjects, double tolerance, NestingTaskContext? nestingTaskContext)
         {
-            return Smethod5(drawObjects, double_1, nestingTaskContext);
+            return ChainContoursCore(drawObjects, tolerance, nestingTaskContext);
         }
 
-        private static List<List<IDrawObject>> Smethod5(List<IDrawObject> drawObjects, double double_1, NestingTaskContext? nestingTaskContext)
+        private static List<List<IDrawObject>> ChainContoursCore(List<IDrawObject> drawObjects, double tolerance, NestingTaskContext? nestingTaskContext)
         {
-            string uIMessage = CommonFunction.GetUIMessage("ContourAndNodeCount");
-            string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
-            List<List<IDrawObject>> list = [];
-            int count = drawObjects.Count;
+            string detail = CommonFunction.GetUIMessage("ContourAndNodeCount");
+            string message = CommonFunction.GetUIMessage("PLEASE_WAIT");
+            List<List<IDrawObject>> contours = [];
+            int totalCount = drawObjects.Count;
             while (drawObjects.Count > 0)
             {
-                Smethod1(nestingTaskContext, new ProgressReport((count - drawObjects.Count) * 100 / count, uIMessage2, uIMessage));
-                List<IDrawObject> otherDrawObjects = [];
-                IDrawObject drawObject = drawObjects[0];
-                UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
-                UnitPoint otherUnitPoint = drawObject.ShapeParam.Points.Last();
+                ThrowIfCancelled(nestingTaskContext, new ProgressReport((totalCount - drawObjects.Count) * 100 / totalCount, message, detail));
+                List<IDrawObject> contour = [];
+                IDrawObject first = drawObjects[0];
+                UnitPoint start = first.ShapeParam.Points.First();
+                UnitPoint end = first.ShapeParam.Points.Last();
                 drawObjects.RemoveAt(0);
-                otherDrawObjects.Add(drawObject);
-                if (otherUnitPoint.IsConnected(unitPoint))
+                contour.Add(first);
+                if (end.IsConnected(start))
                 {
-                    list.Add(otherDrawObjects);
+                    contours.Add(contour);
                     continue;
                 }
                 for (int i = 0; i < drawObjects.Count; i++)
                 {
-                    Smethod1(nestingTaskContext, null);
-                    IDrawObject otherDrawObject = drawObjects[i];
-                    UnitPoint thirdUnitPoint = otherDrawObject.ShapeParam.Points.First();
-                    UnitPoint fourthUnitPoint = otherDrawObject.ShapeParam.Points.Last();
-                    if (otherUnitPoint.IsConnected(thirdUnitPoint, double_1))
+                    ThrowIfCancelled(nestingTaskContext, null);
+                    IDrawObject next = drawObjects[i];
+                    UnitPoint nextStart = next.ShapeParam.Points.First();
+                    UnitPoint nextEnd = next.ShapeParam.Points.Last();
+                    if (end.IsConnected(nextStart, tolerance))
                     {
-                        otherUnitPoint = fourthUnitPoint;
-                        otherDrawObjects.Add(otherDrawObject);
+                        end = nextEnd;
+                        contour.Add(next);
                         drawObjects.RemoveAt(i);
                         i = -1;
                     }
-                    else if (otherUnitPoint.IsConnected(fourthUnitPoint, double_1))
+                    else if (end.IsConnected(nextEnd, tolerance))
                     {
-                        otherUnitPoint = thirdUnitPoint;
-                        otherDrawObject.ShapeParam.ChangeParameterOrder();
-                        otherDrawObjects.Add(otherDrawObject);
+                        end = nextStart;
+                        next.ShapeParam.ChangeParameterOrder();
+                        contour.Add(next);
                         drawObjects.RemoveAt(i);
                         i = -1;
                     }
-                    else if (unitPoint.IsConnected(thirdUnitPoint, double_1))
+                    else if (start.IsConnected(nextStart, tolerance))
                     {
-                        unitPoint = fourthUnitPoint;
-                        otherDrawObject.ShapeParam.ChangeParameterOrder();
-                        otherDrawObjects.Insert(0, otherDrawObject);
+                        start = nextEnd;
+                        next.ShapeParam.ChangeParameterOrder();
+                        contour.Insert(0, next);
                         drawObjects.RemoveAt(i);
                         i = -1;
                     }
-                    else if (unitPoint.IsConnected(fourthUnitPoint, double_1))
+                    else if (start.IsConnected(nextEnd, tolerance))
                     {
-                        unitPoint = thirdUnitPoint;
-                        otherDrawObjects.Insert(0, otherDrawObject);
+                        start = nextStart;
+                        contour.Insert(0, next);
                         drawObjects.RemoveAt(i);
                         i = -1;
                     }
                 }
-                if (otherDrawObjects.Count == 1)
+                if (contour.Count == 1)
                 {
-                    IDrawObject thirdDrawObject = otherDrawObjects[0];
-                    if (thirdDrawObject is { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } && line.Length - double_1 <= 0.0)
+                    IDrawObject only = contour[0];
+                    if (only is { ObjectType: CommonEnums.EShape.Line, ShapeParam: LineParameter line } && line.Length - tolerance <= 0.0)
                     {
                         continue;
                     }
                 }
-                list.Add(otherDrawObjects);
+                contours.Add(contour);
             }
-            return list;
+            return contours;
         }
 
-        private static List<IDrawObject> Smethod6(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
+        private static List<IDrawObject> RemoveOverlappingObjects(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
-            return Smethod7(drawObjects, nestingTaskContext);
+            return RemoveOverlappingObjectsCore(drawObjects, nestingTaskContext);
         }
 
-        private static List<IDrawObject> Smethod7(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
+        private static List<IDrawObject> RemoveOverlappingObjectsCore(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
-            drawObjects = Smethod9(drawObjects);
+            drawObjects = SortByLength(drawObjects);
             double tolerance = 0.1 * CommonConstants.MMScan;
-            int count = drawObjects.Count;
-            string uIMessage = CommonFunction.GetUIMessage("RemovingOverlappingObjects");
-            string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
-            List<List<UnitPoint>> list = [];
+            int totalCount = drawObjects.Count;
+            string detail = CommonFunction.GetUIMessage("RemovingOverlappingObjects");
+            string message = CommonFunction.GetUIMessage("PLEASE_WAIT");
+            List<List<UnitPoint>> polylines = [];
             foreach (IDrawObject item in drawObjects)
             {
-                list.Add([.. item.GetPolylinePoints(isAllPoints: false)]);
+                polylines.Add([.. item.GetPolylinePoints(isAllPoints: false)]);
             }
             for (int i = 0; i < drawObjects.Count; i++)
             {
-                Smethod1(nestingTaskContext, new ProgressReport((count - drawObjects.Count) * 100 / count, uIMessage2, uIMessage));
+                ThrowIfCancelled(nestingTaskContext, new ProgressReport((totalCount - drawObjects.Count) * 100 / totalCount, message, detail));
                 IDrawObject drawObject = drawObjects[i];
-                List<UnitPoint> unitPoints = list[i];
-                for (int j = 0; j < unitPoints.Count; j++)
+                List<UnitPoint> points = polylines[i];
+                for (int j = 0; j < points.Count; j++)
                 {
-                    bool flag = true;
-                    UnitPoint unitPoint_ = unitPoints[j];
+                    bool keep = true;
+                    UnitPoint point = points[j];
                     for (int k = 0; k < drawObjects.Count; k++)
                     {
                         if (i == k)
                         {
                             continue;
                         }
-                        IDrawObject shape = drawObjects[k];
-                        if (j == 0 && drawObject.ObjectType == shape.ObjectType && unitPoints.All(point => IsPointOnContourSegment(shape, point, tolerance)))
+                        IDrawObject other = drawObjects[k];
+                        if (j == 0 && drawObject.ObjectType == other.ObjectType && points.All(candidate => IsPointOnContourSegment(other, candidate, tolerance)))
                         {
-                            UnitPoint unitPoint = LineHelper.LineMidpointWhole(unitPoints[0], unitPoints[1]);
-                            if (IsPointOnContourSegment(shape, unitPoint, tolerance))
+                            UnitPoint midpoint = LineHelper.LineMidpointWhole(points[0], points[1]);
+                            if (IsPointOnContourSegment(other, midpoint, tolerance))
                             {
                                 drawObjects.RemoveAt(i);
-                                list.RemoveAt(i);
-                                flag = false;
+                                polylines.RemoveAt(i);
+                                keep = false;
                                 i--;
                                 break;
                             }
                         }
-                        if (IsPointOnContourSegment(shape, unitPoint_, tolerance))
+                        if (IsPointOnContourSegment(other, point, tolerance))
                         {
-                            UnitPoint[] polylinePoints = shape.GetPolylinePoints(isAllPoints: false);
-                            if (!polylinePoints.First().EqualsInPrecision(unitPoint_, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint_, 1.0))
+                            UnitPoint[] polylinePoints = other.GetPolylinePoints(isAllPoints: false);
+                            if (!polylinePoints.First().EqualsInPrecision(point, 1.0) && !polylinePoints.Last().EqualsInPrecision(point, 1.0))
                             {
                                 drawObjects.RemoveAt(i);
-                                list.RemoveAt(i);
-                                flag = false;
+                                polylines.RemoveAt(i);
+                                keep = false;
                                 i--;
                                 break;
                             }
                         }
                     }
-                    if (!flag)
+                    if (!keep)
                     {
                         break;
                     }
@@ -393,80 +393,80 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ShapeHelper.IsPointOnGeometry(shape, point, tolerance);
         }
 
-        private static List<IDrawObject> Smethod9(IEnumerable<IDrawObject> drawObjects)
+        private static List<IDrawObject> SortByLength(IEnumerable<IDrawObject> drawObjects)
         {
-            Dictionary<IDrawObject, double> source = drawObjects.ToDictionary(drawObject => drawObject, Smethod10);
-            return [.. from keyValuePair_0 in source
-                    orderby keyValuePair_0.Value
-                    select keyValuePair_0.Key];
+            Dictionary<IDrawObject, double> lengths = drawObjects.ToDictionary(drawObject => drawObject, GetPolylineLength);
+            return [.. from entry in lengths
+                    orderby entry.Value
+                    select entry.Key];
         }
 
-        private static double Smethod10(IDrawObject drawObject)
+        private static double GetPolylineLength(IDrawObject drawObject)
         {
-            UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: false);
-            double num = 0.0;
-            for (int i = 0; i < polylinePoints.Length - 1; i++)
+            UnitPoint[] points = drawObject.GetPolylinePoints(isAllPoints: false);
+            double length = 0.0;
+            for (int i = 0; i < points.Length - 1; i++)
             {
-                num += PointHelper.Distance(polylinePoints[i], polylinePoints[i + 1]);
+                length += PointHelper.Distance(points[i], points[i + 1]);
             }
-            return num;
+            return length;
         }
 
-        private void Method_1(List<IDrawObject>? drawobjects = null)
+        private void AnalyzeContours(List<IDrawObject>? selection = null)
         {
-            List<IDrawObject> list = drawobjects ?? [.. CurrentCanvas.DataModel.DrawingObjects];
-            if (list.Count != 0)
+            List<IDrawObject> targets = selection ?? [.. CurrentCanvas.DataModel.DrawingObjects];
+            if (targets.Count != 0)
             {
-                List<IDrawObject> drawObjects = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.MText)];
-                drawObjects.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
-                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool);
-                List<List<IDrawObject>> otherDrawObjects = Smethod11([.. list], CorrectContourTaskContext);
-                ContourCount = otherDrawObjects.Count;
-                NodesCount = Smethod12(list);
+                List<IDrawObject> annotations = [.. targets.Where(shape => shape.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.MText)];
+                annotations.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
+                _ = targets.RemoveAll(shape => shape.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool);
+                List<List<IDrawObject>> contours = FindContours([.. targets], CorrectContourTaskContext);
+                ContourCount = contours.Count;
+                NodesCount = CountNodes(targets);
                 _ = $"Contour = {ContourCount},  Nodes = {NodesCount}";
-                list_0 = otherDrawObjects;
+                foundContours = contours;
                 HandleAssignContourNodes?.Invoke(ContourCount, NodesCount);
             }
         }
 
-        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
+        private static List<List<IDrawObject>> FindContours(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
-            double double_ = 0.1 * CommonConstants.MMScan;
-            return Smethod4(drawObjects, double_, nestingTaskContext);
+            double tolerance = 0.1 * CommonConstants.MMScan;
+            return ChainContours(drawObjects, tolerance, nestingTaskContext);
         }
 
-        private static int Smethod12(List<IDrawObject> drawObjects)
+        private static int CountNodes(List<IDrawObject> drawObjects)
         {
-            int num = 0;
+            int count = 0;
             foreach (IDrawObject item in drawObjects)
             {
                 switch (item)
                 {
                     case SplineTool spline when spline.ObjectType == CommonEnums.EShape.Spline:
-                        num += spline.SplineParam.ControlPoints.Count;
+                        count += spline.SplineParam.ControlPoints.Count;
                         break;
                     case { ObjectType: CommonEnums.EShape.Line }:
                     case { ObjectType: CommonEnums.EShape.Arc }:
                     case { ObjectType: CommonEnums.EShape.Curve }:
-                        num++;
+                        count++;
                         break;
                     case { ObjectType: CommonEnums.EShape.Rectangle }:
-                        num += 4;
+                        count += 4;
                         break;
                     default:
-                        num += item.ShapeParam.Points.Length - 1;
+                        count += item.ShapeParam.Points.Length - 1;
                         break;
                     case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.EShape.PolyLine:
-                        num += polyLine.PolyLineParam.PolylinePoints.Count - 1;
+                        count += polyLine.PolyLineParam.PolylinePoints.Count - 1;
                         break;
                     case PolygonTool polygon when polygon.ObjectType == CommonEnums.EShape.Polygon:
-                        num += polygon.PolygonParam.Sides;
+                        count += polygon.PolygonParam.Sides;
                         break;
                     case { ObjectType: CommonEnums.EShape.Circle }:
                         break;
                 }
             }
-            return num;
+            return count;
         }
     }
 }
