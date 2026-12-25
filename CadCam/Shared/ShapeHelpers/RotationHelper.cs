@@ -398,7 +398,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     leadPoint2.SetLeadObject();
                     dictionary.Add(num, leadPoint2);
                 }
-                else if (LeadPoint.Smethod_4(leadPoint))
+                else if (LeadPoint.IsOuterLeadWithSideBevelTransition(leadPoint))
                 {
                     if (leadPoint is MicroJointCloseShapeLeadPoint)
                     {

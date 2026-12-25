@@ -121,9 +121,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LeadHelper.RemoveLoops(list_2, list_1);
             }
             List<IDrawObject> list = [];
-            if (leadLocationStrategy0 != CuttingOrderHelper.Smethod34())
+            if (leadLocationStrategy0 != CuttingOrderHelper.GetDefaultLeadLocation())
             {
-                list = CuttingOrderHelper.Smethod39(leadLocationStrategy0, list_1);
+                list = CuttingOrderHelper.ArrangeObjectsByLeadLocation(leadLocationStrategy0, list_1);
             }
             else
             {
@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     IDrawObject value = item.Value;
                     int num3 = (!flag2 || num2 == 0) ? item.Key : closeShapeTool2.CloseShapeParam.DrawingObjects.IndexOf(value);
                     LoopDetails? loopDetails = null;
-                    UnitPoint unitPoint = CuttingOrderHelper.Smethod37(leadLocationStrategy0, value, tryLeadAt0);
+                    UnitPoint unitPoint = CuttingOrderHelper.GetPreferredLeadPoint(leadLocationStrategy0, value, tryLeadAt0);
                     if (flag2)
                     {
                         loopDetails = LeadHelper.FindLoopBasedOnLoopObjectMeetPoint(unitPoint, list_2);
@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (!flag)
                     {
                         LoopDetails? loopDetails2 = null;
-                        UnitPoint unitPoint2 = CuttingOrderHelper.Smethod37(leadLocationStrategy0, drawObject2, tryLeadAt0);
+                        UnitPoint unitPoint2 = CuttingOrderHelper.GetPreferredLeadPoint(leadLocationStrategy0, drawObject2, tryLeadAt0);
                         if (flag2)
                         {
                             loopDetails2 = LeadHelper.FindLoopBasedOnLoopObjectMeetPoint(unitPoint2, list_2);
@@ -605,7 +605,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 unitPoint_1 = unitPoint_0;
                             }
-                            LeadPoint? leadPoint = LeadPointFactory.Smethod11(newLeadPointManuallyInput_0, num12, unitPoint_1);
+                            LeadPoint? leadPoint = LeadPointFactory.CreateOuterCloseShapeLeadAt(newLeadPointManuallyInput_0, num12, unitPoint_1);
                             if (leadPoint != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint);
@@ -673,7 +673,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (newLeadPointManuallyInput_0 != null)
                         {
-                            LeadPoint? leadPoint2 = LeadPointFactory.Smethod7(newLeadPointManuallyInput_0, num12, unitPoint_2);
+                            LeadPoint? leadPoint2 = LeadPointFactory.CreateInnerCloseShapeLeadAt(newLeadPointManuallyInput_0, num12, unitPoint_2);
                             if (leadPoint2 != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint2);
@@ -683,7 +683,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (updateLeadPointInput_0 != null)
                         {
-                            LeadPoint? leadPoint3 = LeadPointFactory.Smethod_9(updateLeadPointInput_0, num12, unitPoint_2);
+                            LeadPoint? leadPoint3 = LeadPointFactory.RecreateInnerCloseShapeLeadAt(updateLeadPointInput_0, num12, unitPoint_2);
                             if (leadPoint3 != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint3);
@@ -795,7 +795,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag16 = false;
                 if (!bool_0)
                 {
-                    flag16 = LeadPoint.Smethod_3(closeShapeTool_0);
+                    flag16 = LeadPoint.HasSideAndBevelTransition(closeShapeTool_0);
                 }
                 if (flag16)
                 {
@@ -1738,7 +1738,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 flag13 = true;
             }
             UpdateLeadPointInput updateInput = updateLeadPointInput_0 ?? throw new InvalidOperationException();
-            LeadPoint? leadPoint4 = LeadPointFactory.Smethod8(updateInput);
+            LeadPoint? leadPoint4 = LeadPointFactory.RecreateInnerCloseShapeLead(updateInput);
             if (leadPoint4 == null)
             {
                 return false;
@@ -2015,7 +2015,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 unitPoint_1 = unitPoint_0;
                             }
-                            LeadPoint? leadPoint = LeadPointFactory.Smethod11(newLeadPointManuallyInput_0, num12, unitPoint_1);
+                            LeadPoint? leadPoint = LeadPointFactory.CreateOuterCloseShapeLeadAt(newLeadPointManuallyInput_0, num12, unitPoint_1);
                             if (leadPoint != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint);
@@ -2070,7 +2070,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (newLeadPointManuallyInput_0 != null)
                         {
-                            LeadPoint? leadPoint2 = LeadPointFactory.Smethod7(newLeadPointManuallyInput_0, num12, unitPoint_2);
+                            LeadPoint? leadPoint2 = LeadPointFactory.CreateInnerCloseShapeLeadAt(newLeadPointManuallyInput_0, num12, unitPoint_2);
                             if (leadPoint2 != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint2);
@@ -2080,7 +2080,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (updateLeadPointInput_0 != null)
                         {
-                            LeadPoint? leadPoint3 = LeadPointFactory.Smethod_9(updateLeadPointInput_0, num12, unitPoint_2);
+                            LeadPoint? leadPoint3 = LeadPointFactory.RecreateInnerCloseShapeLeadAt(updateLeadPointInput_0, num12, unitPoint_2);
                             if (leadPoint3 != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_1, leadPoint3);
@@ -2192,7 +2192,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag16 = false;
                 if (!bool_0)
                 {
-                    flag16 = LeadPoint.Smethod_3(closeShapeTool_0);
+                    flag16 = LeadPoint.HasSideAndBevelTransition(closeShapeTool_0);
                 }
                 if (flag16)
                 {
@@ -3163,7 +3163,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 flag13 = true;
             }
             UpdateLeadPointInput updateInput = updateLeadPointInput_0 ?? throw new InvalidOperationException();
-            LeadPoint? leadPoint4 = LeadPointFactory.Smethod8(updateInput);
+            LeadPoint? leadPoint4 = LeadPointFactory.RecreateInnerCloseShapeLead(updateInput);
             if (leadPoint4 == null)
             {
                 return false;
@@ -3242,7 +3242,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     return false;
                 }
                 int item = tuple.Item1;
-                flag3 = (!flag) ? TryUpdateOuterLeads(updateLeadPointInput0, closeShapeTool3.CloseShapeParam.DrawingObjects, item, collection, closeShapeTool2, closeShapeTool3, ref leadPoint1, ref bool_4, ref bool0, bool1, isBisectPoint, CuttingOrderHelper.Smethod34()) : TryMoveOuterLeadPointForCuttingDirection(leadPoint1, closeShapeTool3, ref updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, bool_0: false, double2);
+                flag3 = (!flag) ? TryUpdateOuterLeads(updateLeadPointInput0, closeShapeTool3.CloseShapeParam.DrawingObjects, item, collection, closeShapeTool2, closeShapeTool3, ref leadPoint1, ref bool_4, ref bool0, bool1, isBisectPoint, CuttingOrderHelper.GetDefaultLeadLocation()) : TryMoveOuterLeadPointForCuttingDirection(leadPoint1, closeShapeTool3, ref updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, bool_0: false, double2);
             }
             else
             {
@@ -3270,7 +3270,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return TryMoveOuterLeadPointForCuttingDirection(leadPoint1, closeShapeTool3, ref updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape, bool_0: false, double2);
                 }
-                flag3 = TryUpdateOuterLeads(updateLeadPointInput0, closeShapeTool3.CloseShapeParam.DrawingObjects, 0, list_, closeShapeTool2, closeShapeTool3, ref leadPoint1, ref bool_4, ref bool0, bool1, isBisectPoint, CuttingOrderHelper.Smethod34());
+                flag3 = TryUpdateOuterLeads(updateLeadPointInput0, closeShapeTool3.CloseShapeParam.DrawingObjects, 0, list_, closeShapeTool2, closeShapeTool3, ref leadPoint1, ref bool_4, ref bool0, bool1, isBisectPoint, CuttingOrderHelper.GetDefaultLeadLocation());
             }
             if (!flag3)
             {
@@ -3582,7 +3582,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag14 = false;
                 if (!bool0)
                 {
-                    flag14 = LeadPoint.Smethod_3(closeShapeTool0);
+                    flag14 = LeadPoint.HasSideAndBevelTransition(closeShapeTool0);
                 }
                 if (flag14)
                 {
@@ -4645,7 +4645,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 flag11 = true;
             }
             UpdateLeadPointInput requiredUpdateInput = updateLeadPointInput0 ?? throw new InvalidOperationException();
-            LeadPoint? leadPoint3 = LeadPointFactory.Smethod15(requiredUpdateInput, double2, bool_0: true);
+            LeadPoint? leadPoint3 = LeadPointFactory.ReverseCloseShapeLead(requiredUpdateInput, double2, bool_0: true);
             if (leadPoint3 == null)
             {
                 return false;
@@ -4701,7 +4701,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UnitPoint unitPoint_ = ShapeHelper.GetStartPoint(idrawObject_);
             if (bool5)
             {
-                unitPoint_ = CuttingOrderHelper.Smethod37(leadLocationStrategy0, idrawObject_, tryLeadAt0);
+                unitPoint_ = CuttingOrderHelper.GetPreferredLeadPoint(leadLocationStrategy0, idrawObject_, tryLeadAt0);
             }
             return TryPlaceOuterLeads(bevelCuttingType0, list0, int0, unitPoint_, closeShapeTool0, closeShapeTool1, list1, ref leadPoint1, ref bool0, ref bool1, bool2, leadLocationStrategy0, tryLeadAt0);
         }
@@ -4897,7 +4897,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         return false;
                     }
                     int item = tuple.Item1;
-                    flag4 = TryUpdateOuterLeads(updateLeadPointInput0, closeShapeTool1.CloseShapeParam.DrawingObjects, item, list_3, closeShapeTool0, closeShapeTool1, ref leadPoint1, ref bool0, ref bool1, bool2, bool3, CuttingOrderHelper.Smethod34());
+                    flag4 = TryUpdateOuterLeads(updateLeadPointInput0, closeShapeTool1.CloseShapeParam.DrawingObjects, item, list_3, closeShapeTool0, closeShapeTool1, ref leadPoint1, ref bool0, ref bool1, bool2, bool3, CuttingOrderHelper.GetDefaultLeadLocation());
                 }
                 else
                 {
@@ -4923,7 +4923,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(list_2);
                     }
-                    flag4 = TryUpdateOuterLeads(updateLeadPointInput0, list_3, 0, list_2, closeShapeTool0, closeShapeTool1, ref leadPoint1, ref bool0, ref bool1, bool2, bool3, CuttingOrderHelper.Smethod34());
+                    flag4 = TryUpdateOuterLeads(updateLeadPointInput0, list_3, 0, list_2, closeShapeTool0, closeShapeTool1, ref leadPoint1, ref bool0, ref bool1, bool2, bool3, CuttingOrderHelper.GetDefaultLeadLocation());
                 }
                 if (flag4)
                 {
@@ -5147,7 +5147,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
             }
-            bool flag2 = TryPlaceOuterLeads(bevelCuttingType0, list_1, int0, unitPoint0, closeShapeTool, closeShapeTool2, list0, ref leadPoint1, ref bool0, ref bool_5, bool1, CuttingOrderHelper.Smethod34(), tryLeadAt0);
+            bool flag2 = TryPlaceOuterLeads(bevelCuttingType0, list_1, int0, unitPoint0, closeShapeTool, closeShapeTool2, list0, ref leadPoint1, ref bool0, ref bool_5, bool1, CuttingOrderHelper.GetDefaultLeadLocation(), tryLeadAt0);
             MOldLeadPoint = null;
             if (bool4 && flag2)
             {
@@ -5196,7 +5196,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     case CommonEnums.TryLeadAt.PointAt315Angle:
                         {
-                            UnitPoint unitPoint = CuttingOrderHelper.Smethod38(leadLocationStrategy_0, idrawObject_0);
+                            UnitPoint unitPoint = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy_0, idrawObject_0);
                             if (unitPoint != UnitPoint.Empty && !ShapeHelper.Smethod68(idrawObject_0, unitPoint) && unitPoint_0.EqualsInPrecision4(unitPoint))
                             {
                                 return false;
@@ -5256,7 +5256,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 drawObject = drawObject4;
                 if (!IsShapeEndpointAt(checkStart: true, connectionTolerance, unitPoint_0, drawObject2))
                 {
-                    unitPoint_0 = CuttingOrderHelper.Smethod37(leadLocationStrategy_0, drawObject2, tryLeadAt_0);
+                    unitPoint_0 = CuttingOrderHelper.GetPreferredLeadPoint(leadLocationStrategy_0, drawObject2, tryLeadAt_0);
                 }
                 flag2 = IsPreferredStartPoint(leadLocationStrategy_0, tryLeadAt_0, unitPoint_0, drawObject2);
             }
@@ -6535,7 +6535,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 case CommonEnums.TryLeadAt.PointAt315Angle:
                     {
-                        UnitPoint unitPoint5 = CuttingOrderHelper.Smethod38(leadLocationStrategy_0, curveTool_0);
+                        UnitPoint unitPoint5 = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy_0, curveTool_0);
                         if (unitPoint5 == UnitPoint.Empty)
                         {
                             return false;
@@ -6994,7 +6994,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint_1, drawingObjects, ref double_3, ref double_4, ref double_, ref double_7, ref double_5, ref double_6, ref double_2, ref double_8);
             }
-            UnitPoint unitPoint = CuttingOrderHelper.Smethod38(leadLocationStrategy_0, curveTool_0);
+            UnitPoint unitPoint = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy_0, curveTool_0);
             if (unitPoint == UnitPoint.Empty)
             {
                 return false;

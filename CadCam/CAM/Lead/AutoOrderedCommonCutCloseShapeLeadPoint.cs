@@ -281,7 +281,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<CloseShapeTool> list3 = [closeShapeTool];
                 List<CloseShapeTool> list_3 = list3;
                 List<IDrawObject>? list_4 = Smethod24(list_3);
-                if (LeadPointFactory.Smethod20(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, this, closeShapeTool2, list_4) is AutoOrderedCommonCutLeadPoint item)
+                if (LeadPointFactory.CreateAutoOrderedCommonCutLead(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, this, closeShapeTool2, list_4) is AutoOrderedCommonCutLeadPoint item)
                 {
                     autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Add(item);
                 }
@@ -477,7 +477,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list_3, bool0: true)
                             ?? throw new InvalidOperationException("Ordered common-cut shapes must not be empty.");
                         NewLeadPointInput newLeadPointInput_1 = new(closeShapeTool3, newLeadPointInput_0.TargetCamShape, [], newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-                        if (LeadPointFactory.Smethod21(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, closeShapeTool3) is not AutoOrderedCommonCutLeadPoint item)
+                        if (LeadPointFactory.CreateAutoOrderedCommonCutChildLead(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, closeShapeTool3) is not AutoOrderedCommonCutLeadPoint item)
                         {
                             break;
                         }
@@ -817,7 +817,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 newLeadPointInput.OriginalSideCloseShape = tuple.Item1;
                             }
                         }
-                        if (LeadPointFactory.Smethod20(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, closeShapeTool_1, list_1) is AutoOrderedCommonCutLeadPoint item)
+                        if (LeadPointFactory.CreateAutoOrderedCommonCutLead(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, closeShapeTool_1, list_1) is AutoOrderedCommonCutLeadPoint item)
                         {
                             autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Add(item);
                         }

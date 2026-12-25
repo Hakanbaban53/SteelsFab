@@ -361,7 +361,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 unitPoint_1 = unitPoint_0;
                             }
-                            LeadPoint? leadPoint = LeadPointFactory.Smethod11(newLeadPointManuallyInput_0, num11, unitPoint_1);
+                            LeadPoint? leadPoint = LeadPointFactory.CreateOuterCloseShapeLeadAt(newLeadPointManuallyInput_0, num11, unitPoint_1);
                             if (leadPoint != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_0, leadPoint);
@@ -378,7 +378,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 unitPoint_2 = unitPoint_0;
                             }
-                            LeadPoint? leadPoint2 = LeadPointFactory.Smethod12(updateLeadPointInput_0, num11, unitPoint_2, double_0);
+                            LeadPoint? leadPoint2 = LeadPointFactory.RecreateOuterCloseShapeLeadAt(updateLeadPointInput_0, num11, unitPoint_2, double_0);
                             if (leadPoint2 != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_0, leadPoint2);
@@ -460,7 +460,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (newLeadPointManuallyInput_0 != null)
                         {
-                            LeadPoint? leadPoint3 = LeadPointFactory.Smethod7(newLeadPointManuallyInput_0, num11, unitPoint_3);
+                            LeadPoint? leadPoint3 = LeadPointFactory.CreateInnerCloseShapeLeadAt(newLeadPointManuallyInput_0, num11, unitPoint_3);
                             if (leadPoint3 != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_0, leadPoint3);
@@ -470,7 +470,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (updateLeadPointInput_0 != null)
                         {
-                            LeadPoint? leadPoint4 = LeadPointFactory.Smethod_9(updateLeadPointInput_0, num11, unitPoint_3);
+                            LeadPoint? leadPoint4 = LeadPointFactory.RecreateInnerCloseShapeLeadAt(updateLeadPointInput_0, num11, unitPoint_3);
                             if (leadPoint4 != null)
                             {
                                 LeadHelper.CopyLeadValues(ref leadPoint_0, leadPoint4);
@@ -591,7 +591,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag16 = false;
                 if (!bool_0)
                 {
-                    flag16 = Smethod_3(closeShapeTool_0);
+                    flag16 = HasSideAndBevelTransition(closeShapeTool_0);
                 }
                 if (flag16)
                 {
@@ -1630,7 +1630,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            LeadPoint? leadPoint5 = LeadPointFactory.Smethod8(updateLeadPointInput_0);
+            LeadPoint? leadPoint5 = LeadPointFactory.RecreateInnerCloseShapeLead(updateLeadPointInput_0);
             if (leadPoint5 == null)
             {
                 return false;

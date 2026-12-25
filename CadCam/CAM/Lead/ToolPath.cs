@@ -223,7 +223,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (leadPoint2 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint2)
                 {
                     CloseShapeTool closeShapeTool3 = item.OriginalDrawObject as CloseShapeTool ?? throw new LeadPointFailedException();
-                    bool flag2 = LeadPoint.Smethod_3(lastCutCloseShapeLeadPoint2.OriginalSideCloseShape);
+                    bool flag2 = LeadPoint.HasSideAndBevelTransition(lastCutCloseShapeLeadPoint2.OriginalSideCloseShape);
                     switch (item.Type)
                     {
                         case BevelCuttingType.Top:

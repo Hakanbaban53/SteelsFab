@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
             }
             bool flag;
-            if (flag = Smethod_3(closeShapeTool))
+            if (flag = HasSideAndBevelTransition(closeShapeTool))
             {
                 List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
             }
             bool flag;
-            if (flag = Smethod_3(closeShapeTool))
+            if (flag = HasSideAndBevelTransition(closeShapeTool))
             {
                 List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
@@ -248,7 +248,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     CloseShapeTool closeShapeTool2 = CreateCuttingContour(item, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
                     closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
                     NewLeadPointInput newLeadPointInput_1 = new(closeShapeTool2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-                    if (LeadPointFactory.Smethod45(newLeadPointInput_1, closeShapeTool_0, bool_1) is not MicroJointLeadPoint microJointLeadPoint)
+                    if (LeadPointFactory.CreateMicroJointLead(newLeadPointInput_1, closeShapeTool_0, bool_1) is not MicroJointLeadPoint microJointLeadPoint)
                     {
                         return false;
                     }
@@ -256,7 +256,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Add(microJointLeadPoint);
                 }
             }
-            LoopHelper.Smethod43(microJointCloseShapeLeadPoint_0);
+            LoopHelper.RebuildChildLeadLoops(microJointCloseShapeLeadPoint_0);
             microJointCloseShapeLeadPoint_0.LeadInPoint = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.First().LeadInPoint;
             microJointCloseShapeLeadPoint_0.LiPointOnShape = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.First().LiPointOnShape;
             microJointCloseShapeLeadPoint_0.LeadOutPoint = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Last().LeadOutPoint;
@@ -279,7 +279,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
                 updateLeadPointInput_0.TargetShape = closeShapeTool2;
                 updateLeadPointInput_0.OldLeadPoint = item;
-                if (LeadPointFactory.Smethod46(updateLeadPointInput_0, closeShapeTool_0, bool_1) is MicroJointLeadPoint microJointLeadPoint)
+                if (LeadPointFactory.RecreateMicroJointLead(updateLeadPointInput_0, closeShapeTool_0, bool_1) is MicroJointLeadPoint microJointLeadPoint)
                 {
                     microJointLeadPoint.SetLeadObject();
                     microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Add(microJointLeadPoint);
@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 return false;
             }
-            LoopHelper.Smethod43(microJointCloseShapeLeadPoint_0);
+            LoopHelper.RebuildChildLeadLoops(microJointCloseShapeLeadPoint_0);
             microJointCloseShapeLeadPoint_0.LeadInPoint = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.First().LeadInPoint;
             microJointCloseShapeLeadPoint_0.LiPointOnShape = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.First().LiPointOnShape;
             microJointCloseShapeLeadPoint_0.LeadOutPoint = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Last().LeadOutPoint;

@@ -307,8 +307,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = !bool0;
             if (bool0)
             {
-                LeadInAngle = Smethod2(leadSettings0.InnerLeadInAngle);
-                LeadOutAngle = Smethod2(leadSettings0.InnerLeadOutAngle);
+                LeadInAngle = NormalizeAngle(leadSettings0.InnerLeadInAngle);
+                LeadOutAngle = NormalizeAngle(leadSettings0.InnerLeadOutAngle);
                 LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.InnerLeadInArcRadius) ? leadSettings0.InnerLeadInArcRadius : 0.0001;
                 LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.InnerLeadOutArcRadius) ? leadSettings0.InnerLeadOutArcRadius : 0.0001;
                 LeadInLength = leadSettings0.InnerLeadInLength;
@@ -326,8 +326,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else
             {
-                LeadInAngle = Smethod2(leadSettings0.OuterLeadInAngle);
-                LeadOutAngle = Smethod2(leadSettings0.OuterLeadOutAngle);
+                LeadInAngle = NormalizeAngle(leadSettings0.OuterLeadInAngle);
+                LeadOutAngle = NormalizeAngle(leadSettings0.OuterLeadOutAngle);
                 LeadInRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.OuterLeadInArcRadius) ? leadSettings0.OuterLeadInArcRadius : 0.0001;
                 LeadOutRadius = LeadValidationHelper.HasLeadInOutLength(leadSettings0.OuterLeadOutArcRadius) ? leadSettings0.OuterLeadOutArcRadius : 0.0001;
                 LeadInLength = leadSettings0.OuterLeadInLength;
@@ -495,7 +495,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LeadOutArcCenterPoint = GetMirroredPoint(LeadOutArcCenterPoint, axisForFlip, flipType);
             }
             (LeadOutPoint, LeadInPoint) = (LeadInPoint, LeadOutPoint);
-            Smethod1(axisForFlip, DrawObjects, flipType);
+            FlipShapes(axisForFlip, DrawObjects, flipType);
             ShapeHelper.ReverseShapes(ref _drawObjects);
             SetLeadObject();
             return true;
@@ -623,7 +623,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(leadOutConnection, LeadOutPoint));
             }
-            Method_2();
+            ApplyLeadBevels();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> GetLeadPointIDrawObjs()
@@ -772,7 +772,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> list_ = currentLeadPoint.DrawObjects.CloneWithSameId();
             if (list_ != null && currentLeadPoint.LeadCuttingDirection != null && currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection != currentLeadPoint.CuttingDirection)
             {
-                if (Smethod_3(OriginalDrawObject as CloseShapeTool))
+                if (HasSideAndBevelTransition(OriginalDrawObject as CloseShapeTool))
                 {
                     List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(currentLeadPoint.DrawObjects, currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection, bool2: true, bool3: false);
                     return list;
@@ -787,7 +787,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(unitPoint0.XWhole, double0) : new UnitPoint(double0, unitPoint0.YWhole), unitPoint0: unitPoint0, double0: 180.0);
         }
 
-        private static void Smethod1(double double_0, List<IDrawObject> list_0, CommonEnums.EFlipType eFlipType_0)
+        private static void FlipShapes(double double_0, List<IDrawObject> list_0, CommonEnums.EFlipType eFlipType_0)
         {
             foreach (IDrawObject item in list_0)
             {
@@ -832,7 +832,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static double Smethod2(double double_0)
+        internal static double NormalizeAngle(double double_0)
         {
             for (double_0 %= 180.0; double_0 < 0.0; double_0 += 360.0)
             {
@@ -840,7 +840,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return double_0;
         }
 
-        internal void Method_1()
+        internal void ApplySideTransitionBevels()
         {
             if (DrawObjects == null || DrawObjects.Count == 0)
             {
@@ -907,11 +907,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal void Method_2()
+        internal void ApplyLeadBevels()
         {
             if (CuttingDirection != LeadCuttingDirection.ManualCuttingDirection)
             {
-                Method_3();
+                ApplyReversedLeadBevels();
                 return;
             }
             List<IDrawObject> drawObjects = DrawObjects;
@@ -951,7 +951,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal void Method_3()
+        internal void ApplyReversedLeadBevels()
         {
             List<IDrawObject> drawObjects = DrawObjects;
             if (drawObjects == null || drawObjects.Count == 0)
@@ -1088,17 +1088,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static bool Smethod_3(CloseShapeTool? closeShapeTool_0)
+        internal static bool HasSideAndBevelTransition(CloseShapeTool? closeShapeTool_0)
         {
-            return closeShapeTool_0 != null && Smethod5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && HasSideAndBevelTransition(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
-        internal static bool Smethod_4(LeadPoint leadPoint_0)
+        internal static bool IsOuterLeadWithSideBevelTransition(LeadPoint leadPoint_0)
         {
-            return leadPoint_0 is OuterCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint && Smethod5(leadPoint_0.DrawObjects);
+            return leadPoint_0 is OuterCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint && HasSideAndBevelTransition(leadPoint_0.DrawObjects);
         }
 
-        internal static bool Smethod5(List<IDrawObject> list_0)
+        internal static bool HasSideAndBevelTransition(List<IDrawObject> list_0)
         {
             return list_0.Any(IsSideAndBevelTransitionApplicable);
         }
@@ -1191,7 +1191,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             };
         }
 
-        private static bool Smethod6(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+        private static bool IsPointOnShape(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
         {
             double num = 0.1;
             return idrawObject_0.ShapeParam switch
@@ -1207,7 +1207,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             try
             {
-                if (!Smethod5(list0))
+                if (!HasSideAndBevelTransition(list0))
                 {
                     return list0;
                 }
@@ -1434,7 +1434,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 if (lineTool.LineParam.Length.RoundToThreePrecision() > 0.0)
                                 {
                                     SetMicroJointOperationMode(list_2[int_6], list_2[int_5], lineTool);
-                                    Method4(list_2[int_6], list_2[int_5], lineTool);
+                                    MarkCutEdgeAround(list_2[int_6], list_2[int_5], lineTool);
                                     list_2.Insert(int_5, lineTool);
                                     int_5++;
                                     if (int_7 > 0)
@@ -1467,7 +1467,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             if (lineTool2 != null && lineTool2.LineParam.Length.RoundToThreePrecision() > 0.0)
                             {
                                 SetMicroJointOperationMode(list_2[int_5], list_2[int_7], lineTool2);
-                                Method4(list_2[int_5], list_2[int_7], lineTool2);
+                                MarkCutEdgeAround(list_2[int_5], list_2[int_7], lineTool2);
                                 list_2.Insert(int_7, lineTool2);
                                 int_5++;
                                 if (int_7 > 0)
@@ -1517,7 +1517,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Method4(IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2)
+        private static void MarkCutEdgeAround(IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2)
         {
             if (idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge && idrawObject_1.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge)
             {
@@ -1574,14 +1574,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         else
                         {
-                            unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
+                            unitPoint_ = GetSharedEndpoint(meetingPoint0, idrawObject_2, idrawObject_3);
                             if (unitPoint_.IsEmpty)
                             {
                                 return false;
                             }
                         }
                     }
-                    if (!Smethod10(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
+                    if (!IsPointNearMeetingEnds(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
                     {
                         return false;
                     }
@@ -1596,7 +1596,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     double double_4 = 0.0;
                     if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam3.StartPoint.XWhole, lineParam3.StartPoint.YWhole, lineParam3.EndPoint.XWhole, lineParam3.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4) == 0)
                     {
-                        unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
+                        unitPoint_ = GetSharedEndpoint(meetingPoint0, idrawObject_2, idrawObject_3);
                         if (unitPoint_.IsEmpty)
                         {
                             return false;
@@ -1609,16 +1609,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                         double num = PointHelper.Distance(unitPoint, lineParam3.EndPoint);
                         double num2 = PointHelper.Distance(unitPoint2, lineParam3.EndPoint);
                         unitPoint_ = unitPoint;
-                        if (Smethod6(idrawObject_2, unitPoint2) && Smethod6(idrawObject_3, unitPoint2))
+                        if (IsPointOnShape(idrawObject_2, unitPoint2) && IsPointOnShape(idrawObject_3, unitPoint2))
                         {
                             unitPoint_ = unitPoint2;
                         }
-                        else if (num > num2 && (!Smethod6(idrawObject_2, unitPoint) || !Smethod6(idrawObject_3, unitPoint)))
+                        else if (num > num2 && (!IsPointOnShape(idrawObject_2, unitPoint) || !IsPointOnShape(idrawObject_3, unitPoint)))
                         {
                             unitPoint_ = unitPoint2;
                         }
                     }
-                    if (!Smethod10(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
+                    if (!IsPointNearMeetingEnds(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
                     {
                         return false;
                     }
@@ -1633,7 +1633,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     double double_8 = 0.0;
                     if (CircleHelper.FindLineCircleIntersections(curveParam2.CenterPoint.XWhole, curveParam2.CenterPoint.YWhole, curveParam2.Radius, lineParam4.StartPoint.XWhole, lineParam4.StartPoint.YWhole, lineParam4.EndPoint.XWhole, lineParam4.EndPoint.YWhole, ref double_5, ref double_6, ref double_7, ref double_8) == 0)
                     {
-                        unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
+                        unitPoint_ = GetSharedEndpoint(meetingPoint0, idrawObject_2, idrawObject_3);
                         if (unitPoint_.IsEmpty)
                         {
                             return false;
@@ -1646,16 +1646,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                         double num3 = PointHelper.Distance(unitPoint3, lineParam4.StartPoint);
                         double num4 = PointHelper.Distance(unitPoint4, lineParam4.StartPoint);
                         unitPoint_ = unitPoint3;
-                        if (Smethod6(idrawObject_2, unitPoint4) && Smethod6(idrawObject_3, unitPoint4))
+                        if (IsPointOnShape(idrawObject_2, unitPoint4) && IsPointOnShape(idrawObject_3, unitPoint4))
                         {
                             unitPoint_ = unitPoint4;
                         }
-                        else if (num3 > num4 && (!Smethod6(idrawObject_2, unitPoint3) || !Smethod6(idrawObject_3, unitPoint3)))
+                        else if (num3 > num4 && (!IsPointOnShape(idrawObject_2, unitPoint3) || !IsPointOnShape(idrawObject_3, unitPoint3)))
                         {
                             unitPoint_ = unitPoint4;
                         }
                     }
-                    if (!Smethod10(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
+                    if (!IsPointNearMeetingEnds(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
                     {
                         return false;
                     }
@@ -1670,7 +1670,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     double double_12 = 0.0;
                     if (CircleHelper.CircleCirlceIntersection(curveParam3.CenterPoint.XWhole, curveParam3.CenterPoint.YWhole, curveParam3.Radius, curveParam4.CenterPoint.XWhole, curveParam4.CenterPoint.YWhole, curveParam4.Radius, ref double_9, ref double_10, ref double_11, ref double_12) == 0)
                     {
-                        unitPoint_ = Smethod7(meetingPoint0, idrawObject_2, idrawObject_3);
+                        unitPoint_ = GetSharedEndpoint(meetingPoint0, idrawObject_2, idrawObject_3);
                         if (unitPoint_.IsEmpty)
                         {
                             return false;
@@ -1683,16 +1683,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                         double num5 = PointHelper.Distance(unitPoint5, curveParam4.StartPoint);
                         double num6 = PointHelper.Distance(unitPoint6, curveParam4.StartPoint);
                         unitPoint_ = unitPoint5;
-                        if (Smethod6(idrawObject_2, unitPoint6) && Smethod6(idrawObject_3, unitPoint6))
+                        if (IsPointOnShape(idrawObject_2, unitPoint6) && IsPointOnShape(idrawObject_3, unitPoint6))
                         {
                             unitPoint_ = unitPoint6;
                         }
-                        else if (num5 > num6 && (!Smethod6(idrawObject_2, unitPoint5) || !Smethod6(idrawObject_3, unitPoint5)))
+                        else if (num5 > num6 && (!IsPointOnShape(idrawObject_2, unitPoint5) || !IsPointOnShape(idrawObject_3, unitPoint5)))
                         {
                             unitPoint_ = unitPoint6;
                         }
                     }
-                    if (!Smethod10(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
+                    if (!IsPointNearMeetingEnds(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0))
                     {
                         return false;
                     }
@@ -1701,7 +1701,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                Smethod8(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0);
+                MoveMeetingEndpoints(idrawObject_2, idrawObject_3, unitPoint_, meetingPoint0);
                 ArgumentNullException.ThrowIfNull(list0);
                 int num7 = list0.FindIndex(drawObject => drawObject.Id == idrawObject_2.Id);
                 if (num7 > -1)
@@ -1722,7 +1722,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static UnitPoint Smethod7(MeetingPoint meetingPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static UnitPoint GetSharedEndpoint(MeetingPoint meetingPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             switch (meetingPoint_0)
             {
@@ -1756,7 +1756,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod8(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, MeetingPoint meetingPoint_0)
+        private static void MoveMeetingEndpoints(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, MeetingPoint meetingPoint_0)
         {
             try
             {
@@ -1910,7 +1910,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     LineParameter lineParam2 = lineTool2.LineParam;
                     unitPoint_ = lineParam.EndPoint;
                     unitPoint_2 = lineParam2.StartPoint;
-                    Smethod9(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    SelectMeetingEndpoints(lineParam.StartPoint, lineParam.EndPoint, lineParam2.StartPoint, lineParam2.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 else if (drawObject is LineTool lineTool5 && drawObject2 is CurveTool curveTool3)
                 {
@@ -1918,7 +1918,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     CurveParameter curveParam = curveTool3.CurveParam;
                     unitPoint_ = lineParam3.EndPoint;
                     unitPoint_2 = curveParam.StartPoint;
-                    Smethod9(lineParam3.StartPoint, lineParam3.EndPoint, curveParam.StartPoint, curveParam.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    SelectMeetingEndpoints(lineParam3.StartPoint, lineParam3.EndPoint, curveParam.StartPoint, curveParam.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 else if (drawObject is CurveTool curveTool5 && drawObject2 is LineTool lineTool3)
                 {
@@ -1926,7 +1926,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     LineParameter lineParam4 = lineTool3.LineParam;
                     unitPoint_ = curveParam2.EndPoint;
                     unitPoint_2 = lineParam4.StartPoint;
-                    Smethod9(curveParam2.StartPoint, curveParam2.EndPoint, lineParam4.StartPoint, lineParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    SelectMeetingEndpoints(curveParam2.StartPoint, curveParam2.EndPoint, lineParam4.StartPoint, lineParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 else if (drawObject is CurveTool curveTool6 && drawObject2 is CurveTool curveTool4)
                 {
@@ -1934,7 +1934,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     CurveParameter curveParam4 = curveTool4.CurveParam;
                     unitPoint_ = curveParam3.EndPoint;
                     unitPoint_2 = curveParam4.StartPoint;
-                    Smethod9(curveParam3.StartPoint, curveParam3.EndPoint, curveParam4.StartPoint, curveParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
+                    SelectMeetingEndpoints(curveParam3.StartPoint, curveParam3.EndPoint, curveParam4.StartPoint, curveParam4.EndPoint, ref unitPoint_, ref unitPoint_2, meetingPoint0);
                 }
                 if (!unitPoint_.IsEmpty && !unitPoint_2.IsEmpty)
                 {
@@ -1961,7 +1961,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod9(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5, MeetingPoint meetingPoint_0)
+        private static void SelectMeetingEndpoints(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5, MeetingPoint meetingPoint_0)
         {
             switch (meetingPoint_0)
             {
@@ -1987,14 +1987,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool Smethod10(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, MeetingPoint meetingPoint_0)
+        private static bool IsPointNearMeetingEnds(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, MeetingPoint meetingPoint_0)
         {
-            return Smethod11(idrawObject_0, idrawObject_1, unitPoint_0, meetingPoint_0);
-        }
-
-        private static bool Smethod11(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, MeetingPoint meetingPoint_0)
-        {
-            if (Smethod6(idrawObject_0, unitPoint_0) && Smethod6(idrawObject_1, unitPoint_0))
+            if (IsPointOnShape(idrawObject_0, unitPoint_0) && IsPointOnShape(idrawObject_1, unitPoint_0))
             {
                 return true;
             }

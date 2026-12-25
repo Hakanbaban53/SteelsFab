@@ -1001,9 +1001,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> list = [];
             if (!isInnerCloseShape)
             {
-                if (newLeadPointInput_0.LeadLocationStrategy != CuttingOrderHelper.Smethod34())
+                if (newLeadPointInput_0.LeadLocationStrategy != CuttingOrderHelper.GetDefaultLeadLocation())
                 {
-                    list = CuttingOrderHelper.Smethod39(newLeadPointInput_0.LeadLocationStrategy, list_1);
+                    list = CuttingOrderHelper.ArrangeObjectsByLeadLocation(newLeadPointInput_0.LeadLocationStrategy, list_1);
                 }
                 else
                 {

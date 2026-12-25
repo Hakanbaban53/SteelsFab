@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalDrawObject = closeShapeTool;
             CamShape = targetCamShape;
             IsOuterLead = true;
-            bool flag = Smethod_3(closeShapeTool);
+            bool flag = HasSideAndBevelTransition(closeShapeTool);
             bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
             bool flag2 = false;
             if (useManualLeadInLeadOutSettings && !flag)
@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = MergeBevelToSideWhileSideIsZero(closedShapeOuterLayer);
             OriginalDrawObject = closedShapeOuterLayer;
             IsOuterLead = true;
-            bool flag = Smethod_3(closedShapeOuterLayer);
+            bool flag = HasSideAndBevelTransition(closedShapeOuterLayer);
             bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
             newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt);
             newLeadPointInput0.IsAllowedToValidate = bool_;
@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = true;
-            bool flag = Smethod_3(closeShapeTool);
+            bool flag = HasSideAndBevelTransition(closeShapeTool);
             bool useManualLeadInLeadOutSettings = updateLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
             MOldLeadPoint = updateLeadPointInput0.OldLeadPoint;
             bool flag2 = false;
@@ -146,7 +146,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             MOldLeadPoint = oldLeadPoint;
             DrawObjects = oldLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
-            bool bool_1 = Smethod_3(closeShapeTool);
+            bool bool_1 = HasSideAndBevelTransition(closeShapeTool);
             bool bool_2 = false;
             bool bool_3 = false;
             if (oldLeadPoint.IsModified)

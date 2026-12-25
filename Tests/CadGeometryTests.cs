@@ -2110,14 +2110,14 @@ namespace SteelsFab.Tests
             parent.BevelLeadPoints.Add(child);
             SelectedLeadPoint selection = new() { OriginalLeadPoint = parent, LeadPoint = parent, ChildLeadPoint = child };
 
-            LoopHelper.Smethod38(selection, contour);
-            LoopHelper.Smethod39(child, contour!, BevelCuttingType.Top);
+            LoopHelper.UpdateSelectedLeadDrawing(selection, contour);
+            LoopHelper.UpdateLeadDrawing(child, contour!, BevelCuttingType.Top);
 
             Assert.Same(previous, Assert.Single(child.DrawObjects));
             Assert.False(LoopHelper.CanModifyLoopsOfLeadPoint(selection));
 
             child.Type = BevelCuttingType.Side;
-            LoopHelper.Smethod38(selection, contour);
+            LoopHelper.UpdateSelectedLeadDrawing(selection, contour);
 
             Assert.Same(contour!.CloseShapeParam.DrawingObjects[0], Assert.Single(child.DrawObjects));
         }
@@ -2158,8 +2158,8 @@ namespace SteelsFab.Tests
             CloseShapeTool? straight = CloseShapeTool.CreateCloseShapeFromShapes([line]);
             CloseShapeTool? curved = CloseShapeTool.CreateCloseShapeFromShapes([curve]);
 
-            Assert.Equal(intersects, LoopHelper.Smethod22([straight!], curved!));
-            Assert.Equal(intersects, LoopHelper.Smethod22([curved!], straight!));
+            Assert.Equal(intersects, LoopHelper.IsInsideOrIntersecting([straight!], curved!));
+            Assert.Equal(intersects, LoopHelper.IsInsideOrIntersecting([curved!], straight!));
         }
 
         /// <summary>Checks that removing a bottom bevel loop requires its corresponding side contour.</summary>

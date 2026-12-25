@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     List<string> list_1 = [];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
                     bool flag2 = LeadHelper.HasVaryingBevelSideHeight(closedShapeOuterLayer);
-                    bool flag3 = LeadPoint.Smethod_3(closedShapeOuterLayer);
+                    bool flag3 = LeadPoint.HasSideAndBevelTransition(closedShapeOuterLayer);
                     if (flag2)
                     {
                         bool flag4 = true;

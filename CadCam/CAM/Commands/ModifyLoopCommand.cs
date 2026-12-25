@@ -214,7 +214,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (flag = LoopHelper.ModifyLoopSize(LeadPointLoop, MousePoint))
                 {
-                    if (FoundLeadPoint != null && LeadPoint.Smethod_4(FoundLeadPoint.LeadPoint))
+                    if (FoundLeadPoint != null && LeadPoint.IsOuterLeadWithSideBevelTransition(FoundLeadPoint.LeadPoint))
                     {
                         flag = LoopHelper.ModifyLoopSize(CloseShapeLoop, MousePoint);
                     }

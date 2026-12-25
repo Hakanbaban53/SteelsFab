@@ -719,7 +719,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         continue;
                     }
                     _ = leadPoint.OriginalDrawObject;
-                    if (!LeadPoint.Smethod5(leadPoint.DrawObjects))
+                    if (!LeadPoint.HasSideAndBevelTransition(leadPoint.DrawObjects))
                     {
                         IBevel? sideBevel = leadPoint.DrawObjects[0].ShapeParam.Bevel;
                         if (sideBevel is { TopHeight: > 0 } or { BottomHeight: > 0 })

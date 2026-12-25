@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
                     {
                         CloseShapeTool? closeShapeTool_ = leadPointBasedOnLeadDrawingObjects.LeadPoint.OriginalDrawObject as CloseShapeTool;
-                        if (LeadPoint.Smethod_3(closeShapeTool_))
+                        if (LeadPoint.HasSideAndBevelTransition(closeShapeTool_))
                         {
                             return;
                         }
@@ -340,7 +340,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (clickedLoop != null && clickedLoop.Count >= 3)
                 {
                     CurrentLoop = clickedLoop;
-                    if (selectedLeadPoint_0.IsOuterCloseShapeLead && LeadPoint.Smethod_3(closeShapeTool))
+                    if (selectedLeadPoint_0.IsOuterCloseShapeLead && LeadPoint.HasSideAndBevelTransition(closeShapeTool))
                     {
                         IDrawObject? idrawObject_0 = ShapeHelper.Smethod64(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         IDrawObject? idrawObject_1 = ShapeHelper.Smethod65(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
@@ -377,7 +377,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
                             BevelShapeHelper.Smethod20(closeShapeTool);
                         }
-                        LoopHelper.Smethod38(selectedLeadPoint_0, closeShapeTool);
+                        LoopHelper.UpdateSelectedLeadDrawing(selectedLeadPoint_0, closeShapeTool);
                     }
                     return result;
                 }

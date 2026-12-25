@@ -197,7 +197,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
                     {
                         CloseShapeTool? closeShapeTool_ = leadPointBasedOnLeadDrawingObjects.LeadPoint.OriginalDrawObject as CloseShapeTool;
-                        if (LeadPoint.Smethod_3(closeShapeTool_))
+                        if (LeadPoint.HasSideAndBevelTransition(closeShapeTool_))
                         {
                             return;
                         }
@@ -315,13 +315,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool result;
             if (result = LoopHelper.CreateLoopsManually(bevelCuttingType, closeShapeTool, wpfcamCanvas_0.ConfigurationSettings.LoopSetting, num, list_0))
             {
-                if (!LoopHelper.Smethod40(selectedLeadPoint_0, closeShapeTool))
+                if (!LoopHelper.AreSelectedLeadLoopsAtLeadPoint(selectedLeadPoint_0, closeShapeTool))
                 {
                     return false;
                 }
                 ShapeHelper.ConvertArcToCurve(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
-                LoopHelper.Smethod38(selectedLeadPoint_0, closeShapeTool);
-                LoopHelper.Smethod43(selectedLeadPoint_0.LeadPoint);
+                LoopHelper.UpdateSelectedLeadDrawing(selectedLeadPoint_0, closeShapeTool);
+                LoopHelper.RebuildChildLeadLoops(selectedLeadPoint_0.LeadPoint);
             }
             return result;
         }

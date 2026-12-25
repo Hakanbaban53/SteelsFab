@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 BevelType = bevelCuttingType_0
             };
             NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-            return LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0, bool_0) as LastCutEdgeLeadPoint;
+            return LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0, bool_0) as LastCutEdgeLeadPoint;
         }
 
         private List<LastCutEdgeLeadPoint>? Method9(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0, NewLeadPointInput newLeadPointInput_0, bool bool_0 = false)
@@ -202,7 +202,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     BevelType = bevelCuttingType_0
                 };
                 NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                if (LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
+                if (LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
                 {
                     list3.Add(item);
                     continue;
@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     BevelType = bevelCuttingType_0
                 };
                 NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                if (LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
+                if (LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
                 {
                     list.Add(item);
                     continue;
@@ -266,7 +266,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 BevelType = bevelCuttingType_0
             };
             NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-            return LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0) as LastCutEdgeLeadPoint;
+            return LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0) as LastCutEdgeLeadPoint;
         }
 
         private List<LastCutEdgeLeadPoint>? Method_12(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0, NewLeadPointInput newLeadPointInput_0, bool bool_0)
@@ -331,7 +331,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         BevelType = bevelCuttingType_0
                     };
                     NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                    if (LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0) is not LastCutEdgeLeadPoint item)
+                    if (LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0) is not LastCutEdgeLeadPoint item)
                     {
                         return null;
                     }
@@ -361,7 +361,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         BevelType = bevelCuttingType_0
                     };
                     NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                    if (LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0, bool_1) is not LastCutEdgeLeadPoint item)
+                    if (LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0, bool_1) is not LastCutEdgeLeadPoint item)
                     {
                         return null;
                     }
@@ -393,7 +393,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag4 && !bool_0)
             {
-                flag = Smethod_3(newLeadPointInput_0.OriginalSideCloseShape);
+                flag = HasSideAndBevelTransition(newLeadPointInput_0.OriginalSideCloseShape);
             }
             if (flag4 && !flag)
             {
@@ -513,7 +513,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 bool flag11 = false;
                                 if (closeShapeTool12.IsOuterShape)
                                 {
-                                    flag11 = Smethod_3(closeShapeTool12);
+                                    flag11 = HasSideAndBevelTransition(closeShapeTool12);
                                 }
                                 LastCutEdgeLeadPoint.Smethod25(list);
                                 for (int num9 = 0; num9 < list.Count; num9++)
@@ -596,7 +596,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             bool flag13 = false;
                             if (closeShapeTool12.IsOuterShape)
                             {
-                                flag13 = Smethod_3(closeShapeTool12);
+                                flag13 = HasSideAndBevelTransition(closeShapeTool12);
                             }
                             LastCutEdgeLeadPoint.Smethod_24(list);
                             for (int num10 = 0; num10 < list.Count; num10++)
@@ -1085,7 +1085,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     BevelType = bevelCuttingType_0
                 };
                 NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                if (LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
+                if (LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
                 {
                     list3.Add(item);
                     continue;
@@ -1128,7 +1128,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     BevelType = bevelCuttingType_0
                 };
                 NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                if (LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
+                if (LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0, bool_0) is LastCutEdgeLeadPoint item)
                 {
                     list3.Add(item);
                     continue;
@@ -1159,7 +1159,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         BevelType = bevelCuttingType_0
                     };
                     NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                    if (LeadPointFactory.Smethod35(newLeadPointInput_1, closeShapeTool_0, bool_1) is not LastCutEdgeLeadPoint item)
+                    if (LeadPointFactory.CreateLastCutEdgeLead(newLeadPointInput_1, closeShapeTool_0, bool_1) is not LastCutEdgeLeadPoint item)
                     {
                         return null;
                     }

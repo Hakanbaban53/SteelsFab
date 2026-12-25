@@ -262,7 +262,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 if (Method6(lastCutEdgeLeadPoint, ref closeShapeTool_4))
                                 {
                                     flag10 = true;
-                                    LoopHelper.Smethod39(lastCutEdgeLeadPoint, closeShapeTool_4, lastCutEdgeLeadPoint.Type);
+                                    LoopHelper.UpdateLeadDrawing(lastCutEdgeLeadPoint, closeShapeTool_4, lastCutEdgeLeadPoint.Type);
                                 }
                             }
                         }
@@ -275,7 +275,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (Method6(microJointLeadPoint, ref closeShapeTool_5))
                             {
                                 flag10 = true;
-                                LoopHelper.Smethod39(microJointLeadPoint, closeShapeTool_5, microJointLeadPoint.Type);
+                                LoopHelper.UpdateLeadDrawing(microJointLeadPoint, closeShapeTool_5, microJointLeadPoint.Type);
                             }
                         }
                     }
@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (Method6(cutEdgeNotCutEdgeLeadPoint, ref closeShapeTool_6))
                             {
                                 flag10 = true;
-                                LoopHelper.Smethod39(cutEdgeNotCutEdgeLeadPoint, closeShapeTool_6, cutEdgeNotCutEdgeLeadPoint.Type);
+                                LoopHelper.UpdateLeadDrawing(cutEdgeNotCutEdgeLeadPoint, closeShapeTool_6, cutEdgeNotCutEdgeLeadPoint.Type);
                             }
                         }
                     }
@@ -299,7 +299,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (Method6(autoOrderedCommonCutLeadPoint, ref closeShapeTool_7))
                             {
                                 flag10 = true;
-                                LoopHelper.Smethod39(autoOrderedCommonCutLeadPoint, closeShapeTool_7, autoOrderedCommonCutLeadPoint.Type);
+                                LoopHelper.UpdateLeadDrawing(autoOrderedCommonCutLeadPoint, closeShapeTool_7, autoOrderedCommonCutLeadPoint.Type);
                             }
                         }
                     }
@@ -309,7 +309,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (Method6(leadPoint4, ref closeShapeTool_8))
                         {
                             flag10 = true;
-                            LoopHelper.Smethod39(leadPoint4, closeShapeTool_8, leadPoint4.Type);
+                            LoopHelper.UpdateLeadDrawing(leadPoint4, closeShapeTool_8, leadPoint4.Type);
                         }
                     }
                 }
@@ -324,7 +324,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (Method6(lastCutEdgeLeadPoint2, ref closeShapeTool_9))
                             {
                                 flag10 = true;
-                                LoopHelper.Smethod39(lastCutEdgeLeadPoint2, closeShapeTool_9, lastCutEdgeLeadPoint2.Type);
+                                LoopHelper.UpdateLeadDrawing(lastCutEdgeLeadPoint2, closeShapeTool_9, lastCutEdgeLeadPoint2.Type);
                             }
                         }
                     }
@@ -344,7 +344,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         else if (flag13)
                         {
                             flag11 = true;
-                            LoopHelper.Smethod39(item, closeShapeTool_10 ?? throw new UnreachableException("closeShapeTool_10 has no value."), item.Type);
+                            LoopHelper.UpdateLeadDrawing(item, closeShapeTool_10 ?? throw new UnreachableException("closeShapeTool_10 has no value."), item.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(bevelCloseShapeLeadPoint);
@@ -364,7 +364,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         else if (flag14)
                         {
                             flag12 = true;
-                            LoopHelper.Smethod39(item2, closeShapeTool_11 ?? throw new UnreachableException("closeShapeTool_11 has no value."), item2.Type);
+                            LoopHelper.UpdateLeadDrawing(item2, closeShapeTool_11 ?? throw new UnreachableException("closeShapeTool_11 has no value."), item2.Type);
                         }
                     }
                     LoopHelper.DeleteLoopCollectionFromParentLeadPoint(bevelCloseShapeLeadPoint2);

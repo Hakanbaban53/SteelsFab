@@ -697,7 +697,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool flag2 = false;
                     if (leadPoint2.OriginalDrawObject is CloseShapeTool { IsOuterShape: true })
                     {
-                        flag2 = LeadPoint.Smethod5(leadPoint2.DrawObjects);
+                        flag2 = LeadPoint.HasSideAndBevelTransition(leadPoint2.DrawObjects);
                     }
                     if (!flag2)
                     {

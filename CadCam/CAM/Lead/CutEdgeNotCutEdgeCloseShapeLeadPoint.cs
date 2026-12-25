@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 BevelShapeHelper.Smethod8(closeShapeTool3, closeShapeTool2);
                 DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool3);
             }
-            if (Smethod_3(closeShapeTool2))
+            if (HasSideAndBevelTransition(closeShapeTool2))
             {
                 List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool2.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     BevelType = bevelCuttingType_0
                 };
                 NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                if (LeadPointFactory.Smethod38(newLeadPointInput_1, bool_0, bool_1) is CutEdgeNotCutEdgeLeadPoint item)
+                if (LeadPointFactory.CreateCutEdgeNotCutEdgeLead(newLeadPointInput_1, bool_0, bool_1) is CutEdgeNotCutEdgeLeadPoint item)
                 {
                     list3.Add(item);
                     continue;

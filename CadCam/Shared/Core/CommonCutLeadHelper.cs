@@ -507,7 +507,7 @@ internal class CommonCutLeadHelper
                     {
                         CloseShapeTool targetShape = closedShapeInnerObjects[num2];
                         newLeadPointInput_0.TargetShape = targetShape;
-                        LeadPoint? leadPoint = LeadPointFactory.Smethod_6(newLeadPointInput_0);
+                        LeadPoint? leadPoint = LeadPointFactory.CreateInnerCloseShapeLead(newLeadPointInput_0);
                         if (leadPoint != null)
                         {
                             list.Add(leadPoint);
@@ -530,7 +530,7 @@ internal class CommonCutLeadHelper
                     foreach (CloseShapeTool item2 in item.List_1)
                     {
                         NewLeadPointInput newLeadPointInput_1 = new(item2, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-                        LeadPoint? leadPoint2 = LeadPointFactory.Smethod_0(newLeadPointInput_1);
+                        LeadPoint? leadPoint2 = LeadPointFactory.CreateMarkingShapeLead(newLeadPointInput_1);
                         if (leadPoint2 != null)
                         {
                             list.Add(leadPoint2);
@@ -545,7 +545,7 @@ internal class CommonCutLeadHelper
                     {
                         CloseShapeTool targetShape2 = innerCloseShapesInCuttingOrder[num3];
                         newLeadPointInput_0.TargetShape = targetShape2;
-                        LeadPoint? leadPoint3 = LeadPointFactory.Smethod_6(newLeadPointInput_0);
+                        LeadPoint? leadPoint3 = LeadPointFactory.CreateInnerCloseShapeLead(newLeadPointInput_0);
                         if (leadPoint3 != null)
                         {
                             list.Add(leadPoint3);
@@ -557,7 +557,7 @@ internal class CommonCutLeadHelper
                     foreach (CloseShapeTool item3 in item.List_2)
                     {
                         NewLeadPointInput newLeadPointInput_2 = new(item3, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-                        LeadPoint? leadPoint4 = LeadPointFactory.Smethod_3(newLeadPointInput_2);
+                        LeadPoint? leadPoint4 = LeadPointFactory.CreateOpenShapeLead(newLeadPointInput_2);
                         if (leadPoint4 != null)
                         {
                             list.Add(leadPoint4);
@@ -565,7 +565,7 @@ internal class CommonCutLeadHelper
                     }
                 }
                 newLeadPointInput_0.TargetShape = item.CloseShapeTool_0;
-                LeadPoint? leadPoint5 = LeadPointFactory.Smethod20(bool_0: false, newLeadPointInput_0, null, list5[num++]);
+                LeadPoint? leadPoint5 = LeadPointFactory.CreateAutoOrderedCommonCutLead(bool_0: false, newLeadPointInput_0, null, list5[num++]);
                 if (leadPoint5 != null)
                 {
                     list.Add(leadPoint5);

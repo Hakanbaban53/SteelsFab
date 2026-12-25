@@ -498,7 +498,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         continue;
                     }
-                    if (LeadPoint.Smethod_4(leadPoint) && leadPoint is OuterCloseShapeLeadPoint)
+                    if (LeadPoint.IsOuterLeadWithSideBevelTransition(leadPoint) && leadPoint is OuterCloseShapeLeadPoint)
                     {
                         LeadPoint? leadPoint5 = OuterCloseShapeLeadPoint.MirrorOuterCloseShapeLeadPoint(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configurationSettings, list0);
                         if (leadPoint5 != null)
@@ -778,7 +778,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return result;
             }
             NewLeadPointInput newLeadPointInput_ = new(remnantTool0, null, null, LeadPointValidityInput.DisableValidationConditions(), null, wpfcamCanvas0.ConfigurationSettings);
-            LeadPoint? leadPoint2 = LeadPointFactory.Smethod40(newLeadPointInput_);
+            LeadPoint? leadPoint2 = LeadPointFactory.CreateRemnantLead(newLeadPointInput_);
             if (leadPoint2 == null)
             {
                 return result;

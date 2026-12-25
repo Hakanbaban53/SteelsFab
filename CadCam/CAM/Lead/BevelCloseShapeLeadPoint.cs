@@ -248,7 +248,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         LeadLocationStrategy = newLeadPointInput_0.LeadLocationStrategy
                     };
                     NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                    if (LeadPointFactory.Smethod30(newLeadPointInput_1, closeShapeTool) is not BevelLeadPoint bevelLeadPoint)
+                    if (LeadPointFactory.CreateBevelLead(newLeadPointInput_1, closeShapeTool) is not BevelLeadPoint bevelLeadPoint)
                     {
                         break;
                     }
@@ -279,7 +279,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 BevelType = updateLeadPointInput_0.BevelType
             };
             UpdateLeadPointInput updateLeadPointInput_1 = updateLeadPointInput;
-            if (LeadPointFactory.Smethod31(updateLeadPointInput_1, closeShapeTool, bool_0) is not BevelLeadPoint bevelLeadPoint)
+            if (LeadPointFactory.RecreateBevelLead(updateLeadPointInput_1, closeShapeTool, bool_0) is not BevelLeadPoint bevelLeadPoint)
             {
                 return false;
             }
@@ -612,7 +612,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             NewLeadPointInput newLeadPointInput2 = newLeadPointInput;
             newLeadPointInput2.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
             bool flag = false;
-            if (!bool0 && Smethod_3(closeShapeTool0))
+            if (!bool0 && HasSideAndBevelTransition(closeShapeTool0))
             {
                 flag = true;
             }
@@ -651,7 +651,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             NewLeadPointInput newLeadPointInput2 = newLeadPointInput;
             newLeadPointInput2.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
             bool flag = false;
-            if (!bool0 && Smethod_3(closeShapeTool0))
+            if (!bool0 && HasSideAndBevelTransition(closeShapeTool0))
             {
                 flag = true;
             }

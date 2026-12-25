@@ -241,12 +241,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 else if (selectedLeadPoint_0.OriginalLeadPoint is OpenShapeLeadPoint)
                 {
                     index = selectedLeadPoint_0.LeadPointIndex;
-                    leadPoint = LeadPointFactory.Smethod5(updateLeadPointInput2, bool_3);
+                    leadPoint = LeadPointFactory.ReverseOpenShapeLead(updateLeadPointInput2, bool_3);
                 }
                 else if (selectedLeadPoint_0.OriginalLeadPoint is MarkingShapeLeadPoint)
                 {
                     index = selectedLeadPoint_0.LeadPointIndex;
-                    leadPoint = LeadPointFactory.Smethod2(updateLeadPointInput2, bool_3);
+                    leadPoint = LeadPointFactory.ReverseMarkingShapeLead(updateLeadPointInput2, bool_3);
                 }
                 else if (selectedLeadPoint_0.OriginalLeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
@@ -350,13 +350,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 IDrawObject targetShape3 = (!bool_3) ? leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint_0.RequireOriginalDrawObject();
                 updateLeadPointInput_0.TargetShape = targetShape3;
-                result = LeadPointFactory.Smethod5(updateLeadPointInput_0, bool_3);
+                result = LeadPointFactory.ReverseOpenShapeLead(updateLeadPointInput_0, bool_3);
             }
             else if (leadPoint_0 is MarkingShapeLeadPoint)
             {
                 IDrawObject targetShape4 = (!bool_3) ? leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint_0.RequireOriginalDrawObject();
                 updateLeadPointInput_0.TargetShape = targetShape4;
-                result = LeadPointFactory.Smethod2(updateLeadPointInput_0, bool_3);
+                result = LeadPointFactory.ReverseMarkingShapeLead(updateLeadPointInput_0, bool_3);
             }
             else if (leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
@@ -412,7 +412,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ? null
                 : selectedLeadPoint_0.LeadPoint is not CloseShapeLeadPoint
                 ? null
-                : LeadPointFactory.Smethod15(updateLeadPointInput_0, double_0, bool_3);
+                : LeadPointFactory.ReverseCloseShapeLead(updateLeadPointInput_0, double_0, bool_3);
         }
 
         private static MicroJointCloseShapeLeadPoint? Method5(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
@@ -436,7 +436,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ?? throw new LeadPointFailedException();
             closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
             updateLeadPointInput_0.TargetShape = closeShapeTool2;
-            if (LeadPointFactory.Smethod46(updateLeadPointInput_0, closeShapeTool) is MicroJointLeadPoint item)
+            if (LeadPointFactory.RecreateMicroJointLead(updateLeadPointInput_0, closeShapeTool) is MicroJointLeadPoint item)
             {
                 microJointCloseShapeLeadPoint.MicroJointLeadPoints.RemoveAt(childLeadPointIndex);
                 microJointCloseShapeLeadPoint.MicroJointLeadPoints.Insert(childLeadPointIndex, item);
@@ -483,7 +483,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 OriginalSideCloseShape = cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape
             };
             NewLeadPointInput newLeadPointInput_ = newLeadPointInput;
-            if (LeadPointFactory.Smethod39(newLeadPointInput_, childLeadPoint, flag, flag2) is CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint)
+            if (LeadPointFactory.CreateCutEdgeNotCutEdgeLeadFrom(newLeadPointInput_, childLeadPoint, flag, flag2) is CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint)
             {
                 cutEdgeNotCutEdgeLeadPoint.SetLeadObject();
                 cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.RemoveAt(childLeadPointIndex);
@@ -528,7 +528,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 LeadObjectCuttingDirection = autoOrderedCommonCutLeadPoint.LeadCuttingDirection,
                 OriginalSideCloseShape = autoOrderedCommonCutLeadPoint.OriginalSideCloseShape
             };
-            if (LeadPointFactory.Smethod22(newLeadPointInput, autoOrderedCommonCutLeadPoint, autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut, autoOrderedCommonCutCloseShapeLeadPoint, autoOrderedCommonCutLeadPoint.RequireOriginalDrawObject(), list_) is AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint2)
+            if (LeadPointFactory.CreateAutoOrderedCommonCutLeadFrom(newLeadPointInput, autoOrderedCommonCutLeadPoint, autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut, autoOrderedCommonCutCloseShapeLeadPoint, autoOrderedCommonCutLeadPoint.RequireOriginalDrawObject(), list_) is AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint2)
             {
                 autoOrderedCommonCutLeadPoint2.SetLeadObject();
                 autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.RemoveAt(childLeadPointIndex);
@@ -586,7 +586,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 flag = false;
             }
-            if (LeadPointFactory.Smethod32(updateLeadPointInput_0, bevelLeadPoint.RequireOriginalDrawObject(), flag, bool_1: false) is BevelLeadPoint bevelLeadPoint2)
+            if (LeadPointFactory.ReverseBevelLead(updateLeadPointInput_0, bevelLeadPoint.RequireOriginalDrawObject(), flag, bool_1: false) is BevelLeadPoint bevelLeadPoint2)
             {
                 bevelLeadPoint2.SetLeadObject();
                 bevelCloseShapeLeadPoint.BevelLeadPoints.RemoveAt(childLeadPointIndex);
@@ -646,14 +646,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (flag3 && originalSideCloseShape.IsOuterShape)
             {
-                flag = LeadPoint.Smethod_3(originalSideCloseShape);
+                flag = LeadPoint.HasSideAndBevelTransition(originalSideCloseShape);
             }
             if (flag3 && !flag)
             {
                 flag2 = true;
             }
 
-            if (LeadPointFactory.Smethod36(newLeadPointInput, closeShapeTool, lastCutEdgeLeadPoint, flag2) is LastCutEdgeLeadPoint lastCutEdgeLeadPoint3)
+            if (LeadPointFactory.CreateLastCutEdgeLeadFrom(newLeadPointInput, closeShapeTool, lastCutEdgeLeadPoint, flag2) is LastCutEdgeLeadPoint lastCutEdgeLeadPoint3)
             {
                 lastCutEdgeLeadPoint3.SetLeadObject();
                 lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.RemoveAt(childLeadPointIndex);
@@ -819,7 +819,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             return selectedLeadPoint_0 == null
                 ? null
-                : selectedLeadPoint_0.LeadPoint is not RemnantLeadPoint ? null : LeadPointFactory.Smethod41(updateLeadPointInput_0);
+                : selectedLeadPoint_0.LeadPoint is not RemnantLeadPoint ? null : LeadPointFactory.RecreateRemnantLead(updateLeadPointInput_0);
         }
     }
 }

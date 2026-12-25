@@ -357,7 +357,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (closeShapeTool_.IsOuterShape)
                 {
-                    flag5 = LeadPoint.Smethod_3(closeShapeTool_);
+                    flag5 = LeadPoint.HasSideAndBevelTransition(closeShapeTool_);
                 }
                 if (!flag5 && BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool_))
                 {

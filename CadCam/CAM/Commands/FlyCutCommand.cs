@@ -344,7 +344,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static bool Method10(CloseShapeTool closeShapeTool_0)
         {
-            return LeadPoint.Smethod_3(closeShapeTool_0);
+            return LeadPoint.HasSideAndBevelTransition(closeShapeTool_0);
         }
 
         public void PerformManualCutOnEachElligibleShapes(IReadOnlyList<CloseShapeTool> list0, Dictionary<CloseShapeTool, List<IDrawObject>> dictionary0)

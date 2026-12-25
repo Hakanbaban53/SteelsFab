@@ -155,7 +155,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag2 = false;
                 if (isOuterShape)
                 {
-                    flag2 = LeadPoint.Smethod_3(closeShapeTool);
+                    flag2 = LeadPoint.HasSideAndBevelTransition(closeShapeTool);
                 }
                 if (flag2)
                 {
@@ -189,7 +189,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag3 = false;
                 if (closeShapeTool2.IsOuterShape)
                 {
-                    flag3 = LeadPoint.Smethod_3(closeShapeTool2);
+                    flag3 = LeadPoint.HasSideAndBevelTransition(closeShapeTool2);
                 }
                 if (flag3)
                 {
@@ -240,7 +240,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag4 = false;
                 if (selectedLeadPoint_0.OriginalLeadPoint is OuterCloseShapeLeadPoint)
                 {
-                    flag4 = LeadPoint.Smethod_3(closeShapeTool_);
+                    flag4 = LeadPoint.HasSideAndBevelTransition(closeShapeTool_);
                 }
                 if (flag4)
                 {

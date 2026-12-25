@@ -47,8 +47,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration = configuration1;
             BevelType = BevelCuttingType.Side;
             ArgumentNullException.ThrowIfNull(configuration1);
-            CanGenerateLeadOppositeToCuttingStrategy = CuttingOrderHelper.Smethod33(configuration1.IsLaserMachine, configuration1.GenerateLeadOppositeToCuttingStrategy);
-            LeadLocationStrategy = CuttingOrderHelper.Smethod34();
+            CanGenerateLeadOppositeToCuttingStrategy = configuration1.IsLaserMachine && configuration1.GenerateLeadOppositeToCuttingStrategy;
+            LeadLocationStrategy = CuttingOrderHelper.GetDefaultLeadLocation();
         }
 
         public LeadSettings GetLeadSettings()

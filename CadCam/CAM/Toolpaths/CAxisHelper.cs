@@ -857,7 +857,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             if (list2 != null)
             {
                 leadPoint_0.DrawObjects = list2;
-                leadPoint_0.Method_1();
+                leadPoint_0.ApplySideTransitionBevels();
             }
         }
 

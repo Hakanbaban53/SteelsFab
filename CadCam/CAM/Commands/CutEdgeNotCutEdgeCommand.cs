@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            if (!LeadPoint.Smethod_3(closedShapeOuterLayer))
+            if (!LeadPoint.HasSideAndBevelTransition(closedShapeOuterLayer))
             {
                 flag = Method2(camshapeTool_0, closedShapeOuterLayer);
             }
@@ -140,7 +140,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (closeShapeTool != null)
                     {
                         bool flag4;
-                        if (LeadPoint.Smethod_3(closeShapeTool))
+                        if (LeadPoint.HasSideAndBevelTransition(closeShapeTool))
                         {
                             flag3 = true;
                         }
@@ -479,7 +479,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool Method5(CloseShapeTool closeShapeTool_0)
         {
-            if (!LeadPoint.Smethod_3(closeShapeTool_0))
+            if (!LeadPoint.HasSideAndBevelTransition(closeShapeTool_0))
             {
                 return false;
             }

@@ -139,12 +139,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     LeadPoint? leadPoint2 = null;
                     if (num2 == 0)
                     {
-                        leadPoint2 = LeadPointFactory.Smethod27(newLeadPointInput, unitPoint_1);
-                        leadPoint2 ??= LeadPointFactory.Smethod25(newLeadPointInput);
+                        leadPoint2 = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLeadAt(newLeadPointInput, unitPoint_1);
+                        leadPoint2 ??= LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
                     }
                     else
                     {
-                        leadPoint2 = LeadPointFactory.Smethod25(newLeadPointInput);
+                        leadPoint2 = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
                     }
                     if (leadPoint2 == null)
                     {

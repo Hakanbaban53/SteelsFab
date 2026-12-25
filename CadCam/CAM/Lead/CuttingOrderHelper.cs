@@ -20,15 +20,15 @@ namespace SteelsFab.CadCam.CAM.Lead
                 item.Children.Clear();
             }
             ArgumentNullException.ThrowIfNull(configuration0);
-            return Smethod16(configuration0.InnerCuttingStrategy, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, ienumerable0);
+            return SortContoursByStrategy(configuration0.InnerCuttingStrategy, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, ienumerable0);
         }
 
         public static List<CloseShapeTool> OrderShapesAccordingToNearestNeighborAlgorithm(CommonEnums.AxisDirection axisDirection0, CommonEnums.AxisDirection axisDirection1, IReadOnlyList<CloseShapeTool> list0)
         {
-            return Smethod26(axisDirection0, axisDirection1, list0);
+            return SortContoursByShortestPath(axisDirection0, axisDirection1, list0);
         }
 
-        internal static List<CAMShapeTool>? Smethod1(List<CAMShapeTool> list_0)
+        internal static List<CAMShapeTool>? BuildPartNesting(List<CAMShapeTool> list_0)
         {
             if (list_0.Count != 0)
             {
@@ -132,16 +132,16 @@ namespace SteelsFab.CadCam.CAM.Lead
             ArgumentNullException.ThrowIfNull(configuration0);
             List<CAMShapeTool> list = configuration0.CuttingStrategy switch
             {
-                CommonEnums.CuttingStrategy.Strategy1 => Smethod6(ienumerable0, configuration0),
-                CommonEnums.CuttingStrategy.Strategy2 => Smethod8(ienumerable0, configuration0),
-                CommonEnums.CuttingStrategy.Strategy3 => Smethod10(ienumerable0, configuration0),
-                CommonEnums.CuttingStrategy.Strategy4 => Smethod12(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy1 => SortByColumns(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy2 => SortByColumnsZigZag(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy3 => SortByRows(ienumerable0, configuration0),
+                CommonEnums.CuttingStrategy.Strategy4 => SortByRowsZigZag(ienumerable0, configuration0),
                 CommonEnums.CuttingStrategy.Strategy5 => [.. ienumerable0],
                 _ => [.. ienumerable0],
             };
             foreach (CAMShapeTool item in list.Where(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count > 0))
             {
-                List<CloseShapeTool> list2 = Smethod16(configuration0.InnerCuttingStrategy, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.ClosedShapeInnerObjects);
+                List<CloseShapeTool> list2 = SortContoursByStrategy(configuration0.InnerCuttingStrategy, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.ClosedShapeInnerObjects);
                 item.CAMShapeParam.ClosedShapeInnerObjects.Clear();
                 item.CAMShapeParam.ClosedShapeInnerObjects.AddRange(list2);
                 foreach (CloseShapeTool item2 in list2.Where(closeShapeTool_0 => closeShapeTool_0.Children.Count > 0))
@@ -150,17 +150,17 @@ namespace SteelsFab.CadCam.CAM.Lead
                     item2.Children.Clear();
                     item2.Children.AddRange(collection);
                 }
-                List<CloseShapeTool> collection2 = Smethod16(CommonEnums.CuttingStrategy.Strategy5, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.MarkingShapes);
+                List<CloseShapeTool> collection2 = SortContoursByStrategy(CommonEnums.CuttingStrategy.Strategy5, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.MarkingShapes);
                 item.CAMShapeParam.MarkingShapes.Clear();
                 item.CAMShapeParam.MarkingShapes.AddRange(collection2);
-                List<CloseShapeTool> collection3 = Smethod16(CommonEnums.CuttingStrategy.Strategy5, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.OpenShapes);
+                List<CloseShapeTool> collection3 = SortContoursByStrategy(CommonEnums.CuttingStrategy.Strategy5, configuration0.InnerXAxisDirection, configuration0.InnerYAxisDirection, item.CAMShapeParam.OpenShapes);
                 item.CAMShapeParam.OpenShapes.Clear();
                 item.CAMShapeParam.OpenShapes.AddRange(collection3);
             }
             return list;
         }
 
-        internal static List<CAMShapeTool> Smethod2(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
+        internal static List<CAMShapeTool> OrderCamShapesByStrategy(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
         {
             if (list_0.Count >= 2)
             {
@@ -168,16 +168,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = Smethod7(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumns(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
-                        result = Smethod9(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumnsZigZag(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
-                        result = Smethod11(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRows(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy4:
-                        result = Smethod13(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRowsZigZag(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy5:
                     default:
@@ -188,7 +188,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list_0;
         }
 
-        internal static List<CAMShapeTool> Smethod_3(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
+        internal static List<CAMShapeTool> OrderInnerCamShapesByStrategy(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CAMShapeTool> list_0)
         {
             if (list_0.Count >= 2)
             {
@@ -196,19 +196,19 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = Smethod7(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumns(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
-                        result = Smethod9(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByColumnsZigZag(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
-                        result = Smethod11(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRows(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy4:
-                        result = Smethod13(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByRowsZigZag(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy5:
-                        result = Smethod15(axisDirection_0, axisDirection_1, list_0);
+                        result = SortByNearestNeighbour(axisDirection_0, axisDirection_1, list_0);
                         break;
                     default:
                         break;
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list_0;
         }
 
-        internal static List<CloseShapeTool> Smethod_4(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CloseShapeTool> list_0)
+        internal static List<CloseShapeTool> OrderCloseShapesByStrategy(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, List<CloseShapeTool> list_0)
         {
             if (list_0.Count >= 2)
             {
@@ -226,19 +226,19 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (cuttingStrategy_0)
                 {
                     case CommonEnums.CuttingStrategy.Strategy1:
-                        result = Smethod18(axisDirection_0, axisDirection_1, list_0);
+                        result = SortContoursByColumns(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy2:
                         result = SetCloseShapesAsStrategy2(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy3:
-                        result = Smethod22(axisDirection_0, axisDirection_1, list_0);
+                        result = SortContoursByRows(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy4:
                         result = SetCloseShapesAsStrategy4(axisDirection_0, axisDirection_1, list_0);
                         break;
                     case CommonEnums.CuttingStrategy.Strategy5:
-                        result = Smethod26(axisDirection_0, axisDirection_1, list_0);
+                        result = SortContoursByShortestPath(axisDirection_0, axisDirection_1, list_0);
                         break;
                     default:
                         break;
@@ -248,7 +248,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list_0;
         }
 
-        private static List<CAMShapeTool> Smethod6(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
+        private static List<CAMShapeTool> SortByColumns(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
         {
             if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
             {
@@ -274,7 +274,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     select camshapeTool_0];
         }
 
-        private static List<CAMShapeTool> Smethod7(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> SortByColumns(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
             {
@@ -300,7 +300,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     select camshapeTool_0];
         }
 
-        private static List<CAMShapeTool> Smethod8(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
+        private static List<CAMShapeTool> SortByColumnsZigZag(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
         {
             List<CAMShapeTool> list2;
             if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
@@ -546,7 +546,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CAMShapeTool> Smethod9(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> SortByColumnsZigZag(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             List<CAMShapeTool> list2;
             if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
@@ -792,7 +792,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CAMShapeTool> Smethod10(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
+        private static List<CAMShapeTool> SortByRows(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
         {
             if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
             {
@@ -817,7 +817,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     select camshapeTool_0];
         }
 
-        private static List<CAMShapeTool> Smethod11(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> SortByRows(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
             {
@@ -842,7 +842,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     select camshapeTool_0];
         }
 
-        private static List<CAMShapeTool> Smethod12(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
+        private static List<CAMShapeTool> SortByRowsZigZag(IEnumerable<CAMShapeTool> ienumerable_0, Configuration configuration_0)
         {
             List<CAMShapeTool> list2;
             if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
@@ -1088,7 +1088,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CAMShapeTool> Smethod13(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> SortByRowsZigZag(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             List<CAMShapeTool> list2;
             if (axisDirection_0 == CommonEnums.AxisDirection.Positive)
@@ -1334,7 +1334,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CAMShapeTool> Smethod15(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static List<CAMShapeTool> SortByNearestNeighbour(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             List<CAMShapeTool> source = [.. ienumerable_0];
             if (axisDirection_0 != CommonEnums.AxisDirection.Positive)
@@ -1393,20 +1393,20 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list;
         }
 
-        private static List<CloseShapeTool> Smethod16(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
+        private static List<CloseShapeTool> SortContoursByStrategy(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
         {
             return cuttingStrategy_0 switch
             {
-                CommonEnums.CuttingStrategy.Strategy1 => Smethod18(axisDirection_0, axisDirection_1, ienumerable_0),
+                CommonEnums.CuttingStrategy.Strategy1 => SortContoursByColumns(axisDirection_0, axisDirection_1, ienumerable_0),
                 CommonEnums.CuttingStrategy.Strategy2 => SetCloseShapesAsStrategy2(axisDirection_0, axisDirection_1, ienumerable_0),
-                CommonEnums.CuttingStrategy.Strategy3 => Smethod22(axisDirection_0, axisDirection_1, ienumerable_0),
+                CommonEnums.CuttingStrategy.Strategy3 => SortContoursByRows(axisDirection_0, axisDirection_1, ienumerable_0),
                 CommonEnums.CuttingStrategy.Strategy4 => SetCloseShapesAsStrategy4(axisDirection_0, axisDirection_1, ienumerable_0),
-                CommonEnums.CuttingStrategy.Strategy5 => Smethod26(axisDirection_0, axisDirection_1, ienumerable_0),
-                _ => Smethod18(axisDirection_0, axisDirection_1, ienumerable_0),
+                CommonEnums.CuttingStrategy.Strategy5 => SortContoursByShortestPath(axisDirection_0, axisDirection_1, ienumerable_0),
+                _ => SortContoursByColumns(axisDirection_0, axisDirection_1, ienumerable_0),
             };
         }
 
-        private static List<CloseShapeTool> Smethod18(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
+        private static List<CloseShapeTool> SortContoursByColumns(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
         {
             if (!ienumerable_0.Any())
             {
@@ -1683,7 +1683,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CloseShapeTool> Smethod22(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
+        private static List<CloseShapeTool> SortContoursByRows(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
         {
             if (!ienumerable_0.Any())
             {
@@ -1959,12 +1959,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CloseShapeTool> Smethod26(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
+        private static List<CloseShapeTool> SortContoursByShortestPath(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
         {
-            return Smethod29(axisDirection_0, axisDirection_1, ienumerable_0);
+            return SortContoursByNearestNeighbour(axisDirection_0, axisDirection_1, ienumerable_0);
         }
 
-        private static List<CloseShapeTool> Smethod29(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
+        private static List<CloseShapeTool> SortContoursByNearestNeighbour(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
         {
             if (!ienumerable_0.Any())
             {
@@ -2001,7 +2001,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             source.RemoveAt(0);
             while (source.Count > 0)
             {
-                UnitPoint unitPoint = Smethod32(closeShapeTool2, dictionary);
+                UnitPoint unitPoint = GetCachedCenter(closeShapeTool2, dictionary);
                 for (; num2 < source.Count; num2++)
                 {
                     CloseShapeTool closeShapeTool3 = source[num2];
@@ -2058,7 +2058,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list;
         }
 
-        private static UnitPoint Smethod32(CloseShapeTool closeShapeTool_0, Dictionary<string, UnitPoint> dictionary_0)
+        private static UnitPoint GetCachedCenter(CloseShapeTool closeShapeTool_0, Dictionary<string, UnitPoint> dictionary_0)
         {
             if (dictionary_0.TryGetValue(closeShapeTool_0.Id, out UnitPoint value))
             {
@@ -2177,33 +2177,28 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public static List<IDrawObject> GetRightBottomObjects(List<IDrawObject> list0, bool bool0 = false)
         {
-            return Smethod39(CommonEnums.LeadLocationStrategy.BottomRight, list0, bool0);
+            return ArrangeObjectsByLeadLocation(CommonEnums.LeadLocationStrategy.BottomRight, list0, bool0);
         }
 
-        internal static bool Smethod33(bool bool_0, bool bool_1)
-        {
-            return bool_0 && bool_1;
-        }
-
-        internal static CommonEnums.LeadLocationStrategy Smethod34()
+        internal static CommonEnums.LeadLocationStrategy GetDefaultLeadLocation()
         {
             return CommonEnums.LeadLocationStrategy.BottomRight;
         }
 
-        internal static CommonEnums.LeadLocationStrategy Smethod35(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
+        internal static CommonEnums.LeadLocationStrategy GetLeadLocationStrategy(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
         {
             return bool_0 && !unitPoint_0.IsEmpty && !(unitPoint_0 == UnitPoint.Empty)
-                ? Smethod40(cuttingStrategy_0, axisDirection_0, axisDirection_1, unitPoint_0, unitPoint_1)
-                : Smethod34();
+                ? GetLeadLocationForTravel(cuttingStrategy_0, axisDirection_0, axisDirection_1, unitPoint_0, unitPoint_1)
+                : GetDefaultLeadLocation();
         }
 
-        internal static UnitPoint Smethod36(CloseShapeTool closeShapeTool_0)
+        internal static UnitPoint GetTopLeftCorner(CloseShapeTool closeShapeTool_0)
         {
             RectangleF boundingRect = closeShapeTool_0.GetBoundingRect();
             return new UnitPoint(boundingRect.Left, boundingRect.Top);
         }
 
-        internal static UnitPoint Smethod37(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject? idrawObject_0, CommonEnums.TryLeadAt tryLeadAt_0, bool bool_0 = false)
+        internal static UnitPoint GetPreferredLeadPoint(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject? idrawObject_0, CommonEnums.TryLeadAt tryLeadAt_0, bool bool_0 = false)
         {
             List<UnitPoint> list = [];
             switch (idrawObject_0)
@@ -2227,7 +2222,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             case CommonEnums.TryLeadAt.PointAt315Angle:
                                 {
-                                    UnitPoint unitPoint = Smethod38(leadLocationStrategy_0, idrawObject_0);
+                                    UnitPoint unitPoint = GetCornerPointByStrategy(leadLocationStrategy_0, idrawObject_0);
                                     if (unitPoint != UnitPoint.Empty)
                                     {
                                         return unitPoint;
@@ -2253,18 +2248,18 @@ namespace SteelsFab.CadCam.CAM.Lead
                 default:
                     break;
             }
-            list = Smethod41(leadLocationStrategy_0, list);
+            list = SortPointsByLocation(leadLocationStrategy_0, list);
             return list.FirstOrDefault();
         }
 
-        internal static UnitPoint Smethod38(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject? idrawObject_0)
+        internal static UnitPoint GetCornerPointByStrategy(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, IDrawObject? idrawObject_0)
         {
             if (idrawObject_0 == null)
             {
                 return UnitPoint.Empty;
             }
             RectangleF boundingRect = idrawObject_0.GetBoundingRect();
-            Tuple<double, LineTool> tuple = Smethod49(leadLocationStrategy_0, boundingRect);
+            Tuple<double, LineTool> tuple = GetDirectionLine(leadLocationStrategy_0, boundingRect);
             double item = tuple.Item1;
             LineTool item2 = tuple.Item2;
             if (idrawObject_0.ObjectType == CommonEnums.EShape.Line)
@@ -2327,7 +2322,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return UnitPoint.Empty;
         }
 
-        internal static List<IDrawObject> Smethod39(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<IDrawObject> list_0, bool bool_0 = false)
+        internal static List<IDrawObject> ArrangeObjectsByLeadLocation(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<IDrawObject> list_0, bool bool_0 = false)
         {
             if (!list_0.IsNullOrEmpty() && list_0.Count != 1)
             {
@@ -2353,7 +2348,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (list != null && list.Count != 0)
                 {
                     list = [.. list.Distinct()];
-                    list = Smethod42(leadLocationStrategy_0, list);
+                    list = SortPointsByLocationPrecisely(leadLocationStrategy_0, list);
                     List<IDrawObject> list3 = [];
                     for (int num2 = 0; num2 < list.Count; num2++)
                     {
@@ -2375,7 +2370,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             continue;
                         }
                         RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(list4.Select(tuple_0 => tuple_0.Item1).ToList());
-                        Tuple<double, LineTool> tuple2 = Smethod49(leadLocationStrategy_0, boundingRectangleCached);
+                        Tuple<double, LineTool> tuple2 = GetDirectionLine(leadLocationStrategy_0, boundingRectangleCached);
                         LineTool item = tuple2.Item2;
                         List<Tuple<IDrawObject, List<UnitPoint>>> list5 = [];
                         for (int num3 = 0; num3 < list4.Count; num3++)
@@ -2445,7 +2440,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list_0;
         }
 
-        private static CommonEnums.LeadLocationStrategy Smethod40(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static CommonEnums.LeadLocationStrategy GetLeadLocationForTravel(CommonEnums.CuttingStrategy cuttingStrategy_0, CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             if (axisDirection_0 == CommonEnums.AxisDirection.Positive && axisDirection_1 == CommonEnums.AxisDirection.Positive)
             {
@@ -2558,112 +2553,102 @@ namespace SteelsFab.CadCam.CAM.Lead
             return CommonEnums.LeadLocationStrategy.BottomRight;
         }
 
-        private static List<UnitPoint> Smethod41(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
+        private static List<UnitPoint> SortPointsByLocation(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
         {
             if (list_0.Count != 0)
             {
-                list_0 = Smethod43(leadLocationStrategy_0, list_0);
+                list_0 = SortByRoundedCoordinates(leadLocationStrategy_0, list_0);
                 return list_0;
             }
             return list_0;
         }
 
-        private static List<UnitPoint> Smethod42(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
+        private static List<UnitPoint> SortPointsByLocationPrecisely(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
         {
             if (list_0.Count != 0)
             {
-                list_0 = Smethod45(leadLocationStrategy_0, list_0);
+                list_0 = SortByPreciseCoordinates(leadLocationStrategy_0, list_0);
                 return list_0;
             }
             return list_0;
         }
 
-        private static List<UnitPoint> Smethod43(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
-        {
-            return Smethod44(leadLocationStrategy_0, list_0);
-        }
-
-        private static List<UnitPoint> Smethod44(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
+        private static List<UnitPoint> SortByRoundedCoordinates(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
         {
             return leadLocationStrategy_0 switch
             {
                 CommonEnums.LeadLocationStrategy.BottomRight => [.. from unitPoint_0 in list_0
-                                                                 orderby Smethod47(unitPoint_0.YWhole), Smethod47(unitPoint_0.XWhole) descending
+                                                                 orderby RoundCoordinate(unitPoint_0.YWhole), RoundCoordinate(unitPoint_0.XWhole) descending
                                                                  select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.RightBottom => [.. from unitPoint_0 in list_0
-                                                                 orderby Smethod47(unitPoint_0.XWhole) descending, Smethod47(unitPoint_0.YWhole)
+                                                                 orderby RoundCoordinate(unitPoint_0.XWhole) descending, RoundCoordinate(unitPoint_0.YWhole)
                                                                  select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.BottomLeft => [.. from unitPoint_0 in list_0
-                                                                orderby Smethod47(unitPoint_0.YWhole), Smethod47(unitPoint_0.XWhole)
+                                                                orderby RoundCoordinate(unitPoint_0.YWhole), RoundCoordinate(unitPoint_0.XWhole)
                                                                 select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.LeftBottom => [.. from unitPoint_0 in list_0
-                                                                orderby Smethod47(unitPoint_0.XWhole), Smethod47(unitPoint_0.YWhole)
+                                                                orderby RoundCoordinate(unitPoint_0.XWhole), RoundCoordinate(unitPoint_0.YWhole)
                                                                 select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.TopLeft => [.. from unitPoint_0 in list_0
-                                                             orderby Smethod47(unitPoint_0.YWhole) descending, Smethod47(unitPoint_0.XWhole)
+                                                             orderby RoundCoordinate(unitPoint_0.YWhole) descending, RoundCoordinate(unitPoint_0.XWhole)
                                                              select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.LeftTop => [.. from unitPoint_0 in list_0
-                                                             orderby Smethod47(unitPoint_0.XWhole), Smethod47(unitPoint_0.YWhole) descending
+                                                             orderby RoundCoordinate(unitPoint_0.XWhole), RoundCoordinate(unitPoint_0.YWhole) descending
                                                              select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.TopRight => [.. from unitPoint_0 in list_0
-                                                              orderby Smethod47(unitPoint_0.YWhole) descending, Smethod47(unitPoint_0.XWhole) descending
+                                                              orderby RoundCoordinate(unitPoint_0.YWhole) descending, RoundCoordinate(unitPoint_0.XWhole) descending
                                                               select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.RightTop => [.. from unitPoint_0 in list_0
-                                                              orderby Smethod47(unitPoint_0.XWhole) descending, Smethod47(unitPoint_0.YWhole) descending
+                                                              orderby RoundCoordinate(unitPoint_0.XWhole) descending, RoundCoordinate(unitPoint_0.YWhole) descending
                                                               select unitPoint_0],
                 _ => list_0,
             };
         }
 
-        private static List<UnitPoint> Smethod45(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
-        {
-            return Smethod46(leadLocationStrategy_0, list_0);
-        }
-
-        private static List<UnitPoint> Smethod46(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
+        private static List<UnitPoint> SortByPreciseCoordinates(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, List<UnitPoint> list_0)
         {
             int int_0 = 6;
             return leadLocationStrategy_0 switch
             {
                 CommonEnums.LeadLocationStrategy.BottomRight => [.. from unitPoint_0 in list_0
-                                                                 orderby Smethod48(unitPoint_0.YWhole, int_0), Smethod48(unitPoint_0.XWhole, int_0) descending
+                                                                 orderby RoundCoordinate(unitPoint_0.YWhole, int_0), RoundCoordinate(unitPoint_0.XWhole, int_0) descending
                                                                  select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.RightBottom => [.. from unitPoint_0 in list_0
-                                                                 orderby Smethod48(unitPoint_0.XWhole, int_0) descending, Smethod48(unitPoint_0.YWhole, int_0)
+                                                                 orderby RoundCoordinate(unitPoint_0.XWhole, int_0) descending, RoundCoordinate(unitPoint_0.YWhole, int_0)
                                                                  select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.BottomLeft => [.. from unitPoint_0 in list_0
-                                                                orderby Smethod48(unitPoint_0.YWhole, int_0), Smethod48(unitPoint_0.XWhole, int_0)
+                                                                orderby RoundCoordinate(unitPoint_0.YWhole, int_0), RoundCoordinate(unitPoint_0.XWhole, int_0)
                                                                 select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.LeftBottom => [.. from unitPoint_0 in list_0
-                                                                orderby Smethod48(unitPoint_0.XWhole, int_0), Smethod48(unitPoint_0.YWhole, int_0)
+                                                                orderby RoundCoordinate(unitPoint_0.XWhole, int_0), RoundCoordinate(unitPoint_0.YWhole, int_0)
                                                                 select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.TopLeft => [.. from unitPoint_0 in list_0
-                                                             orderby Smethod48(unitPoint_0.YWhole, int_0) descending, Smethod48(unitPoint_0.XWhole, int_0)
+                                                             orderby RoundCoordinate(unitPoint_0.YWhole, int_0) descending, RoundCoordinate(unitPoint_0.XWhole, int_0)
                                                              select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.LeftTop => [.. from unitPoint_0 in list_0
-                                                             orderby Smethod48(unitPoint_0.XWhole, int_0), Smethod48(unitPoint_0.YWhole, int_0) descending
+                                                             orderby RoundCoordinate(unitPoint_0.XWhole, int_0), RoundCoordinate(unitPoint_0.YWhole, int_0) descending
                                                              select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.TopRight => [.. from unitPoint_0 in list_0
-                                                              orderby Smethod48(unitPoint_0.YWhole, int_0) descending, Smethod48(unitPoint_0.XWhole, int_0) descending
+                                                              orderby RoundCoordinate(unitPoint_0.YWhole, int_0) descending, RoundCoordinate(unitPoint_0.XWhole, int_0) descending
                                                               select unitPoint_0],
                 CommonEnums.LeadLocationStrategy.RightTop => [.. from unitPoint_0 in list_0
-                                                              orderby Smethod48(unitPoint_0.XWhole, int_0) descending, Smethod48(unitPoint_0.YWhole, int_0) descending
+                                                              orderby RoundCoordinate(unitPoint_0.XWhole, int_0) descending, RoundCoordinate(unitPoint_0.YWhole, int_0) descending
                                                               select unitPoint_0],
                 _ => list_0,
             };
         }
 
-        private static double Smethod47(double double_0)
+        private static double RoundCoordinate(double double_0)
         {
             return double_0.Round();
         }
 
-        private static double Smethod48(double double_0, int int_0)
+        private static double RoundCoordinate(double double_0, int int_0)
         {
             return double_0.Round(int_0);
         }
 
-        private static Tuple<double, LineTool> Smethod49(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, RectangleF rectangleF_0)
+        private static Tuple<double, LineTool> GetDirectionLine(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, RectangleF rectangleF_0)
         {
             double double_ = Math.Sqrt((rectangleF_0.Width * rectangleF_0.Width) + (rectangleF_0.Height * rectangleF_0.Height));
             UnitPoint unitPoint = UnitPoint.Empty;
