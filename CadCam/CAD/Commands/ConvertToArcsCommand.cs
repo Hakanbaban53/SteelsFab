@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private readonly double double_1;
 
-        private int int_0;
+        private int contourCount;
 
-        private int int_1;
+        private int nodeCount;
 
         private int int_2;
 
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             double_0 = double2;
             double_1 = 0.1 * CommonConstants.MMScan;
             busyIndicator = ibusyIndicator1;
-            Method4();
+            ResetTaskContext();
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
@@ -93,18 +93,18 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void OnNestingTaskContextNestingCancelled()
         {
-            Method17();
-            Method18();
+            ClearResults();
+            HideBusy();
             CurrentCanvas.EnableMouseMove();
-            Method20(CommonFunction.GetUIMessage("OperationCancelled"));
+            ShowMessageLater(CommonFunction.GetUIMessage("OperationCancelled"));
         }
 
         private void OnNestingTaskContextNestingErrorOccured(Exception? exception)
         {
-            Method17();
-            Method18();
+            ClearResults();
+            HideBusy();
             CurrentCanvas.EnableMouseMove();
-            Method20(CommonFunction.GetUIMessage("OperationCancelled"));
+            ShowMessageLater(CommonFunction.GetUIMessage("OperationCancelled"));
             if (exception != null)
             {
                 ExceptionHelper.LogError(exception);
@@ -129,11 +129,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             switch (CurrentCommandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.Step2:
-                    Method18();
+                    HideBusy();
                     CurrentCanvas.EnableMouseMove();
                     CommonCanvas.Dispatcher.Post(() =>
                     {
-                        _ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(System.Globalization.CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO")), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxIcon.Information);
+                        _ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(System.Globalization.CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO")), nodeCount, int_2), Environment.NewLine + Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxIcon.Information);
                     });
                     break;
                 case CommandEnums.CommandStatusExtended.None or CommandEnums.CommandStatusExtended.Select or
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         }
 
         [MemberNotNull(nameof(nestingTaskContext))]
-        private void Method4()
+        private void ResetTaskContext()
         {
             NestingTaskContext.Dispose(nestingTaskContext);
             nestingTaskContext = new NestingTaskContext();
@@ -166,7 +166,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private async Task StartConversion()
         {
-            List<IDrawObject> list = Method15(CurrentCanvas.DataModel.SelectedObjects);
+            List<IDrawObject> list = SplitConvertible(CurrentCanvas.DataModel.SelectedObjects);
             if (list.IsNullOrEmpty())
             {
                 await CurrentCanvas.ShowCommandMessage(string_3, string_0, MessageBoxIcon.Information).ConfigureAwait(true);
@@ -174,35 +174,35 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else
             {
-                Method6(list);
+                StartConversion(list);
             }
         }
 
-        private void Method6(List<IDrawObject> drawObjects)
+        private void StartConversion(List<IDrawObject> drawObjects)
         {
             busyIndicator.IsBusy = true;
             nestingTaskContext.ReportProgress(0.0, string_1, string_0);
             nestingTaskContext.StartNestingTaskAsync(async () =>
             {
-                Method22(drawObjects);
-                int_1 = Method8(drawObjects);
-                int_0 = Method9(drawObjects);
+                CountShapesByType(drawObjects);
+                nodeCount = CountNodes(drawObjects);
+                contourCount = ConvertSelection(drawObjects);
                 await ConfirmConversion().ConfigureAwait(true);
             });
         }
 
         private async Task ConfirmConversion()
         {
-            Method18();
+            HideBusy();
             CurrentCanvas.EnableMouseMove();
-            ConvertToArcsInputParam input = new() { NodesCount = int_1, ContoursCount = int_0, Tolerance = double_0 };
-            Method23(input);
+            ConvertToArcsInputParam input = new() { NodesCount = nodeCount, ContoursCount = contourCount, Tolerance = double_0 };
+            FillShapeCounts(input);
             IsCancellationRequested(nestingTaskContext);
             bool apply = await CommonCanvas.Dispatcher.InvokeAsync(async () =>
             {
                 if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.ConvertToArcs, input, useApplyButton: true).ConfigureAwait(true))
                 {
-                    Method17();
+                    ClearResults();
                     CurrentCanvas.SetCommand(new NoneCommand());
                     return false;
                 }
@@ -219,12 +219,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (apply)
             {
                 nestingTaskContext.ReportProgress(0.0, string_1, string_0);
-                Method19();
+                ShowBusy();
                 ConvertToArcs();
             }
         }
 
-        private int Method8(List<IDrawObject> drawObjects)
+        private int CountNodes(List<IDrawObject> drawObjects)
         {
             int num = 0;
             foreach (IDrawObject item in drawObjects)
@@ -272,11 +272,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             return num;
         }
 
-        private int Method9(List<IDrawObject> drawObjects)
+        private int ConvertSelection(List<IDrawObject> drawObjects)
         {
-            List<IDrawObject> list = Method13(drawObjects);
+            List<IDrawObject> list = ExplodeToSegments(drawObjects);
             drawObjects.Clear();
-            Dictionary<CommonEnums.EOperationMode, List<IDrawObject>> source = Method_12(list);
+            Dictionary<CommonEnums.EOperationMode, List<IDrawObject>> source = GroupByOperationMode(list);
             list.Clear();
             List<List<IDrawObject>>? otherDrawObjects = [];
             List<List<IDrawObject>>? thirdDrawObjects = [];
@@ -342,7 +342,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             list_0 = [];
-            int_7 = Method11();
+            int_7 = CountConvertedContours();
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DateTime now = DateTime.Now;
             _ = Task.Factory.StartNew(() =>
@@ -350,7 +350,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 bool_3 = true;
                 while (bool_3)
                 {
-                    if (Method21(now, int_5))
+                    if (HasElapsed(now, int_5))
                     {
                         nestingTaskContext.ReportProgressUsingDispatcher(int_6 * 100 / int_7, string_2, string_0);
                         now = DateTime.Now;
@@ -403,7 +403,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         break;
                 }
             }
-            int_2 = Method8(list_0);
+            int_2 = CountNodes(list_0);
             list_0 = null;
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
@@ -430,7 +430,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             UnitPoint item = UnitPoint.Empty;
             List<UnitPoint> list = [];
             List<IDrawObject> otherDrawObjects = [];
-            drawObjects = Method14(drawObjects);
+            drawObjects = SortConnected(drawObjects);
             int num;
             for (num = 0; num < drawObjects.Count; num++)
             {
@@ -442,7 +442,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         list.Add(item);
                     }
-                    List<IDrawObject> thirdDrawObjects = Method10(list);
+                    List<IDrawObject> thirdDrawObjects = ReducePoints(list);
                     if (!thirdDrawObjects.IsNullOrEmpty())
                     {
                         otherDrawObjects.AddRange(thirdDrawObjects);
@@ -476,7 +476,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     list.Add(item);
                 }
-                List<IDrawObject> fourthDrawObjects = Method10(list);
+                List<IDrawObject> fourthDrawObjects = ReducePoints(list);
                 if (!fourthDrawObjects.IsNullOrEmpty())
                 {
                     otherDrawObjects.AddRange(fourthDrawObjects);
@@ -500,7 +500,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private List<IDrawObject> Method10(List<UnitPoint> unitPoints)
+        private List<IDrawObject> ReducePoints(List<UnitPoint> unitPoints)
         {
             List<IDrawObject> list = [];
             if (unitPoints.IsNullOrEmpty())
@@ -527,7 +527,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private int Method11()
+        private int CountConvertedContours()
         {
             int num = 0;
             foreach (KeyValuePair<CommonEnums.EOperationMode, List<List<IDrawObject>>> item in dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value."))
@@ -537,7 +537,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return num;
         }
 
-        private static Dictionary<CommonEnums.EOperationMode, List<IDrawObject>> Method_12(List<IDrawObject> drawObjects)
+        private static Dictionary<CommonEnums.EOperationMode, List<IDrawObject>> GroupByOperationMode(List<IDrawObject> drawObjects)
         {
             IDrawObject[]? otherDrawObjects = new IDrawObject[drawObjects.Count];
             IDrawObject[]? thirdDrawObjects = new IDrawObject[drawObjects.Count];
@@ -576,7 +576,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return dictionary;
         }
 
-        private static List<IDrawObject> Method13(List<IDrawObject> drawingObjects)
+        private static List<IDrawObject> ExplodeToSegments(List<IDrawObject> drawingObjects)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject otherDrawObject in drawingObjects)
@@ -598,7 +598,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     case CommonEnums.EShape.JoinTool:
                         {
-                            List<IDrawObject> drawObjects = Method13(((JointToolParameter)otherDrawObject.ShapeParam).DrawingObjects);
+                            List<IDrawObject> drawObjects = ExplodeToSegments(((JointToolParameter)otherDrawObject.ShapeParam).DrawingObjects);
                             if (!drawObjects.IsNullOrEmpty())
                             {
                                 list.AddRange(drawObjects);
@@ -657,7 +657,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private List<IDrawObject> Method14(List<IDrawObject> drawObjects)
+        private List<IDrawObject> SortConnected(List<IDrawObject> drawObjects)
         {
             if (drawObjects.Count <= 1)
             {
@@ -700,13 +700,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private List<IDrawObject> Method15(IEnumerable<IDrawObject> selectedObjects)
+        private List<IDrawObject> SplitConvertible(IEnumerable<IDrawObject> selectedObjects)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> drawObjects = [];
             foreach (IDrawObject item in selectedObjects)
             {
-                if (!Method16(item))
+                if (!IsConvertible(item))
                 {
                     drawObjects.Add(item);
                 }
@@ -722,7 +722,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static bool Method16(IDrawObject drawObject)
+        private static bool IsConvertible(IDrawObject drawObject)
         {
             return drawObject.ObjectType switch
             {
@@ -762,13 +762,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             };
         }
 
-        private void Method17()
+        private void ClearResults()
         {
             list_0 = null;
             dictionary_0 = null;
         }
 
-        private void Method18()
+        private void HideBusy()
         {
             CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
@@ -776,7 +776,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private void Method19()
+        private void ShowBusy()
         {
             CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
@@ -784,7 +784,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private static void Method20(string string_4)
+        private static void ShowMessageLater(string string_4)
         {
             CommonCanvas.Dispatcher.Post(() =>
             {
@@ -792,12 +792,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private static bool Method21(DateTime now, int int_8)
+        private static bool HasElapsed(DateTime now, int int_8)
         {
             return (DateTime.Now - now).TotalMilliseconds > int_8;
         }
 
-        private void Method22(List<IDrawObject> drawObjects)
+        private void CountShapesByType(List<IDrawObject> drawObjects)
         {
             dictionary_1 = [];
             foreach (IDrawObject item in drawObjects)
@@ -820,7 +820,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method23(ConvertToArcsInputParam convertToArcsInputParam)
+        private void FillShapeCounts(ConvertToArcsInputParam convertToArcsInputParam)
         {
             Dictionary<CommonEnums.EShape, int> shapeCounts = dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.");
             convertToArcsInputParam.LinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.Line, out int value) ? value : 0;
