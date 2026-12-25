@@ -653,10 +653,10 @@ namespace SteelsFab.CadCam.CAM.Reports
                     row20.Cells[9].Borders.Right.Color = Colors.Black;
                     row20.Cells[9].Borders.Right.Width = CellBorderWidth;
                     row20.Cells[5].MergeRight = 2;
-                    string text2 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                    BarcodeHelper.GenerateBarcode((name.Length > 15) ? name[..15] : name, text2);
-                    AddCenteredImage(text2, 18, row20.Cells[5]);
-                    nestingReportSheet.BarcodeImgFilePaths.Add(text2);
+                    string imagePath = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
+                    BarcodeHelper.GenerateBarcode((name.Length > 15) ? name[..15] : name, imagePath);
+                    AddCenteredImage(imagePath, 18, row20.Cells[5]);
+                    nestingReportSheet.BarcodeImgFilePaths.Add(imagePath);
                 }
                 row19.Cells[2].Borders.Left.Color = Colors.White;
                 string empty = nestingReportSheet.Parts[i].Width.ToString(".##", CultureInfo.CurrentCulture) + "X" + nestingReportSheet.Parts[i].Height.ToString(".##", CultureInfo.CurrentCulture);
@@ -1227,10 +1227,10 @@ namespace SteelsFab.CadCam.CAM.Reports
                             row22.Cells[5].Borders.Bottom.Color = Colors.Black;
                             row22.Cells[5].Borders.Bottom.Width = CellBorderWidth;
                         }
-                        string text3 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                        BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, text3);
-                        AddCenteredImage(text3, 18, row22.Cells[5]);
-                        nestingReport.Content[0].BarcodeImgFilePaths.Add(text3);
+                        string imagePath = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
+                        BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, imagePath);
+                        AddCenteredImage(imagePath, 18, row22.Cells[5]);
+                        nestingReport.Content[0].BarcodeImgFilePaths.Add(imagePath);
                     }
                     AddValueText(partSummary2.Page, row21.Cells[0]);
                     AddPartPictureAndName(partSummary2.PartName, partSummary2.Picture, 17, row21.Cells[1], row21.Cells[2]);

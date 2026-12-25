@@ -775,14 +775,14 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [return: NotNullIfNotNull(nameof(empty))]
-        public static string? WrapLargeWord(string? empty, int int0)
+        public static string? WrapLargeWord(string? empty, int wrapLength)
         {
             if (string.IsNullOrEmpty(empty))
             {
                 return empty;
             }
             StringBuilder stringBuilder = new();
-            if (int0 < 1)
+            if (wrapLength < 1)
             {
                 return empty;
             }
@@ -796,9 +796,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     do
                     {
                         int num3 = num - i;
-                        if (num3 > int0)
+                        if (num3 > wrapLength)
                         {
-                            num3 = Smethod9(empty, i, int0);
+                            num3 = Smethod9(empty, i, wrapLength);
                         }
                         _ = stringBuilder.Append(empty, i, num3);
                         _ = stringBuilder.Append(Environment.NewLine);
@@ -817,16 +817,16 @@ namespace SteelsFab.CadCam.Shared.Core
             return stringBuilder.ToString();
         }
 
-        private static int Smethod9(string empty, int int_0, int int_1)
+        private static int Smethod9(string empty, int int_0, int wrapLength)
         {
-            int num = int_1;
+            int num = wrapLength;
             while (num >= 0 && !char.IsWhiteSpace(empty[int_0 + num]))
             {
                 num--;
             }
             if (num < 0)
             {
-                return int_1;
+                return wrapLength;
             }
             while (num >= 0 && char.IsWhiteSpace(empty[int_0 + num]))
             {

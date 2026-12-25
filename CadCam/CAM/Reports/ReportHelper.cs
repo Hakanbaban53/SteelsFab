@@ -152,7 +152,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return dataSet.Tables.Count > 0 && dataSet.Tables[0].Rows.Count > 0 ? dataSet.Tables[0].Rows[0] : null;
         }
 
-        public static bool CreateSheetReport(string name, string string3, CamCanvas wpfcamCanvas0, IReadOnlyList<string?> list0, PdfExportSettings pdfExportSettings0, PdfExportSettings pdfExportSettings1, bool bool0 = false, Func<int, string>? func44 = null)
+        public static bool CreateSheetReport(string name, string reportPath, CamCanvas wpfcamCanvas0, IReadOnlyList<string?> list0, PdfExportSettings pdfExportSettings0, PdfExportSettings pdfExportSettings1, bool bool0 = false, Func<int, string>? func44 = null)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             ArgumentNullException.ThrowIfNull(list0);
@@ -231,7 +231,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             SheetAmperage = materialTypeName,
                             CustomerName = wPFCamCanvas.ConfigurationSettings.PdfExportSettings.CustomerName,
                             SheetThickness = materialThickness.ToString(CultureInfo.CurrentCulture),
-                            FileName = Path.GetFileNameWithoutExtension(string3),
+                            FileName = Path.GetFileNameWithoutExtension(reportPath),
                             LogoPath = pdfExportSettings0.CustomerLogo,
                             Repeats = wPFCamCanvas.CurrentSheetReplicateCount
                         };
@@ -279,7 +279,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 if (bool0)
                 {
                     ExcelReportHelper excelReportHelper = new();
-                    string path = string3;
+                    string path = reportPath;
                     bool bool_1 = wpfcamCanvas0.MultiSheetFileNames.Count > 1;
                     result = pdfExportSettings1.SavePdfSeparately ? excelReportHelper.CreateSheetPlanSheetBySheet(path, new NestingReport
                     {
@@ -294,7 +294,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 else if (configuration.PdfExportSettings.SavePdfSeparately)
                 {
                     bool bool_2 = wpfcamCanvas0.MultiSheetFileNames.Count > 1;
-                    result = PdfHelper.SavePdfSheetBySheet(string3, new NestingReport
+                    result = PdfHelper.SavePdfSheetBySheet(reportPath, new NestingReport
                     {
                         Headers = headers,
                         Content = nestingReportSheets
@@ -302,7 +302,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 else
                 {
-                    result = PdfHelper.CreateSheetPlan(string3, new NestingReport
+                    result = PdfHelper.CreateSheetPlan(reportPath, new NestingReport
                     {
                         Headers = headers,
                         Content = nestingReportSheets
