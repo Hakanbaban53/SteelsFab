@@ -19,38 +19,38 @@ namespace SteelsFab.CadCam.CAM.Bevel
     {
         private class BevelPreviewData
         {
-            public PreviewContour Class1309_0 { get; set; }
+            public PreviewContour Outer { get; set; }
 
-            public List<PreviewContour> List_0 { get; set; }
+            public List<PreviewContour> Inner { get; set; }
 
             public BevelPreviewData()
             {
-                Class1309_0 = new PreviewContour();
-                List_0 = [];
+                Outer = new PreviewContour();
+                Inner = [];
             }
         }
 
         private class PreviewContour
         {
-            public List<PreviewEdge> List_0 { get; set; }
+            public List<PreviewEdge> TopEdges { get; set; }
 
-            public List<PreviewEdge> List_1 { get; set; }
+            public List<PreviewEdge> SideEdges { get; set; }
 
-            public List<PreviewEdge> List_2 { get; set; }
+            public List<PreviewEdge> BottomEdges { get; set; }
 
             public PreviewContour()
             {
-                List_1 = [];
-                List_0 = [];
-                List_2 = [];
+                SideEdges = [];
+                TopEdges = [];
+                BottomEdges = [];
             }
         }
 
         private class PreviewEdge
         {
-            public string? String_0 { get; set; }
+            public string? Id { get; set; }
 
-            public CommonEnums.EShape EShape_0 { get; set; }
+            public CommonEnums.EShape ObjectType { get; set; }
 
             public IBevel? Bevel { get; set; }
 
@@ -59,57 +59,57 @@ namespace SteelsFab.CadCam.CAM.Bevel
             public PreviewEdge()
             {
                 Points = [];
-                EShape_0 = CommonEnums.EShape.Point;
+                ObjectType = CommonEnums.EShape.Point;
             }
         }
 
         private class BevelFaceShapes
         {
-            public CloseShapeTool? CloseShapeTool_0 { get; set; }
+            public CloseShapeTool? Outer { get; set; }
 
-            public List<CloseShapeTool> List_0 { get; set; }
+            public List<CloseShapeTool> Inner { get; set; }
 
             public BevelFaceShapes()
             {
-                List_0 = [];
+                Inner = [];
             }
         }
 
         private class ExtrusionContours
         {
-            public List<ExtrusionPoint> List_0 { get; set; }
+            public List<ExtrusionPoint> Outer { get; set; }
 
-            public List<List<ExtrusionPoint>> List_1 { get; set; }
+            public List<List<ExtrusionPoint>> Inner { get; set; }
 
             public ExtrusionContours()
             {
-                List_0 = [];
-                List_1 = [];
+                Outer = [];
+                Inner = [];
             }
         }
 
         private class ExtrusionPoint
         {
-            public Point Point_0 { get; set; }
+            public Point SidePoint { get; set; }
 
-            public Point Point_1 { get; set; }
+            public Point TopPoint { get; set; }
 
-            public Point Point_2 { get; set; }
+            public Point BottomPoint { get; set; }
 
-            public required ExtrusionHeights Class1314_0 { get; set; }
+            public required ExtrusionHeights Heights { get; set; }
         }
 
         private class ExtrusionHeights
         {
-            public double Double_0 { get; set; }
+            public double TopHeight { get; set; }
 
-            public double Double_1 { get; set; }
+            public double SideHeight { get; set; }
 
-            public double Double_2 { get; set; }
+            public double BottomHeight { get; set; }
 
-            public double Double_3 { get; set; }
+            public double TopAngle { get; set; }
 
-            public double Double_4 { get; set; }
+            public double BottomAngle { get; set; }
         }
 
         internal sealed record PointsData(CommonEnums.EShape ObjectType, IReadOnlyList<UnitPoint> Points);
@@ -118,15 +118,15 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         internal sealed record BevelFaces(CAMShapeTool TopShape, BevelFaceContours Outer, IReadOnlyList<BevelFaceContours> Inner);
 
-        private static double double_0;
+        private static double _cuttingOffset;
 
-        private static CAMShapeTool? camshapeTool_0;
+        private static CAMShapeTool? _shape;
 
-        private static BevelPreviewData? class1308_0;
+        private static BevelPreviewData? _previewData;
 
-        private static IReadOnlyList<string>? list_0;
+        private static IReadOnlyList<string>? _edgeIds;
 
-        private static double double_1;
+        private static double _thickness;
 
         private const bool bool_0 = false;
 
@@ -148,20 +148,20 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         public static void Initialize3DPreview(CommonCanvas wpfcommonCanvas1, CAMShapeTool camshapeTool1, int mode, double thickness, IReadOnlyList<string>? edgeIds, double cuttingOffset)
         {
-            list_0 = edgeIds;
-            Smethod0(wpfcommonCanvas1, camshapeTool1, mode, thickness, cuttingOffset);
+            _edgeIds = edgeIds;
+            PrepareShape(wpfcommonCanvas1, camshapeTool1, mode, thickness, cuttingOffset);
         }
 
         public static void GeneratePreviewDataOnDemand(IBevel? ibevel0)
         {
-            Smethod2(ibevel0);
+            PreviewBevel(ibevel0);
         }
 
         public static void Dispose()
         {
-            camshapeTool_0 = null;
+            _shape = null;
             MCurrentCanvas = null;
-            class1308_0 = null;
+            _previewData = null;
         }
 
         internal static BevelFaces? GetBevelFaces(CAMShapeTool camshapeTool1)
@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     int_ = 2;
                 }
-                Smethod5(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), int_);
+                AddBevelContours(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), int_);
                 for (int i = 0; i < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
                 {
                     CloseShapeTool closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i];
@@ -205,13 +205,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             int_ = 2;
                         }
-                        Smethod5(closeShapeTool, int_);
+                        AddBevelContours(closeShapeTool, int_);
                     }
                 }
-                if (MSideBevelCamShape is not { CloseShapeTool_0: { } sideOuter } side ||
-                    MTopBevelCamShape is not { CloseShapeTool_0: { } topOuter } top ||
-                    MBottomBevelCamShape is not { CloseShapeTool_0: { } bottomOuter } bottom ||
-                    side.List_0.Count != top.List_0.Count || side.List_0.Count != bottom.List_0.Count)
+                if (MSideBevelCamShape is not { Outer: { } sideOuter } side ||
+                    MTopBevelCamShape is not { Outer: { } topOuter } top ||
+                    MBottomBevelCamShape is not { Outer: { } bottomOuter } bottom ||
+                    side.Inner.Count != top.Inner.Count || side.Inner.Count != bottom.Inner.Count)
                 {
                     return null;
                 }
@@ -219,7 +219,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 List<CloseShapeTool> topContours =
                 [
                     (CloseShapeTool)topOuter.Clone(),
-                    .. top.List_0.Select(contour => (CloseShapeTool)contour.Clone())
+                    .. top.Inner.Select(contour => (CloseShapeTool)contour.Clone())
                 ];
                 CAMShapeTool topShape = new(topContours, null, null, null, bool0: true);
                 if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
@@ -234,16 +234,16 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     return null;
                 }
 
-                for (int index = 0; index < side.List_0.Count; index++)
+                for (int index = 0; index < side.Inner.Count; index++)
                 {
-                    if (!CollectBevelPoints(preview, side.List_0[index], top.List_0[index], bottom.List_0[index]))
+                    if (!CollectBevelPoints(preview, side.Inner[index], top.Inner[index], bottom.Inner[index]))
                     {
                         return null;
                     }
                 }
 
-                BevelFaceContours outer = ReadBevelFace(preview.Class1309_0);
-                IReadOnlyList<BevelFaceContours> inner = [.. preview.List_0.Select(ReadBevelFace)];
+                BevelFaceContours outer = ReadBevelFace(preview.Outer);
+                IReadOnlyList<BevelFaceContours> inner = [.. preview.Inner.Select(ReadBevelFace)];
                 return new(topShape, outer, inner);
             }
             finally
@@ -256,7 +256,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private static BevelFaceContours ReadBevelFace(PreviewContour contour)
         {
-            return new(ReadBevelPoints(contour.List_1), ReadBevelPoints(contour.List_0));
+            return new(ReadBevelPoints(contour.SideEdges), ReadBevelPoints(contour.TopEdges));
         }
 
         internal static ViewportCamera GetDefaultPerspectiveCamera()
@@ -265,43 +265,43 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 new(-0.2f, 0.2f, 1), FieldOfView: 60);
         }
 
-        private static void Smethod0(CommonCanvas mCurrentCanvas, CAMShapeTool camShape, int mode, double thickness, double cuttingOffset)
+        private static void PrepareShape(CommonCanvas mCurrentCanvas, CAMShapeTool camShape, int mode, double thickness, double cuttingOffset)
         {
             MCurrentCanvas = mCurrentCanvas;
-            double_1 = thickness;
-            double_0 = cuttingOffset;
-            camshapeTool_0 = ShapeHelper.CloneCamShapeWithSameId(camShape);
-            camshapeTool_0.Move(new UnitPoint(0.0 - camshapeTool_0.BoundingBoxCenter.X, 0.0 - camshapeTool_0.BoundingBoxCenter.Y));
-            camshapeTool_0.UpdateMeasurementsAndLocation();
-            CopyOriginalBevelParameters(camShape, camshapeTool_0);
-            if (LoopHelper.HasLoops(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()))
+            _thickness = thickness;
+            _cuttingOffset = cuttingOffset;
+            _shape = ShapeHelper.CloneCamShapeWithSameId(camShape);
+            _shape.Move(new UnitPoint(0.0 - _shape.BoundingBoxCenter.X, 0.0 - _shape.BoundingBoxCenter.Y));
+            _shape.UpdateMeasurementsAndLocation();
+            CopyOriginalBevelParameters(camShape, _shape);
+            if (LoopHelper.HasLoops(_shape.CAMShapeParam.RequireClosedShapeOuterLayer()))
             {
-                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(_shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                 if (list != null)
                 {
-                    camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Clear();
-                    camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange([.. list]);
+                    _shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Clear();
+                    _shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange([.. list]);
                 }
-                _ = LoopHelper.DeleteLoopsAutomaticIncludingBevel(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
-                list = ShapeHelper.ArrangeShapesInContinuousOrder(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                _ = LoopHelper.DeleteLoopsAutomaticIncludingBevel(_shape.CAMShapeParam.ClosedShapeOuterLayer);
+                list = ShapeHelper.ArrangeShapesInContinuousOrder(_shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                 if (list != null)
                 {
-                    camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Clear();
-                    camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange([.. list]);
+                    _shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Clear();
+                    _shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.AddRange([.. list]);
                 }
-                ShapeHelper.ConvertCurveToArc(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc(_shape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, bool0: true);
             }
-            Smethod61(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
-            for (int i = 0; i < camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
+            RemoveGeneratedCurves(_shape.CAMShapeParam.RequireClosedShapeOuterLayer());
+            for (int i = 0; i < _shape.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
-                Smethod61(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects[i]);
+                RemoveGeneratedCurves(_shape.CAMShapeParam.ClosedShapeInnerObjects[i]);
             }
-            Smethod1(mode);
+            PreviewWithoutBevel(mode);
         }
 
-        private static void Smethod1(int mode)
+        private static void PreviewWithoutBevel(int mode)
         {
-            if (camshapeTool_0 is not { } shape)
+            if (_shape is not { } shape)
             {
                 return;
             }
@@ -309,7 +309,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             try
             {
                 CAMShapeTool camshapeTool_ = ShapeHelper.CloneCamShapeWithSameId(shape);
-                Smethod4(camshapeTool_, null, mode);
+                BuildPreview(camshapeTool_, null, mode);
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
@@ -317,20 +317,20 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static void Smethod2(IBevel? bevel)
+        private static void PreviewBevel(IBevel? bevel)
         {
             try
             {
-                if (camshapeTool_0 != null)
+                if (_shape != null)
                 {
                     int int_ = 0;
-                    CAMShapeTool camshapeTool_ = ShapeHelper.CloneCamShapeWithSameId(camshapeTool_0);
+                    CAMShapeTool camshapeTool_ = ShapeHelper.CloneCamShapeWithSameId(_shape);
                     if (bevel != null)
                     {
                         int_ = bevel.AppliedOn;
-                        Smethod3(ref camshapeTool_, bevel);
+                        ApplyBevelToShape(ref camshapeTool_, bevel);
                     }
-                    Smethod4(camshapeTool_, bevel, int_);
+                    BuildPreview(camshapeTool_, bevel, int_);
                 }
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
@@ -339,7 +339,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static void Smethod3(ref CAMShapeTool camShape, IBevel? bevel)
+        private static void ApplyBevelToShape(ref CAMShapeTool camShape, IBevel? bevel)
         {
             if (camShape == null || bevel == null)
             {
@@ -351,11 +351,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
             switch (bevel.AppliedOn)
             {
                 case 0:
-                    if (list_0 is null)
+                    if (_edgeIds is null)
                     {
                         break;
                     }
-                    foreach (string edgeId in list_0)
+                    foreach (string edgeId in _edgeIds)
                     {
                         List<IDrawObject> outerEdges = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                         IDrawObject? edge = outerEdges.Find(shape => shape.Id == edgeId);
@@ -378,7 +378,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     break;
                 case 1:
                     {
-                        closeShapeTool = Smethod26(camShape);
+                        closeShapeTool = FindContourWithoutId(camShape);
                         if (closeShapeTool == null)
                         {
                             break;
@@ -426,34 +426,34 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static void Smethod4(CAMShapeTool camShape, IBevel? bevel, int int_0)
+        private static void BuildPreview(CAMShapeTool camShape, IBevel? bevel, int appliedOn)
         {
             MSideBevelCamShape = new BevelFaceShapes();
             MTopBevelCamShape = new BevelFaceShapes();
             MBottomBevelCamShape = new BevelFaceShapes();
-            Smethod5(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), int_0);
+            AddBevelContours(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), appliedOn);
             for (int i = 0; i < camShape.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
                 CloseShapeTool closeShapeTool = camShape.CAMShapeParam.ClosedShapeInnerObjects[i];
                 if (closeShapeTool != null)
                 {
-                    Smethod5(closeShapeTool, int_0);
+                    AddBevelContours(closeShapeTool, appliedOn);
                 }
             }
-            if (Smethod32(bevel) &&
-                MSideBevelCamShape.CloseShapeTool_0 is { } sideOuter &&
-                MTopBevelCamShape.CloseShapeTool_0 is { } topOuter &&
-                MBottomBevelCamShape.CloseShapeTool_0 is { } bottomOuter)
+            if (ValidateBevel(bevel) &&
+                MSideBevelCamShape.Outer is { } sideOuter &&
+                MTopBevelCamShape.Outer is { } topOuter &&
+                MBottomBevelCamShape.Outer is { } bottomOuter)
             {
                 BevelPreviewData preview = new();
-                class1308_0 = preview;
+                _previewData = preview;
                 if (CollectBevelPoints(preview, sideOuter, topOuter, bottomOuter))
                 {
-                    for (int j = 0; j < MSideBevelCamShape.List_0.Count; j++)
+                    for (int j = 0; j < MSideBevelCamShape.Inner.Count; j++)
                     {
-                        CloseShapeTool closeShapeTool_ = MSideBevelCamShape.List_0[j];
-                        CloseShapeTool closeShape = MTopBevelCamShape.List_0[j];
-                        CloseShapeTool otherBottomOuter = MBottomBevelCamShape.List_0[j];
+                        CloseShapeTool closeShapeTool_ = MSideBevelCamShape.Inner[j];
+                        CloseShapeTool closeShape = MTopBevelCamShape.Inner[j];
+                        CloseShapeTool otherBottomOuter = MBottomBevelCamShape.Inner[j];
                         if (!CollectBevelPoints(preview, closeShapeTool_, closeShape, otherBottomOuter))
                         {
                             break;
@@ -466,12 +466,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
             MBottomBevelCamShape = null;
         }
 
-        private static void Smethod5(CloseShapeTool closeShapeTool_0, int int_0)
+        private static void AddBevelContours(CloseShapeTool contour, int appliedOn)
         {
-            bool isInsideOffset = closeShapeTool_0.IsOuterShape;
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
+            bool isInsideOffset = contour.IsOuterShape;
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(contour);
             CloseShapeTool? closeShape = null;
-            closeShape = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(double_0, isInsideOffset, closeShapeTool) as CloseShapeTool);
+            closeShape = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(_cuttingOffset, isInsideOffset, closeShapeTool) as CloseShapeTool);
             CloseShapeTool otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closeShape);
             List<IDrawObject> drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherCloseShape.CloseShapeParam.DrawingObjects);
             int firstOriginalEdge = drawingObjects.FindIndex(edge => !edge.ShapeParam.IsGenerated);
@@ -483,11 +483,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 drawingObjects = [.. drawingObjects.Skip(firstOriginalEdge), .. drawingObjects.Take(firstOriginalEdge)];
             }
-            CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+            CommonEnums.EArc3PDirection eArc3PDirection_ = (!contour.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
             drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_);
             otherCloseShape.CloseShapeParam.DrawingObjects.Clear();
             otherCloseShape.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
-            Smethod30(otherCloseShape, BevelCuttingType.Side);
+            StoreBevelContour(otherCloseShape, BevelCuttingType.Side);
             CloseShapeTool thirdCloseShape = (CloseShapeTool)otherCloseShape.Clone();
             List<IDrawObject> collection = drawingObjects.CloneWithSameId();
             thirdCloseShape.CloseShapeParam.DrawingObjects.Clear();
@@ -496,28 +496,28 @@ namespace SteelsFab.CadCam.CAM.Bevel
             List<IDrawObject> collection2 = drawingObjects.CloneWithSameId();
             fourthCloseShape.CloseShapeParam.DrawingObjects.Clear();
             fourthCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection2);
-            switch (int_0)
+            switch (appliedOn)
             {
                 case 0:
                     GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(otherCloseShape);
-                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(thirdCloseShape, Smethod6);
-                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(fourthCloseShape, Smethod6);
-                    Smethod12(thirdCloseShape, otherCloseShape, BevelCuttingType.Top, eArc3PDirection_);
-                    Smethod12(fourthCloseShape, otherCloseShape, BevelCuttingType.Bottom, eArc3PDirection_);
+                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(thirdCloseShape, HasNoEdgeAppliedBevel);
+                    GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(fourthCloseShape, HasNoEdgeAppliedBevel);
+                    OffsetBevelledEdges(thirdCloseShape, otherCloseShape, BevelCuttingType.Top, eArc3PDirection_);
+                    OffsetBevelledEdges(fourthCloseShape, otherCloseShape, BevelCuttingType.Bottom, eArc3PDirection_);
                     break;
                 case 1:
                 case 2:
-                    Smethod11(thirdCloseShape, BevelCuttingType.Top, eArc3PDirection_);
-                    Smethod11(fourthCloseShape, BevelCuttingType.Bottom, eArc3PDirection_);
+                    OffsetContour(thirdCloseShape, BevelCuttingType.Top, eArc3PDirection_);
+                    OffsetContour(fourthCloseShape, BevelCuttingType.Bottom, eArc3PDirection_);
                     break;
                 default:
                     break;
             }
-            Smethod61(thirdCloseShape);
-            Smethod61(fourthCloseShape);
+            RemoveGeneratedCurves(thirdCloseShape);
+            RemoveGeneratedCurves(fourthCloseShape);
         }
 
-        private static bool Smethod6(IDrawObject drawObject)
+        private static bool HasNoEdgeAppliedBevel(IDrawObject drawObject)
         {
             return drawObject.ShapeParam.Bevel == null || drawObject.ShapeParam.Bevel.AppliedOn != 0;
         }
@@ -525,12 +525,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
         private static bool CollectBevelPoints(BevelPreviewData preview,
             CloseShapeTool sideOuter, CloseShapeTool topOuter, CloseShapeTool bottomOuter)
         {
-            bool bool_ = false;
-            bool bool_2 = false;
+            bool topMatched = false;
+            bool bottomMatched = false;
             PreviewContour @class = new();
             List<IDrawObject> list = [];
             List<IDrawObject> drawObjects = [];
-            Smethod31(ref sideOuter, ref topOuter, ref bottomOuter);
+            AlignStartEdges(ref sideOuter, ref topOuter, ref bottomOuter);
             for (int i = 0; i < sideOuter.CloseShapeParam.DrawingObjects.Count; i++)
             {
                 IDrawObject drawObject = sideOuter.CloseShapeParam.DrawingObjects[i];
@@ -538,21 +538,21 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     PreviewEdge class2 = new()
                     {
-                        String_0 = drawObject.Id
+                        Id = drawObject.Id
                     };
-                    class2.Points.AddRange(Smethod27(drawObject));
+                    class2.Points.AddRange(SampleEdge(drawObject));
                     class2.Bevel = drawObject.ShapeParam.Bevel;
-                    class2.EShape_0 = drawObject.ObjectType;
-                    @class.List_1.Add(class2);
-                    class2 = Smethod8(topOuter, drawObject, @class.List_1, @class.List_0, list, ref bool_);
+                    class2.ObjectType = drawObject.ObjectType;
+                    @class.SideEdges.Add(class2);
+                    class2 = FindMatchingEdge(topOuter, drawObject, @class.SideEdges, @class.TopEdges, list, ref topMatched);
                     if (class2 != null && class2.Points.Count > 0)
                     {
-                        @class.List_0.Add(class2);
+                        @class.TopEdges.Add(class2);
                     }
-                    class2 = Smethod8(bottomOuter, drawObject, @class.List_1, @class.List_2, drawObjects, ref bool_2);
+                    class2 = FindMatchingEdge(bottomOuter, drawObject, @class.SideEdges, @class.BottomEdges, drawObjects, ref bottomMatched);
                     if (class2 != null && class2.Points.Count > 0)
                     {
-                        @class.List_2.Add(class2);
+                        @class.BottomEdges.Add(class2);
                     }
                 }
             }
@@ -560,30 +560,30 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 _ = topOuter.CloseShapeParam.DrawingObjects.Remove(idrawObject_0);
             });
-            Smethod9(list, @class.List_0, topOuter, sideOuter, @class.List_1, @class.List_2);
+            InsertCornerEdges(list, @class.TopEdges, topOuter, sideOuter, @class.SideEdges, @class.BottomEdges);
             drawObjects.ForEach(idrawObject_0 =>
             {
                 _ = bottomOuter.CloseShapeParam.DrawingObjects.Remove(idrawObject_0);
             });
-            Smethod9(drawObjects, @class.List_2, bottomOuter, sideOuter, @class.List_1, @class.List_0);
+            InsertCornerEdges(drawObjects, @class.BottomEdges, bottomOuter, sideOuter, @class.SideEdges, @class.TopEdges);
             if (sideOuter.IsOuterShape)
             {
-                preview.Class1309_0 = @class;
+                preview.Outer = @class;
             }
             else
             {
-                preview.List_0.Add(@class);
+                preview.Inner.Add(@class);
             }
-            if (bool_ && bool_2)
+            if (topMatched && bottomMatched)
             {
                 return true;
             }
-            if (!bool_)
+            if (!topMatched)
             {
                 IsTopBevelProper = false;
                 return false;
             }
-            if (!bool_2)
+            if (!bottomMatched)
             {
                 IsBottomBevelProper = false;
                 return false;
@@ -591,26 +591,26 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return false;
         }
 
-        private static PreviewEdge Smethod8(CloseShapeTool closeShape, IDrawObject idrawObject_0, List<PreviewEdge> firstPreviewEdges, List<PreviewEdge> secondPreviewEdges, List<IDrawObject> drawObjects, ref bool bool_4)
+        private static PreviewEdge FindMatchingEdge(CloseShapeTool closeShape, IDrawObject sideEdge, List<PreviewEdge> firstPreviewEdges, List<PreviewEdge> secondPreviewEdges, List<IDrawObject> drawObjects, ref bool matched)
         {
             PreviewEdge @class = new();
-            IDrawObject? drawObject = closeShape.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject2 => drawObject2.Id == idrawObject_0.Id);
-            if (!bool_4)
+            IDrawObject? drawObject = closeShape.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject2 => drawObject2.Id == sideEdge.Id);
+            if (!matched)
             {
-                bool_4 = Smethod39(idrawObject_0, drawObject);
+                matched = IsSameShapeType(sideEdge, drawObject);
             }
             if (drawObject != null)
             {
-                @class.String_0 = drawObject.Id;
-                @class.EShape_0 = drawObject.ObjectType;
-                ShapeHelper.OrderShape(idrawObject_0, drawObject);
+                @class.Id = drawObject.Id;
+                @class.ObjectType = drawObject.ObjectType;
+                ShapeHelper.OrderShape(sideEdge, drawObject);
                 drawObjects.Add(drawObject);
-                if (idrawObject_0.ObjectType == drawObject.ObjectType)
+                if (sideEdge.ObjectType == drawObject.ObjectType)
                 {
-                    List<UnitPoint> list = Smethod27(drawObject);
+                    List<UnitPoint> list = SampleEdge(drawObject);
                     if (firstPreviewEdges.Last().Points.Count != list.Count)
                     {
-                        @class = Smethod24(idrawObject_0, drawObject);
+                        @class = CreateCornerEdge(sideEdge, drawObject);
                     }
                     else
                     {
@@ -619,12 +619,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    @class = Smethod24(idrawObject_0, drawObject);
+                    @class = CreateCornerEdge(sideEdge, drawObject);
                 }
             }
             else
             {
-                @class.String_0 = idrawObject_0.Id;
+                @class.Id = sideEdge.Id;
                 PreviewEdge? class2 = secondPreviewEdges.LastOrDefault();
                 if (class2 != null && class2.Points != null && class2.Points.Count > 0)
                 {
@@ -639,7 +639,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return @class;
         }
 
-        private static void Smethod9(List<IDrawObject> drawObjects, List<PreviewEdge> firstPreviewEdges, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, List<PreviewEdge> secondPreviewEdges, List<PreviewEdge> thirdPreviewEdges)
+        private static void InsertCornerEdges(List<IDrawObject> drawObjects, List<PreviewEdge> firstPreviewEdges, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, List<PreviewEdge> secondPreviewEdges, List<PreviewEdge> thirdPreviewEdges)
         {
             for (int i = 0; i < drawObjects.Count; i++)
             {
@@ -655,27 +655,27 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     continue;
                 }
-                int num = firstPreviewEdges.FindIndex(item => item.String_0 == secondDrawObject.Id);
+                int num = firstPreviewEdges.FindIndex(item => item.Id == secondDrawObject.Id);
                 if (num == -1)
                 {
                     continue;
                 }
-                int int_ = secondPreviewEdges.FindIndex(item => item.String_0 == secondDrawObject.Id);
+                int int_ = secondPreviewEdges.FindIndex(item => item.Id == secondDrawObject.Id);
                 int_ = ShapeHelper.GetPreviousIndex(int_, secondPreviewEdges.Count);
                 if (int_ == -1)
                 {
                     continue;
                 }
-                int int_2 = thirdPreviewEdges.FindIndex(item => item.String_0 == secondDrawObject.Id);
+                int int_2 = thirdPreviewEdges.FindIndex(item => item.Id == secondDrawObject.Id);
                 int_2 = ShapeHelper.GetPreviousIndex(int_2, thirdPreviewEdges.Count);
                 if (int_2 != -1)
                 {
-                    List<UnitPoint> list = Smethod27(drawObject);
+                    List<UnitPoint> list = SampleEdge(drawObject);
                     PreviewEdge @class = new()
                     {
-                        String_0 = drawObject.Id,
+                        Id = drawObject.Id,
                         Points = list,
-                        EShape_0 = drawObject.ObjectType
+                        ObjectType = drawObject.ObjectType
                     };
                     PreviewEdge item = @class;
                     firstPreviewEdges.Insert(num, item);
@@ -703,10 +703,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private static IReadOnlyList<PointsData> ReadBevelPoints(IReadOnlyList<PreviewEdge> edges)
         {
-            return [.. edges.Select(edge => new PointsData(edge.EShape_0, [.. edge.Points]))];
+            return [.. edges.Select(edge => new PointsData(edge.ObjectType, [.. edge.Points]))];
         }
 
-        private static void Smethod11(CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static void OffsetContour(CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection direction)
         {
             double offsetBy = 0.0;
             IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects.First();
@@ -715,10 +715,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 switch (bevelCuttingType)
                 {
                     case BevelCuttingType.Top:
-                        offsetBy = Smethod25(drawObject.ShapeParam.Bevel.TopAngle, drawObject.ShapeParam.Bevel.TopHeight);
+                        offsetBy = HorizontalBevelOffset(drawObject.ShapeParam.Bevel.TopAngle, drawObject.ShapeParam.Bevel.TopHeight);
                         break;
                     case BevelCuttingType.Bottom:
-                        offsetBy = Smethod25(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
+                        offsetBy = HorizontalBevelOffset(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
                         break;
                     case BevelCuttingType.Side:
                     default:
@@ -736,20 +736,20 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 if (otherCloseShape != null)
                 {
                     List<IDrawObject> drawingObjects = otherCloseShape.CloseShapeParam.DrawingObjects;
-                    drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_0, bool0: true);
+                    drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, direction, bool0: true);
                     closeShape.CloseShapeParam.DrawingObjects.Clear();
                     closeShape.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
                     closeShape.UpdateMeasurementsAndLocation();
                 }
-                Smethod30(closeShape, bevelCuttingType);
+                StoreBevelContour(closeShape, bevelCuttingType);
             }
             else
             {
-                Smethod30(closeShape, bevelCuttingType);
+                StoreBevelContour(closeShape, bevelCuttingType);
             }
         }
 
-        private static void Smethod12(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static void OffsetBevelledEdges(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection direction)
         {
             double offsetBy = 0.0;
             bool flag = firstCloseShape.IsOuterShape;
@@ -772,7 +772,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     case BevelCuttingType.Top:
                         if (drawObject.ShapeParam.Bevel.TopAngle != 0.0 && drawObject.ShapeParam.Bevel.TopHeight != 0.0)
                         {
-                            offsetBy = Smethod25(drawObject.ShapeParam.Bevel.TopAngle, drawObject.ShapeParam.Bevel.TopHeight);
+                            offsetBy = HorizontalBevelOffset(drawObject.ShapeParam.Bevel.TopAngle, drawObject.ShapeParam.Bevel.TopHeight);
                             break;
                         }
                         list.Add(drawObject);
@@ -783,7 +783,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             list.Add(drawObject);
                             continue;
                         }
-                        offsetBy = Smethod25(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
+                        offsetBy = HorizontalBevelOffset(drawObject.ShapeParam.Bevel.BottomAngle, drawObject.ShapeParam.Bevel.BottomHeight);
                         break;
                     case BevelCuttingType.Side:
                     default:
@@ -817,7 +817,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 OneBlastingHelper.Smethod14(drawObjects, secondCloseShape.CloseShapeParam.DrawingObjects);
             }
             List<IDrawObject>? list_ = JoinOffsetEdges(list, firstCloseShape.CloseShapeParam.DrawingObjects,
-                flag, eArc3PDirection_0);
+                flag, direction);
             if (list_ != null)
             {
                 TrimOffsetIntersections(list_);
@@ -825,7 +825,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 firstCloseShape.CloseShapeParam.DrawingObjects.AddRange(list_);
             }
             firstCloseShape.UpdateMeasurementsAndLocation();
-            Smethod30(firstCloseShape, bevelCuttingType);
+            StoreBevelContour(firstCloseShape, bevelCuttingType);
         }
 
         internal static List<IDrawObject>? JoinOffsetEdges(IReadOnlyList<IDrawObject> offsetEdges,
@@ -1129,7 +1129,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, first.LineParam.StartPoint.X, first.LineParam.StartPoint.Y, first.LineParam.EndPoint.X, first.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool secondLine = Smethod15(curve, bool_4: true);
+                LineTool secondLine = EndSegmentOfCurve(curve, atStart: true);
                 UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(first.LineParam.EndPoint, unitPoint, curve.CurveParam.StartPoint)
                 {
@@ -1207,7 +1207,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    LineTool line = Smethod15(curve, bool_4: true);
+                    LineTool line = EndSegmentOfCurve(curve, atStart: true);
                     UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, line, offset, useInternalJoin, joint, eArc3PDirection0);
                     CurveParameter otherCurveParameter = new(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint)
                     {
@@ -1261,7 +1261,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, second.LineParam.StartPoint.X, second.LineParam.StartPoint.Y, second.LineParam.EndPoint.X, second.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool firstLine = Smethod15(curve, bool_4: false);
+                LineTool firstLine = EndSegmentOfCurve(curve, atStart: false);
                 UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, second, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint)
                 {
@@ -1339,7 +1339,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    LineTool line = Smethod15(curve, bool_4: false);
+                    LineTool line = EndSegmentOfCurve(curve, atStart: false);
                     UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(line, second, offset, useInternalJoin, joint, eArc3PDirection0);
                     CurveParameter otherCurveParameter = new(curve.CurveParam.EndPoint, thirdUnitPoint, second.LineParam.StartPoint)
                     {
@@ -1392,8 +1392,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
             double double_6 = 0.0;
             if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref double_3, ref double_4, ref double_5, ref double_6) == 0)
             {
-                LineTool lineTool = Smethod15(firstCurve, bool_4: false);
-                LineTool secondLine = Smethod15(secondCurve, bool_4: true);
+                LineTool lineTool = EndSegmentOfCurve(firstCurve, atStart: false);
+                LineTool secondLine = EndSegmentOfCurve(secondCurve, atStart: true);
                 UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(firstCurve.CurveParam.EndPoint, unitPoint, secondCurve.CurveParam.StartPoint)
                 {
@@ -1446,7 +1446,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 UnitPoint otherUnitPoint = new(double_3, double_4);
                 UnitPoint secondUnitPoint = new(double_5, double_6);
-                otherUnitPoint = Smethod17(firstCurve, secondCurve, otherUnitPoint, secondUnitPoint);
+                otherUnitPoint = ChooseJoinPoint(firstCurve, secondCurve, otherUnitPoint, secondUnitPoint);
                 if (firstCurve.CurveParam.EndPoint.IsConnected(otherUnitPoint, CommonConstants.MeetTolerance))
                 {
                     firstCurve.CurveParam.EndPoint = otherUnitPoint;
@@ -1465,8 +1465,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else if (!flag && !isPointOnCurve)
                 {
-                    LineTool firstLine = Smethod15(firstCurve, bool_4: false);
-                    LineTool otherSecondLine = Smethod15(secondCurve, bool_4: true);
+                    LineTool firstLine = EndSegmentOfCurve(firstCurve, atStart: false);
+                    LineTool otherSecondLine = EndSegmentOfCurve(secondCurve, atStart: true);
                     UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, otherSecondLine, offset, useInternalJoin, joint, eArc3PDirection0);
                     CurveParameter otherCurveParameter = new(firstCurve.CurveParam.EndPoint, thirdUnitPoint, secondCurve.CurveParam.StartPoint)
                     {
@@ -1528,14 +1528,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return list;
         }
 
-        private static LineTool Smethod15(CurveTool curve, bool bool_4)
+        private static LineTool EndSegmentOfCurve(CurveTool curve, bool atStart)
         {
             UnitPoint[] polylinePoints = curve.GetPolylinePoints(isAllPoints: true);
-            List<UnitPoint> list = bool_4 ? [.. polylinePoints.Take(2)] : [.. polylinePoints.Skip(polylinePoints.Length - 3)];
+            List<UnitPoint> list = atStart ? [.. polylinePoints.Take(2)] : [.. polylinePoints.Skip(polylinePoints.Length - 3)];
             return (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(list[0], list.Last()));
         }
 
-        private static UnitPoint Smethod17(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        private static UnitPoint ChooseJoinPoint(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
             bool flag2 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
@@ -1735,7 +1735,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, first.LineParam.StartPoint.X, first.LineParam.StartPoint.Y, first.LineParam.EndPoint.X, first.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool secondLine = Smethod15(curve, bool_4: true);
+                LineTool secondLine = EndSegmentOfCurve(curve, atStart: true);
                 UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, secondLine, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(first.LineParam.EndPoint, unitPoint, curve.CurveParam.StartPoint)
                 {
@@ -1813,7 +1813,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    LineTool line = Smethod15(curve, bool_4: true);
+                    LineTool line = EndSegmentOfCurve(curve, atStart: true);
                     UnitPoint thirdUnitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(first, line, offset, useInternalJoin, joint, eArc3PDirection0);
                     CurveParameter otherCurveParameter = new(first.LineParam.EndPoint, thirdUnitPoint, curve.CurveParam.StartPoint)
                     {
@@ -1855,7 +1855,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             int num = CircleHelper.FindLineCircleIntersections(curve.CurveParam.CenterPoint.X, curve.CurveParam.CenterPoint.Y, curve.CurveParam.Radius, second.LineParam.StartPoint.X, second.LineParam.StartPoint.Y, second.LineParam.EndPoint.X, second.LineParam.EndPoint.Y, ref double_3, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
-                LineTool firstLine = Smethod15(curve, bool_4: false);
+                LineTool firstLine = EndSegmentOfCurve(curve, atStart: false);
                 UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(firstLine, second, offset, useInternalJoin, joint, eArc3PDirection0);
                 CurveParameter curveParameter = new(curve.CurveParam.EndPoint, unitPoint, second.LineParam.StartPoint)
                 {
@@ -1933,7 +1933,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 else
                 {
-                    LineTool line = Smethod15(curve, bool_4: false);
+                    LineTool line = EndSegmentOfCurve(curve, atStart: false);
                     UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(line, second, offset, useInternalJoin, joint, eArc3PDirection0);
                     _ = new CurveParameter(curve.CurveParam.EndPoint, p, second.LineParam.StartPoint)
                     {
@@ -1998,7 +1998,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 {
                                     break;
                                 }
-                                Smethod22(edges, index, otherIndex);
+                                KeepRange(edges, index, otherIndex);
                             }
                             trimmed = true;
                             break;
@@ -2042,7 +2042,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static void Smethod22(List<IDrawObject> drawObjects, int index, int otherIndex)
+        private static void KeepRange(List<IDrawObject> drawObjects, int index, int otherIndex)
         {
             int count = drawObjects.Count;
             for (int i = otherIndex + 1; i < count; i++)
@@ -2103,20 +2103,20 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static PreviewEdge Smethod24(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static PreviewEdge CreateCornerEdge(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             PreviewEdge @class = new();
             if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve &&
                 secondDrawObject is LineTool { ObjectType: CommonEnums.EShape.Line } line)
             {
-                List<UnitPoint> list = Smethod27(firstDrawObject);
+                List<UnitPoint> list = SampleEdge(firstDrawObject);
                 UnitPoint[] polylinePoints = LineHelper.GetPolylinePoints(line, list.Count);
                 @class.Points.AddRange(polylinePoints);
             }
             else if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && secondDrawObject.ObjectType == CommonEnums.EShape.Curve)
             {
-                List<UnitPoint> unitPoints = Smethod27(firstDrawObject);
-                List<UnitPoint> otherUnitPoints = Smethod27(secondDrawObject);
+                List<UnitPoint> unitPoints = SampleEdge(firstDrawObject);
+                List<UnitPoint> otherUnitPoints = SampleEdge(secondDrawObject);
                 int num = unitPoints.Count - otherUnitPoints.Count;
                 if (num > 0)
                 {
@@ -2142,12 +2142,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return @class;
         }
 
-        private static double Smethod25(double double_2, double double_3)
+        private static double HorizontalBevelOffset(double angle, double height)
         {
-            return double_3 * Math.Tan(ConversionHelper.DegressToRadians(double_2));
+            return height * Math.Tan(ConversionHelper.DegressToRadians(angle));
         }
 
-        private static CloseShapeTool? Smethod26(CAMShapeTool camShape)
+        private static CloseShapeTool? FindContourWithoutId(CAMShapeTool camShape)
         {
             bool flag = false;
             CloseShapeTool? result = null;
@@ -2171,7 +2171,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return result;
         }
 
-        private static List<UnitPoint> Smethod27(IDrawObject edge)
+        private static List<UnitPoint> SampleEdge(IDrawObject edge)
         {
             int samplePoints = bool_0 ? 360 : 180;
             return edge switch
@@ -2182,7 +2182,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             };
         }
 
-        private static List<Point> Smethod28(List<UnitPoint> unitPoints)
+        private static List<Point> ToPoints(List<UnitPoint> unitPoints)
         {
             List<Point> pointCollection = new(unitPoints.Count);
             for (int i = 0; i < unitPoints.Count; i++)
@@ -2193,40 +2193,40 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return pointCollection;
         }
 
-        private static ExtrusionHeights Smethod29(IBevel? bevel, ExtrusionHeights? class1314_0)
+        private static ExtrusionHeights ResolveHeights(IBevel? bevel, ExtrusionHeights? previous)
         {
             if (bevel == null)
             {
-                if (class1314_0 == null)
+                if (previous == null)
                 {
                     ExtrusionHeights @class = new()
                     {
-                        Double_1 = double_1
+                        SideHeight = _thickness
                     };
                     return @class;
                 }
                 ExtrusionHeights class2 = new()
                 {
-                    Double_4 = class1314_0.Double_4,
-                    Double_2 = class1314_0.Double_2,
-                    Double_1 = class1314_0.Double_1,
-                    Double_3 = class1314_0.Double_3,
-                    Double_0 = class1314_0.Double_0
+                    BottomAngle = previous.BottomAngle,
+                    BottomHeight = previous.BottomHeight,
+                    SideHeight = previous.SideHeight,
+                    TopAngle = previous.TopAngle,
+                    TopHeight = previous.TopHeight
                 };
                 return class2;
             }
             ExtrusionHeights class3 = new()
             {
-                Double_4 = bevel.BottomAngle,
-                Double_2 = bevel.BottomHeight,
-                Double_1 = bevel.SideHeight,
-                Double_3 = bevel.TopAngle,
-                Double_0 = bevel.TopHeight
+                BottomAngle = bevel.BottomAngle,
+                BottomHeight = bevel.BottomHeight,
+                SideHeight = bevel.SideHeight,
+                TopAngle = bevel.TopAngle,
+                TopHeight = bevel.TopHeight
             };
             return class3;
         }
 
-        private static void Smethod30(CloseShapeTool? closeShape, BevelCuttingType bevelCuttingType)
+        private static void StoreBevelContour(CloseShapeTool? closeShape, BevelCuttingType bevelCuttingType)
         {
             BevelFaceShapes? preview = bevelCuttingType switch
             {
@@ -2242,15 +2242,15 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
             if (closeShape.IsOuterShape)
             {
-                preview.CloseShapeTool_0 = closeShape;
+                preview.Outer = closeShape;
             }
             else
             {
-                preview.List_0.Add(closeShape);
+                preview.Inner.Add(closeShape);
             }
         }
 
-        private static void Smethod31(ref CloseShapeTool firstCloseShape, ref CloseShapeTool secondCloseShape, ref CloseShapeTool thirdCloseShape)
+        private static void AlignStartEdges(ref CloseShapeTool firstCloseShape, ref CloseShapeTool secondCloseShape, ref CloseShapeTool thirdCloseShape)
         {
             int num = -1;
             int num2 = 0;
@@ -2283,70 +2283,70 @@ namespace SteelsFab.CadCam.CAM.Bevel
             thirdCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ReOrderShapes(num4, thirdCloseShape.CloseShapeParam.DrawingObjects);
         }
 
-        private static bool Smethod32(IBevel? bevel)
+        private static bool ValidateBevel(IBevel? bevel)
         {
             IsTopBevelProper = false;
             IsBottomBevelProper = false;
-            if (camshapeTool_0 is not { } shape)
+            if (_shape is not { } shape)
             {
                 return false;
             }
 
             CAMShapeTool camshapeTool_ = ShapeHelper.CloneCamShapeWithSameId(shape);
-            Smethod3(ref camshapeTool_, bevel);
-            IsTopBevelProper = Smethod33(camshapeTool_, MTopBevelCamShape, bevel, BevelCuttingType.Top);
-            IsBottomBevelProper = Smethod33(camshapeTool_, MBottomBevelCamShape, bevel, BevelCuttingType.Bottom);
+            ApplyBevelToShape(ref camshapeTool_, bevel);
+            IsTopBevelProper = IsBevelFaceValid(camshapeTool_, MTopBevelCamShape, bevel, BevelCuttingType.Top);
+            IsBottomBevelProper = IsBevelFaceValid(camshapeTool_, MBottomBevelCamShape, bevel, BevelCuttingType.Bottom);
             ValidAdjacentEdges = true;
-            bool flag = true;
-            bool flag2 = true;
+            bool topContinuous = true;
+            bool bottomContinuous = true;
             if (bevel != null && bevel.AppliedOn == 0)
             {
-                flag = Smethod44(camshapeTool_, BevelCuttingType.Top);
-                flag2 = Smethod44(camshapeTool_, BevelCuttingType.Bottom);
+                topContinuous = AreBevelContoursContinuous(camshapeTool_, BevelCuttingType.Top);
+                bottomContinuous = AreBevelContoursContinuous(camshapeTool_, BevelCuttingType.Bottom);
             }
-            if (!flag || !flag2)
+            if (!topContinuous || !bottomContinuous)
             {
                 ValidAdjacentEdges = false;
             }
             return IsTopBevelProper && IsBottomBevelProper;
         }
 
-        private static bool Smethod33(CAMShapeTool camShape, BevelFaceShapes? class1311_3, IBevel? bevel, BevelCuttingType bevelCuttingType)
+        private static bool IsBevelFaceValid(CAMShapeTool camShape, BevelFaceShapes? face, IBevel? bevel, BevelCuttingType bevelCuttingType)
         {
-            return class1311_3 != null && MSideBevelCamShape is { } side
+            return face != null && MSideBevelCamShape is { } side
                 && BevelOffset.ValidateBevelOffset(MCurrentCanvas, camShape, bevelCuttingType, bool3: false)
-                && Smethod34(class1311_3) && Smethod40(side, class1311_3, bevelCuttingType, bevel);
+                && HasNoContourCollisions(face) && IsFaceConsistentWithSide(side, face, bevelCuttingType, bevel);
         }
 
-        private static bool Smethod34(BevelFaceShapes class1311_3)
+        private static bool HasNoContourCollisions(BevelFaceShapes face)
         {
-            if (class1311_3.CloseShapeTool_0 is not { } outer)
+            if (face.Outer is not { } outer)
             {
                 return false;
             }
 
-            bool flag = false;
-            bool flag2 = false;
-            if (class1311_3.List_0.Count > 0)
+            bool intersects = false;
+            bool notContained = false;
+            if (face.Inner.Count > 0)
             {
-                for (int i = 0; i < class1311_3.List_0.Count; i++)
+                for (int i = 0; i < face.Inner.Count; i++)
                 {
-                    CloseShapeTool closeShapeTool = class1311_3.List_0[i];
-                    if (closeShapeTool != null && ((flag = Smethod35(outer, closeShapeTool)) || (flag2 = Smethod36(outer, closeShapeTool))))
+                    CloseShapeTool closeShapeTool = face.Inner[i];
+                    if (closeShapeTool != null && ((intersects = ContoursIntersect(outer, closeShapeTool)) || (notContained = IsNotContained(outer, closeShapeTool))))
                     {
                         break;
                     }
                 }
-                if (class1311_3.List_0.Count > 1 && !flag && !flag2)
+                if (face.Inner.Count > 1 && !intersects && !notContained)
                 {
                     bool flag3 = false;
-                    for (int j = 0; j < class1311_3.List_0.Count; j++)
+                    for (int j = 0; j < face.Inner.Count; j++)
                     {
-                        CloseShapeTool closeShapeTool_ = class1311_3.List_0[j];
-                        for (int k = j + 1; k < class1311_3.List_0.Count; k++)
+                        CloseShapeTool closeShapeTool_ = face.Inner[j];
+                        for (int k = j + 1; k < face.Inner.Count; k++)
                         {
-                            CloseShapeTool closeShape = class1311_3.List_0[k];
-                            if (flag = Smethod35(closeShapeTool_, closeShape))
+                            CloseShapeTool closeShape = face.Inner[k];
+                            if (intersects = ContoursIntersect(closeShapeTool_, closeShape))
                             {
                                 flag3 = true;
                                 break;
@@ -2359,27 +2359,27 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     }
                 }
             }
-            return !flag && !flag2;
+            return !intersects && !notContained;
         }
 
-        private static bool Smethod35(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
+        private static bool ContoursIntersect(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
         {
             ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(firstCloseShape, secondCloseShape);
             return manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection;
         }
 
-        private static bool Smethod36(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
+        private static bool IsNotContained(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
         {
             ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.CheckBevelContourContainment(firstCloseShape, secondCloseShape);
             return manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside;
         }
 
-        private static bool Smethod39(IDrawObject? firstDrawObject, IDrawObject? secondDrawObject)
+        private static bool IsSameShapeType(IDrawObject? firstDrawObject, IDrawObject? secondDrawObject)
         {
             return firstDrawObject != null && secondDrawObject != null && firstDrawObject.ObjectType == secondDrawObject.ObjectType;
         }
 
-        private static bool Smethod40(BevelFaceShapes class1311_3, BevelFaceShapes class1311_4, BevelCuttingType bevelCuttingType, IBevel? bevel)
+        private static bool IsFaceConsistentWithSide(BevelFaceShapes side, BevelFaceShapes face, BevelCuttingType bevelCuttingType, IBevel? bevel)
         {
             try
             {
@@ -2390,7 +2390,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         return true;
                     }
-                    if (class1311_3.CloseShapeTool_0 is not { } sideOuter || class1311_4.CloseShapeTool_0 is not { } bevelOuter)
+                    if (side.Outer is not { } sideOuter || face.Outer is not { } bevelOuter)
                     {
                         return false;
                     }
@@ -2398,32 +2398,32 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         CloseShapeTool? closeShapeTool = sideOuter.Id is null
                             ? sideOuter
-                            : class1311_3.List_0.Find(contour => contour.Id is null);
+                            : side.Inner.Find(contour => contour.Id is null);
                         if (closeShapeTool == null)
                         {
                             return false;
                         }
-                        int num = class1311_3.List_0.IndexOf(closeShapeTool);
+                        int num = side.Inner.IndexOf(closeShapeTool);
                         CloseShapeTool closeShapeTool_ = bevelOuter;
                         if (num > -1)
                         {
-                            closeShapeTool_ = class1311_4.List_0[num];
+                            closeShapeTool_ = face.Inner[num];
                         }
-                        flag = Smethod41(closeShapeTool, closeShapeTool_, bevelCuttingType, bevel);
+                        flag = IsContourOnExpectedSide(closeShapeTool, closeShapeTool_, bevelCuttingType, bevel);
                     }
                     else
                     {
-                        if (!(flag = Smethod41(sideOuter, bevelOuter, bevelCuttingType, bevel)))
+                        if (!(flag = IsContourOnExpectedSide(sideOuter, bevelOuter, bevelCuttingType, bevel)))
                         {
                             return flag;
                         }
-                        for (int index = 0; index < class1311_3.List_0.Count; index++)
+                        for (int index = 0; index < side.Inner.Count; index++)
                         {
-                            CloseShapeTool closeShape = class1311_3.List_0[index];
-                            CloseShapeTool secondCloseShape = class1311_4.List_0[index];
-                            if (flag = Smethod41(closeShape, secondCloseShape, bevelCuttingType, bevel))
+                            CloseShapeTool closeShape = side.Inner[index];
+                            CloseShapeTool secondCloseShape = face.Inner[index];
+                            if (flag = IsContourOnExpectedSide(closeShape, secondCloseShape, bevelCuttingType, bevel))
                             {
-                                flag = Smethod42(bevelOuter, closeShape) && Smethod42(bevelOuter, secondCloseShape);
+                                flag = IsContourInside(bevelOuter, closeShape) && IsContourInside(bevelOuter, secondCloseShape);
                             }
                             if (!flag)
                             {
@@ -2443,7 +2443,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        private static bool Smethod41(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType, IBevel bevel)
+        private static bool IsContourOnExpectedSide(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType, IBevel bevel)
         {
             bool flag = false;
             switch (bevelCuttingType)
@@ -2458,7 +2458,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 default:
                     break;
             }
-            bool flag2 = true;
+            bool isContourInside = true;
             if (firstCloseShape.IsOuterShape)
             {
                 if (flag)
@@ -2466,19 +2466,19 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     switch (bevelCuttingType)
                     {
                         case BevelCuttingType.Top:
-                            flag2 = Smethod42(firstCloseShape, secondCloseShape);
+                            isContourInside = IsContourInside(firstCloseShape, secondCloseShape);
                             break;
                         case BevelCuttingType.Bottom:
-                            flag2 = Smethod42(secondCloseShape, firstCloseShape);
+                            isContourInside = IsContourInside(secondCloseShape, firstCloseShape);
                             break;
                         case BevelCuttingType.Side:
                         default:
                             break;
                     }
                 }
-                if (!flag2)
+                if (!isContourInside)
                 {
-                    return flag2;
+                    return isContourInside;
                 }
             }
             else
@@ -2488,31 +2488,31 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     switch (bevelCuttingType)
                     {
                         case BevelCuttingType.Top:
-                            flag2 = Smethod42(secondCloseShape, firstCloseShape);
+                            isContourInside = IsContourInside(secondCloseShape, firstCloseShape);
                             break;
                         case BevelCuttingType.Bottom:
-                            flag2 = Smethod42(firstCloseShape, secondCloseShape);
+                            isContourInside = IsContourInside(firstCloseShape, secondCloseShape);
                             break;
                         case BevelCuttingType.Side:
                         default:
                             break;
                     }
                 }
-                if (!flag2)
+                if (!isContourInside)
                 {
-                    return flag2;
+                    return isContourInside;
                 }
             }
-            return flag2;
+            return isContourInside;
         }
 
-        private static bool Smethod42(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
+        private static bool IsContourInside(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
         {
             ManualNestingCollisionResult manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(firstCloseShape, secondCloseShape);
             return manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.IsInside;
         }
 
-        private static bool Smethod44(CAMShapeTool camShape, BevelCuttingType bevelCuttingType)
+        private static bool AreBevelContoursContinuous(CAMShapeTool camShape, BevelCuttingType bevelCuttingType)
         {
             CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
             CloseShapeTool? closeShapeTool_ = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape;
@@ -2520,7 +2520,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 closeShapeTool_ = camShape.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape;
             }
-            if (!Smethod45(closedShapeOuterLayer, closeShapeTool_))
+            if (!IsContourContinuous(closedShapeOuterLayer, closeShapeTool_))
             {
                 return false;
             }
@@ -2537,7 +2537,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             closeShapeTool_ = closeShapeTool.BottomBevelCloseShape;
                         }
-                        if (!Smethod45(closeShapeTool, closeShapeTool_))
+                        if (!IsContourContinuous(closeShapeTool, closeShapeTool_))
                         {
                             break;
                         }
@@ -2550,7 +2550,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return false;
         }
 
-        private static bool Smethod45(CloseShapeTool? firstCloseShape, CloseShapeTool? secondCloseShape)
+        private static bool IsContourContinuous(CloseShapeTool? firstCloseShape, CloseShapeTool? secondCloseShape)
         {
             if (firstCloseShape != null && secondCloseShape != null)
             {
@@ -2594,7 +2594,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         internal static IReadOnlyList<SceneMesh>? Get3DMeshGeometries()
         {
-            List<SceneMesh>? meshes = Smethod56(Smethod53(), out bool topValid, out bool bottomValid);
+            List<SceneMesh>? meshes = BuildMeshes(BuildExtrusionContours(), out bool topValid, out bool bottomValid);
             IsTopBevelProper &= topValid;
             IsBottomBevelProper &= bottomValid;
             return meshes;
@@ -2607,59 +2607,59 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 return null;
             }
 
-            ExtrusionContours contours = Smethod53();
-            return () => Smethod56(contours, out _, out _);
+            ExtrusionContours contours = BuildExtrusionContours();
+            return () => BuildMeshes(contours, out _, out _);
         }
 
-        private static ExtrusionContours Smethod53()
+        private static ExtrusionContours BuildExtrusionContours()
         {
             ExtrusionContours @class = new();
-            if (class1308_0 == null)
+            if (_previewData == null)
             {
                 return @class;
             }
-            BevelPreviewData class2 = class1308_0;
-            @class.List_0 = Smethod54(class2.Class1309_0);
-            for (int i = 0; i < class2.List_0.Count; i++)
+            BevelPreviewData class2 = _previewData;
+            @class.Outer = BuildExtrusionPoints(class2.Outer);
+            for (int i = 0; i < class2.Inner.Count; i++)
             {
-                PreviewContour class1309_ = class2.List_0[i];
-                List<ExtrusionPoint> item = Smethod54(class1309_);
-                @class.List_1.Add(item);
+                PreviewContour class1309_ = class2.Inner[i];
+                List<ExtrusionPoint> item = BuildExtrusionPoints(class1309_);
+                @class.Inner.Add(item);
             }
-            class1308_0 = null;
+            _previewData = null;
             return @class;
         }
 
-        private static List<ExtrusionPoint> Smethod54(PreviewContour class1309_0)
+        private static List<ExtrusionPoint> BuildExtrusionPoints(PreviewContour contour)
         {
             List<ExtrusionPoint> list = [];
-            int num = Smethod55(class1309_0.List_1);
+            int num = FirstBevelledEdgeIndex(contour.SideEdges);
             int num2 = 0;
             ExtrusionHeights? class1314_ = null;
-            while (num2 < class1309_0.List_1.Count)
+            while (num2 < contour.SideEdges.Count)
             {
-                PreviewEdge @class = class1309_0.List_1[num];
-                List<Point> pointCollection = Smethod28(@class.Points);
-                List<Point> pointCollection2 = Smethod28(@class.Points);
-                List<Point> pointCollection3 = Smethod28(@class.Points);
-                if (num < class1309_0.List_0.Count)
+                PreviewEdge @class = contour.SideEdges[num];
+                List<Point> pointCollection = ToPoints(@class.Points);
+                List<Point> pointCollection2 = ToPoints(@class.Points);
+                List<Point> pointCollection3 = ToPoints(@class.Points);
+                if (num < contour.TopEdges.Count)
                 {
-                    PreviewEdge class2 = class1309_0.List_0[num];
-                    pointCollection2 = Smethod28(class2.Points);
+                    PreviewEdge class2 = contour.TopEdges[num];
+                    pointCollection2 = ToPoints(class2.Points);
                 }
-                if (num < class1309_0.List_2.Count)
+                if (num < contour.BottomEdges.Count)
                 {
-                    PreviewEdge class3 = class1309_0.List_2[num];
-                    pointCollection3 = Smethod28(class3.Points);
+                    PreviewEdge class3 = contour.BottomEdges[num];
+                    pointCollection3 = ToPoints(class3.Points);
                 }
-                ExtrusionHeights class4 = Smethod29(@class.Bevel, class1314_);
+                ExtrusionHeights class4 = ResolveHeights(@class.Bevel, class1314_);
                 ExtrusionHeights class5 = new()
                 {
-                    Double_4 = class4.Double_4,
-                    Double_2 = class4.Double_2,
-                    Double_1 = class4.Double_1,
-                    Double_3 = class4.Double_3,
-                    Double_0 = class4.Double_0
+                    BottomAngle = class4.BottomAngle,
+                    BottomHeight = class4.BottomHeight,
+                    SideHeight = class4.SideHeight,
+                    TopAngle = class4.TopAngle,
+                    TopHeight = class4.TopHeight
                 };
                 class1314_ = class5;
                 if (pointCollection.Count == pointCollection2.Count && pointCollection.Count == pointCollection3.Count)
@@ -2668,10 +2668,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         list.Add(new ExtrusionPoint
                         {
-                            Point_0 = pointCollection[i],
-                            Point_2 = pointCollection3[i],
-                            Point_1 = pointCollection2[i],
-                            Class1314_0 = class4
+                            SidePoint = pointCollection[i],
+                            BottomPoint = pointCollection3[i],
+                            TopPoint = pointCollection2[i],
+                            Heights = class4
                         });
                     }
                 }
@@ -2685,10 +2685,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             list.Add(new ExtrusionPoint
                             {
-                                Point_0 = pointCollection[j],
-                                Point_2 = pointCollection[j],
-                                Point_1 = pointCollection[j],
-                                Class1314_0 = class4
+                                SidePoint = pointCollection[j],
+                                BottomPoint = pointCollection[j],
+                                TopPoint = pointCollection[j],
+                                Heights = class4
                             });
                         }
                     }
@@ -2698,10 +2698,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             list.Add(new ExtrusionPoint
                             {
-                                Point_0 = pointCollection[k],
-                                Point_2 = pointCollection3[k],
-                                Point_1 = pointCollection[k],
-                                Class1314_0 = class4
+                                SidePoint = pointCollection[k],
+                                BottomPoint = pointCollection3[k],
+                                TopPoint = pointCollection[k],
+                                Heights = class4
                             });
                         }
                     }
@@ -2711,17 +2711,17 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             list.Add(new ExtrusionPoint
                             {
-                                Point_0 = pointCollection[l],
-                                Point_2 = pointCollection[l],
-                                Point_1 = pointCollection2[l],
-                                Class1314_0 = class4
+                                SidePoint = pointCollection[l],
+                                BottomPoint = pointCollection[l],
+                                TopPoint = pointCollection2[l],
+                                Heights = class4
                             });
                         }
                     }
                 }
                 num2++;
                 num++;
-                if (num == class1309_0.List_1.Count)
+                if (num == contour.SideEdges.Count)
                 {
                     num = 0;
                 }
@@ -2729,28 +2729,28 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return list;
         }
 
-        private static int Smethod55(List<PreviewEdge> previewEdges)
+        private static int FirstBevelledEdgeIndex(List<PreviewEdge> previewEdges)
         {
             int num = previewEdges.FindIndex(edge => edge.Bevel != null);
             return num < 0 ? 0 : num;
         }
 
-        private static List<SceneMesh>? Smethod56(ExtrusionContours contours, out bool topValid, out bool bottomValid)
+        private static List<SceneMesh>? BuildMeshes(ExtrusionContours contours, out bool topValid, out bool bottomValid)
         {
             topValid = true;
             bottomValid = true;
             List<SceneMesh> meshes = [];
-            int last = contours.List_0.Count - 1;
+            int last = contours.Outer.Count - 1;
             if (last > 0)
             {
-                SceneMesh? top = Smethod58(contours.List_0, contours.List_1, bool_4: true);
+                SceneMesh? top = BuildCapMesh(contours.Outer, contours.Inner, isTop: true);
                 if (top == null)
                 {
                     topValid = false;
                     return null;
                 }
 
-                SceneMesh? bottom = Smethod58(contours.List_0, contours.List_1, bool_4: false);
+                SceneMesh? bottom = BuildCapMesh(contours.Outer, contours.Inner, isTop: false);
                 if (bottom == null)
                 {
                     bottomValid = false;
@@ -2759,33 +2759,33 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
                 meshes.Add(top);
                 meshes.Add(bottom);
-                meshes.Add(Smethod57(contours.List_0));
+                meshes.Add(BuildWallMesh(contours.Outer));
             }
 
-            foreach (List<ExtrusionPoint> inner in contours.List_1)
+            foreach (List<ExtrusionPoint> inner in contours.Inner)
             {
                 if (inner.Count > 1)
                 {
-                    meshes.Add(Smethod57(inner));
+                    meshes.Add(BuildWallMesh(inner));
                 }
             }
             return meshes;
         }
 
-        private static SceneMesh Smethod57(List<ExtrusionPoint> contour)
+        private static SceneMesh BuildWallMesh(List<ExtrusionPoint> contour)
         {
             List<Vector3> positions = new(contour.Count * 12);
             List<int> indices = new(contour.Count * 18);
             for (int i = 1; i < contour.Count; i++)
             {
-                Smethod59(contour[i - 1], contour[i], positions, indices);
+                AddSegmentFaces(contour[i - 1], contour[i], positions, indices);
             }
 
-            Smethod59(contour[^1], contour[0], positions, indices);
+            AddSegmentFaces(contour[^1], contour[0], positions, indices);
             return new SceneMesh([.. positions], [], [.. indices]);
         }
 
-        private static SceneMesh? Smethod58(List<ExtrusionPoint> firstExtrusionPoints, List<List<ExtrusionPoint>> secondExtrusionPoints, bool bool_4)
+        private static SceneMesh? BuildCapMesh(List<ExtrusionPoint> firstExtrusionPoints, List<List<ExtrusionPoint>> secondExtrusionPoints, bool isTop)
         {
             ExtrusionPoint? @class = firstExtrusionPoints.FirstOrDefault();
             if (@class == null)
@@ -2795,12 +2795,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
             List<Point> list = [];
             double num;
-            if (bool_4)
+            if (isTop)
             {
-                num = @class.Class1314_0.Double_1 + @class.Class1314_0.Double_0 + @class.Class1314_0.Double_2;
+                num = @class.Heights.SideHeight + @class.Heights.TopHeight + @class.Heights.BottomHeight;
                 foreach (ExtrusionPoint item in firstExtrusionPoints)
                 {
-                    list.Add(item.Point_1);
+                    list.Add(item.TopPoint);
                 }
             }
             else
@@ -2808,18 +2808,18 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 num = 0.0;
                 foreach (ExtrusionPoint extrusionPoint in firstExtrusionPoints)
                 {
-                    list.Add(extrusionPoint.Point_2);
+                    list.Add(extrusionPoint.BottomPoint);
                 }
             }
             List<List<Point>> holes = [];
-            if (bool_4)
+            if (isTop)
             {
                 foreach (List<ExtrusionPoint> extrusionPoints in secondExtrusionPoints)
                 {
                     List<Point> points = [];
                     foreach (ExtrusionPoint otherExtrusionPoint in extrusionPoints)
                     {
-                        points.Add(otherExtrusionPoint.Point_1);
+                        points.Add(otherExtrusionPoint.TopPoint);
                     }
                     holes.Add(points);
                 }
@@ -2831,7 +2831,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     List<Point> otherPoints = [];
                     foreach (ExtrusionPoint thirdExtrusionPoint in otherExtrusionPoints)
                     {
-                        otherPoints.Add(thirdExtrusionPoint.Point_2);
+                        otherPoints.Add(thirdExtrusionPoint.BottomPoint);
                     }
                     holes.Add(otherPoints);
                 }
@@ -2840,32 +2840,32 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return Surface3DHelper.CreateSurface(list, holes, num);
         }
 
-        private static void Smethod59(ExtrusionPoint class1313_0, ExtrusionPoint class1313_1, List<Vector3> positions, List<int> indices)
+        private static void AddSegmentFaces(ExtrusionPoint start, ExtrusionPoint end, List<Vector3> positions, List<int> indices)
         {
-            Vector3 point3D_ = ToVertex(class1313_0.Point_2.X, class1313_0.Point_2.Y, 0.0);
-            Vector3 point3D_2 = ToVertex(class1313_1.Point_2.X, class1313_1.Point_2.Y, 0.0);
-            Vector3 point3D_3 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2);
-            Vector3 point3D_4 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2);
-            Vector3 point3D_5 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2);
-            Vector3 point3D_6 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2);
-            Vector3 point3D_7 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_1 + class1313_1.Class1314_0.Double_2);
-            Vector3 point3D_8 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_1 + class1313_0.Class1314_0.Double_2);
-            Vector3 point3D_9 = ToVertex(class1313_0.Point_0.X, class1313_0.Point_0.Y, class1313_0.Class1314_0.Double_2 + class1313_0.Class1314_0.Double_1);
-            Vector3 point3D_10 = ToVertex(class1313_1.Point_0.X, class1313_1.Point_0.Y, class1313_1.Class1314_0.Double_2 + class1313_1.Class1314_0.Double_1);
-            Vector3 point3D_11 = ToVertex(class1313_1.Point_1.X, class1313_1.Point_1.Y, class1313_1.Class1314_0.Double_1 + class1313_1.Class1314_0.Double_2 + class1313_1.Class1314_0.Double_0);
-            Vector3 point3D_12 = ToVertex(class1313_0.Point_1.X, class1313_0.Point_1.Y, class1313_0.Class1314_0.Double_1 + class1313_0.Class1314_0.Double_2 + class1313_0.Class1314_0.Double_0);
-            Smethod60(point3D_, point3D_2, point3D_3, point3D_4, positions, indices);
-            Smethod60(point3D_5, point3D_6, point3D_7, point3D_8, positions, indices);
-            Smethod60(point3D_9, point3D_10, point3D_11, point3D_12, positions, indices);
+            Vector3 point3D_ = ToVertex(start.BottomPoint.X, start.BottomPoint.Y, 0.0);
+            Vector3 point3D_2 = ToVertex(end.BottomPoint.X, end.BottomPoint.Y, 0.0);
+            Vector3 point3D_3 = ToVertex(end.SidePoint.X, end.SidePoint.Y, end.Heights.BottomHeight);
+            Vector3 point3D_4 = ToVertex(start.SidePoint.X, start.SidePoint.Y, start.Heights.BottomHeight);
+            Vector3 point3D_5 = ToVertex(start.SidePoint.X, start.SidePoint.Y, start.Heights.BottomHeight);
+            Vector3 point3D_6 = ToVertex(end.SidePoint.X, end.SidePoint.Y, end.Heights.BottomHeight);
+            Vector3 point3D_7 = ToVertex(end.SidePoint.X, end.SidePoint.Y, end.Heights.SideHeight + end.Heights.BottomHeight);
+            Vector3 point3D_8 = ToVertex(start.SidePoint.X, start.SidePoint.Y, start.Heights.SideHeight + start.Heights.BottomHeight);
+            Vector3 point3D_9 = ToVertex(start.SidePoint.X, start.SidePoint.Y, start.Heights.BottomHeight + start.Heights.SideHeight);
+            Vector3 point3D_10 = ToVertex(end.SidePoint.X, end.SidePoint.Y, end.Heights.BottomHeight + end.Heights.SideHeight);
+            Vector3 point3D_11 = ToVertex(end.TopPoint.X, end.TopPoint.Y, end.Heights.SideHeight + end.Heights.BottomHeight + end.Heights.TopHeight);
+            Vector3 point3D_12 = ToVertex(start.TopPoint.X, start.TopPoint.Y, start.Heights.SideHeight + start.Heights.BottomHeight + start.Heights.TopHeight);
+            AddQuad(point3D_, point3D_2, point3D_3, point3D_4, positions, indices);
+            AddQuad(point3D_5, point3D_6, point3D_7, point3D_8, positions, indices);
+            AddQuad(point3D_9, point3D_10, point3D_11, point3D_12, positions, indices);
         }
 
-        private static void Smethod60(Vector3 point3D_0, Vector3 point3D_1, Vector3 point3D_2, Vector3 point3D_3, List<Vector3> positions, List<int> indices)
+        private static void AddQuad(Vector3 first, Vector3 second, Vector3 third, Vector3 fourth, List<Vector3> positions, List<int> indices)
         {
             int index = positions.Count;
-            positions.Add(point3D_0);
-            positions.Add(point3D_1);
-            positions.Add(point3D_2);
-            positions.Add(point3D_3);
+            positions.Add(first);
+            positions.Add(second);
+            positions.Add(third);
+            positions.Add(fourth);
             indices.Add(index);
             indices.Add(index + 1);
             indices.Add(index + 2);
@@ -2879,7 +2879,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return new((float)x, (float)y, (float)z);
         }
 
-        private static void Smethod61(CloseShapeTool closeShape)
+        private static void RemoveGeneratedCurves(CloseShapeTool closeShape)
         {
             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShape);
         }
