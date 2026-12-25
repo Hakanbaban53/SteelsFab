@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Canvases;
-using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.CAM.Remnants;
 using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
@@ -2383,14 +2382,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            using Stream stream = new FileStream(fileName, FileMode.Create);
-            if (File.Exists(fileName))
-            {
-                using StreamWriter streamWriter = new(stream);
-                streamWriter.Write(stringBuilder.ToString());
-                streamWriter.Close();
-            }
-            stream.Close();
+            File.WriteAllText(fileName, stringBuilder.ToString());
         }
 
         private static void AppendCuttingSpeedChange(double previousSpeed, double speed, ref StringBuilder stringBuilder)
@@ -2449,35 +2441,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool HasBevelShapes()
         {
-            if (CurrentCanvas == null)
-            {
-                return false;
-            }
-            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
-            {
-                return false;
-            }
-            List<CAMShapeTool> currentCamShapes = wPFCamCanvas.GetCurrentCamShapes();
-            if (currentCamShapes == null)
-            {
-                return false;
-            }
-            int num = 0;
-            while (true)
-            {
-                if (num < currentCamShapes.Count)
-                {
-                    CAMShapeTool cAMShapeTool = currentCamShapes[num];
-                    if (cAMShapeTool != null && BevelShapeHelper.HasAnyBevelCloseShape(cAMShapeTool))
-                    {
-                        break;
-                    }
-                    num++;
-                    continue;
-                }
-                return false;
-            }
-            return true;
+            return (CurrentCanvas as CamCanvas)?.GetCurrentCamShapes()?.Exists(shape => shape != null && BevelShapeHelper.HasAnyBevelCloseShape(shape)) == true;
         }
 
     }
