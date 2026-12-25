@@ -58,8 +58,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             int version = ++previewVersion;
             try
             {
-                Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds,
-                    canvas.ConfigurationSettings.CuttingOffset);
+                Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds);
                 Func<IReadOnlyList<SceneMesh>?>? generateMeshes = Preview3DBevelHelper.Prepare3DMeshGeneration();
                 if (generateMeshes == null)
                 {

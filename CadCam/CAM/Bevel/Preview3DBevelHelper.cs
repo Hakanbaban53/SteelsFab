@@ -118,8 +118,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         internal sealed record BevelFaces(CAMShapeTool TopShape, BevelFaceContours Outer, IReadOnlyList<BevelFaceContours> Inner);
 
-        private static double _cuttingOffset;
-
         private static CAMShapeTool? _shape;
 
         private static BevelPreviewData? _previewData;
@@ -127,10 +125,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
         private static IReadOnlyList<string>? _edgeIds;
 
         private static double _thickness;
-
-        private const bool bool_0 = false;
-
-        private const bool bool_1 = false;
 
         public static bool ValidAdjacentEdges { get; private set; } = true;
 
@@ -146,10 +140,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         public static bool IsBottomBevelProper { get; set; }
 
-        public static void Initialize3DPreview(CommonCanvas wpfcommonCanvas1, CAMShapeTool camshapeTool1, int mode, double thickness, IReadOnlyList<string>? edgeIds, double cuttingOffset)
+        public static void Initialize3DPreview(CommonCanvas wpfcommonCanvas1, CAMShapeTool camshapeTool1, int mode, double thickness, IReadOnlyList<string>? edgeIds)
         {
             _edgeIds = edgeIds;
-            PrepareShape(wpfcommonCanvas1, camshapeTool1, mode, thickness, cuttingOffset);
+            PrepareShape(wpfcommonCanvas1, camshapeTool1, mode, thickness);
         }
 
         public static void GeneratePreviewDataOnDemand(IBevel? ibevel0)
@@ -265,11 +259,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 new(-0.2f, 0.2f, 1), FieldOfView: 60);
         }
 
-        private static void PrepareShape(CommonCanvas mCurrentCanvas, CAMShapeTool camShape, int mode, double thickness, double cuttingOffset)
+        private static void PrepareShape(CommonCanvas mCurrentCanvas, CAMShapeTool camShape, int mode, double thickness)
         {
             MCurrentCanvas = mCurrentCanvas;
             _thickness = thickness;
-            _cuttingOffset = cuttingOffset;
             _shape = ShapeHelper.CloneCamShapeWithSameId(camShape);
             _shape.Move(new UnitPoint(0.0 - _shape.BoundingBoxCenter.X, 0.0 - _shape.BoundingBoxCenter.Y));
             _shape.UpdateMeasurementsAndLocation();
@@ -470,9 +463,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
         {
             bool isInsideOffset = contour.IsOuterShape;
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(contour);
-            CloseShapeTool? closeShape = null;
-            closeShape = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(_cuttingOffset, isInsideOffset, closeShapeTool) as CloseShapeTool);
-            CloseShapeTool otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closeShape);
+            CloseShapeTool otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool);
             List<IDrawObject> drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherCloseShape.CloseShapeParam.DrawingObjects);
             int firstOriginalEdge = drawingObjects.FindIndex(edge => !edge.ShapeParam.IsGenerated);
             if (firstOriginalEdge < 0)
@@ -2173,7 +2164,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private static List<UnitPoint> SampleEdge(IDrawObject edge)
         {
-            int samplePoints = bool_0 ? 360 : 180;
+            const int samplePoints = 180;
             return edge switch
             {
                 CurveTool { ObjectType: CommonEnums.EShape.Curve } curve => [.. ArcHelper.GetPolylinePoints(curve, samplePoints)],

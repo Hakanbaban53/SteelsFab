@@ -1053,7 +1053,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             try
             {
-                if (PreviewBevel(camShape, bevel, edgeIds, CurrentCanvas.ConfigurationSettings.CuttingOffset))
+                if (PreviewBevel(camShape, bevel, edgeIds))
                 {
                     return true;
                 }
@@ -1090,10 +1090,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return result;
         }
 
-        private bool PreviewBevel(CAMShapeTool camShape, IBevel bevel, List<string> edgeIds, double cuttingOffset)
+        private bool PreviewBevel(CAMShapeTool camShape, IBevel bevel, List<string> edgeIds)
         {
             string text = MaterialThickness.FetchThicknessByMaterialThicknessID(CurrentCanvas.ConfigurationSettings.MaterialThicknessId);
-            Preview3DBevelHelper.Initialize3DPreview(CurrentCanvas, camShape, bevel.AppliedOn, text.ConvertToDoubleSafe(), edgeIds, cuttingOffset);
+            Preview3DBevelHelper.Initialize3DPreview(CurrentCanvas, camShape, bevel.AppliedOn, text.ConvertToDoubleSafe(), edgeIds);
             Preview3DBevelHelper.GeneratePreviewDataOnDemand(bevel);
             Preview3DBevelHelper.Dispose();
             return IsPreviewProper();

@@ -3289,7 +3289,7 @@ namespace SteelsFab.Tests
 
                 try
                 {
-                    Preview3DBevelHelper.Initialize3DPreview(canvas, part, 2, 0.5, [], canvas.ConfigurationSettings.CuttingOffset);
+                    Preview3DBevelHelper.Initialize3DPreview(canvas, part, 2, 0.5, []);
                     IReadOnlyList<SceneMesh>? initialMeshes = Preview3DBevelHelper.Get3DMeshGeometries();
                     Assert.NotNull(initialMeshes);
                     Assert.Equal(4, initialMeshes.Count);

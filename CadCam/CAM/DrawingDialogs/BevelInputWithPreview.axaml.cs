@@ -96,7 +96,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             try
             {
                 InitializeCuttingSequence(cuttingSequence);
-                Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds, configuration.CuttingOffset);
+                Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds);
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
