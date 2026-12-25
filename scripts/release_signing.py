@@ -26,6 +26,8 @@ def sign_bytes(data: bytes, private_key_base64: str) -> str:
         output_path = directory_path / "signature"
         input_path.write_bytes(data)
         key_path.write_bytes(key)
+        # The key is encrypted with the release password; openssl reads it from the environment.
+        password = ["-passin", "env:STEELSFAB_SIGNING_PASSWORD"] if os.environ.get("STEELSFAB_SIGNING_PASSWORD") else []
         result = subprocess.run(
             [
                 "openssl",
@@ -33,6 +35,7 @@ def sign_bytes(data: bytes, private_key_base64: str) -> str:
                 "-sha256",
                 "-sign",
                 str(key_path),
+                *password,
                 "-out",
                 str(output_path),
                 str(input_path),

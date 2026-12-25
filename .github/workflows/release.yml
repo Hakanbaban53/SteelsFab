@@ -2,16 +2,9 @@ name: Release Desktop
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*.*.*'
 
 permissions:
   contents: read
-
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
 
 jobs:
   prepare:
@@ -27,11 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            version="${GITHUB_REF_NAME#v}"
-          else
-            version="$(sed -n 's/.*<ApplicationRelease>\([^<]*\)<\/ApplicationRelease>.*/\1/p' Assets/Branding/Product.props)"
-          fi
+          version="$(sed -n 's/.*<ApplicationRelease>\([^<]*\)<\/ApplicationRelease>.*/\1/p' Assets/Branding/Product.props)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -77,7 +66,7 @@ jobs:
             platform: linux
             arch: arm64
             rid: linux-arm64
-          - runner: macos-13
+          - runner: macos-15-intel
             platform: macos
             arch: x64
             rid: osx-x64
@@ -87,8 +76,9 @@ jobs:
             rid: osx-arm64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
+    environment: release
     env:
-      STEELSFAB_UPDATE_PRIVATE_KEY_BASE64: ${{ secrets.STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 }}
+      VERSION: ${{ needs.prepare.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -96,92 +86,75 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - name: Publish desktop application
-        shell: pwsh
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-          RID: ${{ matrix.rid }}
-          PUBLISH_DIR: ${{ runner.temp }}/steelsfab-publish
-        run: dotnet publish Desktop/SteelsFab.Desktop.csproj -c Release -r $env:RID --self-contained -p:Version=$env:VERSION -warnaserror -o $env:PUBLISH_DIR
-      - name: Build Windows installer
+
+      - name: Publish application
+        shell: bash
+        run: dotnet publish Desktop/SteelsFab.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained -p:Version="$VERSION" -warnaserror -o "$RUNNER_TEMP/publish"
+
+      - name: Install Windows packaging tools
         if: matrix.platform == 'windows'
         shell: pwsh
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-          ARCH: ${{ matrix.arch }}
-          PUBLISH_DIR: ${{ runner.temp }}/steelsfab-publish
-          OUTPUT_DIR: ${{ runner.temp }}/steelsfab-release
         run: |
           choco install innosetup -y --no-progress
-          New-Item -ItemType Directory -Force -Path $env:OUTPUT_DIR | Out-Null
-          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
-          & $compiler "/DAppVersion=$env:VERSION" "/DPackageArch=win-$env:ARCH" "/DPayloadDir=$env:PUBLISH_DIR" "/O$env:OUTPUT_DIR" Installer/SteelsFab.iss
-          $asset = Get-ChildItem $env:OUTPUT_DIR -Filter '*.exe' | Select-Object -First 1
-          if ($null -eq $asset) { throw 'Inno Setup did not produce an installer.' }
-          python scripts/create_update_manifest.py --asset $asset.FullName --output (Join-Path $env:OUTPUT_DIR "update-windows-$env:ARCH.json") --version $env:VERSION --platform windows --arch $env:ARCH --require-signature
-      - name: Install WiX Toolset
-        if: matrix.platform == 'windows'
-        shell: pwsh
-        run: |
           dotnet tool install --global wix --version 5.0.2
-          $env:PATH = "$env:USERPROFILE\.dotnet\tools;$env:PATH"
-          "PATH=$env:USERPROFILE\.dotnet\tools;$env:PATH" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-      - name: Build Windows MSI
+          "$env:USERPROFILE\.dotnet\tools" >> $env:GITHUB_PATH
+
+      - name: Build Windows setup and MSI
         if: matrix.platform == 'windows'
         shell: pwsh
         env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-          ARCH: ${{ matrix.arch }}
-          PUBLISH_DIR: ${{ runner.temp }}/steelsfab-publish
-          OUTPUT_DIR: ${{ runner.temp }}/steelsfab-release
-        run: python scripts/package_release.py --publish-dir "$env:PUBLISH_DIR" --output-dir "$env:OUTPUT_DIR" --version "$env:VERSION" --platform windows --arch "$env:ARCH" --format msi --target "windows-$env:ARCH-msi" --require-signature
+          STEELSFAB_UPDATE_PRIVATE_KEY_BASE64: ${{ secrets.STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 }}
+          STEELSFAB_SIGNING_PASSWORD: ${{ secrets.STEELSFAB_SIGNING_PASSWORD }}
+        run: |
+          $publish = Join-Path $env:RUNNER_TEMP publish
+          $release = Join-Path $env:RUNNER_TEMP release
+          New-Item -ItemType Directory -Force -Path $release | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VERSION" "/DPackageArch=win-${{ matrix.arch }}" "/DPayloadDir=$publish" "/O$release" Installer/SteelsFab.iss
+          $setup = Get-ChildItem $release -Filter *.exe | Select-Object -First 1
+          if ($null -eq $setup) { throw 'Inno Setup did not produce an installer.' }
+          python scripts/create_update_manifest.py --asset $setup.FullName --output "$release/update-windows-${{ matrix.arch }}.json" --version $env:VERSION --platform windows --arch ${{ matrix.arch }} --require-signature
+          python scripts/package_release.py --publish-dir $publish --output-dir $release --version $env:VERSION --platform windows --arch ${{ matrix.arch }} --format msi --target windows-${{ matrix.arch }}-msi --require-signature
+
       - name: Install nfpm
         if: matrix.platform == 'linux'
-        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          NFPM_VERSION: 2.49.0
-          ARCH: ${{ matrix.arch }}
+          NFPM: 2.49.0
         run: |
           set -euo pipefail
-          case "$ARCH" in
-            x64) nfpm_arch=x86_64 ;;
-            arm64) nfpm_arch=arm64 ;;
-            *) exit 1 ;;
-          esac
-          directory="$RUNNER_TEMP/nfpm"
-          mkdir -p "$directory"
-          gh release download "v$NFPM_VERSION" --repo goreleaser/nfpm \
-            --pattern "nfpm_${NFPM_VERSION}_Linux_${nfpm_arch}.tar.gz" \
-            --pattern checksums.txt --dir "$directory"
-          (cd "$directory" && sha256sum --check --ignore-missing checksums.txt)
-          tar -xzf "$directory/nfpm_${NFPM_VERSION}_Linux_${nfpm_arch}.tar.gz" -C "$directory" nfpm
-          echo "$directory" >> "$GITHUB_PATH"
-      - name: Build Linux or macOS installer package
-        if: matrix.platform != 'windows'
-        shell: bash
+          asset="nfpm_${NFPM}_Linux_${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}.tar.gz"
+          dir="$RUNNER_TEMP/nfpm"
+          gh release download "v$NFPM" --repo goreleaser/nfpm --pattern "$asset" --pattern checksums.txt --dir "$dir"
+          (cd "$dir" && sha256sum --check --ignore-missing checksums.txt)
+          tar -xzf "$dir/$asset" -C "$dir" nfpm
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Build Linux packages
+        if: matrix.platform == 'linux'
         env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-          PLATFORM: ${{ matrix.platform }}
-          ARCH: ${{ matrix.arch }}
-          PUBLISH_DIR: ${{ runner.temp }}/steelsfab-publish
-          OUTPUT_DIR: ${{ runner.temp }}/steelsfab-release
+          STEELSFAB_UPDATE_PRIVATE_KEY_BASE64: ${{ secrets.STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 }}
+          STEELSFAB_SIGNING_PASSWORD: ${{ secrets.STEELSFAB_SIGNING_PASSWORD }}
         run: |
           set -euo pipefail
-          if [[ "$PLATFORM" == "linux" ]]; then
-            for format in deb rpm pacman; do
-              python3 scripts/package_release.py --publish-dir "$PUBLISH_DIR" --output-dir "$OUTPUT_DIR" \
-                --version "$VERSION" --platform linux --arch "$ARCH" --format "$format" \
-                --target "linux-$ARCH-$format" --require-signature
-            done
-          else
-            python3 scripts/package_release.py --publish-dir "$PUBLISH_DIR" --output-dir "$OUTPUT_DIR" \
-              --version "$VERSION" --platform macos --arch "$ARCH" --format pkg --require-signature
-          fi
+          for format in deb rpm pacman; do
+            python3 scripts/package_release.py --publish-dir "$RUNNER_TEMP/publish" --output-dir "$RUNNER_TEMP/release" \
+              --version "$VERSION" --platform linux --arch ${{ matrix.arch }} --format "$format" \
+              --target "linux-${{ matrix.arch }}-$format" --require-signature
+          done
+
+      - name: Build macOS package
+        if: matrix.platform == 'macos'
+        env:
+          STEELSFAB_UPDATE_PRIVATE_KEY_BASE64: ${{ secrets.STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 }}
+          STEELSFAB_SIGNING_PASSWORD: ${{ secrets.STEELSFAB_SIGNING_PASSWORD }}
+        run: |
+          python3 scripts/package_release.py --publish-dir "$RUNNER_TEMP/publish" --output-dir "$RUNNER_TEMP/release" \
+            --version "$VERSION" --platform macos --arch ${{ matrix.arch }} --format pkg --require-signature
+
       - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.platform }}-${{ matrix.arch }}
-          path: ${{ runner.temp }}/steelsfab-release/*
+          path: ${{ runner.temp }}/release/*
           if-no-files-found: error
           retention-days: 2
 
@@ -190,12 +163,9 @@ jobs:
     needs: [prepare, verify]
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    environment: release
     env:
-      STEELSFAB_UPDATE_PRIVATE_KEY_BASE64: ${{ secrets.STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 }}
-      STEELSFAB_ANDROID_KEYSTORE_BASE64: ${{ secrets.STEELSFAB_ANDROID_KEYSTORE_BASE64 }}
-      STEELSFAB_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.STEELSFAB_ANDROID_KEYSTORE_PASSWORD }}
-      STEELSFAB_ANDROID_KEY_ALIAS: ${{ secrets.STEELSFAB_ANDROID_KEY_ALIAS }}
-      STEELSFAB_ANDROID_KEY_PASSWORD: ${{ secrets.STEELSFAB_ANDROID_KEY_PASSWORD }}
+      VERSION: ${{ needs.prepare.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -214,8 +184,6 @@ jobs:
         run: dotnet workload install android
       - name: Build Android ARM64 APK
         shell: bash
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           set -euo pipefail
           dotnet publish Simulator/Android/SteelsFab.Simulator.Android.csproj \
@@ -228,7 +196,9 @@ jobs:
       - name: Sign Android APK and create update metadata
         shell: bash
         env:
-          VERSION: ${{ needs.prepare.outputs.version }}
+          STEELSFAB_ANDROID_KEYSTORE_BASE64: ${{ secrets.STEELSFAB_ANDROID_KEYSTORE_BASE64 }}
+          STEELSFAB_UPDATE_PRIVATE_KEY_BASE64: ${{ secrets.STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 }}
+          STEELSFAB_SIGNING_PASSWORD: ${{ secrets.STEELSFAB_SIGNING_PASSWORD }}
         run: |
           set -euo pipefail
           [[ -n "$STEELSFAB_ANDROID_KEYSTORE_BASE64" ]]
@@ -239,8 +209,8 @@ jobs:
           apk="release/SteelsFab-$VERSION-android-arm64.apk"
           apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           [[ -x "$apksigner" ]]
-          "$apksigner" sign --ks release.keystore --ks-pass "env:STEELSFAB_ANDROID_KEYSTORE_PASSWORD" \
-            --ks-key-alias "$STEELSFAB_ANDROID_KEY_ALIAS" --key-pass "env:STEELSFAB_ANDROID_KEY_PASSWORD" \
+          "$apksigner" sign --ks release.keystore --ks-pass "env:STEELSFAB_SIGNING_PASSWORD" \
+            --ks-key-alias steelsfab \
             --out "$apk" "$unsigned"
           rm -f "$unsigned"
           python3 scripts/create_update_manifest.py --asset "$apk" \
@@ -260,6 +230,7 @@ jobs:
     permissions:
       contents: write
     timeout-minutes: 20
+    environment: release
     steps:
       - uses: actions/checkout@v7
         with:
@@ -274,6 +245,7 @@ jobs:
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
           STEELSFAB_UPDATE_PRIVATE_KEY_BASE64: ${{ secrets.STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 }}
+          STEELSFAB_SIGNING_PASSWORD: ${{ secrets.STEELSFAB_SIGNING_PASSWORD }}
         run: |
           set -euo pipefail
           mapfile -t manifests < <(find artifacts -type f -name 'update-*.json' | sort)

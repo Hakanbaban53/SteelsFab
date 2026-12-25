@@ -47,20 +47,20 @@ ARM64 çalıştırıcılarında açılış kontrolü yayımlanan ARM64 uygulamas
 
 ## Masaüstü paketleri ve güncellemeler
 
-`.github/workflows/release.yml` iş akışı `v*.*.*` etiketiyle veya elle çalıştırıldığında
+`.github/workflows/release.yml` iş akışı elle çalıştırıldığında (**Actions > Release Desktop > Run workflow**)
 Windows x64/ARM64, Linux x64/ARM64 ve macOS x64/ARM64 masaüstü paketlerini üretir.
 Android için yalnızca yeni nesil ARM64 APK hedefi çalışır.
 Windows’ta Inno Setup ile `.exe` ve WiX Toolset ile `.msi`, Linux’ta `.deb`, `.rpm`
 ve Arch Linux `.pkg.tar.zst`, macOS’ta `.pkg` ve Android’de imzalı `.apk` üretilir.
 İş akışı önce çözümü ve testleri çalıştırır, sonra paketleri taslak GitHub sürümüne yükler.
 Her hedef için SHA-256 bilgisi oluşturulur ve `updater.json` içinde birleştirilir.
-Payload ve metadata RSA-SHA256 ile imzalanır. Bunun için repository secret olarak
+Payload ve metadata RSA-SHA256 ile imzalanır. Bunun için GitHub’daki `release` ortamında (yalnızca `main` dalına açık) secret olarak
 `STEELSFAB_UPDATE_PRIVATE_KEY_BASE64` tanımlanmalı ve karşılık gelen public key
 `Assets/Updates/updater.pub` dosyasında bulunmalıdır. Yeni anahtar oluşturmak için
-`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out private.pem` ve
+`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -aes-256-cbc -out private.pem` ve
 `openssl rsa -in private.pem -pubout -out Assets/Updates/updater.pub` komutları kullanılabilir.
-Android işi ayrıca `STEELSFAB_ANDROID_KEYSTORE_BASE64`,
-`STEELSFAB_ANDROID_KEYSTORE_PASSWORD`, `STEELSFAB_ANDROID_KEY_ALIAS` ve
-`STEELSFAB_ANDROID_KEY_PASSWORD` secret’larını kullanır.
+Android işi ayrıca `STEELSFAB_ANDROID_KEYSTORE_BASE64` ve
+`STEELSFAB_SIGNING_PASSWORD` secret’larını kullanır. Bu parola hem güncelleme anahtarını hem keystore’u korur. Keystore PKCS12 biçiminde,
+anahtar adı `steelsfab` olmalıdır.
 Portable hedefi bu akışa dahil değildir. Android tarafında yalnızca `android-arm64`
 paketi üretilir. Eski ARMv7, x86 ve x64 Android hedefleri çalıştırılmaz.
