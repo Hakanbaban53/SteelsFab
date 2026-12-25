@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             camshapeTool0.NeedToPreviewBevel = false;
             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
             BevelShapeHelper.Smethod20(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
-            if (!Smethod_0(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bool3, camshapeTool0.UniqueID, bool4))
+            if (!RemoveBevel(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bool3, camshapeTool0.UniqueID, bool4))
             {
                 return false;
             }
@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closedShapeInnerObject);
                 BevelShapeHelper.Smethod20(closedShapeInnerObject);
-                if (Smethod_0(closedShapeInnerObject, bool3, camshapeTool0.UniqueID, bool4))
+                if (RemoveBevel(closedShapeInnerObject, bool3, camshapeTool0.UniqueID, bool4))
                 {
                     Smethod1(closedShapeInnerObject);
                     continue;
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return true;
         }
 
-        internal static bool Smethod_0(CloseShapeTool? closeShape, bool bool_3, string uniqueID, bool bool_4)
+        internal static bool RemoveBevel(CloseShapeTool? closeShape, bool bool_3, string uniqueID, bool bool_4)
         {
             if (closeShape == null)
             {
@@ -700,7 +700,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        internal static Dictionary<CloseShapeTool, List<IDrawObject>> Smethod15(CAMShapeTool camShape, List<string> edgeIds)
+        internal static Dictionary<CloseShapeTool, List<IDrawObject>> GetEdgesByContour(CAMShapeTool camShape, List<string> edgeIds)
         {
             Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = [];
             using List<string>.Enumerator enumerator = edgeIds.GetEnumerator();

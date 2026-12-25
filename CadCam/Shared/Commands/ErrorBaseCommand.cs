@@ -76,69 +76,69 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private class CheckedEdgePair(IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        private class CheckedEdgePair(IDrawObject first, IDrawObject second)
         {
-            public IDrawObject IDrawObject_0 { get; set; } = idrawObject_2;
+            public IDrawObject First { get; set; } = first;
 
-            public IDrawObject IDrawObject_1 { get; set; } = idrawObject_3;
+            public IDrawObject Second { get; set; } = second;
         }
 
         private class EdgeIntersection
         {
             private UnitPoint unitPoint;
 
-            public QuadrantDrawingObject QuadrantDrawingObject_0 { get; set; }
+            public QuadrantDrawingObject First { get; set; }
 
-            public QuadrantDrawingObject QuadrantDrawingObject_1 { get; set; }
+            public QuadrantDrawingObject Second { get; set; }
 
-            public UnitPoint UnitPoint_0
+            public UnitPoint Point
             {
                 get => unitPoint;
                 set => unitPoint = value;
             }
 
-            public EdgeIntersection(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, UnitPoint unitPoint_1)
+            public EdgeIntersection(QuadrantDrawingObject first, QuadrantDrawingObject second, UnitPoint point)
             {
-                QuadrantDrawingObject_0 = quadrantDrawingObject_2;
-                QuadrantDrawingObject_1 = quadrantDrawingObject_3;
-                UnitPoint_0 = unitPoint_1;
+                First = first;
+                Second = second;
+                Point = point;
             }
         }
 
-        private class QuadrantPairResult(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, int int_1)
+        private class QuadrantPairResult(QuadrantDrawingObject first, QuadrantDrawingObject second, int connectedPointIndex)
         {
-            public QuadrantDrawingObject QuadrantDrawingObject_0 { get; set; } = quadrantDrawingObject_2;
+            public QuadrantDrawingObject First { get; set; } = first;
 
-            public QuadrantDrawingObject QuadrantDrawingObject_1 { get; set; } = quadrantDrawingObject_3;
+            public QuadrantDrawingObject Second { get; set; } = second;
 
-            public int Int32_0 { get; set; } = int_1;
+            public int ConnectedPointIndex { get; set; } = connectedPointIndex;
 
-            public UnitPoint Method0()
+            public UnitPoint ConnectedPoint()
             {
-                return Int32_0 switch
+                return ConnectedPointIndex switch
                 {
                     0 => UnitPoint.Empty,
-                    1 => QuadrantDrawingObject_0.DetectErrorData.PolyPointsToCheck.First(),
-                    _ => QuadrantDrawingObject_0.DetectErrorData.PolyPointsToCheck.Last(),
+                    1 => First.DetectErrorData.PolyPointsToCheck.First(),
+                    _ => First.DetectErrorData.PolyPointsToCheck.Last(),
                 };
             }
         }
 
-        private readonly string string_0 = CommonFunction.GetUIMessage("FinalizingErrorDetectionProcess");
+        private readonly string finalizingMessage = CommonFunction.GetUIMessage("FinalizingErrorDetectionProcess");
 
-        private readonly string string_1 = CommonFunction.GetUIMessage("DETECT_ERROR");
+        private readonly string detectErrorMessage = CommonFunction.GetUIMessage("DETECT_ERROR");
 
-        private readonly string string_2 = CommonFunction.GetUIMessage("DetectingOverlappingIntersectionConnection");
+        private readonly string detectingMessage = CommonFunction.GetUIMessage("DetectingOverlappingIntersectionConnection");
 
-        private Dictionary<string, OverlapErrorToolData>? dictionary_0;
+        private Dictionary<string, OverlapErrorToolData>? overlapErrors;
 
-        private Dictionary<string, IntersectionErrorToolData>? dictionary_1;
+        private Dictionary<string, IntersectionErrorToolData>? intersectionErrors;
 
-        private Dictionary<string, Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData>>? dictionary_2;
+        private Dictionary<string, Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData>>? connectionErrors;
 
-        private double double_0;
+        private double checkedShapeCount;
 
-        private double double_1;
+        private double shapeCount;
 
         protected double _OverlappingTolerance = 0.01;
 
@@ -148,7 +148,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private NestingTaskContext? errorDisplayTaskContext;
 
-        private static readonly object object_0 = new();
+        private static readonly object checkedEdgePairsLock = new();
 
         public NestingTaskContext ErrorDisplayTaskContext
         {
@@ -166,8 +166,8 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             DetectErrorResult detectErrorResult = new();
             double toleranceValue = connectionTolerance ?? _Tolerance;
-            double double_3 = toleranceValue;
-            double double_4 = toleranceValue;
+            double intersectTolerance = toleranceValue;
+            double connectTolerance = toleranceValue;
             double tolerance = overlappingTolerance * CommonConstants.MMScan;
             List<QuadrantDrawingObject>? list = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.DetectError, drawObjects);
             Quadrant? quadrant = QuadrantHelper.DistributeDrawingObjectsAccordingToQuadrants(toleranceValue, list);
@@ -176,29 +176,29 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return detectErrorResult;
             }
             (list ?? throw new UnreachableException("list has no value.")).Clear();
-            double_0 = 0.0;
-            double_1 = quadrant.TotalDistributedDrawingObjects;
-            dictionary_0 = [];
-            dictionary_1 = [];
-            dictionary_2 = [];
-            HashSet<CheckedEdgePair> hashSet_ = [];
-            Method3(hashSet_, double_4, double_3, overlappingTolerance, tolerance, quadrant);
+            checkedShapeCount = 0.0;
+            shapeCount = quadrant.TotalDistributedDrawingObjects;
+            overlapErrors = [];
+            intersectionErrors = [];
+            connectionErrors = [];
+            HashSet<CheckedEdgePair> checkedEdgePairs = [];
+            CheckQuadrant(checkedEdgePairs, connectTolerance, intersectTolerance, overlappingTolerance, tolerance, quadrant);
             quadrant = null;
-            if (Method23())
+            if (HasErrors())
             {
-                double_0 = 0.0;
-                double_1 = dictionary_0.Count + dictionary_1.Count + dictionary_2.Sum(keyValuePair_0 => keyValuePair_0.Value.Count);
-                if (double_1 > 0.0)
+                checkedShapeCount = 0.0;
+                shapeCount = overlapErrors.Count + intersectionErrors.Count + connectionErrors.Sum(keyValuePair_0 => keyValuePair_0.Value.Count);
+                if (shapeCount > 0.0)
                 {
-                    detectErrorResult.ErrorTools.OverlapErrorTools.AddRange(Method24());
-                    detectErrorResult.ErrorTools.IntersectionErrorTools.AddRange(Method25());
-                    detectErrorResult.ErrorTools.ConnectionErrorTools.AddRange(Method26());
+                    detectErrorResult.ErrorTools.OverlapErrorTools.AddRange(CreateOverlapErrors());
+                    detectErrorResult.ErrorTools.IntersectionErrorTools.AddRange(CreateIntersectionErrors());
+                    detectErrorResult.ErrorTools.ConnectionErrorTools.AddRange(CreateConnectionErrors());
                 }
-                Method28();
+                ClearErrorData();
             }
             else
             {
-                Method28();
+                ClearErrorData();
                 List<QuadrantDrawingObject>? quadrantDrawingObjects = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.CreateCloseShape, drawObjects);
                 if (quadrantDrawingObjects.IsNullOrEmpty())
                 {
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 CloseShapeTestResult closeShapeTestResult = ContourChainBuilder.IsCloseShape(toleranceValue, quadrantMatrix);
                 if (closeShapeTestResult.IsPassed)
                 {
-                    List<MultipleParentErrorToolData>? multipleParentErrorToolDatas = Method11(closeShapeTestResult.CloseShapes);
+                    List<MultipleParentErrorToolData>? multipleParentErrorToolDatas = FindMultipleParents(closeShapeTestResult.CloseShapes);
                     if (multipleParentErrorToolDatas.IsNullOrEmpty())
                     {
                         detectErrorResult.IsCloseShapeTestPassed = true;
@@ -331,7 +331,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             ArgumentNullException.ThrowIfNull(ienumerable0);
             foreach (IDrawObject item in ienumerable0)
             {
-                if (Method2(item))
+                if (IsCheckedForErrors(item))
                 {
                     list.Add(item);
                 }
@@ -486,27 +486,27 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, contourErrors);
         }
 
-        private static bool Method2(IDrawObject drawObject)
+        private static bool IsCheckedForErrors(IDrawObject drawObject)
         {
             return drawObject.IsProductionGeometry && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Cutting && drawObject.ObjectType is not (CommonEnums.EShape.Text or CommonEnums.EShape.Remnant or CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert
                 or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Image);
         }
 
-        private void Method3(HashSet<CheckedEdgePair> checkedEdgePairs, double double_2, double double_3, double overlappingTolerance, double tolerance, Quadrant quadrant)
+        private void CheckQuadrant(HashSet<CheckedEdgePair> checkedEdgePairs, double connectTolerance, double intersectTolerance, double overlappingTolerance, double tolerance, Quadrant quadrant)
         {
             if (quadrant.HasChildQuadrants())
             {
                 foreach (Quadrant childQuadrant in quadrant.ChildQuadrants)
                 {
-                    Method3(checkedEdgePairs, double_2, double_3, overlappingTolerance, tolerance, childQuadrant);
+                    CheckQuadrant(checkedEdgePairs, connectTolerance, intersectTolerance, overlappingTolerance, tolerance, childQuadrant);
                 }
                 return;
             }
-            List<QuadrantDrawingObject> list_ = [.. quadrant.QuadrantDrawingObjects.Values.OrderBy(quadrantDrawingObject => quadrantDrawingObject.DetectErrorData.Perimeter)];
-            Method4(checkedEdgePairs, double_2, double_3, overlappingTolerance, tolerance, list_);
+            List<QuadrantDrawingObject> bySize = [.. quadrant.QuadrantDrawingObjects.Values.OrderBy(quadrantDrawingObject => quadrantDrawingObject.DetectErrorData.Perimeter)];
+            CheckShapesInPairs(checkedEdgePairs, connectTolerance, intersectTolerance, overlappingTolerance, tolerance, bySize);
         }
 
-        private void Method4(HashSet<CheckedEdgePair> checkedEdgePairs, double double_2, double double_3, double overlappingTolerance, double tolerance, List<QuadrantDrawingObject>? quadrantDrawingObjects)
+        private void CheckShapesInPairs(HashSet<CheckedEdgePair> checkedEdgePairs, double connectTolerance, double intersectTolerance, double overlappingTolerance, double tolerance, List<QuadrantDrawingObject>? quadrantDrawingObjects)
         {
             if (!quadrantDrawingObjects.IsNullOrEmpty())
             {
@@ -514,47 +514,47 @@ namespace SteelsFab.CadCam.Shared.Commands
                 for (num = 0; num < quadrantDrawingObjects.Count; num++)
                 {
                     IsCancellationRequested(ErrorDisplayTaskContext);
-                    ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_2, string_1);
-                    QuadrantDrawingObject quadrantDrawingObject_ = quadrantDrawingObjects[num];
+                    ErrorDisplayTaskContext.ReportProgress((checkedShapeCount + 1.0) * 100.0 / shapeCount, detectingMessage, detectErrorMessage);
+                    QuadrantDrawingObject subject = quadrantDrawingObjects[num];
                     quadrantDrawingObjects.RemoveAt(num);
-                    Method5(checkedEdgePairs, double_2, double_3, overlappingTolerance, tolerance, quadrantDrawingObject_, quadrantDrawingObjects);
+                    CheckShapeAgainstOthers(checkedEdgePairs, connectTolerance, intersectTolerance, overlappingTolerance, tolerance, subject, quadrantDrawingObjects);
                     num--;
-                    double_0++;
+                    checkedShapeCount++;
                 }
             }
         }
 
-        private void Method5(HashSet<CheckedEdgePair> checkedEdgePairs, double double_2, double double_3, double overlappingTolerance, double tolerance, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> quadrantDrawingObjects)
+        private void CheckShapeAgainstOthers(HashSet<CheckedEdgePair> checkedEdgePairs, double connectTolerance, double intersectTolerance, double overlappingTolerance, double tolerance, QuadrantDrawingObject subject, List<QuadrantDrawingObject> quadrantDrawingObjects)
         {
             if (quadrantDrawingObjects.IsNullOrEmpty())
             {
-                if (!quadrantDrawingObject_0.IsCloseShape)
+                if (!subject.IsCloseShape)
                 {
-                    Method9(quadrantDrawingObject_0);
+                    RecordOpenEnds(subject);
                 }
                 return;
             }
             IntersectionData[] intersectionDatas = new IntersectionData[quadrantDrawingObjects.Count];
-            QuadrantPairResult[] class984_0 = new QuadrantPairResult[quadrantDrawingObjects.Count];
-            _ = Parallel.For(0, quadrantDrawingObjects.Count, int_0 =>
+            QuadrantPairResult[] pairResults = new QuadrantPairResult[quadrantDrawingObjects.Count];
+            _ = Parallel.For(0, quadrantDrawingObjects.Count, index =>
             {
-                QuadrantDrawingObject quadrantDrawingObject = quadrantDrawingObjects[int_0];
-                IntersectionResultData intersectionResultData = Method29(tolerance, double_3, double_2, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject.DrawingObject);
+                QuadrantDrawingObject quadrantDrawingObject = quadrantDrawingObjects[index];
+                IntersectionResultData intersectionResultData = Intersect(tolerance, intersectTolerance, connectTolerance, subject.DrawingObject, quadrantDrawingObject.DrawingObject);
                 if (intersectionResultData != null && intersectionResultData.CollisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                 {
-                    intersectionDatas[int_0] = new IntersectionData(intersectionResultData, quadrantDrawingObject_0, quadrantDrawingObject);
+                    intersectionDatas[index] = new IntersectionData(intersectionResultData, subject, quadrantDrawingObject);
                 }
-                if (!quadrantDrawingObject_0.IsCloseShape && !quadrantDrawingObject.IsCloseShape)
+                if (!subject.IsCloseShape && !quadrantDrawingObject.IsCloseShape)
                 {
-                    class984_0[int_0] = new QuadrantPairResult(quadrantDrawingObject_0, quadrantDrawingObject, Method17(checkedEdgePairs, double_2, quadrantDrawingObject_0, quadrantDrawingObject));
+                    pairResults[index] = new QuadrantPairResult(subject, quadrantDrawingObject, ConnectEndPoints(checkedEdgePairs, connectTolerance, subject, quadrantDrawingObject));
                 }
             });
             Dictionary<UnitPoint, List<EdgeIntersection>> dictionary_ = [];
-            foreach (QuadrantPairResult @class in class984_0)
+            foreach (QuadrantPairResult @class in pairResults)
             {
-                if (@class != null && @class.Int32_0 != 0)
+                if (@class != null && @class.ConnectedPointIndex != 0)
                 {
-                    Method7(dictionary_, @class, @class.Method0());
+                    AddSharedIntersection(dictionary_, @class, @class.ConnectedPoint());
                 }
             }
             bool flag = false;
@@ -566,17 +566,17 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     continue;
                 }
-                if (Method8(intersectionData.TargetQuadrantDrawingObject.ObjectType, intersectionData.IntersectingQuadrantDrawingObject.ObjectType))
+                if (AreComparableTypes(intersectionData.TargetQuadrantDrawingObject.ObjectType, intersectionData.IntersectingQuadrantDrawingObject.ObjectType))
                 {
                     for (int num3 = 0; num3 < intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck.Count; num3++)
                     {
                         if (num3 == 0)
                         {
-                            flag = Method15(overlappingTolerance, intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck);
+                            flag = CheckFullOverlap(overlappingTolerance, intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck);
                         }
                         if (!flag)
                         {
-                            flag = Method16(tolerance, intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck[num3]);
+                            flag = CheckPartialOverlap(tolerance, intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck[num3]);
                         }
                         if (flag)
                         {
@@ -586,26 +586,26 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 if (!flag)
                 {
-                    Method13(double_3, intersectionData);
+                    RecordCrossings(intersectTolerance, intersectionData);
                 }
             }
-            if (!quadrantDrawingObject_0.IsCloseShape)
+            if (!subject.IsCloseShape)
             {
-                Method9(quadrantDrawingObject_0);
+                RecordOpenEnds(subject);
             }
-            if (!quadrantDrawingObject_0.IsCloseShape)
+            if (!subject.IsCloseShape)
             {
-                Method6(dictionary_);
+                RecordSharedIntersections(dictionary_);
             }
         }
 
-        private void Method6(Dictionary<UnitPoint, List<EdgeIntersection>> dictionary_3)
+        private void RecordSharedIntersections(Dictionary<UnitPoint, List<EdgeIntersection>> intersectionsByPoint)
         {
-            if (dictionary_3.IsNullOrEmpty())
+            if (intersectionsByPoint.IsNullOrEmpty())
             {
                 return;
             }
-            foreach (KeyValuePair<UnitPoint, List<EdgeIntersection>> item in dictionary_3)
+            foreach (KeyValuePair<UnitPoint, List<EdgeIntersection>> item in intersectionsByPoint)
             {
                 if (item.Value.Count < 2)
                 {
@@ -613,10 +613,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 foreach (EdgeIntersection edgeIntersection in item.Value)
                 {
-                    EdgePairKey @class = Method22(edgeIntersection.QuadrantDrawingObject_0, edgeIntersection.QuadrantDrawingObject_1);
-                    if (Method20(@class.Key) && (!@class.HasReverse || Method20(@class.ReverseKey)))
+                    EdgePairKey @class = GetPairKey(edgeIntersection.First, edgeIntersection.Second);
+                    if (IsNewPairError(@class.Key) && (!@class.HasReverse || IsNewPairError(@class.ReverseKey)))
                     {
-                        (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.Key, new IntersectionErrorToolData(edgeIntersection.QuadrantDrawingObject_0.DrawingObject, edgeIntersection.QuadrantDrawingObject_1.DrawingObject, edgeIntersection.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, edgeIntersection.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [edgeIntersection.UnitPoint_0], isMultipleConnectionError: true));
+                        (intersectionErrors ?? throw new UnreachableException("intersectionErrors has no value.")).Add(@class.Key, new IntersectionErrorToolData(edgeIntersection.First.DrawingObject, edgeIntersection.Second.DrawingObject, edgeIntersection.First.DetectErrorData.ConnectionData, edgeIntersection.Second.DetectErrorData.ConnectionData, [edgeIntersection.Point], isMultipleConnectionError: true));
                         continue;
                     }
                     return;
@@ -624,24 +624,24 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static void Method7(Dictionary<UnitPoint, List<EdgeIntersection>> dictionary_3, QuadrantPairResult class984_0, UnitPoint unitPoint)
+        private static void AddSharedIntersection(Dictionary<UnitPoint, List<EdgeIntersection>> intersectionsByPoint, QuadrantPairResult pairResults, UnitPoint unitPoint)
         {
-            if (!dictionary_3.TryGetValue(unitPoint, out List<EdgeIntersection>? value))
+            if (!intersectionsByPoint.TryGetValue(unitPoint, out List<EdgeIntersection>? value))
             {
                 value = [];
-                dictionary_3.Add(unitPoint, value);
+                intersectionsByPoint.Add(unitPoint, value);
             }
-            value.Add(new EdgeIntersection(class984_0.QuadrantDrawingObject_0, class984_0.QuadrantDrawingObject_1, unitPoint));
+            value.Add(new EdgeIntersection(pairResults.First, pairResults.Second, unitPoint));
         }
 
-        private static bool Method8(CommonEnums.EShape firstEShape, CommonEnums.EShape secondEShape)
+        private static bool AreComparableTypes(CommonEnums.EShape firstEShape, CommonEnums.EShape secondEShape)
         {
             return firstEShape == secondEShape || (firstEShape == CommonEnums.EShape.Circle && secondEShape == CommonEnums.EShape.Curve) || (firstEShape == CommonEnums.EShape.Curve && secondEShape == CommonEnums.EShape.Circle);
         }
 
-        private void Method9(QuadrantDrawingObject quadrantDrawingObject)
+        private void RecordOpenEnds(QuadrantDrawingObject quadrantDrawingObject)
         {
-            Method_12(quadrantDrawingObject);
+            UpdateConnectionData(quadrantDrawingObject);
             if (!quadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsConnected && !quadrantDrawingObject.DetectErrorData.ConnectionData.IsDataCollected)
             {
                 Dictionary<CommonEnums.DisConnectedPoint, UnitPoint> dictionary = [];
@@ -653,17 +653,17 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     dictionary.Add(CommonEnums.DisConnectedPoint.LastPoint, quadrantDrawingObject.DetectErrorData.PolyPointsToCheck.Last());
                 }
-                Method10(quadrantDrawingObject, dictionary);
+                RecordOpenEndErrors(quadrantDrawingObject, dictionary);
             }
         }
 
-        private void Method10(QuadrantDrawingObject quadrantDrawingObject, Dictionary<CommonEnums.DisConnectedPoint, UnitPoint> dictionary_3)
+        private void RecordOpenEndErrors(QuadrantDrawingObject quadrantDrawingObject, Dictionary<CommonEnums.DisConnectedPoint, UnitPoint> intersectionsByPoint)
         {
-            if (dictionary_3.IsNullOrEmpty())
+            if (intersectionsByPoint.IsNullOrEmpty())
             {
                 return;
             }
-            foreach (KeyValuePair<string, OverlapErrorToolData> item in dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value."))
+            foreach (KeyValuePair<string, OverlapErrorToolData> item in overlapErrors ?? throw new UnreachableException("overlapErrors has no value."))
             {
                 if (!item.Value.IsFullOverlap)
                 {
@@ -677,18 +677,18 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
             }
-            List<IntersectionErrorToolData> list = [.. (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Values.Where(intersectionErrorToolData => intersectionErrorToolData.ShapesToCheck.Contains(quadrantDrawingObject.DrawingObject))];
+            List<IntersectionErrorToolData> list = [.. (intersectionErrors ?? throw new UnreachableException("intersectionErrors has no value.")).Values.Where(intersectionErrorToolData => intersectionErrorToolData.ShapesToCheck.Contains(quadrantDrawingObject.DrawingObject))];
             foreach (IntersectionErrorToolData otherIntersectionErrorToolData in list)
             {
                 foreach (UnitPoint intersectionPoint in otherIntersectionErrorToolData.IntersectionPoints)
                 {
-                    for (int num = 0; num < dictionary_3.Count; num++)
+                    for (int num = 0; num < intersectionsByPoint.Count; num++)
                     {
-                        KeyValuePair<CommonEnums.DisConnectedPoint, UnitPoint> keyValuePair = dictionary_3.ElementAt(num);
+                        KeyValuePair<CommonEnums.DisConnectedPoint, UnitPoint> keyValuePair = intersectionsByPoint.ElementAt(num);
                         if (keyValuePair.Value.EqualsInPrecision4(intersectionPoint))
                         {
-                            _ = dictionary_3.Remove(keyValuePair.Key);
-                            if (dictionary_3.Count != 0)
+                            _ = intersectionsByPoint.Remove(keyValuePair.Key);
+                            if (intersectionsByPoint.Count != 0)
                             {
                                 break;
                             }
@@ -697,26 +697,26 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
             }
-            if (Method21(quadrantDrawingObject.Id))
+            if (IsNewConnectionError(quadrantDrawingObject.Id))
             {
                 Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> dictionary = [];
-                foreach (KeyValuePair<CommonEnums.DisConnectedPoint, UnitPoint> item4 in dictionary_3)
+                foreach (KeyValuePair<CommonEnums.DisConnectedPoint, UnitPoint> item4 in intersectionsByPoint)
                 {
                     dictionary.Add(item4.Key, new ConnectionErrorToolData(item4.Key, item4.Value, quadrantDrawingObject.DrawingObject, quadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus));
                 }
-                (dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value.")).Add(quadrantDrawingObject.Id, dictionary);
+                (connectionErrors ?? throw new UnreachableException("connectionErrors has no value.")).Add(quadrantDrawingObject.Id, dictionary);
                 if (!quadrantDrawingObject.DetectErrorData.ConnectionData.IsDataCollected)
                 {
                     quadrantDrawingObject.DetectErrorData.ConnectionData.IsDataCollected = dictionary.Keys.Distinct().Count() == 2;
                 }
                 return;
             }
-            Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> dictionary2 = (dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value."))[quadrantDrawingObject.Id];
+            Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> dictionary2 = (connectionErrors ?? throw new UnreachableException("connectionErrors has no value."))[quadrantDrawingObject.Id];
             if (dictionary2 == null)
             {
                 return;
             }
-            foreach (KeyValuePair<CommonEnums.DisConnectedPoint, UnitPoint> item5 in dictionary_3)
+            foreach (KeyValuePair<CommonEnums.DisConnectedPoint, UnitPoint> item5 in intersectionsByPoint)
             {
                 if (!dictionary2.ContainsKey(item5.Key))
                 {
@@ -729,7 +729,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static List<MultipleParentErrorToolData>? Method11(List<CloseShapeTool>? closeShapes)
+        private static List<MultipleParentErrorToolData>? FindMultipleParents(List<CloseShapeTool>? closeShapes)
         {
             if (closeShapes.IsNullOrEmpty())
             {
@@ -756,20 +756,20 @@ namespace SteelsFab.CadCam.Shared.Commands
             return multipleParentErrorToolDatas;
         }
 
-        private void Method_12(QuadrantDrawingObject quadrantDrawingObject)
+        private void UpdateConnectionData(QuadrantDrawingObject quadrantDrawingObject)
         {
             string id = quadrantDrawingObject.Id;
-            if (string.IsNullOrEmpty(id) || !(dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value.")).ContainsKey(id))
+            if (string.IsNullOrEmpty(id) || !(connectionErrors ?? throw new UnreachableException("connectionErrors has no value.")).ContainsKey(id))
             {
                 return;
             }
             QuadrantDrawingObjectConnectionData connectionData = quadrantDrawingObject.DetectErrorData.ConnectionData;
             if (connectionData.ConnectionStatus.IsConnected)
             {
-                _ = dictionary_2.Remove(id);
+                _ = connectionErrors.Remove(id);
                 return;
             }
-            Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> dictionary = dictionary_2[id];
+            Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> dictionary = connectionErrors[id];
             if (connectionData.ConnectionStatus.IsFirstPointConnected && dictionary.ContainsKey(CommonEnums.DisConnectedPoint.FirstPoint))
             {
                 _ = dictionary.Remove(CommonEnums.DisConnectedPoint.FirstPoint);
@@ -780,7 +780,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method13(double double_2, IntersectionData intersectionData)
+        private void RecordCrossings(double connectTolerance, IntersectionData intersectionData)
         {
             if (intersectionData.IntersectionResultData == null || intersectionData.IntersectionResultData.IntersectionPoints.IsNullOrEmpty())
             {
@@ -797,22 +797,22 @@ namespace SteelsFab.CadCam.Shared.Commands
             for (int i = 0; i < intersectionPoints.Count; i++)
             {
                 UnitPoint item = intersectionPoints[i];
-                if (!item.IsEmpty && ((!unitPoint.IsConnected(item, double_2) && !otherUnitPoint.IsConnected(item, double_2)) || (!thirdUnitPoint.IsConnected(item, double_2) && !fourthUnitPoint.IsConnected(item, double_2))))
+                if (!item.IsEmpty && ((!unitPoint.IsConnected(item, connectTolerance) && !otherUnitPoint.IsConnected(item, connectTolerance)) || (!thirdUnitPoint.IsConnected(item, connectTolerance) && !fourthUnitPoint.IsConnected(item, connectTolerance))))
                 {
                     list.Add(item);
                 }
             }
             if (!list.IsNullOrEmpty())
             {
-                EdgePairKey @class = Method22(intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject);
-                if (Method20(@class.Key) && (!@class.HasReverse || Method20(@class.ReverseKey)))
+                EdgePairKey @class = GetPairKey(intersectionData.TargetQuadrantDrawingObject, intersectionData.IntersectingQuadrantDrawingObject);
+                if (IsNewPairError(@class.Key) && (!@class.HasReverse || IsNewPairError(@class.ReverseKey)))
                 {
-                    (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.Key, new IntersectionErrorToolData(drawingObject, drawingObject2, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.ConnectionData, intersectionData.IntersectingQuadrantDrawingObject.DetectErrorData.ConnectionData, list));
+                    (intersectionErrors ?? throw new UnreachableException("intersectionErrors has no value.")).Add(@class.Key, new IntersectionErrorToolData(drawingObject, drawingObject2, intersectionData.TargetQuadrantDrawingObject.DetectErrorData.ConnectionData, intersectionData.IntersectingQuadrantDrawingObject.DetectErrorData.ConnectionData, list));
                 }
             }
         }
 
-        private bool Method15(double overlappingTolerance, QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject, List<UnitPoint> unitPoints)
+        private bool CheckFullOverlap(double overlappingTolerance, QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject, List<UnitPoint> unitPoints)
         {
             _ = new List<ErrorTool>();
             double tolerance = 0.001 * CommonConstants.MMScan;
@@ -832,7 +832,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     num++;
                     continue;
                 }
-                if (Method19(overlappingTolerance, unitPoints, secondQuadrantDrawingObject))
+                if (HaveSameEndPoints(overlappingTolerance, unitPoints, secondQuadrantDrawingObject))
                 {
                     return true;
                 }
@@ -841,26 +841,26 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                EdgePairKey @class = Method22(firstQuadrantDrawingObject, secondQuadrantDrawingObject);
-                if (!Method20(@class.Key))
+                EdgePairKey @class = GetPairKey(firstQuadrantDrawingObject, secondQuadrantDrawingObject);
+                if (!IsNewPairError(@class.Key))
                 {
                     return true;
                 }
-                if (@class.HasReverse && !Method20(@class.ReverseKey))
+                if (@class.HasReverse && !IsNewPairError(@class.ReverseKey))
                 {
                     return true;
                 }
-                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.Key, new OverlapErrorToolData(isFullOverlap: true, empty, secondQuadrantDrawingObject.DrawingObject, firstQuadrantDrawingObject.DrawingObject));
+                (overlapErrors ?? throw new UnreachableException("overlapErrors has no value.")).Add(@class.Key, new OverlapErrorToolData(isFullOverlap: true, empty, secondQuadrantDrawingObject.DrawingObject, firstQuadrantDrawingObject.DrawingObject));
                 return true;
             }
             return false;
         }
 
-        private bool Method16(double tolerance, QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject, UnitPoint unitPoint_1)
+        private bool CheckPartialOverlap(double tolerance, QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject, UnitPoint point)
         {
-            if (!secondQuadrantDrawingObject.DetectErrorData.Points.First().EqualsInPrecision(unitPoint_1, 1.0) && !secondQuadrantDrawingObject.DetectErrorData.Points.Last().EqualsInPrecision(unitPoint_1, 1.0))
+            if (!secondQuadrantDrawingObject.DetectErrorData.Points.First().EqualsInPrecision(point, 1.0) && !secondQuadrantDrawingObject.DetectErrorData.Points.Last().EqualsInPrecision(point, 1.0))
             {
-                if (!ShapeHelper.IsPointOnGeometry(secondQuadrantDrawingObject.DrawingObject, unitPoint_1, tolerance))
+                if (!ShapeHelper.IsPointOnGeometry(secondQuadrantDrawingObject.DrawingObject, point, tolerance))
                 {
                     return false;
                 }
@@ -868,29 +868,29 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                EdgePairKey @class = Method22(firstQuadrantDrawingObject, secondQuadrantDrawingObject);
-                if (!Method20(@class.Key))
+                EdgePairKey @class = GetPairKey(firstQuadrantDrawingObject, secondQuadrantDrawingObject);
+                if (!IsNewPairError(@class.Key))
                 {
                     return true;
                 }
-                if (@class.HasReverse && !Method20(@class.ReverseKey))
+                if (@class.HasReverse && !IsNewPairError(@class.ReverseKey))
                 {
                     return true;
                 }
-                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.Key, new OverlapErrorToolData(isFullOverlap: false, unitPoint_1, firstQuadrantDrawingObject.DrawingObject, secondQuadrantDrawingObject.DrawingObject));
+                (overlapErrors ?? throw new UnreachableException("overlapErrors has no value.")).Add(@class.Key, new OverlapErrorToolData(isFullOverlap: false, point, firstQuadrantDrawingObject.DrawingObject, secondQuadrantDrawingObject.DrawingObject));
                 return true;
             }
             return false;
         }
 
-        private static int Method17(HashSet<CheckedEdgePair> checkedEdgePairs, double double_2, QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject)
+        private static int ConnectEndPoints(HashSet<CheckedEdgePair> checkedEdgePairs, double connectTolerance, QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject)
         {
             List<UnitPoint> polyPointsToCheck = firstQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck;
             List<UnitPoint> polyPointsToCheck2 = secondQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck;
             if (!polyPointsToCheck.IsNullOrEmpty() && !polyPointsToCheck2.IsNullOrEmpty())
             {
                 CheckedEdgePair item = new(firstQuadrantDrawingObject.DrawingObject, secondQuadrantDrawingObject.DrawingObject);
-                lock (object_0)
+                lock (checkedEdgePairsLock)
                 {
                     if (!checkedEdgePairs.Contains(item))
                     {
@@ -902,25 +902,25 @@ namespace SteelsFab.CadCam.Shared.Commands
                 UnitPoint thirdUnitPoint = polyPointsToCheck2.First();
                 UnitPoint fourthUnitPoint = polyPointsToCheck2.Last();
                 int result = 0;
-                if (unitPoint.IsConnected(thirdUnitPoint, double_2))
+                if (unitPoint.IsConnected(thirdUnitPoint, connectTolerance))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     result = 1;
                 }
-                if (unitPoint.IsConnected(fourthUnitPoint, double_2))
+                if (unitPoint.IsConnected(fourthUnitPoint, connectTolerance))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
                     result = 1;
                 }
-                if (otherUnitPoint.IsConnected(thirdUnitPoint, double_2))
+                if (otherUnitPoint.IsConnected(thirdUnitPoint, connectTolerance))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsFirstPointConnected = true;
                     result = 2;
                 }
-                if (otherUnitPoint.IsConnected(fourthUnitPoint, double_2))
+                if (otherUnitPoint.IsConnected(fourthUnitPoint, connectTolerance))
                 {
                     firstQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
                     secondQuadrantDrawingObject.DetectErrorData.ConnectionData.ConnectionStatus.IsLastPointConnected = true;
@@ -931,7 +931,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return 0;
         }
 
-        private static bool Method19(double overlappingTolerance, List<UnitPoint> unitPoints, QuadrantDrawingObject quadrantDrawingObject)
+        private static bool HaveSameEndPoints(double overlappingTolerance, List<UnitPoint> unitPoints, QuadrantDrawingObject quadrantDrawingObject)
         {
             CommonEnums.EShape objectType = quadrantDrawingObject.ObjectType;
             if (objectType is not CommonEnums.EShape.Circle and not CommonEnums.EShape.Ellipse)
@@ -945,17 +945,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             return false;
         }
 
-        private bool Method20(string string_4)
+        private bool IsNewPairError(string key)
         {
-            return !string.IsNullOrEmpty(string_4) && (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_4)) && (dictionary_1.IsNullOrEmpty() || !dictionary_1.ContainsKey(string_4));
+            return !string.IsNullOrEmpty(key) && (overlapErrors.IsNullOrEmpty() || !overlapErrors.ContainsKey(key)) && (intersectionErrors.IsNullOrEmpty() || !intersectionErrors.ContainsKey(key));
         }
 
-        private bool Method21(string string_4)
+        private bool IsNewConnectionError(string key)
         {
-            return !string.IsNullOrEmpty(string_4) && (dictionary_2.IsNullOrEmpty() || !dictionary_2.ContainsKey(string_4));
+            return !string.IsNullOrEmpty(key) && (connectionErrors.IsNullOrEmpty() || !connectionErrors.ContainsKey(key));
         }
 
-        private static EdgePairKey Method22(QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject)
+        private static EdgePairKey GetPairKey(QuadrantDrawingObject firstQuadrantDrawingObject, QuadrantDrawingObject secondQuadrantDrawingObject)
         {
             string id = firstQuadrantDrawingObject.Id;
             string id2 = secondQuadrantDrawingObject.Id;
@@ -966,143 +966,143 @@ namespace SteelsFab.CadCam.Shared.Commands
                 : new EdgePairKey($"{id2}|{id}");
         }
 
-        private bool Method23()
+        private bool HasErrors()
         {
-            return (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Count > 0 || (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Count > 0 || (dictionary_2 ?? throw new UnreachableException("dictionary_2 has no value.")).Count > 0;
+            return (overlapErrors ?? throw new UnreachableException("overlapErrors has no value.")).Count > 0 || (intersectionErrors ?? throw new UnreachableException("intersectionErrors has no value.")).Count > 0 || (connectionErrors ?? throw new UnreachableException("connectionErrors has no value.")).Count > 0;
         }
 
-        private List<OverlapErrorTool> Method24()
+        private List<OverlapErrorTool> CreateOverlapErrors()
         {
             List<OverlapErrorTool> list = [];
-            if (dictionary_0.IsNullOrEmpty())
+            if (overlapErrors.IsNullOrEmpty())
             {
                 return list;
             }
-            foreach (KeyValuePair<string, OverlapErrorToolData> item in dictionary_0)
+            foreach (KeyValuePair<string, OverlapErrorToolData> item in overlapErrors)
             {
                 IsCancellationRequested(ErrorDisplayTaskContext);
-                ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
+                ErrorDisplayTaskContext.ReportProgress((checkedShapeCount + 1.0) * 100.0 / shapeCount, finalizingMessage, detectErrorMessage);
                 IReadOnlyList<OverlapErrorTool>? overlapErrors = ErrorToolFactory.CreateOverlappingErrorToolV7(item.Value);
                 if (!overlapErrors.IsNullOrEmpty())
                 {
                     list.AddRange(overlapErrors);
                 }
-                double_0++;
+                checkedShapeCount++;
             }
-            dictionary_0 = null;
+            overlapErrors = null;
             return list;
         }
 
-        private List<IntersectionErrorTool> Method25()
+        private List<IntersectionErrorTool> CreateIntersectionErrors()
         {
             List<IntersectionErrorTool> list = [];
-            if (dictionary_1.IsNullOrEmpty())
+            if (intersectionErrors.IsNullOrEmpty())
             {
                 return list;
             }
-            foreach (KeyValuePair<string, IntersectionErrorToolData> item in dictionary_1)
+            foreach (KeyValuePair<string, IntersectionErrorToolData> item in intersectionErrors)
             {
                 IsCancellationRequested(ErrorDisplayTaskContext);
-                ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
+                ErrorDisplayTaskContext.ReportProgress((checkedShapeCount + 1.0) * 100.0 / shapeCount, finalizingMessage, detectErrorMessage);
                 IReadOnlyList<IntersectionErrorTool> intersectionErrors = ErrorToolFactory.CreateIntersectionErrorToolsV7(item.Value);
                 list.AddRange(intersectionErrors);
-                double_0++;
+                checkedShapeCount++;
             }
-            dictionary_1 = null;
+            intersectionErrors = null;
             return list;
         }
 
-        private List<ConnectionErrorTool> Method26()
+        private List<ConnectionErrorTool> CreateConnectionErrors()
         {
             List<ConnectionErrorTool> list = [];
-            if (dictionary_2.IsNullOrEmpty())
+            if (connectionErrors.IsNullOrEmpty())
             {
                 return list;
             }
-            foreach (KeyValuePair<string, Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData>> item in dictionary_2)
+            foreach (KeyValuePair<string, Dictionary<CommonEnums.DisConnectedPoint, ConnectionErrorToolData>> item in connectionErrors)
             {
                 foreach (KeyValuePair<CommonEnums.DisConnectedPoint, ConnectionErrorToolData> item2 in item.Value)
                 {
                     IsCancellationRequested(ErrorDisplayTaskContext);
-                    ErrorDisplayTaskContext.ReportProgress((double_0 + 1.0) * 100.0 / double_1, string_0, string_1);
+                    ErrorDisplayTaskContext.ReportProgress((checkedShapeCount + 1.0) * 100.0 / shapeCount, finalizingMessage, detectErrorMessage);
                     IReadOnlyList<ConnectionErrorTool>? connectionErrors = ErrorToolFactory.CreateConnectionErrorToolV7(item2.Value);
                     if (connectionErrors != null)
                     {
                         list.AddRange(connectionErrors);
                     }
-                    double_0++;
+                    checkedShapeCount++;
                 }
             }
-            dictionary_2 = null;
+            connectionErrors = null;
             return list;
         }
 
-        private void Method28()
+        private void ClearErrorData()
         {
-            dictionary_0 = null;
-            dictionary_1 = null;
-            dictionary_2 = null;
+            overlapErrors = null;
+            intersectionErrors = null;
+            connectionErrors = null;
         }
 
-        private static IntersectionResultData Method29(double firstTolerance, double tolerance, double double_4, IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static IntersectionResultData Intersect(double firstTolerance, double tolerance, double connectTolerance, IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             if (firstDrawObject is LineTool line)
             {
                 if (secondDrawObject is LineTool line2)
                 {
-                    return Method30(firstTolerance, tolerance, line, line2);
+                    return IntersectLines(firstTolerance, tolerance, line, line2);
                 }
                 if (secondDrawObject is CurveTool curve)
                 {
-                    return Method31(tolerance, line, curve);
+                    return IntersectLineCurve(tolerance, line, curve);
                 }
                 if (secondDrawObject is CircleTool circle2)
                 {
-                    return Method32(line, circle2);
+                    return IntersectLineCircle(line, circle2);
                 }
                 if (secondDrawObject is EllipseTool ellipse)
                 {
-                    return Method33(line, ellipse);
+                    return IntersectLineEllipse(line, ellipse);
                 }
             }
             else if (firstDrawObject is CurveTool curve2)
             {
                 if (secondDrawObject is CurveTool curve3)
                 {
-                    return Method34(tolerance, double_4, curve2, curve3);
+                    return IntersectCurves(tolerance, connectTolerance, curve2, curve3);
                 }
                 if (secondDrawObject is LineTool line3)
                 {
-                    return Method31(tolerance, line3, curve2);
+                    return IntersectLineCurve(tolerance, line3, curve2);
                 }
                 if (secondDrawObject is CircleTool circle3)
                 {
-                    return Method35(tolerance, curve2, circle3);
+                    return IntersectCurveCircle(tolerance, curve2, circle3);
                 }
             }
             else if (firstDrawObject is CircleTool circle4)
             {
                 if (secondDrawObject is CircleTool circle5)
                 {
-                    return Method36(circle4, circle5);
+                    return IntersectCircles(circle4, circle5);
                 }
                 if (secondDrawObject is LineTool line4)
                 {
-                    return Method32(line4, circle4);
+                    return IntersectLineCircle(line4, circle4);
                 }
                 if (secondDrawObject is CurveTool curve4)
                 {
-                    return Method35(tolerance, curve4, circle4);
+                    return IntersectCurveCircle(tolerance, curve4, circle4);
                 }
             }
             else if (firstDrawObject is EllipseTool ellipse2 && secondDrawObject is LineTool line5)
             {
-                return Method33(line5, ellipse2);
+                return IntersectLineEllipse(line5, ellipse2);
             }
-            return Method37();
+            return NoIntersection();
         }
 
-        private static IntersectionResultData Method30(double firstTolerance, double secondTolerance, LineTool firstLine, LineTool secondLine)
+        private static IntersectionResultData IntersectLines(double firstTolerance, double secondTolerance, LineTool firstLine, LineTool secondLine)
         {
             UnitPoint iP = UnitPoint.Empty;
             if (IntersectionHelper.LineLineIntersection(firstLine.LineParam, secondLine.LineParam, secondTolerance, ref iP) == 0)
@@ -1110,8 +1110,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 LineParameter lineParam = firstLine.LineParam;
                 LineParameter lineParam2 = secondLine.LineParam;
                 double num = lineParam.Angle % 180.0;
-                double double_4 = lineParam2.Angle % 180.0;
-                if (num.EqualsInPrecision(double_4, 0.1))
+                double connectTolerance = lineParam2.Angle % 180.0;
+                if (num.EqualsInPrecision(connectTolerance, 0.1))
                 {
                     List<UnitPoint> list = [];
                     if (ShapeHelper.IsPointOnGeometry(secondLine, lineParam.StartPoint, firstTolerance))
@@ -1127,12 +1127,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                         return new IntersectionResultData(new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection), list);
                     }
                 }
-                return Method37();
+                return NoIntersection();
             }
             return new IntersectionResultData(new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection), [iP]);
         }
 
-        private static IntersectionResultData Method31(double tolerance, LineTool line, CurveTool curve)
+        private static IntersectionResultData IntersectLineCurve(double tolerance, LineTool line, CurveTool curve)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1151,7 +1151,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private static IntersectionResultData Method32(LineTool line, CircleTool circle)
+        private static IntersectionResultData IntersectLineCircle(LineTool line, CircleTool circle)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1172,12 +1172,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private static IntersectionResultData Method33(LineTool line, EllipseTool ellipse)
+        private static IntersectionResultData IntersectLineEllipse(LineTool line, EllipseTool ellipse)
         {
             return IntersectionHelper.LineEllipseIntersection(line, ellipse, checkForSegmentOnly: true);
         }
 
-        private static IntersectionResultData Method34(double tolerance, double double_3, CurveTool firstCurve, CurveTool secondCurve)
+        private static IntersectionResultData IntersectCurves(double tolerance, double intersectTolerance, CurveTool firstCurve, CurveTool secondCurve)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1195,7 +1195,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     list.Add(iP2);
                 }
             }
-            else if (curveParam.Radius.EqualsInPrecision(curveParam2.Radius, 0.01) && curveParam.CenterPoint.IsConnected(curveParam2.CenterPoint, double_3))
+            else if (curveParam.Radius.EqualsInPrecision(curveParam2.Radius, 0.01) && curveParam.CenterPoint.IsConnected(curveParam2.CenterPoint, intersectTolerance))
             {
                 double num2 = 0.1;
                 if (ArcHelper.IsAngleOnCurve(secondCurve, curveParam.StartAngle, num2) && ArcHelper.IsAngleOnCurve(secondCurve, curveParam.EndAngle, num2))
@@ -1214,7 +1214,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private static IntersectionResultData Method35(double tolerance, CurveTool curve, CircleTool circle)
+        private static IntersectionResultData IntersectCurveCircle(double tolerance, CurveTool curve, CircleTool circle)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1241,22 +1241,22 @@ namespace SteelsFab.CadCam.Shared.Commands
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private static IntersectionResultData Method36(CircleTool firstCircle, CircleTool secondCircle)
+        private static IntersectionResultData IntersectCircles(CircleTool firstCircle, CircleTool secondCircle)
         {
             CollisionStatus collisionStatus = new();
-            double double_3 = 0.0;
-            double double_4 = 0.0;
+            double intersectTolerance = 0.0;
+            double connectTolerance = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             List<UnitPoint> list = [];
             CircleParameter circleParam = firstCircle.CircleParam;
             CircleParameter circleParam2 = secondCircle.CircleParam;
-            int num = CircleHelper.CircleCirlceIntersection(circleParam.CenterPoint.XWhole, circleParam.CenterPoint.YWhole, circleParam.Radius, circleParam2.CenterPoint.XWhole, circleParam2.CenterPoint.YWhole, circleParam2.Radius, ref double_3, ref double_4, ref double_5, ref double_6);
+            int num = CircleHelper.CircleCirlceIntersection(circleParam.CenterPoint.XWhole, circleParam.CenterPoint.YWhole, circleParam.Radius, circleParam2.CenterPoint.XWhole, circleParam2.CenterPoint.YWhole, circleParam2.Radius, ref intersectTolerance, ref connectTolerance, ref double_5, ref double_6);
             if (num > 0)
             {
                 collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                list.Add(new UnitPoint(double_3, double_4));
-                if (!double_3.EqualsInPrecision4(double_5) && !double_4.EqualsInPrecision4(double_6))
+                list.Add(new UnitPoint(intersectTolerance, connectTolerance));
+                if (!intersectTolerance.EqualsInPrecision4(double_5) && !connectTolerance.EqualsInPrecision4(double_6))
                 {
                     list.Add(new UnitPoint(double_5, double_6));
                 }
@@ -1268,7 +1268,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private static IntersectionResultData Method37()
+        private static IntersectionResultData NoIntersection()
         {
             return new IntersectionResultData(new CollisionStatus(), []);
         }

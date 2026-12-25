@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 case 0:
                     {
-                        Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.Smethod15(cAMShapeTool, edgeIds);
+                        Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.GetEdgesByContour(cAMShapeTool, edgeIds);
                         foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in dictionary)
                         {
                             CloseShapeTool key = item.Key;

@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         closeShapeBevelShapeIndexMapping.Clear();
                         innerCloseShapeBevelShapeIndexMapping.Clear();
-                        Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.Smethod15(cAMShapeTool, edgeIds);
+                        Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.GetEdgesByContour(cAMShapeTool, edgeIds);
                         foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in dictionary)
                         {
                             CloseShapeTool key = item.Key;
@@ -1019,7 +1019,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void DeleteAndApplyBevel(CAMShapeTool camshapeTool0, List<string> edgeIds, IBevel ibevel0)
         {
-            Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.Smethod15(camshapeTool0, edgeIds);
+            Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.GetEdgesByContour(camshapeTool0, edgeIds);
             foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in dictionary)
             {
                 CloseShapeTool key = item.Key;

@@ -19,11 +19,11 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class DeleteBevelCommand : BaseCommand
     {
 
-        private int int_0;
+        private int selectionKind;
 
-        private int int_1 = -1;
+        private int removalType = -1;
 
-        private string string_0 = string.Empty;
+        private string selectedPartId = string.Empty;
 
         private Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>>? closeShapeBevelShapeIndexMapping;
 
@@ -59,14 +59,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case CommandEnums.CommandStatusExtended.Step1:
                     if (CurrentCanvas.DataModel.SelectedCount == 0)
                     {
-                        Method10(camCanvas ?? throw new UnreachableException("camCanvas has no value."), isBevelEdgeSelectionModeOn: true);
+                        SetEdgeSelectionMode(camCanvas ?? throw new UnreachableException("camCanvas has no value."), isBevelEdgeSelectionModeOn: true);
                         camCanvas.IsBevelEdgeSelectionModeOn = true;
                         return;
                     }
                     if ((camCanvas ?? throw new UnreachableException("camCanvas has no value.")).DataModel.SelectedCount > 1)
                     {
                         camCanvas.IsBevelEdgeSelectionModeOn = false;
-                        Method10(camCanvas, isBevelEdgeSelectionModeOn: false);
+                        SetEdgeSelectionMode(camCanvas, isBevelEdgeSelectionModeOn: false);
                         return;
                     }
                     if (camCanvas.DataModel.SelectedObjects.First() is CAMShapeTool)
@@ -98,9 +98,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool isBevelEdgeSelectionModeOn = (camCanvas ?? throw new UnreachableException("camCanvas has no value.")).IsBevelEdgeSelectionModeOn;
             if (flag)
             {
-                if (!Method26([.. camCanvas.DataModel.SelectedObjects]))
+                if (!HasAnyBevel([.. camCanvas.DataModel.SelectedObjects]))
                 {
-                    Method29();
+                    FinishEdgeSelection();
                     await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information).ConfigureAwait(true);
                     return;
                 }
@@ -111,67 +111,67 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     edgeIds.Add(drawObject.Id);
                 });
-                int_0 = 0;
+                selectionKind = 0;
             }
             else
             {
                 camShape = camCanvas.DataModel.SelectedObjects.First() as CAMShapeTool;
                 if (!BevelShapeHelper.HasAnyBevelCloseShape(camShape))
                 {
-                    Method29();
+                    FinishEdgeSelection();
                     await CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("BEVEL_IS_REQUIRE_TO_PERFORM_DELETE_BEVEL"), CurrentCanvas.GetUIMessage("BEVEL"), MessageBoxIcon.Information).ConfigureAwait(true);
                     return;
                 }
-                int_0 = 2;
+                selectionKind = 2;
             }
             if (camShape == null)
             {
-                Method10(camCanvas, isBevelEdgeSelectionModeOn);
+                SetEdgeSelectionMode(camCanvas, isBevelEdgeSelectionModeOn);
                 return;
             }
-            string_0 = camShape.UniqueID;
-            DeleteBevelInput form = new(int_1);
+            selectedPartId = camShape.UniqueID;
+            DeleteBevelInput form = new(removalType);
             await camCanvas.EditBevelRemoval(form).ConfigureAwait(true);
             if (form.Result == CommonEnums.ApplyOperationMode.Cancel)
             {
-                Method10(camCanvas, isBevelEdgeSelectionModeOn);
+                SetEdgeSelectionMode(camCanvas, isBevelEdgeSelectionModeOn);
                 camCanvas.IsBevelEdgeSelectionModeOn = isBevelEdgeSelectionModeOn;
                 return;
             }
-            int_1 = form.RemovalType;
+            removalType = form.RemovalType;
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            switch (int_0)
+            switch (selectionKind)
             {
                 case 0:
-                    Method14(form.Result, camShape, edgeIds, int_1, camCanvas);
+                    DeleteSelectedEdges(form.Result, camShape, edgeIds, removalType, camCanvas);
                     break;
                 case 2:
                     switch (form.Result)
                     {
                         case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                            if (Method11(camCanvas, camShape, int_1))
+                            if (DeleteBevelFromPart(camCanvas, camShape, removalType))
                             {
-                                Method13(camShape);
+                                RefreshPartAfterDelete(camShape);
                             }
                             break;
                         case CommonEnums.ApplyOperationMode.SamePositionParts:
-                            if (Method11(camCanvas, camShape, int_1))
+                            if (DeleteBevelFromPart(camCanvas, camShape, removalType))
                             {
-                                Method13(camShape);
+                                RefreshPartAfterDelete(camShape);
                                 List<CAMShapeTool> camShapes = [.. from cAMShapeTool2 in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                              where cAMShapeTool2.UniqueID != camShape.UniqueID
                                                              select cAMShapeTool2];
-                                _ = Method_12(camShapes, camShape, bool_3: true, int_1, camCanvas);
+                                _ = DeleteBevelFromParts(camShapes, camShape, sameRotationOnly: true, removalType, camCanvas);
                             }
                             break;
                         case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                            if (Method11(camCanvas, camShape, int_1))
+                            if (DeleteBevelFromPart(camCanvas, camShape, removalType))
                             {
-                                Method13(camShape);
+                                RefreshPartAfterDelete(camShape);
                                 List<CAMShapeTool> otherCamShapes = [.. from cAMShapeTool2 in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                              where cAMShapeTool2.UniqueID != camShape.UniqueID
                                                              select cAMShapeTool2];
-                                _ = Method_12(otherCamShapes, camShape, bool_3: false, int_1, camCanvas);
+                                _ = DeleteBevelFromParts(otherCamShapes, camShape, sameRotationOnly: false, removalType, camCanvas);
                             }
                             break;
                         case CommonEnums.ApplyOperationMode.Cancel:
@@ -184,11 +184,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            Method10(camCanvas, isBevelEdgeSelectionModeOn: false);
+            SetEdgeSelectionMode(camCanvas, isBevelEdgeSelectionModeOn: false);
             CurrentCanvas.DoInvalidate();
         }
 
-        private void Method0(CAMShapeTool? camShape, bool bool_3 = true)
+        private void DeleteTopBevel(CAMShapeTool? camShape, bool useCopy = true)
         {
             if (camShape == null)
             {
@@ -196,24 +196,24 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (BevelShapeHelper.HasBevelCloseShape(camShape.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Top))
             {
-                Method3(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1, camShape.UniqueID, bool_3);
+                DeleteBevelFromContour(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), removalType, camShape.UniqueID, useCopy);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.Smethod_0(camShape.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camShape.UniqueID, bool_4: true);
+                _ = BevelOffset.RemoveBevel(camShape.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camShape.UniqueID, bool_4: true);
                 camShape.CAMShapeParam.RequireClosedShapeOuterLayer().SetTopBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 if (BevelShapeHelper.HasBevelCloseShape(closedShapeInnerObject, BevelCuttingType.Top))
                 {
-                    Method3(closedShapeInnerObject, int_1, camShape.UniqueID, bool_3);
+                    DeleteBevelFromContour(closedShapeInnerObject, removalType, camShape.UniqueID, useCopy);
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.Smethod_0(closedShapeInnerObject, bool_3: false, camShape.UniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(closedShapeInnerObject, bool_3: false, camShape.UniqueID, bool_4: true);
                     closedShapeInnerObject.SetTopBevelCloseShape();
                 }
             }
         }
 
-        private void Method_1(CAMShapeTool? camShape)
+        private void DeleteBottomBevel(CAMShapeTool? camShape)
         {
             if (camShape == null)
             {
@@ -221,18 +221,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (BevelShapeHelper.HasBevelCloseShape(camShape.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
             {
-                Method3(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1, camShape.UniqueID);
+                DeleteBevelFromContour(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), removalType, camShape.UniqueID);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.Smethod_0(camShape.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camShape.UniqueID, bool_4: true);
+                _ = BevelOffset.RemoveBevel(camShape.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camShape.UniqueID, bool_4: true);
                 camShape.CAMShapeParam.RequireClosedShapeOuterLayer().SetBottomBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 if (BevelShapeHelper.HasBevelCloseShape(closedShapeInnerObject, BevelCuttingType.Bottom))
                 {
-                    Method3(closedShapeInnerObject, int_1, camShape.UniqueID);
+                    DeleteBevelFromContour(closedShapeInnerObject, removalType, camShape.UniqueID);
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.Smethod_0(closedShapeInnerObject, bool_3: false, camShape.UniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(closedShapeInnerObject, bool_3: false, camShape.UniqueID, bool_4: true);
                     closedShapeInnerObject.SetBottomBevelCloseShape();
                 }
             }
@@ -241,16 +241,16 @@ namespace SteelsFab.CadCam.CAM.Commands
         public void DeleteBothBevelForBevelCommand(CAMShapeTool camshapeTool0)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            int_1 = 3;
-            int_0 = 2;
-            Method0(camshapeTool0, bool_3: false);
-            Method_1(camshapeTool0);
-            Method13(camshapeTool0);
+            removalType = 3;
+            selectionKind = 2;
+            DeleteTopBevel(camshapeTool0, useCopy: false);
+            DeleteBottomBevel(camshapeTool0);
+            RefreshPartAfterDelete(camshapeTool0);
         }
 
-        private static bool Method2(CloseShapeTool closeShape, int int_2)
+        private static bool HasBevelForMode(CloseShapeTool closeShape, int removalType)
         {
-            switch (int_2)
+            switch (removalType)
             {
                 case 0:
                     return BevelShapeHelper.HasBevelCloseShape(closeShape, BevelCuttingType.Top);
@@ -267,9 +267,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void Method3(CloseShapeTool closeShape, int int_2, string uniqueID, bool bool_3 = true)
+        private void DeleteBevelFromContour(CloseShapeTool closeShape, int removalType, string uniqueID, bool useCopy = true)
         {
-            if (bool_3)
+            if (useCopy)
             {
                 CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
@@ -279,13 +279,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             foreach (IDrawObject drawingObject in closeShape.CloseShapeParam.DrawingObjects)
             {
-                Method4(drawingObject, closeShape, int_2, uniqueID);
+                DeleteBevelFromEdge(drawingObject, closeShape, removalType, uniqueID);
             }
         }
 
-        private void Method4(IDrawObject drawObject, CloseShapeTool closeShape, int int_2, string uniqueID, bool bool_3 = false)
+        private void DeleteBevelFromEdge(IDrawObject drawObject, CloseShapeTool closeShape, int removalType, string uniqueID, bool useCopy = false)
         {
-            if (bool_3)
+            if (useCopy)
             {
                 CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShape, bool0: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            switch (int_2)
+            switch (removalType)
             {
                 case 0:
                     {
@@ -366,16 +366,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                 default:
                     break;
             }
-            if (int_0 == 0)
+            if (selectionKind == 0)
             {
                 drawObject.ShapeParam.Bevel.AppliedOn = 0;
             }
-            Method5(drawObject, closeShape, int_2);
+            RemoveGeneratedShapes(drawObject, closeShape, removalType);
         }
 
-        private static void Method5(IDrawObject idrawObject_0, CloseShapeTool closeShape, int int_2)
+        private static void RemoveGeneratedShapes(IDrawObject edge, CloseShapeTool closeShape, int removalType)
         {
-            if (idrawObject_0.ShapeParam.IsGenerated)
+            if (edge.ShapeParam.IsGenerated)
             {
                 return;
             }
@@ -388,8 +388,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
             }
-            UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
-            UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_0);
+            UnitPoint startPoint = ShapeHelper.GetStartPoint(edge);
+            UnitPoint endPoint = ShapeHelper.GetEndPoint(edge);
             List<IDrawObject> firstDrawObjects = [];
             List<IDrawObject> secondDrawObjects = [];
             foreach (IDrawObject item in list)
@@ -404,79 +404,79 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                item.ShapeParam.Bevel = idrawObject_0.ShapeParam.Bevel;
-                if (idrawObject_0.BevelObjects == null)
+                item.ShapeParam.Bevel = edge.ShapeParam.Bevel;
+                if (edge.BevelObjects == null)
                 {
                     continue;
                 }
-                switch (int_2)
+                switch (removalType)
                 {
                     case 0:
-                        if (idrawObject_0.BevelObjects.TopBevelObject == null && item.BevelObjects.TopBevelObject != null)
+                        if (edge.BevelObjects.TopBevelObject == null && item.BevelObjects.TopBevelObject != null)
                         {
                             firstDrawObjects.Add(ShapeHelper.CloneDrawingObjectWithSameId(item.BevelObjects.TopBevelObject));
                         }
-                        if (idrawObject_0.BevelObjects.TopBevelAttachedObjects == null && item.BevelObjects.TopBevelAttachedObjects != null)
+                        if (edge.BevelObjects.TopBevelAttachedObjects == null && item.BevelObjects.TopBevelAttachedObjects != null)
                         {
                             firstDrawObjects.AddRange(item.BevelObjects.TopBevelAttachedObjects.CloneWithSameId());
                         }
-                        if (idrawObject_0.BevelObjects.TopBevelObject == null)
+                        if (edge.BevelObjects.TopBevelObject == null)
                         {
                             item.BevelObjects.TopBevelObject = null;
                         }
-                        if (idrawObject_0.BevelObjects.TopBevelAttachedObjects == null)
+                        if (edge.BevelObjects.TopBevelAttachedObjects == null)
                         {
                             item.BevelObjects.TopBevelAttachedObjects = [];
                         }
                         break;
                     case 2:
-                        if (idrawObject_0.BevelObjects.BottomBevelObject == null && item.BevelObjects.BottomBevelObject != null)
+                        if (edge.BevelObjects.BottomBevelObject == null && item.BevelObjects.BottomBevelObject != null)
                         {
                             secondDrawObjects.Add(ShapeHelper.CloneDrawingObjectWithSameId(item.BevelObjects.BottomBevelObject));
                         }
-                        if (idrawObject_0.BevelObjects.BottomBevelAttachedObjects == null && item.BevelObjects.BottomBevelAttachedObjects != null)
+                        if (edge.BevelObjects.BottomBevelAttachedObjects == null && item.BevelObjects.BottomBevelAttachedObjects != null)
                         {
                             secondDrawObjects.AddRange(item.BevelObjects.BottomBevelAttachedObjects.CloneWithSameId());
                         }
-                        if (idrawObject_0.BevelObjects.BottomBevelObject == null)
+                        if (edge.BevelObjects.BottomBevelObject == null)
                         {
                             item.BevelObjects.BottomBevelObject = null;
                         }
-                        if (idrawObject_0.BevelObjects.BottomBevelAttachedObjects == null)
+                        if (edge.BevelObjects.BottomBevelAttachedObjects == null)
                         {
                             item.BevelObjects.BottomBevelAttachedObjects = [];
                         }
                         break;
                     case 3:
-                        if (idrawObject_0.BevelObjects.TopBevelObject == null && item.BevelObjects.TopBevelObject != null)
+                        if (edge.BevelObjects.TopBevelObject == null && item.BevelObjects.TopBevelObject != null)
                         {
                             firstDrawObjects.Add(ShapeHelper.CloneDrawingObjectWithSameId(item.BevelObjects.TopBevelObject));
                         }
-                        if (idrawObject_0.BevelObjects.TopBevelAttachedObjects == null && item.BevelObjects.TopBevelAttachedObjects != null)
+                        if (edge.BevelObjects.TopBevelAttachedObjects == null && item.BevelObjects.TopBevelAttachedObjects != null)
                         {
                             firstDrawObjects.AddRange(item.BevelObjects.TopBevelAttachedObjects.CloneWithSameId());
                         }
-                        if (idrawObject_0.BevelObjects.TopBevelObject == null)
+                        if (edge.BevelObjects.TopBevelObject == null)
                         {
                             item.BevelObjects.TopBevelObject = null;
                         }
-                        if (idrawObject_0.BevelObjects.TopBevelAttachedObjects == null)
+                        if (edge.BevelObjects.TopBevelAttachedObjects == null)
                         {
                             item.BevelObjects.TopBevelAttachedObjects = [];
                         }
-                        if (idrawObject_0.BevelObjects.BottomBevelObject == null && item.BevelObjects.BottomBevelObject != null)
+                        if (edge.BevelObjects.BottomBevelObject == null && item.BevelObjects.BottomBevelObject != null)
                         {
                             secondDrawObjects.Add(ShapeHelper.CloneDrawingObjectWithSameId(item.BevelObjects.BottomBevelObject));
                         }
-                        if (idrawObject_0.BevelObjects.BottomBevelAttachedObjects == null && item.BevelObjects.BottomBevelAttachedObjects != null)
+                        if (edge.BevelObjects.BottomBevelAttachedObjects == null && item.BevelObjects.BottomBevelAttachedObjects != null)
                         {
                             secondDrawObjects.AddRange(item.BevelObjects.BottomBevelAttachedObjects.CloneWithSameId());
                         }
-                        if (idrawObject_0.BevelObjects.BottomBevelObject == null)
+                        if (edge.BevelObjects.BottomBevelObject == null)
                         {
                             item.BevelObjects.BottomBevelObject = null;
                         }
-                        if (idrawObject_0.BevelObjects.BottomBevelAttachedObjects == null)
+                        if (edge.BevelObjects.BottomBevelAttachedObjects == null)
                         {
                             item.BevelObjects.BottomBevelAttachedObjects = [];
                         }
@@ -485,10 +485,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                         break;
                 }
             }
-            Method6(closeShape, firstDrawObjects, secondDrawObjects);
+            ClearBevelReferences(closeShape, firstDrawObjects, secondDrawObjects);
         }
 
-        private static void Method6(CloseShapeTool closeShape, List<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects)
+        private static void ClearBevelReferences(CloseShapeTool closeShape, List<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects)
         {
             if (firstDrawObjects != null && firstDrawObjects.Count > 0)
             {
@@ -569,28 +569,28 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static void Method7(CamCanvas camCanvas, CloseShapeTool closeShape, int int_2)
+        private static void UpdateToolPath(CamCanvas camCanvas, CloseShapeTool closeShape, int removalType)
         {
             if (camCanvas.ToolPath.Count == 0)
             {
                 return;
             }
-            switch (int_2)
+            switch (removalType)
             {
                 case 0:
-                    Method8(camCanvas, closeShape, BevelCuttingType.Top);
+                    RebuildBevelLead(camCanvas, closeShape, BevelCuttingType.Top);
                     break;
                 case 2:
-                    Method8(camCanvas, closeShape, BevelCuttingType.Bottom);
+                    RebuildBevelLead(camCanvas, closeShape, BevelCuttingType.Bottom);
                     break;
                 case 3:
-                    Method8(camCanvas, closeShape, BevelCuttingType.Top);
-                    Method8(camCanvas, closeShape, BevelCuttingType.Bottom);
+                    RebuildBevelLead(camCanvas, closeShape, BevelCuttingType.Top);
+                    RebuildBevelLead(camCanvas, closeShape, BevelCuttingType.Bottom);
                     break;
                 default:
                     break;
             }
-            if (Method9(closeShape))
+            if (HasCuttingMicroJoint(closeShape))
             {
                 LeadPoint? leadPoint = camCanvas.ToolPath.FindLeadPoint(closeShape);
                 if (leadPoint != null)
@@ -600,7 +600,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static void Method8(CamCanvas camCanvas, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType)
+        private static void RebuildBevelLead(CamCanvas camCanvas, CloseShapeTool closeShape, BevelCuttingType bevelCuttingType)
         {
             CloseShapeTool? bevelCloseShape = BevelShapeHelper.GetBevelCloseShape(closeShape, bevelCuttingType);
             if (bevelCloseShape == null)
@@ -655,7 +655,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static bool Method9(CloseShapeTool? closeShape)
+        private static bool HasCuttingMicroJoint(CloseShapeTool? closeShape)
         {
             if (closeShape == null)
             {
@@ -674,7 +674,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas != null;
         }
 
-        private void Method10(CamCanvas camCanvas, bool isBevelEdgeSelectionModeOn)
+        private void SetEdgeSelectionMode(CamCanvas camCanvas, bool isBevelEdgeSelectionModeOn)
         {
             if (isBevelEdgeSelectionModeOn)
             {
@@ -689,26 +689,26 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private bool Method11(CamCanvas camCanvas, CAMShapeTool camShape, int int_2)
+        private bool DeleteBevelFromPart(CamCanvas camCanvas, CAMShapeTool camShape, int removalType)
         {
             try
             {
-                Method7(camCanvas, camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), int_1);
+                UpdateToolPath(camCanvas, camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), this.removalType);
                 foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
                 {
-                    Method7(camCanvas, closedShapeInnerObject, int_1);
+                    UpdateToolPath(camCanvas, closedShapeInnerObject, this.removalType);
                 }
-                switch (int_2)
+                switch (removalType)
                 {
                     case 0:
-                        Method0(camShape);
+                        DeleteTopBevel(camShape);
                         break;
                     case 2:
-                        Method_1(camShape);
+                        DeleteBottomBevel(camShape);
                         break;
                     case 3:
-                        Method0(camShape);
-                        Method_1(camShape);
+                        DeleteTopBevel(camShape);
+                        DeleteBottomBevel(camShape);
                         break;
                     case 1:
                         break;
@@ -716,15 +716,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                         break;
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
         }
 
-        private List<string> Method_12(List<CAMShapeTool> camShapes, CAMShapeTool camShape, bool bool_3, int int_2, CamCanvas camCanvas)
+        private List<string> DeleteBevelFromParts(List<CAMShapeTool> camShapes, CAMShapeTool camShape, bool sameRotationOnly, int removalType, CamCanvas camCanvas)
         {
             List<string> list = [];
             for (int i = 0; i < camShapes.Count; i++)
@@ -732,24 +732,24 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CAMShapeTool cAMShapeTool = camShapes[i];
                 try
                 {
-                    if (BevelShapeHelper.IsValidPart(cAMShapeTool, camShape, bool_3) && Method11(camCanvas, cAMShapeTool, int_2))
+                    if (BevelShapeHelper.IsValidPart(cAMShapeTool, camShape, sameRotationOnly) && DeleteBevelFromPart(camCanvas, cAMShapeTool, removalType))
                     {
-                        Method13(cAMShapeTool);
+                        RefreshPartAfterDelete(cAMShapeTool);
                         if (!list.Contains(cAMShapeTool.UniqueID))
                         {
                             list.Add(cAMShapeTool.UniqueID);
                         }
                     }
                 }
-                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+                catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                 {
-                    ExceptionHelper.LogError(exception_);
+                    ExceptionHelper.LogError(exception);
                 }
             }
             return list;
         }
 
-        private void Method13(CAMShapeTool camShape)
+        private void RefreshPartAfterDelete(CAMShapeTool camShape)
         {
             BevelShapeHelper.EnableSideCutting(camShape);
             if (BevelShapeHelper.HasBevelParameters(camShape.CAMShapeParam.ClosedShapeOuterLayer))
@@ -772,14 +772,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (flag)
                 {
                     LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-                    List<CAMShapeTool> list_ = [.. from cAMShapeTool in ((CamCanvas)CurrentCanvas).GetCamShapes()
+                    List<CAMShapeTool> ids = [.. from cAMShapeTool in ((CamCanvas)CurrentCanvas).GetCamShapes()
                                                 where cAMShapeTool.UniqueID != camShape.UniqueID
                                                 select cAMShapeTool];
                     CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
                     List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Clear();
                     closedShapeOuterLayer.CloseShapeParam.DrawingObjects.AddRange(collection);
-                    _ = LoopHelper.CreateLoopsAutomatic(closedShapeOuterLayer, loopSetting, list_);
+                    _ = LoopHelper.CreateLoopsAutomatic(closedShapeOuterLayer, loopSetting, ids);
                     ShapeHelper.ConvertCurveToArc(closedShapeOuterLayer.CloseShapeParam.DrawingObjects, bool0: true);
                 }
             }
@@ -787,40 +787,40 @@ namespace SteelsFab.CadCam.CAM.Commands
             camShape.SetDirtyFlagOn();
         }
 
-        private void Method14(CommonEnums.ApplyOperationMode applyOperationMode, CAMShapeTool camShape, List<string> edgeIds, int int_2, CamCanvas camCanvas)
+        private void DeleteSelectedEdges(CommonEnums.ApplyOperationMode applyOperationMode, CAMShapeTool camShape, List<string> edgeIds, int removalType, CamCanvas camCanvas)
         {
             CloseShapeBevelShapeIndexMapping = [];
             InnerCloseShapeBevelShapeIndexMapping = [];
-            Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_ = BevelOffset.Smethod15(camShape, edgeIds);
-            Method21(dictionary_);
+            Dictionary<CloseShapeTool, List<IDrawObject>> edgesByContour = BevelOffset.GetEdgesByContour(camShape, edgeIds);
+            MapSelectedEdges(edgesByContour);
             switch (applyOperationMode)
             {
                 case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                    if (Method15(camShape, int_2, camCanvas))
+                    if (DeleteOuterEdgeBevels(camShape, removalType, camCanvas))
                     {
-                        Method13(camShape);
+                        RefreshPartAfterDelete(camShape);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    if (Method15(camShape, int_2, camCanvas))
+                    if (DeleteOuterEdgeBevels(camShape, removalType, camCanvas))
                     {
-                        _ = Method16(camShape, int_2, camCanvas);
-                        Method13(camShape);
+                        _ = DeleteInnerEdgeBevels(camShape, removalType, camCanvas);
+                        RefreshPartAfterDelete(camShape);
                         List<CAMShapeTool> camShapes = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                      where cAMShapeTool.UniqueID != camShape.UniqueID
                                                      select cAMShapeTool];
-                        _ = Method18(camShapes, camShape, bool_3: true, int_2, camCanvas);
+                        _ = DeleteEdgesFromSimilarParts(camShapes, camShape, sameRotationOnly: true, removalType, camCanvas);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    if (Method15(camShape, int_2, camCanvas))
+                    if (DeleteOuterEdgeBevels(camShape, removalType, camCanvas))
                     {
-                        _ = Method16(camShape, int_2, camCanvas);
-                        Method13(camShape);
+                        _ = DeleteInnerEdgeBevels(camShape, removalType, camCanvas);
+                        RefreshPartAfterDelete(camShape);
                         List<CAMShapeTool> otherCamShapes = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                      where cAMShapeTool.UniqueID != camShape.UniqueID
                                                      select cAMShapeTool];
-                        _ = Method18(otherCamShapes, camShape, bool_3: false, int_2, camCanvas);
+                        _ = DeleteEdgesFromSimilarParts(otherCamShapes, camShape, sameRotationOnly: false, removalType, camCanvas);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
@@ -830,7 +830,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private bool Method15(CAMShapeTool camShape, int int_2, CamCanvas camCanvas)
+        private bool DeleteOuterEdgeBevels(CAMShapeTool camShape, int removalType, CamCanvas camCanvas)
         {
             CloseShapeTool? closeShapeTool = null;
             try
@@ -845,21 +845,21 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     _ = value.Select(keyValuePair_0 => keyValuePair_0.Value.Id).ToList();
                     List<IDrawObject> list = [.. value.Select(keyValuePair_0 => keyValuePair_0.Value)];
-                    if (!Method2(closeShapeTool, int_2))
+                    if (!HasBevelForMode(closeShapeTool, removalType))
                     {
                         continue;
                     }
-                    Method7(camCanvas, closeShapeTool, int_2);
+                    UpdateToolPath(camCanvas, closeShapeTool, removalType);
                     foreach (IDrawObject drawObject in list)
                     {
-                        Method4(drawObject, closeShapeTool, int_2, camShape.UniqueID, bool_3: true);
+                        DeleteBevelFromEdge(drawObject, closeShapeTool, removalType, camShape.UniqueID, useCopy: true);
                     }
                     bool flag = true;
                     bool flag2 = true;
-                    if (int_2 is 0 or 2)
+                    if (removalType is 0 or 2)
                     {
                         BevelCuttingType bevelCuttingType = BevelCuttingType.Top;
-                        if (int_2 == 2)
+                        if (removalType == 2)
                         {
                             bevelCuttingType = BevelCuttingType.Bottom;
                         }
@@ -867,7 +867,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         switch (bevelCuttingType)
                         {
                             case BevelCuttingType.Top:
-                                if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.OffsetBottomBevel))
+                                if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetBottomBevel))
                                 {
                                     BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Bottom, bool1: true);
                                 }
@@ -877,7 +877,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 }
                                 break;
                             case BevelCuttingType.Bottom:
-                                if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.OffsetTopBevel))
+                                if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetTopBevel))
                                 {
                                     BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Top, bool1: true);
                                 }
@@ -891,13 +891,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 break;
                         }
                     }
-                    if (int_2 == 3)
+                    if (removalType == 3)
                     {
                         BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Top, bool1: true);
                         BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Bottom, bool1: true);
                     }
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.Smethod_0(closeShapeTool, bool_3: false, camShape.UniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(closeShapeTool, bool_3: false, camShape.UniqueID, bool_4: true);
                     closeShapeTool.IsTopBevelDirty = false;
                     if (flag)
                     {
@@ -910,15 +910,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
         }
 
-        private bool Method16(CAMShapeTool camShape, int int_2, CamCanvas camCanvas)
+        private bool DeleteInnerEdgeBevels(CAMShapeTool camShape, int removalType, CamCanvas camCanvas)
         {
             CloseShapeTool closeShapeTool;
             try
@@ -934,16 +934,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                         continue;
                     }
                     List<UnitPoint> list = BevelCommand.MapPointsBetweenParts(value, camShape, camShape);
-                    List<string> list2 = Method28(closeShapeTool, list, closeShapeTool);
+                    List<string> list2 = EdgeIdsAtPoints(closeShapeTool, list, closeShapeTool);
                     if (!list2.IsNullOrEmpty() && !dictionary.ContainsKey(closeShapeTool))
                     {
                         dictionary[closeShapeTool] = list2;
                     }
-                    List<CloseShapeTool>? list_ = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, BevelCuttingType.Side);
-                    List<CloseShapeTool>? closeShapes = ShapeHelper.ApplyRotationToInnerContours(camShape, list_, BevelCuttingType.Side);
+                    List<CloseShapeTool>? ids = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, BevelCuttingType.Side);
+                    List<CloseShapeTool>? closeShapes = ShapeHelper.ApplyRotationToInnerContours(camShape, ids, BevelCuttingType.Side);
                     if (!closeShapes.IsNullOrEmpty())
                     {
-                        Dictionary<CloseShapeTool, List<string>>? dictionary2 = Method24(closeShapes, list, closeShapeTool);
+                        Dictionary<CloseShapeTool, List<string>>? dictionary2 = MatchEdgesByMidpoint(closeShapes, list, closeShapeTool);
                         if (!dictionary2.IsNullOrEmpty())
                         {
                             foreach (KeyValuePair<CloseShapeTool, List<string>> item2 in dictionary2)
@@ -961,11 +961,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                             }
                         }
                     }
-                    ShapeHelper.ResetRotationAngles(list_);
+                    ShapeHelper.ResetRotationAngles(ids);
                 }
                 if (dictionary.Count > 0)
                 {
-                    return Method19(camShape.UniqueID, dictionary, int_2, camCanvas);
+                    return DeleteEdgesFromPart(camShape.UniqueID, dictionary, removalType, camCanvas);
                 }
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
@@ -975,7 +975,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private List<string> Method18(List<CAMShapeTool> camShapes, CAMShapeTool camShape, bool bool_3, int int_2, CamCanvas camCanvas)
+        private List<string> DeleteEdgesFromSimilarParts(List<CAMShapeTool> camShapes, CAMShapeTool camShape, bool sameRotationOnly, int removalType, CamCanvas camCanvas)
         {
             List<string> list = [];
             for (int i = 0; i < camShapes.Count; i++)
@@ -983,7 +983,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CAMShapeTool cAMShapeTool = camShapes[i];
                 try
                 {
-                    if (!BevelShapeHelper.IsValidPart(cAMShapeTool, camShape, bool_3))
+                    if (!BevelShapeHelper.IsValidPart(cAMShapeTool, camShape, sameRotationOnly))
                     {
                         continue;
                     }
@@ -997,10 +997,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = value.Select(keyValuePair_0 => keyValuePair_0.Value).ToList();
                         List<CloseShapeTool> closeShapes = [cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()];
                         List<CloseShapeTool> otherCloseShapes = closeShapes;
-                        dictionary = Method23(otherCloseShapes, value);
-                        if ((dictionary ?? throw new UnreachableException("dictionary has no value.")).Count > 0 && Method19(cAMShapeTool.UniqueID, dictionary, int_2, camCanvas))
+                        dictionary = MatchEdgesByIndex(otherCloseShapes, value);
+                        if ((dictionary ?? throw new UnreachableException("dictionary has no value.")).Count > 0 && DeleteEdgesFromPart(cAMShapeTool.UniqueID, dictionary, removalType, camCanvas))
                         {
-                            Method13(cAMShapeTool);
+                            RefreshPartAfterDelete(cAMShapeTool);
                         }
                     }
                     foreach (KeyValuePair<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> item2 in InnerCloseShapeBevelShapeIndexMapping)
@@ -1013,7 +1013,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             CloseShapeTool? closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.FamilyId == closeShape.FamilyId);
                             List<UnitPoint> unitPoints = BevelCommand.MapPointsBetweenParts(value2, camShape, cAMShapeTool);
-                            List<string> list3 = Method28(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."), unitPoints, closeShapeTool);
+                            List<string> list3 = EdgeIdsAtPoints(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."), unitPoints, closeShapeTool);
                             if (!list3.IsNullOrEmpty() && !otherDictionary.ContainsKey(closeShapeTool))
                             {
                                 otherDictionary[closeShapeTool] = list3;
@@ -1023,7 +1023,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (!thirdCloseShapes.IsNullOrEmpty())
                             {
                                 unitPoints = BevelCommand.MapPointsBetweenParts(value2, camShape, cAMShapeTool);
-                                Dictionary<CloseShapeTool, List<string>>? dictionary3 = Method24(thirdCloseShapes, unitPoints, closeShapeTool);
+                                Dictionary<CloseShapeTool, List<string>>? dictionary3 = MatchEdgesByMidpoint(thirdCloseShapes, unitPoints, closeShapeTool);
                                 if (!dictionary3.IsNullOrEmpty())
                                 {
                                     foreach (KeyValuePair<CloseShapeTool, List<string>> item3 in dictionary3)
@@ -1044,9 +1044,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                             ShapeHelper.ResetRotationAngles(otherInnerContours);
                             ShapeHelper.ResetRotationAngles(thirdCloseShapes);
                         }
-                        if (otherDictionary.Count > 0 && Method19(cAMShapeTool.UniqueID, otherDictionary, int_2, camCanvas))
+                        if (otherDictionary.Count > 0 && DeleteEdgesFromPart(cAMShapeTool.UniqueID, otherDictionary, removalType, camCanvas))
                         {
-                            Method13(cAMShapeTool);
+                            RefreshPartAfterDelete(cAMShapeTool);
                         }
                     }
                     if (!list.Contains(cAMShapeTool.UniqueID))
@@ -1054,42 +1054,42 @@ namespace SteelsFab.CadCam.CAM.Commands
                         list.Add(cAMShapeTool.UniqueID);
                     }
                 }
-                catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+                catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                 {
-                    ExceptionHelper.LogError(exception_);
+                    ExceptionHelper.LogError(exception);
                 }
             }
             return list;
         }
 
-        private bool Method19(string uniqueID, Dictionary<CloseShapeTool, List<string>> dictionary, int int_2, CamCanvas camCanvas)
+        private bool DeleteEdgesFromPart(string uniqueID, Dictionary<CloseShapeTool, List<string>> dictionary, int removalType, CamCanvas camCanvas)
         {
             try
             {
                 foreach (KeyValuePair<CloseShapeTool, List<string>> item in dictionary)
                 {
                     CloseShapeTool key = item.Key;
-                    List<string> list_0 = item.Value;
+                    List<string> selectedIds = item.Value;
                     if (!BevelShapeHelper.HasBevelParameters(key))
                     {
                         continue;
                     }
-                    IEnumerable<IDrawObject> enumerable = key.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => list_0.Contains(idrawObject_0.Id));
-                    if (!Method2(key, int_2))
+                    IEnumerable<IDrawObject> enumerable = key.CloseShapeParam.DrawingObjects.Where(edge => selectedIds.Contains(edge.Id));
+                    if (!HasBevelForMode(key, removalType))
                     {
                         continue;
                     }
-                    Method7(camCanvas, key, int_2);
+                    UpdateToolPath(camCanvas, key, removalType);
                     foreach (IDrawObject drawObject in enumerable)
                     {
-                        Method4(drawObject, key, int_2, uniqueID, bool_3: true);
+                        DeleteBevelFromEdge(drawObject, key, removalType, uniqueID, useCopy: true);
                     }
                     bool flag = true;
                     bool flag2 = true;
-                    if (int_2 is 0 or 2)
+                    if (removalType is 0 or 2)
                     {
                         BevelCuttingType bevelCuttingType = BevelCuttingType.Top;
-                        if (int_2 == 2)
+                        if (removalType == 2)
                         {
                             bevelCuttingType = BevelCuttingType.Bottom;
                         }
@@ -1097,7 +1097,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         switch (bevelCuttingType)
                         {
                             case BevelCuttingType.Top:
-                                if (key.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.OffsetBottomBevel))
+                                if (key.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetBottomBevel))
                                 {
                                     BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Bottom, bool1: true);
                                 }
@@ -1107,7 +1107,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 }
                                 break;
                             case BevelCuttingType.Bottom:
-                                if (key.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.OffsetTopBevel))
+                                if (key.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetTopBevel))
                                 {
                                     BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Top, bool1: true);
                                 }
@@ -1121,13 +1121,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 break;
                         }
                     }
-                    if (int_2 == 3)
+                    if (removalType == 3)
                     {
                         BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Top, bool1: true);
                         BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Bottom, bool1: true);
                     }
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.Smethod_0(key, bool_3: false, uniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(key, bool_3: false, uniqueID, bool_4: true);
                     key.IsTopBevelDirty = false;
                     if (flag)
                     {
@@ -1140,21 +1140,21 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
                 return false;
             }
             return true;
         }
 
-        private static Dictionary<int, IDrawObject> Method20(CloseShapeTool closeShape, List<string> list_0)
+        private static Dictionary<int, IDrawObject> IndexSelectedEdges(CloseShapeTool closeShape, List<string> selectedIds)
         {
             Dictionary<int, IDrawObject> dictionary = [];
             for (int i = 0; i < closeShape.CloseShapeParam.DrawingObjects.Count; i++)
             {
                 IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[i];
-                if (list_0.Contains(drawObject.Id))
+                if (selectedIds.Contains(drawObject.Id))
                 {
                     dictionary.Add(i, drawObject);
                 }
@@ -1162,23 +1162,23 @@ namespace SteelsFab.CadCam.CAM.Commands
             return dictionary;
         }
 
-        private void Method21(Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_2)
+        private void MapSelectedEdges(Dictionary<CloseShapeTool, List<IDrawObject>> edgesByIndex)
         {
             _ = new Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>>();
-            foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in dictionary_2)
+            foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in edgesByIndex)
             {
                 CloseShapeTool key = item.Key;
-                List<string> list_ = [.. item.Value.Select(drawObject => drawObject.Id)];
+                List<string> ids = [.. item.Value.Select(drawObject => drawObject.Id)];
                 dynamic val;
                 if (key.IsOuterShape)
                 {
                     val = new Dictionary<int, IDrawObject>();
-                    val = Method20(key, list_);
+                    val = IndexSelectedEdges(key, ids);
                 }
                 else
                 {
                     val = new Dictionary<IDrawObject, UnitPoint>();
-                    val = Method22(key, list_);
+                    val = MapEdgeMidpoints(key, ids);
                 }
                 if (key.IsOuterShape)
                 {
@@ -1194,13 +1194,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static Dictionary<IDrawObject, UnitPoint> Method22(CloseShapeTool closeShape, List<string> list_0)
+        private static Dictionary<IDrawObject, UnitPoint> MapEdgeMidpoints(CloseShapeTool closeShape, List<string> selectedIds)
         {
             Dictionary<IDrawObject, UnitPoint> dictionary = [];
             for (int i = 0; i < closeShape.CloseShapeParam.DrawingObjects.Count; i++)
             {
                 IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[i];
-                if (list_0.Contains(drawObject.Id))
+                if (selectedIds.Contains(drawObject.Id))
                 {
                     UnitPoint midPoint = ShapeHelper.GetMidPoint(drawObject);
                     dictionary.Add(drawObject, midPoint);
@@ -1209,7 +1209,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return dictionary;
         }
 
-        private static Dictionary<CloseShapeTool, List<string>>? Method23(List<CloseShapeTool> closeShapes, Dictionary<int, IDrawObject> dictionary_2)
+        private static Dictionary<CloseShapeTool, List<string>>? MatchEdgesByIndex(List<CloseShapeTool> closeShapes, Dictionary<int, IDrawObject> edgesByIndex)
         {
             if (closeShapes.IsNullOrEmpty())
             {
@@ -1221,7 +1221,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 List<string> list2 = [];
                 CloseShapeTool closeShapeTool = closeShapes[i];
-                List<string> list3 = Method25(closeShapeTool, dictionary_2);
+                List<string> list3 = EdgeIdsAtIndexes(closeShapeTool, edgesByIndex);
                 if (!list3.IsNullOrEmpty())
                 {
                     list2.AddRange(list3);
@@ -1242,7 +1242,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return dictionary;
         }
 
-        private Dictionary<CloseShapeTool, List<string>>? Method24(List<CloseShapeTool> closeShapes, List<UnitPoint> unitPoints, CloseShapeTool closeShape)
+        private Dictionary<CloseShapeTool, List<string>>? MatchEdgesByMidpoint(List<CloseShapeTool> closeShapes, List<UnitPoint> unitPoints, CloseShapeTool closeShape)
         {
             if (closeShapes.IsNullOrEmpty())
             {
@@ -1254,7 +1254,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 List<string> list2 = [];
                 CloseShapeTool closeShapeTool = closeShapes[i];
-                List<string> list3 = Method28(closeShapeTool, unitPoints, closeShape);
+                List<string> list3 = EdgeIdsAtPoints(closeShapeTool, unitPoints, closeShape);
                 if (!list3.IsNullOrEmpty())
                 {
                     list2.AddRange(list3);
@@ -1275,14 +1275,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             return dictionary;
         }
 
-        private static List<string> Method25(CloseShapeTool closeShape, Dictionary<int, IDrawObject> dictionary_2)
+        private static List<string> EdgeIdsAtIndexes(CloseShapeTool closeShape, Dictionary<int, IDrawObject> edgesByIndex)
         {
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
             List<string> list = [];
             for (int i = 0; i < drawingObjects.Count; i++)
             {
                 IDrawObject drawObject = drawingObjects[i];
-                if (dictionary_2.TryGetValue(i, out IDrawObject? otherDrawObject))
+                if (edgesByIndex.TryGetValue(i, out IDrawObject? otherDrawObject))
                 {
                     if (otherDrawObject != null && otherDrawObject.ObjectType == drawObject.ObjectType)
                     {
@@ -1293,12 +1293,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static bool Method26(List<IDrawObject> drawObjects)
+        private static bool HasAnyBevel(List<IDrawObject> drawObjects)
         {
             return !drawObjects.IsNullOrEmpty() && drawObjects.Any(drawObject => drawObject.ShapeParam.HasBevel());
         }
 
-        private List<string> Method28(CloseShapeTool firstCloseShape, List<UnitPoint> unitPoints, CloseShapeTool secondCloseShape)
+        private List<string> EdgeIdsAtPoints(CloseShapeTool firstCloseShape, List<UnitPoint> unitPoints, CloseShapeTool secondCloseShape)
         {
             List<IDrawObject> drawingObjects = firstCloseShape.CloseShapeParam.DrawingObjects;
             _ = ((CamCanvas)CurrentCanvas).CoOrdinateSys.GetHitWidth();
@@ -1331,10 +1331,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private void Method29()
+        private void FinishEdgeSelection()
         {
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.");
-            Method10(wPFCamCanvas, isBevelEdgeSelectionModeOn: true);
+            SetEdgeSelectionMode(wPFCamCanvas, isBevelEdgeSelectionModeOn: true);
             wPFCamCanvas.IsBevelEdgeSelectionModeOn = false;
             wPFCamCanvas.CurrentBevelCamShapeId = string.Empty;
             wPFCamCanvas.IsBevelEdgeSelectionModeOn = true;

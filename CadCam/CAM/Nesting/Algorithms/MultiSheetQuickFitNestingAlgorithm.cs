@@ -710,21 +710,21 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         }
                     }
                 }
-                for (int num7 = 0; num7 < nestingShapeGroups.Count; num7++)
+                for (int index = 0; index < nestingShapeGroups.Count; index++)
                 {
-                    if (dictionary_.TryGetValue(num7, out RectangleF value))
+                    if (dictionary_.TryGetValue(index, out RectangleF value))
                     {
                         bool flag3 = true;
-                        NestingShapeGroup otherNestingShapeGroup = nestingShapeGroups[num7];
+                        NestingShapeGroup otherNestingShapeGroup = nestingShapeGroups[index];
                         placedGroups.Add(otherNestingShapeGroup);
                         UpdatePossibleQuantity(lstCloseShapes, otherNestingShapeGroup);
                         if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && flag3)
                         {
-                            int int_6 = otherNestingShapeGroup.PossibleQuantity;
-                            PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref int_6, value);
+                            int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
+                            PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
                             camCanvas.DoInvalidate();
-                            ConsumeGroupByShapeId(int_6, otherNestingShapeGroup, ref lstCloseShapes);
-                            otherNestingShapeGroup.PossibleQuantity -= otherNestingShapeGroup.PossibleQuantity - int_6;
+                            ConsumeGroupByShapeId(possibleQuantity, otherNestingShapeGroup, ref lstCloseShapes);
+                            otherNestingShapeGroup.PossibleQuantity -= otherNestingShapeGroup.PossibleQuantity - possibleQuantity;
                         }
                     }
                 }

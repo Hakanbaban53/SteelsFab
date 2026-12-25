@@ -1355,7 +1355,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return bevel != null && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0);
         }
 
-        public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool? camshapeTool1, bool bool1)
+        public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool? camshapeTool1, bool sameRotationOnly)
         {
             if (camshapeTool0 == camshapeTool1)
             {
@@ -1367,11 +1367,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 return false;
             }
-            if (bool1)
+            if (sameRotationOnly)
             {
-                double double_ = camshapeTool0.RotationAngle + camshapeTool0.RotationAngleAdjusted;
-                double rotation = camshapeTool1.RotationAngle + camshapeTool1.RotationAngleAdjusted;
-                bool result = double_.EqualsInPrecision4Rounded(rotation);
+                double rotation = camshapeTool0.RotationAngle + camshapeTool0.RotationAngleAdjusted;
+                double otherRotation = camshapeTool1.RotationAngle + camshapeTool1.RotationAngleAdjusted;
+                bool result = rotation.EqualsInPrecision4Rounded(otherRotation);
                 _ = camshapeTool0.RotationAngle % 360.0;
                 _ = camshapeTool1.RotationAngle % 360.0;
                 return result;
