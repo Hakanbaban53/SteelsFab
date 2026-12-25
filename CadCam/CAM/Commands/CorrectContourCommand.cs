@@ -7,7 +7,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Nesting;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -26,21 +25,9 @@ namespace SteelsFab.CadCam.CAM.Commands
         private readonly IBusyIndicator ibusyIndicator_0 = ibusyIndicator1;
         private List<List<IDrawObject>> list_0 = [];
 
-        [field: CompilerGenerated]
-        public NestingTaskContext? CorrectContourTaskContext
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public NestingTaskContext? CorrectContourTaskContext { get; set; }
 
-        [field: CompilerGenerated]
-        public double Tolerance
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = 1.0;
+        public double Tolerance { get; set; } = 1.0;
 
         private Avalonia.Controls.Window? ParentWindow
         {

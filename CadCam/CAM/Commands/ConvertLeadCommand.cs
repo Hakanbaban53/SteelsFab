@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.Shared.Commands;
@@ -18,13 +17,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ConvertLeadCommand : BaseCommand
     {
-        [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode MApplyOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonEnums.ApplyOperationMode MApplyOperationMode { get; set; }
 
         public ConvertLeadCommand()
         {

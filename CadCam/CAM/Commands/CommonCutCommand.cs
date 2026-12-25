@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Parts;
@@ -59,21 +58,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             get => camshapeTool_0 ?? throw new UnreachableException("The common cut has no base shape."); set => camshapeTool_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public CommonEnums.ManualCommonCutType ManualCommonCutType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.ManualCommonCutType ManualCommonCutType { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.ManualCommonCutLevel ManualCommonCutLevel
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.ManualCommonCutLevel ManualCommonCutLevel { get; set; }
 
         public event AutoCommonCutPartCutOrderPostEventHandler AutoCommonCutEventHandler
         {

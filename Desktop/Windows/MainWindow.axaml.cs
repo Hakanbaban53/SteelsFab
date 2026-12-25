@@ -26,7 +26,6 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
@@ -133,7 +132,6 @@ namespace SteelsFab.Desktop.Windows
             AvaloniaProperty.Register<MainWorkspace, CommonEnums.EApplicationMode>(nameof(CurrentAppMode));
 
         private bool startupDrawingTipHandled;
-        [CompilerGenerated]
         private UcSheetInfo ucSheetInfo_0 = null!;
 
         public string SheetInfoToopTip
@@ -214,9 +212,7 @@ namespace SteelsFab.Desktop.Windows
 
         internal UcSheetInfo SelectedPanel
         {
-            [CompilerGenerated]
             get => ucSheetInfo_0;
-            [CompilerGenerated]
             set
             {
                 ucSheetInfo_0 = value;

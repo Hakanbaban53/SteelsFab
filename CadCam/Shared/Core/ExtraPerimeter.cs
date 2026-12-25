@@ -1,63 +1,19 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class ExtraPerimeter
     {
-        [field: CompilerGenerated]
-        public double CutEdgeCommonCutConsiderLinesPerimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double CutEdgeCommonCutConsiderLinesPerimeter { get; set; }
 
-        [field: CompilerGenerated]
-        public double NotCutEdgesPerimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double NotCutEdgesPerimeter { get; set; }
 
-        [field: CompilerGenerated]
-        public double LoopsPerimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double LoopsPerimeter { get; set; }
 
-        [field: CompilerGenerated]
-        public double MicroJointPerimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double MicroJointPerimeter { get; set; }
 
-        [field: CompilerGenerated]
-        public double CommonIgnoreLinesPerimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double CommonIgnoreLinesPerimeter { get; set; }
 
-        [field: CompilerGenerated]
-        public double CommonConsiderLinesPerimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double CommonConsiderLinesPerimeter { get; set; }
 
-        [field: CompilerGenerated]
-        public double MarkingPerimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double MarkingPerimeter { get; set; }
     }
 }

@@ -1,25 +1,12 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Bevel
 {
     internal static class BevelDAngleRange
     {
-        [field: CompilerGenerated]
-        public static double Min
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public static double Min { get; private set; }
 
-        [field: CompilerGenerated]
-        public static double Max
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public static double Max { get; private set; }
 
         static BevelDAngleRange()
         {

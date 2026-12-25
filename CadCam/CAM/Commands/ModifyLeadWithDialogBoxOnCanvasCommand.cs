@@ -7,7 +7,6 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -20,38 +19,28 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private class LeadPointEditInput
         {
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [CompilerGenerated]
             private UnitPoint unitPoint_1;
 
             [ReadOnly(true)]
             [LocalizedDisplayName("LeadPointOnShape")]
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
 
             [LocalizedDisplayName("OtherLeadPoint")]
             public UnitPoint UnitPoint_1
             {
-                [CompilerGenerated]
-                get => unitPoint_1; [CompilerGenerated]
+                get => unitPoint_1;
                 set => unitPoint_1 = value;
             }
 
-            [field: CompilerGenerated]
             [ReadOnly(true)]
             [LocalizedDisplayName("IsLeadIn")]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool Boolean_0 { get; set; }
         }
 
         private class LeadInOutEditInput
@@ -59,25 +48,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             private double double_0;
 
             private double double_1;
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [field: CompilerGenerated]
             [LocalizedDisplayName("IsLeadIn")]
             [ReadOnly(true)]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool Boolean_0 { get; set; }
 
             [LocalizedDisplayName("LeadPointOnShape")]
             [ReadOnly(true)]
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
 
@@ -102,13 +83,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool bool_3 = true;
 
-        [field: CompilerGenerated]
-        private IDrawObject? SelectedLead
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private IDrawObject? SelectedLead { get; set; }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {

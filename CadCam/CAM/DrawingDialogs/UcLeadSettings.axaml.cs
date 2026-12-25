@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Globalization;
-using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -46,55 +45,19 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return standardRow;
         }
 
-        [field: CompilerGenerated]
-        public LeadSettings? DefaultLeadSettings
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LeadSettings? DefaultLeadSettings { get; set; }
 
-        [field: CompilerGenerated]
-        public LeadSettings? AlternativeLeadSettings
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LeadSettings? AlternativeLeadSettings { get; set; }
 
-        [field: CompilerGenerated]
-        public int MaterialThicknessId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int MaterialThicknessId { get; set; }
 
         public bool IsUseFromDb { get; set; }
 
-        [field: CompilerGenerated]
-        public int SelectedMachineId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int SelectedMachineId { get; set; }
 
-        [field: CompilerGenerated]
-        public int SelectedMaterialId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int SelectedMaterialId { get; set; }
 
-        [field: CompilerGenerated]
-        public int SelectedMaterialTypeId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int SelectedMaterialTypeId { get; set; }
 
         public bool IsLineArcSelectionVisible
         {

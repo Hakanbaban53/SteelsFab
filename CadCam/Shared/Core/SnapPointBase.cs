@@ -1,5 +1,4 @@
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.Core
@@ -9,13 +8,10 @@ namespace SteelsFab.CadCam.Shared.Core
         private readonly UnitPoint snapPoint;
         private readonly RectangleF boundingRect;
 
-        [CompilerGenerated]
         private string string_0 = string.Empty;
 
-        [CompilerGenerated]
         private CommonEnums.SnapPointType snapPointType_0;
 
-        [CompilerGenerated]
         private bool bool_0;
 
         public IDrawObject? Owner { get; }
@@ -26,22 +22,19 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public virtual string Text
         {
-            [CompilerGenerated]
-            get => string_0; [CompilerGenerated]
+            get => string_0;
             set => string_0 = value;
         }
 
         public virtual CommonEnums.SnapPointType Type
         {
-            [CompilerGenerated]
-            get => snapPointType_0; [CompilerGenerated]
+            get => snapPointType_0;
             set => snapPointType_0 = value;
         }
 
         public virtual bool IsAcquired
         {
-            [CompilerGenerated]
-            get => bool_0; [CompilerGenerated]
+            get => bool_0;
             set => bool_0 = value;
         }
 

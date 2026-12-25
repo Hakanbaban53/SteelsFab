@@ -5,20 +5,13 @@ using System.Diagnostics;
 using Avalonia.Interactivity;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcEditArc2InputControl : UcArc2InputControlBase
     {
-        [field: CompilerGenerated]
-        private CommandEnums.CommandStatusExtended CommandStatus
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommandEnums.CommandStatusExtended CommandStatus { get; set; }
 
         public UcEditArc2InputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {

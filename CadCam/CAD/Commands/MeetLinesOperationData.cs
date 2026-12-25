@@ -1,43 +1,26 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class MeetLinesOperationData
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
-        [field: CompilerGenerated]
-        public LineTool? FirstLine
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LineTool? FirstLine { get; set; }
 
-        [field: CompilerGenerated]
-        public LineTool? SecondLine
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LineTool? SecondLine { get; set; }
 
         public UnitPoint FirstLinePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
         public UnitPoint SecondLinePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
+            get => unitPoint_1;
             set => unitPoint_1 = value;
         }
     }

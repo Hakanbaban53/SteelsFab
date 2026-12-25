@@ -1,33 +1,14 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class PossibleCloseShape
     {
-        [field: CompilerGenerated]
-        public required List<IDrawObject> SheetObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required List<IDrawObject> SheetObjects { get; set; }
 
-        [field: CompilerGenerated]
-        public required List<IDrawObject> OuterObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required List<IDrawObject> OuterObjects { get; set; }
 
-        [field: CompilerGenerated]
-        public required List<IDrawObject> AllObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required List<IDrawObject> AllObjects { get; set; }
     }
 }

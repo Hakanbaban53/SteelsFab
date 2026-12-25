@@ -1,25 +1,12 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class ErrorToolData
     {
-        [field: CompilerGenerated]
-        public ErrorToolType Type
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public ErrorToolType Type { get; private set; }
 
-        [field: CompilerGenerated]
-        public List<IDrawObject> ShapesToCheck
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            protected set;
-        }
+        public List<IDrawObject> ShapesToCheck { get; protected set; }
 
         protected ErrorToolData(ErrorToolType errorToolType1)
         {

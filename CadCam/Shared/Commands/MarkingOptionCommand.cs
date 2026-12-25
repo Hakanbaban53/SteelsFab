@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.DrawingDialogs;
 using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
@@ -11,21 +10,9 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class MarkingOptionCommand(CommonEnums.EApplicationMode eApplicationMode1) : BaseCommand
     {
-        [field: CompilerGenerated]
-        public bool IsCAD
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = eApplicationMode1 == CommonEnums.EApplicationMode.CAD;
+        public bool IsCAD { get; set; } = eApplicationMode1 == CommonEnums.EApplicationMode.CAD;
 
-        [field: CompilerGenerated]
-        public CommonEnums.EApplicationMode ApplicationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = eApplicationMode1;
+        public CommonEnums.EApplicationMode ApplicationMode { get; set; } = eApplicationMode1;
 
         public override void Execute()
         {

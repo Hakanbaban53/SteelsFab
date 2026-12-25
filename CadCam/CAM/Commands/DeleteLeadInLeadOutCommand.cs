@@ -5,7 +5,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.Shared.Commands;
@@ -14,13 +13,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class DeleteLeadInLeadOutCommand : BaseCommand
     {
-        [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode MApplyOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonEnums.ApplyOperationMode MApplyOperationMode { get; set; }
 
         public DeleteLeadInLeadOutCommand()
         {

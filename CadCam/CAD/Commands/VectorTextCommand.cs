@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
@@ -14,13 +13,7 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private UnitPoint unitPoint_1 = UnitPoint.Empty;
 
-        [field: CompilerGenerated]
-        public VectorTextParam CommandParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public VectorTextParam CommandParam { get; set; }
 
         public VectorTextCommand(VectorTextParam vectorTextParam1)
         {

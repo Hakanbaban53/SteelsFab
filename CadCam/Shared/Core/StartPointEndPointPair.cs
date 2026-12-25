@@ -1,26 +1,20 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class StartPointEndPointPair
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
         public UnitPoint StartPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
         public UnitPoint EndPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
+            get => unitPoint_1;
             set => unitPoint_1 = value;
         }
 

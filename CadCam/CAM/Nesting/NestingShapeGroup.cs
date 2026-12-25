@@ -2,7 +2,6 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 
 namespace SteelsFab.CadCam.CAM.Nesting
@@ -12,26 +11,13 @@ namespace SteelsFab.CadCam.CAM.Nesting
         private double double_0;
 
         public bool IsPairCreated { get; set; }
-        [CompilerGenerated]
         private SizeF sizeF_0;
 
         public RectangleF BoundingRect => Shapes.Count > 0 ? RectangleHelper.GetBoundingRectangle(Shapes) : new RectangleF(0.0, 0.0, 0.0, 0.0);
 
-        [field: CompilerGenerated]
-        public List<CAMShapeTool> Shapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<CAMShapeTool> Shapes { get; set; }
 
-        [field: CompilerGenerated]
-        public int PossibleQuantity
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int PossibleQuantity { get; set; }
 
         public double Area
         {
@@ -47,8 +33,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         public SizeF ArrayOffset
         {
-            [CompilerGenerated]
-            get => sizeF_0; [CompilerGenerated]
+            get => sizeF_0;
             set => sizeF_0 = value;
         }
 

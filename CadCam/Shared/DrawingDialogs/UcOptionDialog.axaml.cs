@@ -14,7 +14,6 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -50,29 +49,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private class PartInfoItem : INotifyPropertyChanged
         {
-            [field: CompilerGenerated]
-            public IDrawObject? Part
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public IDrawObject? Part { get; set; }
 
-            [field: CompilerGenerated]
-            public string? Title
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public string? Title { get; set; }
 
-            [field: CompilerGenerated]
-            public ExtraInfo ExtraInfo
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public ExtraInfo ExtraInfo { get; set; }
 
             public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -145,53 +126,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private bool bool_7 = true;
 
 
-        [field: CompilerGenerated]
-        public bool IsShowBevelTopChanged
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public bool IsShowBevelTopChanged { get; private set; }
 
-        [field: CompilerGenerated]
-        public bool IsShowBevelSideChanged
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public bool IsShowBevelSideChanged { get; private set; }
 
-        [field: CompilerGenerated]
-        public bool IsShowBevelBottomChanged
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public bool IsShowBevelBottomChanged { get; private set; }
 
-        [field: CompilerGenerated]
-        public CamCanvas? CamCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CamCanvas? CamCanvas { get; set; }
 
-        [field: CompilerGenerated]
-        private CAMShapeTool? SheetCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CAMShapeTool? SheetCamShape { get; set; }
 
-        [field: CompilerGenerated]
-        private bool CanGenerate3DSheet
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool CanGenerate3DSheet { get; set; }
 
         private int CurrentMachineId => CmbMachine.SelectedIndex != -1 && CmbMachine.SelectedItem != null
                     ? ((KeyValuePair<int, string>)CmbMachine.SelectedItem).Key
@@ -214,13 +159,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             get => tabControl.SelectedIndex; set => tabControl.SelectedIndex = value;
         }
 
-        [field: CompilerGenerated]
-        public bool IsContinuous
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsContinuous { get; set; }
 
         public double DistanceBwShapes => ReadNumber(TxtDistanceBetweenShapes.Text).Value;
 
@@ -264,37 +203,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public double SheetBottomMargin => ReadNumber(TxtSheetBottomMargin.Text).Value;
 
-        [field: CompilerGenerated]
-        private string? CurrentLanguage
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private string? CurrentLanguage { get; set; }
 
-        [field: CompilerGenerated]
-        private List<CommonEnums.OptionDialogTabs>? OptionDialogTabs
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<CommonEnums.OptionDialogTabs>? OptionDialogTabs { get; set; }
 
-        [field: CompilerGenerated]
-        private List<IPartInfo>? MPartInfos
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IPartInfo>? MPartInfos { get; set; }
 
-        [field: CompilerGenerated]
-        private List<PartInfoItem>? MPartInfosList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<PartInfoItem>? MPartInfosList { get; set; }
 
         public new event PropertyChangedEventHandler? PropertyChanged;
 

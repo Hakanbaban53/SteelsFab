@@ -2,7 +2,6 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -15,63 +14,21 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private double double_0;
 
-        [field: CompilerGenerated]
-        public string Id
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public string Id { get; private set; }
 
-        [field: CompilerGenerated]
-        public int Level
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public int Level { get; private set; }
 
-        [field: CompilerGenerated]
-        public bool IsInitialQuadrant
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public bool IsInitialQuadrant { get; private set; }
 
-        [field: CompilerGenerated]
-        public bool IsProcessed
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsProcessed { get; set; }
 
         public QuadrantLocation? Location { get; }
 
-        [field: CompilerGenerated]
-        public List<Quadrant> ChildQuadrants
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public List<Quadrant> ChildQuadrants { get; private set; }
 
-        [field: CompilerGenerated]
-        public int TotalDistributedDrawingObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public int TotalDistributedDrawingObjects { get; private set; }
 
-        [field: CompilerGenerated]
-        public Dictionary<IDrawObject, QuadrantDrawingObject> QuadrantDrawingObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public Dictionary<IDrawObject, QuadrantDrawingObject> QuadrantDrawingObjects { get; private set; }
 
         private Quadrant()
         {

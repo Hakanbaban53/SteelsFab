@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -17,20 +16,8 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public CommonEnums.EShapePoints WhichPoint { get; set; }
 
-        [field: CompilerGenerated]
-        public int Id
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int Id { get; set; }
 
-        [field: CompilerGenerated]
-        public PointOfShape? OtherReference
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public PointOfShape? OtherReference { get; set; }
     }
 }

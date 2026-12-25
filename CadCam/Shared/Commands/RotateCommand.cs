@@ -9,7 +9,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
@@ -21,29 +20,11 @@ namespace SteelsFab.CadCam.Shared.Commands
     {
         private class RotationState
         {
-            [field: CompilerGenerated]
-            public required string String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string String_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required Dictionary<int, LeadPoint> Dictionary_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required Dictionary<int, LeadPoint> Dictionary_0 { get; set; }
         }
 
         public bool IsRotateWithMouse { get; set; } = bool4;

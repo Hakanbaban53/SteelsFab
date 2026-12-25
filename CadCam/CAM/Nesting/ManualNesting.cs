@@ -4,7 +4,6 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Nesting
 {
@@ -16,45 +15,15 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         private static RectangleLight? rectangleLight_0;
 
-        [field: CompilerGenerated]
-        public static CAMShapeTool? CurrentShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static CAMShapeTool? CurrentShape { get; set; }
 
-        [field: CompilerGenerated]
-        public static CAMShapeTool? CurrentShapeShadow
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static CAMShapeTool? CurrentShapeShadow { get; set; }
 
-        [field: CompilerGenerated]
-        public static CloseShapeTool? CurrentShapeOffsetted
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static CloseShapeTool? CurrentShapeOffsetted { get; set; }
 
-        [field: CompilerGenerated]
-        public static List<CAMShapeTool>? SheetShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static List<CAMShapeTool>? SheetShapes { get; set; }
 
-        [field: CompilerGenerated]
-        public static string PartFile
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public static string PartFile { get; set; } = string.Empty;
 
         internal static CAMShapeTool RequireCurrentShape()
         {
@@ -88,13 +57,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
             }
         }
 
-        [field: CompilerGenerated]
-        public static double DistanceBetweenShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static double DistanceBetweenShapes { get; set; }
 
         public static void SetCommand(CommonCanvas wpfcommonCanvas1)
         {

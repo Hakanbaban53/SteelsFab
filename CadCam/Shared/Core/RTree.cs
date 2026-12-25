@@ -1,7 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -15,13 +14,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private RTreeNode rtreeNode_0;
 
-        [field: CompilerGenerated]
-        private List<IDrawObject> UpdateItems
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject> UpdateItems { get; set; }
 
         public RTree(int int2 = 9)
         {

@@ -1,41 +1,26 @@
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class EllipseWithWidthHeight
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [field: CompilerGenerated]
         [LocalizedDescription("ENTER_THE_SIZE_OF_THE_ELLIPSE")]
         [LocCategory("Size")]
         [LocalizedDisplayName("Height")]
-        public double Height
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Height { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDescription("ENTER_THE_SIZE_OF_THE_ELLIPSE")]
         [LocalizedDisplayName("Width")]
         [LocCategory("Size")]
-        public double Width
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Width { get; set; }
 
         [Browsable(false)]
         [LocalizedDisplayName("StartPoint")]
         public UnitPoint StartPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 

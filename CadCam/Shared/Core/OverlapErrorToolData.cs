@@ -1,24 +1,14 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class OverlapErrorToolData : ErrorToolData
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [field: CompilerGenerated]
-        public bool IsFullOverlap
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsFullOverlap { get; set; }
 
         public UnitPoint TargetPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 

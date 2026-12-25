@@ -1,17 +1,14 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class CornerToEdgeConnectionStrategyInput : ConnectionStrategyInput
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_2;
 
         public UnitPoint CornerConnectingPoint1
         {
-            [CompilerGenerated]
-            get => unitPoint_2; [CompilerGenerated]
+            get => unitPoint_2;
             set => unitPoint_2 = value;
         }
 

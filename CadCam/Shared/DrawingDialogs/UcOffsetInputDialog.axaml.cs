@@ -1,19 +1,12 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcOffsetInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private OffsetShapeCadParam? OffsetShapeCadParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private OffsetShapeCadParam? OffsetShapeCadParam { get; set; }
 
         public UcOffsetInputDialog()
         {

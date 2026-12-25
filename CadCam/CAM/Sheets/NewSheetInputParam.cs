@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
@@ -18,55 +17,25 @@ namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal class NewSheetInputParam
     {
-        [field: CompilerGenerated]
         [LocalizedDisplayName("Length")]
         [MaxDoubleValueLength(7)]
         [LocCategory("")]
         [GreaterThanZeroValue]
         [LocalizedDescription("ENTER_SHEET_SIZE")]
-        public double Width
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Width { get; set; }
 
-        [field: CompilerGenerated]
         [GreaterThanZeroValue]
         [LocalizedDescription("ENTER_SHEET_SIZE")]
         [MaxDoubleValueLength(7)]
         [LocalizedDisplayName("Width")]
         [LocCategory("")]
-        public double Height
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Height { get; set; }
 
-        [field: CompilerGenerated]
-        public StockSheetInfo? SelectedStockSheetInfo
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public StockSheetInfo? SelectedStockSheetInfo { get; set; }
 
-        [field: CompilerGenerated]
-        public bool HasSheetStock
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool HasSheetStock { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsDXFSheet
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsDXFSheet { get; set; }
 
         [LocalizedDisplayName("STOCK_MANAGEMENT")]
         [LocCategory("STOCK_MANAGEMENT")]

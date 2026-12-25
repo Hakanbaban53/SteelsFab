@@ -2,22 +2,14 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class Edge : ICloneable
     {
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [field: CompilerGenerated]
-        public string Id
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string Id { get; set; }
 
         public IShapeParameter DrawObjParam => DrawObject.ShapeParam;
 
@@ -71,28 +63,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        [field: CompilerGenerated]
-        public bool IsAdded
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsAdded { get; set; }
 
         public RectangleF BoundingRectangle
         {
-            [CompilerGenerated]
-            get => rectangleF_0; [CompilerGenerated]
+            get => rectangleF_0;
             set => rectangleF_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public IDrawObject DrawObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IDrawObject DrawObject { get; set; }
 
         public Edge(IDrawObject idrawObject1)
         {

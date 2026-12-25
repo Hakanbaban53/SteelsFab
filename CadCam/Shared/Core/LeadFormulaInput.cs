@@ -1,63 +1,20 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 internal class LeadFormulaInput
 {
-    [field: CompilerGenerated]
-    public CommonEnums.LeadFormulaType LeadFormulaType_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    }
+    public CommonEnums.LeadFormulaType LeadFormulaType_0 { get; set; }
 
-    [field: CompilerGenerated]
-    public bool Boolean_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    }
+    public bool Boolean_0 { get; set; }
 
-    [field: CompilerGenerated]
-    public bool Boolean_1
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    }
+    public bool Boolean_1 { get; set; }
 
-    [field: CompilerGenerated]
-    public double Double_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    }
+    public double Double_0 { get; set; }
 
-    [field: CompilerGenerated]
-    public double Double_1
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    }
+    public double Double_1 { get; set; }
 
-    [field: CompilerGenerated]
-    public IDrawObject? IDrawObject_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    }
+    public IDrawObject? IDrawObject_0 { get; set; }
 
-    [field: CompilerGenerated]
-    public IDrawObject? IDrawObject_1
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    }
+    public IDrawObject? IDrawObject_1 { get; set; }
 
     public LeadFormulaInput(CommonEnums.LeadFormulaType leadFormulaType_1, double double_2, double double_3, bool bool_2, bool bool_3)
     {

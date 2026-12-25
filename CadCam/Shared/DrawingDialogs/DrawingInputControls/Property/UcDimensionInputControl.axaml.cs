@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -24,13 +23,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 
         private OnThirdPointButtonClick? onThirdPointButtonClick_0;
 
-        [field: CompilerGenerated]
-        public CommonEnums.DimensionType DimensionType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.DimensionType DimensionType { get; set; }
 
         public event OnFirstPointButtonClick OnFirstPointButton
         {

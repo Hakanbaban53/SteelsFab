@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Runtime.CompilerServices;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -16,23 +15,11 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class OffsetCadCommand : BaseCommand
     {
-        [field: CompilerGenerated]
-        private List<IDrawObject> HitList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject> HitList { get; set; }
 
         internal OffsetCadParameter CommandParam { get; }
 
-        [field: CompilerGenerated]
-        private bool IsCloseShapeOffset
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool IsCloseShapeOffset { get; set; }
 
         public OffsetCadCommand()
         {

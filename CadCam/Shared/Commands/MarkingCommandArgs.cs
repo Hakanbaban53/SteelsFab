@@ -1,58 +1,21 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class MarkingCommandArgs
     {
-        [field: CompilerGenerated]
-        public bool IsCAD
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsCAD { get; set; }
 
-        [field: CompilerGenerated]
-        public OperationType CurrentOperationType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public OperationType CurrentOperationType { get; set; }
 
-        [field: CompilerGenerated]
-        public double SelectedMarkingValue
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SelectedMarkingValue { get; set; }
 
-        [field: CompilerGenerated]
-        public MarkingOptions SelectedMarkingOption
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public MarkingOptions SelectedMarkingOption { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsOverWrite
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsOverWrite { get; set; }
 
-        [field: CompilerGenerated]
-        public required List<IDrawObject> ShapesToPerformMarking
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required List<IDrawObject> ShapesToPerformMarking { get; set; }
     }
 }

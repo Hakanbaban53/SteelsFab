@@ -2,19 +2,12 @@ using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class MappedData
     {
-        [field: CompilerGenerated]
-        public string? ParentCloseShapeId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? ParentCloseShapeId { get; set; }
 
         private CloseShapeTool? markedCloseShape;
 

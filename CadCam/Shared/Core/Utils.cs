@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
@@ -20,37 +19,13 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public class PerimeterDetail
         {
-            [field: CompilerGenerated]
-            public double CuttingPerimeter
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double CuttingPerimeter { get; set; }
 
-            [field: CompilerGenerated]
-            public double MarkingPerimeter
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double MarkingPerimeter { get; set; }
 
-            [field: CompilerGenerated]
-            public double OpenPerimeter
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double OpenPerimeter { get; set; }
 
-            [field: CompilerGenerated]
-            public double ExtraPerimeter
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double ExtraPerimeter { get; set; }
         }
 
         public static void CheckInsterSectionAndSetParentQuick(List<CloseShapeTool> list0, CAMShapeToolOptions? camshapeToolOptions0 = null)

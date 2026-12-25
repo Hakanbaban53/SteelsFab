@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Sheets
 {
@@ -23,13 +22,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             set => list_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public List<List<UnitPoint>> UsedSheetPoints
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<List<UnitPoint>> UsedSheetPoints { get; set; }
 
         public ReadOnlyCollection<IDrawObject> UsedSheetDrawObjs => SheetDrawObjs.AsReadOnly();
 

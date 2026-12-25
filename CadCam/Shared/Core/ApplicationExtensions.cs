@@ -2,7 +2,6 @@ using SteelsFab.CadCam.CAM.Nesting;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Text;
 using SteelsFab.Data;
 
@@ -12,13 +11,7 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private static int int_0 = 1000;
 
-        [field: CompilerGenerated]
-        public static Avalonia.Controls.Window? BaseOwner
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static Avalonia.Controls.Window? BaseOwner { get; set; }
 
         public static string SheetStockHoldingDirectory()
         {

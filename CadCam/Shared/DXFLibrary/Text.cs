@@ -2,7 +2,6 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -14,133 +13,37 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             71, 72, 73, 11, 21, 31, 210, 220, 230
         ];
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
-        [field: CompilerGenerated]
-        public string TextString
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string TextString { get; set; }
 
-        [field: CompilerGenerated]
-        public string StyleName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string StyleName { get; set; }
 
-        [field: CompilerGenerated]
-        public double X
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double X { get; set; }
 
-        [field: CompilerGenerated]
-        public double Y
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Y { get; set; }
 
-        [field: CompilerGenerated]
-        public double SecondAlignmentX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SecondAlignmentX { get; set; }
 
-        [field: CompilerGenerated]
-        public double SecondAlignmentY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SecondAlignmentY { get; set; }
 
-        [field: CompilerGenerated]
-        public double Height
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Height { get; set; }
 
-        [field: CompilerGenerated]
-        public double XScaleFactor
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double XScaleFactor { get; set; }
 
-        [field: CompilerGenerated]
-        public double Angle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Angle { get; set; }
 
-        [field: CompilerGenerated]
-        public double ObliqueAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ObliqueAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionX { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionY { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionZ
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionZ { get; set; }
 
-        [field: CompilerGenerated]
-        public short HorizontalAlignment
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short HorizontalAlignment { get; set; }
 
-        [field: CompilerGenerated]
-        public short VerticalAlignment
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short VerticalAlignment { get; set; }
 
         public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17, double double18, string string6, short short3, string string7, double double19, double double20, double double21, short short4, short short5)
             : this(string5, double11, double12, double15, double16, double17, double18, string6, short3, string7)

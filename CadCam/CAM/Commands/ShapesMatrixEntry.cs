@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Parts;
 
 namespace SteelsFab.CadCam.CAM.Commands
@@ -11,81 +10,31 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class ShapesMatrixEntry
     {
         public List<Edge> AllEdges;
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [field: CompilerGenerated]
-        public string Id
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string Id { get; set; }
 
-        [field: CompilerGenerated]
-        public int Level
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int Level { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonCutType CommonCutType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonCutType CommonCutType { get; set; }
 
-        [field: CompilerGenerated]
-        public CAMShapeTool AssociatedCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CAMShapeTool AssociatedCamShape { get; set; }
 
         public UnitPoint AllotedCenterPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public CloseShapeTool AssociatedCloseShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CloseShapeTool AssociatedCloseShape { get; set; }
 
-        [field: CompilerGenerated]
-        public List<string> ReflectedLineIds
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<string> ReflectedLineIds { get; set; }
 
-        [field: CompilerGenerated]
-        public List<string>? IntesectedEdgesIds
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<string>? IntesectedEdgesIds { get; set; }
 
         public IEnumerable<Edge> AvailableEdges => AllEdges.Where(edge_0 => !edge_0.IsAdded);
 
-        [field: CompilerGenerated]
-        public List<IDrawObject> CommonDrawObjs
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<IDrawObject> CommonDrawObjs { get; set; }
 
         public ShapesMatrixEntry(UnitPoint unitPoint1, List<string> list3, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool1, CommonCutType commonCutType1, List<string>? list4)
         {

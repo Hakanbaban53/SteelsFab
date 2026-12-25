@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using SteelsFab.CadCam.CAM.Nesting;
@@ -15,26 +14,16 @@ namespace SteelsFab.CadCam.Shared.Commands
         private bool bool_0;
 
         private bool bool_1 = true;
-        [CompilerGenerated]
         // Assigned by the canvas before the command runs.
         private CommonCanvas wpfcommonCanvas_0 = null!;
 
-        [CompilerGenerated]
         private CommandEnums.CommandStatus commandStatus_0;
 
-        [CompilerGenerated]
         private CommandEnums.CommandStatusExtended commandStatusExtended_0;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [field: CompilerGenerated]
-        private LineTool? GuideLineState
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private LineTool? GuideLineState { get; set; }
 
         public virtual bool CanCompleteExecution
         {
@@ -48,39 +37,29 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public virtual CommonCanvas CurrentCanvas
         {
-            [CompilerGenerated]
-            get => wpfcommonCanvas_0; [CompilerGenerated]
+            get => wpfcommonCanvas_0;
             set => wpfcommonCanvas_0 = value;
         }
 
         public virtual CommandEnums.CommandStatus CurrentOperationStatus
         {
-            [CompilerGenerated]
-            get => commandStatus_0; [CompilerGenerated]
+            get => commandStatus_0;
             set => commandStatus_0 = value;
         }
 
         public virtual CommandEnums.CommandStatusExtended CurrentCommandStatusExtended
         {
-            [CompilerGenerated]
-            get => commandStatusExtended_0; [CompilerGenerated]
+            get => commandStatusExtended_0;
             set => commandStatusExtended_0 = value;
         }
 
         public virtual UnitPoint MousePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public bool CaptureSnapPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool CaptureSnapPoint { get; set; }
 
         protected LineTool? GuideLine
         {

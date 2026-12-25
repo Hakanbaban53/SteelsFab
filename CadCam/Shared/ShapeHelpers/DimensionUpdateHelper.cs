@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
@@ -13,77 +12,41 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     {
         private class FlippedDimensionState
         {
-            [field: CompilerGenerated]
-            public required string String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string String_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required string String_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string String_1 { get; set; }
         }
 
         private static readonly List<FlippedDimensionState> list_0 = [];
 
         public static double AxisForFlip { get; internal set; } = -1.0;
-        [CompilerGenerated]
         private static UnitPoint unitPoint_0;
-        [CompilerGenerated]
         private static UnitPoint unitPoint_1;
-        [CompilerGenerated]
         private static UnitPoint unitPoint_2;
 
         public static UnitPoint OffsetPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
         public static UnitPoint ReferencePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
+            get => unitPoint_1;
             set => unitPoint_1 = value;
         }
 
-        [field: CompilerGenerated]
-        public static double RotationAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static double RotationAngle { get; set; }
 
         public static UnitPoint OriginPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_2; [CompilerGenerated]
+            get => unitPoint_2;
             set => unitPoint_2 = value;
         }
 
-        [field: CompilerGenerated]
-        public static double XScaleFactor
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static double XScaleFactor { get; set; }
 
-        [field: CompilerGenerated]
-        public static CommonEnums.EFlipType FlipType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static CommonEnums.EFlipType FlipType { get; set; }
 
         [Obsolete("Not in use now", true)]
         public static void MapOriginalCloneObject(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list1, IDrawObject idrawObject0, IDrawObject idrawObject1)

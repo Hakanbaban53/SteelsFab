@@ -9,7 +9,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
@@ -18,13 +17,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static int int_0;
 
-        [field: CompilerGenerated]
-        protected ConnectionStrategyInput ConnectionStrategyInput
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = connectionStrategyInput1;
+        protected ConnectionStrategyInput ConnectionStrategyInput { get; set; } = connectionStrategyInput1;
 
         public static CAMShapeTool? PerformConnection(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, IReadOnlyList<CAMShapeTool>? list0 = null)
         {

@@ -2,19 +2,12 @@ using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcSaveNestingInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private SheetFileName? SheetFileName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private SheetFileName? SheetFileName { get; set; }
 
         public UcSaveNestingInputDialog()
         {

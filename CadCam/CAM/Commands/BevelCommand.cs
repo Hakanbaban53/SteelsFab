@@ -7,7 +7,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Parts;
@@ -35,23 +34,11 @@ namespace SteelsFab.CadCam.CAM.Commands
         private double double_4;
         private bool bool_3;
 
-        [field: CompilerGenerated]
-        private bool MIsCanceled
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool MIsCanceled { get; set; }
 
         public bool IsCanceled => MIsCanceled;
 
-        [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode ApplyOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonEnums.ApplyOperationMode ApplyOperationMode { get; set; }
 
         private readonly Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>> closeShapeBevelShapeIndexMapping = [];
         private readonly Dictionary<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> innerCloseShapeBevelShapeIndexMapping = [];

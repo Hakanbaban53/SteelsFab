@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.CAM.Connections;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -10,21 +9,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private readonly QuadrantDrawingObjectConnectionData? quadrantDrawingObjectConnectionData_1;
 
-        [field: CompilerGenerated]
-        public List<UnitPoint> IntersectionPoints
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public List<UnitPoint> IntersectionPoints { get; private set; }
 
-        [field: CompilerGenerated]
-        public bool IsMultipleConnectionError
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsMultipleConnectionError { get; set; }
 
         public IntersectionErrorToolData(IDrawObject idrawObject0, IDrawObject idrawObject1, List<UnitPoint> list2)
             : base(ErrorToolType.Intersection)

@@ -18,7 +18,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Resources;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
@@ -131,12 +130,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
         private EventHandler? eventHandler_1;
         private bool suppressCommandChanged;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [CompilerGenerated]
         private RectangleF rectangleF_1;
 
         public abstract CommonEnums.CanvasType Type { get; }
@@ -208,8 +204,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public UnitPoint MousePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
@@ -232,34 +227,16 @@ namespace SteelsFab.CadCam.Shared.Canvases
             get => MCurrentShape; set => MCurrentShape = value;
         }
 
-        [field: CompilerGenerated]
-        public bool IsAnySnapPointActive
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public bool IsAnySnapPointActive { get; private set; }
 
-        [field: CompilerGenerated]
-        public ISnapPoint? SuggestedSnapPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public ISnapPoint? SuggestedSnapPoint { get; set; }
 
         public SelectionRectangle? SelectionRectangle
         {
             get => MSelectionRectangle; set => MSelectionRectangle = value;
         }
 
-        [field: CompilerGenerated]
-        public CommonEnums.EOperationStatus CurrentOperationStatus
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.EOperationStatus CurrentOperationStatus { get; set; }
 
         public CoOrdinateHelper CoOrdinateSys => MCoOrdinateSystem;
 
@@ -291,18 +268,11 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public RectangleF CanvasRect => new(0.0, 0.0, MCanvasSize.Width, MCanvasSize.Height);
 
-        [field: CompilerGenerated]
-        public string NestingGroupId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string NestingGroupId { get; set; } = string.Empty;
 
         public RectangleF ViewPort
         {
-            [CompilerGenerated]
-            get => rectangleF_0; [CompilerGenerated]
+            get => rectangleF_0;
             set => rectangleF_0 = value;
         }
 
@@ -310,8 +280,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public RectangleF CanvasRectangle
         {
-            [CompilerGenerated]
-            get => rectangleF_1; [CompilerGenerated]
+            get => rectangleF_1;
             set => rectangleF_1 = value;
         }
 

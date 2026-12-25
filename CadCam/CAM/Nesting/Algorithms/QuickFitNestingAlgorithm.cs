@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
@@ -1236,13 +1235,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
         private protected class NestingStrip
         {
-            [CompilerGenerated]
             private RectangleF rectangleF_0;
 
             public RectangleF RectangleF_0
             {
-                [CompilerGenerated]
-                get => rectangleF_0; [CompilerGenerated]
+                get => rectangleF_0;
                 set => rectangleF_0 = value;
             }
 
@@ -1262,13 +1259,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
         private protected class NestingCell
         {
-            [CompilerGenerated]
             private RectangleF rectangleF_0;
 
             public RectangleF RectangleF_0
             {
-                [CompilerGenerated]
-                get => rectangleF_0; [CompilerGenerated]
+                get => rectangleF_0;
                 set => rectangleF_0 = value;
             }
 

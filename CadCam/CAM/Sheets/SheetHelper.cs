@@ -10,7 +10,6 @@ using System.Drawing;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.Data;
@@ -22,21 +21,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
     {
         private class SheetNestingEntry
         {
-            [field: CompilerGenerated]
-            public required string String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string String_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public int NestedParts
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int NestedParts { get; set; }
         }
 
         public static string GetFileName()

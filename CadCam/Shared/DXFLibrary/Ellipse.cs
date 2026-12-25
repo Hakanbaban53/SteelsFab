@@ -2,7 +2,6 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
@@ -11,45 +10,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
     {
         private static readonly int[] SupportedGroupCodes = [10, 20, 11, 21, 40, 41, 42, 210, 220, 230];
 
-        [field: CompilerGenerated]
-        public double StartX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double StartX { get; set; }
 
-        [field: CompilerGenerated]
-        public double StartY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double StartY { get; set; }
 
-        [field: CompilerGenerated]
-        public double EndX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double EndX { get; set; }
 
-        [field: CompilerGenerated]
-        public double EndY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double EndY { get; set; }
 
-        [field: CompilerGenerated]
-        public double Ratio
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Ratio { get; set; }
 
         public double StartParameter { get; set; }
 
@@ -57,13 +26,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         internal double NormalZ { get; private set; } = 1;
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
         public Ellipse(double double5, double double6, double double7, double double8, double double9, double double10, double double11, string string3, short short1)
             : base(CommonEnums.EDXFSections.ELLIPSE.ToString(), string3)

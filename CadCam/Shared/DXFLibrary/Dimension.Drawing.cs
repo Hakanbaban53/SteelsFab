@@ -1,25 +1,12 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal partial class Dimension
     {
-        [field: CompilerGenerated]
-        public IDrawObject? Object1
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IDrawObject? Object1 { get; set; }
 
-        [field: CompilerGenerated]
-        public IDrawObject? Object2
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IDrawObject? Object2 { get; set; }
 
         public void SetData(CommonEnums.DimensionType dimensionType1)
         {

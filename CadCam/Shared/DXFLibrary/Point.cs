@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Globalization;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -8,61 +7,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
     {
         private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 50, 210, 220, 230];
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
-        [field: CompilerGenerated]
-        public double X
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double X { get; set; }
 
-        [field: CompilerGenerated]
-        public double Y
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Y { get; set; }
 
-        [field: CompilerGenerated]
-        public double Thickness
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Thickness { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionX { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionY { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionZ
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionZ { get; set; }
 
         public Point(string string3, double double6, double double7, double double8, short short1, double double9, double double10, double double11)
             : this(string3, double6, double7, double8, short1)

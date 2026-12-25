@@ -2,7 +2,6 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
@@ -15,13 +14,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             3, 1, 4, 2
         ];
 
-        [field: CompilerGenerated]
-        public string BlockName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string BlockName { get; set; } = string.Empty;
 
         internal UnitPoint BasePoint => new(Convert.ToDouble(FindGroup(10).Value, CultureInfo.InvariantCulture), Convert.ToDouble(FindGroup(20).Value, CultureInfo.InvariantCulture));
         internal double Elevation => Convert.ToDouble(FindGroup(30).Value, CultureInfo.InvariantCulture);

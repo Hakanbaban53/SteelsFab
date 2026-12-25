@@ -3,7 +3,6 @@ using SteelsFab.CadCam.CAM.DrawingDialogs;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -16,13 +15,7 @@ namespace SteelsFab.Desktop.Windows
 
         public CamCanvas CamCanvas { get; set; } = null!;
 
-        [field: CompilerGenerated]
-        public Mode DialogMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Mode DialogMode { get; set; }
 
         public event EventHandler SettingsChanged
         {

@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.Data.Providers;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -23,47 +22,21 @@ namespace SteelsFab.CadCam.CAM.Sheets
     {
         public class DummyUsedSheetInfo
         {
-            [CompilerGenerated]
             private RectangleF rectangleF_0;
 
             public RectangleF SheetRectangle
             {
-                [CompilerGenerated]
-                get => rectangleF_0; [CompilerGenerated]
+                get => rectangleF_0;
                 set => rectangleF_0 = value;
             }
 
-            [field: CompilerGenerated]
-            public List<CloseShapeTool> ReusableCloseShapes
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = [];
+            public List<CloseShapeTool> ReusableCloseShapes { get; set; } = [];
 
-            [field: CompilerGenerated]
-            public List<StockUsedSheetInfo> LatestStockUsedSheetInfos
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = [];
+            public List<StockUsedSheetInfo> LatestStockUsedSheetInfos { get; set; } = [];
 
-            [field: CompilerGenerated]
-            public StockUsedSheetInfo? OldStockUsedSheetInfo
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public StockUsedSheetInfo? OldStockUsedSheetInfo { get; set; }
 
-            [field: CompilerGenerated]
-            public List<TextMarkTool>? RemnantMarkingTextInfos
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<TextMarkTool>? RemnantMarkingTextInfos { get; set; }
         }
 
         public static void SaveStockManager(StockManager stockManager0)

@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Globalization;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -8,29 +7,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
     {
         private static readonly int[] SupportedGroupCodes = [10, 20, 30, 70, 40, 41, 42, 50, 71, 72, 73, 74];
 
-        [field: CompilerGenerated]
-        public double X
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double X { get; set; }
 
-        [field: CompilerGenerated]
-        public double Y
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Y { get; set; }
 
-        [field: CompilerGenerated]
-        public double Bulge
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Bulge { get; set; }
 
         public Vertex(double double3, double double4, string string3)
             : base(CommonEnums.EDXFSections.VERTEX.ToString(), string3)

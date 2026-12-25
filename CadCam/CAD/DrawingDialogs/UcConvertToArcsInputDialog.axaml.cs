@@ -1,19 +1,12 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAD.DrawingDialogs
 {
     internal partial class UcConvertToArcsInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private ConvertToArcsInputParam? ConvertToArcsInputParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private ConvertToArcsInputParam? ConvertToArcsInputParam { get; set; }
 
         public UcConvertToArcsInputDialog()
         {

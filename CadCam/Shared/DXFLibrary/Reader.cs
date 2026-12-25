@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using SteelsFab.Localization;
@@ -39,7 +38,6 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         private bool leaveOpen;
         private CancellationToken readCancellation;
 
-        [CompilerGenerated]
         private int int_2;
 
 
@@ -47,9 +45,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public int CurrentLineNumber
         {
-            [CompilerGenerated]
             get => int_2;
-            [CompilerGenerated]
             set
             {
                 readCancellation.ThrowIfCancellationRequested();

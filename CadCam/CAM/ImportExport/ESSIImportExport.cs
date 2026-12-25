@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using SteelsFab.CadCam.CAM.Lead;
@@ -19,13 +18,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal partial class ESSIImportExport : IDrawingFileFormat
     {
-        [field: CompilerGenerated]
-        public CancellationToken CancellationToken_0
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CancellationToken CancellationToken_0 { get; set; }
 
         public List<IDrawObject> Open(string FileName)
         {

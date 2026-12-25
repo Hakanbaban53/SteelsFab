@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -27,160 +26,98 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         internal bool UsesAutomaticText => string.IsNullOrEmpty(UserText) || UserText.Trim() == "<>";
         internal double LabelHorizontalAlignment { get; set; }
 
-        [CompilerGenerated]
         private System.Drawing.PointF pointF_0;
 
-        [CompilerGenerated]
         private System.Drawing.PointF pointF_1;
 
-        [CompilerGenerated]
         private System.Drawing.PointF pointF_2;
 
-        [CompilerGenerated]
         private System.Drawing.PointF pointF_3;
-        [CompilerGenerated]
         private System.Drawing.PointF pointF_4;
 
-        [CompilerGenerated]
         private System.Drawing.PointF pointF_5;
 
-        [CompilerGenerated]
         private System.Drawing.PointF pointF_6;
 
-        [CompilerGenerated]
         private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF_7;
 
-        [CompilerGenerated]
         private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF_8;
 
-        [CompilerGenerated]
         private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF pointF_9;
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
-        [field: CompilerGenerated]
-        public string BlockName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string BlockName { get; set; } = string.Empty;
 
         public System.Drawing.PointF DimensionReferencePoint1
         {
-            [CompilerGenerated]
-            get => pointF_0; [CompilerGenerated]
+            get => pointF_0;
             set => pointF_0 = value;
         }
 
         public System.Drawing.PointF DimensionReferencePoint2
         {
-            [CompilerGenerated]
-            get => pointF_1; [CompilerGenerated]
+            get => pointF_1;
             set => pointF_1 = value;
         }
 
         public System.Drawing.PointF DimensionLocationPoint
         {
-            [CompilerGenerated]
-            get => pointF_2; [CompilerGenerated]
+            get => pointF_2;
             set => pointF_2 = value;
         }
 
         public System.Drawing.PointF DimensionTextMidPoint
         {
-            [CompilerGenerated]
-            get => pointF_3; [CompilerGenerated]
+            get => pointF_3;
             set => pointF_3 = value;
         }
 
-        [field: CompilerGenerated]
-        public CommonEnums.DimensionType DimensionType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.DimensionType DimensionType { get; set; }
 
-        [field: CompilerGenerated]
-        public string DimensionText
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string DimensionText { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public bool SuppressText
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool SuppressText { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionX { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionY { get; set; }
 
         public double ExtrusionZ { get; set; } = 1.0;
 
         public System.Drawing.PointF Step1Point
         {
-            [CompilerGenerated]
-            get => pointF_4; [CompilerGenerated]
+            get => pointF_4;
             set => pointF_4 = value;
         }
 
         public System.Drawing.PointF Step2Point
         {
-            [CompilerGenerated]
-            get => pointF_5; [CompilerGenerated]
+            get => pointF_5;
             set => pointF_5 = value;
         }
 
         public System.Drawing.PointF Step3Point
         {
-            [CompilerGenerated]
-            get => pointF_6; [CompilerGenerated]
+            get => pointF_6;
             set => pointF_6 = value;
         }
 
         public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF ArcDefinitionPoint
         {
-            [CompilerGenerated]
-            get => pointF_7; [CompilerGenerated]
+            get => pointF_7;
             set => pointF_7 = value;
         }
 
         public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF CircumferencePoint
         {
-            [CompilerGenerated]
-            get => pointF_8; [CompilerGenerated]
+            get => pointF_8;
             set => pointF_8 = value;
         }
 
         public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF OppositeCircumferencePoint
         {
-            [CompilerGenerated]
-            get => pointF_9; [CompilerGenerated]
+            get => pointF_9;
             set => pointF_9 = value;
         }
 

@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Errors
 {
@@ -9,13 +8,7 @@ namespace SteelsFab.CadCam.Errors
     public class CustomException : Exception
     {
         /// <summary>The shapes the error is about.</summary>
-        [field: CompilerGenerated]
-        internal List<IDrawObject>? Shapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        internal List<IDrawObject>? Shapes { get; set; }
 
         internal CustomException(string string0, List<IDrawObject> list1)
             : base(string0)

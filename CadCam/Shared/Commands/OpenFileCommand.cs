@@ -14,7 +14,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -37,56 +36,20 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public class EssiImportEventArgs : EventArgs
         {
-            [field: CompilerGenerated]
-            public string? FileName
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public string? FileName { get; set; }
 
-            [field: CompilerGenerated]
-            public bool IsAllowAddPartsToPanel
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool IsAllowAddPartsToPanel { get; set; }
 
-            [field: CompilerGenerated]
-            public bool IsNewSheet
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool IsNewSheet { get; set; }
         }
 
         public class OpenNestingEventArgs : EventArgs
         {
-            [field: CompilerGenerated]
-            public required List<string> SelectedFiles
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required List<string> SelectedFiles { get; set; }
 
-            [field: CompilerGenerated]
-            public int MaterialThicknessId
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int MaterialThicknessId { get; set; }
 
-            [field: CompilerGenerated]
-            public List<SheetStockDetails>? SelectedSSHFiles
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<SheetStockDetails>? SelectedSSHFiles { get; set; }
         }
 
         private readonly CommonEnums.FileExtension[]? fileExtension_0;
@@ -96,33 +59,19 @@ namespace SteelsFab.CadCam.Shared.Commands
         private EventHandler<OpenNestingEventArgs>? eventHandler_1;
 
         private List<IDrawObject>? list_0;
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
         private List<string> ImportFiles { get; set; } = [];
 
         public RectangleF BoundingRectangle
         {
-            [CompilerGenerated]
-            get => rectangleF_0; [CompilerGenerated]
+            get => rectangleF_0;
             set => rectangleF_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public EFileType SupportedFileTypes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public EFileType SupportedFileTypes { get; set; }
 
-        [field: CompilerGenerated]
-        public int MaterialThicknessId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int MaterialThicknessId { get; set; }
 
         public event EventHandler<EssiImportEventArgs> EssiImported
         {

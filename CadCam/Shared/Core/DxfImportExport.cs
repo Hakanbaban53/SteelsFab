@@ -9,7 +9,6 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using netDxf;
 using netDxf.Header;
@@ -39,13 +38,7 @@ namespace SteelsFab.CadCam.Shared.Core
             (projectUnit ?? Configuration.GetConfiguration().MeasurementUnit) == CommonEnums.EMeasurementUnit.INCH
                 ? DrawingUnits.Inches : DrawingUnits.Millimeters;
 
-        [field: CompilerGenerated]
-        public CancellationToken CancellationToken_0
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CancellationToken CancellationToken_0 { get; set; }
 
         public static bool SaveOld(IReadOnlyList<IDrawObject>? list0, string? string0)
         {

@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal class Document
@@ -12,13 +10,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public Tables? Tables { get; private set; }
 
-        [field: CompilerGenerated]
-        public string? CreatedBy
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? CreatedBy { get; set; }
 
         public Document()
         {

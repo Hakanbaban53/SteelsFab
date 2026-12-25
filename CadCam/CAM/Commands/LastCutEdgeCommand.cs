@@ -11,7 +11,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Reports;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -23,38 +22,14 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private class LastCutEdgeSelection
         {
-            [field: CompilerGenerated]
-            public required string String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string String_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public int Int32_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int Int32_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required CloseShapeTool CloseShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required CloseShapeTool CloseShapeTool_0 { get; set; }
         }
 
-        [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode ApplyOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonEnums.ApplyOperationMode ApplyOperationMode { get; set; }
 
         public LastCutEdgeCommand()
         {

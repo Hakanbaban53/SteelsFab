@@ -1,26 +1,13 @@
 using System.Globalization;
-using System.Runtime.CompilerServices;
 using System.Threading;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CultureManager
     {
-        [field: CompilerGenerated]
-        private CultureInfo? Culture
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CultureInfo? Culture { get; set; }
 
-        [field: CompilerGenerated]
-        private CultureInfo? UICulture
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CultureInfo? UICulture { get; set; }
 
         public void SetCultureToEnUS()
         {

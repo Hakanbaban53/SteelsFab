@@ -14,7 +14,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CommonResources;
 using SteelsFab.Data;
@@ -40,29 +39,11 @@ namespace SteelsFab.CadCam.CAM.Lead
         });
         }
 
-        [field: CompilerGenerated]
-        private static bool MLeadWillDistortShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static bool MLeadWillDistortShapes { get; set; }
 
-        [field: CompilerGenerated]
-        public static double MaterialThickness
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static double MaterialThickness { get; set; }
 
-        [field: CompilerGenerated]
-        private static CamCanvas? MCamCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static CamCanvas? MCamCanvas { get; set; }
 
         private static double GetMaterialThickness()
         {

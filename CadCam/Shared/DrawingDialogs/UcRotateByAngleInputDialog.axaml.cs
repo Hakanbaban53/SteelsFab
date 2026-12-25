@@ -1,19 +1,12 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcRotateByAngleInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private Rotation? Rotation
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private Rotation? Rotation { get; set; }
 
         public UcRotateByAngleInputDialog()
         {

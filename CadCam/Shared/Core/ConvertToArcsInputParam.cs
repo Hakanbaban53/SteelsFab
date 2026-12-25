@@ -1,71 +1,21 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class ConvertToArcsInputParam
     {
-        [field: CompilerGenerated]
-        public double NodesCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double NodesCount { get; set; }
 
-        [field: CompilerGenerated]
-        public double ContoursCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ContoursCount { get; set; }
 
-        [field: CompilerGenerated]
-        public double Tolerance
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Tolerance { get; set; }
 
-        [field: CompilerGenerated]
-        public double LinesCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double LinesCount { get; set; }
 
-        [field: CompilerGenerated]
-        public double ArcCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ArcCount { get; set; }
 
-        [field: CompilerGenerated]
-        public double PolyLinesCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double PolyLinesCount { get; set; }
 
-        [field: CompilerGenerated]
-        public double SplineCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SplineCount { get; set; }
 
-        [field: CompilerGenerated]
-        public double TotalVectorNumber
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double TotalVectorNumber { get; set; }
     }
 }

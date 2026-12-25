@@ -6,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -26,29 +25,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private class PartInfoItem
         {
-            [field: CompilerGenerated]
-            public IDrawObject? Part
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public IDrawObject? Part { get; set; }
 
-            [field: CompilerGenerated]
-            public string? Title
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public string? Title { get; set; }
 
-            [field: CompilerGenerated]
-            public ExtraInfo ExtraInfo
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public ExtraInfo ExtraInfo { get; set; }
 
             public PartInfoItem()
             {
@@ -160,29 +141,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             get => tabControl.SelectedIndex; set => tabControl.SelectedIndex = value;
         }
 
-        [field: CompilerGenerated]
-        private List<CommonEnums.PipeOptionDialogTabs>? OptionDialogTabs
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<CommonEnums.PipeOptionDialogTabs>? OptionDialogTabs { get; set; }
 
-        [field: CompilerGenerated]
-        public CamCanvas? CamCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CamCanvas? CamCanvas { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsContinuous
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsContinuous { get; set; }
 
         public new event PropertyChangedEventHandler? PropertyChanged
         {

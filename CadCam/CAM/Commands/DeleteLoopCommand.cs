@@ -7,7 +7,6 @@ using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -19,13 +18,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private readonly bool bool_3 = true;
 
-        [field: CompilerGenerated]
-        private List<IDrawObject>? CurrentLoop
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject>? CurrentLoop { get; set; }
 
         public DeleteLoopCommand()
         {

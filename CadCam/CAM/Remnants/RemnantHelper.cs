@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SkiaSharp;
 using SteelsFab.CadCam.CAM.Lead;
 using Avalonia;
@@ -19,21 +18,9 @@ namespace SteelsFab.CadCam.CAM.Remnants
     {
         internal class RemnantCandidate
         {
-            [field: CompilerGenerated]
-            public required CloseShapeTool CloseShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required CloseShapeTool CloseShapeTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required List<CloseShapeTool> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required List<CloseShapeTool> List_0 { get; set; }
         }
 
         private enum Enum19

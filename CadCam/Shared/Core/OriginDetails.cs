@@ -1,6 +1,5 @@
 using System;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Threading;
 
 namespace SteelsFab.CadCam.Shared.Core
@@ -9,33 +8,23 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
         private UnitPoint CurrentOriginPointState
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
         private UnitPoint NewOriginPointState
         {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
+            get => unitPoint_1;
             set => unitPoint_1 = value;
         }
 
-        [field: CompilerGenerated]
-        public bool PickOriginPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool PickOriginPoint { get; set; }
 
         public UnitPoint CurrentOriginPoint
         {

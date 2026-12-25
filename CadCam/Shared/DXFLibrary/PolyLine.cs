@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.ObjectModel;
 using System.Globalization;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -13,37 +12,13 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             73, 74, 75, 210, 220, 230, 66
         ];
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionX { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionY { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionZ
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionZ { get; set; }
 
         public Collection<Vertex> Vertices { get; } = [];
 

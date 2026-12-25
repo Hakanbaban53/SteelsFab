@@ -14,7 +14,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -75,7 +74,6 @@ namespace SteelsFab.Desktop.Windows
         private List<IPartInfo> list_1 = [];
 
         public string DxfToEditInCad = string.Empty;
-        [CompilerGenerated]
         private Configuration configuration_0 = null!;
 
         internal Configuration? JobSettings { get; init; }
@@ -87,18 +85,11 @@ namespace SteelsFab.Desktop.Windows
 
         private Configuration CurrentConfiguration
         {
-            [CompilerGenerated]
-            get => JobSettings ?? configuration_0; [CompilerGenerated]
+            get => JobSettings ?? configuration_0;
             set => configuration_0 = value;
         }
 
-        [field: CompilerGenerated]
-        private bool FormClosed
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool FormClosed { get; set; }
 
         public bool IsAddPart { get; set; }
 

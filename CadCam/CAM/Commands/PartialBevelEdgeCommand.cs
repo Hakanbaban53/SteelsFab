@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.Data;
@@ -35,23 +34,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool bool_3;
 
-        [field: CompilerGenerated]
-        private bool MIsCanceled
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool MIsCanceled { get; set; }
 
         public bool IsCanceled => MIsCanceled;
 
-        [field: CompilerGenerated]
-        public List<IDrawObject>? SelectedEdges
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<IDrawObject>? SelectedEdges { get; set; }
 
         public PartialBevelEdgeCommand()
         {

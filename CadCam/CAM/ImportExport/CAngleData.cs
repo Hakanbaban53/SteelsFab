@@ -1,49 +1,18 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal class CAngleData
     {
-        [field: CompilerGenerated]
-        public int Index
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int Index { get; set; }
 
-        [field: CompilerGenerated]
-        public double StartAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double StartAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public double EndAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double EndAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsArc
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsArc { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsChanged
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsChanged { get; set; }
 
         public static List<CAngleData> CloneCAngleDataList(IReadOnlyList<CAngleData> list0)
         {

@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
@@ -17,85 +16,25 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             73
         ];
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
-        [field: CompilerGenerated]
-        public short AttachmentPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short AttachmentPoint { get; set; }
 
-        [field: CompilerGenerated]
-        public string TextString
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string TextString { get; set; }
 
-        [field: CompilerGenerated]
-        public double X
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double X { get; set; }
 
-        [field: CompilerGenerated]
-        public double Y
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Y { get; set; }
 
-        [field: CompilerGenerated]
-        public double Height
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Height { get; set; }
 
-        [field: CompilerGenerated]
-        public double Angle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Angle { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionX { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionY { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionZ
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionZ { get; set; }
 
         public MText(string string4, double double7, double double8, double double9, short short2, double double10, string string5, short short3, double double11, double double12, double double13)
             : this(string4, double7, double8, double9, short2, double10, string5, short3)

@@ -1,135 +1,37 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LeadValues
     {
-        [field: CompilerGenerated]
-        public double InnerLeadInAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadInAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public double InnerLeadInLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadInLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double InnerLeadInArcLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadInArcLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double InnerLeadInArcRadius
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadInArcRadius { get; set; }
 
-        [field: CompilerGenerated]
-        public double InnerLeadOutAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadOutAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public double InnerLeadOutLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadOutLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double InnerLeadOutArcLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadOutArcLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double InnerLeadOutArcRadius
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InnerLeadOutArcRadius { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadInAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadInAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadInLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadInLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadInArcLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadInArcLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadInArcRadius
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadInArcRadius { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadOutAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadOutAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadOutLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadOutLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadOutArcLength
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadOutArcLength { get; set; }
 
-        [field: CompilerGenerated]
-        public double OuterLeadOutArcRadius
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double OuterLeadOutArcRadius { get; set; }
     }
 }

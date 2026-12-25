@@ -1,16 +1,8 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CorrectContoursOperationEventArgs : CanvasOperationArgs
     {
-        [field: CompilerGenerated]
-        public CorrectContoursOperationData Data
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CorrectContoursOperationData Data { get; set; }
 
         public CorrectContoursOperationEventArgs()
         {

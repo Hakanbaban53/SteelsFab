@@ -4,7 +4,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
@@ -15,15 +14,9 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private class CopyAsArrayQuantityInput
         {
-            [field: CompilerGenerated]
             [LocCategory("")]
             [LocalizedDisplayName("ENTER_QUNATITY")]
-            public int Int32_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int Int32_0 { get; set; }
 
             public CopyAsArrayQuantityInput()
             {

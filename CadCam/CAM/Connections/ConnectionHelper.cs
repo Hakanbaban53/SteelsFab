@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
 namespace SteelsFab.CadCam.CAM.Connections
@@ -17,45 +16,19 @@ namespace SteelsFab.CadCam.CAM.Connections
 
         private sealed class ConnectionCandidate
         {
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [field: CompilerGenerated]
-            public int Index
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int Index { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public Enum13 Enum13_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public Enum13 Enum13_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required IDrawObject IDrawObject_0 { get; set; }
 
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
         }

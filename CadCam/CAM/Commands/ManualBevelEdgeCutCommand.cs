@@ -10,7 +10,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Reports;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -25,13 +24,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private ShapeFinder.ShapeHit? class2133_0;
 
-        [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode ApplyOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonEnums.ApplyOperationMode ApplyOperationMode { get; set; }
 
         private ShapeFinder.ShapeHit ReferenceCamShapeDetail
         {

@@ -12,7 +12,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Commands;
 
 namespace SteelsFab.CadCam.CAM.Lead
@@ -22,71 +21,37 @@ namespace SteelsFab.CadCam.CAM.Lead
         private class LoopLineInfo
         {
             public bool bool_0;
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [CompilerGenerated]
             private UnitPoint unitPoint_1;
 
-            [field: CompilerGenerated]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool Boolean_0 { get; set; }
 
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
 
             public UnitPoint UnitPoint_1
             {
-                [CompilerGenerated]
-                get => unitPoint_1; [CompilerGenerated]
+                get => unitPoint_1;
                 set => unitPoint_1 = value;
             }
         }
 
         private class LoopShapeState
         {
-            [field: CompilerGenerated]
-            public required CloseShapeTool? CloseShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required CloseShapeTool? CloseShapeTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool Boolean_0 { get; set; }
         }
 
         private class LoopShapeGroup
         {
-            [field: CompilerGenerated]
-            public List<LoopShapeState> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<LoopShapeState> List_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public List<LoopShapeState> List_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<LoopShapeState> List_1 { get; set; }
 
             public LoopShapeGroup()
             {

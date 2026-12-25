@@ -10,7 +10,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Key = Avalonia.Input.Key;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
@@ -98,30 +97,15 @@ namespace SteelsFab.CadCam.Shared.Commands
 
 
         private EventHandler? eventHandler_3;
-        [CompilerGenerated]
         private UnitPoint unitPoint_5;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_6;
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_7;
 
-        [field: CompilerGenerated]
-        private bool MCanShowMoveCursor
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool MCanShowMoveCursor { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.ECommandType ParentCommandType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.ECommandType ParentCommandType { get; set; }
 
         public MoveParameter CommandParam { get; set; }
 
@@ -135,32 +119,23 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        [field: CompilerGenerated]
-        public double RotationAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double RotationAngle { get; set; }
 
         public UnitPoint RotationReferencePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_5; [CompilerGenerated]
+            get => unitPoint_5;
             set => unitPoint_5 = value;
         }
 
         public UnitPoint MousePointAtTypeOfRotation
         {
-            [CompilerGenerated]
-            get => unitPoint_6; [CompilerGenerated]
+            get => unitPoint_6;
             set => unitPoint_6 = value;
         }
 
         public UnitPoint OffsetToMaintainReferencePointLocation
         {
-            [CompilerGenerated]
-            get => unitPoint_7; [CompilerGenerated]
+            get => unitPoint_7;
             set => unitPoint_7 = value;
         }
 

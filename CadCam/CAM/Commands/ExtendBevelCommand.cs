@@ -5,7 +5,6 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
@@ -14,29 +13,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ExtendBevelCommand : BaseCommand
     {
-        [field: CompilerGenerated]
-        private CAMShapeTool? CamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CAMShapeTool? CamShape { get; set; }
 
-        [field: CompilerGenerated]
-        private ExtendBevelObjectDetail? FirstObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private ExtendBevelObjectDetail? FirstObject { get; set; }
 
-        [field: CompilerGenerated]
-        private ExtendBevelObjectDetail? SecondObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private ExtendBevelObjectDetail? SecondObject { get; set; }
 
         public ExtendBevelCommand()
         {

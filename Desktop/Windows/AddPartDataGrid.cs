@@ -2,7 +2,6 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Parts;
 
 namespace SteelsFab.Desktop.Windows
@@ -11,16 +10,13 @@ namespace SteelsFab.Desktop.Windows
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        [CompilerGenerated]
         private int int_0;
 
         public string ShapeName { get; set; } = null!;
 
         public int Quantity
         {
-            [CompilerGenerated]
             get => int_0;
-            [CompilerGenerated]
             set
             {
                 if (int_0 != value)
@@ -31,21 +27,9 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        [field: CompilerGenerated]
-        public double Height
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Height { get; set; }
 
-        [field: CompilerGenerated]
-        public double Width
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Width { get; set; }
 
         public List<IDrawObject> DrawingShapes { get; set; } = null!;
 

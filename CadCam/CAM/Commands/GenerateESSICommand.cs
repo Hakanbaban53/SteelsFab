@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using SteelsFab.CadCam.CAM.Reports;
 using SteelsFab.CadCam.CAM.Lead;
@@ -28,27 +27,13 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static string string_0 = string.Empty;
 
-        [field: CompilerGenerated]
         public string ExportDirectory { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
         public string ExportFileNameOnly { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public bool IsQuickExport
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsQuickExport { get; set; }
 
-        [field: CompilerGenerated]
-        public bool ExportEssiOnly
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool ExportEssiOnly { get; set; }
 
         public override void Execute()
         {

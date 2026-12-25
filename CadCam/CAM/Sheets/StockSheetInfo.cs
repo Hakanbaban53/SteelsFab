@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.Data.Providers;
 
 namespace SteelsFab.CadCam.CAM.Sheets
@@ -21,29 +20,11 @@ namespace SteelsFab.CadCam.CAM.Sheets
         private double double_1;
         private double double_2;
 
-        [field: CompilerGenerated]
-        public int StockSheetInfoId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int StockSheetInfoId { get; set; }
 
-        [field: CompilerGenerated]
-        public string? Code
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? Code { get; set; }
 
-        [field: CompilerGenerated]
-        private int MMachineId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private int MMachineId { get; set; }
 
         public int MachineId
         {
@@ -59,13 +40,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             set => MMachineId = value;
         }
 
-        [field: CompilerGenerated]
-        private string? MMachineName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private string? MMachineName { get; set; }
 
         public string? MachineName
         {
@@ -81,37 +56,13 @@ namespace SteelsFab.CadCam.CAM.Sheets
             set => MMachineName = value;
         }
 
-        [field: CompilerGenerated]
-        public int MaterialId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int MaterialId { get; set; }
 
-        [field: CompilerGenerated]
-        public string? MaterialName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? MaterialName { get; set; }
 
-        [field: CompilerGenerated]
-        public int MaterialThicknessId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int MaterialThicknessId { get; set; }
 
-        [field: CompilerGenerated]
-        public double MaterialThickness
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double MaterialThickness { get; set; }
 
         public double Height
         {
@@ -147,21 +98,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public int Quantity { get; set; }
 
-        [field: CompilerGenerated]
-        public string? UserData
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? UserData { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsBlocked
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsBlocked { get; set; }
 
         public double Weight
         {
@@ -182,31 +121,13 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public double TotalCost => (Cost * Weight).Round(2);
 
-        [field: CompilerGenerated]
-        public DateTime Date
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public DateTime Date { get; set; }
 
         internal CommonEnums.EMeasurementUnit MeasurementUnit { get; set; }
 
-        [field: CompilerGenerated]
-        private Dictionary<int, string>? Materials
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private Dictionary<int, string>? Materials { get; set; }
 
-        [field: CompilerGenerated]
-        private Dictionary<int, string>? MaterialTypes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private Dictionary<int, string>? MaterialTypes { get; set; }
 
         public string Error => string.Empty;
 

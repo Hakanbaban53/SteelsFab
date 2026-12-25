@@ -1,43 +1,18 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class DrawingItem
     {
-        [field: CompilerGenerated]
-        public string? GroupId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? GroupId { get; set; }
 
-        [field: CompilerGenerated]
-        public required string ShapeType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required string ShapeType { get; set; }
 
-        [field: CompilerGenerated]
-        public string? ShapeTypeAsPerCulture
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? ShapeTypeAsPerCulture { get; set; }
 
-        [field: CompilerGenerated]
-        public required List<IDrawObject> ObjectList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required List<IDrawObject> ObjectList { get; set; }
 
         public ShapeEditInputParameters? MatchedObjectParameter { get; set; }
 

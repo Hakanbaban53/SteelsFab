@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -22,23 +21,11 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         protected CompositeDimensionTool? NewDimensionTool { get; set; }
 
-        [field: CompilerGenerated]
-        public CompositeDimensionTool? ExistingObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CompositeDimensionTool? ExistingObject { get; set; }
 
         protected DimensionInputParameter? LocalDimensionInputParameter { get; set; }
 
-        [field: CompilerGenerated]
-        protected bool IsEditMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        protected bool IsEditMode { get; set; }
 
         protected virtual void CompleteDimensionTool(CommonCanvas wpfcommonCanvas1)
         {

@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.CAM.Reports
 {
     internal class NestingReportHeader
@@ -8,21 +6,9 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         public string MachineName { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public double SheetHeight
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SheetHeight { get; set; }
 
-        [field: CompilerGenerated]
-        public double SheetWidth
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SheetWidth { get; set; }
 
         public string SheetMaterial { get; set; } = string.Empty;
 
@@ -30,13 +16,7 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         public string SheetThickness { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public int Repeats
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int Repeats { get; set; }
 
         public string SheetAmperage { get; set; } = string.Empty;
 

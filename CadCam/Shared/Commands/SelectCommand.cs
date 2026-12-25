@@ -8,7 +8,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.CAM.Commands;
@@ -29,21 +28,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        [field: CompilerGenerated]
-        private List<IDrawObject>? HitList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject>? HitList { get; set; }
 
-        [field: CompilerGenerated]
-        public ICommand? ParentCommand
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public ICommand? ParentCommand { get; set; }
 
         public SelectCommand()
         {

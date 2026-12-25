@@ -1,48 +1,27 @@
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class RectangleWithWidthHeight
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [field: CompilerGenerated]
         [LocCategory("Size")]
         [LocalizedDisplayName("Height")]
-        public double Height
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Height { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDisplayName("Width")]
         [LocCategory("Size")]
-        public double Width
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Width { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDisplayName("Angle")]
-        public double Angle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Angle { get; set; }
 
         [Browsable(false)]
         [LocalizedDisplayName("StartPoint")]
         public UnitPoint StartPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 

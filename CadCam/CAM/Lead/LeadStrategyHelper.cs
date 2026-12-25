@@ -6,7 +6,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.Data.Providers;
 using SteelsFab.Data.Model;
@@ -17,71 +16,37 @@ namespace SteelsFab.CadCam.CAM.Lead
     {
         private class LeadEdgePair
         {
-            [field: CompilerGenerated]
-            public required LeadEdge Class283_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required LeadEdge Class283_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required LeadEdge Class283_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required LeadEdge Class283_1 { get; set; }
         }
 
         private class LeadEdge
         {
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [CompilerGenerated]
             private UnitPoint unitPoint_1;
 
-            [field: CompilerGenerated]
-            public required IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required IDrawObject IDrawObject_0 { get; set; }
 
             public UnitPoint StartPoint
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
 
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_1; [CompilerGenerated]
+                get => unitPoint_1;
                 set => unitPoint_1 = value;
             }
         }
 
         private static LeadEdgePair? class282_0;
 
-        [field: CompilerGenerated]
-        private static LeadPoint? MOldLeadPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static LeadPoint? MOldLeadPoint { get; set; }
 
-        [field: CompilerGenerated]
-        private static double MExtraOffsetDistance
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static double MExtraOffsetDistance { get; set; }
 
         internal static bool GetOuterCloseShapeLeadPoint(BevelCuttingType bevelCuttingType0, LeadPoint leadPoint1, List<CAMShapeTool> list0, ref bool bool0, Func<bool>? func27, CommonEnums.LeadLocationStrategy leadLocationStrategy0, CommonEnums.TryLeadAt tryLeadAt0, bool bool1, bool bool3 = false)
         {

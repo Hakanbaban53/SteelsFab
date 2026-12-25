@@ -11,7 +11,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.UndoRedo;
@@ -26,45 +25,15 @@ namespace SteelsFab.CadCam.CAM.Commands
     internal class TextCommandCAM : BaseCommand
     {
 
-        [field: CompilerGenerated]
-        public TextMarkType TextMarkCommandType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TextMarkType TextMarkCommandType { get; set; }
 
-        [field: CompilerGenerated]
-        private object? InputParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private object? InputParam { get; set; }
 
-        [field: CompilerGenerated]
-        public TextCommand.TextToolsCommandType CommandType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TextCommand.TextToolsCommandType CommandType { get; set; }
 
-        [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode ApplyOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonEnums.ApplyOperationMode ApplyOperationMode { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.TextMarkOperationType OperationType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.TextMarkOperationType OperationType { get; set; }
 
         public TextCommandCAM(TextCommand.TextToolsCommandType textToolsCommandType1, CommonEnums.TextMarkOperationType textMarkOperationType1)
         {

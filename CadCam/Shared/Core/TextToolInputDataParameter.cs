@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using SteelsFab.CadCam.CAD.Commands;
 
@@ -14,135 +13,57 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public const string VARIES = "*VARIES*";
 
-        [field: CompilerGenerated]
         [LocalizedDisplayName("EnterText")]
         [LocCategory("EnterText")]
         [PropertyOrderAttribute(0)]
         [TypeConverter(typeof(TextStringConverter))]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        public string? Text
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? Text { get; set; }
 
-        [field: CompilerGenerated]
         [PropertyOrderAttribute(1)]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("TEXT_HEIGHT")]
-        public double FontSize
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double FontSize { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDisplayName("TEXT_WIDTH")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [PropertyOrderAttribute(2)]
-        public double TextWidth
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double TextWidth { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDisplayName("SLANT")]
         [PropertyOrderAttribute(3)]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        public double SkewAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SkewAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public string? FontStyleValue
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? FontStyleValue { get; set; }
 
-        [field: CompilerGenerated]
         [PropertyOrderAttribute(4)]
         [LocalizedDisplayName("TEXT_STYLE")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
-        public CadFontStyle FontStyle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CadFontStyle FontStyle { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("UNITS")]
         [PropertyOrderAttribute(5)]
         [ReadOnly(true)]
-        public CommonEnums.EMeasurementUnit Units
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.EMeasurementUnit Units { get; set; }
 
-        [field: CompilerGenerated]
-        public string? FontFamilyValue
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? FontFamilyValue { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [PropertyOrderAttribute(6)]
         [LocalizedDisplayName("TEXT_FONT")]
-        public CadFont Font
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CadFont Font { get; set; }
 
-        [field: CompilerGenerated]
-        public string FontFamily
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string FontFamily { get; set; }
 
-        [field: CompilerGenerated]
-        public double FontAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double FontAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public VectorTextParam.VectorType VectorTextType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public VectorTextParam.VectorType VectorTextType { get; set; }
 
         public bool IsContinuousDrawing => VectorTextType == VectorTextParam.VectorType.Continue;
 
-        [field: CompilerGenerated]
-        public bool IsVector
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsVector { get; set; }
 
         public TextToolInputDataParameter()
         {

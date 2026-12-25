@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
@@ -12,29 +11,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
     {
         private bool bool_0;
 
-        [field: CompilerGenerated]
-        public int ControlPointsMatchCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int ControlPointsMatchCount { get; set; }
 
-        [field: CompilerGenerated]
-        public bool HasControlPointMatched
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool HasControlPointMatched { get; set; }
 
-        [field: CompilerGenerated]
-        public int CheckPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int CheckPoint { get; set; }
 
         public bool IsEnableControl
         {

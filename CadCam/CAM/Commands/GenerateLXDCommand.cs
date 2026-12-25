@@ -10,7 +10,6 @@ using System.Text;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
@@ -27,13 +26,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private int int_1 = 1000;
 
-        [field: CompilerGenerated]
-        private CamCanvas? CamCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CamCanvas? CamCanvas { get; set; }
 
         public GenerateLXDCommand()
         {

@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.Data;
 
 namespace SteelsFab.CadCam.CAM.Bevel
@@ -18,29 +17,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
     {
         public static CommonCanvas? CurrentCanvas { get; internal set; }
 
-        [field: CompilerGenerated]
-        public static bool IsTopBevelProper
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static bool IsTopBevelProper { get; set; }
 
-        [field: CompilerGenerated]
-        public static bool IsBottomBevelProper
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static bool IsBottomBevelProper { get; set; }
 
-        [field: CompilerGenerated]
-        private static DataTable? MaterialThicknessDetails
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static DataTable? MaterialThicknessDetails { get; set; }
 
         public static bool ApplyBevelOffset(CAMShapeTool camshapeTool0, bool bool3, bool bool4)
         {

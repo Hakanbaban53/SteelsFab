@@ -7,7 +7,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Resources;
-using System.Runtime.CompilerServices;
 using SteelsFab.CommonResources;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Shapes;
@@ -65,141 +64,39 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         internal sealed class NestedSheetSummary
         {
-            [field: CompilerGenerated]
-            public int TotalSheetsPiericing
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int TotalSheetsPiericing { get; set; }
 
-            [field: CompilerGenerated]
-            public double TotalReusableSheetsWeight
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double TotalReusableSheetsWeight { get; set; }
 
-            [field: CompilerGenerated]
-            public double TotalWasteSheetsWeight
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double TotalWasteSheetsWeight { get; set; }
 
-            [field: CompilerGenerated]
-            public double TotalSheetsWeight
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double TotalSheetsWeight { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalPiercingTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalPiercingTime { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalLeadInOutTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalLeadInOutTime { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalRapidTraverseTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalRapidTraverseTime { get; set; }
 
-            [field: CompilerGenerated]
-            public double TotalCuttingPathLength
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double TotalCuttingPathLength { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalExraCuttingLoopTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalExraCuttingLoopTime { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalExraCuttingMicroJointTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalExraCuttingMicroJointTime { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalExraCuttingCommonLinesTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalExraCuttingCommonLinesTime { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalExraCuttingMarkingTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalExraCuttingMarkingTime { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalPartCuttingTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalPartCuttingTime { get; set; }
 
-            [field: CompilerGenerated]
-            public TimeSpan TotalCuttingTime
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public TimeSpan TotalCuttingTime { get; set; }
 
-            [field: CompilerGenerated]
-            public int TotalUsedSheets
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int TotalUsedSheets { get; set; }
 
-            [field: CompilerGenerated]
-            public double TotalPartsWeight
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double TotalPartsWeight { get; set; }
 
-            [field: CompilerGenerated]
-            public double TotalMarkingCuttingLength
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double TotalMarkingCuttingLength { get; set; }
         }
 
         private const string string_3 = "dd MMMM yyyy '/' HH:mm";

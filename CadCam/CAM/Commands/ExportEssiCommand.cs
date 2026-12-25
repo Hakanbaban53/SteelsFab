@@ -13,7 +13,6 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using SteelsFab.CadCam.CAM.Reports;
@@ -33,21 +32,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static string neutralAxes = string.Empty;
 
-        [field: CompilerGenerated]
-        public bool ExportEssiOnly
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool ExportEssiOnly { get; set; }
 
-        [field: CompilerGenerated]
-        public DataTable? MaterialThicknessDetails
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public DataTable? MaterialThicknessDetails { get; set; }
 
         public ExportEssiCommand()
         {

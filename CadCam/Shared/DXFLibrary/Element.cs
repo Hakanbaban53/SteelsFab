@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Errors;
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -21,13 +20,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public bool IsVariable { get; set; }
 
-        [field: CompilerGenerated]
-        public string? LayerName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? LayerName { get; set; }
 
         public string Name => FindGroup(2).Value.ToString() ?? string.Empty;
 

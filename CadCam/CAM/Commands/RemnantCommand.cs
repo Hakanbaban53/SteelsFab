@@ -7,7 +7,6 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.CAM.Sheets;
@@ -28,39 +27,19 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private readonly bool bool_3 = true;
 
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [field: CompilerGenerated]
-        private CommandEnums.CommandType RemnantType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommandEnums.CommandType RemnantType { get; set; }
 
         private RectangleF SheetBoundRect
         {
-            [CompilerGenerated]
-            get => rectangleF_0; [CompilerGenerated]
+            get => rectangleF_0;
             set => rectangleF_0 = value;
         }
 
-        [field: CompilerGenerated]
-        private bool UpdateSheetStock
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool UpdateSheetStock { get; set; }
 
-        [field: CompilerGenerated]
-        private List<UsedPortionTool>? UsedPortions
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = [];
+        private List<UsedPortionTool>? UsedPortions { get; set; } = [];
 
         public override async void Execute()
         {

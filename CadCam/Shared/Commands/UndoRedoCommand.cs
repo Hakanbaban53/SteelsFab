@@ -1,17 +1,10 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class UndoRedoCommand(CommonEnums.ECommandType eCommandType1) : BaseCommand
     {
-        [field: CompilerGenerated]
-        public CommonEnums.ECommandType ParentCommandType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = eCommandType1;
+        public CommonEnums.ECommandType ParentCommandType { get; set; } = eCommandType1;
 
         public override void Execute()
         {

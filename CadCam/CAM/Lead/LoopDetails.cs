@@ -1,58 +1,25 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LoopDetails
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [field: CompilerGenerated]
-        public IDrawObject? FirstLoopObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IDrawObject? FirstLoopObject { get; set; }
 
-        [field: CompilerGenerated]
-        public IDrawObject? LastLoopObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IDrawObject? LastLoopObject { get; set; }
 
-        [field: CompilerGenerated]
-        public IDrawObject? CuttingObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IDrawObject? CuttingObject { get; set; }
 
-        [field: CompilerGenerated]
-        public required List<IDrawObject> Loop
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required List<IDrawObject> Loop { get; set; }
 
-        [field: CompilerGenerated]
-        public int Index
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int Index { get; set; }
 
         public UnitPoint MeetPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
     }

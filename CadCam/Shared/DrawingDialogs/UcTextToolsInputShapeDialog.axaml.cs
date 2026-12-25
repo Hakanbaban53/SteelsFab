@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 
 using Avalonia.Controls;
@@ -18,45 +17,15 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
     {
-        [field: CompilerGenerated]
-        public TextToolInputDataParameter TextToolInputData
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TextToolInputDataParameter TextToolInputData { get; set; }
 
-        [field: CompilerGenerated]
-        public List<string> ListFonts
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<string> ListFonts { get; set; }
 
-        [field: CompilerGenerated]
-        public List<string> ListFontStyle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<string> ListFontStyle { get; set; }
 
-        [field: CompilerGenerated]
-        public string? FontStyleOldValue
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? FontStyleOldValue { get; set; }
 
-        [field: CompilerGenerated]
-        public string? FontFamilyOldValue
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? FontFamilyOldValue { get; set; }
 
         public UcTextToolsInputShapeDialog() : this(new TextToolInputDataParameter())
         {

@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -13,13 +12,7 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private TrimExtendParameter? CommandParam { get; set; }
 
-        [field: CompilerGenerated]
-        private List<IDrawObject>? HitList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject>? HitList { get; set; }
 
         public override void Execute()
         {

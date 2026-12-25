@@ -2,19 +2,12 @@ using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcLeadLengthInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private LeadLengthInputParam? LeadLengthInputParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private LeadLengthInputParam? LeadLengthInputParam { get; set; }
 
         public UcLeadLengthInputDialog()
         {

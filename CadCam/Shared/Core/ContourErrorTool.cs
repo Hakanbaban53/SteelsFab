@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using SteelsFab.CadCam.Shared.Rendering;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.CompilerServices;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
 using Avalonia.Media;
@@ -13,13 +12,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal abstract class ContourErrorTool : IDrawObject
     {
-        [field: CompilerGenerated]
-        public ErrorToolType ErrorToolType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public ErrorToolType ErrorToolType { get; private set; }
 
         public ContourErrorParameter ErrorParameter => (ContourErrorParameter)ShapeParam;
 

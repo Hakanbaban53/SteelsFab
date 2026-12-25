@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.CAM.Parts;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Sheets
 {
@@ -16,36 +15,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
             Completed
         }
 
-        [field: CompilerGenerated]
-        public Status OperationStatus
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Status OperationStatus { get; set; }
 
-        [field: CompilerGenerated]
-        public string? OriginSheetName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? OriginSheetName { get; set; }
 
-        [field: CompilerGenerated]
-        public int ReplicationCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int ReplicationCount { get; set; }
 
-        [field: CompilerGenerated]
-        public required List<CAMShapeTool> Shapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required List<CAMShapeTool> Shapes { get; set; }
     }
 }

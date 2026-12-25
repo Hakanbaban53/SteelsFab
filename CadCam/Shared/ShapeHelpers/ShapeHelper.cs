@@ -15,7 +15,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using netDxf.Units;
 using SteelsFab.CadCam.CAM.Lead;
@@ -39,40 +38,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 EndEnd
             }
 
-            [field: CompilerGenerated]
-            public ConnectionType Type
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public ConnectionType Type { get; set; }
 
-            [field: CompilerGenerated]
-            public double Distance
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Distance { get; set; }
         }
 
         public class VertexConnection2
         {
-            [field: CompilerGenerated]
-            public int Index
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int Index { get; set; }
 
-            [field: CompilerGenerated]
-            public double Distance
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Distance { get; set; }
         }
 
         public const string TransparentColor = CAMShapeTool.TransparentFill;

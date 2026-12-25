@@ -13,7 +13,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -40,13 +39,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public UcDrawingPropertyInputControlBase? CurrentControl { get; private set; }
 
-        [field: CompilerGenerated]
-        public bool IsHidden
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsHidden { get; set; }
 
         private bool initialized;
         private bool populating;

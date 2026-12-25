@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -22,37 +21,13 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         }
 
-        [field: CompilerGenerated]
-        private bool MApplyOnSamePositionParts
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool MApplyOnSamePositionParts { get; set; }
 
-        [field: CompilerGenerated]
-        private bool MOperationCompleted
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool MOperationCompleted { get; set; }
 
-        [field: CompilerGenerated]
-        private Enum18 MOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private Enum18 MOperationMode { get; set; }
 
-        [field: CompilerGenerated]
-        private List<SelectedLeadPoint> MSelectedLeadPoints
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = [];
+        private List<SelectedLeadPoint> MSelectedLeadPoints { get; set; } = [];
 
         public RepeatLeadOnIdenticalPartsCommand()
         {

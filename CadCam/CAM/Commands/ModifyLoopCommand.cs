@@ -6,7 +6,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Lead;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -14,77 +13,23 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ModifyLoopCommand : BaseCommand
     {
-        [field: CompilerGenerated]
-        private List<IDrawObject>? CloseShapeLoop
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject>? CloseShapeLoop { get; set; }
 
-        [field: CompilerGenerated]
-        private List<IDrawObject>? LeadPointLoop
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject>? LeadPointLoop { get; set; }
 
-        [field: CompilerGenerated]
-        private BevelCuttingType BevelType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private BevelCuttingType BevelType { get; set; }
 
-        [field: CompilerGenerated]
-        private CAMShapeTool? TargetCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CAMShapeTool? TargetCamShape { get; set; }
 
-        [field: CompilerGenerated]
-        private CloseShapeTool? TargetCloseShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CloseShapeTool? TargetCloseShape { get; set; }
 
-        [field: CompilerGenerated]
-        private List<IDrawObject>? OldSideDrawingObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IDrawObject>? OldSideDrawingObjects { get; set; }
 
-        [field: CompilerGenerated]
-        private CloseShapeTool? OldTopBevelCloseShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CloseShapeTool? OldTopBevelCloseShape { get; set; }
 
-        [field: CompilerGenerated]
-        private CloseShapeTool? OldBottomBevelCloseShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CloseShapeTool? OldBottomBevelCloseShape { get; set; }
 
-        [field: CompilerGenerated]
-        public SelectedLeadPoint? FoundLeadPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public SelectedLeadPoint? FoundLeadPoint { get; set; }
 
         public ModifyLoopCommand()
         {

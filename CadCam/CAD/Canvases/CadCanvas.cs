@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Commands;
@@ -19,7 +18,6 @@ namespace SteelsFab.CadCam.CAD.Canvases
 {
     internal class CadCanvas : CommonCanvas
     {
-        [CompilerGenerated]
         public override CommonEnums.CanvasType Type => CommonEnums.CanvasType.CAD;
 
         public Collection<TemporaryTrackPointData> TemporaryTrackPointData { get; } = [];

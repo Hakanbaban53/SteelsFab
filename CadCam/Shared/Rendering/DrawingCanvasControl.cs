@@ -8,7 +8,6 @@ using System;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
@@ -41,15 +40,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
         public static readonly StyledProperty<UnitPoint> MousePointProperty =
             AvaloniaProperty.Register<DrawingCanvasControl, UnitPoint>(nameof(MousePoint));
 
-        [CompilerGenerated]
         private UnitPoint unitPoint_1;
-        [CompilerGenerated]
         private Vector2 vector2_0;
 
-        [CompilerGenerated]
         private Vector2 vector2_1;
 
-        [CompilerGenerated]
         private Vector2 vector2_2;
 
         public CommonCanvas CurrentCanvas
@@ -64,8 +59,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         public UnitPoint LastMouseWheelPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
+            get => unitPoint_1;
             private set => unitPoint_1 = value;
         }
 
@@ -74,32 +68,23 @@ namespace SteelsFab.CadCam.Shared.Rendering
             get => unitPoint_0; set => unitPoint_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public DrawingCanvasSurface CanvasD2D
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public DrawingCanvasSurface CanvasD2D { get; private set; }
 
         public Vector2 BitmapTranslation
         {
-            [CompilerGenerated]
-            get => vector2_0; [CompilerGenerated]
+            get => vector2_0;
             set => vector2_0 = value;
         }
 
         public Vector2 BitmapScaling
         {
-            [CompilerGenerated]
-            get => vector2_1; [CompilerGenerated]
+            get => vector2_1;
             set => vector2_1 = value;
         }
 
         public Vector2 TempLayerBitmapTranslation
         {
-            [CompilerGenerated]
-            get => vector2_2; [CompilerGenerated]
+            get => vector2_2;
             set => vector2_2 = value;
         }
 

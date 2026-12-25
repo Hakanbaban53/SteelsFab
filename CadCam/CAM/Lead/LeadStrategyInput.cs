@@ -1,32 +1,13 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy1, CommonEnums.AxisDirection axisDirection2, CommonEnums.AxisDirection axisDirection3)
     {
-        [field: CompilerGenerated]
-        public CommonEnums.CuttingStrategy CuttingStrategy
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = cuttingStrategy1;
+        public CommonEnums.CuttingStrategy CuttingStrategy { get; set; } = cuttingStrategy1;
 
-        [field: CompilerGenerated]
-        public CommonEnums.AxisDirection XAxisDirection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = axisDirection2;
+        public CommonEnums.AxisDirection XAxisDirection { get; set; } = axisDirection2;
 
-        [field: CompilerGenerated]
-        public CommonEnums.AxisDirection YAxisDirection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = axisDirection3;
+        public CommonEnums.AxisDirection YAxisDirection { get; set; } = axisDirection3;
     }
 }

@@ -2,65 +2,32 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class QuadrantDrawingObject
     {
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
         private DetectErrorData? detectErrorData;
 
         private CloseShapeData? closeShapeData;
 
-        [field: CompilerGenerated]
-        public required string Id
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required string Id { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.EShape ObjectType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.EShape ObjectType { get; set; }
 
-        [field: CompilerGenerated]
-        public required IDrawObject DrawingObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required IDrawObject DrawingObject { get; set; }
 
         public RectangleF BoundingBox
         {
-            [CompilerGenerated]
-            get => rectangleF_0; [CompilerGenerated]
+            get => rectangleF_0;
             set => rectangleF_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public bool IsCloseShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsCloseShape { get; set; }
 
-        [field: CompilerGenerated]
-        public List<UnitPoint>? PolyPoints
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<UnitPoint>? PolyPoints { get; set; }
 
         public Collection<Quadrant> Quadrants { get; } = [];
 

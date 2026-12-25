@@ -1,26 +1,13 @@
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal class SheetShapes
     {
-        [field: CompilerGenerated]
-        public int SheetID
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int SheetID { get; set; }
 
-        [field: CompilerGenerated]
-        public List<RectangleF> Shapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<RectangleF> Shapes { get; set; }
 
         public SheetShapes(int int1)
         {

@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CollisionStatus
@@ -11,29 +9,11 @@ namespace SteelsFab.CadCam.Shared.Core
             IsInside
         }
 
-        [field: CompilerGenerated]
-        public IntersectionStatus Intersection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IntersectionStatus Intersection { get; set; }
 
-        [field: CompilerGenerated]
-        public double CollisionRemovalDistanceX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double CollisionRemovalDistanceX { get; set; }
 
-        [field: CompilerGenerated]
-        public double CollisionRemovalDistanceY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double CollisionRemovalDistanceY { get; set; }
 
         public CollisionStatus()
         {

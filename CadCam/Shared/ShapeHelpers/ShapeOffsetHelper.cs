@@ -4,7 +4,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
@@ -20,40 +19,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 EndEnd
             }
 
-            [field: CompilerGenerated]
-            public ConnectionType Type
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public ConnectionType Type { get; set; }
 
-            [field: CompilerGenerated]
-            public double Distance
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Distance { get; set; }
         }
 
         public class VertexConnection2
         {
-            [field: CompilerGenerated]
-            public int Index
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int Index { get; set; }
 
-            [field: CompilerGenerated]
-            public double Distance
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Distance { get; set; }
         }
 
         public static CAMShapeTool? OffsetCamShape(double double0, CAMShapeTool camshapeTool0, bool bool0 = false, bool bool1 = false)

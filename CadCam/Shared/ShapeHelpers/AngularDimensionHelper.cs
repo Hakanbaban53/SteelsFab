@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia;
 using SteelsFab.CadCam.CAD.Commands;
 
@@ -13,29 +12,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     {
         private class AngleLineInfo
         {
-            [field: CompilerGenerated]
-            public required LineTool Line
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required LineTool Line { get; set; }
 
-            [field: CompilerGenerated]
-            public LineTool? LineTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public LineTool? LineTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool Boolean_0 { get; set; }
         }
 
         public static List<IDrawObject> GetDimensionObjects(IDrawObject? Object1, IDrawObject? Object2, UnitPoint MousePoint, DimensionParameter dimensionParameter)

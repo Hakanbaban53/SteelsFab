@@ -7,7 +7,6 @@ using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -27,29 +26,15 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
         private bool enteringAngle;
-        [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
-        [field: CompilerGenerated]
-        private double ReferenceLineAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private double ReferenceLineAngle { get; set; }
 
-        [field: CompilerGenerated]
-        private double RotationAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private double RotationAngle { get; set; }
 
         private UnitPoint ReferencePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
+            get => unitPoint_1;
             set => unitPoint_1 = value;
         }
 

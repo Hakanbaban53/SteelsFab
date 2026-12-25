@@ -1,16 +1,8 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class MeetLinesOperationEventArgs : CanvasOperationArgs
     {
-        [field: CompilerGenerated]
-        public MeetLinesOperationData Data
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public MeetLinesOperationData Data { get; set; }
 
         public MeetLinesOperationEventArgs()
         {

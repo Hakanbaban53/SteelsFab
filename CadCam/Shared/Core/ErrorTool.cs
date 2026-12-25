@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using netDxf.Entities;
 using SteelsFab.CadCam.Shared.DXFLibrary;
 
@@ -17,13 +16,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public bool IsFullOverlap { get; set; }
 
-        [field: CompilerGenerated]
-        public ErrorToolType ErrorType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public ErrorToolType ErrorType { get; set; }
 
         public override bool IsCloseShape => false;
 

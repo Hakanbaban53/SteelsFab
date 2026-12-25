@@ -1,82 +1,27 @@
 using SteelsFab.CadCam.CAM.Reports;
 using System;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class DisplayTimeDetails
     {
-        [field: CompilerGenerated]
-        public TimeSpan TotalPiercingTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalPiercingTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalLeadInOutTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalLeadInOutTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalPartCuttingTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalPartCuttingTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalRapidTraverseTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalRapidTraverseTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalLoopsCuttingTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalLoopsCuttingTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalMicroJointCuttingTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalMicroJointCuttingTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalCommoncutLinesCuttingTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalCommoncutLinesCuttingTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalMarkingTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalMarkingTime { get; set; }
 
-        [field: CompilerGenerated]
-        public TimeSpan TotalCuttingTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TimeSpan TotalCuttingTime { get; set; }
 
         public DisplayTimeDetails(TimeSpan timeSpan9, TimeSpan timeSpan10, TimeSpan timeSpan11, TimeSpan timeSpan12, TimeSpan timeSpan13, TimeSpan timeSpan14, TimeSpan timeSpan15, TimeSpan timeSpan16)
         {

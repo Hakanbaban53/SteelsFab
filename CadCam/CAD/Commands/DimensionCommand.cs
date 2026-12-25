@@ -6,7 +6,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
@@ -19,13 +18,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private string secondObjectId = string.Empty;
 
-        [field: CompilerGenerated]
-        private bool IsDimensionCommandCompleted
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool IsDimensionCommandCompleted { get; set; }
 
         private DimensionParameter CommandParam { get; set; }
 

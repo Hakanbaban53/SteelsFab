@@ -1,7 +1,6 @@
 using SteelsFab.CadCam.Shared.Canvases;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -13,13 +12,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private RectangleF rectangleF_1;
 
-        [field: CompilerGenerated]
-        public CommonCanvas? CurrentCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonCanvas? CurrentCanvas { get; set; }
 
         public double CurrentHitWidth => GetHitWidth(4.0);
 

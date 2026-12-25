@@ -1,25 +1,11 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.CAM.Connections
 {
     internal class ConnectionStatus
     {
         public bool IsConnected => IsFirstPointConnected && IsLastPointConnected;
 
-        [field: CompilerGenerated]
-        public bool IsFirstPointConnected
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsFirstPointConnected { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsLastPointConnected
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsLastPointConnected { get; set; }
     }
 }

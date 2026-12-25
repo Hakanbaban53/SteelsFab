@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Sheets;
 
 namespace SteelsFab.CadCam.Shared.Commands
@@ -15,29 +14,11 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string>? func_0;
 
-        [field: CompilerGenerated]
-        public string? ExportDirectory
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? ExportDirectory { get; set; }
 
-        [field: CompilerGenerated]
-        public string? ExportFileNameOnly
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? ExportFileNameOnly { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsQuickExport
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsQuickExport { get; set; }
 
         private string? currentFileExtension;
 
@@ -47,13 +28,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             set => currentFileExtension = value;
         }
 
-        [field: CompilerGenerated]
-        public int ExistingCounter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int ExistingCounter { get; set; }
 
         public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func1)
         {

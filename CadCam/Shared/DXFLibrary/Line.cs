@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Globalization;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -8,45 +7,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
     {
         private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 11, 21, 31, 210, 220, 230];
 
-        [field: CompilerGenerated]
-        public double StartX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double StartX { get; set; }
 
-        [field: CompilerGenerated]
-        public double StartY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double StartY { get; set; }
 
-        [field: CompilerGenerated]
-        public double EndX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double EndX { get; set; }
 
-        [field: CompilerGenerated]
-        public double EndY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double EndY { get; set; }
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
         public Line(string string3, double double4, double double5, double double6, double double7, short short1, double double8, double double9, double double10)
             : this(string3, double4, double5, double6, double7, short1)

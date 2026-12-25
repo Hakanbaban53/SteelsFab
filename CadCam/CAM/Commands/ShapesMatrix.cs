@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Parts;
 
 namespace SteelsFab.CadCam.CAM.Commands
@@ -12,21 +11,9 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private List<IDrawObject>? commonCutObjects;
 
-        [field: CompilerGenerated]
-        public List<ShapesMatrixEntry> ShapesMatrixEntries
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<ShapesMatrixEntry> ShapesMatrixEntries { get; set; }
 
-        [field: CompilerGenerated]
-        public CloseShapeTool? OuterCloseshape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CloseShapeTool? OuterCloseshape { get; set; }
 
         public List<IDrawObject> CommonCutObjects
         {
@@ -41,29 +28,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public IEnumerable<CommonCutType> CommonCutTypes => ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.CommonCutType);
 
-        [field: CompilerGenerated]
-        public string? DrawingFillColor
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string? DrawingFillColor { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public List<CloseShapeTool> Holes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<CloseShapeTool> Holes { get; set; }
 
-        [field: CompilerGenerated]
-        public List<CloseShapeTool> TempHoles
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<CloseShapeTool> TempHoles { get; set; }
 
         public List<UnitPoint> GetOriginalShapeLocations => [.. ShapesMatrixEntries.Select(shapesMatrixEntry_0 => new UnitPoint(shapesMatrixEntry_0.AssociatedCloseShape.CurrentLocation.Location))];
 

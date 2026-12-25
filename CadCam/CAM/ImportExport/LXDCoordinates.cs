@@ -1,34 +1,15 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 using Avalonia;
 
 namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal class LXDCoordinates
     {
-        [field: CompilerGenerated]
-        public double X
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double X { get; set; }
 
-        [field: CompilerGenerated]
-        public double Y
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Y { get; set; }
 
-        [field: CompilerGenerated]
-        public double Bulge
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Bulge { get; set; }
 
         public LXDCoordinates(UnitPoint unitPoint0)
         {

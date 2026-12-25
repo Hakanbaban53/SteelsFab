@@ -1,30 +1,10 @@
-using System.Runtime.CompilerServices;
-
 internal class EdgePairKey
 {
-    [field: CompilerGenerated]
-    public string String_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        private set;
-    }
+    public string String_0 { get; private set; }
 
-    [field: CompilerGenerated]
-    public string String_1
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        private set;
-    }
+    public string String_1 { get; private set; }
 
-    [field: CompilerGenerated]
-    public bool Boolean_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        private set;
-    }
+    public bool Boolean_0 { get; private set; }
 
     public EdgePairKey(string string_2)
     {

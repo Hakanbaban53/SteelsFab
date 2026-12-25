@@ -1,43 +1,18 @@
 using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 using System;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class SelectedLeadPoint
     {
-        [field: CompilerGenerated]
-        public required LeadPoint OriginalLeadPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required LeadPoint OriginalLeadPoint { get; set; }
 
-        [field: CompilerGenerated]
-        public LeadPoint? OriginalChildLeadPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LeadPoint? OriginalChildLeadPoint { get; set; }
 
-        [field: CompilerGenerated]
-        public required LeadPoint LeadPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required LeadPoint LeadPoint { get; set; }
 
-        [field: CompilerGenerated]
-        public LeadPoint? ChildLeadPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LeadPoint? ChildLeadPoint { get; set; }
 
         internal LeadPoint RequireChildLeadPoint()
         {
@@ -49,52 +24,16 @@ namespace SteelsFab.CadCam.CAM.Lead
             return OriginalChildLeadPoint ?? throw new InvalidOperationException("The selection has no original child lead point.");
         }
 
-        [field: CompilerGenerated]
-        public IDrawObject? LeadObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IDrawObject? LeadObject { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsLeadOutSelected
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsLeadOutSelected { get; set; }
 
-        [field: CompilerGenerated]
-        public int LeadPointIndex
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int LeadPointIndex { get; set; }
 
-        [field: CompilerGenerated]
-        public int ChildLeadPointIndex
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int ChildLeadPointIndex { get; set; }
 
-        [field: CompilerGenerated]
-        public BevelCuttingType Type
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public BevelCuttingType Type { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsOuterCloseShapeLead
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsOuterCloseShapeLead { get; set; }
     }
 }

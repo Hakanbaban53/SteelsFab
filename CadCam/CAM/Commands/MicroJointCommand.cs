@@ -7,7 +7,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using SteelsFab.CadCam.Shared.Commands;
@@ -18,45 +17,15 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private class MicroJointShapes
         {
-            [field: CompilerGenerated]
-            public required List<IDrawObject> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required List<IDrawObject> List_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required List<IDrawObject> List_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required List<IDrawObject> List_1 { get; set; }
 
-            [field: CompilerGenerated]
-            public required List<IDrawObject>? List_2
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required List<IDrawObject>? List_2 { get; set; }
 
-            [field: CompilerGenerated]
-            public required CloseShapeTool CloseShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required CloseShapeTool CloseShapeTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public required CAMShapeTool CAMShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required CAMShapeTool CAMShapeTool_0 { get; set; }
         }
 
         private readonly double double_0 = 0.01;

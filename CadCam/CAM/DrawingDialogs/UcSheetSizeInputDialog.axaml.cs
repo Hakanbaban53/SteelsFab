@@ -2,19 +2,12 @@ using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcSheetSizeInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private NewSheetSize? NewSheetSize
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private NewSheetSize? NewSheetSize { get; set; }
 
         public UcSheetSizeInputDialog()
         {

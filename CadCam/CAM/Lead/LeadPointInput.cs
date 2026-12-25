@@ -3,7 +3,6 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
@@ -11,29 +10,11 @@ namespace SteelsFab.CadCam.CAM.Lead
     {
         public BevelCutProcessType BevelCutProcess { get; set; }
 
-        [field: CompilerGenerated]
-        public BevelCuttingType BevelType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public BevelCuttingType BevelType { get; set; }
 
-        [field: CompilerGenerated]
-        public CloseShapeTool? OriginalSideCloseShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
-        [field: CompilerGenerated]
-        public bool AllBevelObjectsAreOccupiedForTransit
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool AllBevelObjectsAreOccupiedForTransit { get; set; }
 
         public bool IsAllowedToValidate
         {
@@ -45,45 +26,15 @@ namespace SteelsFab.CadCam.CAM.Lead
             get => Validity.IsValid; set => Validity.IsValid = value;
         }
 
-        [field: CompilerGenerated]
-        public LeadPointValidityInput Validity
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = leadPointValidityInput1;
+        public LeadPointValidityInput Validity { get; set; } = leadPointValidityInput1;
 
-        [field: CompilerGenerated]
-        public Func<bool>? WarnIntersectionAction
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = func1;
+        public Func<bool>? WarnIntersectionAction { get; set; } = func1;
 
-        [field: CompilerGenerated]
-        public List<CAMShapeTool>? NestedShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = list1;
+        public List<CAMShapeTool>? NestedShapes { get; set; } = list1;
 
-        [field: CompilerGenerated]
-        public CAMShapeTool? TargetCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = camshapeTool1;
+        public CAMShapeTool? TargetCamShape { get; set; } = camshapeTool1;
 
-        [field: CompilerGenerated]
-        public IDrawObject? TargetShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = idrawObject1;
+        public IDrawObject? TargetShape { get; set; } = idrawObject1;
 
         public List<CAMShapeTool> NestedShapesOrEmpty => NestedShapes ?? [];
 
@@ -109,36 +60,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ?? throw new InvalidOperationException("The lead input has no original side shape.");
         }
 
-        [field: CompilerGenerated]
-        public CommonEnums.TryLeadAt TryLeadAt
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = CommonEnums.TryLeadAt.PointAt315Angle;
+        public CommonEnums.TryLeadAt TryLeadAt { get; set; } = CommonEnums.TryLeadAt.PointAt315Angle;
 
-        [field: CompilerGenerated]
-        public bool ForceChangeCuttingDirection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool ForceChangeCuttingDirection { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.ERotationDirection ManualCuttingDirection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.ERotationDirection ManualCuttingDirection { get; set; }
 
-        [field: CompilerGenerated]
-        public LeadObjectCuttingDirection? LeadObjectCuttingDirection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public LeadObjectCuttingDirection? LeadObjectCuttingDirection { get; set; }
     }
 }

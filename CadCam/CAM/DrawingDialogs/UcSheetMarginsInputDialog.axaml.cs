@@ -2,19 +2,12 @@ using SteelsFab.CadCam.CAM.Sheets;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcSheetMarginsInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private SheetMargins? SheetMargins
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private SheetMargins? SheetMargins { get; set; }
 
         public UcSheetMarginsInputDialog()
         {

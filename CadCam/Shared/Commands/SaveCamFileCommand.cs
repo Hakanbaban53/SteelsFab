@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using SteelsFab.CadCam.CAM.Commands;
 using SteelsFab.CadCam.CAM.Reports;
@@ -31,13 +30,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public Func<string, bool>? SaveNesting { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.EApplicationMode ApplicationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = eApplicationMode1;
+        public CommonEnums.EApplicationMode ApplicationMode { get; set; } = eApplicationMode1;
 
         internal bool GCodeOnly { get; init; }
         internal bool ExportCurrentSheetOnly { get; init; }

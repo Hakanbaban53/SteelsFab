@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -15,29 +14,11 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private List<CommonCutType>? commonCutTypes;
 
-        [field: CompilerGenerated]
-        public CommonEnums.CommonCutType SelectedCommonCutType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.CommonCutType SelectedCommonCutType { get; set; }
 
-        [field: CompilerGenerated]
-        public CAMShapeTool? ShapeToCommonCut
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CAMShapeTool? ShapeToCommonCut { get; set; }
 
-        [field: CompilerGenerated]
-        public CAMShapeTool? CommonCutShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CAMShapeTool? CommonCutShape { get; set; }
 
         public List<CommonCutType> CommonCutTypes
         {

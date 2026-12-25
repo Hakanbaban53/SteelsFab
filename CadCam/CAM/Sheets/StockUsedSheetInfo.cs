@@ -4,54 +4,27 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.Data.Providers;
 
 namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal class StockUsedSheetInfo : StockSheetInfo, ICloneable
     {
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [field: CompilerGenerated]
-        public StockUsedPortionInfo? UsedPortionInfo
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public StockUsedPortionInfo? UsedPortionInfo { get; set; }
 
-        [field: CompilerGenerated]
-        public double RemainingSheetWidth
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double RemainingSheetWidth { get; set; }
 
-        [field: CompilerGenerated]
-        public double RemainingSheetHeight
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double RemainingSheetHeight { get; set; }
 
         public RectangleF RemainingSheetBoundingBox
         {
-            [CompilerGenerated]
-            get => rectangleF_0; [CompilerGenerated]
+            get => rectangleF_0;
             set => rectangleF_0 = value;
         }
 
-        [field: CompilerGenerated]
-        public List<RemnantTextMarkInfo>? RemnantMarkingTexts
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<RemnantTextMarkInfo>? RemnantMarkingTexts { get; set; }
 
         public StockUsedSheetInfo()
         {

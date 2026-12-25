@@ -1,34 +1,15 @@
 using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ConnectingResult
     {
-        [field: CompilerGenerated]
-        public bool IsClickedOnSPorEP
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsClickedOnSPorEP { get; set; }
 
-        [field: CompilerGenerated]
-        public int ObjectIndex
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int ObjectIndex { get; set; }
 
-        [field: CompilerGenerated]
-        public List<IDrawObject> OuterCloseShapeDrawObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<IDrawObject> OuterCloseShapeDrawObjects { get; set; }
 
         public bool IsGeneratedObject => !ObjectIndex.Equals(-1) && OuterCloseShapeDrawObjects[ObjectIndex].ShapeParam.IsGenerated;
 

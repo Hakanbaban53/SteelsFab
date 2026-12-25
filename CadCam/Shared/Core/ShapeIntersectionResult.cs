@@ -1,24 +1,10 @@
-using System.Runtime.CompilerServices;
-
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class ShapeIntersectionResult
     {
-        [field: CompilerGenerated]
-        public CommonEnums.EIntersectionResult IntersectionResult
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.EIntersectionResult IntersectionResult { get; set; }
 
-        [field: CompilerGenerated]
-        public double VerticalDistance
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double VerticalDistance { get; set; }
 
         public ShapeIntersectionResult()
         {

@@ -1,89 +1,28 @@
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class CopyAsArrayByOptionCadInputParam
     {
-        [field: CompilerGenerated]
-        public bool IsRectangularArray
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsRectangularArray { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsPcikCenterPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsPcikCenterPoint { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsOrientElementsAboutAxis
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsOrientElementsAboutAxis { get; set; }
 
-        [field: CompilerGenerated]
-        public int PartsQty
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int PartsQty { get; set; }
 
-        [field: CompilerGenerated]
-        public int RowPartsQty
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int RowPartsQty { get; set; }
 
-        [field: CompilerGenerated]
-        public int ColumnPartsQty
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int ColumnPartsQty { get; set; }
 
-        [field: CompilerGenerated]
-        public double HorizontalDistanceBetweenParts
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double HorizontalDistanceBetweenParts { get; set; }
 
-        [field: CompilerGenerated]
-        public double VerticalDistanceBetweenParts
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double VerticalDistanceBetweenParts { get; set; }
 
-        [field: CompilerGenerated]
-        public double CenterPointX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double CenterPointX { get; set; }
 
-        [field: CompilerGenerated]
-        public double CenterPointY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double CenterPointY { get; set; }
 
         public CopyAsArrayByOptionCadInputParam()
         {

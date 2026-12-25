@@ -6,7 +6,6 @@ using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
@@ -16,13 +15,7 @@ namespace SteelsFab.CadCam.Shared.Commands
     {
         private List<CloseShapeTool>? list_0;
 
-        [field: CompilerGenerated]
-        private OriginDetails? OriginDetails
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private OriginDetails? OriginDetails { get; set; }
 
         public MoveOriginCommand()
         {

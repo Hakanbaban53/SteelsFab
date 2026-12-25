@@ -15,7 +15,6 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -171,83 +170,29 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         internal bool CrossSheetDragInProgress { get; set; }
 
-        [field: CompilerGenerated]
-        public static CamCanvas? CurrentInstance
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public static CamCanvas? CurrentInstance { get; private set; }
 
         public override CommonEnums.CanvasType Type => CommonEnums.CanvasType.CAM;
 
         public double RemnantSheetArea { get; private set; } = -1.0;
 
-        [field: CompilerGenerated]
-        public List<RemnantTool>? RemnantShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<RemnantTool>? RemnantShapes { get; set; }
 
-        [field: CompilerGenerated]
-        public List<TextMarkTool>? RemanantMarkingTexts
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<TextMarkTool>? RemanantMarkingTexts { get; set; }
 
         internal IPreparedGeometry LeadValidationRegion => leadValidationRegion ??= CreateLeadValidationRegion();
 
-        [field: CompilerGenerated]
-        public ObservableCollection<IPartInfo> PartsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public ObservableCollection<IPartInfo> PartsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        public ObservableCollection<IPartInfo> ActivePartsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public ObservableCollection<IPartInfo> ActivePartsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        public UcSheetInfo? SelectedPanel
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public UcSheetInfo? SelectedPanel { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsCancelNesting
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsCancelNesting { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsAddPart
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsAddPart { get; set; }
 
-        [field: CompilerGenerated]
-        public List<CAMShapeTool> LstCamShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = [];
+        public List<CAMShapeTool> LstCamShapes { get; set; } = [];
 
         public string CurrentSheetName
         {
@@ -295,29 +240,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         public int ActiveWithInformerDrawingObjectsCount => DataModel.ActiveDrawingObjects.Count + DataModel.InformerDrawingObjects.Count;
 
-        [field: CompilerGenerated]
-        public int StockSheetId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int StockSheetId { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsStockSheetQtyUpdated
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsStockSheetQtyUpdated { get; set; }
 
-        [field: CompilerGenerated]
-        public string CurrentBevelCamShapeId
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string CurrentBevelCamShapeId { get; set; } = string.Empty;
 
         public bool IsBevelEdgeSelectionModeOn
         {

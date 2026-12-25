@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
@@ -35,23 +34,11 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public class LineToolDimension : IDrawObjDimension
         {
-            [field: CompilerGenerated]
             [LocalizedDisplayName("Length")]
-            public double Length
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Length { get; set; }
 
-            [field: CompilerGenerated]
             [LocalizedDisplayName("Angle")]
-            public double Angle
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Angle { get; set; }
 
             public LineToolDimension(LineParameter lineParameter0)
             {
@@ -77,23 +64,11 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public class RectangleToolDimension : IDrawObjDimension
         {
-            [field: CompilerGenerated]
             [LocalizedDisplayName("Width")]
-            public double Width
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Width { get; set; }
 
-            [field: CompilerGenerated]
             [LocalizedDisplayName("Height")]
-            public double Height
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Height { get; set; }
 
             public RectangleToolDimension(RectangleParameter rectangleParameter0)
             {
@@ -119,13 +94,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public class CircleToolDimension : IDrawObjDimension
         {
-            [field: CompilerGenerated]
-            public double Diameter
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Diameter { get; set; }
 
             public CircleToolDimension(CircleParameter circleParameter0)
             {
@@ -149,25 +118,13 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public class PolygonToolDimension : IDrawObjDimension
         {
-            [field: CompilerGenerated]
             [LocalizedDisplayName("Radius")]
             [LocalizedDescription("Radius_of_Polygon")]
-            public double Radius
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Radius { get; set; }
 
-            [field: CompilerGenerated]
             [LocalizedDescription("Sides_of_Polygon")]
             [LocalizedDisplayName("Sides")]
-            public int Sides
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int Sides { get; set; }
 
             public PolygonToolDimension(PolygonParameter polygonParameter0)
             {
@@ -193,33 +150,15 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public class ArcToolDimension : IDrawObjDimension
         {
-            [field: CompilerGenerated]
             [LocalizedDescription("Radius_of_Arc")]
             [LocalizedDisplayName("Radius")]
-            public double Radius
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Radius { get; set; }
 
-            [field: CompilerGenerated]
             [LocalizedDisplayName("StartAngle")]
-            public double StartAngle
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double StartAngle { get; set; }
 
-            [field: CompilerGenerated]
             [LocalizedDisplayName("EndAngle")]
-            public double EndAngle
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double EndAngle { get; set; }
 
             public ArcToolDimension(ArcParameter arcParameter0)
             {
@@ -247,23 +186,11 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public class EllipseToolDimension : IDrawObjDimension
         {
-            [field: CompilerGenerated]
             [LocalizedDisplayName("Width")]
-            public double Width
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Width { get; set; }
 
-            [field: CompilerGenerated]
             [LocalizedDisplayName("Height")]
-            public double Height
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Height { get; set; }
 
             public EllipseToolDimension(EllipseParameter ellipseParameter0)
             {

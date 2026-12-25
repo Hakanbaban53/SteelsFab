@@ -4,7 +4,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsFab.Data.Storage;
 
@@ -12,13 +11,7 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CCAImportExport : IDrawingFileFormat
     {
-        [field: CompilerGenerated]
-        public CancellationToken CancellationToken_0
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CancellationToken CancellationToken_0 { get; set; }
 
         public bool Save(List<IDrawObject> lstObjects, string FileName)
         {

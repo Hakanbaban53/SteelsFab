@@ -11,7 +11,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.CAM.Lead;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -21,13 +20,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ToggleCuttingDirectionCommand : BaseCommand
     {
-        [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode ApplyOperationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommonEnums.ApplyOperationMode ApplyOperationMode { get; set; }
 
         public ToggleCuttingDirectionCommand()
         {

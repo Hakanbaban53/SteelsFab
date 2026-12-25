@@ -3,43 +3,18 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class NewLeadPointInput : LeadPointInput
     {
-        [field: CompilerGenerated]
-        public Configuration Configuration
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Configuration Configuration { get; set; }
 
-        [field: CompilerGenerated]
-        public bool CanGenerateLeadOppositeToCuttingStrategy
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool CanGenerateLeadOppositeToCuttingStrategy { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.LeadLocationStrategy LeadLocationStrategy
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.LeadLocationStrategy LeadLocationStrategy { get; set; }
 
-        [field: CompilerGenerated]
-        public bool CanUseAlternativeLeadSettings
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool CanUseAlternativeLeadSettings { get; set; }
 
         public NewLeadPointInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? list1, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1, Configuration configuration1)
             : base(idrawObject1, camshapeTool1, list1, leadPointValidityInput1, func1)

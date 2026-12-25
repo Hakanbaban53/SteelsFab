@@ -1,11 +1,9 @@
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class LineInputDialog
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
         [Browsable(false)]
@@ -13,28 +11,15 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDisplayName("StartPoint")]
         public UnitPoint StartPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 
-        [field: CompilerGenerated]
         [LocalizedDisplayName("Angle")]
-        public double Angle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Angle { get; set; }
 
-        [field: CompilerGenerated]
         [LocalizedDisplayName("Length")]
-        public double Length
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Length { get; set; }
 
         public LineInputDialog(UnitPoint unitPoint1)
         {

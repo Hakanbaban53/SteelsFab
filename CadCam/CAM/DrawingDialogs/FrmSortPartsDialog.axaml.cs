@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
@@ -52,101 +51,29 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private DateTime dateTime_0 = DateTime.MinValue;
 
-        [field: CompilerGenerated]
-        public bool InitialFilPartsWithColor
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool InitialFilPartsWithColor { get; set; }
 
-        [field: CompilerGenerated]
-        private Configuration SortConfiguration
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private Configuration SortConfiguration { get; set; }
 
-        [field: CompilerGenerated]
-        private List<IPartInfo> PartsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IPartInfo> PartsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        private List<Tuple<int, IPartInfo>>? DeletedPartsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<Tuple<int, IPartInfo>>? DeletedPartsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        private List<Tuple<string, string>>? UpdatedPartsColorDetailsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<Tuple<string, string>>? UpdatedPartsColorDetailsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        private List<IPartInfo>? SortedPartsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<IPartInfo>? SortedPartsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        private List<Tuple<Grid, Border, UcPartPreview>>? SelectedPartsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<Tuple<Grid, Border, UcPartPreview>>? SelectedPartsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        private List<Tuple<IPartInfo, string?, int, bool>>? InitialPartsDetailsCollection
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<Tuple<IPartInfo, string?, int, bool>>? InitialPartsDetailsCollection { get; set; }
 
-        [field: CompilerGenerated]
-        private Canvas? MovingCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private Canvas? MovingCanvas { get; set; }
 
-        [field: CompilerGenerated]
-        private bool DragStart
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool DragStart { get; set; }
 
-        [field: CompilerGenerated]
-        private Point DragStartPoint
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private Point DragStartPoint { get; set; }
 
-        [field: CompilerGenerated]
-        private bool IsMinimumPartsQuantityExist
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool IsMinimumPartsQuantityExist { get; set; }
 
         public FrmSortPartsDialog() : this([], Configuration.GetConfiguration())
         {

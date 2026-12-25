@@ -1,41 +1,16 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CloseShapeData
     {
-        [field: CompilerGenerated]
-        public double Perimeter
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Perimeter { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsAlreadyCloseShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsAlreadyCloseShape { get; set; }
 
-        [field: CompilerGenerated]
-        public bool IsLeftOverObject
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsLeftOverObject { get; set; }
 
-        [field: CompilerGenerated]
-        public StartPointEndPointPair? StartPointEndPointPair
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public StartPointEndPointPair? StartPointEndPointPair { get; set; }
 
         public IReadOnlyList<IShapeParameter> LightWeightShapeParameters { get; init; } = [];
     }

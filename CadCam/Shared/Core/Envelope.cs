@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -9,37 +8,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         internal double Margin => X2 - X1 + (Y2 - Y1);
 
-        [field: CompilerGenerated]
-        public double X1
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public double X1 { get; private set; }
 
-        [field: CompilerGenerated]
-        public double Y1
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public double Y1 { get; private set; }
 
-        [field: CompilerGenerated]
-        public double X2
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public double X2 { get; private set; }
 
-        [field: CompilerGenerated]
-        public double Y2
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public double Y2 { get; private set; }
 
         internal Envelope()
         {

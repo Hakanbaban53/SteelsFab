@@ -2,7 +2,6 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ImportExport;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
@@ -18,13 +17,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         internal EntityDisplayAttributes? DisplayAttributes { get; private set; }
         internal int SourceLine { get; private set; }
 
-        [field: CompilerGenerated]
-        public string? Comment
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? Comment { get; set; }
 
         public string DrawingLayerName
         {

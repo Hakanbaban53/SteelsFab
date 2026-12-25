@@ -6,7 +6,6 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsFab.Localization;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
@@ -27,37 +26,13 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         internal double ControlTolerance { get; private init; } = 1e-7;
         internal bool IsPeriodic { get; private init; }
 
-        [field: CompilerGenerated]
-        public short Color
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public short Color { get; set; }
 
-        [field: CompilerGenerated]
-        public int Degree
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int Degree { get; set; }
 
-        [field: CompilerGenerated]
-        public double KnotPointCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double KnotPointCount { get; set; }
 
-        [field: CompilerGenerated]
-        public double ControlPointCount
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ControlPointCount { get; set; }
 
         public Collection<float> KnotPoints { get; }
 
@@ -65,29 +40,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public Collection<float> Weights { get; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionX { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionY { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionZ
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionZ { get; set; }
 
         private SpLine(short color, int degree, Collection<float> knots, Collection<PointF> controls,
             Collection<float> weights, double normalX, double normalY, double normalZ)

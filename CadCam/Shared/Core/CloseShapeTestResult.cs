@@ -1,32 +1,13 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CloseShapeTestResult
     {
-        [field: CompilerGenerated]
-        public bool IsPassed
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsPassed { get; set; }
 
-        [field: CompilerGenerated]
-        public List<CloseShapeTool>? CloseShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<CloseShapeTool>? CloseShapes { get; set; }
 
-        [field: CompilerGenerated]
-        public List<List<IShapeParameter>>? SelftIntersectingObjects
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public List<List<IShapeParameter>>? SelftIntersectingObjects { get; set; }
     }
 }

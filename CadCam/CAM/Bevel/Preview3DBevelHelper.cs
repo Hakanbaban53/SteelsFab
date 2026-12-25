@@ -8,7 +8,6 @@ using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Point = Avalonia.Point;
 using System.Numerics;
 using SteelsFab.CadCam.Shared.Graphics.Scene3D;
@@ -20,21 +19,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
     {
         private class BevelPreviewData
         {
-            [field: CompilerGenerated]
-            public PreviewContour Class1309_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public PreviewContour Class1309_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public List<PreviewContour> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<PreviewContour> List_0 { get; set; }
 
             public BevelPreviewData()
             {
@@ -45,29 +32,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private class PreviewContour
         {
-            [field: CompilerGenerated]
-            public List<PreviewEdge> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<PreviewEdge> List_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public List<PreviewEdge> List_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<PreviewEdge> List_1 { get; set; }
 
-            [field: CompilerGenerated]
-            public List<PreviewEdge> List_2
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<PreviewEdge> List_2 { get; set; }
 
             public PreviewContour()
             {
@@ -79,37 +48,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private class PreviewEdge
         {
-            [field: CompilerGenerated]
-            public string? String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public string? String_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public CommonEnums.EShape EShape_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public CommonEnums.EShape EShape_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public IBevel? Bevel
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public IBevel? Bevel { get; set; }
 
-            [field: CompilerGenerated]
-            public List<UnitPoint> Points
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<UnitPoint> Points { get; set; }
 
             public PreviewEdge()
             {
@@ -120,21 +65,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private class BevelFaceShapes
         {
-            [field: CompilerGenerated]
-            public CloseShapeTool? CloseShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public CloseShapeTool? CloseShapeTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public List<CloseShapeTool> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<CloseShapeTool> List_0 { get; set; }
 
             public BevelFaceShapes()
             {
@@ -144,21 +77,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private class ExtrusionContours
         {
-            [field: CompilerGenerated]
-            public List<ExtrusionPoint> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<ExtrusionPoint> List_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public List<List<ExtrusionPoint>> List_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<List<ExtrusionPoint>> List_1 { get; set; }
 
             public ExtrusionContours()
             {
@@ -169,80 +90,26 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         private class ExtrusionPoint
         {
-            [field: CompilerGenerated]
-            public Point Point_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public Point Point_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public Point Point_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public Point Point_1 { get; set; }
 
-            [field: CompilerGenerated]
-            public Point Point_2
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public Point Point_2 { get; set; }
 
-            [field: CompilerGenerated]
-            public required ExtrusionHeights Class1314_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required ExtrusionHeights Class1314_0 { get; set; }
         }
 
         private class ExtrusionHeights
         {
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_1 { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_2
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_2 { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_3
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_3 { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_4
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_4 { get; set; }
         }
 
         internal sealed record PointsData(CommonEnums.EShape ObjectType, IReadOnlyList<UnitPoint> Points);
@@ -267,53 +134,17 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         public static bool ValidAdjacentEdges { get; private set; } = true;
 
-        [field: CompilerGenerated]
-        private static BevelFaceShapes? MSideBevelCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static BevelFaceShapes? MSideBevelCamShape { get; set; }
 
-        [field: CompilerGenerated]
-        private static BevelFaceShapes? MTopBevelCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static BevelFaceShapes? MTopBevelCamShape { get; set; }
 
-        [field: CompilerGenerated]
-        private static BevelFaceShapes? MBottomBevelCamShape
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static BevelFaceShapes? MBottomBevelCamShape { get; set; }
 
-        [field: CompilerGenerated]
-        private static CommonCanvas? MCurrentCanvas
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static CommonCanvas? MCurrentCanvas { get; set; }
 
-        [field: CompilerGenerated]
-        public static bool IsTopBevelProper
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static bool IsTopBevelProper { get; set; }
 
-        [field: CompilerGenerated]
-        public static bool IsBottomBevelProper
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public static bool IsBottomBevelProper { get; set; }
 
         public static void Initialize3DPreview(CommonCanvas wpfcommonCanvas1, CAMShapeTool camshapeTool1, int int0, double double2, IReadOnlyList<string>? list1, double double3)
         {

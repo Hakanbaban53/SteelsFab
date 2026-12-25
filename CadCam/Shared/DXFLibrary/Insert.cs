@@ -1,5 +1,4 @@
 using SteelsFab.CadCam.Shared.Core;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
@@ -14,85 +13,25 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         internal double Elevation { get; private set; }
         internal bool IsArray { get; private set; }
 
-        [field: CompilerGenerated]
-        public string Block
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string Block { get; set; }
 
-        [field: CompilerGenerated]
-        public double X
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double X { get; set; }
 
-        [field: CompilerGenerated]
-        public double Y
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Y { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionX
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionX { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionY
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionY { get; set; }
 
-        [field: CompilerGenerated]
-        public double ExtrusionZ
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ExtrusionZ { get; set; }
 
-        [field: CompilerGenerated]
-        public double XScale
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double XScale { get; set; }
 
-        [field: CompilerGenerated]
-        public double YScale
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double YScale { get; set; }
 
-        [field: CompilerGenerated]
-        public double ZScale
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double ZScale { get; set; }
 
-        [field: CompilerGenerated]
-        public double RotationAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double RotationAngle { get; set; }
 
         public Insert(string string4, double double9, double double10, string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
             : this(string4, double9, double10, string5)

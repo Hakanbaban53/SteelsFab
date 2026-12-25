@@ -4,7 +4,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
@@ -14,21 +13,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class TextToVectorCommand : BaseCommand
     {
-        [field: CompilerGenerated]
-        public double SkewAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double SkewAngle { get; set; }
 
-        [field: CompilerGenerated]
-        public Size? TextSize
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Size? TextSize { get; set; }
 
         public override void Execute()
         {

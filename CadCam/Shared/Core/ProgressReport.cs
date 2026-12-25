@@ -1,28 +1,8 @@
-using System.Runtime.CompilerServices;
-
 internal class ProgressReport(double double_1, string string_2, string string_3)
 {
-    [field: CompilerGenerated]
-    public double Double_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    } = double_1;
+    public double Double_0 { get; set; } = double_1;
 
-    [field: CompilerGenerated]
-    public string String_0
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    } = string_2;
+    public string String_0 { get; set; } = string_2;
 
-    [field: CompilerGenerated]
-    public string String_1
-    {
-        [CompilerGenerated]
-        get; [CompilerGenerated]
-        set;
-    } = string_3;
+    public string String_1 { get; set; } = string_3;
 }

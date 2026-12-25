@@ -4,7 +4,6 @@ using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -21,21 +20,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private bool editingSettings;
 
-        [field: CompilerGenerated]
-        public TextToolsCommandType CommandType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public TextToolsCommandType CommandType { get; set; }
 
-        [field: CompilerGenerated]
-        private TextToolInputData? InputParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private TextToolInputData? InputParam { get; set; }
 
         public TextCommand(TextToolsCommandType textToolsCommandType1)
         {

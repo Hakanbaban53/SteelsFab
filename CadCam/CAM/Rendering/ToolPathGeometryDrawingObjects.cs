@@ -3,7 +3,6 @@ using SteelsFab.CadCam.Shared.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Media;
 using static SteelsFab.CadCam.Shared.Core.CanvasContour;
@@ -12,29 +11,21 @@ namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal class ToolPathGeometryDrawingObjects
     {
-        [CompilerGenerated]
         private IReadOnlyList<IDrawObject> list_0;
 
-        [CompilerGenerated]
         private IReadOnlyList<IDrawObject> list_1;
 
-        [CompilerGenerated]
         private IReadOnlyList<IDrawObject> list_2;
 
-        [CompilerGenerated]
         private IReadOnlyList<IDrawObject> list_3;
 
-        [CompilerGenerated]
         private IReadOnlyList<IDrawObject> list_4;
 
-        [CompilerGenerated]
         private IReadOnlyList<IDrawObject> list_5;
 
         public IReadOnlyList<IDrawObject> ToolPathGeometry
         {
-            [CompilerGenerated]
             get => list_0;
-            [CompilerGenerated]
             set
             {
                 list_0 = value;
@@ -44,9 +35,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public IReadOnlyList<IDrawObject> LeadInDrawObjects
         {
-            [CompilerGenerated]
             get => list_1;
-            [CompilerGenerated]
             set
             {
                 list_1 = value;
@@ -56,9 +45,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public IReadOnlyList<IDrawObject> LeadOutDrawObjects
         {
-            [CompilerGenerated]
             get => list_2;
-            [CompilerGenerated]
             set
             {
                 list_2 = value;
@@ -68,9 +55,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public IReadOnlyList<IDrawObject> PiercingHoleDrawObjects
         {
-            [CompilerGenerated]
             get => list_3;
-            [CompilerGenerated]
             set
             {
                 list_3 = value;
@@ -80,9 +65,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public IReadOnlyList<IDrawObject> BevelPiercingHoleDrawObjects
         {
-            [CompilerGenerated]
             get => list_4;
-            [CompilerGenerated]
             set
             {
                 list_4 = value;
@@ -92,9 +75,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
 
         public IReadOnlyList<IDrawObject> ZeroLeadInPiercingHoleDrawObjects
         {
-            [CompilerGenerated]
             get => list_5;
-            [CompilerGenerated]
             set
             {
                 list_5 = value;

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Drawing;
-using System.Runtime.CompilerServices;
 using ProtoBuf;
 
 namespace SteelsFab.CadCam.Shared.Core
@@ -8,14 +7,8 @@ namespace SteelsFab.CadCam.Shared.Core
     [ProtoContract]
     internal class ColorSurrogate
     {
-        [field: CompilerGenerated]
         [ProtoMember(1)]
-        public string? ColorValue
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string? ColorValue { get; set; }
 
         public static implicit operator ColorSurrogate(Color color_0)
         {

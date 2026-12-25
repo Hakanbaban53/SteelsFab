@@ -1,33 +1,18 @@
 using SteelsFab.CadCam.CAM.Connections;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class ConnectionErrorToolData : ErrorToolData
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [field: CompilerGenerated]
-        public ConnectionStatus ConnectionStatus
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        }
+        public ConnectionStatus ConnectionStatus { get; private set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.DisConnectedPoint DisConnectedPointType
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.DisConnectedPoint DisConnectedPointType { get; set; }
 
         public UnitPoint TargetPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             private set => unitPoint_0 = value;
         }
 

@@ -6,7 +6,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using NetTopologySuite.Index.Strtree;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
@@ -33,64 +32,22 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         protected class IntersectionData(IntersectionResultData intersectionResultData1, QuadrantDrawingObject quadrantDrawingObject2, QuadrantDrawingObject quadrantDrawingObject3)
         {
-            [field: CompilerGenerated]
-            public IntersectionResultData IntersectionResultData
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = intersectionResultData1;
+            public IntersectionResultData IntersectionResultData { get; set; } = intersectionResultData1;
 
-            [field: CompilerGenerated]
-            public QuadrantDrawingObject TargetQuadrantDrawingObject
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                private set;
-            } = quadrantDrawingObject2;
+            public QuadrantDrawingObject TargetQuadrantDrawingObject { get; private set; } = quadrantDrawingObject2;
 
-            [field: CompilerGenerated]
-            public QuadrantDrawingObject IntersectingQuadrantDrawingObject
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                private set;
-            } = quadrantDrawingObject3;
+            public QuadrantDrawingObject IntersectingQuadrantDrawingObject { get; private set; } = quadrantDrawingObject3;
         }
 
         protected class ErrorTools
         {
-            [field: CompilerGenerated]
-            public List<IntersectionErrorTool> IntersectionErrorTools
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<IntersectionErrorTool> IntersectionErrorTools { get; set; }
 
-            [field: CompilerGenerated]
-            public List<OverlapErrorTool> OverlapErrorTools
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<OverlapErrorTool> OverlapErrorTools { get; set; }
 
-            [field: CompilerGenerated]
-            public List<ConnectionErrorTool> ConnectionErrorTools
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<ConnectionErrorTool> ConnectionErrorTools { get; set; }
 
-            [field: CompilerGenerated]
-            public List<MultipleParentErrorTool> MultipleParentErrorTools
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<MultipleParentErrorTool> MultipleParentErrorTools { get; set; }
 
             public ErrorTools()
             {
@@ -103,45 +60,15 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         protected class DetectErrorResult
         {
-            [field: CompilerGenerated]
-            public bool IsPassed
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool IsPassed { get; set; }
 
-            [field: CompilerGenerated]
-            public bool IsCloseShapeTestPassed
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool IsCloseShapeTestPassed { get; set; }
 
-            [field: CompilerGenerated]
-            public bool IsCamShapeTestPassed
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool IsCamShapeTestPassed { get; set; }
 
-            [field: CompilerGenerated]
-            public ErrorTools ErrorTools
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public ErrorTools ErrorTools { get; set; }
 
-            [field: CompilerGenerated]
-            public List<List<IShapeParameter>>? SelftIntersectingObjects
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public List<List<IShapeParameter>>? SelftIntersectingObjects { get; set; }
 
             public DetectErrorResult()
             {
@@ -151,48 +78,22 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private class CheckedEdgePair(IDrawObject idrawObject_2, IDrawObject idrawObject_3)
         {
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = idrawObject_2;
+            public IDrawObject IDrawObject_0 { get; set; } = idrawObject_2;
 
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = idrawObject_3;
+            public IDrawObject IDrawObject_1 { get; set; } = idrawObject_3;
         }
 
         private class EdgeIntersection
         {
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [field: CompilerGenerated]
-            public QuadrantDrawingObject QuadrantDrawingObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public QuadrantDrawingObject QuadrantDrawingObject_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public QuadrantDrawingObject QuadrantDrawingObject_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public QuadrantDrawingObject QuadrantDrawingObject_1 { get; set; }
 
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
 
@@ -206,29 +107,11 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private class QuadrantPairResult(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, int int_1)
         {
-            [field: CompilerGenerated]
-            public QuadrantDrawingObject QuadrantDrawingObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = quadrantDrawingObject_2;
+            public QuadrantDrawingObject QuadrantDrawingObject_0 { get; set; } = quadrantDrawingObject_2;
 
-            [field: CompilerGenerated]
-            public QuadrantDrawingObject QuadrantDrawingObject_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = quadrantDrawingObject_3;
+            public QuadrantDrawingObject QuadrantDrawingObject_1 { get; set; } = quadrantDrawingObject_3;
 
-            [field: CompilerGenerated]
-            public int Int32_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = int_1;
+            public int Int32_0 { get; set; } = int_1;
 
             public UnitPoint Method0()
             {

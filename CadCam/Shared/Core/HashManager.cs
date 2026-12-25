@@ -1,7 +1,6 @@
 using SteelsFab.Data;
 using System;
 using System.Data.HashFunction.xxHash;
-using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace SteelsFab.CadCam.Shared.Core
@@ -12,13 +11,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static HashManager Instance { get; }
 
-        [field: CompilerGenerated]
-        public IxxHash Hash
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IxxHash Hash { get; set; }
 
         static HashManager()
         {

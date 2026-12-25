@@ -9,7 +9,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 
 namespace SteelsFab.CadCam.CAM.Nesting
@@ -17,25 +16,17 @@ namespace SteelsFab.CadCam.CAM.Nesting
     internal static class NestingHelper
     {
         private static readonly List<List<CAMShapeTool>> list_0 = [];
-        [CompilerGenerated]
         private static RectangleF rectangleF_0;
 
         private static double VerticalScanDistance => 1.0 * CommonConstants.MMScan;
 
         private static double HorizontalScanDistance => 1.0 * CommonConstants.MMScan;
 
-        [field: CompilerGenerated]
-        private static double DistanceBetweenShapes
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private static double DistanceBetweenShapes { get; set; }
 
         private static RectangleF SheetRectangle
         {
-            [CompilerGenerated]
-            get => rectangleF_0; [CompilerGenerated]
+            get => rectangleF_0;
             set => rectangleF_0 = value;
         }
 

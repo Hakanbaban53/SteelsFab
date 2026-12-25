@@ -1,19 +1,12 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAD.DrawingDialogs
 {
     internal partial class UcStepLineInputDialog : PropertyDialogPanel
     {
-        [field: CompilerGenerated]
-        private DistanceInputParam? DistanceInputParam
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private DistanceInputParam? DistanceInputParam { get; set; }
 
         public UcStepLineInputDialog()
         {

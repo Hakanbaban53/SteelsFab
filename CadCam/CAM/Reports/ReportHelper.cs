@@ -14,7 +14,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Resources;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using SteelsFab.CadCam.CAM.Commands;
@@ -64,77 +63,23 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         private class ReportMaterialInfo
         {
-            [field: CompilerGenerated]
-            public required string String_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string String_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public double MaterialDensity
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double MaterialDensity { get; set; }
 
-            [field: CompilerGenerated]
-            public double MaterialThickness
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double MaterialThickness { get; set; }
 
-            [field: CompilerGenerated]
-            public required string MaterialTypeName
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string MaterialTypeName { get; set; }
 
-            [field: CompilerGenerated]
-            public required string MaterialName
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public required string MaterialName { get; set; }
 
-            [field: CompilerGenerated]
-            public double CuttingSpeed
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double CuttingSpeed { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_1 { get; set; }
 
-            [field: CompilerGenerated]
-            public double Double_2
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_2 { get; set; }
         }
 
         private static readonly ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();

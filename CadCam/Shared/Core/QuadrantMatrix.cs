@@ -1,32 +1,13 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
     internal class QuadrantMatrix(int int2, int int3, Dictionary<string, Quadrant> dictionary1)
     {
-        [field: CompilerGenerated]
-        public int TotalRows
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        } = int2;
+        public int TotalRows { get; private set; } = int2;
 
-        [field: CompilerGenerated]
-        public int TotalColumns
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        } = int3;
+        public int TotalColumns { get; private set; } = int3;
 
-        [field: CompilerGenerated]
-        public Dictionary<string, Quadrant> Quadrants
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            private set;
-        } = dictionary1;
+        public Dictionary<string, Quadrant> Quadrants { get; private set; } = dictionary1;
     }
 }

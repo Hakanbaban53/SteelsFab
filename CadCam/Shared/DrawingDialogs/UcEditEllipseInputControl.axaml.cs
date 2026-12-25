@@ -3,20 +3,13 @@ using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcEditEllipseInputControl : UcEllipseInputControlBase
     {
-        [field: CompilerGenerated]
-        private CommandEnums.CommandStatusExtended CommandStatus
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private CommandEnums.CommandStatusExtended CommandStatus { get; set; }
 
         public UcEditEllipseInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {

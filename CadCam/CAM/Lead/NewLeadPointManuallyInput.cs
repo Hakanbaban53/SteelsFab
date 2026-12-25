@@ -2,19 +2,16 @@ using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class NewLeadPointManuallyInput : NewLeadPointInput
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
         public UnitPoint MousePoint
         {
-            [CompilerGenerated]
-            get => unitPoint_0; [CompilerGenerated]
+            get => unitPoint_0;
             set => unitPoint_0 = value;
         }
 

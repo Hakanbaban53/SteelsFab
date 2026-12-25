@@ -7,7 +7,6 @@ using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
@@ -15,63 +14,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     {
         internal class ShapeHit
         {
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [field: CompilerGenerated]
-            public CAMShapeTool CAMShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public CAMShapeTool CAMShapeTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public IDrawObject IDrawObject_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public IDrawObject? IDrawObject_1
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public IDrawObject? IDrawObject_1 { get; set; }
 
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
 
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool Boolean_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public BevelCuttingType BevelCuttingType_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public BevelCuttingType BevelCuttingType_0 { get; set; }
 
             public ShapeHit(IDrawObject idrawObject_2, UnitPoint unitPoint_1, CAMShapeTool camshapeTool_1, double double_1, bool bool_1, BevelCuttingType bevelCuttingType_1 = BevelCuttingType.Side, IDrawObject? idrawObject_3 = null)
             {
@@ -87,55 +48,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         internal class CloseShapeHit
         {
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [field: CompilerGenerated]
-            public CAMShapeTool CAMShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public CAMShapeTool CAMShapeTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public CloseShapeTool CloseShapeTool_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public CloseShapeTool CloseShapeTool_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public int Int32_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public int Int32_0 { get; set; }
 
             public UnitPoint UnitPoint_0
             {
-                [CompilerGenerated]
-                get => unitPoint_0; [CompilerGenerated]
+                get => unitPoint_0;
                 set => unitPoint_0 = value;
             }
 
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public double Double_0 { get; set; }
 
-            [field: CompilerGenerated]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            public bool Boolean_0 { get; set; }
 
             public CloseShapeHit(int int_1, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, CAMShapeTool camshapeTool_1, double double_1, bool bool_1)
             {

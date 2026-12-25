@@ -5,7 +5,6 @@ using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
@@ -13,13 +12,11 @@ namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class ScaleCommand : BaseCommand
     {
-        [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
         public UnitPoint OriginPoint
         {
-            [CompilerGenerated]
-            get => unitPoint_1; [CompilerGenerated]
+            get => unitPoint_1;
             set => unitPoint_1 = value;
         }
 

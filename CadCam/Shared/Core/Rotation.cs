@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -8,17 +7,11 @@ namespace SteelsFab.CadCam.Shared.Core
     [TypeConverter(typeof(RotationTypeConverter))]
     internal class Rotation
     {
-        [field: CompilerGenerated]
         [LocalizedDescription("degree_for_rotation")]
         [LocCategory("Rotation")]
         [LocalizedDisplayName("Degree")]
         [DefaultValue(0)]
         [TypeConverter(typeof(DegreeConverter))]
-        public double Degree
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double Degree { get; set; }
     }
 }

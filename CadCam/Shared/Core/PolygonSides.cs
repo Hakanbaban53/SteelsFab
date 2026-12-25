@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
@@ -7,27 +6,15 @@ namespace SteelsFab.CadCam.Shared.Core
     [TypeConverter(typeof(PolygonSidesTypeConverter))]
     internal class PolygonSides
     {
-        [field: CompilerGenerated]
         [DefaultValue(3)]
         [LocalizedDescription("Specify_sides_for_polygon")]
         [TypeConverter(typeof(SidesConverter))]
         [LocalizedDisplayName("Sides")]
         [LocCategory("Polygon")]
-        public int Sides
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int Sides { get; set; }
 
-        [field: CompilerGenerated]
         [Browsable(false)]
-        public double InclinedAngle
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public double InclinedAngle { get; set; }
 
         public PolygonSides()
         {

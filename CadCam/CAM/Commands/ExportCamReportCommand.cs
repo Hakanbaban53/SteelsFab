@@ -4,7 +4,6 @@ using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.CompilerServices;
 using SteelsFab.CadCam.CAM.Reports;
 using SteelsFab.CadCam.CAM.Sheets;
 using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
@@ -20,45 +19,15 @@ namespace SteelsFab.CadCam.CAM.Commands
         private CamCanvas ExecutingCanvas => executingCanvas
             ?? throw new InvalidOperationException("The report export has not been started.");
 
-        [field: CompilerGenerated]
-        public string ExportDirectory
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string ExportDirectory { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public string ExportFileNameOnly
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        } = string.Empty;
+        public string ExportFileNameOnly { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public bool IsQuickExport
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public bool IsQuickExport { get; set; }
 
-        [field: CompilerGenerated]
-        public CommonEnums.EApplicationMode ApplicationMode
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public CommonEnums.EApplicationMode ApplicationMode { get; set; }
 
-        [field: CompilerGenerated]
-        private bool ExportToExcel
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private bool ExportToExcel { get; set; }
 
         public override void Execute()
         {
