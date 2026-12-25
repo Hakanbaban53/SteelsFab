@@ -28,12 +28,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (leadPoint0.IsGeneratedBasedOnNewStrategy)
                 {
-                    return Smethod2(closeShapeTool_, leadPoint0, idrawObject0, drawObjects.First(), drawObjects.Last(), bool0);
+                    return ConvertLeadByCorner(closeShapeTool_, leadPoint0, idrawObject0, drawObjects.First(), drawObjects.Last(), bool0);
                 }
                 IDrawObject idrawObject_1 = bool0 ? drawObjects.First() : drawObjects.Last();
-                return Smethod7(closeShapeTool_, leadPoint0, idrawObject0, idrawObject_1, bool0);
+                return ConvertLeadOnSingleShape(closeShapeTool_, leadPoint0, idrawObject0, idrawObject_1, bool0);
             }
-            return Smethod8(closeShapeTool_, leadPoint0, idrawObject0, drawObjects.First(), drawObjects.Last(), bool0);
+            return ConvertInnerLead(closeShapeTool_, leadPoint0, idrawObject0, drawObjects.First(), drawObjects.Last(), bool0);
         }
 
         public static bool ConvertBevelLead(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint0, BevelLeadPoint bevelLeadPoint0, IDrawObject idrawObject0, bool bool0)
@@ -66,8 +66,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             IDrawObject idrawObject_1 = bool0 ? drawObjects[0] : drawObjects[^1];
             return closeShapeTool.IsOuterShape
-                ? Smethod24(closeShapeTool_, microJointLeadPoint0, idrawObject0, idrawObject_1, configuration, bool0)
-                : Smethod25(closeShapeTool_, microJointLeadPoint0, idrawObject0, idrawObject_1, bool0);
+                ? ConvertOuterMicroJointLead(closeShapeTool_, microJointLeadPoint0, idrawObject0, idrawObject_1, configuration, bool0)
+                : ConvertInnerMicroJointLead(closeShapeTool_, microJointLeadPoint0, idrawObject0, idrawObject_1, bool0);
         }
 
         public static bool ConvertCutEdgeNotCutEdgeLead(CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint0, CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint0, IDrawObject idrawObject0, bool bool0)
@@ -92,11 +92,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag = MicroJointHelper.HasMicroJoint(closeShapeTool);
             return closeShapeTool.IsOuterShape
                 ? flag
-                    ? Smethod24(closeShapeTool_, cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, configuration, bool0)
-                    : Smethod35(cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0)
+                    ? ConvertOuterMicroJointLead(closeShapeTool_, cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, configuration, bool0)
+                    : ConvertOuterCutEdgeLead(cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0)
                 : flag
-                ? Smethod25(closeShapeTool_, cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0)
-                : Smethod38(cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0);
+                ? ConvertInnerMicroJointLead(closeShapeTool_, cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0)
+                : ConvertInnerCutEdgeLead(cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0);
         }
 
         public static bool ConvertCloseShapeLeadUsingManualSettings(LeadPoint leadPoint0, IDrawObject idrawObject0, LeadSettings leadSettings0, bool bool0, bool bool1, bool bool2)
@@ -113,27 +113,27 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             IDrawObject idrawObject_1 = bool0 ? drawObjects.First() : drawObjects.Last();
-            return Smethod30(closeShapeTool_, leadPoint0, idrawObject0, idrawObject_1, leadSettings0, bool0, bool1, bool2);
+            return ConvertLeadWithSettings(closeShapeTool_, leadPoint0, idrawObject0, idrawObject_1, leadSettings0, bool0, bool1, bool2);
         }
 
-        private static bool Smethod2(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2, bool bool_0)
+        private static bool ConvertLeadByCorner(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2, bool bool_0)
         {
             if (closeShapeTool_0 != null && leadPoint_0 != null && idrawObject_0 != null && idrawObject_1 != null && idrawObject_2 != null)
             {
                 Configuration configuration = Configuration.GetConfiguration();
                 return (idrawObject_1, idrawObject_2) switch
                 {
-                    (CurveTool first, CurveTool second) => Smethod6(closeShapeTool_0, leadPoint_0, idrawObject_0, first, second, configuration, bool_0),
-                    (CurveTool curve, LineTool line) => Smethod5(closeShapeTool_0, leadPoint_0, idrawObject_0, curve, line, configuration, bool_0),
-                    (LineTool line, CurveTool curve) => Smethod4(closeShapeTool_0, leadPoint_0, idrawObject_0, line, curve, configuration, bool_0),
-                    (LineTool first, LineTool second) => Smethod3(leadPoint_0, idrawObject_0, first, second, configuration, bool_0),
+                    (CurveTool first, CurveTool second) => ConvertLeadBetweenCurves(closeShapeTool_0, leadPoint_0, idrawObject_0, first, second, configuration, bool_0),
+                    (CurveTool curve, LineTool line) => ConvertLeadFromCurveToLine(closeShapeTool_0, leadPoint_0, idrawObject_0, curve, line, configuration, bool_0),
+                    (LineTool line, CurveTool curve) => ConvertLeadFromLineToCurve(closeShapeTool_0, leadPoint_0, idrawObject_0, line, curve, configuration, bool_0),
+                    (LineTool first, LineTool second) => ConvertLeadBetweenLines(leadPoint_0, idrawObject_0, first, second, configuration, bool_0),
                     _ => false
                 };
             }
             return false;
         }
 
-        private static bool Smethod3(LeadPoint leadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, LineTool lineTool_1, Configuration configuration_0, bool bool_0)
+        private static bool ConvertLeadBetweenLines(LeadPoint leadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, LineTool lineTool_1, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (idrawObject_0.ObjectType != CommonEnums.EShape.Line)
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num3, double_, bool0: true);
                     leadPoint_0.LeadInLength = num3;
                     leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                    Smethod41(leadPoint_0, configuration_0);
+                    UpdatePiercingHole(leadPoint_0, configuration_0);
                     return true;
                 }
                 leadPoint_0.IsLeadOutAsArcSelected = false;
@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_0.LeadInLength = num7;
                 leadPoint_0.LeadInRadius = num8;
                 leadPoint_0.LeadInAngle = num11;
-                Smethod41(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             leadPoint_0.IsLeadOutAsArcSelected = true;
@@ -203,7 +203,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod4(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
+        private static bool ConvertLeadFromLineToCurve(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num2, double_, bool0: true);
                     leadPoint_0.LeadInLength = num2;
                     leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LiloPointOnShape, leadPoint_0.LeadInPoint);
-                    Smethod41(leadPoint_0, configuration_0);
+                    UpdatePiercingHole(leadPoint_0, configuration_0);
                     return true;
                 }
                 leadPoint_0.IsLeadOutAsArcSelected = true;
@@ -276,7 +276,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_0.LeadInLength = num10;
                 leadPoint_0.LeadInRadius = num11;
                 leadPoint_0.LeadInAngle = num14;
-                Smethod41(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             leadPoint_0.IsLeadOutAsArcSelected = false;
@@ -289,7 +289,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod5(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
+        private static bool ConvertLeadFromCurveToLine(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
         {
             bool flag = true;
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
@@ -330,7 +330,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint_0.LeadInLength = num2;
                     leadPoint_0.LeadInRadius = radius;
                     leadPoint_0.LeadInAngle = num6;
-                    Smethod41(leadPoint_0, configuration_0);
+                    UpdatePiercingHole(leadPoint_0, configuration_0);
                     return true;
                 }
                 leadPoint_0.IsLeadOutAsArcSelected = false;
@@ -350,7 +350,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num8, double_2, bool0: true);
                 leadPoint_0.LeadInLength = num8;
                 leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                Smethod41(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             leadPoint_0.IsLeadOutAsArcSelected = true;
@@ -374,7 +374,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod6(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, CurveTool curveTool_1, Configuration configuration_0, bool bool_0)
+        private static bool ConvertLeadBetweenCurves(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, CurveTool curveTool_1, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
@@ -402,7 +402,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint_0.LeadInLength = num2;
                     leadPoint_0.LeadInRadius = num3;
                     leadPoint_0.LeadInAngle = num6;
-                    Smethod41(leadPoint_0, configuration_0);
+                    UpdatePiercingHole(leadPoint_0, configuration_0);
                     return true;
                 }
                 leadPoint_0.IsLeadOutAsArcSelected = true;
@@ -438,7 +438,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num13, double_, bool0: true);
                 leadPoint_0.LeadInLength = num13;
                 leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                Smethod41(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             leadPoint_0.IsLeadOutAsArcSelected = false;
@@ -451,7 +451,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod7(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, bool bool_0)
+        private static bool ConvertLeadOnSingleShape(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, bool bool_0)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double num = LeadFormulas.Smethod1(configuration, bool_0: true);
@@ -498,7 +498,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint_0.LeadInLength = num2;
                             leadPoint_0.LeadInRadius = num3;
                         }
-                        Smethod41(leadPoint_0, configuration);
+                        UpdatePiercingHole(leadPoint_0, configuration);
                         return true;
                     }
                     leadPoint_0.LeadInPoint = leadPoint_0.LiloPointOnShape;
@@ -558,7 +558,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num17, double_5, bool0: true);
                 leadPoint_0.LeadInLength = num17;
                 leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                Smethod41(leadPoint_0, configuration);
+                UpdatePiercingHole(leadPoint_0, configuration);
                 return true;
             }
             leadPoint_0.IsLeadOutAsArcSelected = false;
@@ -571,19 +571,19 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod8(CloseShapeTool? closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2, bool bool_0)
+        private static bool ConvertInnerLead(CloseShapeTool? closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2, bool bool_0)
         {
             if (closeShapeTool_0 != null && leadPoint_0 != null && idrawObject_0 != null && idrawObject_1 != null && idrawObject_2 != null)
             {
                 Configuration configuration = Configuration.GetConfiguration();
                 return bool_0
-                    ? Smethod9(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration)
-                    : Smethod10(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_2, configuration);
+                    ? ConvertInnerLeadIn(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration)
+                    : ConvertInnerLeadOut(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_2, configuration);
             }
             return false;
         }
 
-        private static bool Smethod9(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
+        private static bool ConvertInnerLeadIn(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
@@ -603,7 +603,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             CurveTool curveTool = curve;
                             double num10 = MeasureLeadChord(idrawObject_0);
                             double double_3 = 3.0 * num;
-                            double_3 = Smethod43(double_3, curveTool);
+                            double_3 = LimitArcRadiusForSmallHole(double_3, curveTool);
                             double num11 = 6.28 * double_3;
                             if (num10 > num11)
                             {
@@ -632,7 +632,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     flag2 = false;
                                     continue;
                                 }
-                                Smethod41(leadPoint_0, configuration_0);
+                                UpdatePiercingHole(leadPoint_0, configuration_0);
                                 return true;
                             }
                             leadPoint_0.LeadInPoint = leadPoint_0.LiloPointOnShape;
@@ -646,7 +646,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num14, double_5, bool0: true);
                         leadPoint_0.LeadInLength = num14;
                         leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                        Smethod41(leadPoint_0, configuration_0);
+                        UpdatePiercingHole(leadPoint_0, configuration_0);
                         return true;
                     }
                 case LineTool lineTool:
@@ -678,7 +678,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 leadPoint_0.LeadInPoint = leadPoint_0.LiloPointOnShape;
                                 leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiloPointOnShape;
                             }
-                            Smethod41(leadPoint_0, configuration_0);
+                            UpdatePiercingHole(leadPoint_0, configuration_0);
                             return true;
                         }
                         leadPoint_0.IsLeadInAsArcSelected = false;
@@ -688,13 +688,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiloPointOnShape, num8, double_2, bool0: true);
                         leadPoint_0.LeadInLength = num8;
                         leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                        Smethod41(leadPoint_0, configuration_0);
+                        UpdatePiercingHole(leadPoint_0, configuration_0);
                         return true;
                     }
             }
         }
 
-        private static bool Smethod10(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
+        private static bool ConvertInnerLeadOut(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
@@ -723,7 +723,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         CurveTool curveTool = curve;
                         double num12 = MeasureLeadChord(idrawObject_0);
                         double double_4 = 3.0 * num;
-                        double_4 = Smethod43(double_4, curveTool);
+                        double_4 = LimitArcRadiusForSmallHole(double_4, curveTool);
                         double num13 = 6.28 * double_4;
                         if (num12 > num13)
                         {
@@ -801,7 +801,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool Smethod24(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0, bool bool_0)
+        private static bool ConvertOuterMicroJointLead(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
@@ -829,7 +829,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, num3, double_, bool0: true);
                     leadPoint_0.LeadInLength = num3;
                     leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                    Smethod41(leadPoint_0, configuration_0);
+                    UpdatePiercingHole(leadPoint_0, configuration_0);
                     return true;
                 }
                 leadPoint_0.IsLeadOutAsArcSelected = false;
@@ -886,7 +886,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint_0.LeadInLength = num6;
                         leadPoint_0.LeadInRadius = num7;
                     }
-                    Smethod41(leadPoint_0, configuration_0);
+                    UpdatePiercingHole(leadPoint_0, configuration_0);
                     return true;
                 }
                 leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
@@ -940,7 +940,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod25(CloseShapeTool? closeShapeTool_0, LeadPoint? leadPoint_0, IDrawObject? idrawObject_0, IDrawObject? idrawObject_1, bool bool_0)
+        private static bool ConvertInnerMicroJointLead(CloseShapeTool? closeShapeTool_0, LeadPoint? leadPoint_0, IDrawObject? idrawObject_0, IDrawObject? idrawObject_1, bool bool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -960,11 +960,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             Configuration configuration = Configuration.GetConfiguration();
             return bool_0
-                ? Smethod27(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration)
-                : Smethod29(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration);
+                ? ConvertInnerMicroJointLeadIn(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration)
+                : ConvertInnerMicroJointLeadOut(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration);
         }
 
-        private static bool Smethod27(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
+        private static bool ConvertInnerMicroJointLeadIn(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
         {
             bool flag = true;
             if (idrawObject_0.ObjectType == CommonEnums.EShape.Line)
@@ -987,14 +987,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, num7, double_3, bool0: true);
                             leadPoint_0.LeadInLength = num7;
                             leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
-                            Smethod41(leadPoint_0, configuration_0);
+                            UpdatePiercingHole(leadPoint_0, configuration_0);
                             return true;
                         }
                         leadPoint_0.IsLeadInAsArcSelected = true;
                         CurveTool curveTool = curve;
                         double num8 = MeasureLeadChord(idrawObject_0);
                         double double_4 = num8 * 5.0 / 6.28;
-                        double_4 = Smethod43(double_4, curveTool);
+                        double_4 = LimitArcRadiusForSmallHole(double_4, curveTool);
                         double num9 = LineHelper.LineAngle(curveTool.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
                         if (!closeShapeTool_0.IsPointInside(curveTool.CurveParam.CenterPoint))
                         {
@@ -1018,7 +1018,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 flag2 = false;
                                 continue;
                             }
-                            Smethod41(leadPoint_0, configuration_0);
+                            UpdatePiercingHole(leadPoint_0, configuration_0);
                             return true;
                         }
                         leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
@@ -1036,7 +1036,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, num, double_, bool0: true);
                             leadPoint_0.LeadInLength = num;
                             leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiloPointOnShape);
-                            Smethod41(leadPoint_0, configuration_0);
+                            UpdatePiercingHole(leadPoint_0, configuration_0);
                             return true;
                         }
                         leadPoint_0.IsLeadInAsArcSelected = true;
@@ -1059,13 +1059,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
                             leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
                         }
-                        Smethod41(leadPoint_0, configuration_0);
+                        UpdatePiercingHole(leadPoint_0, configuration_0);
                         return true;
                     }
             }
         }
 
-        private static bool Smethod29(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
+        private static bool ConvertInnerMicroJointLeadOut(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, Configuration configuration_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
@@ -1095,7 +1095,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         CurveTool curveTool = curve;
                         double num10 = MeasureLeadChord(idrawObject_0);
                         double double_4 = 3.0 * num;
-                        double_4 = Smethod43(double_4, curveTool);
+                        double_4 = LimitArcRadiusForSmallHole(double_4, curveTool);
                         double num11 = 6.28 * double_4;
                         if (num10 > num11)
                         {
@@ -1173,7 +1173,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool Smethod30(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadSettings leadSettings_0, bool bool_0, bool bool_1, bool bool_2)
+        private static bool ConvertLeadWithSettings(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadSettings leadSettings_0, bool bool_0, bool bool_1, bool bool_2)
         {
             Configuration configuration = Configuration.GetConfiguration();
             if (bool_0)
@@ -1196,7 +1196,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             double_ = length;
                         }
                     }
-                    return Smethod31(closeShapeTool_0, leadPoint_0, idrawObject_1, double_, num, bool_1, configuration);
+                    return PlaceArcLeadIn(closeShapeTool_0, leadPoint_0, idrawObject_1, double_, num, bool_1, configuration);
                 }
                 if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc)
                 {
@@ -1212,7 +1212,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         double_2 = ArcHelper.GetArcLenght(arcTool.ArcParam);
                     }
-                    return Smethod32(closeShapeTool_0, leadPoint_0, idrawObject_1, double_2, double_3, bool_1, configuration);
+                    return PlaceLineLeadIn(closeShapeTool_0, leadPoint_0, idrawObject_1, double_2, double_3, bool_1, configuration);
                 }
             }
             else
@@ -1235,7 +1235,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             double_4 = length2;
                         }
                     }
-                    return Smethod33(closeShapeTool_0, leadPoint_0, idrawObject_1, double_4, num3, bool_1);
+                    return PlaceArcLeadOut(closeShapeTool_0, leadPoint_0, idrawObject_1, double_4, num3, bool_1);
                 }
                 if (idrawObject_0.ObjectType == CommonEnums.EShape.Arc)
                 {
@@ -1251,13 +1251,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         double_5 = ArcHelper.GetArcLenght(arcTool2.ArcParam);
                     }
-                    return Smethod34(closeShapeTool_0, leadPoint_0, idrawObject_1, double_5, double_6, bool_1);
+                    return PlaceLineLeadOut(closeShapeTool_0, leadPoint_0, idrawObject_1, double_5, double_6, bool_1);
                 }
             }
             return false;
         }
 
-        private static bool Smethod31(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0, Configuration configuration_0)
+        private static bool PlaceArcLeadIn(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0, Configuration configuration_0)
         {
             if (double_0 != 0.0 && double_1 != 0.0)
             {
@@ -1295,13 +1295,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint_0.LeadInRadius = double_1;
                     leadPoint_0.LeadInLength = double_0;
                 }
-                Smethod41(leadPoint_0, configuration_0);
+                UpdatePiercingHole(leadPoint_0, configuration_0);
                 return true;
             }
             return false;
         }
 
-        private static bool Smethod32(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0, Configuration configuration_0)
+        private static bool PlaceLineLeadIn(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0, Configuration configuration_0)
         {
             if (double_0 == 0.0)
             {
@@ -1335,11 +1335,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_0.LeadInLength = double_0;
                 leadPoint_0.LeadInAngle = double_1;
             }
-            Smethod41(leadPoint_0, configuration_0);
+            UpdatePiercingHole(leadPoint_0, configuration_0);
             return true;
         }
 
-        private static bool Smethod33(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0)
+        private static bool PlaceArcLeadOut(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0)
         {
             if (double_0 != 0.0 && double_1 != 0.0)
             {
@@ -1382,7 +1382,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool Smethod34(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0)
+        private static bool PlaceLineLeadOut(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, double double_0, double double_1, bool bool_0)
         {
             if (double_0 == 0.0)
             {
@@ -1419,7 +1419,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod35(CutEdgeNotCutEdgeLeadPoint? cutEdgeNotCutEdgeLeadPoint_0, IDrawObject? idrawObject_0, IDrawObject? idrawObject_1, bool bool_0)
+        private static bool ConvertOuterCutEdgeLead(CutEdgeNotCutEdgeLeadPoint? cutEdgeNotCutEdgeLeadPoint_0, IDrawObject? idrawObject_0, IDrawObject? idrawObject_1, bool bool_0)
         {
             if (cutEdgeNotCutEdgeLeadPoint_0 == null || idrawObject_0 == null)
             {
@@ -1429,13 +1429,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             return idrawObject_1 switch
             {
-                CurveTool curve => Smethod37(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, curve, configuration, bool_0),
-                LineTool line => Smethod36(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, line, configuration, bool_0),
+                CurveTool curve => ConvertOuterCutEdgeLeadOnCurve(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, curve, configuration, bool_0),
+                LineTool line => ConvertOuterCutEdgeLeadOnLine(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, line, configuration, bool_0),
                 _ => false
             };
         }
 
-        private static bool Smethod36(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
+        private static bool ConvertOuterCutEdgeLeadOnLine(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             if (idrawObject_0.ObjectType != CommonEnums.EShape.Line)
@@ -1449,7 +1449,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape, num3, double_, bool0: true);
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num3;
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = LineHelper.LineAngle(cutEdgeNotCutEdgeLeadPoint_0.LeadInPoint, cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape);
-                    Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                    UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                     return true;
                 }
                 cutEdgeNotCutEdgeLeadPoint_0.IsLeadOutAsArcSelected = false;
@@ -1481,7 +1481,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num7;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInRadius = num8;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = num11;
-                Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                 return true;
             }
             cutEdgeNotCutEdgeLeadPoint_0.IsLeadOutAsArcSelected = true;
@@ -1505,7 +1505,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod37(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
+        private static bool ConvertOuterCutEdgeLeadOnCurve(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: true);
             bool flag = true;
@@ -1543,7 +1543,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num2;
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInRadius = num3;
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = num6;
-                    Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                    UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                     return true;
                 }
                 cutEdgeNotCutEdgeLeadPoint_0.IsLeadOutAsArcSelected = true;
@@ -1588,7 +1588,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape, num13, double_, bool0: true);
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num13;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = LineHelper.LineAngle(cutEdgeNotCutEdgeLeadPoint_0.LeadInPoint, cutEdgeNotCutEdgeLeadPoint_0.LiloPointOnShape);
-                Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                 return true;
             }
             cutEdgeNotCutEdgeLeadPoint_0.IsLeadOutAsArcSelected = false;
@@ -1601,7 +1601,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool Smethod38(CutEdgeNotCutEdgeLeadPoint? cutEdgeNotCutEdgeLeadPoint_0, IDrawObject? idrawObject_0, IDrawObject? idrawObject_1, bool bool_0)
+        private static bool ConvertInnerCutEdgeLead(CutEdgeNotCutEdgeLeadPoint? cutEdgeNotCutEdgeLeadPoint_0, IDrawObject? idrawObject_0, IDrawObject? idrawObject_1, bool bool_0)
         {
             if (cutEdgeNotCutEdgeLeadPoint_0 == null || idrawObject_0 == null)
             {
@@ -1611,13 +1611,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             return idrawObject_1 switch
             {
-                CurveTool curve => Smethod40(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, curve, configuration, bool_0),
-                LineTool line => Smethod39(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, line, configuration, bool_0),
+                CurveTool curve => ConvertInnerCutEdgeLeadOnCurve(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, curve, configuration, bool_0),
+                LineTool line => ConvertInnerCutEdgeLeadOnLine(cutEdgeNotCutEdgeLeadPoint_0, idrawObject_0, line, configuration, bool_0),
                 _ => false
             };
         }
 
-        private static bool Smethod39(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
+        private static bool ConvertInnerCutEdgeLeadOnLine(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, LineTool lineTool_0, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
@@ -1643,7 +1643,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num3;
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInRadius = num2;
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = num6;
-                    Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                    UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                     return true;
                 }
                 return false;
@@ -1663,13 +1663,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num8;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInRadius = num9;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = num11;
-                Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                 return true;
             }
             return false;
         }
 
-        private static bool Smethod40(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
+        private static bool ConvertInnerCutEdgeLeadOnCurve(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, IDrawObject idrawObject_0, CurveTool curveTool_0, Configuration configuration_0, bool bool_0)
         {
             double num = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             bool flag = true;
@@ -1708,7 +1708,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num3;
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInRadius = num2;
                     cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = num6;
-                    Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                    UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                     return true;
                 }
                 return false;
@@ -1723,13 +1723,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape, num7, double_, bool0: true);
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num7;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInAngle = LineHelper.LineAngle(cutEdgeNotCutEdgeLeadPoint_0.LeadInPoint, cutEdgeNotCutEdgeLeadPoint_0.LiloPointOnShape);
-                Smethod41(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
+                UpdatePiercingHole(cutEdgeNotCutEdgeLeadPoint_0, configuration_0);
                 return true;
             }
             return false;
         }
 
-        private static void Smethod41(LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void UpdatePiercingHole(LeadPoint leadPoint_0, Configuration configuration_0)
         {
             if (LeadHelper.HasLeadInPoint(leadPoint_0))
             {
@@ -1748,7 +1748,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             };
         }
 
-        private static double Smethod43(double double_0, IDrawObject? idrawObject_0)
+        private static double LimitArcRadiusForSmallHole(double double_0, IDrawObject? idrawObject_0)
         {
             if (idrawObject_0 == null)
             {

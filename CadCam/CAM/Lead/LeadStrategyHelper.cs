@@ -8933,7 +8933,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (configuration_0.UseManualLeadInLeadOutSettings)
             {
-                return ManualLeadStrategyHelper.Smethod5(list_0, int_0, closeShapeTool_0, closeShapeTool_1, ref leadPoint_1);
+                return ManualLeadStrategyHelper.TryPlaceLeadsAtShapeStart(list_0, int_0, closeShapeTool_0, closeShapeTool_1, ref leadPoint_1);
             }
             IDrawObject drawObject = list_0[int_0];
             _ = LeadHelper.MaterialThickness;
