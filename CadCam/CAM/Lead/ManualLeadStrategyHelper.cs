@@ -861,7 +861,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             leadPoint1.DrawObjects.Clear();
                             leadPoint1.DrawObjects.AddRange(list);
-                            flag = LeadStrategyHelper.Smethod69(leadPoint1);
+                            flag = LeadStrategyHelper.TryApplyLeadBevels(leadPoint1);
                         }
                         if (!flag)
                         {

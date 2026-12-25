@@ -136,7 +136,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertBevelLead(bevelCloseShapeLeadPoint, bevelLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
-                flag = LeadStrategyHelper.Smethod69(bevelLeadPoint);
+                flag = LeadStrategyHelper.TryApplyLeadBevels(bevelLeadPoint);
                 if (!LeadHelper.AreLeadPointsInsideSheet(bevelLeadPoint, checkLeadPointValidation_))
                 {
                     flag = false;
@@ -172,7 +172,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertLastCutLead(lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
-                flag = LeadStrategyHelper.Smethod69(lastCutEdgeLeadPoint);
+                flag = LeadStrategyHelper.TryApplyLeadBevels(lastCutEdgeLeadPoint);
                 if (!LeadHelper.AreLeadPointsInsideSheet(lastCutEdgeLeadPoint, checkLeadPointValidation_))
                 {
                     flag = false;
@@ -206,7 +206,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertMicroJointLead(microJointCloseShapeLeadPoint, microJointLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
-                flag = LeadStrategyHelper.Smethod69(microJointLeadPoint);
+                flag = LeadStrategyHelper.TryApplyLeadBevels(microJointLeadPoint);
                 if (!LeadHelper.AreLeadPointsInsideSheet(microJointLeadPoint, checkLeadPointValidation_))
                 {
                     flag = false;
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertCutEdgeNotCutEdgeLead(cutEdgeCloseShapeLeadPoint, cutEdgeLeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
-                flag = LeadStrategyHelper.Smethod69(cutEdgeLeadPoint);
+                flag = LeadStrategyHelper.TryApplyLeadBevels(cutEdgeLeadPoint);
                 if (!LeadHelper.AreLeadPointsInsideSheet(cutEdgeLeadPoint, checkLeadPointValidation_))
                 {
                     flag = false;
@@ -253,7 +253,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return;
                 }
                 _ = LeadConversionHelper.ConvertLead(selectedLeadPoint_0.LeadPoint, geometry, !selectedLeadPoint_0.IsLeadOutSelected);
-                flag = LeadStrategyHelper.Smethod69(selectedLeadPoint_0.LeadPoint);
+                flag = LeadStrategyHelper.TryApplyLeadBevels(selectedLeadPoint_0.LeadPoint);
                 if (!LeadHelper.AreLeadPointsInsideSheet(selectedLeadPoint_0.LeadPoint, checkLeadPointValidation_))
                 {
                     flag = false;

@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (newLeadPointInput0.Configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod70(this);
+                LeadStrategyHelper.ResetLeadOut(this);
             }
         }
 
@@ -152,7 +152,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (updateLeadPointInput0.Configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod70(this);
+                LeadStrategyHelper.ResetLeadOut(this);
             }
         }
 
@@ -204,7 +204,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (updateLeadPointInput0.Configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod70(this);
+                LeadStrategyHelper.ResetLeadOut(this);
             }
         }
 
@@ -244,7 +244,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (updateLeadPointInput0.Configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod70(this);
+                LeadStrategyHelper.ResetLeadOut(this);
             }
             updateLeadPointInput0.IsValid = true;
             updateLeadPointInput0.IsAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
@@ -348,7 +348,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 bool_1 = false;
             }
-            if (!LeadStrategyHelper.Smethod69(leadPoint_0))
+            if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint_0))
             {
                 return false;
             }
@@ -680,8 +680,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadOutLength = CommonConstants.MMScan;
                 if (configuration_0.IsLaserMachine)
                 {
-                    LeadStrategyHelper.Smethod71(ref leadOutLength);
-                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                    LeadStrategyHelper.ResetValues(ref leadOutLength);
+                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                 }
                 if (leadOutLength == 0.0)
                 {
@@ -701,8 +701,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadOutLength = num + MExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
-                    LeadStrategyHelper.Smethod71(ref leadOutLength);
-                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                    LeadStrategyHelper.ResetValues(ref leadOutLength);
+                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                 }
                 leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadOutLength, double_2, bool0: true);
                 leadPoint_0.LeadOutLength = leadOutLength;
@@ -728,8 +728,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (configuration_0.IsLaserMachine)
                 {
-                    LeadStrategyHelper.Smethod71(ref double_);
-                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                    LeadStrategyHelper.ResetValues(ref double_);
+                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                 }
                 if (double_ == 0.0)
                 {
@@ -756,8 +756,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (configuration_0.IsLaserMachine)
                 {
-                    LeadStrategyHelper.Smethod71(ref double_);
-                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                    LeadStrategyHelper.ResetValues(ref double_);
+                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                 }
                 leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_, double_3, bool0: true);
                 leadPoint_0.LeadOutLength = double_;
@@ -777,8 +777,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadOutLength = CommonConstants.MMScan;
                 if (configuration_0.IsLaserMachine)
                 {
-                    LeadStrategyHelper.Smethod71(ref leadOutLength);
-                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                    LeadStrategyHelper.ResetValues(ref leadOutLength);
+                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                 }
                 if (leadOutLength == 0.0)
                 {
@@ -814,8 +814,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadOutLength = num2 + MExtraOffsetDistance;
             if (configuration_0.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod71(ref leadOutLength);
-                LeadStrategyHelper.Smethod70(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref leadOutLength);
+                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
             }
             if (leadOutLength == 0.0)
             {
@@ -868,8 +868,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (configuration_0.IsLaserMachine)
                 {
-                    LeadStrategyHelper.Smethod71(ref double_);
-                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                    LeadStrategyHelper.ResetValues(ref double_);
+                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                 }
                 if (double_ == 0.0)
                 {
@@ -912,8 +912,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (configuration_0.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod71(ref double_);
-                LeadStrategyHelper.Smethod70(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref double_);
+                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
             }
             if (double_ == 0.0)
             {

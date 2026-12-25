@@ -520,8 +520,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint_0.LeadOutLength = double_5;
                         if (configuration.IsLaserMachine)
                         {
-                            LeadStrategyHelper.Smethod72(ref double_5, ref double_3);
-                            LeadStrategyHelper.Smethod70(leadPoint_0);
+                            LeadStrategyHelper.ResetValues(ref double_5, ref double_3);
+                            LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                         }
                         if (drawObject5.ObjectType == CommonEnums.EShape.Circle)
                         {
@@ -738,7 +738,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     }
                                     if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
-                                        LeadStrategyHelper.Smethod70(leadPoint_0);
+                                        LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                                     }
                                     flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                     if (!flag17 && func != null)
@@ -859,7 +859,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     }
                                     if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
-                                        LeadStrategyHelper.Smethod70(leadPoint_0);
+                                        LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                                     }
                                     flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                     if (!flag17 && func != null)
@@ -1101,7 +1101,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 }
                                 if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                                 }
                                 flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 if (!flag17 && func != null)
@@ -1292,7 +1292,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 }
                                 if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                                 }
                                 flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 if (!flag17 && func != null)
@@ -1363,7 +1363,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, double_5, double_7, bool0: true);
                                 if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                                 }
                                 flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 if (!flag17)
@@ -1496,7 +1496,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     }
                                     if (!configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
-                                        LeadStrategyHelper.Smethod70(leadPoint_0);
+                                        LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                                     }
                                     flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                     if (!flag17 && func != null)
@@ -1594,7 +1594,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     {
                                         leadPoint_0.DrawObjects.Clear();
                                         leadPoint_0.DrawObjects.AddRange(list3);
-                                        flag17 = LeadStrategyHelper.Smethod69(leadPoint_0);
+                                        flag17 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_0);
                                     }
                                     if (!flag17)
                                     {
@@ -1614,7 +1614,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 if (flag17 && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.Smethod70(leadPoint_0);
+                                    LeadStrategyHelper.ResetLeadOut(leadPoint_0);
                                 }
                                 return flag17;
                             }

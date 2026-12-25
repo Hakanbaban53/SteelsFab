@@ -97,7 +97,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (useManualLeadInLeadOutSettings && !flag)
             {
                 LeadPoint leadPoint_ = this;
-                if (LeadStrategyHelper.Smethod38(this, MOldLeadPoint))
+                if (LeadStrategyHelper.TryCopyModifiedState(this, MOldLeadPoint))
                 {
                     if (!flag3)
                     {

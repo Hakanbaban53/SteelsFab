@@ -689,7 +689,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (flag3)
                     {
-                        flag3 = LeadStrategyHelper.Smethod69(leadPoint_6);
+                        flag3 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_6);
                         CAxisHelper.UpdateCAxisAngles(leadPoint_6);
                     }
                     if (flag3)
@@ -758,7 +758,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (flag5)
                     {
-                        flag5 = LeadStrategyHelper.Smethod69(leadPoint_7);
+                        flag5 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_7);
                         CAxisHelper.UpdateCAxisAngles(leadPoint_7);
                     }
                     if (flag5)
@@ -827,7 +827,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (flag7)
                     {
-                        flag7 = LeadStrategyHelper.Smethod69(leadPoint_8);
+                        flag7 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_8);
                         CAxisHelper.UpdateCAxisAngles(leadPoint_8);
                     }
                     if (flag7)
@@ -896,7 +896,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     flag9 = true;
                     if (flag9 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_9, checkLeadPointValidation_))
                     {
-                        flag9 = LeadStrategyHelper.Smethod69(leadPoint_9);
+                        flag9 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_9);
                         CAxisHelper.UpdateCAxisAngles(leadPoint_9);
                     }
                     if (flag9)
@@ -1008,7 +1008,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (flag12)
             {
-                flag12 = LeadStrategyHelper.Smethod69(leadPoint_5);
+                flag12 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_5);
                 CAxisHelper.UpdateCAxisAngles(leadPoint_5);
             }
             if (flag12)
@@ -1065,7 +1065,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (flag3)
                     {
-                        flag3 = LeadStrategyHelper.Smethod69(leadPoint_);
+                        flag3 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_);
                         CAxisHelper.UpdateCAxisAngles(leadPoint_);
                         if (selectedLeadPoint_1.RequireChildLeadPoint().IsModified)
                         {
@@ -1106,7 +1106,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 LeadPoint childLeadPoint = selectedLeadPoint_1.RequireChildLeadPoint();
                 bool flag5;
-                if (flag5 = LeadStrategyHelper.Smethod69(childLeadPoint))
+                if (flag5 = LeadStrategyHelper.TryApplyLeadBevels(childLeadPoint))
                 {
                     flag5 = LeadHelper.AreLeadPointsInsideSheet(childLeadPoint, checkLeadPointValidation_);
                 }
@@ -1150,7 +1150,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (flag7)
                 {
-                    flag7 = LeadStrategyHelper.Smethod69(leadPoint_2);
+                    flag7 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_2);
                     CAxisHelper.UpdateCAxisAngles(leadPoint_2);
                     if (selectedLeadPoint_1.RequireChildLeadPoint().IsModified)
                     {
@@ -1207,7 +1207,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (flag9)
                 {
-                    flag9 = LeadStrategyHelper.Smethod69(leadPoint_3);
+                    flag9 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_3);
                     CAxisHelper.UpdateCAxisAngles(leadPoint_3);
                     if (selectedLeadPoint_1.RequireChildLeadPoint().IsModified)
                     {
@@ -1265,7 +1265,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 flag11 = true;
                 if (flag11 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_4, checkLeadPointValidation_))
                 {
-                    flag11 = LeadStrategyHelper.Smethod69(leadPoint_4);
+                    flag11 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_4);
                     CAxisHelper.UpdateCAxisAngles(leadPoint_4);
                     if (selectedLeadPoint_1.RequireChildLeadPoint().IsModified)
                     {
@@ -1370,7 +1370,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (flag14)
                 {
-                    flag14 = LeadStrategyHelper.Smethod69(leadPoint_5);
+                    flag14 = LeadStrategyHelper.TryApplyLeadBevels(leadPoint_5);
                     CAxisHelper.UpdateCAxisAngles(leadPoint_5);
                     if (selectedLeadPoint_1.LeadPoint.IsModified)
                     {

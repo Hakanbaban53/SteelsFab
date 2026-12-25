@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (newLeadPointInput0.Configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod70(this);
+                LeadStrategyHelper.ResetLeadOut(this);
             }
         }
 
@@ -122,7 +122,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (newLeadPointInput0.Configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod70(this);
+                LeadStrategyHelper.ResetLeadOut(this);
             }
             CuttingDrawingObjects = null;
         }
@@ -272,7 +272,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 bool_1 = false;
             }
-            if (!LeadStrategyHelper.Smethod69(leadPoint_0))
+            if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint_0))
             {
                 return false;
             }
@@ -363,8 +363,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
             if (configuration_0.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod73(ref double_, ref double_2, ref double_3);
-                LeadStrategyHelper.Smethod70(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref double_, ref double_2, ref double_3);
+                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
             }
             bool isModified = leadPoint_0.IsModified;
             double double_4 = 0.0;
@@ -600,8 +600,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_3 = leadPoint_0.LeadOutLength;
             if (configuration_0.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod73(ref double_, ref double_2, ref double_3);
-                LeadStrategyHelper.Smethod70(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref double_, ref double_2, ref double_3);
+                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
             }
             bool isModified = leadPoint_0.IsModified;
             double double_4 = 0.0;
@@ -1065,8 +1065,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (configuration_0.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod73(ref double_3, ref double_, ref double_2);
-                LeadStrategyHelper.Smethod70(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref double_3, ref double_, ref double_2);
+                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
             }
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool = null;
@@ -1117,8 +1117,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (configuration_0.IsLaserMachine)
             {
-                LeadStrategyHelper.Smethod73(ref double_3, ref double_, ref double_2);
-                LeadStrategyHelper.Smethod70(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref double_3, ref double_, ref double_2);
+                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
             }
             leadPoint_0.IsLeadOutAsArcSelected = false;
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);

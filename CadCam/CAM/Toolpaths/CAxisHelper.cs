@@ -912,7 +912,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 leadPoint0.DrawObjects.Clear();
                 leadPoint0.DrawObjects.AddRange(collection);
-                if (result = LeadStrategyHelper.Smethod69(leadPoint0))
+                if (result = LeadStrategyHelper.TryApplyLeadBevels(leadPoint0))
                 {
                     SetCAxisStatus(bool2: true);
                 }
@@ -937,7 +937,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     leadPoint0.CuttingDrawingObjects.Clear();
                     leadPoint0.CuttingDrawingObjects.AddRange(collection);
                 }
-                if (result = LeadStrategyHelper.Smethod69(leadPoint0))
+                if (result = LeadStrategyHelper.TryApplyLeadBevels(leadPoint0))
                 {
                     SetCAxisStatus(bool2: true);
                 }

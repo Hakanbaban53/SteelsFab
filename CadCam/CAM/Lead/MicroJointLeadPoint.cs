@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag)
             {
-                if (!LeadStrategyHelper.Smethod69(leadPoint_0))
+                if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint_0))
                 {
                     return false;
                 }
@@ -235,7 +235,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag)
             {
-                if (!LeadStrategyHelper.Smethod69(leadPoint_0))
+                if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint_0))
                 {
                     return false;
                 }
@@ -308,7 +308,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag)
             {
-                if (!LeadStrategyHelper.Smethod69(leadPoint_0))
+                if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint_0))
                 {
                     return false;
                 }
@@ -376,7 +376,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (flag)
             {
-                if (!LeadStrategyHelper.Smethod69(leadPoint0))
+                if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint0))
                 {
                     return false;
                 }
