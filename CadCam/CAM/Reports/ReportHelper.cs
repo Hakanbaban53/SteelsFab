@@ -496,17 +496,17 @@ namespace SteelsFab.CadCam.CAM.Reports
             cuttingLength += extraPerimeter.LoopsPerimeter;
             ExtraTime extraTime = ToCuttingTime(cuttingSpeed, extraPerimeter);
             TimeSpan markingTime = TimeSpan.FromMinutes(extraPerimeter.MarkingPerimeter / rapidSpeed);
-            int num7 = 0;
+            int pierceCount = 0;
             TimeSpan ts = ToolPathCuttingTime(camCanvas.ToolPath, cuttingSpeed, out int int_);
-            num7 = 0 + int_;
+            pierceCount = 0 + int_;
             double num8 = num;
-            TimeSpan piercingTime = TimeSpan.FromSeconds(num8 * num7);
+            TimeSpan piercingTime = TimeSpan.FromSeconds(num8 * pierceCount);
             TimeSpan leadInLeadOutTime = TimeSpan.Zero;
             if (int_ > 0)
             {
                 leadInLeadOutTime = leadInLeadOutTime.Add(ts);
             }
-            TimeSpan rapidTraversingTime = RapidTravelTime(configuration.MeasurementUnit, num7, camCanvas);
+            TimeSpan rapidTraversingTime = RapidTravelTime(configuration.MeasurementUnit, pierceCount, camCanvas);
             timeSpan = timeSpan.Add(RemnantCuttingTime(cuttingSpeed, camCanvas));
             bool flag = false;
             double num9 = sheetWeight;
