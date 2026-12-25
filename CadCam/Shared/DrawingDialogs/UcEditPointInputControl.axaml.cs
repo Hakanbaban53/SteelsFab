@@ -1,6 +1,5 @@
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SteelsFab.CadCam.Shared.Commands;
 
@@ -53,32 +52,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject, Avalonia.Input.Key key)
         {
-            if (key != Avalonia.Input.Key.Enter || (commandStatus != CommandEnums.CommandStatusExtended.None && commandStatus != CommandEnums.CommandStatusExtended.Step1))
-            {
-                return;
-            }
-            Control? focusedElement = GetFocusedElement();
-            if (focusedElement == null)
-            {
-                return;
-            }
-            if (focusedElement.Equals(txtCenterPointX))
-            {
-                MoveFocus(txtCenterPointX, txtCenterPointY, CanMoveFocusFromCenterPointX(txtCenterPointX));
-                if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
-                {
-                    MoveFocus(txtCenterPointY, null);
-                    CenterPoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
-                }
-            }
-            else if (focusedElement.Equals(txtCenterPointY))
-            {
-                MoveFocus(txtCenterPointY, null);
-                if (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
-                {
-                    CenterPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
-                }
-            }
+            AdvancePointFocus(commandStatus, key, txtCenterPointX, txtCenterPointY);
         }
 
         public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject? drawingObject)

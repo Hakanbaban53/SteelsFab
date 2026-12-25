@@ -56,5 +56,35 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
                 CenterPoint.UpdatePointY();
             }
         }
+
+        protected void AdvancePointFocus(CommandEnums.CommandStatusExtended commandStatus, Avalonia.Input.Key key, TextBox txtCenterPointX, TextBox txtCenterPointY)
+        {
+            if (key != Avalonia.Input.Key.Enter || (commandStatus != CommandEnums.CommandStatusExtended.None && commandStatus != CommandEnums.CommandStatusExtended.Step1))
+            {
+                return;
+            }
+            Control? focusedElement = GetFocusedElement();
+            if (focusedElement == null)
+            {
+                return;
+            }
+            if (focusedElement.Equals(txtCenterPointX))
+            {
+                MoveFocus(txtCenterPointX, txtCenterPointY, CanMoveFocusFromCenterPointX(txtCenterPointX));
+                if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
+                {
+                    MoveFocus(txtCenterPointY, null);
+                    CenterPoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
+                }
+            }
+            else if (focusedElement.Equals(txtCenterPointY))
+            {
+                MoveFocus(txtCenterPointY, null);
+                if (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
+                {
+                    CenterPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
+                }
+            }
+        }
     }
 }

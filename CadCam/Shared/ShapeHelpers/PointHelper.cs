@@ -1,3 +1,4 @@
+using System.Linq;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
@@ -7,6 +8,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal partial class PointHelper
     {
+        public static UnitPoint Minimum(IReadOnlyList<UnitPoint> points)
+        {
+            return new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
+        }
+
+        public static UnitPoint Maximum(IReadOnlyList<UnitPoint> points)
+        {
+            return new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
+        }
+
 
         public static UnitPoint GetRotatedPoint(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
         {

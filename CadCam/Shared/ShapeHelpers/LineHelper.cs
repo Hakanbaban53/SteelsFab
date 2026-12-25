@@ -288,31 +288,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double1 = (unitPoint0.YWhole + unitPoint1.YWhole) / 2.0;
         }
 
-        public static double LineAngleR(ref double double0, ref double double1, ref double double2, ref double double3, double double4)
-        {
-            if (double0 == double2)
-            {
-                return !(double1 > double3) ? !(double1 < double3) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
-            }
-            double num = double2 - double0;
-            double num2 = double3 - double1;
-            double num3 = Math.Atan(num2 / num);
-            if (num < 0.0)
-            {
-                num3 += Math.PI;
-            }
-            if (num > 0.0 && num2 < 0.0)
-            {
-                num3 += Math.PI * 2.0;
-            }
-            if (double4 != 0.0)
-            {
-                double num4 = Math.Round(num3 / double4);
-                num3 = double4 * num4;
-            }
-            return num3;
-        }
-
         public static bool LinesIntersect(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, ref double double0, ref double double1, bool bool0, bool bool1, bool bool2)
         {
             UnitPoint unitPoint_4 = default;

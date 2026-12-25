@@ -526,25 +526,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return @class;
         }
 
-        public override bool ShowPropertyDialog()
-        {
-            if (PropertyDialog == null)
-            {
-                return false;
-            }
-            bool value;
-            if (!(value = PropertyDialog.ShowModal()))
-            {
-                if (!PropertyDialog.IsHidden && PropertyDialog.ResumeEmbedded == null)
-                {
-                    ResetCommandAndData();
-                }
-                return value;
-            }
-            return value;
-        }
-
-        public void ResetCommandAndData()
+        protected override void ResetCommandAndData()
         {
             Method_12();
             ResetData();

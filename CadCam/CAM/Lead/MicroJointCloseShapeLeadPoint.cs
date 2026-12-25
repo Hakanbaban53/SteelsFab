@@ -346,30 +346,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public static LeadPoint? MirrorMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
-        {
-            LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, LeadHelper.WarnLeadIntersectsWithNestedShapes, configuration0)
-            {
-                IsAllowedToValidate = true
-            };
-            newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
-            try
-            {
-                return new MicroJointCloseShapeLeadPoint(newLeadPointInput, bool0);
-            }
-            catch (LeadPointFailedException)
-            {
-                if (!CAxisHelper.GetCAxisStatus())
-                {
-                    CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(camshapeTool0);
-                }
-                return null;
-            }
-        }
-
-        public static LeadPoint? RotateMicrojointLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
+        /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
+        public static LeadPoint? CreateTransformedMicroJointLead(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool0, List<CAMShapeTool> list0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, LeadHelper.WarnLeadIntersectsWithNestedShapes, configuration0)

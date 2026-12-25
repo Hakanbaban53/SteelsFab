@@ -6,6 +6,21 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static partial class HitUtil
     {
+        /// <summary>The index of the first point under <paramref name="pointToCheck"/>, or -1.</summary>
+        public static int IndexOfHitPoint(ICanvas canvas, IReadOnlyList<UnitPoint> points, UnitPoint pointToCheck)
+        {
+            ArgumentNullException.ThrowIfNull(points);
+            ArgumentNullException.ThrowIfNull(canvas);
+            for (int i = 0; i < points.Count; i++)
+            {
+                if (CircleHelper.CircleHitPoint(points[i], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
         public enum IntersectionStatus
         {
             NonIntersecting,

@@ -144,7 +144,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 double double_6 = unitPoint0.XWhole;
                 double double_7 = unitPoint0.YWhole;
-                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(ref double0, ref double1, ref double_6, ref double_7, 0.0));
+                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(double0, double1, double_6, double_7, 0.0));
                 if (double3 > double4)
                 {
                     switch (eArc3PDirection0)

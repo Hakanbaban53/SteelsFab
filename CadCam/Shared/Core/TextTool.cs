@@ -78,24 +78,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            PointToEdit = -1;
-            int num = 0;
-            while (true)
-            {
-                if (num < ShapeParam.Points.Length)
-                {
-                    ArgumentNullException.ThrowIfNull(canvas);
-                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
-                    {
-                        break;
-                    }
-                    num++;
-                    continue;
-                }
-                return PointToEdit;
-            }
-            PointToEdit = num;
-            return PointToEdit;
+            return PointToEdit = HitUtil.IndexOfHitPoint(canvas, ShapeParam.Points, pointToCheck);
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle? strokeStyle, float strokeWidth)

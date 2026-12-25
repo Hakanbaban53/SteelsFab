@@ -402,7 +402,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     if (leadPoint is MicroJointCloseShapeLeadPoint)
                     {
-                        LeadPoint? leadPoint3 = MicroJointCloseShapeLeadPoint.RotateMicrojointLeadPoints(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configuration0, bool0: false, list0);
+                        LeadPoint? leadPoint3 = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configuration0, bool0: false, list0);
                         if (leadPoint3 == null)
                         {
                             return result;
@@ -412,7 +412,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                     else if (leadPoint is OuterCloseShapeLeadPoint)
                     {
-                        LeadPoint? leadPoint4 = OuterCloseShapeLeadPoint.RotateOuterCloseShapeLeadPoint(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configuration0, list0);
+                        LeadPoint? leadPoint4 = OuterCloseShapeLeadPoint.CreateTransformedOuterLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configuration0, list0);
                         if (leadPoint4 == null)
                         {
                             return result;
@@ -483,7 +483,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                     else if (leadPoint8 is MicroJointCloseShapeLeadPoint)
                     {
-                        LeadPoint? leadPoint10 = MicroJointCloseShapeLeadPoint.RotateMicrojointLeadPoints(camshapeTool0, closeShapeTool_0, configuration0, bool0: true, list0);
+                        LeadPoint? leadPoint10 = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, closeShapeTool_0, configuration0, bool0: true, list0);
                         if (leadPoint10 == null)
                         {
                             return result;

@@ -236,7 +236,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double double_2 = 0.0;
             LineHelper.LineMidpointWhole(ref ip1, ref ip2, ref double_, ref double_2);
             ArgumentNullException.ThrowIfNull(line);
-            double num = LineHelper.LineAngleR(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, 0.0);
+            double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
             double double_3 = 0.0;
             double double_4 = 0.0;
             HitUtil.LineEndpoint(ref double_, ref double_2, num + (Math.PI / 2.0), 1.0, bool0: false, ref double_3, ref double_4);
@@ -903,7 +903,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             UnitPoint unitPoint = LineHelper.LineMidpoint(ip1, ip2);
             ArgumentNullException.ThrowIfNull(line);
-            double num = LineHelper.LineAngleR(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, 0.0);
+            double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
@@ -1271,7 +1271,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double double_2 = 0.0;
             LineHelper.LineMidpointWhole(ref ip1, ref ip2, ref double_, ref double_2);
             ArgumentNullException.ThrowIfNull(line);
-            double num = LineHelper.LineAngleR(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, 0.0);
+            double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
             double double_3 = 0.0;
             double double_4 = 0.0;
             HitUtil.LineEndpoint(ref double_, ref double_2, num + (Math.PI / 2.0), 1.0, bool0: false, ref double_3, ref double_4);
@@ -1618,7 +1618,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public static bool IsPointOnCurveExtended(LightCurveParameter curve, ref double tx, ref double ty, double tolerance)
         {
             ArgumentNullException.ThrowIfNull(curve);
-            double double_ = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(ref curve.CX, ref curve.CY, ref tx, ref ty, 0.0)).RoundToSmallPrecision();
+            double double_ = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(curve.CX, curve.CY, tx, ty, 0.0)).RoundToSmallPrecision();
             tolerance = ArcHelper.GetArcSweepAngle(curve.Radius, tolerance);
             return IsAngleOnCurve(curve.StartAngle, curve.EndAngle, curve.Direction, double_, tolerance);
         }

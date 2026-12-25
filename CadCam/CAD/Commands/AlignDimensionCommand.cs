@@ -345,25 +345,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             idrawObject_1 = GetDrawingObjectToMeasure(unitPoint2, CurrentCanvas);
         }
 
-        public override bool ShowPropertyDialog()
-        {
-            if (PropertyDialog == null)
-            {
-                return false;
-            }
-            bool value;
-            if (!(value = PropertyDialog.ShowModal()))
-            {
-                if (!PropertyDialog.IsHidden && PropertyDialog.ResumeEmbedded == null)
-                {
-                    ResetCommandAndData();
-                }
-                return value;
-            }
-            return value;
-        }
-
-        public void ResetCommandAndData()
+        protected override void ResetCommandAndData()
         {
             Method_12();
             ResetData();

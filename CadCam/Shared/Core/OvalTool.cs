@@ -166,42 +166,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: true);
-            double xWhole = polylinePoints[0].XWhole;
-            double yWhole = polylinePoints[0].YWhole;
-            for (int i = 1; i < polylinePoints.Length; i++)
-            {
-                UnitPoint unitPoint = polylinePoints[i];
-                if (unitPoint.XWhole < xWhole)
-                {
-                    xWhole = unitPoint.XWhole;
-                }
-                if (unitPoint.YWhole < yWhole)
-                {
-                    yWhole = unitPoint.YWhole;
-                }
-            }
-            return new UnitPoint(xWhole, yWhole);
+            return PointHelper.Minimum(GetPolylinePoints(isAllPoints: true));
         }
 
         public override UnitPoint Maximum()
         {
-            UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: true);
-            double xWhole = polylinePoints[0].XWhole;
-            double yWhole = polylinePoints[0].YWhole;
-            for (int i = 1; i < polylinePoints.Length; i++)
-            {
-                UnitPoint unitPoint = polylinePoints[i];
-                if (unitPoint.XWhole > xWhole)
-                {
-                    xWhole = unitPoint.XWhole;
-                }
-                if (unitPoint.YWhole > yWhole)
-                {
-                    yWhole = unitPoint.YWhole;
-                }
-            }
-            return new UnitPoint(xWhole, yWhole);
+            return PointHelper.Maximum(GetPolylinePoints(isAllPoints: true));
         }
 
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)

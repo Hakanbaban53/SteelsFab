@@ -252,9 +252,24 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
         }
 
-        public virtual bool ShowPropertyDialog()
+        protected abstract void ResetCommandAndData();
+
+        public bool ShowPropertyDialog()
         {
-            return true;
+            if (PropertyDialog == null)
+            {
+                return false;
+            }
+            bool value;
+            if (!(value = PropertyDialog.ShowModal()))
+            {
+                if (!PropertyDialog.IsHidden && PropertyDialog.ResumeEmbedded == null)
+                {
+                    ResetCommandAndData();
+                }
+                return value;
+            }
+            return value;
         }
 
         protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV71)

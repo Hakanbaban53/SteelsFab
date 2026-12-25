@@ -459,7 +459,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else if (leadPoint is not null and MicroJointCloseShapeLeadPoint)
                 {
-                    LeadPoint? leadPoint3 = MicroJointCloseShapeLeadPoint.MirrorMicrojointLeadPoints(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configurationSettings, bool0: false, list0);
+                    LeadPoint? leadPoint3 = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configurationSettings, bool0: false, list0);
                     if (leadPoint3 == null)
                     {
                         return result;
@@ -500,7 +500,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     if (LeadPoint.IsOuterLeadWithSideBevelTransition(leadPoint) && leadPoint is OuterCloseShapeLeadPoint)
                     {
-                        LeadPoint? leadPoint5 = OuterCloseShapeLeadPoint.MirrorOuterCloseShapeLeadPoint(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configurationSettings, list0);
+                        LeadPoint? leadPoint5 = OuterCloseShapeLeadPoint.CreateTransformedOuterLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), configurationSettings, list0);
                         if (leadPoint5 != null)
                         {
                             leadPoint5.SetLeadObject();
@@ -591,7 +591,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (leadPoint9 is not null and MicroJointCloseShapeLeadPoint)
                     {
-                        LeadPoint? leadPoint11 = MicroJointCloseShapeLeadPoint.MirrorMicrojointLeadPoints(camshapeTool0, closeShapeTool_0, configurationSettings, bool0: true, []);
+                        LeadPoint? leadPoint11 = MicroJointCloseShapeLeadPoint.CreateTransformedMicroJointLead(camshapeTool0, closeShapeTool_0, configurationSettings, bool0: true, []);
                         if (leadPoint11 == null)
                         {
                             return result;

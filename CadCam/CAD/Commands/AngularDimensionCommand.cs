@@ -504,28 +504,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             return result;
         }
 
-        public void ResetCommandAndData()
+        protected override void ResetCommandAndData()
         {
             Method17();
             ResetData();
-        }
-
-        public override bool ShowPropertyDialog()
-        {
-            if (PropertyDialog == null)
-            {
-                return false;
-            }
-            bool value;
-            if (!(value = PropertyDialog.ShowModal()))
-            {
-                if (!PropertyDialog.IsHidden && PropertyDialog.ResumeEmbedded == null)
-                {
-                    ResetCommandAndData();
-                }
-                return value;
-            }
-            return value;
         }
 
         public static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint unitPoint4, UnitPoint unitPoint5, UnitPoint unitPoint6)

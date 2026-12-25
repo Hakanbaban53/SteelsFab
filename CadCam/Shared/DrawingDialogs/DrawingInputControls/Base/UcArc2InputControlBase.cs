@@ -174,5 +174,74 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
         {
             return !double1.LessThanInP4(MinRadius) && !double1.GreaterThanInP4(MaxSides);
         }
+
+        protected void AdvanceArcFocus(CommandEnums.CommandStatusExtended commandStatus, Avalonia.Input.Key key, TextBox txtLength, TextBox txtAngle, TextBox txtRadius, TextBox txtStartPointX, TextBox txtStartPointY)
+        {
+            if (key != Avalonia.Input.Key.Enter)
+            {
+                return;
+            }
+            switch (commandStatus)
+            {
+                case CommandEnums.CommandStatusExtended.Step2:
+                    {
+                        Control? focusedElement2 = GetFocusedElement();
+                        if (focusedElement2 != null)
+                        {
+                            if (focusedElement2.Equals(txtLength))
+                            {
+                                MoveFocus(txtLength, txtAngle, CanMoveFocusFromLength(txtLength));
+                            }
+                            else if (focusedElement2.Equals(txtAngle))
+                            {
+                                MoveFocus(txtAngle, null);
+                            }
+                        }
+                        break;
+                    }
+                case CommandEnums.CommandStatusExtended.Step3:
+                    {
+                        Control? focusedElement3 = GetFocusedElement();
+                        if (focusedElement3 != null && focusedElement3.Equals(txtRadius) && IsValidRadius(txtRadius.Text.ConvertToDoubleSafe()))
+                        {
+                            OnRadiusLostFocus(txtRadius);
+                        }
+                        break;
+                    }
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Step1:
+                    {
+                        Control? focusedElement = GetFocusedElement();
+                        if (focusedElement == null)
+                        {
+                            break;
+                        }
+                        if (focusedElement.Equals(txtStartPointX))
+                        {
+                            MoveFocus(txtStartPointX, txtStartPointY, CanMoveFocusFromStartPointX(txtStartPointX));
+                            if (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
+                            {
+                                MoveFocus(txtStartPointY, txtLength);
+                                StartPoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
+                            }
+                        }
+                        else if (focusedElement.Equals(txtStartPointY))
+                        {
+                            MoveFocus(txtStartPointY, txtLength, CanMoveFocusFromStartPointY(txtStartPointY));
+                            if (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
+                            {
+                                StartPoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
+                            }
+                        }
+                        break;
+                    }
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
+            }
+        }
     }
 }

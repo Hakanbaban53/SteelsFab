@@ -168,30 +168,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             return new OuterCloseShapeLeadPoint(this);
         }
 
-        public static LeadPoint? RotateOuterCloseShapeLeadPoint(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, List<CAMShapeTool> list0)
-        {
-            LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
-            {
-                IsAllowedToValidate = true
-            };
-            newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = true;
-            try
-            {
-                return new OuterCloseShapeLeadPoint(newLeadPointInput);
-            }
-            catch (LeadPointFailedException)
-            {
-                if (!CAxisHelper.GetCAxisStatus())
-                {
-                    CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(camshapeTool0);
-                }
-                return null;
-            }
-        }
-
-        public static LeadPoint? MirrorOuterCloseShapeLeadPoint(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, List<CAMShapeTool> list0)
+        /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
+        public static LeadPoint? CreateTransformedOuterLead(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, List<CAMShapeTool> list0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
