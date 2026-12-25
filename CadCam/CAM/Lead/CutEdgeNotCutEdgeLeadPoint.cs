@@ -226,10 +226,10 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static void Smethod24(LeadPoint leadPoint_0, Configuration? configuration_0)
         {
-            if (LeadHelper.Smethod108(leadPoint_0))
+            if (LeadHelper.HasLeadInPoint(leadPoint_0))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_0, LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint_0, LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 

@@ -11,17 +11,17 @@ namespace SteelsFab.CadCam.Shared.Core
     [SupportedOSPlatform("windows")]
     internal class ShellShortcutReader
     {
-        public static string? Smethod_0(string string_0)
+        public static string? ReadTarget(string string_0)
         {
             if (!string.Equals(Path.GetExtension(string_0), ".lnk", StringComparison.OrdinalIgnoreCase))
             {
                 return null;
             }
-            string? text = Smethod3(string_0);
-            return string.IsNullOrEmpty(text) ? Smethod1(string_0) : text;
+            string? text = ReadTargetFromShell(string_0);
+            return string.IsNullOrEmpty(text) ? ReadTargetFromFile(string_0) : text;
         }
 
-        private static string Smethod1(string string_0)
+        private static string ReadTargetFromFile(string string_0)
         {
             try
             {
@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static string? Smethod3(string string_0)
+        private static string? ReadTargetFromShell(string string_0)
         {
             try
             {

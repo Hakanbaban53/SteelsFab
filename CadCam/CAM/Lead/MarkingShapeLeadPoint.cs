@@ -550,9 +550,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 leadPoint_0.DrawObjects.Clear();
                 leadPoint_0.DrawObjects.AddRange(list2);
-                if (LeadHelper.Smethod108(leadPoint_0))
+                if (LeadHelper.HasLeadInPoint(leadPoint_0))
                 {
-                    LeadHelper.Smethod110(leadPoint_0, num3, configuration_0.IsLaserMachine);
+                    LeadHelper.SetPiercingHoleForLead(leadPoint_0, num3, configuration_0.IsLaserMachine);
                 }
             }
         }

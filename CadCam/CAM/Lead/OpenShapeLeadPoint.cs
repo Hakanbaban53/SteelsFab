@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private void Method13(Configuration configuration_0)
         {
-            if (LeadHelper.Smethod108(this))
+            if (LeadHelper.HasLeadInPoint(this))
             {
-                LeadHelper.Smethod110(this, LeadFormulas.Smethod1(configuration_0, IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(this, LeadFormulas.Smethod1(configuration_0, IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 

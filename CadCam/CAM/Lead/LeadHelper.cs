@@ -5058,12 +5058,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list_0;
         }
 
-        internal static bool Smethod108(LeadPoint leadPoint_0)
+        internal static bool HasLeadInPoint(LeadPoint leadPoint_0)
         {
             return leadPoint_0 != null && !leadPoint_0.LeadInPoint.IsEmpty && !(leadPoint_0.LeadInPoint == UnitPoint.Empty);
         }
 
-        internal static void Smethod109(LeadPoint? leadPoint_0, double double_1)
+        internal static void SetPiercingHole(LeadPoint? leadPoint_0, double double_1)
         {
             if (leadPoint_0 != null)
             {
@@ -5072,11 +5072,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static void Smethod110(LeadPoint? leadPoint_0, double double_1, bool bool_2)
+        internal static void SetPiercingHoleForLead(LeadPoint? leadPoint_0, double double_1, bool bool_2)
         {
             if (leadPoint_0 != null)
             {
-                Smethod109(leadPoint_0, double_1);
+                SetPiercingHole(leadPoint_0, double_1);
                 if (!leadPoint_0.IsOuterLead && bool_2)
                 {
                     leadPoint_0.PiercingHoleRadius = double_1 / 2.0;

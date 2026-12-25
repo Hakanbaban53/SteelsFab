@@ -421,9 +421,9 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private void Method6(NewLeadPointInput newLeadPointInput_0)
         {
-            if (LeadHelper.Smethod108(this))
+            if (LeadHelper.HasLeadInPoint(this))
             {
-                LeadHelper.Smethod109(this, LeadFormulas.Smethod1(newLeadPointInput_0.Configuration, bool_0: true));
+                LeadHelper.SetPiercingHole(this, LeadFormulas.Smethod1(newLeadPointInput_0.Configuration, bool_0: true));
             }
         }
 

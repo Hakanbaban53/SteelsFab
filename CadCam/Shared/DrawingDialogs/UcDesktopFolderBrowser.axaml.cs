@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     foreach (string link in Directory.EnumerateFiles(path, "*.lnk"))
                     {
-                        string? target = ShellShortcutReader.Smethod_0(link);
+                        string? target = ShellShortcutReader.ReadTarget(link);
                         if (Directory.Exists(target))
                         {
                             folders.Add((Path.GetFileNameWithoutExtension(link), target));

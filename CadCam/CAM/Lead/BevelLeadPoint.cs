@@ -353,9 +353,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             CAxisHelper.SetCAxisStatus(bool2: true);
-            if (LeadHelper.Smethod108(leadPoint_0))
+            if (LeadHelper.HasLeadInPoint(leadPoint_0))
             {
-                LeadHelper.Smethod110(leadPoint_0, cuttingOffset, configuration_0.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint_0, cuttingOffset, configuration_0.IsLaserMachine);
             }
             return true;
         }
@@ -403,9 +403,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool bool_2 = !bool_0;
             flag = (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == leadPoint_0.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_0, leadPoint_0.Type, bool_2, bool3: false, bool4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint_0, leadPoint_0.Type, bool_2, bool3: false, bool4: false);
             CAxisHelper.SetCAxisStatus(flag);
-            if (LeadHelper.Smethod108(leadPoint_0))
+            if (LeadHelper.HasLeadInPoint(leadPoint_0))
             {
-                LeadHelper.Smethod110(leadPoint_0, cuttingOffset, configuration_0.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint_0, cuttingOffset, configuration_0.IsLaserMachine);
             }
             return flag;
         }

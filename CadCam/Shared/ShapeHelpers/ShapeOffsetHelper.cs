@@ -162,11 +162,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             List<CloseShapeTool> list2 = [cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer()];
             List<CloseShapeTool> list3 = list2;
             list3.AddRange([.. cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects]);
-            CAMShapeTool? cAMShapeTool4 = Smethod0(list3, cAMShapeTool3.CAMShapeParam.MarkingShapes, cAMShapeTool3.CAMShapeParam.OpenShapes);
+            CAMShapeTool? cAMShapeTool4 = TryCreatePart(list3, cAMShapeTool3.CAMShapeParam.MarkingShapes, cAMShapeTool3.CAMShapeParam.OpenShapes);
             return cAMShapeTool4 != null ? cAMShapeTool2 : (IDrawObject?)null;
         }
 
-        private static CAMShapeTool? Smethod0(List<CloseShapeTool> list_0, IEnumerable<CloseShapeTool> ienumerable_0, IEnumerable<CloseShapeTool> ienumerable_1)
+        private static CAMShapeTool? TryCreatePart(List<CloseShapeTool> list_0, IEnumerable<CloseShapeTool> ienumerable_0, IEnumerable<CloseShapeTool> ienumerable_1)
         {
             CAMShapeTool? result = null;
             if (list_0 != null && list_0.Count > 0)
@@ -190,7 +190,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static IDrawObject? CloseShapeOffsetTestAlgo(double double0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            if (!Smethod1(double0, bool0, closeShapeTool0, bool1))
+            if (!OffsetContourInPlace(double0, bool0, closeShapeTool0, bool1))
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool0);
                 if (cAMShapeTool == null)
@@ -201,7 +201,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return closeShapeTool0;
         }
 
-        private static bool Smethod1(double double_0, bool bool_0, CloseShapeTool closeShapeTool_0, bool bool_2)
+        private static bool OffsetContourInPlace(double double_0, bool bool_0, CloseShapeTool closeShapeTool_0, bool bool_2)
         {
             OffsetShape offsetShape = new()
             {
@@ -250,25 +250,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     if (drawObject2.ObjectType == CommonEnums.EShape.Line)
                     {
-                        Smethod3((LineTool)drawObject, (LineTool)drawObject2);
+                        AlignLineToLine((LineTool)drawObject, (LineTool)drawObject2);
                     }
                     else
                     {
-                        Smethod4((LineTool)drawObject, (CurveTool)drawObject2, bool_0: true);
+                        AlignLineAndCurve((LineTool)drawObject, (CurveTool)drawObject2, bool_0: true);
                     }
                 }
                 else if (drawObject2.ObjectType == CommonEnums.EShape.Line)
                 {
-                    Smethod4((LineTool)drawObject2, (CurveTool)drawObject, bool_0: false);
+                    AlignLineAndCurve((LineTool)drawObject2, (CurveTool)drawObject, bool_0: false);
                 }
                 else
                 {
-                    Smethod5((CurveTool)drawObject, (CurveTool)drawObject2);
+                    AlignCurveToCurve((CurveTool)drawObject, (CurveTool)drawObject2);
                 }
             }
         }
 
-        private static void Smethod3(LineTool lineTool_0, LineTool lineTool_1)
+        private static void AlignLineToLine(LineTool lineTool_0, LineTool lineTool_1)
         {
             if (lineTool_0.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint))
             {
@@ -353,7 +353,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static void Smethod4(LineTool lineTool_0, CurveTool curveTool_0, bool bool_0)
+        private static void AlignLineAndCurve(LineTool lineTool_0, CurveTool curveTool_0, bool bool_0)
         {
             if (bool_0)
             {
@@ -534,7 +534,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static void Smethod5(CurveTool curveTool_0, CurveTool curveTool_1)
+        private static void AlignCurveToCurve(CurveTool curveTool_0, CurveTool curveTool_1)
         {
             if (curveTool_0.CurveParam.StartPoint.IsConnected(curveTool_1.CurveParam.EndPoint))
             {
@@ -1068,7 +1068,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             break;
                         case HitUtil.ResolveIntersectionStatus.IsIntersecting:
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
-                            if (Smethod7(list0, i, j))
+                            if (IsRunBetweenShorterThanRest(list0, i, j))
                             {
                                 ShapeHelper.SetContourEndpoint(first, unitPoint_, atStart: false);
                                 ShapeHelper.SetContourEndpoint(second, unitPoint_, atStart: true);
@@ -1081,7 +1081,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             {
                                 ShapeHelper.SetContourEndpoint(first, unitPoint_, atStart: true);
                                 ShapeHelper.SetContourEndpoint(second, unitPoint_, atStart: false);
-                                Smethod6(list0, i, j);
+                                KeepShapesBetween(list0, i, j);
                             }
                             flag = true;
                             break;
@@ -1095,7 +1095,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static void Smethod6(List<IDrawObject> list_0, int int_0, int int_1)
+        private static void KeepShapesBetween(List<IDrawObject> list_0, int int_0, int int_1)
         {
             int count = list_0.Count;
             for (int i = int_1 + 1; i < count; i++)
@@ -1108,7 +1108,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static bool Smethod7(List<IDrawObject> list_0, int int_0, int int_1)
+        private static bool IsRunBetweenShorterThanRest(List<IDrawObject> list_0, int int_0, int int_1)
         {
             if (int_0 + 1 == int_1)
             {

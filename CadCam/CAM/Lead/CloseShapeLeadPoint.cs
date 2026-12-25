@@ -1601,9 +1601,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         return false;
                                     }
                                 }
-                                if (LeadHelper.Smethod108(leadPoint_0))
+                                if (LeadHelper.HasLeadInPoint(leadPoint_0))
                                 {
-                                    LeadHelper.Smethod110(leadPoint_0, num12, configuration.IsLaserMachine);
+                                    LeadHelper.SetPiercingHoleForLead(leadPoint_0, num12, configuration.IsLaserMachine);
                                 }
                                 if (leadPoint_0.IsGeneratedBasedOnNewStrategy)
                                 {

@@ -1710,9 +1710,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         return false;
                                     }
                                 }
-                                if (LeadHelper.Smethod108(leadPoint_1))
+                                if (LeadHelper.HasLeadInPoint(leadPoint_1))
                                 {
-                                    LeadHelper.Smethod110(leadPoint_1, num13, configuration.IsLaserMachine);
+                                    LeadHelper.SetPiercingHoleForLead(leadPoint_1, num13, configuration.IsLaserMachine);
                                 }
                                 if (leadPoint_1.IsGeneratedBasedOnNewStrategy)
                                 {
@@ -3135,9 +3135,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         return false;
                                     }
                                 }
-                                if (LeadHelper.Smethod108(leadPoint_1))
+                                if (LeadHelper.HasLeadInPoint(leadPoint_1))
                                 {
-                                    LeadHelper.Smethod110(leadPoint_1, num13, configuration.IsLaserMachine);
+                                    LeadHelper.SetPiercingHoleForLead(leadPoint_1, num13, configuration.IsLaserMachine);
                                 }
                                 if (leadPoint_1.IsGeneratedBasedOnNewStrategy)
                                 {
@@ -4619,9 +4619,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         return false;
                                     }
                                 }
-                                if (LeadHelper.Smethod108(leadPoint1))
+                                if (LeadHelper.HasLeadInPoint(leadPoint1))
                                 {
-                                    LeadHelper.Smethod110(leadPoint1, num3, activeConfiguration.IsLaserMachine);
+                                    LeadHelper.SetPiercingHoleForLead(leadPoint1, num3, activeConfiguration.IsLaserMachine);
                                 }
                                 if (leadPoint1.IsGeneratedBasedOnNewStrategy)
                                 {
@@ -15056,10 +15056,10 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static void Smethod74(LeadPoint leadPoint_1, Configuration configuration_0)
         {
-            if (LeadHelper.Smethod108(leadPoint_1))
+            if (LeadHelper.HasLeadInPoint(leadPoint_1))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_1, LeadFormulas.Smethod1(configuration_0, leadPoint_1.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint_1, LeadFormulas.Smethod1(configuration_0, leadPoint_1.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 

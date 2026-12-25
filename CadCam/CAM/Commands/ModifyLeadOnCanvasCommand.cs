@@ -1913,10 +1913,10 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static void Method33(LeadPoint leadPoint_4, Configuration configuration_0)
         {
-            if (LeadHelper.Smethod108(leadPoint_4))
+            if (LeadHelper.HasLeadInPoint(leadPoint_4))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.Smethod110(leadPoint_4, LeadFormulas.Smethod1(configuration_0, leadPoint_4.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(leadPoint_4, LeadFormulas.Smethod1(configuration_0, leadPoint_4.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 
