@@ -6,28 +6,28 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class RTree
     {
-        private readonly int int_0;
+        private readonly int maxChildren;
 
-        private readonly int int_1;
+        private readonly int minChildren;
 
-        private readonly bool bool_0 = true;
+        private readonly bool sortOnBulkLoad = true;
 
-        private RTreeNode rtreeNode_0;
+        private RTreeNode root;
 
         private List<IDrawObject> UpdateItems { get; set; }
 
-        public RTree(int int2 = 9)
+        public RTree(int maxEntries = 9)
         {
             UpdateItems = [];
-            int_0 = Math.Max(4, int2);
-            int_1 = (int)Math.Max(2.0, Math.Ceiling(int_0 * 0.4));
+            maxChildren = Math.Max(4, maxEntries);
+            minChildren = (int)Math.Max(2.0, Math.Ceiling(maxChildren * 0.4));
             Clear();
         }
 
-        public RTree(bool bool1)
+        public RTree(bool sortItems)
             : this()
         {
-            bool_0 = bool1;
+            sortOnBulkLoad = sortItems;
         }
 
         public void AddToUpdateList(IDrawObject drawObject)
@@ -51,46 +51,46 @@ namespace SteelsFab.CadCam.Shared.Core
             UpdateItems = [];
         }
 
-        public void Insert(RTreeNode rtreeNode1, bool bool1 = true)
+        public void Insert(RTreeNode node, bool recalculateRootBounds = true)
         {
-            ArgumentNullException.ThrowIfNull(rtreeNode1);
-            Method_1(rtreeNode1, rtreeNode_0.Height - 1);
-            if (bool1)
+            ArgumentNullException.ThrowIfNull(node);
+            InsertAtLevel(node, root.Height - 1);
+            if (recalculateRootBounds)
             {
-                Smethod4(rtreeNode_0);
+                RecalculateEnvelope(root);
             }
         }
 
-        public void Insert(IEnumerable<RTreeNode> ienumerable0)
+        public void Insert(IEnumerable<RTreeNode> nodes)
         {
-            List<RTreeNode> list = [.. ienumerable0];
-            if (list.Count < int_1)
+            List<RTreeNode> items = [.. nodes];
+            if (items.Count < minChildren)
             {
-                foreach (RTreeNode item in list)
+                foreach (RTreeNode item in items)
                 {
-                    Insert(item, bool1: false);
+                    Insert(item, recalculateRootBounds: false);
                 }
-                Smethod4(rtreeNode_0);
+                RecalculateEnvelope(root);
                 return;
             }
-            RTreeNode rTreeNode = Method0(list, 0, 0);
-            if (rtreeNode_0.Children.Count == 0)
+            RTreeNode subtree = BuildSubtree(items, 0, 0);
+            if (root.Children.Count == 0)
             {
-                rtreeNode_0 = rTreeNode;
+                root = subtree;
             }
-            else if (rtreeNode_0.Height == rTreeNode.Height)
+            else if (root.Height == subtree.Height)
             {
-                Method4(rtreeNode_0, rTreeNode);
+                SplitRoot(root, subtree);
             }
             else
             {
-                if (rtreeNode_0.Height < rTreeNode.Height)
+                if (root.Height < subtree.Height)
                 {
-                    (rTreeNode, rtreeNode_0) = (rtreeNode_0, rTreeNode);
+                    (subtree, root) = (root, subtree);
                 }
-                Method_1(rTreeNode, rtreeNode_0.Height - rTreeNode.Height - 1);
+                InsertAtLevel(subtree, root.Height - subtree.Height - 1);
             }
-            Smethod4(rtreeNode_0);
+            RecalculateEnvelope(root);
         }
 
         public void Remove(IDrawObject drawObject)
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(drawObject);
             if (drawObject.RTreeNode != null)
             {
-                RTreeNode? rTreeNode = null;
+                RTreeNode? changed = null;
                 RTreeNode? parent = drawObject.RTreeNode.Parent;
                 if (parent == null)
                 {
@@ -107,18 +107,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 else
                 {
                     _ = parent.Children.Remove(drawObject.RTreeNode);
-                    rTreeNode = parent;
+                    changed = parent;
                 }
-                if (rTreeNode != null)
+                if (changed != null)
                 {
-                    Method6(rTreeNode);
+                    CondenseFrom(changed);
                 }
             }
         }
 
         public void Remove(IReadOnlyList<IDrawObject> drawObjects)
         {
-            HashSet<RTreeNode> dictionary = [];
+            HashSet<RTreeNode> changedParents = [];
             ArgumentNullException.ThrowIfNull(drawObjects);
             foreach (IDrawObject item in drawObjects)
             {
@@ -133,465 +133,465 @@ namespace SteelsFab.CadCam.Shared.Core
                     continue;
                 }
                 _ = parent.Children.Remove(item.RTreeNode);
-                _ = dictionary.Add(parent);
+                _ = changedParents.Add(parent);
             }
-            foreach (RTreeNode key in dictionary)
+            foreach (RTreeNode changed in changedParents)
             {
-                Method6(key);
+                CondenseFrom(changed);
             }
         }
 
-        public IEnumerable<RTreeNode> SearchContaining(Envelope envelope0)
+        public IEnumerable<RTreeNode> SearchContaining(Envelope area)
         {
-            RTreeNode? rTreeNode = rtreeNode_0;
-            ArgumentNullException.ThrowIfNull(envelope0);
-            if (!envelope0.Intersects(rTreeNode.Envelope))
+            RTreeNode? node = root;
+            ArgumentNullException.ThrowIfNull(area);
+            if (!area.Intersects(node.Envelope))
             {
                 return [];
             }
-            List<RTreeNode> list = [];
-            Stack<RTreeNode> stack = new();
-            while (rTreeNode != null)
+            List<RTreeNode> found = [];
+            Stack<RTreeNode> pending = new();
+            while (node != null)
             {
-                for (int i = 0; i < rTreeNode.Children.Count; i++)
+                for (int i = 0; i < node.Children.Count; i++)
                 {
-                    RTreeNode rTreeNode2 = rTreeNode.Children[i];
-                    Envelope envelope = rTreeNode2.Envelope;
-                    if (!envelope0.Intersects(envelope))
+                    RTreeNode child = node.Children[i];
+                    Envelope envelope = child.Envelope;
+                    if (!area.Intersects(envelope))
                     {
                         continue;
                     }
-                    if (rTreeNode.IsLeaf)
+                    if (node.IsLeaf)
                     {
-                        if (envelope0.Contains(envelope))
+                        if (area.Contains(envelope))
                         {
-                            list.Add(rTreeNode2);
+                            found.Add(child);
                         }
                     }
-                    else if (envelope0.Contains(envelope))
+                    else if (area.Contains(envelope))
                     {
-                        Smethod0(rTreeNode2, list);
+                        CollectItems(child, found);
                     }
                     else
                     {
-                        stack.Push(rTreeNode2);
+                        pending.Push(child);
                     }
                 }
-                _ = stack.TryPop(out rTreeNode);
+                _ = pending.TryPop(out node);
             }
-            return list;
+            return found;
         }
 
-        public IEnumerable<RTreeNode> SearchIntersectingOrContaining(Envelope envelope0, Func<IDrawObject, Envelope, bool, bool> func0, bool isSearchInnerEdgeInRange)
+        public IEnumerable<RTreeNode> SearchIntersectingOrContaining(Envelope area, Func<IDrawObject, Envelope, bool, bool> touches, bool isSearchInnerEdgeInRange)
         {
-            RTreeNode? rTreeNode = rtreeNode_0;
-            ArgumentNullException.ThrowIfNull(envelope0);
-            if (!envelope0.Intersects(rTreeNode.Envelope))
+            RTreeNode? node = root;
+            ArgumentNullException.ThrowIfNull(area);
+            if (!area.Intersects(node.Envelope))
             {
                 return [];
             }
-            List<RTreeNode> list = [];
-            Stack<RTreeNode> stack = new();
-            while (rTreeNode != null)
+            List<RTreeNode> found = [];
+            Stack<RTreeNode> pending = new();
+            while (node != null)
             {
-                for (int i = 0; i < rTreeNode.Children.Count; i++)
+                for (int i = 0; i < node.Children.Count; i++)
                 {
-                    RTreeNode rTreeNode2 = rTreeNode.Children[i];
-                    Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope0.Intersects(envelope))
+                    RTreeNode child = node.Children[i];
+                    Envelope envelope = child.Envelope;
+                    if (area.Intersects(envelope))
                     {
-                        if (rTreeNode.IsLeaf && rTreeNode2.Data is { } data &&
-                            (envelope0.Contains(envelope) || (func0 != null && func0(data, envelope0, isSearchInnerEdgeInRange))))
+                        if (node.IsLeaf && child.Data is { } data &&
+                            (area.Contains(envelope) || (touches != null && touches(data, area, isSearchInnerEdgeInRange))))
                         {
-                            list.Add(rTreeNode2);
+                            found.Add(child);
                         }
-                        else if (envelope0.Contains(envelope))
+                        else if (area.Contains(envelope))
                         {
-                            Smethod0(rTreeNode2, list);
+                            CollectItems(child, found);
                         }
                         else
                         {
-                            stack.Push(rTreeNode2);
+                            pending.Push(child);
                         }
                     }
                 }
-                _ = stack.TryPop(out rTreeNode);
+                _ = pending.TryPop(out node);
             }
-            return list;
+            return found;
         }
 
-        public IEnumerable<RTreeNode> SearchIntersecting(Envelope envelope0)
+        public IEnumerable<RTreeNode> SearchIntersecting(Envelope area)
         {
-            RTreeNode? rTreeNode = rtreeNode_0;
-            ArgumentNullException.ThrowIfNull(envelope0);
-            if (!envelope0.Intersects(rTreeNode.Envelope))
+            RTreeNode? node = root;
+            ArgumentNullException.ThrowIfNull(area);
+            if (!area.Intersects(node.Envelope))
             {
                 return [];
             }
-            List<RTreeNode> list = [];
-            Stack<RTreeNode> stack = new();
-            while (rTreeNode != null)
+            List<RTreeNode> found = [];
+            Stack<RTreeNode> pending = new();
+            while (node != null)
             {
-                for (int i = 0; i < rTreeNode.Children.Count; i++)
+                for (int i = 0; i < node.Children.Count; i++)
                 {
-                    RTreeNode rTreeNode2 = rTreeNode.Children[i];
-                    Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope0.Intersects(envelope))
+                    RTreeNode child = node.Children[i];
+                    Envelope envelope = child.Envelope;
+                    if (area.Intersects(envelope))
                     {
-                        if (rTreeNode.IsLeaf)
+                        if (node.IsLeaf)
                         {
-                            list.Add(rTreeNode2);
+                            found.Add(child);
                         }
-                        else if (envelope0.Contains(envelope))
+                        else if (area.Contains(envelope))
                         {
-                            Smethod0(rTreeNode2, list);
+                            CollectItems(child, found);
                         }
                         else
                         {
-                            stack.Push(rTreeNode2);
+                            pending.Push(child);
                         }
                     }
                 }
-                _ = stack.TryPop(out rTreeNode);
+                _ = pending.TryPop(out node);
             }
-            return list;
+            return found;
         }
 
         public IEnumerable<RTreeNode> Search(double xWhole, double yWhole, double tolerance)
         {
-            RTreeNode? rTreeNode = rtreeNode_0;
-            if (!rTreeNode.Envelope.ContainsPoint(xWhole, yWhole, tolerance))
+            RTreeNode? node = root;
+            if (!node.Envelope.ContainsPoint(xWhole, yWhole, tolerance))
             {
                 return [];
             }
-            List<RTreeNode> list = [];
-            Stack<RTreeNode> stack = new();
-            while (rTreeNode != null)
+            List<RTreeNode> found = [];
+            Stack<RTreeNode> pending = new();
+            while (node != null)
             {
-                for (int i = 0; i < rTreeNode.Children.Count; i++)
+                for (int i = 0; i < node.Children.Count; i++)
                 {
-                    RTreeNode rTreeNode2 = rTreeNode.Children[i];
-                    Envelope envelope = rTreeNode2.Envelope;
+                    RTreeNode child = node.Children[i];
+                    Envelope envelope = child.Envelope;
                     if (envelope.ContainsPoint(xWhole, yWhole, tolerance))
                     {
-                        if (rTreeNode.IsLeaf)
+                        if (node.IsLeaf)
                         {
-                            list.Add(rTreeNode2);
+                            found.Add(child);
                         }
                         else
                         {
-                            stack.Push(rTreeNode2);
+                            pending.Push(child);
                         }
                     }
                 }
-                _ = stack.TryPop(out rTreeNode);
+                _ = pending.TryPop(out node);
             }
-            return list;
+            return found;
         }
 
-        [MemberNotNull(nameof(rtreeNode_0))]
+        [MemberNotNull(nameof(root))]
         public void Clear()
         {
-            rtreeNode_0 = new RTreeNode
+            root = new RTreeNode
             {
                 IsLeaf = true,
                 Height = 1
             };
         }
 
-        private RTreeNode Method0(List<RTreeNode> rTreeNodes, int int_2, int height)
+        private RTreeNode BuildSubtree(List<RTreeNode> items, int depth, int height)
         {
-            int count = rTreeNodes.Count;
-            int num = int_0;
-            RTreeNode rTreeNode2;
-            if (count <= num)
+            int count = items.Count;
+            int capacity = maxChildren;
+            RTreeNode node;
+            if (count <= capacity)
             {
-                RTreeNode rTreeNode = new()
+                RTreeNode leaf = new()
                 {
                     IsLeaf = true,
                     Height = 1
                 };
-                rTreeNode2 = rTreeNode;
-                foreach (RTreeNode item in rTreeNodes)
+                node = leaf;
+                foreach (RTreeNode item in items)
                 {
-                    rTreeNode2.Children.Add(item);
-                    item.Parent = rTreeNode2;
+                    node.Children.Add(item);
+                    item.Parent = node;
                 }
             }
             else
             {
-                if (int_2 == 0)
+                if (depth == 0)
                 {
-                    height = (int)Math.Ceiling(Math.Log(count) / Math.Log(num));
-                    num = (int)Math.Ceiling(count / Math.Pow(num, height - 1));
-                    if (bool_0)
+                    height = (int)Math.Ceiling(Math.Log(count) / Math.Log(capacity));
+                    capacity = (int)Math.Ceiling(count / Math.Pow(capacity, height - 1));
+                    if (sortOnBulkLoad)
                     {
-                        rTreeNodes.Sort(Smethod10);
+                        items.Sort(CompareByLeftEdge);
                     }
                 }
-                RTreeNode rTreeNode3 = new()
+                RTreeNode branch = new()
                 {
                     Height = height
                 };
-                rTreeNode2 = rTreeNode3;
-                int num2 = (int)(Math.Ceiling(count / (double)num) * Math.Ceiling(Math.Sqrt(num)));
-                int num3 = (int)Math.Ceiling(count / (double)num);
-                for (int i = 0; i < count; i += num2)
+                node = branch;
+                int sliceSize = (int)(Math.Ceiling(count / (double)capacity) * Math.Ceiling(Math.Sqrt(capacity)));
+                int groupSize = (int)Math.Ceiling(count / (double)capacity);
+                for (int i = 0; i < count; i += sliceSize)
                 {
-                    int count2 = (i + num2 >= rTreeNodes.Count) ? (rTreeNodes.Count - i) : num2;
-                    List<RTreeNode> range = rTreeNodes.GetRange(i, count2);
-                    for (int j = 0; j < range.Count; j += num3)
+                    int sliceCount = (i + sliceSize >= items.Count) ? (items.Count - i) : sliceSize;
+                    List<RTreeNode> slice = items.GetRange(i, sliceCount);
+                    for (int j = 0; j < slice.Count; j += groupSize)
                     {
-                        int count3 = (j + num3 >= range.Count) ? (range.Count - j) : num3;
-                        RTreeNode rTreeNode4 = Method0(range.GetRange(j, count3), int_2 + 1, height - 1);
-                        rTreeNode4.Parent = rTreeNode2;
-                        rTreeNode2.Children.Add(rTreeNode4);
+                        int groupCount = (j + groupSize >= slice.Count) ? (slice.Count - j) : groupSize;
+                        RTreeNode child = BuildSubtree(slice.GetRange(j, groupCount), depth + 1, height - 1);
+                        child.Parent = node;
+                        node.Children.Add(child);
                     }
                 }
             }
-            Smethod4(rTreeNode2);
-            return rTreeNode2;
+            RecalculateEnvelope(node);
+            return node;
         }
 
-        private static void Smethod0(RTreeNode? rTreeNode, List<RTreeNode> rTreeNodes)
+        private static void CollectItems(RTreeNode? node, List<RTreeNode> items)
         {
-            Stack<RTreeNode> stack = new();
-            while (rTreeNode != null)
+            Stack<RTreeNode> pending = new();
+            while (node != null)
             {
-                if (rTreeNode.IsLeaf)
+                if (node.IsLeaf)
                 {
-                    rTreeNodes.AddRange(rTreeNode.Children);
+                    items.AddRange(node.Children);
                 }
                 else
                 {
-                    foreach (RTreeNode child in rTreeNode.Children)
+                    foreach (RTreeNode child in node.Children)
                     {
-                        stack.Push(child);
+                        pending.Push(child);
                     }
                 }
-                _ = stack.TryPop(out rTreeNode);
+                _ = pending.TryPop(out node);
             }
         }
 
-        private void Method_1(RTreeNode rtreeNode_1, int int_2)
+        private void InsertAtLevel(RTreeNode node, int level)
         {
-            Envelope envelope = rtreeNode_1.Envelope;
-            List<RTreeNode> list = [];
-            RTreeNode? rTreeNode = Method2(envelope, rtreeNode_0, int_2, list);
-            if (rTreeNode != null)
+            Envelope envelope = node.Envelope;
+            List<RTreeNode> path = [];
+            RTreeNode? target = ChooseSubtree(envelope, root, level, path);
+            if (target != null)
             {
-                rTreeNode.Children.Add(rtreeNode_1);
-                rTreeNode.Envelope.Extend(envelope);
-                rtreeNode_1.Parent = rTreeNode;
-                while (int_2 >= 0 && list[int_2].Children.Count > int_0)
+                target.Children.Add(node);
+                target.Envelope.Extend(envelope);
+                node.Parent = target;
+                while (level >= 0 && path[level].Children.Count > maxChildren)
                 {
-                    Method3(list, int_2);
-                    int_2--;
+                    SplitNode(path, level);
+                    level--;
                 }
-                Smethod7(envelope, list, int_2);
+                ExtendPath(envelope, path, level);
             }
         }
 
-        private static double Smethod2(Envelope firstEnvelope, Envelope secondEnvelope)
+        private static double UnclampedOverlapArea(Envelope firstEnvelope, Envelope secondEnvelope)
         {
-            double num = Math.Max(firstEnvelope.X1, secondEnvelope.X1);
-            double num2 = Math.Max(firstEnvelope.Y1, secondEnvelope.Y1);
-            double num3 = Math.Min(firstEnvelope.X2, secondEnvelope.X2);
-            double num4 = Math.Min(firstEnvelope.Y2, secondEnvelope.Y2);
-            return (num3 - num) * (num4 - num2);
+            double left = Math.Max(firstEnvelope.X1, secondEnvelope.X1);
+            double bottom = Math.Max(firstEnvelope.Y1, secondEnvelope.Y1);
+            double right = Math.Min(firstEnvelope.X2, secondEnvelope.X2);
+            double top = Math.Min(firstEnvelope.Y2, secondEnvelope.Y2);
+            return (right - left) * (top - bottom);
         }
 
-        private static double Smethod3(Envelope firstEnvelope, Envelope secondEnvelope)
+        private static double OverlapArea(Envelope firstEnvelope, Envelope secondEnvelope)
         {
-            double num = Math.Max(firstEnvelope.X1, secondEnvelope.X1);
-            double num2 = Math.Max(firstEnvelope.Y1, secondEnvelope.Y1);
-            double num3 = Math.Min(firstEnvelope.X2, secondEnvelope.X2);
-            double num4 = Math.Min(firstEnvelope.Y2, secondEnvelope.Y2);
-            return Math.Max(0.0, num3 - num) * Math.Max(0.0, num4 - num2);
+            double left = Math.Max(firstEnvelope.X1, secondEnvelope.X1);
+            double bottom = Math.Max(firstEnvelope.Y1, secondEnvelope.Y1);
+            double right = Math.Min(firstEnvelope.X2, secondEnvelope.X2);
+            double top = Math.Min(firstEnvelope.Y2, secondEnvelope.Y2);
+            return Math.Max(0.0, right - left) * Math.Max(0.0, top - bottom);
         }
 
-        private static RTreeNode? Method2(Envelope envelope, RTreeNode? rtreeNode_1, int int_2, List<RTreeNode> rTreeNodes)
+        private static RTreeNode? ChooseSubtree(Envelope envelope, RTreeNode? node, int level, List<RTreeNode> path)
         {
-            if (rtreeNode_1 == null)
+            if (node == null)
             {
                 return null;
             }
-            while (rtreeNode_1 is not null)
+            while (node is not null)
             {
-                rTreeNodes.Add(rtreeNode_1);
-                if (rtreeNode_1.IsLeaf || rTreeNodes.Count - 1 == int_2)
+                path.Add(node);
+                if (node.IsLeaf || path.Count - 1 == level)
                 {
                     break;
                 }
-                double num = double.MaxValue;
-                double maxValue = double.MaxValue;
-                RTreeNode? rTreeNode = null;
-                for (int i = 0; i < rtreeNode_1.Children.Count; i++)
+                double bestArea = double.MaxValue;
+                double bestGrowth = double.MaxValue;
+                RTreeNode? best = null;
+                for (int i = 0; i < node.Children.Count; i++)
                 {
-                    RTreeNode rTreeNode2 = rtreeNode_1.Children[i];
-                    double area = rTreeNode2.Envelope.Area;
-                    double num3 = Smethod2(envelope, rTreeNode2.Envelope) - area;
-                    if (num3 < maxValue)
+                    RTreeNode child = node.Children[i];
+                    double area = child.Envelope.Area;
+                    double growth = UnclampedOverlapArea(envelope, child.Envelope) - area;
+                    if (growth < bestGrowth)
                     {
-                        maxValue = num3;
-                        num = (area < num) ? area : num;
-                        rTreeNode = rTreeNode2;
+                        bestGrowth = growth;
+                        bestArea = (area < bestArea) ? area : bestArea;
+                        best = child;
                     }
-                    else if (num3 == maxValue && area < num)
+                    else if (growth == bestGrowth && area < bestArea)
                     {
-                        num = area;
-                        rTreeNode = rTreeNode2;
+                        bestArea = area;
+                        best = child;
                     }
                 }
-                rtreeNode_1 = rTreeNode;
+                node = best;
             }
-            return rtreeNode_1;
+            return node;
         }
 
-        private void Method3(List<RTreeNode> rTreeNodes, int int_2)
+        private void SplitNode(List<RTreeNode> path, int level)
         {
-            RTreeNode rTreeNode = rTreeNodes[int_2];
-            int count = rTreeNode.Children.Count;
-            Smethod8(rTreeNode, int_1, count);
-            RTreeNode parent = new()
+            RTreeNode node = path[level];
+            int count = node.Children.Count;
+            SortChildrenForSplit(node, minChildren, count);
+            RTreeNode sibling = new()
             {
-                Height = rTreeNode.Height
+                Height = node.Height
             };
-            int num = Method5(rTreeNode, int_1, count);
-            List<RTreeNode> range = rTreeNode.Children.GetRange(num, rTreeNode.Children.Count - num);
-            parent.Children.AddRange(range);
-            range.ForEach(rTreeNode3 =>
+            int splitIndex = ChooseSplitIndex(node, minChildren, count);
+            List<RTreeNode> moved = node.Children.GetRange(splitIndex, node.Children.Count - splitIndex);
+            sibling.Children.AddRange(moved);
+            moved.ForEach(child =>
             {
-                rTreeNode3.Parent = parent;
+                child.Parent = sibling;
             });
-            rTreeNode.Children.RemoveRange(num, rTreeNode.Children.Count - num);
-            if (rTreeNode.IsLeaf)
+            node.Children.RemoveRange(splitIndex, node.Children.Count - splitIndex);
+            if (node.IsLeaf)
             {
-                parent.IsLeaf = true;
+                sibling.IsLeaf = true;
             }
-            Smethod4(rTreeNode);
-            Smethod4(parent);
-            if (int_2 > 0)
+            RecalculateEnvelope(node);
+            RecalculateEnvelope(sibling);
+            if (level > 0)
             {
-                RTreeNode rTreeNode2 = rTreeNodes[int_2 - 1];
-                rTreeNode2.Children.Add(parent);
-                parent.Parent = rTreeNode2;
+                RTreeNode parentNode = path[level - 1];
+                parentNode.Children.Add(sibling);
+                sibling.Parent = parentNode;
             }
             else
             {
-                Method4(rTreeNode, parent);
+                SplitRoot(node, sibling);
             }
         }
 
-        private void Method4(RTreeNode firstRTreeNode, RTreeNode secondRTreeNode)
+        private void SplitRoot(RTreeNode firstRTreeNode, RTreeNode secondRTreeNode)
         {
-            rtreeNode_0 = new RTreeNode
+            root = new RTreeNode
             {
                 Children = { firstRTreeNode, secondRTreeNode },
                 Height = firstRTreeNode.Height + 1
             };
-            firstRTreeNode.Parent = rtreeNode_0;
-            secondRTreeNode.Parent = rtreeNode_0;
-            Smethod4(rtreeNode_0);
+            firstRTreeNode.Parent = root;
+            secondRTreeNode.Parent = root;
+            RecalculateEnvelope(root);
         }
 
-        private static int Method5(RTreeNode rTreeNode, int int_2, int count)
+        private static int ChooseSplitIndex(RTreeNode node, int minEntries, int count)
         {
-            double num = double.MaxValue;
-            double maxValue = double.MaxValue;
-            int result = 0;
-            for (int i = int_2; i <= count - int_2; i++)
+            double bestOverlap = double.MaxValue;
+            double bestArea = double.MaxValue;
+            int bestIndex = 0;
+            for (int i = minEntries; i <= count - minEntries; i++)
             {
-                Envelope envelope = Smethod6(rTreeNode, 0, i);
-                Envelope envelope2 = Smethod6(rTreeNode, i, count);
-                double num3 = Smethod3(envelope, envelope2);
-                double num4 = envelope.Area + envelope2.Area;
-                if (num3 < num)
+                Envelope firstHalf = EnvelopeOfChildren(node, 0, i);
+                Envelope secondHalf = EnvelopeOfChildren(node, i, count);
+                double overlap = OverlapArea(firstHalf, secondHalf);
+                double totalArea = firstHalf.Area + secondHalf.Area;
+                if (overlap < bestOverlap)
                 {
-                    num = num3;
-                    result = i;
-                    maxValue = (num4 < maxValue) ? num4 : maxValue;
+                    bestOverlap = overlap;
+                    bestIndex = i;
+                    bestArea = (totalArea < bestArea) ? totalArea : bestArea;
                 }
-                else if (num3 == num && num4 < maxValue)
+                else if (overlap == bestOverlap && totalArea < bestArea)
                 {
-                    maxValue = num4;
-                    result = i;
+                    bestArea = totalArea;
+                    bestIndex = i;
                 }
             }
-            return result;
+            return bestIndex;
         }
 
-        private void Method6(RTreeNode rtreeNode_1)
+        private void CondenseFrom(RTreeNode start)
         {
-            RTreeNode? rTreeNode = rtreeNode_1;
+            RTreeNode? node = start;
             while (true)
             {
-                if (rTreeNode == null)
+                if (node == null)
                 {
                     return;
                 }
-                if (rTreeNode.Children.Count == 0)
+                if (node.Children.Count == 0)
                 {
-                    RTreeNode? parent = rTreeNode.Parent;
+                    RTreeNode? parent = node.Parent;
                     if (parent == null)
                     {
                         break;
                     }
-                    _ = parent.Children.Remove(rTreeNode);
-                    rTreeNode = parent;
+                    _ = parent.Children.Remove(node);
+                    node = parent;
                 }
                 else
                 {
-                    Smethod4(rTreeNode);
-                    rTreeNode = rTreeNode.Parent;
+                    RecalculateEnvelope(node);
+                    node = node.Parent;
                 }
             }
             Clear();
         }
 
-        private static void Smethod4(RTreeNode rTreeNode)
+        private static void RecalculateEnvelope(RTreeNode node)
         {
-            rTreeNode.Envelope = Smethod6(rTreeNode, 0, rTreeNode.Children.Count);
+            node.Envelope = EnvelopeOfChildren(node, 0, node.Children.Count);
         }
 
-        private static Envelope Smethod6(RTreeNode rTreeNode, int int_2, int count)
+        private static Envelope EnvelopeOfChildren(RTreeNode node, int start, int end)
         {
-            Envelope envelope = new(rTreeNode.Children[int_2].Envelope);
-            for (int i = int_2 + 1; i < count; i++)
+            Envelope envelope = new(node.Children[start].Envelope);
+            for (int i = start + 1; i < end; i++)
             {
-                envelope.Extend(rTreeNode.Children[i].Envelope);
+                envelope.Extend(node.Children[i].Envelope);
             }
             return envelope;
         }
 
-        private static void Smethod7(Envelope envelope, List<RTreeNode> rTreeNodes, int int_2)
+        private static void ExtendPath(Envelope envelope, List<RTreeNode> path, int level)
         {
-            for (int num = int_2; num >= 0; num--)
+            for (int i = level; i >= 0; i--)
             {
-                rTreeNodes[num].Envelope.Extend(envelope);
+                path[i].Envelope.Extend(envelope);
             }
         }
 
-        private static void Smethod8(RTreeNode rTreeNode, int int_2, int count)
+        private static void SortChildrenForSplit(RTreeNode rTreeNode, int int_2, int count)
         {
-            _ = Smethod11(rTreeNode, int_2, count, Smethod10);
+            _ = SortAndSumMargins(rTreeNode, int_2, count, CompareByLeftEdge);
         }
 
-        private static int Smethod9(double double_0, double double_1)
+        private static int Compare(double double_0, double double_1)
         {
             return double_0 < double_1 ? -1 : double_0 > double_1 ? 1 : 0;
         }
 
-        private static int Smethod10(RTreeNode firstRTreeNode, RTreeNode secondRTreeNode)
+        private static int CompareByLeftEdge(RTreeNode firstRTreeNode, RTreeNode secondRTreeNode)
         {
-            return Smethod9(firstRTreeNode.Envelope.X1, secondRTreeNode.Envelope.X1);
+            return Compare(firstRTreeNode.Envelope.X1, secondRTreeNode.Envelope.X1);
         }
 
-        private static double Smethod11(RTreeNode rtreeNode_1, int int_2, int count, Comparison<RTreeNode> comparison_0)
+        private static double SortAndSumMargins(RTreeNode rtreeNode_1, int int_2, int count, Comparison<RTreeNode> comparison_0)
         {
             rtreeNode_1.Children.Sort(comparison_0);
-            Envelope envelope = Smethod6(rtreeNode_1, 0, int_2);
-            Envelope envelope2 = Smethod6(rtreeNode_1, count - int_2, count);
+            Envelope envelope = EnvelopeOfChildren(rtreeNode_1, 0, int_2);
+            Envelope envelope2 = EnvelopeOfChildren(rtreeNode_1, count - int_2, count);
             double num = envelope.Margin + envelope2.Margin;
             for (int i = int_2; i < count - int_2; i++)
             {
