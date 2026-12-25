@@ -10,50 +10,50 @@ namespace SteelsFab.CadCam.Shared.Core
     [SupportedOSPlatform("windows")]
     internal class ShellShortcutReader
     {
-        public static string? ReadTarget(string string_0)
+        public static string? ReadTarget(string path)
         {
-            if (!string.Equals(Path.GetExtension(string_0), ".lnk", StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(Path.GetExtension(path), ".lnk", StringComparison.OrdinalIgnoreCase))
             {
                 return null;
             }
-            string? text = ReadTargetFromShell(string_0);
-            return string.IsNullOrEmpty(text) ? ReadTargetFromFile(string_0) : text;
+            string? text = ReadTargetFromShell(path);
+            return string.IsNullOrEmpty(text) ? ReadTargetFromFile(path) : text;
         }
 
-        private static string ReadTargetFromFile(string string_0)
+        private static string ReadTargetFromFile(string path)
         {
             try
             {
-                FileStream fileStream = File.Open(string_0, FileMode.Open, FileAccess.Read);
-                using BinaryReader binaryReader = new(fileStream);
-                _ = fileStream.Seek(20L, SeekOrigin.Begin);
-                uint num = binaryReader.ReadUInt32();
-                if ((num & 1) == 1)
+                using FileStream stream = File.Open(path, FileMode.Open, FileAccess.Read);
+                using BinaryReader reader = new(stream);
+                _ = stream.Seek(20L, SeekOrigin.Begin);
+                uint flags = reader.ReadUInt32();
+                if ((flags & 1) == 1)
                 {
-                    _ = fileStream.Seek(76L, SeekOrigin.Begin);
-                    uint num2 = binaryReader.ReadUInt16();
-                    _ = fileStream.Seek(num2, SeekOrigin.Current);
+                    _ = stream.Seek(76L, SeekOrigin.Begin);
+                    uint idListLength = reader.ReadUInt16();
+                    _ = stream.Seek(idListLength, SeekOrigin.Current);
                 }
-                long position = fileStream.Position;
-                uint num3 = binaryReader.ReadUInt32();
-                _ = fileStream.Seek(12L, SeekOrigin.Current);
-                uint num4 = binaryReader.ReadUInt32();
-                _ = fileStream.Seek(position + num4, SeekOrigin.Begin);
-                long num5 = num3 + position - fileStream.Position - 2L;
-                if (num5 < 0L)
+                long infoStart = stream.Position;
+                uint infoSize = reader.ReadUInt32();
+                _ = stream.Seek(12L, SeekOrigin.Current);
+                uint basePathOffset = reader.ReadUInt32();
+                _ = stream.Seek(infoStart + basePathOffset, SeekOrigin.Begin);
+                long length = infoSize + infoStart - stream.Position - 2L;
+                if (length < 0L)
                 {
                     return "";
                 }
-                char[] value = binaryReader.ReadChars((int)num5);
-                string text = new(value);
-                int num6 = text.IndexOf("\0\0", StringComparison.Ordinal);
-                if (num6 > -1)
+                char[] characters = reader.ReadChars((int)length);
+                string text = new(characters);
+                int end = text.IndexOf("\0\0", StringComparison.Ordinal);
+                if (end > -1)
                 {
-                    int startIndex = text.IndexOf("\\\\", num6 + 2, StringComparison.Ordinal) + 2;
-                    startIndex = text.IndexOf('\0', startIndex, StringComparison.Ordinal) + 1;
-                    string text2 = text[..num6];
-                    string text3 = text[startIndex..];
-                    return text2 + text3;
+                    int suffixStart = text.IndexOf("\\\\", end + 2, StringComparison.Ordinal) + 2;
+                    suffixStart = text.IndexOf('\0', suffixStart, StringComparison.Ordinal) + 1;
+                    string basePath = text[..end];
+                    string suffix = text[suffixStart..];
+                    return basePath + suffix;
                 }
                 return text;
             }
@@ -63,14 +63,14 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static string? ReadTargetFromShell(string string_0)
+        private static string? ReadTargetFromShell(string path)
         {
             try
             {
                 // WScript.Shell, called late-bound so that no interface declarations are needed.
                 Type shellType = Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")) ?? throw new UnreachableException("The shortcut class has no type.");
                 dynamic shell = Activator.CreateInstance(shellType) ?? throw new UnreachableException("The shortcut class has no instance.");
-                return shell.CreateShortcut(string_0).TargetPath;
+                return shell.CreateShortcut(path).TargetPath;
             }
             catch (COMException)
             {
