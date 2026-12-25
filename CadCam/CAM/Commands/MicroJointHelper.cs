@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (IsPointsConnected(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint))
                 {
-                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (IsValidObjectToGenerateMicroJoint(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         firstLine.LineParam.EndPoint = secondLine.LineParam.EndPoint;
                         removed.Add(secondLine);
@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstLine.LineParam.StartPoint, secondLine.LineParam.EndPoint))
                 {
-                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (IsValidObjectToGenerateMicroJoint(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         firstLine.LineParam.StartPoint = secondLine.LineParam.StartPoint;
                         removed.Add(secondLine);
@@ -132,7 +132,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstLine.LineParam.StartPoint, secondLine.LineParam.StartPoint))
                 {
-                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (IsValidObjectToGenerateMicroJoint(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         LineTool line = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                         firstLine.LineParam.StartPoint = line.LineParam.StartPoint;
@@ -145,7 +145,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstLine.LineParam.EndPoint, secondLine.LineParam.EndPoint))
                 {
-                    if (CanMerge(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
+                    if (IsValidObjectToGenerateMicroJoint(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
                         LineTool line2 = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                         firstLine.LineParam.EndPoint = line2.LineParam.EndPoint;
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (IsPointsConnected(firstArc.ArcParam.EndPoint, secondArc.ArcParam.StartPoint))
                 {
-                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
+                    if (IsValidObjectToGenerateMicroJoint(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
                         firstArc.ArcParam.EndPoint = secondArc.ArcParam.EndPoint;
                         removed.Add(secondArc);
@@ -183,7 +183,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.EndPoint))
                 {
-                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
+                    if (IsValidObjectToGenerateMicroJoint(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
                         firstArc.ArcParam.StartPoint = secondArc.ArcParam.StartPoint;
                         removed.Add(secondArc);
@@ -193,9 +193,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                         secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
-                else if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.StartPoint))
+                else if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.StartPoint)
+                    || IsPointsConnected(firstArc.ArcParam.EndPoint, secondArc.ArcParam.EndPoint))
                 {
-                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
+                    if (IsValidObjectToGenerateMicroJoint(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
                         UnitPoint centerPoint = secondArc.ArcParam.CenterPoint;
                         double radius = secondArc.ArcParam.Radius;
@@ -209,29 +210,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         };
                         ArcTool arc = ArcTool.GetArc(arcParameter);
                         firstArc.ArcParam.EndPoint = arc.ArcParam.EndPoint;
-                        removed.Add(secondArc);
-                    }
-                    else
-                    {
-                        secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
-                    }
-                }
-                else if (IsPointsConnected(firstArc.ArcParam.EndPoint, secondArc.ArcParam.EndPoint))
-                {
-                    if (CanMerge(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
-                    {
-                        UnitPoint centerPoint2 = secondArc.ArcParam.CenterPoint;
-                        double radius2 = secondArc.ArcParam.Radius;
-                        UnitPoint startPoint2 = secondArc.ArcParam.StartPoint;
-                        UnitPoint endPoint2 = secondArc.ArcParam.EndPoint;
-                        CommonEnums.EArc3PDirection dir2 = secondArc.ArcParam.Direction = firstArc.ArcParam.Direction;
-                        ArcParameter arcParameter2 = new(centerPoint2, radius2, startPoint2, endPoint2, dir2, secondArc.ArcParam.IsGenerated)
-                        {
-                            IsLastCut = secondArc.ArcParam.IsLastCut,
-                            CutEdgeNotCutEdgeInfo = secondArc.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
-                        };
-                        ArcTool arc2 = ArcTool.GetArc(arcParameter2);
-                        firstArc.ArcParam.EndPoint = arc2.ArcParam.EndPoint;
                         removed.Add(secondArc);
                     }
                     else
@@ -270,11 +248,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         public static bool HasMicroJoint(IReadOnlyList<IDrawObject> drawObjects)
         {
             return drawObjects.Any(LeadHelper.HasMicroJoint);
-        }
-
-        private static bool CanMerge(IDrawObject drawObject)
-        {
-            return IsValidObjectToGenerateMicroJoint(drawObject);
         }
 
         internal static void RemoveLeadPoints(CloseShapeTool closeShape, ToolPath toolPath)
@@ -583,7 +556,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> piece = [];
             foreach (IDrawObject edge in edges)
             {
-                if (IsSplitPoint(edge))
+                if (LeadHelper.HasMicroJoint(edge))
                 {
                     if (piece.Count > 0)
                     {
@@ -622,11 +595,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             });
             _ = pieces.RemoveAll(piece => piece.IsNullOrEmpty());
             return pieces;
-        }
-
-        private static bool IsSplitPoint(IDrawObject drawObject)
-        {
-            return LeadHelper.HasMicroJoint(drawObject);
         }
 
         internal static List<List<IDrawObject>> SplitAtMicroJoints(List<IDrawObject> edges, bool keepMicroJoints)
