@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 List<IDrawObject> originalEdges = original.CloseShapeParam.DrawingObjects;
                 CloseShapeTool? originalTop = original.TopBevelCloseShape;
                 CloseShapeTool? originalBottom = original.BottomBevelCloseShape;
-                LoadMaterialThicknessDetails();
+                FetchMaterialThicknessDetails();
                 SetOffsetFailedProperty(closeShape, offsetFailed: false);
                 CloseShapeTool prepared = ShapeHelper.CloneCloseShapeWithSameId(closeShape);
                 PrepareForOffset(prepared);
@@ -290,11 +290,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         public static void FetchMaterialThicknessDetails()
         {
-            LoadMaterialThicknessDetails();
-        }
-
-        private static void LoadMaterialThicknessDetails()
-        {
             if (MaterialThicknessDetails != null && MaterialThicknessDetails.Rows.Count > 0)
             {
                 return;
@@ -356,7 +351,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
 
         public static double GetBevelCuttingSpeed(double angle, double thickness)
         {
-            LoadMaterialThicknessDetails();
+            FetchMaterialThicknessDetails();
             if (MaterialThicknessDetails != null && MaterialThicknessDetails.Rows.Count != 0)
             {
                 double slantThickness = thickness / Math.Cos(ConversionHelper.DegressToRadians(angle));
@@ -451,10 +446,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 edge.ShapeParam.Bevel.OffsetTopBevel = false;
                             }
                             edge.BevelObjects.TopBevelAttachedObjects = [];
-                            if (edge.BevelObjects.TopBevelAttachedObjects == null)
-                            {
-                                edge.BevelObjects.TopBevelAttachedObjects = [];
-                            }
                             AttachBevelObjects(edge, orphaned, bevelCuttingType);
                             edge.BevelObjects.TopBevelObject = offsetEdge.BevelObjects.TopBevelObject;
                             if (offsetEdge.BevelObjects.TopBevelAttachedObjects != null)
@@ -468,10 +459,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
                                 edge.ShapeParam.Bevel.OffsetBottomBevel = false;
                             }
                             edge.BevelObjects.BottomBevelAttachedObjects = [];
-                            if (edge.BevelObjects.BottomBevelAttachedObjects == null)
-                            {
-                                edge.BevelObjects.BottomBevelAttachedObjects = [];
-                            }
                             AttachBevelObjects(edge, orphaned, bevelCuttingType);
                             edge.BevelObjects.BottomBevelObject = offsetEdge.BevelObjects.BottomBevelObject;
                             if (offsetEdge.BevelObjects.BottomBevelAttachedObjects != null)
@@ -656,7 +643,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             }
                         }
                     });
-                    LoadMaterialThicknessDetails();
+                    FetchMaterialThicknessDetails();
                     SetOffsetFailedProperty(contour, offsetFailed: false);
                     CloseShapeTool prepared = ShapeHelper.CloneCloseShapeWithSameId(contour);
                     if (!NeedsOffset(bevelCuttingType, prepared))
