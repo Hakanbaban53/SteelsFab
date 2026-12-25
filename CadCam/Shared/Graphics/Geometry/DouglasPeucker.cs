@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     internal static class DouglasPeucker
     {
-        public static IReadOnlyList<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> drawObjects, float float0)
+        public static IReadOnlyList<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> drawObjects, float simplifyTolerance)
         {
             List<UnitPoint> list = [];
             List<IDrawObject> otherDrawObjects = [];
@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 {
                     if (list.Count > 0)
                     {
-                        otherDrawObjects.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
+                        otherDrawObjects.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, simplifyTolerance)]));
                         list.Clear();
                     }
                     otherDrawObjects.Add(item);
@@ -32,20 +32,20 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             }
             if (list.Count > 0)
             {
-                otherDrawObjects.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
+                otherDrawObjects.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, simplifyTolerance)]));
                 list.Clear();
             }
             return otherDrawObjects;
         }
 
         [return: NotNullIfNotNull(nameof(unitPoints))]
-        public static List<UnitPoint>? DouglasPeuckerReduction(List<UnitPoint>? unitPoints, double double0)
+        public static List<UnitPoint>? DouglasPeuckerReduction(List<UnitPoint>? unitPoints, double simplifyTolerance)
         {
             if (unitPoints != null && unitPoints.Count >= 3)
             {
                 int num = unitPoints.Count - 1;
                 List<int> list_1 = [0, num];
-                Smethod0(unitPoints, 0, num, double0, ref list_1);
+                Smethod0(unitPoints, 0, num, simplifyTolerance, ref list_1);
                 List<UnitPoint> list = [];
                 list_1.Sort();
                 {
@@ -59,7 +59,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return unitPoints;
         }
 
-        private static void Smethod0(List<UnitPoint> unitPoints, int int_0, int int_1, double double_0, ref List<int> list_1)
+        private static void Smethod0(List<UnitPoint> unitPoints, int int_0, int int_1, double simplifyTolerance, ref List<int> list_1)
         {
             double num = 0.0;
             int num2 = 0;
@@ -72,11 +72,11 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                     num2 = i;
                 }
             }
-            if (num > double_0 && num2 != 0)
+            if (num > simplifyTolerance && num2 != 0)
             {
                 list_1.Add(num2);
-                Smethod0(unitPoints, int_0, num2, double_0, ref list_1);
-                Smethod0(unitPoints, num2, int_1, double_0, ref list_1);
+                Smethod0(unitPoints, int_0, num2, simplifyTolerance, ref list_1);
+                Smethod0(unitPoints, num2, int_1, simplifyTolerance, ref list_1);
             }
         }
 
