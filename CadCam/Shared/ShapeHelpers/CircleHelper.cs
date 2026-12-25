@@ -8,41 +8,41 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     internal partial class CircleHelper
     {
 
-        public static bool CircleHitPoint(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1)
+        public static bool CircleHitPoint(UnitPoint firstUnitPoint, double double0, UnitPoint secondUnitPoint)
         {
-            double num = unitPoint0.X - double0;
-            double num2 = unitPoint0.X + double0;
-            if (!(unitPoint1.X < num) && unitPoint1.X <= num2)
+            double num = firstUnitPoint.X - double0;
+            double num2 = firstUnitPoint.X + double0;
+            if (!(secondUnitPoint.X < num) && secondUnitPoint.X <= num2)
             {
-                double num3 = unitPoint0.Y - double0;
-                double num4 = unitPoint0.Y + double0;
-                return unitPoint1.Y >= num3 && unitPoint1.Y <= num4;
+                double num3 = firstUnitPoint.Y - double0;
+                double num4 = firstUnitPoint.Y + double0;
+                return secondUnitPoint.Y >= num3 && secondUnitPoint.Y <= num4;
             }
             return false;
         }
 
-        public static bool CircleHitPointFloating(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1)
+        public static bool CircleHitPointFloating(UnitPoint firstUnitPoint, double double0, UnitPoint secondUnitPoint)
         {
-            double num = unitPoint0.XWhole - double0;
-            double num2 = unitPoint0.XWhole + double0;
-            if (!(unitPoint1.XWhole < num) && unitPoint1.XWhole <= num2)
+            double num = firstUnitPoint.XWhole - double0;
+            double num2 = firstUnitPoint.XWhole + double0;
+            if (!(secondUnitPoint.XWhole < num) && secondUnitPoint.XWhole <= num2)
             {
-                double num3 = unitPoint0.YWhole - double0;
-                double num4 = unitPoint0.YWhole + double0;
-                return unitPoint1.YWhole >= num3 && unitPoint1.YWhole <= num4;
+                double num3 = firstUnitPoint.YWhole - double0;
+                double num4 = firstUnitPoint.YWhole + double0;
+                return secondUnitPoint.YWhole >= num3 && secondUnitPoint.YWhole <= num4;
             }
             return false;
         }
 
-        public static bool CircleHitPointFloating(ref double double0, ref double double1, double double2, ref UnitPoint unitPoint0)
+        public static bool CircleHitPointFloating(ref double double0, ref double double1, double double2, ref UnitPoint unitPoint)
         {
             double num = double0 - double2;
             double num2 = double0 + double2;
-            if (!(unitPoint0.XWhole < num) && unitPoint0.XWhole <= num2)
+            if (!(unitPoint.XWhole < num) && unitPoint.XWhole <= num2)
             {
                 double num3 = double1 - double2;
                 double num4 = double1 + double2;
-                return unitPoint0.YWhole >= num3 && unitPoint0.YWhole <= num4;
+                return unitPoint.YWhole >= num3 && unitPoint.YWhole <= num4;
             }
             return false;
         }
@@ -60,21 +60,21 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInCircle(ref double double0, ref double double1, ref double double2, ref UnitPoint unitPoint0, double double3)
+        public static bool IsPointInCircle(ref double double0, ref double double1, ref double double2, ref UnitPoint unitPoint, double double3)
         {
-            double num = PointHelper.Distance(ref double0, ref double1, ref unitPoint0);
+            double num = PointHelper.Distance(ref double0, ref double1, ref unitPoint);
             return num >= double2 - double3 && num <= double2 + double3;
         }
 
-        public static bool IsPointInCircle(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1)
+        public static bool IsPointInCircle(UnitPoint firstUnitPoint, double double0, UnitPoint secondUnitPoint, double double1)
         {
-            double num = PointHelper.Distance(unitPoint0, unitPoint1);
+            double num = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
             return num >= double0 - double1 && num <= double0 + double1;
         }
 
-        public static bool IsPointInsideCircle(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1)
+        public static bool IsPointInsideCircle(UnitPoint firstUnitPoint, double double0, UnitPoint secondUnitPoint)
         {
-            double num = PointHelper.Distance(unitPoint0, unitPoint1);
+            double num = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
             return num < double0;
         }
 
@@ -91,17 +91,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num < circle.Radius;
         }
 
-        public static bool PointInPoint(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
+        public static bool PointInPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double0)
         {
-            return !unitPoint0.IsEmpty && !unitPoint1.IsEmpty && unitPoint0.X >= unitPoint1.X - double0 && unitPoint0.X <= unitPoint1.X + double0 && unitPoint0.Y >= unitPoint1.Y - double0 && unitPoint0.Y <= unitPoint1.Y + double0;
+            return !firstUnitPoint.IsEmpty && !secondUnitPoint.IsEmpty && firstUnitPoint.X >= secondUnitPoint.X - double0 && firstUnitPoint.X <= secondUnitPoint.X + double0 && firstUnitPoint.Y >= secondUnitPoint.Y - double0 && firstUnitPoint.Y <= secondUnitPoint.Y + double0;
         }
 
-        public static UnitPoint NearestPointOnCircle(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1)
+        public static UnitPoint NearestPointOnCircle(UnitPoint firstUnitPoint, double double0, UnitPoint secondUnitPoint, double double1)
         {
-            double num = LineHelper.LineAngleR(unitPoint0, unitPoint1, ConversionHelper.DegressToRadians(double1));
+            double num = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, ConversionHelper.DegressToRadians(double1));
             double num2 = Math.Cos(num) * double0;
             double num3 = Math.Sin(num) * double0;
-            return new UnitPoint(unitPoint0.XWhole + num2, unitPoint0.YWhole + num3);
+            return new UnitPoint(firstUnitPoint.XWhole + num2, firstUnitPoint.YWhole + num3);
         }
 
         public static int CircleCirlceIntersects(double double0, double double1, double double2, double double3, double double4, double double5, ref double double6, ref double double7, ref double double8, ref double double9)
@@ -206,19 +206,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return 2;
         }
 
-        public static UnitPoint PointOnCircleAtAngle(UnitPoint unitPoint0, double double0, double double1)
+        public static UnitPoint PointOnCircleAtAngle(UnitPoint unitPoint, double double0, double double1)
         {
             double num = ConversionHelper.DegressToRadians(double1);
             return new UnitPoint
             {
-                X = (Math.Cos(num) * double0) + unitPoint0.X,
-                Y = (Math.Sin(num) * double0) + unitPoint0.Y
+                X = (Math.Cos(num) * double0) + unitPoint.X,
+                Y = (Math.Sin(num) * double0) + unitPoint.Y
             };
         }
 
-        public static IReadOnlyList<IDrawObject>? ConvertCircleToArcs(CircleTool? circleTool0, bool bool0, int int0)
+        public static IReadOnlyList<IDrawObject>? ConvertCircleToArcs(CircleTool? circle, bool bool0, int int0)
         {
-            if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
+            if (circle != null && !(circle.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
                 CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
@@ -229,19 +229,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 double num2 = 0.0;
                 double double_ = num2 + num;
-                UnitPoint a = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(num2));
+                UnitPoint a = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(num2));
                 for (int i = 0; i < int0; i++)
                 {
-                    UnitPoint unitPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(double_));
-                    ArcParameter arcParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, a, unitPoint, CommonEnums.EArc3PDirection.kCCW)
+                    UnitPoint unitPoint = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(double_));
+                    ArcParameter arcParameter = new(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, a, unitPoint, CommonEnums.EArc3PDirection.kCCW)
                     {
-                        Bevel = BevelShapeHelper.CloneBevelParameters(circleTool0.CircleParam.Bevel),
-                        IsLastCut = circleTool0.CircleParam.IsLastCut,
-                        CutEdgeNotCutEdgeInfo = circleTool0.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
+                        Bevel = BevelShapeHelper.CloneBevelParameters(circle.CircleParam.Bevel),
+                        IsLastCut = circle.CircleParam.IsLastCut,
+                        CutEdgeNotCutEdgeInfo = circle.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
                     };
                     ArcTool arc = ArcTool.GetArc(arcParameter);
-                    arc.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.CopyFamilyId(circleTool0, arc);
+                    arc.BevelOperationMode = circle.BevelOperationMode;
+                    ShapeHelper.CopyFamilyId(circle, arc);
                     list.Add(arc);
                     num2 += num;
                     double_ = num2 + num;
@@ -252,9 +252,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        public static List<IDrawObject>? ConvertCircleToCurves(CircleTool? circleTool0, bool bool0, int int0)
+        public static List<IDrawObject>? ConvertCircleToCurves(CircleTool? circle, bool bool0, int int0)
         {
-            if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
+            if (circle != null && !(circle.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
                 CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
@@ -265,20 +265,20 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 double num2 = 0.0;
                 double num3 = num2 + num;
-                UnitPoint startPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(num2));
+                UnitPoint startPoint = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(num2));
                 for (int i = 0; i < int0; i++)
                 {
-                    UnitPoint unitPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
-                    CurveParameter curveParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW)
+                    UnitPoint unitPoint = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
+                    CurveParameter curveParameter = new(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, startPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW)
                     {
-                        IsGenerated = circleTool0.CircleParam.IsGenerated,
-                        Bevel = BevelShapeHelper.CloneBevelParameters(circleTool0.CircleParam.Bevel),
-                        IsLastCut = circleTool0.CircleParam.IsLastCut,
-                        CutEdgeNotCutEdgeInfo = circleTool0.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
+                        IsGenerated = circle.CircleParam.IsGenerated,
+                        Bevel = BevelShapeHelper.CloneBevelParameters(circle.CircleParam.Bevel),
+                        IsLastCut = circle.CircleParam.IsLastCut,
+                        CutEdgeNotCutEdgeInfo = circle.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
                     };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
-                    curve.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.CopyFamilyId(circleTool0, curve);
+                    curve.BevelOperationMode = circle.BevelOperationMode;
+                    ShapeHelper.CopyFamilyId(circle, curve);
                     list.Add(curve);
                     num2 = (num2 + num) % 360.0;
                     num3 = (num3 + num) % 360.0;
@@ -289,9 +289,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        public static List<IDrawObject>? ConvertCircleToCurves(CircleTool circleTool0, bool bool0, int int0, double double0)
+        public static List<IDrawObject>? ConvertCircleToCurves(CircleTool circle, bool bool0, int int0, double double0)
         {
-            if (circleTool0 != null && !(circleTool0.CircleParam.Radius <= 0.0) && int0 != 0)
+            if (circle != null && !(circle.CircleParam.Radius <= 0.0) && int0 != 0)
             {
                 List<IDrawObject> list = [];
                 CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool0) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
@@ -302,20 +302,20 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 double num2 = double0;
                 double num3 = num2 + num;
-                UnitPoint startPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(num2));
+                UnitPoint startPoint = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(num2));
                 for (int i = 0; i < int0; i++)
                 {
-                    UnitPoint unitPoint = PointOnCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
-                    CurveParameter curveParameter = new(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW)
+                    UnitPoint unitPoint = PointOnCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
+                    CurveParameter curveParameter = new(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, startPoint, unitPoint, CommonEnums.EArc3PDirection.kCCW)
                     {
-                        IsGenerated = circleTool0.CircleParam.IsGenerated,
-                        Bevel = BevelShapeHelper.CloneBevelParameters(circleTool0.CircleParam.Bevel),
-                        IsLastCut = circleTool0.CircleParam.IsLastCut,
-                        CutEdgeNotCutEdgeInfo = circleTool0.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
+                        IsGenerated = circle.CircleParam.IsGenerated,
+                        Bevel = BevelShapeHelper.CloneBevelParameters(circle.CircleParam.Bevel),
+                        IsLastCut = circle.CircleParam.IsLastCut,
+                        CutEdgeNotCutEdgeInfo = circle.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
                     };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
-                    curve.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.CopyFamilyId(circleTool0, curve);
+                    curve.BevelOperationMode = circle.BevelOperationMode;
+                    ShapeHelper.CopyFamilyId(circle, curve);
                     list.Add(curve);
                     num2 = (num2 + num) % 360.0;
                     num3 = (num3 + num) % 360.0;
@@ -326,10 +326,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        public static UnitPoint[] GetPolylinePoints(CircleTool circleTool0, int int0)
+        public static UnitPoint[] GetPolylinePoints(CircleTool circle, int int0)
         {
-            ArgumentNullException.ThrowIfNull(circleTool0);
-            return SampleCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, int0);
+            ArgumentNullException.ThrowIfNull(circle);
+            return SampleCircle(circle.CircleParam.CenterPoint, circle.CircleParam.Radius, int0);
         }
     }
 }

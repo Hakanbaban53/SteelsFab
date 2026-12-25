@@ -67,10 +67,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     double num3 = LineHelper.LineAngle(LiPointOnShape, LoPointOnShape);
                     double num4 = LeadOutLength / (Math.PI * 2.0 * LeadOutRadius) * 360.0;
-                    UnitPoint unitPoint2 = HitUtil.LineEndpoint(LoPointOnShape, ConversionHelper.DegressToRadians(num3), LeadOutRadius, bool0: false);
+                    UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(LoPointOnShape, ConversionHelper.DegressToRadians(num3), LeadOutRadius, bool0: false);
                     double double_3 = num3 + num4 + 180.0;
-                    LeadOutPoint = CircleHelper.PointOnCircle(unitPoint2, LeadOutRadius, double_3, bool0: true);
-                    LeadOutArcCenterPoint = unitPoint2;
+                    LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, LeadOutRadius, double_3, bool0: true);
+                    LeadOutArcCenterPoint = leadOutArcCenterPoint;
                 }
                 else
                 {

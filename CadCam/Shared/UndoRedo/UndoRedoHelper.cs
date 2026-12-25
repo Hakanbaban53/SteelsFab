@@ -106,34 +106,34 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             };
         }
 
-        public static UndoRedoBunch? GetShapeChangesInUndoRedoBunch(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
+        public static UndoRedoBunch? GetShapeChangesInUndoRedoBunch(IReadOnlyList<IDrawObject> firstDrawObjects, IReadOnlyList<IDrawObject> secondDrawObjects)
         {
             List<IUndoRedoBase> list = [];
-            System.ArgumentNullException.ThrowIfNull(list0);
-            System.ArgumentNullException.ThrowIfNull(list1);
-            if (list0.Count != list1.Count)
+            System.ArgumentNullException.ThrowIfNull(firstDrawObjects);
+            System.ArgumentNullException.ThrowIfNull(secondDrawObjects);
+            if (firstDrawObjects.Count != secondDrawObjects.Count)
             {
                 return null;
             }
-            for (int i = 0; i < list0.Count; i++)
+            for (int i = 0; i < firstDrawObjects.Count; i++)
             {
-                if (list0[i] is LineTool && list1[i] is LineTool)
+                if (firstDrawObjects[i] is LineTool && secondDrawObjects[i] is LineTool)
                 {
-                    if (list0[i] is LineTool lineTool && list1[i] is LineTool lineTool2)
+                    if (firstDrawObjects[i] is LineTool lineTool && secondDrawObjects[i] is LineTool line)
                     {
-                        if (!lineTool.LineParam.StartPoint.Equals(lineTool2.LineParam.StartPoint))
+                        if (!lineTool.LineParam.StartPoint.Equals(line.LineParam.StartPoint))
                         {
-                            list.Add(new UndoRedoNodeMove(lineTool.Id, 0, lineTool.LineParam.StartPoint, lineTool2.LineParam.StartPoint));
+                            list.Add(new UndoRedoNodeMove(lineTool.Id, 0, lineTool.LineParam.StartPoint, line.LineParam.StartPoint));
                         }
-                        if (!lineTool.LineParam.EndPoint.Equals(lineTool2.LineParam.EndPoint))
+                        if (!lineTool.LineParam.EndPoint.Equals(line.LineParam.EndPoint))
                         {
-                            list.Add(new UndoRedoNodeMove(lineTool.Id, 1, lineTool.LineParam.EndPoint, lineTool2.LineParam.EndPoint));
+                            list.Add(new UndoRedoNodeMove(lineTool.Id, 1, lineTool.LineParam.EndPoint, line.LineParam.EndPoint));
                         }
                     }
                 }
-                else if (list0[i] is ArcTool && list1[i] is ArcTool)
+                else if (firstDrawObjects[i] is ArcTool && secondDrawObjects[i] is ArcTool)
                 {
-                    if (list0[i] is ArcTool arcTool && list1[i] is ArcTool arcTool2)
+                    if (firstDrawObjects[i] is ArcTool arcTool && secondDrawObjects[i] is ArcTool arcTool2)
                     {
                         if (!arcTool.ArcParam.StartPoint.Equals(arcTool2.ArcParam.StartPoint))
                         {
@@ -147,11 +147,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 }
                 else
                 {
-                    if (list0[i] is not Arc3Tool || list1[i] is not Arc3Tool)
+                    if (firstDrawObjects[i] is not Arc3Tool || secondDrawObjects[i] is not Arc3Tool)
                     {
                         continue;
                     }
-                    if (list0[i] is Arc3Tool arc3Tool && list1[i] is Arc3Tool arc3Tool2)
+                    if (firstDrawObjects[i] is Arc3Tool arc3Tool && secondDrawObjects[i] is Arc3Tool arc3Tool2)
                     {
                         if (!arc3Tool.Arc3Param.P1.Equals(arc3Tool2.Arc3Param.P1))
                         {

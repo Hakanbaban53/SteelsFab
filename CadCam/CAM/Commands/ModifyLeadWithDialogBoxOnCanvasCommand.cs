@@ -160,9 +160,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method_1(LeadPoint leadPoint_2)
+        private void Method_1(LeadPoint leadPoint)
         {
-            leadPoint_1 = leadPoint_2.Clone() as LeadPoint;
+            leadPoint_1 = leadPoint.Clone() as LeadPoint;
         }
 
         private void Method2()
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static bool Smethod0(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_2, bool bool_4)
+        private static bool Smethod0(CloseShapeTool closeShape, LeadPoint leadPoint, bool bool_4)
         {
             LeadSettings defaultLeadSettings = Configuration.GetConfiguration().DefaultLeadSettings;
             bool flag = (defaultLeadSettings.IsInnerLeadOutAsArcSelected ? defaultLeadSettings.InnerLeadOutArcLength : defaultLeadSettings.InnerLeadOutLength) > 0.0;
@@ -222,21 +222,21 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag5;
             if (bool_4)
             {
-                flag5 = !flag2 || closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadInPoint, leadPoint_2.IsOuterLead);
+                flag5 = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
                 if (flag5 && flag)
                 {
-                    flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead);
+                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
             else
             {
-                flag5 = !flag4 || closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadInPoint, leadPoint_2.IsOuterLead);
+                flag5 = !flag4 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
                 if (flag5 && flag3)
                 {
-                    flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead);
+                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
-            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_2, (CloseShapeTool)closeShapeTool_0.Clone());
+            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
         private void Method4()

@@ -35,11 +35,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void Method0()
         {
-            CamCanvas wpfcamCanvas_0 = (CamCanvas)CurrentCanvas;
-            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
-            SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
+            CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
+            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 if (bool_0)
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
@@ -53,10 +53,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     });
                 }
                 wPFCamCanvas.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
+                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
             }, (wPFCamCanvas, sheetInfo_0, int_0) =>
             {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     wPFCamCanvas.ClearAll();
@@ -67,7 +67,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
                 });
                 wPFCamCanvas.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
+                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
             });
             CurrentOperationStatus = CommandEnums.CommandStatus.CleardToolPath;
         }
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1()
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wPFCamCanvas.ToolPath.Clear();
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);

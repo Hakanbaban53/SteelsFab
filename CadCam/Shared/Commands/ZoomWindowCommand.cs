@@ -78,9 +78,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method3(RectangleF rectangleF_0)
+        private void Method3(RectangleF rectangleF)
         {
-            (CurrentCanvas.DirectXCanvas ?? throw new UnreachableException("DirectXCanvas has no value.")).FitToWindow(rectangleF_0);
+            (CurrentCanvas.DirectXCanvas ?? throw new UnreachableException("DirectXCanvas has no value.")).FitToWindow(rectangleF);
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             CurrentCanvas.SelectionRectangle = null;
             CurrentCanvas.DirectXCanvas.DoInvalidate();

@@ -237,8 +237,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             for (int j = 0; j < ControlPoints.Count; j++)
             {
-                UnitPoint value2 = ControlPoints[j] + offset;
-                mControlPoints[j] = value2;
+                UnitPoint unitPoint = ControlPoints[j] + offset;
+                mControlPoints[j] = unitPoint;
             }
             SetDirty(isDirty: true);
         }

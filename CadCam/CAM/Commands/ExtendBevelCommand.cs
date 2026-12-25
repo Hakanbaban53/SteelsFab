@@ -113,39 +113,39 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method3(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_1, UnitPoint unitPoint_1)
+        private void Method3(CommonCanvas commonCanvas, CAMShapeTool camShape, UnitPoint unitPoint)
         {
-            CloseShapeTool closedShapeOuterLayer = camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer();
-            if ((closedShapeOuterLayer.TopBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeOuterLayer.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (closedShapeOuterLayer.BottomBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeOuterLayer.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
+            CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.RequireClosedShapeOuterLayer();
+            if ((closedShapeOuterLayer.TopBevelCloseShape != null && Method4(commonCanvas, closedShapeOuterLayer.TopBevelCloseShape, unitPoint, BevelCuttingType.Top)) || (closedShapeOuterLayer.BottomBevelCloseShape != null && Method4(commonCanvas, closedShapeOuterLayer.BottomBevelCloseShape, unitPoint, BevelCuttingType.Bottom)))
             {
                 return;
             }
-            foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects)
+            foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                if ((closedShapeInnerObject.TopBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeInnerObject.TopBevelCloseShape, unitPoint_1, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && Method4(wpfcommonCanvas_0, closedShapeInnerObject.BottomBevelCloseShape, unitPoint_1, BevelCuttingType.Bottom)))
+                if ((closedShapeInnerObject.TopBevelCloseShape != null && Method4(commonCanvas, closedShapeInnerObject.TopBevelCloseShape, unitPoint, BevelCuttingType.Top)) || (closedShapeInnerObject.BottomBevelCloseShape != null && Method4(commonCanvas, closedShapeInnerObject.BottomBevelCloseShape, unitPoint, BevelCuttingType.Bottom)))
                 {
                     break;
                 }
             }
         }
 
-        private bool Method4(CommonCanvas wpfcommonCanvas_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, BevelCuttingType bevelCuttingType_0)
+        private bool Method4(CommonCanvas commonCanvas, CloseShapeTool closeShape, UnitPoint unitPoint, BevelCuttingType bevelCuttingType)
         {
-            UnitPoint unitPoint_2 = UnitPoint.Empty;
-            UnitPoint unitPoint_3 = UnitPoint.Empty;
+            UnitPoint fixedPoint = UnitPoint.Empty;
+            UnitPoint movingPoint = UnitPoint.Empty;
             bool bool_ = false;
-            foreach (IDrawObject drawingObject in closeShapeTool_1.CloseShapeParam.DrawingObjects)
+            foreach (IDrawObject drawingObject in closeShape.CloseShapeParam.DrawingObjects)
             {
-                if (drawingObject.ObjectType != CommonEnums.EShape.Circle && drawingObject.PointInObject(wpfcommonCanvas_0, unitPoint_1))
+                if (drawingObject.ObjectType != CommonEnums.EShape.Circle && drawingObject.PointInObject(commonCanvas, unitPoint))
                 {
-                    Method5(drawingObject, unitPoint_1, ref unitPoint_2, ref unitPoint_3, ref bool_);
+                    Method5(drawingObject, unitPoint, ref fixedPoint, ref movingPoint, ref bool_);
                     if (FirstObject == null)
                     {
                         FirstObject = new ExtendBevelObjectDetail
                         {
-                            BevelCuttingType = bevelCuttingType_0,
-                            FixedPoint = unitPoint_2,
-                            MovingPoint = unitPoint_3,
+                            BevelCuttingType = bevelCuttingType,
+                            FixedPoint = fixedPoint,
+                            MovingPoint = movingPoint,
                             Object = drawingObject,
                             IsMovingPointStartPoint = bool_
                         };
@@ -156,9 +156,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         SecondObject = new ExtendBevelObjectDetail
                         {
-                            BevelCuttingType = bevelCuttingType_0,
-                            FixedPoint = unitPoint_2,
-                            MovingPoint = unitPoint_3,
+                            BevelCuttingType = bevelCuttingType,
+                            FixedPoint = fixedPoint,
+                            MovingPoint = movingPoint,
                             Object = drawingObject,
                             IsMovingPointStartPoint = bool_
                         };
@@ -170,9 +170,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static void Method5(IDrawObject idrawObject_0, UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref UnitPoint unitPoint_3, ref bool bool_3)
+        private static void Method5(IDrawObject drawObject, UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref UnitPoint unitPoint_3, ref bool bool_3)
         {
-            switch (idrawObject_0)
+            switch (drawObject)
             {
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 case { ObjectType: CommonEnums.EShape.Line }:
                     {
-                        LineTool lineTool = (LineTool)idrawObject_0;
+                        LineTool lineTool = (LineTool)drawObject;
                         double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint_1);
                         double num2 = PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint_1);
                         if (num < num2)

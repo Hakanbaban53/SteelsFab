@@ -1,4 +1,4 @@
-﻿using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Bevel;
 using SteelsFab.CadCam.CAM.Parts;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.ShapeHelpers;
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
 
         private static bool MarkAll(CommonEnums.CutEdgeNotCutEdgeMode mode, CloseShapeTool? contour)
         {
-            contour?.CloseShapeParam.DrawingObjects.ForEach(edge => edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, mode));
+            contour?.CloseShapeParam.DrawingObjects.ForEach(edge => edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: false, mode));
             return contour != null;
         }
 
@@ -102,7 +102,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 return false;
             }
-            chosen.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, mode);
+            chosen.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: false, mode);
             List<IDrawObject> others = [.. edges.Where(candidate => candidate.Id != edge.Id)];
             if (others.Count > 0)
             {
@@ -136,7 +136,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 if (edge.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
                 {
-                    edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                    edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                 }
                 else if (edge.ShapeParam.CutEdgeNotCutEdgeInfo.IsAppliedAutomatically)
                 {
@@ -182,14 +182,14 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             CommonEnums.CutEdgeNotCutEdgeMode mode = ModeOf(previous) == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge || ModeOf(next) == CommonEnums.CutEdgeNotCutEdgeMode.None
                 ? ModeOf(next)
                 : ModeOf(previous);
-            loop.ForEach(edge => edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, mode));
+            loop.ForEach(edge => edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, mode));
         }
 
         /// <summary>Gives a generated edge the mode of the edges before and after it; cut edge only when both are.</summary>
         internal static void InheritMode(IDrawObject previous, IDrawObject next, IDrawObject generated)
         {
             CommonEnums.CutEdgeNotCutEdgeMode mode = ModeOf(previous) == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge ? ModeOf(next) : ModeOf(previous);
-            generated.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, mode);
+            generated.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, mode);
         }
 
         internal static void UpdateGeneratedEdges(CloseShapeTool? contour)
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 }
                 else if (edge.OperationMode.Mode == CommonEnums.EOperationMode.CommoncutIgnore)
                 {
-                    edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                    edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                 }
             }
             return edges;
@@ -295,17 +295,17 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             shape.CAMShapeParam.ClosedShapeInnerObjects.ForEach(contour => RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode.Both, contour));
         }
 
-        public static void RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode removeCutEdgeNotCutEdgeMode0, CloseShapeTool? closeShapeTool0)
+        public static void RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode removeCutEdgeNotCutEdgeMode0, CloseShapeTool? closeShape)
         {
-            if (closeShapeTool0 == null || !HasModes(closeShapeTool0))
+            if (closeShape == null || !HasModes(closeShape))
             {
                 return;
             }
-            foreach (IDrawObject edge in closeShapeTool0.CloseShapeParam.DrawingObjects)
+            foreach (IDrawObject edge in closeShape.CloseShapeParam.DrawingObjects)
             {
                 if (removeCutEdgeNotCutEdgeMode0 == RemoveCutEdgeNotCutEdgeMode.Both || ModeOf(edge) == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
                 {
-                    edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
+                    edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                 }
             }
         }

@@ -24,16 +24,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             currentArrow = null;
         }
 
-        public static void Initialize(CommonCanvas wpfcommonCanvas0, IReadOnlyList<CAMShapeTool>? list0, UnitPoint unitPoint0)
+        public static void Initialize(CommonCanvas wpfcommonCanvas0, IReadOnlyList<CAMShapeTool>? camShapes, UnitPoint unitPoint)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            if (list0 == null || list0.Count == 0)
+            if (camShapes == null || camShapes.Count == 0)
             {
                 return;
             }
 
             Reset();
-            CAMShapeTool? part = list0.FirstOrDefault(candidate => candidate.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint0));
+            CAMShapeTool? part = camShapes.FirstOrDefault(candidate => candidate.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint));
             if (part != null)
             {
                 CommonCutCombination = new CommonCutCombination { SelectedCamShape = part };
@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        public static CommonCutCombination? GetCommonCutGuide(CommonCanvas wpfcommonCanvas0, UnitPoint unitPoint0)
+        public static CommonCutCombination? GetCommonCutGuide(CommonCanvas wpfcommonCanvas0, UnitPoint unitPoint)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             if (CommonCutCombination is not { SelectedCamShape: { } part } selection)
@@ -53,25 +53,25 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             SetArrowCursor(wpfcommonCanvas0);
-            bool onArrow = IsMousePointInArrowRange(currentArrow, unitPoint0);
+            bool onArrow = IsMousePointInArrowRange(currentArrow, unitPoint);
             if (onArrow && GuideTool.IsExistOnCanvas(wpfcommonCanvas0, CommonEnums.EShape.CommonCutGuide))
             {
                 SetHandCursor(wpfcommonCanvas0);
             }
-            else if (!part.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint0))
+            else if (!part.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint))
             {
                 ClearPreview(wpfcommonCanvas0, selection);
                 return selection;
             }
 
-            UpdatePreview(wpfcommonCanvas0, selection, part, unitPoint0, onArrow);
+            UpdatePreview(wpfcommonCanvas0, selection, part, unitPoint, onArrow);
             return selection;
         }
 
-        public static bool IsMousePointInArrowRange(GuideTool? guideTool1, UnitPoint unitPoint0)
+        public static bool IsMousePointInArrowRange(GuideTool? guideTool1, UnitPoint unitPoint)
         {
             return guideTool1?.GuideParam.GuideObjects is { Count: > 0 }
-                && guideTool1.GetRectangle().ContainsIn4Precision(unitPoint0.X, unitPoint0.Y);
+                && guideTool1.GetRectangle().ContainsIn4Precision(unitPoint.X, unitPoint.Y);
         }
 
         public static void SetArrowCursor(CommonCanvas wpfcommonCanvas0)
@@ -179,11 +179,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             canvas.DoInvalidate();
         }
 
-        private static bool FindDestination(CommonCanvas wpfcommonCanvas_0, CommonCutCombination selection,
-            CAMShapeTool camshapeTool_0, LineTool lineTool_0, GuideTool guideTool_1)
+        private static bool FindDestination(CommonCanvas commonCanvas, CommonCutCombination selection,
+            CAMShapeTool camShape, LineTool lineTool_0, GuideTool guide)
         {
-            double arrowAngle = guideTool_1.GuideParam.ArrowAngle;
-            double double_ = (wpfcommonCanvas_0.Width > wpfcommonCanvas_0.Height) ? wpfcommonCanvas_0.Width : wpfcommonCanvas_0.Height;
+            double arrowAngle = guide.GuideParam.ArrowAngle;
+            double double_ = (commonCanvas.Width > commonCanvas.Height) ? commonCanvas.Width : commonCanvas.Height;
             UnitPoint p = HitUtil.LineEndpointFloating(lineTool_0.LineParam.StartPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.StartPoint, p));
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
@@ -194,17 +194,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             LineTool line3 = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.EndPoint, p));
             LineTool line4 = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint));
             LineTool line5 = LineTool.GetLine(new LineParameter(line.LineParam.EndPoint, line3.LineParam.EndPoint));
-            List<IDrawObject> list2 = [line, line4, line3, line5];
-            CloseShapeTool? searchArea = CloseShapeTool.GetClosedShape(list2, 0.0, bool0: false, bool1: false).FirstOrDefault();
+            List<IDrawObject> drawObjects = [line, line4, line3, line5];
+            CloseShapeTool? searchArea = CloseShapeTool.GetClosedShape(drawObjects, 0.0, bool0: false, bool1: false).FirstOrDefault();
             if (searchArea == null)
             {
                 return false;
             }
 
             List<CAMShapeTool> candidates = [];
-            foreach (CAMShapeTool candidate in wpfcommonCanvas_0.DataModel.ActiveLayer.Objects.OfType<CAMShapeTool>())
+            foreach (CAMShapeTool candidate in commonCanvas.DataModel.ActiveLayer.Objects.OfType<CAMShapeTool>())
             {
-                if (candidate == camshapeTool_0 || candidates.Contains(candidate))
+                if (candidate == camShape || candidates.Contains(candidate))
                 {
                     continue;
                 }
@@ -225,8 +225,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             CAMShapeTool target = nearest.Part;
-            if (camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
-                && camshapeTool_0.CommoncutGroupId == target.CommoncutGroupId)
+            if (camShape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
+                && camShape.CommoncutGroupId == target.CommoncutGroupId)
             {
                 if (lineTool_0.OperationMode.Mode != CommonEnums.EOperationMode.Cutting
                     && destination.OperationMode.Mode != CommonEnums.EOperationMode.Cutting)
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
 
-            if (!Smethod7(camshapeTool_0, lineTool_0, target, destination))
+            if (!Smethod7(camShape, lineTool_0, target, destination))
             {
                 return false;
             }
@@ -257,36 +257,36 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static bool Smethod7(CAMShapeTool camshapeTool_0, LineTool lineTool_0, CAMShapeTool camshapeTool_1, LineTool lineTool_1)
+        private static bool Smethod7(CAMShapeTool firstCamShape, LineTool firstLine, CAMShapeTool secondCamShape, LineTool secondLine)
         {
-            double num = Smethod8(camshapeTool_0, lineTool_0);
+            double num = Smethod8(firstCamShape, firstLine);
             if (num == -1.0)
             {
                 return false;
             }
-            double num2 = Smethod8(camshapeTool_1, lineTool_1);
+            double num2 = Smethod8(secondCamShape, secondLine);
             return num2 != -1.0 && Math.Abs(num - num2).Round() == 180.0;
         }
 
-        private static double Smethod8(CAMShapeTool camshapeTool_0, LineTool lineTool_0)
+        private static double Smethod8(CAMShapeTool camShape, LineTool line)
         {
             double result = -1.0;
             double double_ = 1.0 * CommonConstants.MMScan;
-            UnitPoint unitPoint = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
-            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(lineTool_0.LineParam.Angle + 90.0), double_, roundToWhole: false);
-            if (camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_))
+            UnitPoint unitPoint = LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint);
+            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle + 90.0), double_, roundToWhole: false);
+            if (camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_))
             {
                 return LineHelper.LineAngle(unitPoint_, unitPoint);
             }
-            unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(lineTool_0.LineParam.Angle - 90.0), double_, roundToWhole: false);
-            return camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_)
+            unitPoint_ = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle - 90.0), double_, roundToWhole: false);
+            return camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_)
                 ? LineHelper.LineAngle(unitPoint_, unitPoint)
                 : result;
         }
 
-        private static int Smethod11(LineTool lineTool_0)
+        private static int Smethod11(LineTool line)
         {
-            double num = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
+            double num = LineHelper.LineAngle(line.LineParam.StartPoint, line.LineParam.EndPoint);
             return num is > 0.0 and <= 90.0
                 ? 1
                 : num is > 90.0 and <= 180.0 ? 2 : num is > 180.0 and <= 270.0 ? 3 : num is (> 270.0 and <= 360.0) or 0.0 ? 4 : -1;

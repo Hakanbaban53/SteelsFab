@@ -22,14 +22,14 @@ namespace SteelsFab.CadCam.CAM.UndoRedo
             {
                 foreach (KeyValuePair<string, List<CloseShapeTool>> item in _camShapeMarkingShapesPair)
                 {
-                    string string_0 = item.Key;
-                    List<CloseShapeTool> list_0 = item.Value;
-                    CAMShapeTool? cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
-                    if (cAMShapeTool == null || list_0 == null)
+                    string key = item.Key;
+                    List<CloseShapeTool> closeShapes = item.Value;
+                    CAMShapeTool? cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camShape => camShape.UniqueID.Equals(key, StringComparison.Ordinal));
+                    if (cAMShapeTool == null || closeShapes == null)
                     {
                         continue;
                     }
-                    _ = cAMShapeTool.CAMShapeParam.MarkingShapes.RemoveAll(closeShapeTool_0 => list_0.Any(closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id));
+                    _ = cAMShapeTool.CAMShapeParam.MarkingShapes.RemoveAll(closeShape => closeShapes.Any(closeShapeTool => closeShapeTool.Id == closeShape.Id));
                     cAMShapeTool.SetDirtyFlagOn();
                 }
             }
@@ -42,9 +42,9 @@ namespace SteelsFab.CadCam.CAM.UndoRedo
             {
                 foreach (KeyValuePair<string, List<CloseShapeTool>> item in _camShapeMarkingShapesPair)
                 {
-                    string string_0 = item.Key;
+                    string key = item.Key;
                     List<CloseShapeTool> value = item.Value;
-                    CAMShapeTool? cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
+                    CAMShapeTool? cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camShape => camShape.UniqueID.Equals(key, StringComparison.Ordinal));
                     if (cAMShapeTool != null && value != null)
                     {
                         cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(value);

@@ -94,29 +94,29 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static UnitPoint Smethod0(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint Smethod0(CloseShapeTool closeShape, UnitPoint unitPoint)
         {
-            RectangleF boundingBox = closeShapeTool_0.BoundingBox;
+            RectangleF boundingBox = closeShape.BoundingBox;
             double double_ = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;
-            double num = LineHelper.LineAngleR(closeShapeTool_0.CenterOfGravityPoint, unitPoint_1, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, num, double_, roundToWhole: true);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, roundToWhole: true);
+            double num = LineHelper.LineAngleR(closeShape.CenterOfGravityPoint, unitPoint, 0.0);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, num, double_, roundToWhole: true);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint, num + Math.PI, double_, roundToWhole: true);
             LightLineParameter lightLineParameter_ = new(p, p2);
-            return Smethod1(closeShapeTool_0, lightLineParameter_)
-                .OrderBy(point => PointHelper.Distance(point, unitPoint_1)).FirstOrDefault(UnitPoint.Empty);
+            return Smethod1(closeShape, lightLineParameter_)
+                .OrderBy(point => PointHelper.Distance(point, unitPoint)).FirstOrDefault(UnitPoint.Empty);
         }
 
-        private static IEnumerable<UnitPoint> Smethod1(CloseShapeTool closeShapeTool_0, LightLineParameter lightLineParameter_0)
+        private static IEnumerable<UnitPoint> Smethod1(CloseShapeTool closeShape, LightLineParameter lightLineParameter_0)
         {
             double tolerance = CommonConstants.LineIntersectionTolerance;
             List<UnitPoint> list = [];
             UnitPoint iP = default;
             UnitPoint iP2 = default;
-            if (closeShapeTool_0.IsCircle)
+            if (closeShape.IsCircle)
             {
                 UnitPoint ciP = default;
                 UnitPoint ciP2 = default;
-                CircleParameter? circle = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                CircleParameter? circle = closeShape.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                 switch (ShapeIntersectionHelper.CircleLineIntersectionExtended(circle, lightLineParameter_0, tolerance, ref iP, ref iP2, ref ciP, ref ciP2))
                 {
                     case 0:
@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list.Add(iP);
                 list.Add(iP2);
             }
-            List<IShapeParameter> lineCurvesLightWeightWithoutOrder = closeShapeTool_0.GetLineCurvesLightWeightWithoutOrder();
+            List<IShapeParameter> lineCurvesLightWeightWithoutOrder = closeShape.GetLineCurvesLightWeightWithoutOrder();
             foreach (IShapeParameter item in lineCurvesLightWeightWithoutOrder)
             {
                 if (item is LightCurveParameter curve)

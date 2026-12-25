@@ -136,13 +136,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             imgPrev.Invalidate();
         }
 
-        private void Method0(List<RemnantTextMarkInfo> list_0, double double_0, UnitPoint unitPoint_0)
+        private void Method0(List<RemnantTextMarkInfo> remnantTextMarkInfos, double double_0, UnitPoint unitPoint)
         {
-            if (list_0.IsNullOrEmpty())
+            if (remnantTextMarkInfos.IsNullOrEmpty())
             {
                 return;
             }
-            List<TextMarkTool>? list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
+            List<TextMarkTool>? list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(remnantTextMarkInfos);
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -150,29 +150,29 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             foreach (TextMarkTool item in list)
             {
                 item.RotateShape(double_0, new UnitPoint(0.0, 0.0));
-                if (!unitPoint_0.IsEmpty)
+                if (!unitPoint.IsEmpty)
                 {
-                    item.Move(unitPoint_0);
+                    item.Move(unitPoint);
                 }
             }
             imgPrev.RemnantTextTools = list;
         }
 
-        private void Method_1(List<RemnantTextMarkInfo>? list_0, CommonEnums.EFlipType eFlipType_0, RectangleF rectangleF_0)
+        private void Method_1(List<RemnantTextMarkInfo>? remnantTextMarkInfos, CommonEnums.EFlipType eFlipType, RectangleF rectangleF)
         {
-            if (list_0.IsNullOrEmpty())
+            if (remnantTextMarkInfos.IsNullOrEmpty())
             {
                 return;
             }
-            double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType_0, rectangleF_0);
-            List<TextMarkTool>? list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
+            double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType, rectangleF);
+            List<TextMarkTool>? list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(remnantTextMarkInfos);
             if (list.IsNullOrEmpty())
             {
                 return;
             }
             foreach (TextMarkTool item in list)
             {
-                if (eFlipType_0 == CommonEnums.EFlipType.YFlip)
+                if (eFlipType == CommonEnums.EFlipType.YFlip)
                 {
                     foreach (CloseShapeTool textMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
                     {
@@ -180,17 +180,17 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     }
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
                     UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-                    List<CloseShapeTool> list_1 = [];
+                    List<CloseShapeTool> closeShapes = [];
                     item.TextMarkToolParam.TextMarkCloseShapes.ForEach(closeShapeTool_0 =>
                     {
-                        list_1.Add((CloseShapeTool)closeShapeTool_0.Clone());
+                        closeShapes.Add((CloseShapeTool)closeShapeTool_0.Clone());
                     });
-                    foreach (CloseShapeTool item2 in list_1)
+                    foreach (CloseShapeTool item2 in closeShapes)
                     {
-                        MirrorHelper.MirrorCloseShape(axisForFlip, item2, eFlipType_0);
+                        MirrorHelper.MirrorCloseShape(axisForFlip, item2, eFlipType);
                         item2.UpdateMeasurementsAndLocation();
                     }
-                    RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list_1.Cast<IDrawObject>().ToList());
+                    RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(closeShapes.Cast<IDrawObject>().ToList());
                     UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
                     UnitPoint offSet = unitPoint2 - unitPoint;
                     foreach (CloseShapeTool textMarkCloseShape2 in item.TextMarkToolParam.TextMarkCloseShapes)
@@ -205,32 +205,32 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 }
                 foreach (CloseShapeTool textMarkCloseShape3 in item.TextMarkToolParam.TextMarkCloseShapes)
                 {
-                    MirrorHelper.MirrorCloseShape(axisForFlip, textMarkCloseShape3, eFlipType_0);
+                    MirrorHelper.MirrorCloseShape(axisForFlip, textMarkCloseShape3, eFlipType);
                     textMarkCloseShape3.UpdateMeasurementsAndLocation();
                 }
             }
             imgPrev.RemnantTextTools = list;
         }
 
-        private static void Method2(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.EFlipType eFlipType_0, RectangleF rectangleF_0)
+        private static void Method2(StockUsedPortionInfo stockUsedPortionInfo, CommonEnums.EFlipType eFlipType, RectangleF rectangleF)
         {
-            MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo_0.GetUsedSheetDrawObjs(), eFlipType_0, rectangleF_0);
-            stockUsedPortionInfo_0.UsedSheetPoints = [.. stockUsedPortionInfo_0.UsedSheetPoints.Select(list_0 => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0))];
+            MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo.GetUsedSheetDrawObjs(), eFlipType, rectangleF);
+            stockUsedPortionInfo.UsedSheetPoints = [.. stockUsedPortionInfo.UsedSheetPoints.Select(unitPoints => MirrorHelper.MirrorPoints(unitPoints, eFlipType, rectangleF))];
         }
 
-        private static void Method3(StockUsedPortionInfo stockUsedPortionInfo_0, double double_0, UnitPoint unitPoint_0)
+        private static void Method3(StockUsedPortionInfo stockUsedPortionInfo, double double_0, UnitPoint unitPoint_0)
         {
-            List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo_0.UsedSheetPoints;
-            usedSheetPoints = [.. usedSheetPoints.Select(list_0 => list_0.Select(unitPoint_1 =>
+            List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo.UsedSheetPoints;
+            usedSheetPoints = [.. usedSheetPoints.Select(unitPoints => unitPoints.Select(unitPoint_1 =>
             {
                 UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, new UnitPoint(0.0, 0.0), double_0);
                 return unitPoint_0 + rotatedPoint;
             }).ToList())];
-            stockUsedPortionInfo_0.UsedSheetPoints = usedSheetPoints;
-            stockUsedPortionInfo_0.GetUsedSheetDrawObjs().ForEach(idrawObject_0 =>
+            stockUsedPortionInfo.UsedSheetPoints = usedSheetPoints;
+            stockUsedPortionInfo.GetUsedSheetDrawObjs().ForEach(drawObject =>
             {
-                idrawObject_0.RotateShape(double_0, new UnitPoint(0.0, 0.0));
-                idrawObject_0.Move(unitPoint_0);
+                drawObject.RotateShape(double_0, new UnitPoint(0.0, 0.0));
+                drawObject.Move(unitPoint_0);
             });
         }
 

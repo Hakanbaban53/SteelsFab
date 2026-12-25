@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public override PropertyDescriptorCollection GetProperties(ITypeDescriptorContext? context, object value, Attribute[]? attributes)
         {
             List<PropertyDescriptor> list = [.. base.GetProperties(context, value, attributes).Cast<PropertyDescriptor>()];
-            list = [.. list.OrderBy(propertyDescriptor_0 => propertyDescriptor_0.Attributes.OfType<PropertyOrderAttribute>().FirstOrDefault()?.Order ?? int.MaxValue)];
+            list = [.. list.OrderBy(propertyDescriptor => propertyDescriptor.Attributes.OfType<PropertyOrderAttribute>().FirstOrDefault()?.Order ?? int.MaxValue)];
             return new NoneSortingPropertyDescriptorCollection([.. list]);
         }
 

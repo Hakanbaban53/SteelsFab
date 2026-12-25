@@ -141,11 +141,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 idrawObject_0.IsSelected = false;
             });
-            List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Image)];
-            if (!list2.IsNullOrEmpty())
+            List<IDrawObject> drawObjects = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Image)];
+            if (!drawObjects.IsNullOrEmpty())
             {
-                list = [.. list.Except(list2)];
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ImageLayer, list2);
+                list = [.. list.Except(drawObjects)];
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ImageLayer, drawObjects);
             }
             if (!list.IsNullOrEmpty())
             {
@@ -162,9 +162,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
         }
 
-        public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> ienumerable0, UnitPoint unitPoint2, double double0, double double1)
+        public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> ienumerable0, UnitPoint unitPoint, double double0, double double1)
         {
-            return [.. ienumerable0.Select(idrawObject_0 => Smethod0(idrawObject_0, unitPoint2, double0, double1))];
+            return [.. ienumerable0.Select(drawObject => Smethod0(drawObject, unitPoint, double0, double1))];
         }
 
         private static IDrawObject Smethod0(IDrawObject idrawObject_0, UnitPoint unitPoint_2, double double_0, double double_1)
@@ -349,9 +349,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static UnitPoint Smethod1(UnitPoint unitPoint_2, UnitPoint unitPoint_3, double double_0, double double_1)
+        private static UnitPoint Smethod1(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double_0, double double_1)
         {
-            return PointHelper.GetScaledPoint(unitPoint_2, unitPoint_3, double_0, double_1);
+            return PointHelper.GetScaledPoint(firstUnitPoint, secondUnitPoint, double_0, double_1);
         }
 
     }

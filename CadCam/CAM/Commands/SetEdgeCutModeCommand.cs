@@ -228,7 +228,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (LineHelper.IsLinesOverlapping(shared, line.LineParam) != CommonEnums.LineOverLapType.NoOverlap)
                 {
-                    line.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, marksCutEdge ? CommonEnums.CutEdgeNotCutEdgeMode.CutEdge : CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                    line.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: false, marksCutEdge ? CommonEnums.CutEdgeNotCutEdgeMode.CutEdge : CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                 }
             }
         }

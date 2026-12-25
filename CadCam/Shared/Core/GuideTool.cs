@@ -222,7 +222,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.EShape eShape0)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            wpfcommonCanvas0.DataModel.TemporaryLayer.GuideObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape0 || idrawObject_0 is GuideLineTool).ToList().ForEach(wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject);
+            wpfcommonCanvas0.DataModel.TemporaryLayer.GuideObjects.Where(drawObject => drawObject.ObjectType == eShape0 || drawObject is GuideLineTool).ToList().ForEach(wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject);
         }
 
         public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, GuideTool? guideTool0)

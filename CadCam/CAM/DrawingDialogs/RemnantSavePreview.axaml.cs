@@ -166,16 +166,16 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void BuildRegions(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_1)
+        private void BuildRegions(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo)
         {
-            if (dummyUsedSheetInfo_1.LatestStockUsedSheetInfos.IsNullOrEmpty())
+            if (dummyUsedSheetInfo.LatestStockUsedSheetInfos.IsNullOrEmpty())
             {
                 return;
             }
             regions = [];
-            StockUsedSheetInfo? oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
-            List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo_1.LatestStockUsedSheetInfos;
-            List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo_1.ReusableCloseShapes;
+            StockUsedSheetInfo? oldStockUsedSheetInfo = dummyUsedSheetInfo.OldStockUsedSheetInfo;
+            List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo.LatestStockUsedSheetInfos;
+            List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo.ReusableCloseShapes;
             List<UsedPortionTool>? list_ = null;
             if (oldStockUsedSheetInfo != null)
             {
@@ -183,7 +183,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             foreach (StockUsedSheetInfo item in latestStockUsedSheetInfos)
             {
-                List<UsedPortionTool> list2 = StockHelper.CreateUsedPortionTools(item);
+                List<UsedPortionTool> usedPortionTools = StockHelper.CreateUsedPortionTools(item);
                 RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
                 CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, LoadedConfiguration.BackgroundColor);
                 if (cAMShapeTool == null)
@@ -199,7 +199,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     closeShapeTool_0 = reusableCloseShapes[num];
                 }
-                foreach (UsedPortionTool item2 in list2)
+                foreach (UsedPortionTool item2 in usedPortionTools)
                 {
                     region.UsedPortions.Add(item2);
                     using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item2));
@@ -207,28 +207,28 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 }
                 if (closeShapeTool_0 != null && reusableCloseShapes != null)
                 {
-                    List<CloseShapeTool> list3 = [.. reusableCloseShapes.Where(closeShapeTool2 => closeShapeTool2 != closeShapeTool_0)];
-                    if (!list3.IsNullOrEmpty())
+                    List<CloseShapeTool> closeShapes = [.. reusableCloseShapes.Where(closeShapeTool2 => closeShapeTool2 != closeShapeTool_0)];
+                    if (!closeShapes.IsNullOrEmpty())
                     {
-                        foreach (CloseShapeTool item3 in list3)
+                        foreach (CloseShapeTool item3 in closeShapes)
                         {
                             using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item3));
                             ShapeClippingHelper.Exclude(geometry, cut);
                         }
                     }
                 }
-                List<UsedPortionTool>? list4 = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), list_);
-                if (!list4.IsNullOrEmpty())
+                List<UsedPortionTool>? overlappingUsedPortions = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), list_);
+                if (!overlappingUsedPortions.IsNullOrEmpty())
                 {
-                    region.UsedPortions.AddRange(list4);
-                    foreach (UsedPortionTool item4 in list4)
+                    region.UsedPortions.AddRange(overlappingUsedPortions);
+                    foreach (UsedPortionTool item4 in overlappingUsedPortions)
                     {
                         using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item4));
                         ShapeClippingHelper.Exclude(geometry, cut);
                     }
                     item.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(region.UsedPortions);
                 }
-                if (geometry.IsEmpty && list2.IsNullOrEmpty() && list4.IsNullOrEmpty())
+                if (geometry.IsEmpty && usedPortionTools.IsNullOrEmpty() && overlappingUsedPortions.IsNullOrEmpty())
                 {
                     geometry.Dispose();
                     region.Outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
@@ -273,25 +273,25 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
-            if (list5 == null || list5.Count == 0)
+            List<CloseShapeTool> closeShapesFromContours = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
+            if (closeShapesFromContours == null || closeShapesFromContours.Count == 0)
             {
                 return;
             }
-            List<UsedPortionTool> list6 = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
+            List<UsedPortionTool> usedPortionTools = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
             using SKPath geometry2 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
-            foreach (CloseShapeTool item5 in list5)
+            foreach (CloseShapeTool closedShapeOuterLayer in closeShapesFromContours)
             {
                 UsedPortionTool usedPortionTool = new();
-                usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item5;
+                usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = closedShapeOuterLayer;
                 usedPortionTool.UpdateShapeLocation();
-                list6.Add(usedPortionTool);
-                using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item5));
+                usedPortionTools.Add(usedPortionTool);
+                using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closedShapeOuterLayer));
                 ShapeClippingHelper.Exclude(geometry2, cut);
             }
-            foreach (UsedPortionTool item6 in list6)
+            foreach (UsedPortionTool usedPortion in usedPortionTools)
             {
-                using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item6));
+                using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(usedPortion));
                 if (ShapeClippingHelper.IsInside(cut, geometry2))
                 {
                     ShapeClippingHelper.Exclude(geometry2, cut);
@@ -302,7 +302,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 detail.Outline.Dispose();
                 detail.Outline = new SKPath(geometry2);
             }
-            stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list6);
+            stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortionTools);
         }
 
         private void RefreshPreview()
@@ -368,12 +368,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             previewCamCanvas.Source = new DrawingImage { Drawing = drawing };
         }
 
-        private static StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo_0)
+        private static StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo)
         {
-            UnitPoint unitPoint = new(0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Left, 0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Top);
-            if (stockUsedSheetInfo_0.UsedPortionInfo is not { } usedPortionInfo)
+            UnitPoint unitPoint = new(0.0 - stockUsedSheetInfo.RemainingSheetBoundingBox.Left, 0.0 - stockUsedSheetInfo.RemainingSheetBoundingBox.Top);
+            if (stockUsedSheetInfo.UsedPortionInfo is not { } usedPortionInfo)
             {
-                return stockUsedSheetInfo_0;
+                return stockUsedSheetInfo;
             }
 
             for (int i = 0; i < usedPortionInfo.UsedSheetPoints.Count; i++)
@@ -383,21 +383,21 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     usedPortionInfo.UsedSheetPoints[i][j] = usedPortionInfo.UsedSheetPoints[i][j] + unitPoint;
                 }
             }
-            return stockUsedSheetInfo_0;
+            return stockUsedSheetInfo;
         }
 
-        private static List<UsedPortionTool>? FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool>? list_1)
+        private static List<UsedPortionTool>? FindOverlappingUsedPortions(CloseShapeTool closeShape, List<UsedPortionTool>? usedPortions)
         {
-            if (list_1.IsNullOrEmpty())
+            if (usedPortions.IsNullOrEmpty())
             {
                 return null;
             }
             List<UsedPortionTool> list = [];
-            foreach (UsedPortionTool item in list_1)
+            foreach (UsedPortionTool item in usedPortions)
             {
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
                 CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-                if (CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool1: false, bool2: false, bool3: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                if (CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShape, null, bool1: false, bool2: false, bool3: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
                     list.Add(item);
                 }
@@ -405,12 +405,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return list;
         }
 
-        private RemnantRegion? FindRegion(UnitPoint unitPoint_0)
+        private RemnantRegion? FindRegion(UnitPoint unitPoint)
         {
             foreach (RemnantRegion stockSheetDetail in regions ?? [])
             {
                 SKPath geometry = stockSheetDetail.Outline;
-                if (geometry.Contains((float)unitPoint_0.XWhole, (float)-unitPoint_0.YWhole))
+                if (geometry.Contains((float)unitPoint.XWhole, (float)-unitPoint.YWhole))
                 {
                     return stockSheetDetail;
                 }
@@ -431,10 +431,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
                     if (list != null && list.Count > 0)
                     {
-                        List<UsedPortionTool>? list2 = StockHelper.Smethod10(list, null);
-                        if (list2 != null && list2.Count > 0)
+                        List<UsedPortionTool>? usedPortions = StockHelper.Smethod10(list, null);
+                        if (usedPortions != null && usedPortions.Count > 0)
                         {
-                            stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
+                            stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions);
                         }
                     }
                 }

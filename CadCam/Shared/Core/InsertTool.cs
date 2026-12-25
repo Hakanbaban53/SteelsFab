@@ -96,13 +96,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return InsertParam.InsertObjects.Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
+            return InsertParam.InsertObjects.Any(drawObject => drawObject.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             int int_0 = -1;
-            _ = InsertParam.InsertObjects.Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
+            _ = InsertParam.InsertObjects.Any(drawObject => (int_0 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
             return int_0;
         }
 
@@ -221,18 +221,18 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override void Move(UnitPoint offSet)
         {
-            InsertParam.InsertObjects.ForEach(idrawObject_0 =>
+            InsertParam.InsertObjects.ForEach(drawObject =>
             {
-                idrawObject_0.Move(offSet);
+                drawObject.Move(offSet);
             });
             InsertParam.SetDirty(isDirty: true);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)
         {
-            InsertParam.InsertObjects.ForEach(idrawObject_0 =>
+            InsertParam.InsertObjects.ForEach(drawObject =>
             {
-                idrawObject_0.RotateShape(degree, referencePoint);
+                drawObject.RotateShape(degree, referencePoint);
             });
             InsertParam.SetDirty(isDirty: true);
         }

@@ -51,8 +51,8 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             List<LineTool> xLines = GetXLines(IntersectionPoint);
             LineTool lineTool = xLines.First();
-            LineTool lineTool2 = xLines.Last();
-            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint));
+            LineTool line = xLines.Last();
+            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, line.LineParam.StartPoint, line.LineParam.EndPoint));
             if (rectangle != null)
             {
                 OuterDrawingObject = rectangle;

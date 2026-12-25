@@ -234,9 +234,9 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (pointToChange == 3)
             {
-                double num3 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
-                EndPoint = AnglePoint(num3);
-                EndAngle = num3;
+                double endAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
+                EndPoint = AnglePoint(endAngle);
+                EndAngle = endAngle;
             }
         }
 

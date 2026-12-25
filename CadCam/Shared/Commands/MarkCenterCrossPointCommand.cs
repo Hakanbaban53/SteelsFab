@@ -52,15 +52,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (!bool_3)
             {
                 List<CAMShapeTool> list = [.. list_0.OfType<CAMShapeTool>()];
-                List<Tuple<string, List<CloseShapeTool>>> list2 = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool_5);
-                if (list2.IsNullOrEmpty())
+                List<Tuple<string, List<CloseShapeTool>>> elligibleMarkingCloseShapes = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool_5);
+                if (elligibleMarkingCloseShapes.IsNullOrEmpty())
                 {
                     return false;
                 }
                 List<Tuple<string, List<IDrawObject>>> list_1 = [];
-                list2.ForEach(tuple_0 =>
+                elligibleMarkingCloseShapes.ForEach(tuple_0 =>
                 {
-                    list_1.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(closeShapeTool_0 => closeShapeTool_0))));
+                    list_1.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(closeShape => closeShape))));
                 });
                 if (!MarkingCommandOptionHelper.FilterLeadGeneratedShapes(CurrentCanvas, list_1, out bool_4))
                 {
@@ -86,12 +86,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                         CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
                         UnitPoint centerPoint = circleParameter.CenterPoint;
                         double radius = circleParameter.Radius;
-                        List<CloseShapeTool> list3 = MarkingCommandOptionHelper.CreateCrossLineCloseShape(centerPoint, radius);
-                        CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
+                        List<CloseShapeTool> crossMarkedCloseShape = MarkingCommandOptionHelper.CreateCrossLineCloseShape(centerPoint, radius);
+                        CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camShape => camShape.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
-                            cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(list3);
-                            closeShapeTool.CloseShapeParam.MarkingMappingShapes = [.. list3];
+                            cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(crossMarkedCloseShape);
+                            closeShapeTool.CloseShapeParam.MarkingMappingShapes = [.. crossMarkedCloseShape];
                             _ = CutEdgeNotCutEdgeHelper.MarkAllNotCutEdge(closeShapeTool);
                             if (!dictionary.ContainsKey(string_0))
                             {
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 [
                                     new() {
                                         ParentCloseShapeId = item2.Id,
-                                        CrossMarkedCloseShape = list3
+                                        CrossMarkedCloseShape = crossMarkedCloseShape
                                     }
                                 ]);
                             }
@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 (value ?? throw new UnreachableException("value has no value.")).Add(new MappedData
                                 {
                                     ParentCloseShapeId = item2.Id,
-                                    CrossMarkedCloseShape = list3
+                                    CrossMarkedCloseShape = crossMarkedCloseShape
                                 });
                             }
                             cAMShapeTool.SetDirtyFlagOn();
@@ -125,18 +125,18 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             else
             {
-                List<IDrawObject>? list4 = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
-                if (list4.IsNullOrEmpty())
+                List<IDrawObject>? elligibleMarkingCadObjects = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
+                if (elligibleMarkingCadObjects.IsNullOrEmpty())
                 {
                     return false;
                 }
-                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, bool_5, list4, [.. list_0]);
-                if (!MarkingCommandOptionHelper.HasAnyHoleFoundFromCad(list4))
+                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, bool_5, elligibleMarkingCadObjects, [.. list_0]);
+                if (!MarkingCommandOptionHelper.HasAnyHoleFoundFromCad(elligibleMarkingCadObjects))
                 {
                     return false;
                 }
                 Dictionary<string, List<IDrawObject>> dictionary2 = [];
-                foreach (IDrawObject item3 in list4)
+                foreach (IDrawObject item3 in elligibleMarkingCadObjects)
                 {
                     List<IDrawObject> list5 = AddMark(item3);
                     dictionary2.Add(item3.Id, list5);

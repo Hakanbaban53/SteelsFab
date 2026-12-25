@@ -69,8 +69,8 @@ namespace SteelsFab.CadCam.Shared.Core
             if (isPointAsLine)
             {
                 UnitPoint unitPoint_ = new(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole);
-                UnitPoint unitPoint_2 = new(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole);
-                Display.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint_2);
+                UnitPoint unitPoint = new(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole);
+                Display.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint);
                 return;
             }
             Avalonia.Point center = CanvasContour.ToContourPoint(PointParam.Point);

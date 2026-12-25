@@ -112,43 +112,43 @@ namespace SteelsFab.CadCam.Shared.Commands
             });
         }
 
-        private void Method_1(CommonCanvas icanvas_0)
+        private void Method_1(CommonCanvas commonCanvas)
         {
-            List<ErrorTool> list = [.. icanvas_0.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
-            List<IDrawObject> list2 = [.. icanvas_0.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => !idrawObject_0.IsSelected)];
+            List<ErrorTool> list = [.. commonCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
+            List<IDrawObject> drawObjects = [.. commonCanvas.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => !idrawObject_0.IsSelected)];
             for (int num = 0; num < list.Count; num++)
             {
-                ErrorTool errorTool_0 = list[num];
-                if (errorTool_0 != null && !errorTool_0.ErrorParam.ShapesToCheckError.IsNullOrEmpty())
+                ErrorTool error = list[num];
+                if (error != null && !error.ErrorParam.ShapesToCheckError.IsNullOrEmpty())
                 {
-                    if (errorTool_0.ErrorParam.ShapesToCheckError.Exists(idrawObject_0 => idrawObject_0.IsSelected))
+                    if (error.ErrorParam.ShapesToCheckError.Exists(idrawObject_0 => idrawObject_0.IsSelected))
                     {
-                        icanvas_0.DataModel.BackgroundLayer.DeleteObject(errorTool_0);
+                        commonCanvas.DataModel.BackgroundLayer.DeleteObject(error);
                     }
-                    else if (!list2.Exists(idrawObject_0 => errorTool_0.ErrorParam.ShapesToCheckError.Exists(drawObject => drawObject == idrawObject_0)))
+                    else if (!drawObjects.Exists(idrawObject_0 => error.ErrorParam.ShapesToCheckError.Exists(drawObject => drawObject == idrawObject_0)))
                     {
-                        icanvas_0.DataModel.BackgroundLayer.DeleteObject(errorTool_0);
+                        commonCanvas.DataModel.BackgroundLayer.DeleteObject(error);
                     }
                 }
             }
-            IEnumerable<IDrawObject> source = Smethod2(icanvas_0.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image));
-            List<ErrorTool> list_0 = Method2([.. source]);
+            IEnumerable<IDrawObject> source = Smethod2(commonCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image));
+            List<ErrorTool> errors = Method2([.. source]);
             CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
-                if (list_0.Count == 0)
+                if (errors.Count == 0)
                 {
                     CadCanvas? wpfcadCanvas_ = CurrentCanvas as CadCanvas;
                     ShapeHelper.CheckForCloseShape(ref wpfcadCanvas_, double_3);
                 }
                 else
                 {
-                    icanvas_0.DataModel.DeselectedAllShapes();
-                    int num2 = icanvas_0.DataModel.BackgroundLayer.Objects.Count();
-                    list_0.ForEach(icanvas_0.DataModel.BackgroundLayer.AddObject);
-                    list_0.ForEach(icanvas_0.DataModel.RemoveFromSelectedObjectList);
-                    for (int i = num2; i < icanvas_0.DataModel.BackgroundLayer.Objects.Count(); i++)
+                    commonCanvas.DataModel.DeselectedAllShapes();
+                    int num2 = commonCanvas.DataModel.BackgroundLayer.Objects.Count();
+                    errors.ForEach(commonCanvas.DataModel.BackgroundLayer.AddObject);
+                    errors.ForEach(commonCanvas.DataModel.RemoveFromSelectedObjectList);
+                    for (int i = num2; i < commonCanvas.DataModel.BackgroundLayer.Objects.Count(); i++)
                     {
-                        icanvas_0.DataModel.BackgroundLayer.Objects.ElementAt(i).IsSelected = false;
+                        commonCanvas.DataModel.BackgroundLayer.Objects.ElementAt(i).IsSelected = false;
                     }
                     CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
@@ -158,36 +158,36 @@ namespace SteelsFab.CadCam.Shared.Commands
             });
         }
 
-        private List<ErrorTool> Method2(List<IDrawObject> list_0)
+        private List<ErrorTool> Method2(List<IDrawObject> drawObjects)
         {
             double toleranceValue = Configuration.GetConfiguration().ToleranceValue;
             List<ErrorTool> list = [];
-            list_0 = ShapeHelper.ConvertShapesToLinesAndCurvesCAD(list_0);
-            list.AddRange(Method7(list_0, double_2));
-            list.AddRange(Method5(list_0, toleranceValue));
-            list.AddRange(Method6(list_0, list, toleranceValue));
-            list.AddRange(Method3(list_0, toleranceValue));
+            drawObjects = ShapeHelper.ConvertShapesToLinesAndCurvesCAD(drawObjects);
+            list.AddRange(Method7(drawObjects, double_2));
+            list.AddRange(Method5(drawObjects, toleranceValue));
+            list.AddRange(Method6(drawObjects, list, toleranceValue));
+            list.AddRange(Method3(drawObjects, toleranceValue));
             return list;
         }
 
-        private static List<ErrorTool> Method3(IEnumerable<IDrawObject> ienumerable_0, double double_4)
+        private static List<ErrorTool> Method3(IEnumerable<IDrawObject> drawObjects, double double_4)
         {
-            List<IDrawObject> list = [.. ienumerable_0];
-            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool);
+            List<IDrawObject> list = [.. drawObjects];
+            _ = list.RemoveAll(drawObject => drawObject.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool);
             List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(list, double_4);
-            List<CloseShapeTool> list2 = Method4(closedShapes);
-            List<ErrorTool> list3 = [];
-            foreach (CloseShapeTool item in list2)
+            List<CloseShapeTool> closeShapes = Method4(closedShapes);
+            List<ErrorTool> errors = [];
+            foreach (CloseShapeTool item in closeShapes)
             {
                 ErrorParameter errorParameter_ = new(item.CloseShapeParam.DrawingObjects, item.CloseShapeParam.DrawingObjects);
-                list3.Add(new ErrorTool(errorParameter_, ErrorToolType.MultipleParent));
+                errors.Add(new ErrorTool(errorParameter_, ErrorToolType.MultipleParent));
             }
-            return list3;
+            return errors;
         }
 
-        private static List<CloseShapeTool> Method4(List<CloseShapeTool> list_0)
+        private static List<CloseShapeTool> Method4(List<CloseShapeTool> closeShapes)
         {
-            List<CloseShapeTool> list = [.. list_0.OrderBy(closeShapeTool2 => closeShapeTool2.Area())];
+            List<CloseShapeTool> list = [.. closeShapes.OrderBy(closeShapeTool2 => closeShapeTool2.Area())];
             for (int num = 0; num < list.Count; num++)
             {
                 CloseShapeTool closeShapeTool_ = list[num];
@@ -205,14 +205,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             return string.Equals(string_10, string_11, StringComparison.Ordinal);
         }
 
-        private static IEnumerable<IDrawObject> Smethod2(IEnumerable<IDrawObject> ienumerable_0)
+        private static IEnumerable<IDrawObject> Smethod2(IEnumerable<IDrawObject> drawObjects)
         {
-            return ienumerable_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting && idrawObject_0.ObjectType != CommonEnums.EShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.EShape.Dimension && idrawObject_0.ObjectType != CommonEnums.EShape.MText && idrawObject_0.ObjectType != CommonEnums.EShape.Text && idrawObject_0.ObjectType != CommonEnums.EShape.Insert && idrawObject_0.ObjectType != CommonEnums.EShape.Remnant);
+            return drawObjects.Where(drawObject => drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Cutting && drawObject.ObjectType != CommonEnums.EShape.ErrorTool && drawObject.ObjectType != CommonEnums.EShape.Dimension && drawObject.ObjectType != CommonEnums.EShape.MText && drawObject.ObjectType != CommonEnums.EShape.Text && drawObject.ObjectType != CommonEnums.EShape.Insert && drawObject.ObjectType != CommonEnums.EShape.Remnant);
         }
 
-        private List<ErrorTool> Method5(IEnumerable<IDrawObject> ienumerable_0, double double_4)
+        private List<ErrorTool> Method5(IEnumerable<IDrawObject> drawObjects, double double_4)
         {
-            List<IDrawObject> list = ShapeHelper.ConvertShapesToLinesAndCurvesCAD([.. ienumerable_0]);
+            List<IDrawObject> list = ShapeHelper.ConvertShapesToLinesAndCurvesCAD([.. drawObjects]);
             int num = list.Count;
             _ = new List<UnitPoint>();
             List<ErrorTool> list2 = [];
@@ -233,17 +233,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             return list2;
         }
 
-        private static bool Smethod3(List<ErrorTool> list_0, ErrorTool errorTool_0)
+        private static bool Smethod3(List<ErrorTool> errors, ErrorTool error)
         {
-            if (list_0.Count == 0)
+            if (errors.Count == 0)
             {
                 return true;
             }
             bool flag = true;
-            List<ErrorTool> list = [.. list_0];
-            for (int i = 0; i < errorTool_0.ErrorParam.ShapeIds.Count; i++)
+            List<ErrorTool> list = [.. errors];
+            for (int i = 0; i < error.ErrorParam.ShapeIds.Count; i++)
             {
-                string string_0 = errorTool_0.ErrorParam.ShapeIds[i];
+                string string_0 = error.ErrorParam.ShapeIds[i];
                 list = [.. list.Where(errorTool => errorTool.ErrorParam.ShapeIds.Contains(string_0))];
                 if (list.Count <= 0)
                 {
@@ -258,10 +258,10 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             List<IDrawObject> list = [.. ienumerable_0];
             int num = list.Count;
-            List<ErrorParameter> list2 = [];
+            List<ErrorParameter> errorParameters = [];
             for (int i = 0; i < num; i++)
             {
-                List<UnitPoint> list3 = [];
+                List<UnitPoint> unitPoints = [];
                 IDrawObject drawObject = list[i];
                 if (Smethod1(idrawObject_0.Id, drawObject.Id))
                 {
@@ -282,10 +282,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, new UnitPoint(double_5, double_6), double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, new UnitPoint(double_5, double_6), double_4);
                         if (num2 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, new UnitPoint(double_7, double_8), double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, new UnitPoint(double_7, double_8), double_4);
                         }
                     }
                     else if (drawObject is LineTool line)
@@ -300,10 +300,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP, double_4);
                         if (num3 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, new UnitPoint(iP2), double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, new UnitPoint(iP2), double_4);
                         }
                     }
                     else if (drawObject is CurveTool curve)
@@ -316,10 +316,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP3, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP3, double_4);
                         if (num4 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, iP4, double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, iP4, double_4);
                         }
                     }
                 }
@@ -336,10 +336,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP5, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP5, double_4);
                         if (num5 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, iP6, double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, iP6, double_4);
                         }
                     }
                     else if (drawObject is LineTool line2)
@@ -352,10 +352,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP7, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP7, double_4);
                         if (num6 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, iP8, double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, iP8, double_4);
                         }
                     }
                     else if (drawObject is CurveTool curve3)
@@ -368,10 +368,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP9, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP9, double_4);
                         if (num7 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, iP10, double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, iP10, double_4);
                         }
                     }
                 }
@@ -390,10 +390,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP11, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP11, double_4);
                         if (num8 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, iP12, double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, iP12, double_4);
                         }
                     }
                     else if (drawObject is LineTool line4)
@@ -404,7 +404,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP13, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP13, double_4);
                     }
                     else if (drawObject is CurveTool curve4)
                     {
@@ -416,22 +416,22 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        Smethod5(list3, idrawObject_0, drawObject, iP14, double_4);
+                        Smethod5(unitPoints, idrawObject_0, drawObject, iP14, double_4);
                         if (num9 == 2)
                         {
-                            Smethod5(list3, idrawObject_0, drawObject, iP15, double_4);
+                            Smethod5(unitPoints, idrawObject_0, drawObject, iP15, double_4);
                         }
                     }
                 }
-                if (list3.Count <= 0)
+                if (unitPoints.Count <= 0)
                 {
                     continue;
                 }
                 List<string> list4 = [idrawObject_0.Id, drawObject.Id];
                 List<IDrawObject> list5 = [];
-                for (int j = 0; j < list3.Count; j++)
+                for (int j = 0; j < unitPoints.Count; j++)
                 {
-                    IEnumerable<IDrawObject> source = Smethod8(list3[j]);
+                    IEnumerable<IDrawObject> source = Smethod8(unitPoints[j]);
                     CAMShapeTool? cAMShapeTool = Smethod18(ErrorToolType.Intersection, [.. source]);
                     if (cAMShapeTool != null)
                     {
@@ -441,33 +441,33 @@ namespace SteelsFab.CadCam.Shared.Commands
                 List<IDrawObject> list6 = [idrawObject_0, drawObject];
                 List<IDrawObject> shapesToCheck = list6;
                 ErrorParameter item = new(list5, shapesToCheck);
-                list2.Add(item);
+                errorParameters.Add(item);
             }
-            List<ErrorTool> list_0 = [];
-            list2.ForEach(p =>
+            List<ErrorTool> errors = [];
+            errorParameters.ForEach(p =>
             {
-                list_0.Add(new ErrorTool(p, ErrorToolType.Intersection));
+                errors.Add(new ErrorTool(p, ErrorToolType.Intersection));
             });
-            return list_0;
+            return errors;
         }
 
-        private static void Smethod5(List<UnitPoint> list_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_1, double double_4)
+        private static void Smethod5(List<UnitPoint> unitPoints, IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint unitPoint, double double_4)
         {
-            if (Smethod6(idrawObject_0, idrawObject_1, unitPoint_1, double_4))
+            if (Smethod6(firstDrawObject, secondDrawObject, unitPoint, double_4))
             {
-                list_0.Add(unitPoint_1);
+                unitPoints.Add(unitPoint);
             }
         }
 
-        private static bool Smethod6(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_1, double double_4)
+        private static bool Smethod6(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint unitPoint, double double_4)
         {
-            return !unitPoint_1.IsNaN && !idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4);
+            return !unitPoint.IsNaN && !firstDrawObject.ShapeParam.Points.First().IsConnected(unitPoint, double_4) && !firstDrawObject.ShapeParam.Points.Last().IsConnected(unitPoint, double_4) && !secondDrawObject.ShapeParam.Points.First().IsConnected(unitPoint, double_4) && !secondDrawObject.ShapeParam.Points.Last().IsConnected(unitPoint, double_4);
         }
 
-        private List<ErrorTool> Method6(List<IDrawObject> ienumerable_0, List<ErrorTool> list_0, double double_4)
+        private List<ErrorTool> Method6(List<IDrawObject> ienumerable_0, List<ErrorTool> errors, double double_4)
         {
             List<ErrorTool> list = [];
-            List<ErrorTool> source = [.. list_0.Where(errorTool_0 => errorTool_0.ErrorType == ErrorToolType.Intersection)];
+            List<ErrorTool> source = [.. errors.Where(errorTool_0 => errorTool_0.ErrorType == ErrorToolType.Intersection)];
             int num = ienumerable_0.Count;
             int num2 = 0;
             foreach (IDrawObject idrawObject_0 in ienumerable_0)
@@ -494,12 +494,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
                 List<UnitPoint> list4 = [];
-                using (List<UnitPoint>.Enumerator enumerator3 = list2.GetEnumerator())
+                using (List<UnitPoint>.Enumerator enumerator = list2.GetEnumerator())
                 {
-                    while (enumerator3.MoveNext())
+                    while (enumerator.MoveNext())
                     {
                         Func<UnitPoint, bool>? func = null;
-                        UnitPoint unitPoint_0 = enumerator3.Current;
+                        UnitPoint unitPoint_0 = enumerator.Current;
                         func = unitPoint => unitPoint.IsConnected(unitPoint_0, double_4);
                         if (!list3.Any(func))
                         {
@@ -514,29 +514,29 @@ namespace SteelsFab.CadCam.Shared.Commands
                 ErrorTool? errorTool = source.FirstOrDefault(errorTool_0 => errorTool_0.ErrorParam.ShapeIds.Contains(idrawObject_0.Id));
                 if (errorTool != null)
                 {
-                    List<CAMShapeTool> list5 = [.. errorTool.ErrorParam.ShapesToDrawError.OfType<CAMShapeTool>()];
-                    if (!list5.IsNullOrEmpty())
+                    List<CAMShapeTool> camShapes = [.. errorTool.ErrorParam.ShapesToDrawError.OfType<CAMShapeTool>()];
+                    if (!camShapes.IsNullOrEmpty())
                     {
-                        for (int num3 = 0; num3 < list5.Count; num3++)
+                        for (int num3 = 0; num3 < camShapes.Count; num3++)
                         {
-                            CAMShapeTool cAMShapeTool = list5[num3];
+                            CAMShapeTool cAMShapeTool = camShapes[num3];
                             if (cAMShapeTool == null || cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.IsNullOrEmpty())
                             {
                                 continue;
                             }
                             List<CloseShapeTool> closedShapeInnerObjects = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects;
                             List<IDrawObject> list_1 = [];
-                            closedShapeInnerObjects.ForEach(closeShapeTool_0 =>
+                            closedShapeInnerObjects.ForEach(closeShape =>
                             {
-                                list_1.AddRange([.. closeShapeTool_0.CloseShapeParam.DrawingObjects]);
+                                list_1.AddRange([.. closeShape.CloseShapeParam.DrawingObjects]);
                             });
                             if (list_1.IsNullOrEmpty() || list_1.Count != 2)
                             {
                                 continue;
                             }
                             LineTool? lineTool = list_1[0] as LineTool;
-                            LineTool? lineTool2 = list_1[1] as LineTool;
-                            UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, lineTool2.LineParam.EndPoint);
+                            LineTool? line = list_1[1] as LineTool;
+                            UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, line.LineParam.EndPoint);
                             int index = 0;
                             double num4 = PointHelper.Distance(list2[0], unitPoint_1);
                             for (int num5 = 1; num5 < list2.Count; num5++)
@@ -556,8 +556,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 List<IDrawObject> list_2 = [];
                 list4.ForEach(p =>
                 {
-                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
-                    CAMShapeTool? cAMShapeTool2 = Smethod18(ErrorToolType.NotConnectedPoint, [item2]);
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
+                    CAMShapeTool? cAMShapeTool2 = Smethod18(ErrorToolType.NotConnectedPoint, [shape]);
                     if (cAMShapeTool2 != null)
                     {
                         list_2.Add(cAMShapeTool2);
@@ -569,9 +569,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             return list;
         }
 
-        private List<ErrorTool> Method7(IEnumerable<IDrawObject> ienumerable_0, double double_4)
+        private List<ErrorTool> Method7(IEnumerable<IDrawObject> drawObjects, double double_4)
         {
-            List<IDrawObject> list = [.. ienumerable_0];
+            List<IDrawObject> list = [.. drawObjects];
             int num = list.Count;
             _ = new List<UnitPoint>();
             List<ErrorTool> list2 = [];
@@ -598,30 +598,30 @@ namespace SteelsFab.CadCam.Shared.Commands
             double double_5 = double_4 * CommonConstants.MMScan;
             List<ErrorTool> list = [];
             List<IDrawObject> list2 = Smethod10(ienumerable_0.Where(drawObject3 => !Smethod1(drawObject3.Id, idrawObject_0.Id)));
-            List<UnitPoint> list3 = [.. idrawObject_0.GetPolylinePoints(isAllPoints: false)];
-            UnitPoint item = list3.First();
-            UnitPoint item2 = list3.Last();
-            list3.Clear();
-            list3.Add(item);
-            list3.Add(item2);
-            for (int num = 0; num < list3.Count; num++)
+            List<UnitPoint> unitPoints = [.. idrawObject_0.GetPolylinePoints(isAllPoints: false)];
+            UnitPoint item = unitPoints.First();
+            UnitPoint item2 = unitPoints.Last();
+            unitPoints.Clear();
+            unitPoints.Add(item);
+            unitPoints.Add(item2);
+            for (int num = 0; num < unitPoints.Count; num++)
             {
-                UnitPoint unitPoint = list3[num];
+                UnitPoint unitPoint = unitPoints[num];
                 bool flag = true;
                 for (int num2 = 0; num2 < list2.Count; num2++)
                 {
                     IDrawObject idrawObject_1 = list2[num2];
-                    if (num == 0 && idrawObject_0.ObjectType == idrawObject_1.ObjectType && list3.All(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint_0, double_5)))
+                    if (num == 0 && idrawObject_0.ObjectType == idrawObject_1.ObjectType && unitPoints.All(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint_0, double_5)))
                     {
                         UnitPoint unitPoint2 = idrawObject_1.ShapeParam.Points.First();
                         UnitPoint unitPoint3 = idrawObject_1.ShapeParam.Points.Last();
-                        UnitPoint unitPoint4 = list3.First();
-                        UnitPoint unitPoint5 = list3.Last();
+                        UnitPoint unitPoint4 = unitPoints.First();
+                        UnitPoint unitPoint5 = unitPoints.Last();
                         if ((unitPoint4.IsConnected(unitPoint2, double_4) && unitPoint4.IsConnected(unitPoint3, double_4)) || (unitPoint5.IsConnected(unitPoint2, double_4) && unitPoint5.IsConnected(unitPoint3, double_4)) || (unitPoint2.IsConnected(unitPoint4, double_4) && unitPoint2.IsConnected(unitPoint5, double_4)) || (unitPoint3.IsConnected(unitPoint4, double_4) && unitPoint3.IsConnected(unitPoint5, double_4)))
                         {
                             continue;
                         }
-                        UnitPoint unitPoint6 = LineHelper.LineMidpointWhole(list3[0], list3[1]);
+                        UnitPoint unitPoint6 = LineHelper.LineMidpointWhole(unitPoints[0], unitPoints[1]);
                         if (ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint6, double_5))
                         {
                             flag = false;
@@ -644,15 +644,15 @@ namespace SteelsFab.CadCam.Shared.Commands
                         if (!polylinePoints.First().EqualsInPrecision(unitPoint, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint, 1.0) && polylinePoints.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, double_5)))
                         {
                             flag = false;
-                            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint, ErrorToolDimension.GetToolLength(), 3));
-                            Smethod12((PolygonTool)drawObject2);
-                            CloseShapeTool closeShapeTool_2 = CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject2);
-                            if (CAMShapeTool.CreateCAMShape(closeShapeTool_2) is { } cAMShapeTool2)
+                            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.PolygonUsingInputDialog, new PolygonParameter(unitPoint, ErrorToolDimension.GetToolLength(), 3));
+                            Smethod12((PolygonTool)shape);
+                            CloseShapeTool closeShapeFromDrawObject = CloseShapeTool.CreateCloseShapeFromDrawObject(shape);
+                            if (CAMShapeTool.CreateCAMShape(closeShapeFromDrawObject) is { } cAMShapeTool2)
                             {
                                 cAMShapeTool2.DrawingFillColor = "Red";
                                 List<IDrawObject> list5 = [cAMShapeTool2];
-                                ErrorParameter errorParameter_2 = new(list5, [idrawObject_0, idrawObject_1]);
-                                list.Add(new ErrorTool(errorParameter_2, ErrorToolType.Overlapping));
+                                ErrorParameter errorParameter = new(list5, [idrawObject_0, idrawObject_1]);
+                                list.Add(new ErrorTool(errorParameter, ErrorToolType.Overlapping));
                             }
                             break;
                         }
@@ -666,13 +666,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod8(UnitPoint unitPoint_1)
+        private static List<IDrawObject> Smethod8(UnitPoint unitPoint)
         {
             double toolLength = ErrorToolDimension.GetToolLength();
-            UnitPoint p = unitPoint_1 - new UnitPoint(toolLength, toolLength);
-            UnitPoint p2 = unitPoint_1 + new UnitPoint(toolLength, toolLength);
-            UnitPoint p3 = unitPoint_1 + new UnitPoint(0.0 - toolLength, toolLength);
-            UnitPoint p4 = unitPoint_1 + new UnitPoint(toolLength, 0.0 - toolLength);
+            UnitPoint p = unitPoint - new UnitPoint(toolLength, toolLength);
+            UnitPoint p2 = unitPoint + new UnitPoint(toolLength, toolLength);
+            UnitPoint p3 = unitPoint + new UnitPoint(0.0 - toolLength, toolLength);
+            UnitPoint p4 = unitPoint + new UnitPoint(toolLength, 0.0 - toolLength);
             List<IDrawObject> list =
             [
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2)),
@@ -681,17 +681,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod10(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IDrawObject> Smethod10(IEnumerable<IDrawObject> drawObjects)
         {
-            Dictionary<IDrawObject, double> source = ienumerable_0.ToDictionary(idrawObject_0 => idrawObject_0, Smethod11);
+            Dictionary<IDrawObject, double> source = drawObjects.ToDictionary(drawObject => drawObject, Smethod11);
             return [.. from keyValuePair_0 in source
                     orderby keyValuePair_0.Value
                     select keyValuePair_0.Key];
         }
 
-        private static double Smethod11(IDrawObject idrawObject_0)
+        private static double Smethod11(IDrawObject drawObject)
         {
-            UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
+            UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: false);
             double num = 0.0;
             for (int i = 0; i < polylinePoints.Length - 1; i++)
             {
@@ -700,9 +700,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             return num;
         }
 
-        private static void Smethod12(PolygonTool polygonTool_0)
+        private static void Smethod12(PolygonTool polygon)
         {
-            PolygonParameter polygonParam = polygonTool_0.PolygonParam;
+            PolygonParameter polygonParam = polygon.PolygonParam;
             int num = 360 / polygonParam.Sides;
             UnitPoint[] array = new UnitPoint[polygonParam.Sides];
             for (int i = 0; i < polygonParam.Sides; i++)
@@ -868,22 +868,22 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static UnitPoint Smethod13(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_1, double double_4)
+        private static UnitPoint Smethod13(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint unitPoint_1, double double_4)
         {
-            if (Smethod1(idrawObject_0.Id, idrawObject_1.Id))
+            if (Smethod1(firstDrawObject.Id, secondDrawObject.Id))
             {
                 return UnitPoint.Empty;
             }
-            if (idrawObject_0.ObjectType != CommonEnums.EShape.Circle && idrawObject_1.ObjectType != CommonEnums.EShape.Circle)
+            if (firstDrawObject.ObjectType != CommonEnums.EShape.Circle && secondDrawObject.ObjectType != CommonEnums.EShape.Circle)
             {
                 double double_5 = 0.0;
                 double double_6 = 0.0;
                 double double_7 = 0.0;
                 double double_8 = 0.0;
-                if (idrawObject_0 is CurveTool curve5)
+                if (firstDrawObject is CurveTool curve5)
                 {
                     CurveParameter curveParam = curve5.CurveParam;
-                    if (idrawObject_1 is LineTool line5)
+                    if (secondDrawObject is LineTool line5)
                     {
                         LineParameter lineParam = line5.LineParam;
                         UnitPoint empty = UnitPoint.Empty;
@@ -898,7 +898,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         empty2 = new UnitPoint(double_7, double_8);
                         return PointHelper.Distance(empty, unitPoint_1) < PointHelper.Distance(empty2, unitPoint_1) ? empty : empty2;
                     }
-                    if (idrawObject_1 is CurveTool curve6)
+                    if (secondDrawObject is CurveTool curve6)
                     {
                         CurveParameter curveParam2 = curve6.CurveParam;
                         UnitPoint iP = UnitPoint.Empty;
@@ -924,19 +924,19 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                         return PointHelper.Distance(iP, unitPoint_1) < PointHelper.Distance(iP2, unitPoint_1) ? iP : iP2;
                     }
-                    if (idrawObject_1 is EllipseTool ellipse2)
+                    if (secondDrawObject is EllipseTool ellipse2)
                     {
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse2, idrawObject_1, bool0: false, bool1: false);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse2, secondDrawObject, bool0: false, bool1: false);
                         if (intersectionPoint.Count > 0)
                         {
                             return intersectionPoint.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
                         }
                     }
                 }
-                else if (idrawObject_0 is LineTool line6)
+                else if (firstDrawObject is LineTool line6)
                 {
                     LineParameter lineParam2 = line6.LineParam;
-                    if (idrawObject_1 is LineTool line7)
+                    if (secondDrawObject is LineTool line7)
                     {
                         LineParameter lineParam3 = line7.LineParam;
                         UnitPoint unitPoint_3 = UnitPoint.Empty;
@@ -946,7 +946,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 : LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.EndPoint, double_4) ? lineParam2.EndPoint : UnitPoint.Empty
                             : unitPoint_3;
                     }
-                    if (idrawObject_1 is CurveTool curve7)
+                    if (secondDrawObject is CurveTool curve7)
                     {
                         CurveParameter curveParam3 = curve7.CurveParam;
                         UnitPoint empty3 = UnitPoint.Empty;
@@ -961,18 +961,18 @@ namespace SteelsFab.CadCam.Shared.Commands
                         empty4 = new UnitPoint(double_7, double_8);
                         return PointHelper.Distance(empty3, unitPoint_1) < PointHelper.Distance(empty4, unitPoint_1) ? empty3 : empty4;
                     }
-                    if (idrawObject_1 is EllipseTool ellipse3)
+                    if (secondDrawObject is EllipseTool ellipse3)
                     {
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(ellipse3, idrawObject_1, bool0: false, bool1: false);
+                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(ellipse3, secondDrawObject, bool0: false, bool1: false);
                         if (intersectionPoint2.Count > 0)
                         {
                             return intersectionPoint2.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
                         }
                     }
                 }
-                else if (idrawObject_0 is EllipseTool ellipse4)
+                else if (firstDrawObject is EllipseTool ellipse4)
                 {
-                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(ellipse4, idrawObject_1, bool0: false, bool1: false);
+                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(ellipse4, secondDrawObject, bool0: false, bool1: false);
                     if (intersectionPoint3.Count > 0)
                     {
                         return intersectionPoint3.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
@@ -1051,20 +1051,20 @@ namespace SteelsFab.CadCam.Shared.Commands
             return list;
         }
 
-        private bool Method8(CommonCanvas icanvas_0, double double_4)
+        private bool Method8(CommonCanvas commonCanvas, double double_4)
         {
             try
             {
-                List<ContourErrorTool> list = [.. icanvas_0.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool).OfType<ContourErrorTool>()];
-                List<ErrorTool> list_ = [.. icanvas_0.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool).OfType<ErrorTool>()];
-                List<ErrorTool> list2 = [.. list_.Where(errorTool => errorTool.ErrorType == ErrorToolType.Overlapping)];
-                List<IDrawObject> list3 = [.. from idrawObject_0 in icanvas_0.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image).ToList().GetFilterCloseShapeIDrawObjects()
+                List<ContourErrorTool> list = [.. commonCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool).OfType<ContourErrorTool>()];
+                List<ErrorTool> list_ = [.. commonCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool).OfType<ErrorTool>()];
+                List<ErrorTool> errors = [.. list_.Where(errorTool => errorTool.ErrorType == ErrorToolType.Overlapping)];
+                List<IDrawObject> list3 = [.. from idrawObject_0 in commonCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Image).ToList().GetFilterCloseShapeIDrawObjects()
                                            where Utils.CalculatePerimeter(idrawObject_0) <= 0.0
                                            select idrawObject_0];
-                list3.ForEach(icanvas_0.DataModel.DeleteObject);
-                list3.ForEach(icanvas_0.DataModel.RemoveFromSelectedObjectList);
+                list3.ForEach(commonCanvas.DataModel.DeleteObject);
+                list3.ForEach(commonCanvas.DataModel.RemoveFromSelectedObjectList);
                 List<IDrawObject> list_2 = [];
-                icanvas_0.DataModel.SelectedObjects.ToList().GetFilterCloseShapeIDrawObjects().ForEach(idrawObject_0 =>
+                commonCanvas.DataModel.SelectedObjects.ToList().GetFilterCloseShapeIDrawObjects().ForEach(idrawObject_0 =>
                 {
                     IDrawObject drawObject3 = idrawObject_0.Clone();
                     drawObject3.Id = idrawObject_0.Id;
@@ -1083,15 +1083,15 @@ namespace SteelsFab.CadCam.Shared.Commands
                 });
                 list_2 = list_3;
                 list_2 = ShapeHelper.ConvertShapesToLinesAndCurvesCAD(list_2);
-                list2 = Method7(list_2, double_2);
-                foreach (ErrorTool errorTool_0 in list2)
+                errors = Method7(list_2, double_2);
+                foreach (ErrorTool error in errors)
                 {
-                    if (errorTool_0.IsFullOverlap)
+                    if (error.IsFullOverlap)
                     {
-                        IDrawObject? drawObject = list_2.FirstOrDefault(idrawObject_0 => Smethod1(idrawObject_0.Id, errorTool_0.ErrorParam.ShapesToCheckError.First().Id));
+                        IDrawObject? drawObject = list_2.FirstOrDefault(idrawObject_0 => Smethod1(idrawObject_0.Id, error.ErrorParam.ShapesToCheckError.First().Id));
                         if (drawObject != null)
                         {
-                            _ = list_.Remove(errorTool_0);
+                            _ = list_.Remove(error);
                             _ = list_2.Remove(drawObject);
                         }
                     }
@@ -1118,20 +1118,20 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return false;
                 }
-                icanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                icanvas_0.DataModel.SelectedObjects.ToList().GetFilterCloseShapeIDrawObjects().ForEach(icanvas_0.DataModel.DeleteObject);
+                commonCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                commonCanvas.DataModel.SelectedObjects.ToList().GetFilterCloseShapeIDrawObjects().ForEach(commonCanvas.DataModel.DeleteObject);
                 if (!list_.IsNullOrEmpty())
                 {
-                    list_.ForEach(icanvas_0.DataModel.BackgroundLayer.DeleteObject);
+                    list_.ForEach(commonCanvas.DataModel.BackgroundLayer.DeleteObject);
                 }
                 if (!list.IsNullOrEmpty())
                 {
-                    list.ForEach(icanvas_0.DataModel.BackgroundLayer.DeleteObject);
+                    list.ForEach(commonCanvas.DataModel.BackgroundLayer.DeleteObject);
                 }
-                icanvas_0.DataModel.RemoveSelectedObjects();
-                icanvas_0.DataModel.AddObjects(icanvas_0.DataModel.ActiveLayer, list_2);
-                list_2.ForEach(icanvas_0.DataModel.AddObjectToSelectedList);
-                icanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                commonCanvas.DataModel.RemoveSelectedObjects();
+                commonCanvas.DataModel.AddObjects(commonCanvas.DataModel.ActiveLayer, list_2);
+                list_2.ForEach(commonCanvas.DataModel.AddObjectToSelectedList);
+                commonCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 return true;
             }
             catch (Exception)
@@ -1140,21 +1140,21 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method10(List<IDrawObject> list_0, ref List<ErrorTool> list_1, double double_4)
+        private void Method10(List<IDrawObject> drawObjects, ref List<ErrorTool> errors, double double_4)
         {
-            List<ErrorTool> list = Method6(list_0, list_1, double_1);
+            List<ErrorTool> list = Method6(drawObjects, errors, double_1);
             int count = list.Count;
             int num = 0;
             using List<ErrorTool>.Enumerator enumerator = list.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Func<IDrawObject, bool>? func = null;
-                ErrorTool errorTool_0 = enumerator.Current;
+                ErrorTool error = enumerator.Current;
                 num++;
                 Method0();
                 ErrorDisplayTaskContext.ReportProgress(num * 100 / count, string_7, string_2);
-                func = drawObject => Smethod1(drawObject.Id, errorTool_0.ErrorParam.ShapesToCheckError.First().Id);
-                IDrawObject? idrawObject_0 = list_0.FirstOrDefault(func);
+                func = drawObject => Smethod1(drawObject.Id, error.ErrorParam.ShapesToCheckError.First().Id);
+                IDrawObject? idrawObject_0 = drawObjects.FirstOrDefault(func);
                 if (idrawObject_0 == null)
                 {
                     continue;
@@ -1163,7 +1163,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 UnitPoint unitPoint_ = polylinePoints.First();
                 UnitPoint unitPoint_2 = polylinePoints.Last();
                 _ = new List<UnitPoint>();
-                foreach (IDrawObject item in list_0.Where(drawObject => !Smethod1(drawObject.Id, idrawObject_0.Id)))
+                foreach (IDrawObject item in drawObjects.Where(drawObject => !Smethod1(drawObject.Id, idrawObject_0.Id)))
                 {
                     if (item.IsCloseShape)
                     {
@@ -1179,7 +1179,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             UpdateDrawObjectParam(idrawObject_0.ShapeParam, ip);
                             UpdateDrawObjectParam(item.ShapeParam, ip);
-                            _ = list_1.Remove(errorTool_0);
+                            _ = errors.Remove(error);
                             polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
                             unitPoint_ = polylinePoints.First();
                             unitPoint_2 = polylinePoints.Last();
@@ -1195,7 +1195,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             UpdateDrawObjectParam(idrawObject_0.ShapeParam, ip2);
                             UpdateDrawObjectParam(item.ShapeParam, ip2);
-                            _ = list_1.Remove(errorTool_0);
+                            _ = errors.Remove(error);
                             polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
                             unitPoint_ = polylinePoints.First();
                             unitPoint_2 = polylinePoints.Last();
@@ -1208,18 +1208,18 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method11(List<IDrawObject> list_0, double double_4)
+        private void Method11(List<IDrawObject> drawObjects, double double_4)
         {
-            int count = list_0.Count;
+            int count = drawObjects.Count;
             for (int i = 0; i < count; i++)
             {
                 Method0();
                 ErrorDisplayTaskContext.ReportProgress((i + 100) / count, string_8, string_2);
-                IDrawObject drawObject = list_0[i];
+                IDrawObject drawObject = drawObjects[i];
                 for (int j = 0; j < count; j++)
                 {
                     Method0();
-                    IDrawObject drawObject2 = list_0[j];
+                    IDrawObject drawObject2 = drawObjects[j];
                     if (i == j)
                     {
                         continue;
@@ -1367,7 +1367,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse, drawObject2, bool0: true, bool1: true);
                         if (intersectionPoint.Count != 0)
                         {
-                            intersectionPoint = [.. intersectionPoint.OrderBy(unitPoint_0 => LineHelper.LineAngle(ellipse.EllipseParam.CenterPoint, unitPoint_0))];
+                            intersectionPoint = [.. intersectionPoint.OrderBy(unitPoint => LineHelper.LineAngle(ellipse.EllipseParam.CenterPoint, unitPoint))];
                             UnitPoint ip = intersectionPoint.First();
                             UnitPoint ip2 = intersectionPoint.Last();
                             UpdateDrawObjectParam(drawObject.ShapeParam, ip, ip2, intersectionPoint.Count);
@@ -1422,11 +1422,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
             }
-            foreach (ErrorTool errorTool_0 in list4)
+            foreach (ErrorTool error in list4)
             {
-                if (errorTool_0.IsFullOverlap)
+                if (error.IsFullOverlap)
                 {
-                    IDrawObject? drawObject = list_1.FirstOrDefault(drawObject4 => Smethod1(drawObject4.Id, errorTool_0.ErrorParam.ShapesToCheckError.First().Id));
+                    IDrawObject? drawObject = list_1.FirstOrDefault(drawObject4 => Smethod1(drawObject4.Id, error.ErrorParam.ShapesToCheckError.First().Id));
                     if (drawObject != null)
                     {
                         _ = list_1.Remove(drawObject);
@@ -1595,10 +1595,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             return list_1;
         }
 
-        private static List<ErrorTool> Smethod15(List<IDrawObject> ienumerable_0, List<ErrorTool> list_0, double double_4)
+        private static List<ErrorTool> Smethod15(List<IDrawObject> ienumerable_0, List<ErrorTool> errors, double double_4)
         {
             List<ErrorTool> list = [];
-            List<ErrorTool> source = [.. list_0.Where(errorTool_0 => errorTool_0.ErrorType == ErrorToolType.Intersection)];
+            List<ErrorTool> source = [.. errors.Where(errorTool_0 => errorTool_0.ErrorType == ErrorToolType.Intersection)];
             foreach (IDrawObject idrawObject_0 in ienumerable_0)
             {
                 if (idrawObject_0.IsCloseShape)
@@ -1620,12 +1620,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
                 List<UnitPoint> list4 = [];
-                using (List<UnitPoint>.Enumerator enumerator3 = list2.GetEnumerator())
+                using (List<UnitPoint>.Enumerator enumerator = list2.GetEnumerator())
                 {
-                    while (enumerator3.MoveNext())
+                    while (enumerator.MoveNext())
                     {
                         Func<UnitPoint, bool>? func = null;
-                        UnitPoint unitPoint_0 = enumerator3.Current;
+                        UnitPoint unitPoint_0 = enumerator.Current;
                         func = unitPoint => unitPoint.IsConnected(unitPoint_0, double_4);
                         if (!list3.Any(func))
                         {
@@ -1641,8 +1641,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 if (errorTool != null)
                 {
                     LineTool? lineTool = errorTool.ErrorParam.ShapesToDrawError[0] as LineTool;
-                    LineTool? lineTool2 = errorTool.ErrorParam.ShapesToDrawError[1] as LineTool;
-                    UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, lineTool2.LineParam.EndPoint);
+                    LineTool? line = errorTool.ErrorParam.ShapesToDrawError[1] as LineTool;
+                    UnitPoint unitPoint_1 = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, line.LineParam.EndPoint);
                     int index = 0;
                     double num = PointHelper.Distance(list2[0], unitPoint_1);
                     for (int num2 = 1; num2 < list2.Count; num2++)
@@ -1660,8 +1660,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 List<IDrawObject> list_1 = [];
                 list4.ForEach(p =>
                 {
-                    IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
-                    CAMShapeTool? cAMShapeTool = Smethod18(ErrorToolType.NotConnectedPoint, [item2]);
+                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(p, ErrorToolDimension.GetToolLength()));
+                    CAMShapeTool? cAMShapeTool = Smethod18(ErrorToolType.NotConnectedPoint, [shape]);
                     if (cAMShapeTool != null)
                     {
                         list_1.Add(cAMShapeTool);
@@ -1673,9 +1673,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             return list;
         }
 
-        private static void Smethod16(List<IDrawObject> list_0, ref List<ErrorTool> list_1, double double_4)
+        private static void Smethod16(List<IDrawObject> list_0, ref List<ErrorTool> errors, double double_4)
         {
-            List<ErrorTool> list = Smethod15(list_0, list_1, double_4);
+            List<ErrorTool> list = Smethod15(list_0, errors, double_4);
             if (list.Count == 0)
             {
                 return;
@@ -1687,9 +1687,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             while (enumerator.MoveNext())
             {
                 Func<IDrawObject, bool>? func = null;
-                ErrorTool errorTool_0 = enumerator.Current;
+                ErrorTool error = enumerator.Current;
                 num++;
-                func = drawObject3 => Smethod1(drawObject3.Id, errorTool_0.ErrorParam.ShapesToCheckError.First().Id);
+                func = drawObject3 => Smethod1(drawObject3.Id, error.ErrorParam.ShapesToCheckError.First().Id);
                 IDrawObject? idrawObject_0 = list_0.FirstOrDefault(func);
                 if (idrawObject_0 == null)
                 {
@@ -1742,7 +1742,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         UpdateDrawObjectParam(idrawObject_0.ShapeParam, ip);
                         UpdateDrawObjectParam(drawObject.ShapeParam, ip);
-                        _ = list_1.Remove(errorTool_0);
+                        _ = errors.Remove(error);
                         list2.Add(drawObject);
                     }
                 }
@@ -1756,27 +1756,27 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         UpdateDrawObjectParam(idrawObject_0.ShapeParam, ip2);
                         UpdateDrawObjectParam(drawObject2.ShapeParam, ip2);
-                        _ = list_1.Remove(errorTool_0);
+                        _ = errors.Remove(error);
                         list2.Add(drawObject2);
                     }
                 }
             }
         }
 
-        private static CAMShapeTool? Smethod18(ErrorToolType errorToolType_0, List<IDrawObject> list_0)
+        private static CAMShapeTool? Smethod18(ErrorToolType errorToolType, List<IDrawObject> drawObjects)
         {
-            if (list_0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            if (errorToolType_0 == ErrorToolType.Intersection)
+            if (errorToolType == ErrorToolType.Intersection)
             {
-                List<LineTool> list = [.. list_0.OfType<LineTool>()];
+                List<LineTool> list = [.. drawObjects.OfType<LineTool>()];
                 if (list != null && list.Count == 2)
                 {
                     LineTool lineTool = list.First();
-                    LineTool lineTool2 = list.Last();
-                    RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint));
+                    LineTool line = list.Last();
+                    RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, line.LineParam.StartPoint, line.LineParam.EndPoint));
                     CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
                     CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool);
                     if (cAMShapeTool == null)
@@ -1784,13 +1784,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                         return null;
                     }
                     cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool));
-                    cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool2));
+                    cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(CloseShapeTool.CreateCloseShapeFromDrawObject(line));
                     return cAMShapeTool;
                 }
                 return null;
             }
-            CloseShapeTool? closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
-            return closeShapeTool4 == null ? null : CAMShapeTool.CreateCAMShape(closeShapeTool4);
+            CloseShapeTool? closeShapeFromShapes = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
+            return closeShapeFromShapes == null ? null : CAMShapeTool.CreateCAMShape(closeShapeFromShapes);
         }
     }
 }

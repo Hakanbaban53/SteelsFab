@@ -12,56 +12,56 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class LeadValidationHelper
     {
-        public static bool IsValidLeadInOutPoints(CloseShapeTool? closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
+        public static bool IsValidLeadInOutPoints(CloseShapeTool? closeShape, ref LeadPoint leadPoint, bool bool0)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            ArgumentNullException.ThrowIfNull(leadPoint0);
-            bool flag = leadPoint0.LeadOutLength > 0.0;
-            bool flag2 = leadPoint0.LeadInLength > 0.0;
-            bool flag3 = leadPoint0.LeadOutLength > 0.0;
-            bool flag4 = leadPoint0.LeadInLength > 0.0;
-            if (leadPoint0.IsLeadInAsArcSelected)
+            ArgumentNullException.ThrowIfNull(closeShape);
+            ArgumentNullException.ThrowIfNull(leadPoint);
+            bool flag = leadPoint.LeadOutLength > 0.0;
+            bool flag2 = leadPoint.LeadInLength > 0.0;
+            bool flag3 = leadPoint.LeadOutLength > 0.0;
+            bool flag4 = leadPoint.LeadInLength > 0.0;
+            if (leadPoint.IsLeadInAsArcSelected)
             {
                 if (bool0)
                 {
-                    flag2 = HasLeadInOutLength(leadPoint0.LeadInRadius);
+                    flag2 = HasLeadInOutLength(leadPoint.LeadInRadius);
                 }
                 else
                 {
-                    flag4 = HasLeadInOutLength(leadPoint0.LeadInRadius);
+                    flag4 = HasLeadInOutLength(leadPoint.LeadInRadius);
                 }
             }
-            if (leadPoint0.IsLeadOutAsArcSelected)
+            if (leadPoint.IsLeadOutAsArcSelected)
             {
                 if (bool0)
                 {
-                    flag = HasLeadInOutLength(leadPoint0.LeadOutRadius);
+                    flag = HasLeadInOutLength(leadPoint.LeadOutRadius);
                 }
                 else
                 {
-                    flag3 = HasLeadInOutLength(leadPoint0.LeadOutRadius);
+                    flag3 = HasLeadInOutLength(leadPoint.LeadOutRadius);
                 }
             }
             bool flag5;
             if (bool0)
             {
-                flag5 = !flag2 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead);
+                flag5 = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
                 if (flag5 && flag)
                 {
-                    flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead);
+                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
             else
             {
                 bool flag7;
-                bool flag6 = !(flag7 = leadPoint0 is BevelCloseShapeLeadPoint or BevelLeadPoint) && leadPoint0.DrawObjects.First().BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
-                flag5 = !flag4 || flag6 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead);
-                if (flag5 && flag3 && !flag7 && leadPoint0.DrawObjects.Last().BevelOperationMode != CommonEnums.BevelOperationMode.Bevel)
+                bool flag6 = !(flag7 = leadPoint is BevelCloseShapeLeadPoint or BevelLeadPoint) && leadPoint.DrawObjects.First().BevelOperationMode == CommonEnums.BevelOperationMode.Bevel;
+                flag5 = !flag4 || flag6 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                if (flag5 && flag3 && !flag7 && leadPoint.DrawObjects.Last().BevelOperationMode != CommonEnums.BevelOperationMode.Bevel)
                 {
-                    flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead);
+                    flag5 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
             }
-            return (_ = (!flag5) ? IsCommonCutLeadTouchingInnerContour(leadPoint0) : flag5) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
+            return (_ = (!flag5) ? IsCommonCutLeadTouchingInnerContour(leadPoint) : flag5) && !CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
         public static bool HasLeadInOutLength(double double0)
@@ -69,14 +69,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             return double0 is < 0.0 or > 0.0001;
         }
 
-        public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShapeTool0, double double0, double double1, double double2, double double4, ref LeadPoint leadPoint0, double double6 = -1.0)
+        public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShape, double double0, double double1, double double2, double double4, ref LeadPoint leadPoint, double double6 = -1.0)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            ArgumentNullException.ThrowIfNull(leadPoint0);
-            _ = leadPoint0.LeadOutLength > 0.0;
-            _ = leadPoint0.LeadInLength > 0.0;
+            ArgumentNullException.ThrowIfNull(closeShape);
+            ArgumentNullException.ThrowIfNull(leadPoint);
+            _ = leadPoint.LeadOutLength > 0.0;
+            _ = leadPoint.LeadInLength > 0.0;
             bool flag2;
-            if (leadPoint0.IsLeadInAsArcSelected)
+            if (leadPoint.IsLeadInAsArcSelected)
             {
                 flag2 = double2 > 0.0;
                 if (double6 is not -1.0 or 0.0)
@@ -90,7 +90,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
 
             bool flag;
-            if (leadPoint0.IsLeadOutAsArcSelected)
+            if (leadPoint.IsLeadOutAsArcSelected)
             {
                 flag = double4 > 0.0;
                 if (double6 is not -1.0 or 0.0)
@@ -102,26 +102,26 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 flag = double1 > 0.0;
             }
-            bool flag3 = !flag2 || closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead);
+            bool flag3 = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
             if (flag3 && flag)
             {
-                flag3 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead);
+                flag3 = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
             }
-            return (_ = (!flag3) ? IsCommonCutLeadTouchingInnerContour(leadPoint0) : flag3) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
+            return (_ = (!flag3) ? IsCommonCutLeadTouchingInnerContour(leadPoint) : flag3) && !CheckLeadPointCloseShapeIntersection(leadPoint, (CloseShapeTool)closeShape.Clone());
         }
 
-        private static bool IsCommonCutLeadTouchingInnerContour(LeadPoint leadPoint_0)
+        private static bool IsCommonCutLeadTouchingInnerContour(LeadPoint leadPoint)
         {
             bool flag = false;
-            if (leadPoint_0 is not ManualCommonCutLeadPoint and not AutoCommonCutLeadPoint)
+            if (leadPoint is not ManualCommonCutLeadPoint and not AutoCommonCutLeadPoint)
             {
                 return flag;
             }
-            foreach (CloseShapeTool closedShapeInnerObject in leadPoint_0.RequireCamShape().CAMShapeParam.ClosedShapeInnerObjects)
+            foreach (CloseShapeTool closedShapeInnerObject in leadPoint.RequireCamShape().CAMShapeParam.ClosedShapeInnerObjects)
             {
-                bool flag2 = closedShapeInnerObject.IsPointInsideContour(leadPoint_0.LeadInPoint);
-                bool flag3 = closedShapeInnerObject.IsPointInsideContour(leadPoint_0.LeadOutPoint);
-                if ((flag2 || flag3) && (closedShapeInnerObject.IsPointOn(leadPoint_0.LiPointOnShape, bool0: false) || closedShapeInnerObject.IsPointOn(leadPoint_0.LoPointOnShape, bool0: false)))
+                bool flag2 = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadInPoint);
+                bool flag3 = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadOutPoint);
+                if ((flag2 || flag3) && (closedShapeInnerObject.IsPointOn(leadPoint.LiPointOnShape, bool0: false) || closedShapeInnerObject.IsPointOn(leadPoint.LoPointOnShape, bool0: false)))
                 {
                     flag = true;
                 }
@@ -133,31 +133,31 @@ namespace SteelsFab.CadCam.CAM.Lead
             return flag;
         }
 
-        public static bool CheckLeadPointInsideCanvas(LeadPoint leadPoint0, CamCanvas wpfcamCanvas0, CommonEnums.CheckLeadPointValidation checkLeadPointValidation0 = CommonEnums.CheckLeadPointValidation.Both)
+        public static bool CheckLeadPointInsideCanvas(LeadPoint leadPoint, CamCanvas wpfcamCanvas0, CommonEnums.CheckLeadPointValidation checkLeadPointValidation0 = CommonEnums.CheckLeadPointValidation.Both)
         {
-            ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(leadPoint);
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             bool result = true;
             switch (checkLeadPointValidation0)
             {
                 case CommonEnums.CheckLeadPointValidation.LeadInOnly:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: true);
+                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: true);
                         result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.LeadOutOnly:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: false);
+                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: false);
                         result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.Both:
                     {
-                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: true);
+                        IDrawObject? idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: true);
                         if (result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0))
                         {
-                            idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint0, bool_2: false);
+                            idrawObject_ = LeadHelper.CreateLeadOutShape(leadPoint, bool_2: false);
                             result = IsInsideValidationRegion(idrawObject_, wpfcamCanvas0);
                         }
                         break;
@@ -169,15 +169,15 @@ namespace SteelsFab.CadCam.CAM.Lead
             return result;
         }
 
-        private static bool IsInsideValidationRegion(IDrawObject? idrawObject_0, CamCanvas wpfcamCanvas_0)
+        private static bool IsInsideValidationRegion(IDrawObject? drawObject, CamCanvas camCanvas)
         {
-            if (idrawObject_0 == null)
+            if (drawObject == null)
             {
                 return true;
             }
 
             CanvasContour? contour;
-            if (idrawObject_0.ObjectType == CommonEnums.EShape.Line && idrawObject_0 is LineTool line)
+            if (drawObject.ObjectType == CommonEnums.EShape.Line && drawObject is LineTool line)
             {
                 if (line.LineParam.Length.EqualsInPrecision4(0.0) || double.IsNaN(line.LineParam.Length))
                 {
@@ -191,10 +191,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else
             {
-                CurveTool? curve = idrawObject_0.ObjectType switch
+                CurveTool? curve = drawObject.ObjectType switch
                 {
-                    CommonEnums.EShape.Arc => ArcHelper.ConvertArcToCurve((ArcTool)idrawObject_0),
-                    CommonEnums.EShape.Curve => (CurveTool)idrawObject_0,
+                    CommonEnums.EShape.Arc => ArcHelper.ConvertArcToCurve((ArcTool)drawObject),
+                    CommonEnums.EShape.Curve => (CurveTool)drawObject,
                     CommonEnums.EShape.Line
                         or CommonEnums.EShape.Circle
                         or CommonEnums.EShape.Rectangle
@@ -250,47 +250,47 @@ namespace SteelsFab.CadCam.CAM.Lead
 
                 contour = CanvasContour.DescribeCadContours(curve).SingleOrDefault();
             }
-            return contour != null && ShapeClippingHelper.ContainsLead(wpfcamCanvas_0.LeadValidationRegion, contour);
+            return contour != null && ShapeClippingHelper.ContainsLead(camCanvas.LeadValidationRegion, contour);
         }
 
-        public static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint0, CloseShapeTool closeShapeTool0)
+        public static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint, CloseShapeTool closeShape)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            return CheckLeadPointCloseShapeIntersectionV2(leadPoint0, closeShapeTool0, bool0: true, bool1: true);
+            ArgumentNullException.ThrowIfNull(closeShape);
+            return CheckLeadPointCloseShapeIntersectionV2(leadPoint, closeShape, bool0: true, bool1: true);
         }
 
-        public static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1)
+        public static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint, CloseShapeTool closeShape, bool bool0, bool bool1)
         {
-            return CheckLeadPointCloseShapeIntersection(leadPoint0, closeShapeTool0, bool0, bool1, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW);
+            return CheckLeadPointCloseShapeIntersection(leadPoint, closeShape, bool0, bool1, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW);
         }
 
         /// <summary>As above, but the lead arcs turn according to the cutting direction of the lead point.</summary>
-        public static bool CheckLeadPointCloseShapeIntersectionV2(LeadPoint leadPoint0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1)
+        public static bool CheckLeadPointCloseShapeIntersectionV2(LeadPoint leadPoint, CloseShapeTool closeShape, bool bool0, bool bool1)
         {
-            ArgumentNullException.ThrowIfNull(leadPoint0);
-            bool clockwise = leadPoint0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW;
+            ArgumentNullException.ThrowIfNull(leadPoint);
+            bool clockwise = leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW;
             return clockwise
-                ? CheckLeadPointCloseShapeIntersection(leadPoint0, closeShapeTool0, bool0, bool1, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCW)
-                : CheckLeadPointCloseShapeIntersection(leadPoint0, closeShapeTool0, bool0, bool1, CommonEnums.EArc3PDirection.kCW, CommonEnums.EArc3PDirection.kCCW);
+                ? CheckLeadPointCloseShapeIntersection(leadPoint, closeShape, bool0, bool1, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCW)
+                : CheckLeadPointCloseShapeIntersection(leadPoint, closeShape, bool0, bool1, CommonEnums.EArc3PDirection.kCW, CommonEnums.EArc3PDirection.kCCW);
         }
 
-        private static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1, CommonEnums.EArc3PDirection arc, CommonEnums.EArc3PDirection turnedArc)
+        private static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint, CloseShapeTool closeShape, bool bool0, bool bool1, CommonEnums.EArc3PDirection arc, CommonEnums.EArc3PDirection turnedArc)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(closeShape);
+            ArgumentNullException.ThrowIfNull(leadPoint);
             bool? Check(UnitPoint inPoint, UnitPoint outPoint, CommonEnums.EArc3PDirection direction)
             {
-                return CheckLeads(closeShapeTool0, LeadShapes(leadPoint0, inPoint, outPoint, direction, direction), inPoint, outPoint, bool0, bool1);
+                return CheckLeads(closeShape, LeadShapes(leadPoint, inPoint, outPoint, direction, direction), inPoint, outPoint, bool0, bool1);
             }
 
-            if (leadPoint0 is OuterCloseShapeLeadPoint)
+            if (leadPoint is OuterCloseShapeLeadPoint)
             {
-                return Check(leadPoint0.LiloPointOnShape, leadPoint0.LiloPointOnShape, arc) == true;
+                return Check(leadPoint.LiloPointOnShape, leadPoint.LiloPointOnShape, arc) == true;
             }
-            if (leadPoint0 is AutoOrderedCommonCutLeadPoint or LastCutEdgeLeadPoint or BevelLeadPoint or MicroJointLeadPoint or CutEdgeNotCutEdgeLeadPoint)
+            if (leadPoint is AutoOrderedCommonCutLeadPoint or LastCutEdgeLeadPoint or BevelLeadPoint or MicroJointLeadPoint or CutEdgeNotCutEdgeLeadPoint)
             {
-                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint0);
-                if (leadPoint0 is AutoOrderedCommonCutLeadPoint { IsOuterLead: true } commonCut)
+                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint);
+                if (leadPoint is AutoOrderedCommonCutLeadPoint { IsOuterLead: true } commonCut)
                 {
                     if (bool0 && !commonCut.OriginalLiPointOnShape.IsEmpty)
                     {
@@ -302,7 +302,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 bool? hit = Check(inPoint, outPoint, CommonEnums.EArc3PDirection.kCCW);
-                if (closeShapeTool0.IsOuterShape)
+                if (closeShape.IsOuterShape)
                 {
                     return hit == true;
                 }
@@ -312,64 +312,64 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
             }
 
-            bool bothArcs = leadPoint0.IsLeadInAsArcSelected && leadPoint0.IsLeadOutAsArcSelected;
-            return Check(leadPoint0.LiloPointOnShape, leadPoint0.LiloPointOnShape, bothArcs ? CommonEnums.EArc3PDirection.kCCW : turnedArc) == true;
+            bool bothArcs = leadPoint.IsLeadInAsArcSelected && leadPoint.IsLeadOutAsArcSelected;
+            return Check(leadPoint.LiloPointOnShape, leadPoint.LiloPointOnShape, bothArcs ? CommonEnums.EArc3PDirection.kCCW : turnedArc) == true;
         }
 
-        public static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint0, IEnumerable<CAMShapeTool> ienumerable0)
+        public static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint, IEnumerable<CAMShapeTool> ienumerable0)
         {
-            return CheckLeadPointCamShapeIntersection(leadPoint0, ienumerable0, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW);
+            return CheckLeadPointCamShapeIntersection(leadPoint, ienumerable0, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW);
         }
 
         /// <summary>As above, but the lead arcs turn according to the cutting direction of the lead point.</summary>
-        public static bool CheckLeadPointCamShapeIntersectionV2(LeadPoint leadPoint0, IEnumerable<CAMShapeTool> ienumerable0)
+        public static bool CheckLeadPointCamShapeIntersectionV2(LeadPoint leadPoint, IEnumerable<CAMShapeTool> ienumerable0)
         {
-            ArgumentNullException.ThrowIfNull(leadPoint0);
-            bool clockwise = leadPoint0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW;
+            ArgumentNullException.ThrowIfNull(leadPoint);
+            bool clockwise = leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW;
             return clockwise
-                ? CheckLeadPointCamShapeIntersection(leadPoint0, ienumerable0, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCW)
-                : CheckLeadPointCamShapeIntersection(leadPoint0, ienumerable0, CommonEnums.EArc3PDirection.kCW, CommonEnums.EArc3PDirection.kCCW);
+                ? CheckLeadPointCamShapeIntersection(leadPoint, ienumerable0, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCW)
+                : CheckLeadPointCamShapeIntersection(leadPoint, ienumerable0, CommonEnums.EArc3PDirection.kCW, CommonEnums.EArc3PDirection.kCCW);
         }
 
-        private static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint0, IEnumerable<CAMShapeTool> ienumerable0, CommonEnums.EArc3PDirection arc, CommonEnums.EArc3PDirection turnedArc)
+        private static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint, IEnumerable<CAMShapeTool> ienumerable0, CommonEnums.EArc3PDirection arc, CommonEnums.EArc3PDirection turnedArc)
         {
-            ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(leadPoint);
             ArgumentNullException.ThrowIfNull(ienumerable0);
             IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? [.. ienumerable0];
 
             // A lead outside its part must miss every other part, and the hole the part may be nested in.
             bool HitsOtherParts(UnitPoint inPoint, UnitPoint outPoint, CommonEnums.EArc3PDirection inArc, CommonEnums.EArc3PDirection outArc)
             {
-                return LeadsHitNestedShapes(nestedShapes, LeadShapes(leadPoint0, inPoint, outPoint, inArc, outArc))
-                    || LeadsHitSurroundingHole(nestedShapes, leadPoint0, LeadShapes(leadPoint0, inPoint, outPoint, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW));
+                return LeadsHitNestedShapes(nestedShapes, LeadShapes(leadPoint, inPoint, outPoint, inArc, outArc))
+                    || LeadsHitSurroundingHole(nestedShapes, leadPoint, LeadShapes(leadPoint, inPoint, outPoint, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW));
             }
 
-            if (leadPoint0 is OuterCloseShapeLeadPoint)
+            if (leadPoint is OuterCloseShapeLeadPoint)
             {
-                return HitsOtherParts(leadPoint0.LiloPointOnShape, leadPoint0.LiloPointOnShape, arc, arc);
+                return HitsOtherParts(leadPoint.LiloPointOnShape, leadPoint.LiloPointOnShape, arc, arc);
             }
-            if (leadPoint0 is BevelLeadPoint or CutEdgeNotCutEdgeLeadPoint)
+            if (leadPoint is BevelLeadPoint or CutEdgeNotCutEdgeLeadPoint)
             {
-                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint0);
+                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint);
                 return HitsOtherParts(inPoint, outPoint, arc, arc);
             }
-            if (leadPoint0 is LastCutEdgeLeadPoint)
+            if (leadPoint is LastCutEdgeLeadPoint)
             {
-                _ = (CloseShapeTool?)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.");
-                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint0);
-                bool bothArcs = leadPoint0.IsLeadInAsArcSelected && leadPoint0.IsLeadOutAsArcSelected;
+                _ = (CloseShapeTool?)leadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.");
+                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint);
+                bool bothArcs = leadPoint.IsLeadInAsArcSelected && leadPoint.IsLeadOutAsArcSelected;
                 return HitsOtherParts(inPoint, outPoint, bothArcs ? CommonEnums.EArc3PDirection.kCCW : arc, arc);
             }
-            if (leadPoint0 is AutoOrderedCommonCutLeadPoint { IsOuterLead: true }
-                || (leadPoint0 is MicroJointLeadPoint && ((CloseShapeTool?)leadPoint0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape))
+            if (leadPoint is AutoOrderedCommonCutLeadPoint { IsOuterLead: true }
+                || (leadPoint is MicroJointLeadPoint && ((CloseShapeTool?)leadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape))
             {
-                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint0);
+                (UnitPoint inPoint, UnitPoint outPoint) = PointsOnShape(leadPoint);
                 return HitsOtherParts(inPoint, outPoint, arc, arc);
             }
 
             // A lead inside the part only has to miss the parts nested within that contour.
-            RectangleF contourBounds = leadPoint0.OriginalDrawObject is CloseShapeTool contour ? contour.CurrentLocation : RectangleF.Empty;
-            (IShapeParameter leadIn, IShapeParameter leadOut) = LeadShapes(leadPoint0, leadPoint0.LiloPointOnShape, leadPoint0.LiloPointOnShape, turnedArc, turnedArc);
+            RectangleF contourBounds = leadPoint.OriginalDrawObject is CloseShapeTool contour ? contour.CurrentLocation : RectangleF.Empty;
+            (IShapeParameter leadIn, IShapeParameter leadOut) = LeadShapes(leadPoint, leadPoint.LiloPointOnShape, leadPoint.LiloPointOnShape, turnedArc, turnedArc);
             return nestedShapes.Where(shape => contourBounds.Contains(shape.BoundingBox))
                 .Any(shape => ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(shape.CAMShapeParam.RequireClosedShapeOuterLayer(), leadIn, leadOut));
         }
@@ -442,10 +442,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static RectangleF GetNonEmptyBounds(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static RectangleF GetNonEmptyBounds(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             double num = 0.001;
-            List<IDrawObject> list = [idrawObject_0, idrawObject_1];
+            List<IDrawObject> list = [firstDrawObject, secondDrawObject];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             bool flag = boundingRectangle.Width.EqualsInPrecision4(0.0);
             bool flag2 = boundingRectangle.Height.EqualsInPrecision4(0.0);
@@ -576,44 +576,44 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool IsSamePointOrEmpty(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static bool IsSamePointOrEmpty(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            if (unitPoint_0.IsEmpty)
+            if (firstUnitPoint.IsEmpty)
             {
                 return true;
             }
             double double_ = 0.01;
             double double_2 = 0.1;
             bool result;
-            if (!(result = CircleHelper.PointInPoint(unitPoint_0, unitPoint_1, double_)))
+            if (!(result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, double_)))
             {
-                result = CircleHelper.PointInPoint(unitPoint_0, unitPoint_1, double_2);
+                result = CircleHelper.PointInPoint(firstUnitPoint, secondUnitPoint, double_2);
             }
             return result;
         }
 
-        private static bool IsEitherLeadIntersectingFromOwnPoint(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, bool bool_1)
+        private static bool IsEitherLeadIntersectingFromOwnPoint(CloseShapeTool closeShape, IShapeParameter firstShapeParameter, IShapeParameter secondShapeParameter, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool bool_0, bool bool_1)
         {
             List<IShapeParameter> list = [];
-            if (closeShapeTool_0.IsCircle)
+            if (closeShape.IsCircle)
             {
-                list.Add(closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam);
+                list.Add(closeShape.CloseShapeParam.DrawingObjects[0].ShapeParam);
             }
             else
             {
-                list = closeShapeTool_0.LineCurvesLight;
+                list = closeShape.LineCurvesLight;
             }
             return bool_0 && bool_1
-                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1)
+                ? IsLeadIntersectWithShape(firstShapeParameter, list, firstUnitPoint) || IsLeadIntersectWithShape(secondShapeParameter, list, secondUnitPoint)
                 : bool_0 && !bool_1
-                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
-                : !bool_0 && bool_1 && IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1);
+                ? IsLeadIntersectWithShape(firstShapeParameter, list, firstUnitPoint)
+                : !bool_0 && bool_1 && IsLeadIntersectWithShape(secondShapeParameter, list, secondUnitPoint);
         }
 
-        public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShapeTool0, int int0, int int1)
+        public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShape, int int0, int int1)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            if (int1 < 3 || int1 > closeShapeTool0.CloseShapeParam.DrawingObjects.Count || int0 < 0 || int0 >= int1)
+            ArgumentNullException.ThrowIfNull(closeShape);
+            if (int1 < 3 || int1 > closeShape.CloseShapeParam.DrawingObjects.Count || int0 < 0 || int0 >= int1)
             {
                 return false;
             }
@@ -624,13 +624,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 num += int1;
             }
-            if (closeShapeTool0.CloseShapeParam.DrawingObjects[num] is LineTool lineTool && closeShapeTool0.CloseShapeParam.DrawingObjects[index] is LineTool lineTool2)
+            if (closeShape.CloseShapeParam.DrawingObjects[num] is LineTool lineTool && closeShape.CloseShapeParam.DrawingObjects[index] is LineTool line)
             {
-                if (Math.Abs((lineTool.LineParam.Angle % 180.0) - (lineTool2.LineParam.Angle % 180.0)) < 1.0)
+                if (Math.Abs((lineTool.LineParam.Angle % 180.0) - (line.LineParam.Angle % 180.0)) < 1.0)
                 {
                     return false;
                 }
-                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(lineTool, lineTool2, bool0: true, bool1: true);
+                UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(lineTool, line, bool0: true, bool1: true);
                 return !unitPoint.IsNaN && !unitPoint.IsNull;
             }
             return false;

@@ -101,9 +101,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        private static double DistanceAcrossAngle(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
+        private static double DistanceAcrossAngle(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double_0)
         {
-            LineTool line = LineTool.GetLine(new LineParameter(unitPoint_1, unitPoint_0));
+            LineTool line = LineTool.GetLine(new LineParameter(secondUnitPoint, firstUnitPoint));
             double double_1 = double_0 - line.LineParam.Angle;
             double value = line.LineParam.Length * Math.Sin(ConversionHelper.DegressToRadians(double_1));
             return Math.Abs(value);

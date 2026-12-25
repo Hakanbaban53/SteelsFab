@@ -70,12 +70,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return DimensionLayer != null ? [.. DimensionLayer.Objects.OfType<CompositeDimensionTool>()] : null;
         }
 
-        public void AddRemnants(IReadOnlyList<RemnantTool>? list0)
+        public void AddRemnants(IReadOnlyList<RemnantTool>? remnants)
         {
-            if (list0 != null)
+            if (remnants != null)
             {
                 RemnantTools ??= [];
-                RemnantTools.AddRange(list0);
+                RemnantTools.AddRange(remnants);
             }
         }
 

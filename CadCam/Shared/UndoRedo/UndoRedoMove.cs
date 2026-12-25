@@ -32,15 +32,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             ArgumentNullException.ThrowIfNull(canvas);
             if (Method0(canvas.DataModel))
             {
-                UnitPoint unitPoint_0 = default;
-                ref UnitPoint reference = ref unitPoint_0;
+                UnitPoint unitPoint = default;
+                ref UnitPoint reference = ref unitPoint;
                 reference = new UnitPoint(0.0 - _offset.X, 0.0 - _offset.Y);
                 if (canvas is CamCanvas camCanvas)
                 {
                     List<CAMShapeTool> list = [.. _drawObjects.OfType<CAMShapeTool>()];
-                    list.ForEach(camshapeTool_0 =>
+                    list.ForEach(camShape =>
                     {
-                        camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, unitPoint_0);
+                        camCanvas.ToolPath.MoveLeadPoint(camShape, unitPoint);
                     });
                 }
                 return true;
@@ -56,9 +56,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 if (canvas is CamCanvas camCanvas)
                 {
                     List<CAMShapeTool> list = [.. _drawObjects.OfType<CAMShapeTool>()];
-                    list.ForEach(camshapeTool_0 =>
+                    list.ForEach(camShape =>
                     {
-                        camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, _offset);
+                        camCanvas.ToolPath.MoveLeadPoint(camShape, _offset);
                     });
                 }
                 return true;
@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method0(IModel imodel_0)
+        private bool Method0(IModel model)
         {
             UnitPoint offSet = new(0.0 - _offset.X, 0.0 - _offset.Y);
             foreach (IDrawObject drawObject in _drawObjects)
@@ -74,18 +74,18 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 drawObject.Move(offSet);
                 drawObject.UpdateInRTree();
             }
-            imodel_0.UpdateRTree();
+            model.UpdateRTree();
             return true;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
             foreach (IDrawObject drawObject in _drawObjects)
             {
                 drawObject.Move(_offset);
                 drawObject.UpdateInRTree();
             }
-            imodel_0.UpdateRTree();
+            model.UpdateRTree();
             return true;
         }
     }

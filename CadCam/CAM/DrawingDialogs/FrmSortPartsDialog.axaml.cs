@@ -531,12 +531,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 : null;
         }
 
-        private void Method16(List<IPartInfo> list_6)
+        private void Method16(List<IPartInfo> partInfos)
         {
             SelectedPartsCollection?.Clear();
             gridPartsContainer.Children.Clear();
             gridPartsContainer.RowDefinitions.Clear();
-            Method18(list_6);
+            Method18(partInfos);
             Method19();
             Method30();
         }
@@ -559,9 +559,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             InitialFilPartsWithColor = SortConfiguration.IsFillPartsWithColor;
         }
 
-        private void Method18(List<IPartInfo>? list_6)
+        private void Method18(List<IPartInfo>? partInfos)
         {
-            if (list_6 == null)
+            if (partInfos == null)
             {
                 return;
             }
@@ -576,9 +576,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         Height = GridLength.Auto
                     });
                 }
-                for (int i = 0; i < list_6.Count; i++)
+                for (int i = 0; i < partInfos.Count; i++)
                 {
-                    IPartInfo partInfo = list_6[i];
+                    IPartInfo partInfo = partInfos[i];
                     if (partInfo != null)
                     {
                         UcPartPreview? ucPartPreview = Method26(partInfo, bool_4: true);
@@ -744,16 +744,16 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private Grid Method23(string string_9, double double_2, double double_3)
+        private Grid Method23(string name, double height, double width)
         {
             Grid grid = new()
             {
-                Name = string_9,
+                Name = name,
                 Background = Brushes.Transparent,
                 MinHeight = double_0,
                 MinWidth = double_1,
-                Height = double_2,
-                Width = double_3,
+                Height = height,
+                Width = width,
                 Tag = string_2,
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Stretch
@@ -761,11 +761,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return grid;
         }
 
-        private static Grid Method24(string string_9)
+        private static Grid Method24(string name)
         {
             Grid grid = new()
             {
-                Name = string_9,
+                Name = name,
                 Background = Brushes.Transparent,
                 Cursor = new Cursor(StandardCursorType.Hand),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
@@ -774,11 +774,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return grid;
         }
 
-        private static Border Method25(string string_9, string string_10)
+        private static Border Method25(string name, string string_10)
         {
             Border border = new()
             {
-                Name = string_9
+                Name = name
             };
             switch (string_10)
             {
@@ -795,9 +795,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return border;
         }
 
-        private UcPartPreview? Method26(IPartInfo ipartInfo_0, bool bool_4)
+        private UcPartPreview? Method26(IPartInfo partInfo, bool bool_4)
         {
-            UcPartPreview ucPartPreview = new(ipartInfo_0, 100.0, 100.0, showTitle: true, showSize: true, showQuantity: true)
+            UcPartPreview ucPartPreview = new(partInfo, 100.0, 100.0, showTitle: true, showSize: true, showQuantity: true)
             {
                 FillPart = SortConfiguration.IsFillPartsWithColor,
                 PresentEmbeddedEditPart = PresentEmbeddedEditPart,
@@ -826,14 +826,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return arrow;
         }
 
-        private void Method28(Grid grid_0)
+        private void Method28(Grid grid)
         {
-            grid_0.AddHandler(PointerPressedEvent, Method_1, RoutingStrategies.Tunnel);
+            grid.AddHandler(PointerPressedEvent, Method_1, RoutingStrategies.Tunnel);
         }
 
-        private void Method29(Grid grid_0)
+        private void Method29(Grid grid)
         {
-            grid_0.AddHandler(PointerPressedEvent, Method7, RoutingStrategies.Tunnel);
+            grid.AddHandler(PointerPressedEvent, Method7, RoutingStrategies.Tunnel);
         }
 
         private void Method30()
@@ -1066,13 +1066,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Method34(grid2);
         }
 
-        private void Method34(Grid grid_0)
+        private void Method34(Grid grid)
         {
-            grid_0.IsHitTestVisible = false;
+            grid.IsHitTestVisible = false;
             Canvas movingCanvas = MovingCanvas ?? throw new UnreachableException("MovingCanvas has no value.");
             movingCanvas.Children.Clear();
-            movingCanvas.Children.Add(grid_0);
-            grid_0.ZIndex = int.MaxValue;
+            movingCanvas.Children.Add(grid);
+            grid.ZIndex = int.MaxValue;
         }
 
         private void Method35(Point point_1)
@@ -1141,9 +1141,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method40(Grid grid_0, bool controlPressed)
+        private void Method40(Grid grid, bool controlPressed)
         {
-            Tuple<Grid, Border, UcPartPreview>? tuple_0 = Method63(grid_0);
+            Tuple<Grid, Border, UcPartPreview>? tuple_0 = Method63(grid);
             if (tuple_0 == null)
             {
                 return;
@@ -1193,49 +1193,49 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             SelectedPartsCollection.Clear();
         }
 
-        private void Method44(Grid grid_0, Grid grid_1)
+        private void Method44(Grid firstGrid, Grid secondGrid)
         {
-            if (!Method60(grid_0, grid_1))
+            if (!Method60(firstGrid, secondGrid))
             {
                 return;
             }
-            bool flag = Method59(grid_0);
-            bool flag2 = Method59(grid_1);
+            bool flag = Method59(firstGrid);
+            bool flag2 = Method59(secondGrid);
             if (!flag && !flag2)
             {
-                if (grid_0.Children[0] is Border element && grid_1.Children[0] is Border element2)
+                if (firstGrid.Children[0] is Border element && secondGrid.Children[0] is Border element2)
                 {
-                    grid_0.Children.Clear();
-                    grid_1.Children.Clear();
-                    grid_0.Children.Add(element2);
-                    grid_1.Children.Add(element);
+                    firstGrid.Children.Clear();
+                    secondGrid.Children.Clear();
+                    firstGrid.Children.Add(element2);
+                    secondGrid.Children.Add(element);
                 }
             }
             else if (!flag && flag2)
             {
-                if (grid_0.Children[0] is Border element3)
+                if (firstGrid.Children[0] is Border element3)
                 {
-                    grid_0.Children.Clear();
-                    grid_1.Children.Clear();
-                    grid_1.Children.Add(element3);
+                    firstGrid.Children.Clear();
+                    secondGrid.Children.Clear();
+                    secondGrid.Children.Add(element3);
                 }
             }
-            else if (flag && !flag2 && grid_1.Children[0] is Border element4)
+            else if (flag && !flag2 && secondGrid.Children[0] is Border element4)
             {
-                grid_0.Children.Clear();
-                grid_1.Children.Clear();
-                grid_0.Children.Add(element4);
+                firstGrid.Children.Clear();
+                secondGrid.Children.Clear();
+                firstGrid.Children.Add(element4);
             }
         }
 
-        private void Method45(Grid grid_0, Grid grid_1)
+        private void Method45(Grid firstGrid, Grid secondGrid)
         {
-            if (!Method57(grid_0) || grid_0.Name == grid_1.Name)
+            if (!Method57(firstGrid) || firstGrid.Name == secondGrid.Name)
             {
                 return;
             }
-            int int_0 = Grid.GetColumn(grid_0);
-            int int_1 = Grid.GetColumn(grid_1);
+            int int_0 = Grid.GetColumn(firstGrid);
+            int int_1 = Grid.GetColumn(secondGrid);
             if (int_0 == int_1)
             {
                 return;
@@ -1247,18 +1247,18 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            List<Control> list2 = [.. from uielement_0 in gridPartsContainer.Children.OfType<Control>()
+            List<Control> controls = [.. from uielement_0 in gridPartsContainer.Children.OfType<Control>()
                                    where Grid.GetColumn(uielement_0) == int_1
                                    select uielement_0];
-            if (list2 == null || list2.Count == 0)
+            if (controls == null || controls.Count == 0)
             {
                 return;
             }
-            if (list2.Count > list.Count)
+            if (controls.Count > list.Count)
             {
-                int_0 = Grid.GetColumn(grid_1);
-                int_1 = Grid.GetColumn(grid_0);
-                (list2, list) = (list, list2);
+                int_0 = Grid.GetColumn(secondGrid);
+                int_1 = Grid.GetColumn(firstGrid);
+                (controls, list) = (list, controls);
             }
             foreach (Control item in list)
             {
@@ -1266,22 +1266,22 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     continue;
                 }
-                int int_2 = Grid.GetRow(item);
-                Control? uIElement = list2.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == int_2);
+                int row = Grid.GetRow(item);
+                Control? uIElement = controls.FirstOrDefault(control => Grid.GetRow(control) == row);
                 if (uIElement == null)
                 {
                     if (grid.Children[0] is not Border element)
                     {
                         break;
                     }
-                    Grid grid2 = Method23($"{string_0}{int_2}{int_1}", grid.Height, grid.Width);
+                    Grid grid2 = Method23($"{string_0}{row}{int_1}", grid.Height, grid.Width);
                     if (grid2 != null)
                     {
                         Method28(grid2);
                         grid.Children.Clear();
                         grid2.Children.Add(element);
                         gridPartsContainer.Children.Add(grid2);
-                        Grid.SetRow(grid2, int_2);
+                        Grid.SetRow(grid2, row);
                         Grid.SetColumn(grid2, int_1);
                     }
                 }
@@ -1292,14 +1292,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method_46(Grid grid_0, Grid grid_1)
+        private void Method_46(Grid firstGrid, Grid secondGrid)
         {
-            if (!Method57(grid_0) || grid_0.Name == grid_1.Name)
+            if (!Method57(firstGrid) || firstGrid.Name == secondGrid.Name)
             {
                 return;
             }
-            int int_0 = Grid.GetRow(grid_0);
-            int int_1 = Grid.GetRow(grid_1);
+            int int_0 = Grid.GetRow(firstGrid);
+            int int_1 = Grid.GetRow(secondGrid);
             if (int_0 == int_1)
             {
                 return;
@@ -1311,17 +1311,17 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            List<Control> list2 = [.. from uielement_0 in gridPartsContainer.Children.OfType<Control>()
+            List<Control> controls = [.. from uielement_0 in gridPartsContainer.Children.OfType<Control>()
                                    where Grid.GetRow(uielement_0) == int_1
                                    select uielement_0];
-            if (list2 == null || list2.Count == 0)
+            if (controls == null || controls.Count == 0)
             {
                 return;
             }
-            if (list2.Count > list.Count)
+            if (controls.Count > list.Count)
             {
                 (int_1, int_0) = (int_0, int_1);
-                (list2, list) = (list, list2);
+                (controls, list) = (list, controls);
             }
             foreach (Control item in list)
             {
@@ -1329,15 +1329,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     continue;
                 }
-                int int_2 = Grid.GetColumn(item);
-                Control? uIElement = list2.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == int_2);
+                int column = Grid.GetColumn(item);
+                Control? uIElement = controls.FirstOrDefault(control => Grid.GetColumn(control) == column);
                 if (uIElement == null)
                 {
                     if (grid.Children[0] is not Border element)
                     {
                         break;
                     }
-                    Grid grid2 = Method23($"{string_0}{int_1}{int_2}", grid.Height, grid.Width);
+                    Grid grid2 = Method23($"{string_0}{int_1}{column}", grid.Height, grid.Width);
                     if (grid2 != null)
                     {
                         Method28(grid2);
@@ -1345,7 +1345,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         grid2.Children.Add(element);
                         gridPartsContainer.Children.Add(grid2);
                         Grid.SetRow(grid2, int_1);
-                        Grid.SetColumn(grid2, int_2);
+                        Grid.SetColumn(grid2, column);
                     }
                 }
                 else if (uIElement is Grid grid3 && Method56(grid3))
@@ -1355,16 +1355,16 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method47(Grid grid_0, Grid grid_1)
+        private void Method47(Grid firstGrid, Grid secondGrid)
         {
-            if (!Method60(grid_0, grid_1))
+            if (!Method60(firstGrid, secondGrid))
             {
                 return;
             }
-            int row = Grid.GetRow(grid_0);
-            int column = Grid.GetColumn(grid_0);
-            int row2 = Grid.GetRow(grid_1);
-            int column2 = Grid.GetColumn(grid_1);
+            int row = Grid.GetRow(firstGrid);
+            int column = Grid.GetColumn(firstGrid);
+            int row2 = Grid.GetRow(secondGrid);
+            int column2 = Grid.GetColumn(secondGrid);
             bool flag = false;
             bool flag2 = false;
             if (row < row2)
@@ -1384,7 +1384,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             int count = gridPartsContainer.ColumnDefinitions.Count;
             Avalonia.Controls.Controls source = gridPartsContainer.Children;
-            if (grid_0.Children[0] is not Border element)
+            if (firstGrid.Children[0] is not Border element)
             {
                 return;
             }
@@ -1489,8 +1489,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     }
                     continue;
                 }
-                grid_1.Children.Clear();
-                grid_1.Children.Add(element);
+                secondGrid.Children.Clear();
+                secondGrid.Children.Add(element);
                 break;
             }
         }
@@ -1511,8 +1511,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 Tuple<Grid, Border, UcPartPreview>? tuple = Method63(grid_);
                 if (tuple != null)
                 {
-                    IPartInfo ipartInfo_0 = tuple.Item3.PartInfo;
-                    if (ipartInfo_0 != null && !SelectedPartsCollection.Exists(tuple_0 => tuple_0.Item3.PartInfo == ipartInfo_0))
+                    IPartInfo partInfo = tuple.Item3.PartInfo;
+                    if (partInfo != null && !SelectedPartsCollection.Exists(tuple_0 => tuple_0.Item3.PartInfo == partInfo))
                     {
                         list.Add(tuple.Item3.PartInfo);
                     }
@@ -1522,24 +1522,24 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 return;
             }
-            List<IPartInfo> list2 = [.. SelectedPartsCollection.Select(tuple_0 => tuple_0.Item3.PartInfo)];
-            if (list2 != null && list2.Count != 0)
+            List<IPartInfo> partInfos = [.. SelectedPartsCollection.Select(tuple_0 => tuple_0.Item3.PartInfo)];
+            if (partInfos != null && partInfos.Count != 0)
             {
                 if (bool_4)
                 {
-                    list.InsertRange(0, list2);
+                    list.InsertRange(0, partInfos);
                 }
                 else
                 {
-                    list.AddRange(list2);
+                    list.AddRange(partInfos);
                 }
                 Method16(list);
             }
         }
 
-        private void Method49(Grid grid_0, Grid grid_1)
+        private void Method49(Grid firstGrid, Grid secondGrid)
         {
-            if (SelectedPartsCollection == null || SelectedPartsCollection.Count == 0 || SelectedPartsCollection.Count == PartsCollection.Count || !Method60(grid_0, grid_1))
+            if (SelectedPartsCollection == null || SelectedPartsCollection.Count == 0 || SelectedPartsCollection.Count == PartsCollection.Count || !Method60(firstGrid, secondGrid))
             {
                 return;
             }
@@ -1552,7 +1552,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     continue;
                 }
-                if (grid.Name == grid_1.Name)
+                if (grid.Name == secondGrid.Name)
                 {
                     flag = false;
                 }
@@ -1594,14 +1594,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method50(Grid grid_0, Grid grid_1)
+        private void Method50(Grid firstGrid, Grid secondGrid)
         {
-            if (!Method57(grid_0) || grid_0.Name == grid_1.Name)
+            if (!Method57(firstGrid) || firstGrid.Name == secondGrid.Name)
             {
                 return;
             }
-            int int_0 = Grid.GetColumn(grid_0);
-            int int_1 = Grid.GetColumn(grid_1);
+            int int_0 = Grid.GetColumn(firstGrid);
+            int int_1 = Grid.GetColumn(secondGrid);
             if (int_0 == int_1)
             {
                 return;
@@ -1675,13 +1675,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method51(int int_0, int int_1, List<Control> list_6, List<Control> list_7)
+        private void Method51(int int_0, int int_1, List<Control> firstControls, List<Control> secondControls)
         {
             int i;
             for (i = 1; i < int_1; i++)
             {
-                Control? uIElement = list_6.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
-                Control? uIElement2 = list_7.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
+                Control? uIElement = firstControls.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
+                Control? uIElement2 = secondControls.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
                 if (uIElement == null && uIElement2 == null)
                 {
                     continue;
@@ -1744,14 +1744,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method52(Grid grid_0, Grid grid_1)
+        private void Method52(Grid firstGrid, Grid secondGrid)
         {
-            if (!Method57(grid_0) || grid_0.Name == grid_1.Name)
+            if (!Method57(firstGrid) || firstGrid.Name == secondGrid.Name)
             {
                 return;
             }
-            int int_0 = Grid.GetRow(grid_0);
-            int int_1 = Grid.GetRow(grid_1);
+            int int_0 = Grid.GetRow(firstGrid);
+            int int_1 = Grid.GetRow(secondGrid);
             if (int_0 == int_1)
             {
                 return;
@@ -1825,13 +1825,13 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method53(int int_0, int int_1, List<Control> list_6, List<Control> list_7)
+        private void Method53(int int_0, int int_1, List<Control> firstControls, List<Control> secondControls)
         {
             int i;
             for (i = 1; i < int_1; i++)
             {
-                Control? uIElement = list_6.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
-                Control? uIElement2 = list_7.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
+                Control? uIElement = firstControls.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
+                Control? uIElement2 = secondControls.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
                 if (uIElement == null && uIElement2 == null)
                 {
                     continue;
@@ -1894,12 +1894,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method54(bool bool_4)
+        private void Method54(bool isFillPartsWithColor)
         {
-            SortConfiguration.IsFillPartsWithColor = bool_4;
+            SortConfiguration.IsFillPartsWithColor = isFillPartsWithColor;
         }
 
-        private void Method55(Color color_0)
+        private void Method55(Color color)
         {
             if (SelectedPartsCollection == null || SelectedPartsCollection.Count == 0)
             {
@@ -1911,58 +1911,58 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 Tuple<Grid, Border, UcPartPreview> tuple = SelectedPartsCollection[i];
                 if (tuple != null)
                 {
-                    tuple.Item3.PartInfo.DrawingFillColor = color_0.ToString();
+                    tuple.Item3.PartInfo.DrawingFillColor = color.ToString();
                     if (tuple.Item3.PartInfo.Part is CAMShapeTool camShapeTool)
                     {
-                        camShapeTool.DrawingFillColor = color_0.ToString();
+                        camShapeTool.DrawingFillColor = color.ToString();
                     }
                     tuple.Item3.UpdatePartPreview();
-                    UpdatedPartsColorDetailsCollection.Add(Tuple.Create(tuple.Item3.PartInfo.RequirePart().Id, color_0.ToString()));
+                    UpdatedPartsColorDetailsCollection.Add(Tuple.Create(tuple.Item3.PartInfo.RequirePart().Id, color.ToString()));
                 }
             }
             Method43();
         }
 
-        private bool Method56(Grid grid_0)
+        private bool Method56(Grid grid)
         {
-            return grid_0 != null && grid_0.Tag != null && !(grid_0.Tag.ToString() != string_2);
+            return grid != null && grid.Tag != null && !(grid.Tag.ToString() != string_2);
         }
 
-        private bool Method57(Grid grid_0)
+        private bool Method57(Grid grid)
         {
-            return grid_0 != null && grid_0.Tag != null && (!(grid_0.Tag.ToString() != string_8) || !(grid_0.Tag.ToString() != string_5));
+            return grid != null && grid.Tag != null && (!(grid.Tag.ToString() != string_8) || !(grid.Tag.ToString() != string_5));
         }
 
-        private bool Method58(Grid? grid_0, bool bool_4)
+        private bool Method58(Grid? grid, bool bool_4)
         {
-            if (grid_0 == null)
+            if (grid == null)
             {
                 return false;
             }
-            if (grid_0.Tag == null)
+            if (grid.Tag == null)
             {
                 return false;
             }
             string text = bool_4 ? string_5 : string_8;
-            return grid_0.Tag.ToString() == text;
+            return grid.Tag.ToString() == text;
         }
 
-        private static bool Method59(Grid grid_0)
+        private static bool Method59(Grid grid)
         {
-            return grid_0 == null || grid_0.Children == null || grid_0.Children.Count == 0;
+            return grid == null || grid.Children == null || grid.Children.Count == 0;
         }
 
-        private bool Method60(Grid grid_0, Grid grid_1)
+        private bool Method60(Grid firstGrid, Grid secondGrid)
         {
-            return Method56(grid_0) && Method56(grid_1) && grid_0.Name != grid_1.Name;
+            return Method56(firstGrid) && Method56(secondGrid) && firstGrid.Name != secondGrid.Name;
         }
 
-        private static Tuple<Grid, Border, UcPartPreview>? Method63(Grid grid_0)
+        private static Tuple<Grid, Border, UcPartPreview>? Method63(Grid grid)
         {
-            return grid_0 != null && !Method59(grid_0)
-                ? grid_0.Children[0] is not Border border
+            return grid != null && !Method59(grid)
+                ? grid.Children[0] is not Border border
                     ? null
-                    : border.Child is not UcPartPreview item ? null : Tuple.Create(grid_0, border, item)
+                    : border.Child is not UcPartPreview item ? null : Tuple.Create(grid, border, item)
                 : null;
         }
 
@@ -2014,9 +2014,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             _ = menu.Items.Add(partColor);
             return menu;
         }
-        private Grid? Method66(IPartInfo? ipartInfo_0)
+        private Grid? Method66(IPartInfo? partInfo)
         {
-            if (ipartInfo_0 == null)
+            if (partInfo == null)
             {
                 return null;
             }
@@ -2024,7 +2024,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 foreach (object child2 in gridPartsContainer.Children)
                 {
-                    if (child2 is Grid && child2 is Grid grid && Method56(grid) && !Method59(grid) && grid.Children[0] is Border { Child: UcPartPreview child } && child.PartInfo == ipartInfo_0)
+                    if (child2 is Grid && child2 is Grid grid && Method56(grid) && !Method59(grid) && grid.Children[0] is Border { Child: UcPartPreview child } && child.PartInfo == partInfo)
                     {
                         return grid;
                     }

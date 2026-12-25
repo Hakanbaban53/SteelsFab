@@ -74,11 +74,11 @@ namespace SteelsFab.CadCam.Shared.Core
         public override IShapeParameter CloneParameter()
         {
             List<CloseShapeTool> cloneShapes = [];
-            TextMarkCloseShapes?.ForEach(closeShapeTool_0 =>
+            TextMarkCloseShapes?.ForEach(closeShape =>
             {
-                if (closeShapeTool_0 != null)
+                if (closeShape != null)
                 {
-                    cloneShapes.Add(closeShapeTool_0.CloneWithSameId());
+                    cloneShapes.Add(closeShape.CloneWithSameId());
                 }
             });
             RemnantTextInputParam? textInputParameter = TextInputParameter == null

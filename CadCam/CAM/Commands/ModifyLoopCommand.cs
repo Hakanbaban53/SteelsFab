@@ -179,14 +179,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private List<IDrawObject>? Method2(CamCanvas wpfcamCanvas_0)
+        private List<IDrawObject>? Method2(CamCanvas camCanvas)
         {
-            double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            double num = camCanvas.CoOrdinateSys.GetHitWidth();
             if (num > 3.0)
             {
                 num = 3.0;
             }
-            ShapeFinder.ShapeHit? @class = FoundLeadPoint != null ? LeadSelectionHelper.GetSelectedContour(FoundLeadPoint, MousePoint) : ShapeFinder.FindBorderHit(wpfcamCanvas_0, MousePoint);
+            ShapeFinder.ShapeHit? @class = FoundLeadPoint != null ? LeadSelectionHelper.GetSelectedContour(FoundLeadPoint, MousePoint) : ShapeFinder.FindBorderHit(camCanvas, MousePoint);
             if (@class == null)
             {
                 return null;
@@ -197,7 +197,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             BevelType = @class.BevelCuttingType_0;
             CloseShapeTool? closeShapeTool = null;
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, wpfcamCanvas_0, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, camCanvas, null, num);
             if (class2 != null && !class2.Boolean_0)
             {
                 closeShapeTool = class2.CloseShapeTool_0;
@@ -209,29 +209,29 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                CloseShapeTool? closeShapeTool2 = @class.BevelCuttingType_0 == BevelCuttingType.Side
+                CloseShapeTool? closeShape = @class.BevelCuttingType_0 == BevelCuttingType.Side
                     ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true)
                     : ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true);
-                OldSideDrawingObjects = (closeShapeTool2 ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
-                OldTopBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
-                OldBottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
+                OldSideDrawingObjects = (closeShape ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
+                OldTopBevelCloseShape = closeShape.TopBevelCloseShape;
+                OldBottomBevelCloseShape = closeShape.BottomBevelCloseShape;
                 TargetCloseShape = closeShapeTool;
                 TargetCamShape = class2.CAMShapeTool_0;
                 MousePoint = class2.UnitPoint_0;
                 List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
-                List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint);
+                List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(camCanvas, loops, MousePoint);
                 return clickedLoop != null && clickedLoop.Count != 0 && clickedLoop.Count >= 3 ? clickedLoop : null;
             }
             return null;
         }
 
-        private List<IDrawObject>? Method3(CamCanvas wpfcamCanvas_0)
+        private List<IDrawObject>? Method3(CamCanvas camCanvas)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            double hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
             if (hitWidth > 3.0)
             {
             }
-            FoundLeadPoint = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wpfcamCanvas_0, MousePoint);
+            FoundLeadPoint = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(camCanvas, MousePoint);
             if (FoundLeadPoint == null)
             {
                 return null;
@@ -258,21 +258,21 @@ namespace SteelsFab.CadCam.CAM.Commands
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(FoundLeadPoint.ChildLeadPoint.DrawObjects);
             }
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
-            return loops != null && loops.Count != 0 ? LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint) : null;
+            return loops != null && loops.Count != 0 ? LoopHelper.GetClickedLoop(camCanvas, loops, MousePoint) : null;
         }
 
-        private void Method4(CamCanvas wpfcamCanvas_0)
+        private void Method4(CamCanvas camCanvas)
         {
-            wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             if (TargetCamShape != null && TargetCloseShape != null)
             {
                 if (BevelType == BevelCuttingType.Side)
                 {
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(TargetCamShape.UniqueID, TargetCloseShape.Id, OldSideDrawingObjects ?? throw new UnreachableException("OldSideDrawingObjects has no value.")));
+                    camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(TargetCamShape.UniqueID, TargetCloseShape.Id, OldSideDrawingObjects ?? throw new UnreachableException("OldSideDrawingObjects has no value.")));
                 }
                 else
                 {
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, FoundLeadPoint?.LeadPoint));
+                    camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, FoundLeadPoint?.LeadPoint));
                 }
                 TargetCamShape.InvalidateOverlayGeometry();
                 TargetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().InvalidateContourRegion();
@@ -281,9 +281,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (FoundLeadPoint != null)
             {
-                LeadHelper.ReplaceSelectedLeadPoint(wpfcamCanvas_0, wpfcamCanvas_0.ToolPath, FoundLeadPoint);
+                LeadHelper.ReplaceSelectedLeadPoint(camCanvas, camCanvas.ToolPath, FoundLeadPoint);
             }
-            wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
         private void Method5()

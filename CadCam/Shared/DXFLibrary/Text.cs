@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
             ArgumentNullException.ThrowIfNull(reader0);
             string string_ = string.Empty;
-            string string_2 = string.Empty;
+            string empty = string.Empty;
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 1.0;
@@ -153,7 +153,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.TEXTSTYLENAME7:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        string_2 = reader0.ReadCurrentLine();
+                        empty = reader0.ReadCurrentLine();
                         break;
                     case (int)CommonEnums.EDXFCodes.LAYER8:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         double_7 = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTELEMENT0:
-                        return new Text(string_, double_5, double_6, double_10, double_11, double_4, double_3, double_, double_2, short_, string_2, double_7, double_8, double_9, short_2, short_3);
+                        return new Text(string_, double_5, double_6, double_10, double_11, double_4, double_3, double_, double_2, short_, empty, double_7, double_8, double_9, short_2, short_3);
                 }
                 if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                 {

@@ -115,21 +115,21 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     unitPoint_1 = new UnitPoint(result, result2);
                 }
             }
-            List<UnitPoint> list2 = ReadOffsets(ref unitPoint_0, unitPoint_2, array[0]);
-            if (list2.Count > 0)
+            List<UnitPoint> unitPoints = ReadOffsets(ref unitPoint_0, unitPoint_2, array[0]);
+            if (unitPoints.Count > 0)
             {
-                unitPoint_0 = list2[0];
+                unitPoint_0 = unitPoints[0];
             }
-            return list2;
+            return unitPoints;
         }
 
-        private static List<UnitPoint> ReadOffsets(ref UnitPoint unitPoint_0, UnitPoint unitPoint_1, string string_3)
+        private static List<UnitPoint> ReadOffsets(ref UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, string string_3)
         {
             List<string> list = ReadLine(string_3);
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             if (list.Count < 2)
             {
-                return list2;
+                return unitPoints;
             }
             for (int i = 0; i < list.Count; i++)
             {
@@ -137,18 +137,18 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 {
                     continue;
                 }
-                unitPoint_0.XWhole = unitPoint_1.XWhole + (result / 10.0);
+                firstUnitPoint.XWhole = secondUnitPoint.XWhole + (result / 10.0);
                 if (i != list.Count - 1)
                 {
                     i++;
                     if (TryReadNumber(list[i], out result))
                     {
-                        unitPoint_0.YWhole = unitPoint_1.YWhole + (result / 10.0);
-                        list2.Add(new UnitPoint(unitPoint_0.XWhole, unitPoint_0.YWhole));
+                        firstUnitPoint.YWhole = secondUnitPoint.YWhole + (result / 10.0);
+                        unitPoints.Add(new UnitPoint(firstUnitPoint.XWhole, firstUnitPoint.YWhole));
                     }
                 }
             }
-            return list2;
+            return unitPoints;
         }
     }
 }

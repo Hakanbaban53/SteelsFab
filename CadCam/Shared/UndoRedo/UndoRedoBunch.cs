@@ -51,9 +51,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
             bool bool_0 = true;
-            _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
+            _lstUndoRedoCommands.ForEach(undoRedoBase =>
             {
-                bool_0 = iundoRedoBase_0.DoUndo(canvas) && bool_0;
+                bool_0 = undoRedoBase.DoUndo(canvas) && bool_0;
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
@@ -66,9 +66,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             bool bool_0 = true;
             ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
-            _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
+            _lstUndoRedoCommands.ForEach(undoRedoBase =>
             {
-                bool_0 = iundoRedoBase_0.DoRedo(canvas) && bool_0;
+                bool_0 = undoRedoBase.DoRedo(canvas) && bool_0;
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         public List<IUndoRedoBase> GetMarkingCommands()
         {
-            return [.. _lstUndoRedoCommands.Where(iundoRedoBase_0 => iundoRedoBase_0.GetType() == typeof(UndoRedoAddMarkingOption) || iundoRedoBase_0.GetType() == typeof(UndoRedoRemoveMarkingOption))];
+            return [.. _lstUndoRedoCommands.Where(undoRedoBase => undoRedoBase.GetType() == typeof(UndoRedoAddMarkingOption) || undoRedoBase.GetType() == typeof(UndoRedoRemoveMarkingOption))];
         }
 
     }

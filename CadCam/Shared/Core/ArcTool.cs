@@ -212,12 +212,12 @@ namespace SteelsFab.CadCam.Shared.Core
                     break;
                 }
                 double num6 = num5 * (Math.PI / 180.0);
-                UnitPoint item2 = new()
+                UnitPoint unitPoint = new()
                 {
                     X = (Math.Cos(num6) * radius) + x,
                     Y = (Math.Sin(num6) * radius) + y
                 };
-                list.Add(item2);
+                list.Add(unitPoint);
             }
             num4 = endAngle * (Math.PI / 180.0);
             item = new UnitPoint
@@ -230,7 +230,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double num7 = Math.Abs(PointHelper.Distance(unitPoint_, ArcParam.CenterPoint));
             double num8 = (ArcParam.Radius * ArcParam.Radius / num7) - ArcParam.Radius;
             _ = num8 / ArcParam.Radius;
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             int num9 = list.Count - 1;
             for (int j = 1; j < num9; j++)
             {
@@ -238,15 +238,15 @@ namespace SteelsFab.CadCam.Shared.Core
                 _ = ArcParam.CenterPoint.XWhole;
                 _ = list[j].YWhole;
                 _ = ArcParam.CenterPoint.YWhole;
-                list2.Add(new UnitPoint(list[j].XWhole, list[j].YWhole));
+                unitPoints.Add(new UnitPoint(list[j].XWhole, list[j].YWhole));
             }
-            list2.Insert(0, list.First());
-            list2.Add(list.Last());
+            unitPoints.Insert(0, list.First());
+            unitPoints.Add(list.Last());
             if (ArcParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
-                list2.Reverse();
+                unitPoints.Reverse();
             }
-            return [.. list2];
+            return [.. unitPoints];
         }
 
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
@@ -350,8 +350,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (snapPointSettings.CenterSnapPointEnable)
             {
-                CenterSnapPoint item3 = new(this, ArcParam.CenterPoint);
-                list.Add(item3);
+                CenterSnapPoint centerSnapPoint = new(this, ArcParam.CenterPoint);
+                list.Add(centerSnapPoint);
             }
             if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
             {
@@ -378,8 +378,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (snapPointSettings.MidPointSnapPointEnable)
                 {
-                    MidPointSnapPoint item6 = new(this, ArcParam.ArcCenter);
-                    list.Add(item6);
+                    MidPointSnapPoint midPointSnapPoint = new(this, ArcParam.ArcCenter);
+                    list.Add(midPointSnapPoint);
                 }
                 if (snapPointSettings.SnapPointEnable)
                 {
@@ -393,18 +393,18 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     if (snapPointSettings.TangentSnapPointEnable)
                     {
-                        UnitPoint unitPoint2 = SnapPointHelper.FindTangentSnap(canvas, newDrawingObject, this, mousePoint);
-                        if (unitPoint2 != UnitPoint.Empty)
+                        UnitPoint tangentSnap = SnapPointHelper.FindTangentSnap(canvas, newDrawingObject, this, mousePoint);
+                        if (tangentSnap != UnitPoint.Empty)
                         {
-                            list.Add(new TangentSnapPoint(this, unitPoint2));
+                            list.Add(new TangentSnapPoint(this, tangentSnap));
                         }
                     }
                     if (snapPointSettings.NearestSnapPointEnable)
                     {
-                        UnitPoint unitPoint3 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
-                        if (unitPoint3 != UnitPoint.Empty)
+                        UnitPoint directionalSnap = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
+                        if (directionalSnap != UnitPoint.Empty)
                         {
-                            list.Add(new NearestSnapPoint(this, unitPoint3));
+                            list.Add(new NearestSnapPoint(this, directionalSnap));
                         }
                     }
                     if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
@@ -436,8 +436,8 @@ namespace SteelsFab.CadCam.Shared.Core
             if (snapPointSettings.CenterSnapPointEnable)
             {
                 list = [];
-                CenterSnapPoint item3 = new(this, ArcParam.CenterPoint);
-                list.Add(item3);
+                CenterSnapPoint centerSnapPoint = new(this, ArcParam.CenterPoint);
+                list.Add(centerSnapPoint);
                 ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
             }
             if (snapPointSettings.MidPointSnapPointEnable)

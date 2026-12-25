@@ -153,20 +153,20 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal void ConvertUnits(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
+        internal void ConvertUnits(ConfigMeasurementUnitConverter configMeasurementUnitConverter)
         {
-            OuterLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInArcLength);
-            OuterLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInArcRadius);
-            OuterLeadInLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadInLength);
-            OuterLeadOutArcLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadOutArcLength);
-            OuterLeadOutArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadOutArcRadius);
-            OuterLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(OuterLeadOutLength);
-            InnerLeadInArcLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadInArcLength);
-            InnerLeadInArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadInArcRadius);
-            InnerLeadInLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadInLength);
-            InnerLeadOutArcLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadOutArcLength);
-            InnerLeadOutArcRadius = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadOutArcRadius);
-            InnerLeadOutLength = configMeasurementUnitConverter_0.GetConvertedValue(InnerLeadOutLength);
+            OuterLeadInArcLength = configMeasurementUnitConverter.GetConvertedValue(OuterLeadInArcLength);
+            OuterLeadInArcRadius = configMeasurementUnitConverter.GetConvertedValue(OuterLeadInArcRadius);
+            OuterLeadInLength = configMeasurementUnitConverter.GetConvertedValue(OuterLeadInLength);
+            OuterLeadOutArcLength = configMeasurementUnitConverter.GetConvertedValue(OuterLeadOutArcLength);
+            OuterLeadOutArcRadius = configMeasurementUnitConverter.GetConvertedValue(OuterLeadOutArcRadius);
+            OuterLeadOutLength = configMeasurementUnitConverter.GetConvertedValue(OuterLeadOutLength);
+            InnerLeadInArcLength = configMeasurementUnitConverter.GetConvertedValue(InnerLeadInArcLength);
+            InnerLeadInArcRadius = configMeasurementUnitConverter.GetConvertedValue(InnerLeadInArcRadius);
+            InnerLeadInLength = configMeasurementUnitConverter.GetConvertedValue(InnerLeadInLength);
+            InnerLeadOutArcLength = configMeasurementUnitConverter.GetConvertedValue(InnerLeadOutArcLength);
+            InnerLeadOutArcRadius = configMeasurementUnitConverter.GetConvertedValue(InnerLeadOutArcRadius);
+            InnerLeadOutLength = configMeasurementUnitConverter.GetConvertedValue(InnerLeadOutLength);
         }
 
         private void ApplyFormulaValues(int int_0, bool bool_0)

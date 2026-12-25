@@ -1,4 +1,4 @@
-﻿using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -215,9 +215,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return Materials;
         }
 
-        internal void Method_0(Dictionary<int, string> dictionary_2)
+        internal void Method_0(Dictionary<int, string> materials)
         {
-            Materials = dictionary_2;
+            Materials = materials;
         }
 
         internal IEnumerable Method_1()
@@ -225,9 +225,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return MaterialTypes ?? throw new UnreachableException("MaterialTypes has no value.");
         }
 
-        internal void Method_2(Dictionary<int, string> dictionary_2)
+        internal void Method_2(Dictionary<int, string> materialTypes)
         {
-            MaterialTypes = dictionary_2;
+            MaterialTypes = materialTypes;
         }
 
         private void Method3()

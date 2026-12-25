@@ -23,9 +23,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             BevelCuttingSequence = ienumerable_0;
         }
 
-        private void SetBevelCuttingSequence(IEnumerable<BevelCuttingType> ienumerable_0)
+        private void SetBevelCuttingSequence(IEnumerable<BevelCuttingType> bevelCuttingSequence)
         {
-            BevelCuttingSequence = ienumerable_0;
+            BevelCuttingSequence = bevelCuttingSequence;
         }
 
         public CloseShapeCuttingSequence Clone()
@@ -68,17 +68,17 @@ namespace SteelsFab.CadCam.CAM.Lead
                 : [.. closeShapeCuttingSequence0.BevelCuttingSequence];
         }
 
-        public static void SetCloseShapeCuttingSequence(CloseShapeTool? closeShapeTool0, IEnumerable<BevelCuttingType> ienumerable0)
+        public static void SetCloseShapeCuttingSequence(CloseShapeTool? closeShape, IEnumerable<BevelCuttingType> ienumerable0)
         {
-            if (closeShapeTool0 != null)
+            if (closeShape != null)
             {
-                if (closeShapeTool0.CloseShapeCuttingSequence == null)
+                if (closeShape.CloseShapeCuttingSequence == null)
                 {
-                    closeShapeTool0.CloseShapeCuttingSequence = new CloseShapeCuttingSequence(ienumerable0);
+                    closeShape.CloseShapeCuttingSequence = new CloseShapeCuttingSequence(ienumerable0);
                 }
                 else
                 {
-                    closeShapeTool0.CloseShapeCuttingSequence.SetBevelCuttingSequence(ienumerable0);
+                    closeShape.CloseShapeCuttingSequence.SetBevelCuttingSequence(ienumerable0);
                 }
             }
         }
@@ -88,9 +88,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (camshapeTool0 != null)
             {
                 SetCloseShapeCuttingSequence(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, ienumerable0);
-                camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
+                camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShape =>
                 {
-                    SetCloseShapeCuttingSequence(closeShapeTool_0, ienumerable0);
+                    SetCloseShapeCuttingSequence(closeShape, ienumerable0);
                 });
             }
         }

@@ -397,32 +397,32 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                             foreach (KeyValuePair<string, List<MappedData>> item6 in RequireCamShapeAndMarkedShapesMapping())
                             {
                                 string string_3 = item6.Key;
-                                List<MappedData> value2 = item6.Value;
+                                List<MappedData> mappedDatas = item6.Value;
                                 CAMShapeTool? cAMShapeTool4 = (wPFCamCanvas4 ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_3, StringComparison.Ordinal));
                                 if (cAMShapeTool4 == null)
                                 {
                                     continue;
                                 }
-                                using (List<MappedData>.Enumerator enumerator16 = value2.GetEnumerator())
+                                using (List<MappedData>.Enumerator enumerator = mappedDatas.GetEnumerator())
                                 {
-                                    while (enumerator16.MoveNext())
+                                    while (enumerator.MoveNext())
                                     {
                                         Func<CloseShapeTool, bool>? func = null;
-                                        MappedData mappedData_0 = enumerator16.Current;
+                                        MappedData mappedData_0 = enumerator.Current;
                                         List<CloseShapeTool> closedShapeInnerObjects = cAMShapeTool4.CAMShapeParam.ClosedShapeInnerObjects;
                                         func = closeShapeTool => closeShapeTool.Id.Equals(mappedData_0.ParentCloseShapeId, StringComparison.Ordinal);
-                                        CloseShapeTool? closeShapeTool_0 = closedShapeInnerObjects.FirstOrDefault(func);
-                                        if (closeShapeTool_0 != null)
+                                        CloseShapeTool? closeShape = closedShapeInnerObjects.FirstOrDefault(func);
+                                        if (closeShape != null)
                                         {
-                                            closeShapeTool_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
-                                            closeShapeTool_0.IsMarkingCommandApplied = true;
-                                            closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
+                                            closeShape.SetOperationMode(CommonEnums.EOperationMode.Marking);
+                                            closeShape.IsMarkingCommandApplied = true;
+                                            closeShape.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                                             {
                                                 idrawObject_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
-                                                idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
+                                                idrawObject_0.IsMarkingCommandApplied = closeShape.IsMarkingCommandApplied;
                                             });
-                                            _ = cAMShapeTool4.CAMShapeParam.ClosedShapeInnerObjects.Remove(closeShapeTool_0);
-                                            cAMShapeTool4.CAMShapeParam.MarkingShapes.Add(closeShapeTool_0);
+                                            _ = cAMShapeTool4.CAMShapeParam.ClosedShapeInnerObjects.Remove(closeShape);
+                                            cAMShapeTool4.CAMShapeParam.MarkingShapes.Add(closeShape);
                                         }
                                     }
                                 }

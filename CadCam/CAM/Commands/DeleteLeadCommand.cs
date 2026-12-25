@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_APPLICATION_ON_THE_WINDOW"));
         }
 
-        public void DeleteLead(UnitPoint unitPoint1)
+        public void DeleteLead(UnitPoint mousePoint)
         {
-            MousePoint = unitPoint1;
+            MousePoint = mousePoint;
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (wPFCamCanvas.CurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {

@@ -15,31 +15,31 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private const double double_0 = 0.01;
 
-        public static bool IsValidObjectToGenerateMicroJoint(IDrawObject idrawObject0)
+        public static bool IsValidObjectToGenerateMicroJoint(IDrawObject drawObject)
         {
-            ArgumentNullException.ThrowIfNull(idrawObject0);
-            return idrawObject0.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore;
+            ArgumentNullException.ThrowIfNull(drawObject);
+            return drawObject.OperationMode.Mode is CommonEnums.EOperationMode.Cutting or CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore;
         }
 
-        public static bool IsPointsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static bool IsPointsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return IsPointsConnected(unitPoint0, unitPoint1, double_0);
+            return IsPointsConnected(firstUnitPoint, secondUnitPoint, double_0);
         }
 
-        public static bool IsPointsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1, double double1)
+        public static bool IsPointsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double1)
         {
-            return unitPoint0.IsConnected(unitPoint1, double1);
+            return firstUnitPoint.IsConnected(secondUnitPoint, double1);
         }
 
-        public static bool IsParallelLines(LineTool lineTool0, LineTool lineTool1, double double1)
+        public static bool IsParallelLines(LineTool firstLine, LineTool secondLine, double double1)
         {
-            ArgumentNullException.ThrowIfNull(lineTool0);
-            double double_2 = LineHelper.LineAngle(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint);
-            ArgumentNullException.ThrowIfNull(lineTool1);
-            double double_3 = LineHelper.LineAngle(lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint);
-            if (lineTool0.LineParam.StartPoint.IsConnected(lineTool1.LineParam.StartPoint, double1) || lineTool0.LineParam.EndPoint.IsConnected(lineTool1.LineParam.EndPoint, double1))
+            ArgumentNullException.ThrowIfNull(firstLine);
+            double double_2 = LineHelper.LineAngle(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint);
+            ArgumentNullException.ThrowIfNull(secondLine);
+            double double_3 = LineHelper.LineAngle(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint);
+            if (firstLine.LineParam.StartPoint.IsConnected(secondLine.LineParam.StartPoint, double1) || firstLine.LineParam.EndPoint.IsConnected(secondLine.LineParam.EndPoint, double1))
             {
-                double_3 = LineHelper.LineAngle(lineTool1.LineParam.EndPoint, lineTool1.LineParam.StartPoint);
+                double_3 = LineHelper.LineAngle(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint);
             }
             return double_2.EqualsInPrecision(double_3, double1);
         }
@@ -51,17 +51,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             return arcTool0.ArcParam.CenterPoint.IsConnected(arcTool1.ArcParam.CenterPoint, double1) && arcTool0.ArcParam.Radius.EqualsInPrecision(arcTool1.ArcParam.Radius, double1);
         }
 
-        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> list0, bool bool0, int int0 = -1)
+        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> drawObjects, bool bool0, int int0 = -1)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            int int_1 = (int0 != -1) ? int0 : list0.FindIndex(LeadHelper.HasMicroJoint);
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            int int_1 = (int0 != -1) ? int0 : drawObjects.FindIndex(LeadHelper.HasMicroJoint);
             int0 = int_1;
             int int_2 = -1;
-            GetIndexies(ref int_1, ref int_2, list0, bool0);
+            GetIndexies(ref int_1, ref int_2, drawObjects, bool0);
             if (int_1 != -1 && int_2 != -1)
             {
-                IDrawObject drawObject = list0[int_1];
-                IDrawObject drawObject2 = list0[int_2];
+                IDrawObject drawObject = drawObjects[int_1];
+                IDrawObject drawObject2 = drawObjects[int_2];
                 bool flag = drawObject2.ObjectType == drawObject.ObjectType;
                 List<IDrawObject> list = [];
                 switch (flag)
@@ -73,8 +73,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (drawObject2.ObjectType == CommonEnums.EShape.Line)
                         {
                             LineTool lineTool_ = drawObject2 as LineTool ?? throw new UnreachableException("drawObject2 has no value.");
-                            LineTool lineTool_2 = drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.");
-                            list = Smethod0(lineTool_, lineTool_2);
+                            LineTool line = drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.");
+                            list = Smethod0(lineTool_, line);
                         }
                         else if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
@@ -83,9 +83,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                             list = Smethod1(arcTool, arcTool_);
                             if (arcTool.ArcParam.StartAngle.EqualsInPrecision(arcTool.ArcParam.EndAngle, 0.1))
                             {
-                                IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
-                                drawObject3.ShapeParam.CutEdgeNotCutEdgeInfo = arcTool.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
-                                list0[int_2] = drawObject3;
+                                IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
+                                shape.ShapeParam.CutEdgeNotCutEdgeInfo = arcTool.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
+                                drawObjects[int_2] = shape;
                             }
                         }
                         break;
@@ -93,282 +93,282 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     foreach (IDrawObject item in list)
                     {
-                        _ = list0.Remove(item);
+                        _ = drawObjects.Remove(item);
                     }
-                    return list0;
+                    return drawObjects;
                 }
             }
-            return list0;
+            return drawObjects;
         }
 
-        private static List<IDrawObject> Smethod0(LineTool lineTool_0, LineTool lineTool_1)
+        private static List<IDrawObject> Smethod0(LineTool firstLine, LineTool secondLine)
         {
             List<IDrawObject> list = [];
-            if (IsParallelLines(lineTool_0, lineTool_1, double_0))
+            if (IsParallelLines(firstLine, secondLine, double_0))
             {
-                if (IsPointsConnected(lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint))
+                if (IsPointsConnected(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
+                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
-                        lineTool_0.LineParam.EndPoint = lineTool_1.LineParam.EndPoint;
-                        list.Add(lineTool_1);
+                        firstLine.LineParam.EndPoint = secondLine.LineParam.EndPoint;
+                        list.Add(secondLine);
                     }
                     else
                     {
-                        lineTool_1.OperationMode.Mode = lineTool_1.OperationMode.PreviousMode;
+                        secondLine.OperationMode.Mode = secondLine.OperationMode.PreviousMode;
                     }
                 }
-                else if (IsPointsConnected(lineTool_0.LineParam.StartPoint, lineTool_1.LineParam.EndPoint))
+                else if (IsPointsConnected(firstLine.LineParam.StartPoint, secondLine.LineParam.EndPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
+                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
-                        lineTool_0.LineParam.StartPoint = lineTool_1.LineParam.StartPoint;
-                        list.Add(lineTool_1);
+                        firstLine.LineParam.StartPoint = secondLine.LineParam.StartPoint;
+                        list.Add(secondLine);
                     }
                     else
                     {
-                        lineTool_1.OperationMode.Mode = lineTool_1.OperationMode.PreviousMode;
+                        secondLine.OperationMode.Mode = secondLine.OperationMode.PreviousMode;
                     }
                 }
-                else if (IsPointsConnected(lineTool_0.LineParam.StartPoint, lineTool_1.LineParam.StartPoint))
+                else if (IsPointsConnected(firstLine.LineParam.StartPoint, secondLine.LineParam.StartPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
+                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
-                        LineTool line = LineTool.GetLine(new LineParameter(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint));
-                        lineTool_0.LineParam.StartPoint = line.LineParam.StartPoint;
-                        list.Add(lineTool_1);
+                        LineTool line = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                        firstLine.LineParam.StartPoint = line.LineParam.StartPoint;
+                        list.Add(secondLine);
                     }
                     else
                     {
-                        lineTool_1.OperationMode.Mode = lineTool_1.OperationMode.PreviousMode;
+                        secondLine.OperationMode.Mode = secondLine.OperationMode.PreviousMode;
                     }
                 }
-                else if (IsPointsConnected(lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.EndPoint))
+                else if (IsPointsConnected(firstLine.LineParam.EndPoint, secondLine.LineParam.EndPoint))
                 {
-                    if (Smethod2(lineTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(lineTool_0, lineTool_1))
+                    if (Smethod2(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
-                        LineTool line2 = LineTool.GetLine(new LineParameter(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint));
-                        lineTool_0.LineParam.EndPoint = line2.LineParam.EndPoint;
-                        list.Add(lineTool_1);
+                        LineTool line2 = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                        firstLine.LineParam.EndPoint = line2.LineParam.EndPoint;
+                        list.Add(secondLine);
                     }
                     else
                     {
-                        lineTool_1.OperationMode.Mode = lineTool_1.OperationMode.PreviousMode;
+                        secondLine.OperationMode.Mode = secondLine.OperationMode.PreviousMode;
                     }
                 }
             }
             else
             {
-                lineTool_1.OperationMode.Mode = lineTool_1.OperationMode.PreviousMode;
+                secondLine.OperationMode.Mode = secondLine.OperationMode.PreviousMode;
             }
             return list;
         }
 
-        private static List<IDrawObject> Smethod1(ArcTool arcTool_0, ArcTool arcTool_1)
+        private static List<IDrawObject> Smethod1(ArcTool firstArc, ArcTool secondArc)
         {
             List<IDrawObject> list = [];
-            if (IsSimillarArcs(arcTool_0, arcTool_1, double_0))
+            if (IsSimillarArcs(firstArc, secondArc, double_0))
             {
-                if (IsPointsConnected(arcTool_0.ArcParam.EndPoint, arcTool_1.ArcParam.StartPoint))
+                if (IsPointsConnected(firstArc.ArcParam.EndPoint, secondArc.ArcParam.StartPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
+                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
-                        arcTool_0.ArcParam.EndPoint = arcTool_1.ArcParam.EndPoint;
-                        list.Add(arcTool_1);
+                        firstArc.ArcParam.EndPoint = secondArc.ArcParam.EndPoint;
+                        list.Add(secondArc);
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
-                else if (IsPointsConnected(arcTool_0.ArcParam.StartPoint, arcTool_1.ArcParam.EndPoint))
+                else if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.EndPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
+                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
-                        arcTool_0.ArcParam.StartPoint = arcTool_1.ArcParam.StartPoint;
-                        list.Add(arcTool_1);
+                        firstArc.ArcParam.StartPoint = secondArc.ArcParam.StartPoint;
+                        list.Add(secondArc);
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
-                else if (IsPointsConnected(arcTool_0.ArcParam.StartPoint, arcTool_1.ArcParam.StartPoint))
+                else if (IsPointsConnected(firstArc.ArcParam.StartPoint, secondArc.ArcParam.StartPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
+                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
-                        UnitPoint centerPoint = arcTool_1.ArcParam.CenterPoint;
-                        double radius = arcTool_1.ArcParam.Radius;
-                        UnitPoint startPoint = arcTool_1.ArcParam.StartPoint;
-                        UnitPoint endPoint = arcTool_1.ArcParam.EndPoint;
-                        CommonEnums.EArc3PDirection dir = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
-                        ArcParameter arcParameter = new(centerPoint, radius, startPoint, endPoint, dir, arcTool_1.ArcParam.IsGenerated)
+                        UnitPoint centerPoint = secondArc.ArcParam.CenterPoint;
+                        double radius = secondArc.ArcParam.Radius;
+                        UnitPoint startPoint = secondArc.ArcParam.StartPoint;
+                        UnitPoint endPoint = secondArc.ArcParam.EndPoint;
+                        CommonEnums.EArc3PDirection dir = secondArc.ArcParam.Direction = firstArc.ArcParam.Direction;
+                        ArcParameter arcParameter = new(centerPoint, radius, startPoint, endPoint, dir, secondArc.ArcParam.IsGenerated)
                         {
-                            IsLastCut = arcTool_1.ArcParam.IsLastCut,
-                            CutEdgeNotCutEdgeInfo = arcTool_1.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
+                            IsLastCut = secondArc.ArcParam.IsLastCut,
+                            CutEdgeNotCutEdgeInfo = secondArc.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
                         };
                         ArcTool arc = ArcTool.GetArc(arcParameter);
-                        arcTool_0.ArcParam.EndPoint = arc.ArcParam.EndPoint;
-                        list.Add(arcTool_1);
+                        firstArc.ArcParam.EndPoint = arc.ArcParam.EndPoint;
+                        list.Add(secondArc);
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
-                else if (IsPointsConnected(arcTool_0.ArcParam.EndPoint, arcTool_1.ArcParam.EndPoint))
+                else if (IsPointsConnected(firstArc.ArcParam.EndPoint, secondArc.ArcParam.EndPoint))
                 {
-                    if (Smethod2(arcTool_0) && CutEdgeNotCutEdgeHelper.HaveSameMode(arcTool_0, arcTool_1))
+                    if (Smethod2(firstArc) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstArc, secondArc))
                     {
-                        UnitPoint centerPoint2 = arcTool_1.ArcParam.CenterPoint;
-                        double radius2 = arcTool_1.ArcParam.Radius;
-                        UnitPoint startPoint2 = arcTool_1.ArcParam.StartPoint;
-                        UnitPoint endPoint2 = arcTool_1.ArcParam.EndPoint;
-                        CommonEnums.EArc3PDirection dir2 = arcTool_1.ArcParam.Direction = arcTool_0.ArcParam.Direction;
-                        ArcParameter arcParameter2 = new(centerPoint2, radius2, startPoint2, endPoint2, dir2, arcTool_1.ArcParam.IsGenerated)
+                        UnitPoint centerPoint2 = secondArc.ArcParam.CenterPoint;
+                        double radius2 = secondArc.ArcParam.Radius;
+                        UnitPoint startPoint2 = secondArc.ArcParam.StartPoint;
+                        UnitPoint endPoint2 = secondArc.ArcParam.EndPoint;
+                        CommonEnums.EArc3PDirection dir2 = secondArc.ArcParam.Direction = firstArc.ArcParam.Direction;
+                        ArcParameter arcParameter2 = new(centerPoint2, radius2, startPoint2, endPoint2, dir2, secondArc.ArcParam.IsGenerated)
                         {
-                            IsLastCut = arcTool_1.ArcParam.IsLastCut,
-                            CutEdgeNotCutEdgeInfo = arcTool_1.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
+                            IsLastCut = secondArc.ArcParam.IsLastCut,
+                            CutEdgeNotCutEdgeInfo = secondArc.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
                         };
                         ArcTool arc2 = ArcTool.GetArc(arcParameter2);
-                        arcTool_0.ArcParam.EndPoint = arc2.ArcParam.EndPoint;
-                        list.Add(arcTool_1);
+                        firstArc.ArcParam.EndPoint = arc2.ArcParam.EndPoint;
+                        list.Add(secondArc);
                     }
                     else
                     {
-                        arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     }
                 }
             }
             else
             {
-                arcTool_1.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                secondArc.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
             }
             return list;
         }
 
-        public static void GetIndexies(ref int int0, ref int int1, IReadOnlyList<IDrawObject> list0, bool bool0)
+        public static void GetIndexies(ref int int0, ref int int1, IReadOnlyList<IDrawObject> drawObjects, bool bool0)
         {
             if (int0 != -1)
             {
-                ArgumentNullException.ThrowIfNull(list0);
-                int1 = ShapeHelper.GetPreviousIndex(int0, list0.Count);
-                if (LeadHelper.HasMicroJoint(list0[int1]) && !IsMicroJointUsedForBevel(list0[int1]))
+                ArgumentNullException.ThrowIfNull(drawObjects);
+                int1 = ShapeHelper.GetPreviousIndex(int0, drawObjects.Count);
+                if (LeadHelper.HasMicroJoint(drawObjects[int1]) && !IsMicroJointUsedForBevel(drawObjects[int1]))
                 {
                     int0 = int1;
-                    GetIndexies(ref int0, ref int1, list0, bool0);
+                    GetIndexies(ref int0, ref int1, drawObjects, bool0);
                 }
             }
         }
 
-        public static bool HasMicroJoint(CloseShapeTool closeShapeTool0)
+        public static bool HasMicroJoint(CloseShapeTool closeShape)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            return HasMicroJoint(closeShapeTool0.CloseShapeParam.DrawingObjects);
+            ArgumentNullException.ThrowIfNull(closeShape);
+            return HasMicroJoint(closeShape.CloseShapeParam.DrawingObjects);
         }
 
-        public static bool HasMicroJoint(IReadOnlyList<IDrawObject> list0)
+        public static bool HasMicroJoint(IReadOnlyList<IDrawObject> drawObjects)
         {
-            return list0.Any(LeadHelper.HasMicroJoint);
+            return drawObjects.Any(LeadHelper.HasMicroJoint);
         }
 
-        private static bool Smethod2(IDrawObject idrawObject_0)
+        private static bool Smethod2(IDrawObject drawObject)
         {
-            return IsValidObjectToGenerateMicroJoint(idrawObject_0);
+            return IsValidObjectToGenerateMicroJoint(drawObject);
         }
 
-        internal static void Smethod_3(CloseShapeTool closeShapeTool_0, ToolPath toolPath_0)
+        internal static void Smethod_3(CloseShapeTool closeShape, ToolPath toolPath)
         {
-            LeadPoint? leadPoint = toolPath_0.FindLeadPoint(closeShapeTool_0);
+            LeadPoint? leadPoint = toolPath.FindLeadPoint(closeShape);
             if (leadPoint != null)
             {
-                _ = toolPath_0.Remove(leadPoint);
+                _ = toolPath.Remove(leadPoint);
             }
-            if (closeShapeTool_0.TopBevelCloseShape != null)
+            if (closeShape.TopBevelCloseShape != null)
             {
-                LeadPoint? leadPoint2 = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_0.TopBevelCloseShape, BevelCuttingType.Top);
+                LeadPoint? leadPoint2 = toolPath.FindLeadPointByCloseShapeID(closeShape.TopBevelCloseShape, BevelCuttingType.Top);
                 if (leadPoint2 != null)
                 {
-                    _ = toolPath_0.Remove(leadPoint2);
+                    _ = toolPath.Remove(leadPoint2);
                 }
             }
-            if (closeShapeTool_0.BottomBevelCloseShape != null)
+            if (closeShape.BottomBevelCloseShape != null)
             {
-                LeadPoint? leadPoint3 = toolPath_0.FindLeadPointByCloseShapeID(closeShapeTool_0.BottomBevelCloseShape, BevelCuttingType.Bottom);
+                LeadPoint? leadPoint3 = toolPath.FindLeadPointByCloseShapeID(closeShape.BottomBevelCloseShape, BevelCuttingType.Bottom);
                 if (leadPoint3 != null)
                 {
-                    _ = toolPath_0.Remove(leadPoint3);
+                    _ = toolPath.Remove(leadPoint3);
                 }
             }
         }
 
-        internal static CloseShapeTool? Smethod_4(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
+        internal static CloseShapeTool? Smethod_4(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint)
         {
-            if (microJointCloseShapeLeadPoint_0 == null)
+            if (microJointCloseShapeLeadPoint == null)
             {
                 return null;
             }
-            if (microJointCloseShapeLeadPoint_0.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count != 0)
+            if (microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0)
             {
-                List<IDrawObject> list_0 = [];
-                microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.ForEach(microJointLeadPoint_0 =>
+                List<IDrawObject> drawObjects = [];
+                microJointCloseShapeLeadPoint.MicroJointLeadPoints.ForEach(microJointLeadPoint =>
                 {
-                    list_0.AddRange(microJointLeadPoint_0.DrawObjects.CloneWithSameId());
+                    drawObjects.AddRange(microJointLeadPoint.DrawObjects.CloneWithSameId());
                 });
-                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
+                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
                 if (closeShapeTool is null)
                 {
                     return null;
                 }
-                closeShapeTool.IsOuterShape = ((CloseShapeTool)(microJointCloseShapeLeadPoint_0.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value."))).IsOuterShape;
+                closeShapeTool.IsOuterShape = ((CloseShapeTool)(microJointCloseShapeLeadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value."))).IsOuterShape;
                 return closeShapeTool;
             }
             return null;
         }
 
-        internal static CloseShapeTool? Smethod5(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0, bool bool_0)
+        internal static CloseShapeTool? Smethod5(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint, bool bool_0)
         {
             if (!bool_0)
             {
-                return Smethod_4(microJointCloseShapeLeadPoint_0);
+                return Smethod_4(microJointCloseShapeLeadPoint);
             }
-            if (microJointCloseShapeLeadPoint_0 == null)
+            if (microJointCloseShapeLeadPoint == null)
             {
                 return null;
             }
-            if (microJointCloseShapeLeadPoint_0.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count != 0)
+            if (microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0)
             {
-                CloseShapeTool? closeShapeTool = microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool;
+                CloseShapeTool? closeShapeTool = microJointCloseShapeLeadPoint.OriginalDrawObject as CloseShapeTool;
                 CloseShapeTool? closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
-                List<List<IDrawObject>>? list = Smethod_9(microJointCloseShapeLeadPoint_0, closeShapeTool_, bool_0);
+                List<List<IDrawObject>>? list = Smethod_9(microJointCloseShapeLeadPoint, closeShapeTool_, bool_0);
                 if (list != null && list.Count != 0)
                 {
-                    List<IDrawObject> list_0 = [];
-                    list.ForEach(list_0.AddRange);
-                    CloseShapeTool? closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
-                    if (closeShapeTool2 is null || closeShapeTool is null)
+                    List<IDrawObject> drawObjects = [];
+                    list.ForEach(drawObjects.AddRange);
+                    CloseShapeTool? closeShapeFromShapes = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
+                    if (closeShapeFromShapes is null || closeShapeTool is null)
                     {
                         return null;
                     }
-                    closeShapeTool2.IsOuterShape = closeShapeTool.IsOuterShape;
-                    return closeShapeTool2;
+                    closeShapeFromShapes.IsOuterShape = closeShapeTool.IsOuterShape;
+                    return closeShapeFromShapes;
                 }
                 return null;
             }
             return null;
         }
 
-        internal static List<IDrawObject>? Smethod_6(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0)
+        internal static List<IDrawObject>? Smethod_6(MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint)
         {
-            if (microJointCloseShapeLeadPoint_0 == null)
+            if (microJointCloseShapeLeadPoint == null)
             {
                 return null;
             }
-            if (microJointCloseShapeLeadPoint_0.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count != 0)
+            if (microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0)
             {
                 List<IDrawObject> list = [];
                 {
-                    foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint_0.MicroJointLeadPoints)
+                    foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                     {
                         list.AddRange(microJointLeadPoint.DrawObjects);
                     }
@@ -378,9 +378,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        internal static List<List<IDrawObject>>? Smethod_9(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, CloseShapeTool? closeShapeTool_0, bool bool_0)
+        internal static List<List<IDrawObject>>? Smethod_9(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint, CloseShapeTool? closeShapeTool_0, bool bool_0)
         {
-            if (microJointCloseShapeLeadPoint_0 != null && closeShapeTool_0 != null)
+            if (microJointCloseShapeLeadPoint != null && closeShapeTool_0 != null)
             {
                 List<List<IDrawObject>> list_0 = [];
                 List<IDrawObject> list_1 = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -389,51 +389,51 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<List<IDrawObject>> list = Smethod15(list_1, bool_0);
                 if (list != null && list.Count != 0)
                 {
-                    List<CloseShapeTool> list2 = [];
+                    List<CloseShapeTool> closeShapes = [];
                     foreach (List<IDrawObject> item3 in list)
                     {
                         CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item3);
                         if (closeShapeTool != null)
                         {
                             closeShapeTool.OperationMode.Mode = item3.First().OperationMode.Mode;
-                            list2.Add(closeShapeTool);
+                            closeShapes.Add(closeShapeTool);
                             continue;
                         }
                         return null;
                     }
-                    if (list2 != null && list2.Count != 0)
+                    if (closeShapes != null && closeShapes.Count != 0)
                     {
-                        List<LeadPoint> list3 = [];
-                        foreach (CloseShapeTool item4 in list2.ToList())
+                        List<LeadPoint> leadPoints = [];
+                        foreach (CloseShapeTool item4 in closeShapes.ToList())
                         {
                             if (item4.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
                             {
                                 list_0.Add([.. item4.CloseShapeParam.DrawingObjects]);
                                 continue;
                             }
-                            LeadPoint? leadPoint_0 = Smethod11(item4, microJointCloseShapeLeadPoint_0.MicroJointLeadPoints, list3);
-                            if (leadPoint_0 != null && leadPoint_0.DrawObjects.Count < item4.CloseShapeParam.DrawingObjects.Count)
+                            LeadPoint? leadPoint = Smethod11(item4, microJointCloseShapeLeadPoint.MicroJointLeadPoints, leadPoints);
+                            if (leadPoint != null && leadPoint.DrawObjects.Count < item4.CloseShapeParam.DrawingObjects.Count)
                             {
                                 List<IDrawObject> drawingObjects = item4.CloseShapeParam.DrawingObjects;
-                                int count = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint_0.DrawObjects.First().FamilyId);
-                                int num = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint_0.DrawObjects.Last().FamilyId);
+                                int count = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.First().FamilyId);
+                                int num = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.Last().FamilyId);
                                 List<IDrawObject> list4 = [.. drawingObjects.Take(count)];
-                                list4.AddRange([.. leadPoint_0.DrawObjects]);
+                                list4.AddRange([.. leadPoint.DrawObjects]);
                                 list4.AddRange([.. drawingObjects.Skip(num + 1)]);
                                 list_0.Add(list4);
                             }
-                            else if (leadPoint_0 != null)
+                            else if (leadPoint != null)
                             {
-                                list_0.Add(leadPoint_0.DrawObjects);
-                                list3.Add(leadPoint_0);
+                                list_0.Add(leadPoint.DrawObjects);
+                                leadPoints.Add(leadPoint);
                             }
                             else
                             {
                                 list_0.Add([.. item4.CloseShapeParam.DrawingObjects]);
                             }
-                            _ = list2.Remove(item4);
+                            _ = closeShapes.Remove(item4);
                         }
-                        List<IDrawObject> list5 = [];
+                        List<IDrawObject> connectingMicroJointObjects = [];
                         for (int num2 = 0; num2 < list_0.Count; num2++)
                         {
                             List<IDrawObject> list6 = list_0[num2];
@@ -454,23 +454,23 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 IDrawObject? drawObject = Smethod10(idrawObject_, idrawObject_3);
                                 if (drawObject != null)
                                 {
-                                    list5.Add(drawObject);
+                                    connectingMicroJointObjects.Add(drawObject);
                                     list6.Insert(0, drawObject);
                                 }
                                 drawObject = Smethod10(idrawObject_4, idrawObject_2);
                                 if (drawObject != null)
                                 {
-                                    list5.Add(drawObject);
+                                    connectingMicroJointObjects.Add(drawObject);
                                     list6.Add(drawObject);
                                 }
                             }
                         }
-                        microJointCloseShapeLeadPoint_0.ConnectingMicroJointObjects = list5;
+                        microJointCloseShapeLeadPoint.ConnectingMicroJointObjects = connectingMicroJointObjects;
                         return list_0;
                     }
-                    microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.ForEach(microJointLeadPoint_0 =>
+                    microJointCloseShapeLeadPoint.MicroJointLeadPoints.ForEach(microJointLeadPoint =>
                     {
-                        list_0.Add(microJointLeadPoint_0.DrawObjects);
+                        list_0.Add(microJointLeadPoint.DrawObjects);
                     });
                     return list_0;
                 }
@@ -479,30 +479,30 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        private static LineTool? Smethod10(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static LineTool? Smethod10(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
-            if (ShapeHelper.IsObjectsConnected(idrawObject_0, idrawObject_1))
+            if (ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject))
             {
                 return null;
             }
-            LineTool line = LineTool.GetLine(new LineParameter(ShapeHelper.GetEndPoint(idrawObject_0), ShapeHelper.GetStartPoint(idrawObject_1)));
+            LineTool line = LineTool.GetLine(new LineParameter(ShapeHelper.GetEndPoint(firstDrawObject), ShapeHelper.GetStartPoint(secondDrawObject)));
             line.OperationMode.Mode = CommonEnums.EOperationMode.MicroJoint;
             return line;
         }
 
-        private static LeadPoint? Smethod11(CloseShapeTool closeShapeTool_0, List<MicroJointLeadPoint> list_0, List<LeadPoint> list_1)
+        private static LeadPoint? Smethod11(CloseShapeTool closeShape, List<MicroJointLeadPoint> microJointLeadPoints, List<LeadPoint> leadPoints)
         {
-            List<IDrawObject> list_2 = closeShapeTool_0.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> drawObjects = closeShape.CloseShapeParam.DrawingObjects;
             List<Tuple<LeadPoint, List<IDrawObject>>> list = [];
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < microJointLeadPoints.Count; i++)
             {
-                MicroJointLeadPoint microJointLeadPoint_0 = list_0[i];
-                if (microJointLeadPoint_0 != null && !list_1.Exists(leadPoint_0 => leadPoint_0 == microJointLeadPoint_0) && microJointLeadPoint_0.OriginalDrawObject is CloseShapeTool closeShapeTool)
+                MicroJointLeadPoint microJointLeadPoint = microJointLeadPoints[i];
+                if (microJointLeadPoint != null && !leadPoints.Exists(leadPoint => leadPoint == microJointLeadPoint) && microJointLeadPoint.OriginalDrawObject is CloseShapeTool closeShapeTool)
                 {
                     List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                    if (drawingObjects.Any(idrawObject_0 => list_2.Any(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId)))
+                    if (drawingObjects.Any(idrawObject_0 => drawObjects.Any(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId)))
                     {
-                        list.Add(Tuple.Create((LeadPoint)microJointLeadPoint_0, drawingObjects));
+                        list.Add(Tuple.Create((LeadPoint)microJointLeadPoint, drawingObjects));
                     }
                 }
             }
@@ -519,7 +519,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num < list.Count)
                     {
                         tuple = list[num];
-                        if (tuple.Item2 != null && tuple.Item2.Any(idrawObject_0 => list_2.Any(drawObject => drawObject.Id == idrawObject_0.Id)))
+                        if (tuple.Item2 != null && tuple.Item2.Any(idrawObject_0 => drawObjects.Any(drawObject => drawObject.Id == idrawObject_0.Id)))
                         {
                             break;
                         }
@@ -533,31 +533,31 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        public static bool IsMicroJointUsedForBevel(IDrawObject idrawObject0)
+        public static bool IsMicroJointUsedForBevel(IDrawObject drawObject)
         {
-            if (idrawObject0 != null && idrawObject0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
+            if (drawObject != null && drawObject.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)
             {
-                if (idrawObject0.ShapeParam.Bevel == null)
+                if (drawObject.ShapeParam.Bevel == null)
                 {
                     return false;
                 }
-                IBevel bevel = idrawObject0.ShapeParam.Bevel;
+                IBevel bevel = drawObject.ShapeParam.Bevel;
                 return (bevel.TopAngle > 0.0 && bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomAngle > 0.0 && bevel.BottomHeight > 0.0) || (bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0));
             }
             return false;
         }
 
-        internal static List<CloseShapeTool>? Smethod12(CloseShapeTool? closeShapeTool_0)
+        internal static List<CloseShapeTool>? Smethod12(CloseShapeTool? closeShape)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShape == null)
             {
                 return null;
             }
-            List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             List<List<IDrawObject>> list = Smethod13(list_);
             if (list != null && list.Count != 0)
             {
-                List<CloseShapeTool> list2 = [];
+                List<CloseShapeTool> closeShapes = [];
                 {
                     foreach (List<IDrawObject> item in list)
                     {
@@ -566,12 +566,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                             CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item, bool0: true);
                             if (closeShapeTool != null)
                             {
-                                closeShapeTool.IsOuterShape = closeShapeTool_0.IsOuterShape;
-                                list2.Add(closeShapeTool);
+                                closeShapeTool.IsOuterShape = closeShape.IsOuterShape;
+                                closeShapes.Add(closeShapeTool);
                             }
                         }
                     }
-                    return list2;
+                    return closeShapes;
                 }
             }
             return null;
@@ -624,9 +624,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static bool Smethod14(IDrawObject idrawObject_0)
+        private static bool Smethod14(IDrawObject drawObject)
         {
-            return LeadHelper.HasMicroJoint(idrawObject_0);
+            return LeadHelper.HasMicroJoint(drawObject);
         }
 
         internal static List<List<IDrawObject>> Smethod15(List<IDrawObject> list_0, bool bool_0)
@@ -702,17 +702,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             return [.. list.Where(list5 => list5.Count > 0)];
         }
 
-        private static void Smethod16(ref List<IDrawObject> list_0)
+        private static void Smethod16(ref List<IDrawObject> drawObjects)
         {
-            if (list_0.Count != 0)
+            if (drawObjects.Count != 0)
             {
-                while (list_0.Count > 0 && list_0[0].OperationMode.Mode == CommonEnums.EOperationMode.Loop)
+                while (drawObjects.Count > 0 && drawObjects[0].OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
-                    list_0.RemoveAt(0);
+                    drawObjects.RemoveAt(0);
                 }
-                while (list_0.Count > 0 && list_0.Last().OperationMode.Mode == CommonEnums.EOperationMode.Loop)
+                while (drawObjects.Count > 0 && drawObjects.Last().OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
-                    list_0.RemoveAt(list_0.Count - 1);
+                    drawObjects.RemoveAt(drawObjects.Count - 1);
                 }
             }
         }

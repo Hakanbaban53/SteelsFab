@@ -31,11 +31,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return Method_1(canvas.DataModel, canvas);
         }
 
-        private bool Method0(IModel imodel_0, ICanvas canvas)
+        private bool Method0(IModel model, ICanvas canvas)
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+                IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
                 if (drawObject != null)
                 {
                     if (drawObject is PolygonTool polygonTool)
@@ -50,11 +50,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel imodel_0, ICanvas canvas)
+        private bool Method_1(IModel model, ICanvas canvas)
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+                IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
                 if (drawObject != null)
                 {
                     if (drawObject is PolygonTool polygonTool)

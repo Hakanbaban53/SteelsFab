@@ -120,20 +120,20 @@ namespace SteelsFab.CadCam.CAM.Rendering
             DrawParts(context, colors, GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape), strokeWidth);
         }
 
-        private void Method3(ICanvasLayer icanvasLayer_0)
+        private void Method3(ICanvasLayer canvasLayer)
         {
             ClearGeometry();
-            icanvasLayer_0.IsDirty = false;
-            if (!icanvasLayer_0.Objects.IsNullOrEmpty())
+            canvasLayer.IsDirty = false;
+            if (!canvasLayer.Objects.IsNullOrEmpty())
             {
-                Method4(icanvasLayer_0);
+                Method4(canvasLayer);
                 StopGeometryEditing = true;
             }
         }
 
-        private void Method4(ICanvasLayer icanvasLayer_0)
+        private void Method4(ICanvasLayer canvasLayer)
         {
-            foreach (CAMShapeTool shape in icanvasLayer_0.Objects.Cast<CAMShapeTool>())
+            foreach (CAMShapeTool shape in canvasLayer.Objects.Cast<CAMShapeTool>())
             {
                 CacheGeometry(shape);
             }

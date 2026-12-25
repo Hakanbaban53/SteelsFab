@@ -17,20 +17,20 @@ namespace SteelsFab.CadCam.CAM.Reports
             RectangleF boundingBox = camshapeTool0.BoundingBox;
             bool flag;
             UnitPoint unitPoint_;
-            UnitPoint unitPoint_2;
+            UnitPoint unitPoint;
             if (flag = boundingBox.Width < boundingBox.Height)
             {
                 unitPoint_ = new UnitPoint(boundingBox.X - 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
-                unitPoint_2 = new UnitPoint(boundingBox.X + boundingBox.Width + 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
+                unitPoint = new UnitPoint(boundingBox.X + boundingBox.Width + 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
                 double1 = boundingBox.Height;
             }
             else
             {
                 unitPoint_ = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y - 10.0);
-                unitPoint_2 = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y + boundingBox.Height + 10.0);
+                unitPoint = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y + boundingBox.Height + 10.0);
                 double0 = boundingBox.Width;
             }
-            LineTool? lineTool = Smethod0(camshapeTool0, unitPoint_, unitPoint_2);
+            LineTool? lineTool = Smethod0(camshapeTool0, unitPoint_, unitPoint);
             if (lineTool == null)
             {
                 return UnitPoint.Empty;
@@ -46,23 +46,23 @@ namespace SteelsFab.CadCam.CAM.Reports
             return LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
         }
 
-        private static LineTool? Smethod0(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static LineTool? Smethod0(CAMShapeTool camShape, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             double tolerance = CommonConstants.LineIntersectionTolerance;
-            LightLineParameter lightLineParameter = new(unitPoint_0, unitPoint_1);
+            LightLineParameter lightLineParameter = new(firstUnitPoint, secondUnitPoint);
             List<UnitPoint> list = [];
             UnitPoint iP = default;
             UnitPoint iP2 = default;
-            List<CloseShapeTool> list2 = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Union([camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer()])];
-            for (int i = 0; i < list2.Count; i++)
+            List<CloseShapeTool> closeShapes = [.. camShape.CAMShapeParam.ClosedShapeInnerObjects.Union([camShape.CAMShapeParam.RequireClosedShapeOuterLayer()])];
+            for (int i = 0; i < closeShapes.Count; i++)
             {
-                CloseShapeTool closeShapeTool = list2[i];
+                CloseShapeTool closeShapeTool = closeShapes[i];
                 if (closeShapeTool.IsCircle)
                 {
-                    list2[i] = CloseShapeTool.CreateCloseShapeFromDrawObject(closeShapeTool.CloseShapeParam.DrawingObjects.First().GetPolyLine());
+                    closeShapes[i] = CloseShapeTool.CreateCloseShapeFromDrawObject(closeShapeTool.CloseShapeParam.DrawingObjects.First().GetPolyLine());
                 }
             }
-            IEnumerable<IShapeParameter> enumerable = list2.SelectMany(closeShapeTool_0 => closeShapeTool_0.LineCurvesLight);
+            IEnumerable<IShapeParameter> enumerable = closeShapes.SelectMany(closeShape => closeShape.LineCurvesLight);
             foreach (IShapeParameter item in enumerable)
             {
                 if (item is LightCurveParameter curve)
@@ -89,17 +89,17 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
             }
             list = [.. list.Distinct(new UnitPointComparer(0.0001))];
-            list = (!unitPoint_0.XWhole.EqualsInPrecision4(unitPoint_1.XWhole)) ? [.. list.OrderBy((UnitPoint unitPoint) => unitPoint.XWhole)] : [.. list.OrderBy((UnitPoint unitPoint) => unitPoint.YWhole)];
+            list = (!firstUnitPoint.XWhole.EqualsInPrecision4(secondUnitPoint.XWhole)) ? [.. list.OrderBy((UnitPoint unitPoint) => unitPoint.XWhole)] : [.. list.OrderBy((UnitPoint unitPoint) => unitPoint.YWhole)];
             if (list.Count % 2 != 0)
             {
                 return null;
             }
-            List<LineTool> list3 = [];
+            List<LineTool> lines = [];
             for (int num2 = 0; num2 < list.Count; num2 += 2)
             {
-                list3.Add(LineTool.GetLine(new LineParameter(list[num2], list[num2 + 1])));
+                lines.Add(LineTool.GetLine(new LineParameter(list[num2], list[num2 + 1])));
             }
-            return list3.OrderByDescending(lineTool_0 => lineTool_0.LineParam.Length).FirstOrDefault();
+            return lines.OrderByDescending(line => line.LineParam.Length).FirstOrDefault();
         }
 
     }

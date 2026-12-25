@@ -38,9 +38,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return element is null ? -1 : ChildElements.Add(element);
         }
 
-        internal void InsertChild(int int_0, Element element_0)
+        internal void InsertChild(int int_0, Element element)
         {
-            ChildElements.Insert(int_0, element_0);
+            ChildElements.Insert(int_0, element);
         }
 
         internal Element? GetChildAt(int int_0)
@@ -53,18 +53,18 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return ChildElements.Count;
         }
 
-        internal int AddGroup(DxfGroup data_2)
+        internal int AddGroup(DxfGroup dxfGroup)
         {
-            return !IsAccepted(data_2) ? throw new DxfElementException() : GroupValues.Add(data_2);
+            return !IsAccepted(dxfGroup) ? throw new DxfElementException() : GroupValues.Add(dxfGroup);
         }
 
-        internal void InsertGroup(int int_0, DxfGroup data_2)
+        internal void InsertGroup(int int_0, DxfGroup dxfGroup)
         {
-            if (!IsAccepted(data_2))
+            if (!IsAccepted(dxfGroup))
             {
                 throw new DxfElementException();
             }
-            GroupValues.Insert(int_0, data_2);
+            GroupValues.Insert(int_0, dxfGroup);
         }
 
         internal DxfGroup GetGroupAt(int int_0)

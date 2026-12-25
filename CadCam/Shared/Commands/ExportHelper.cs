@@ -214,11 +214,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 if (!flag)
                 {
-                    List<AutoOrderedCommonCutCloseShapeLeadPoint> list4 = [.. toolPath.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>()];
-                    if (list4.Count > 0)
+                    List<AutoOrderedCommonCutCloseShapeLeadPoint> autoOrderedCommonCutCloseShapeLeadPoints = [.. toolPath.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>()];
+                    if (autoOrderedCommonCutCloseShapeLeadPoints.Count > 0)
                     {
-                        List<LeadPoint> list5 = [.. list4.Where(leadPoint_0 => leadPoint_0.IsSliceCut)];
-                        List<LeadPoint> list6 = [.. list4.Where(leadPoint_0 => !leadPoint_0.IsSliceCut)];
+                        List<LeadPoint> list5 = [.. autoOrderedCommonCutCloseShapeLeadPoints.Where(leadPoint_0 => leadPoint_0.IsSliceCut)];
+                        List<LeadPoint> list6 = [.. autoOrderedCommonCutCloseShapeLeadPoints.Where(leadPoint_0 => !leadPoint_0.IsSliceCut)];
                         if (list6 != null && list6.Count > 0)
                         {
                             using List<CAMShapeTool>.Enumerator enumerator7 = list3.ToList().GetEnumerator();

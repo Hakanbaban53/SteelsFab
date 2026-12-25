@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
 
-            double num2 = 0.0;
+            double usedWidth = 0.0;
             double num3 = 0.0;
             Configuration configuration = Configuration.GetConfiguration();
             double num = configuration.SheetWidth;
@@ -44,9 +44,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 foreach (CAMShapeTool camShape in wPFCamCanvas.GetCamShapes())
                 {
-                    if (camShape.BoundingBox.Right > num2)
+                    if (camShape.BoundingBox.Right > usedWidth)
                     {
-                        num2 = camShape.BoundingBox.Right;
+                        usedWidth = camShape.BoundingBox.Right;
                     }
                     if (camShape.BoundingBox.Bottom > num3)
                     {
@@ -54,14 +54,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
                 num3 = Math.Round(num3, 3) + configuration.SheetTopMargin;
-                num2 = Math.Round(num2, 3) + configuration.SheetRightMargin;
+                usedWidth = Math.Round(usedWidth, 3) + configuration.SheetRightMargin;
             }
             NewSheetSize newSheetSize = new()
             {
                 Height = configuration.PipeDiameter,
                 UsedHeight = (num3 / Math.PI).RoundToThreePrecision(),
                 Width = num,
-                UsedWidth = num2
+                UsedWidth = usedWidth
             };
             if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.PipeSheetSize, newSheetSize).ConfigureAwait(true))
             {

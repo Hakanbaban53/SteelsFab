@@ -34,23 +34,23 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        public void ManualCuttingOrderMouseDown(UnitPoint unitPoint1)
+        public void ManualCuttingOrderMouseDown(UnitPoint unitPoint)
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (wPFCamCanvas.MCurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {
                 return;
             }
-            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint, bool_0: false, bool_1: true);
             if (@class == null)
             {
                 return;
             }
-            unitPoint1 = @class.UnitPoint_0;
+            unitPoint = @class.UnitPoint_0;
             bool boolean_ = @class.Boolean_0;
             IDrawObject iDrawObject_ = @class.IDrawObject_0;
             CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
-            int num = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, unitPoint1);
+            int num = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, unitPoint);
             if (num < 0 && @class.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
                 LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindSlicingLeadPoint(@class.CAMShapeTool_0);
@@ -64,12 +64,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag;
             if (num < 0)
             {
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint1);
+                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint);
             }
             else
             {
                 LeadPoint leadPoint2 = wPFCamCanvas.ToolPath[num];
-                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.RequireOriginalDrawObject(), cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint1);
+                flag = (!Method0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.RequireOriginalDrawObject(), cAMShapeTool_, unitPoint, wPFCamCanvas, boolean_) : Method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint);
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             wPFCamCanvas.DoInvalidate();
@@ -85,24 +85,24 @@ namespace SteelsFab.CadCam.CAM.Commands
             return class2133_0.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !class2133_0.Boolean_0 && !CutEdgeNotCutEdgeHelper.HasModes(class2133_0.IDrawObject_0 as CloseShapeTool);
         }
 
-        private static bool Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint? leadPoint_0, UnitPoint unitPoint_1)
+        private static bool Method_1(CamCanvas currentCanvas, CAMShapeTool camShape, LeadPoint? leadPoint_0, UnitPoint unitPoint)
         {
-            ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-            List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
+            ToolPath toolPath = currentCanvas.ToolPath;
+            List<CAMShapeTool> currentCamShapes = currentCanvas.GetCurrentCamShapes();
             LeadPointValidityInput leadPointValidityInput = LeadPointValidityInput.EnableValidationConditions();
-            double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            double num = currentCanvas.CoOrdinateSys.GetHitWidth();
             if (num > 3.0)
             {
                 num = 3.0;
             }
             if (leadPoint_0 == null)
             {
-                if (LeadHelper.IsSlicingCommoncut(wpfcamCanvas_0.ConfigurationSettings))
+                if (LeadHelper.IsSlicingCommoncut(currentCanvas.ConfigurationSettings))
                 {
-                    NewLeadPointManuallyInput newLeadPointInput_ = new(null, camshapeTool_0, currentCamShapes, leadPointValidityInput, null, wpfcamCanvas_0.ConfigurationSettings, unitPoint_1);
-                    List<CAMShapeTool> source = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId)];
+                    NewLeadPointManuallyInput newLeadPointInput_ = new(null, camShape, currentCamShapes, leadPointValidityInput, null, currentCanvas.ConfigurationSettings, unitPoint);
+                    List<CAMShapeTool> source = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camShape.CommoncutGroupId)];
                     List<CloseShapeTool> list_ = [.. source.Select(cAMShapeTool3 => cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer())];
-                    LeadPoint? leadPoint = LeadHelper.CreateCommonCutLeadPointForContours(newLeadPointInput_, list_, UnitPoint.Empty, wpfcamCanvas_0);
+                    LeadPoint? leadPoint = LeadHelper.CreateCommonCutLeadPointForContours(newLeadPointInput_, list_, UnitPoint.Empty, currentCanvas);
                     if (leadPoint != null)
                     {
                         toolPath.Add(leadPoint);
@@ -110,13 +110,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     return false;
                 }
-                List<CAMShapeTool> ienumerable_ = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && cAMShapeTool3 != camshapeTool_0 && !CutEdgeNotCutEdgeHelper.HasModes(cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer))];
+                List<CAMShapeTool> ienumerable_ = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camShape.CommoncutGroupId && cAMShapeTool3 != camShape && !CutEdgeNotCutEdgeHelper.HasModes(cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer))];
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
-                shapesInCuttingOrder.Insert(0, camshapeTool_0);
+                shapesInCuttingOrder.Insert(0, camShape);
                 CommonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
                 _ = LeadPointValidityInput.EnableValidationConditions();
-                NewLeadPointInput newLeadPointInput = new(null, shapesInCuttingOrder.First(), null, leadPointValidityInput, null, wpfcamCanvas_0.ConfigurationSettings);
+                NewLeadPointInput newLeadPointInput = new(null, shapesInCuttingOrder.First(), null, leadPointValidityInput, null, currentCanvas.ConfigurationSettings);
                 _ = new List<List<LeadPoint>>();
                 _ = new Dictionary<int, int>();
                 List<LeadPoint> list = [];
@@ -139,7 +139,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     LeadPoint? leadPoint2 = null;
                     if (num2 == 0)
                     {
-                        leadPoint2 = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLeadAt(newLeadPointInput, unitPoint_1);
+                        leadPoint2 = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLeadAt(newLeadPointInput, unitPoint);
                         leadPoint2 ??= LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
                     }
                     else
@@ -156,9 +156,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 return false;
             }
-            AutoOrderedCommonCutCloseShapeLeadPoint.CurrentCanvas = wpfcamCanvas_0;
-            currentCamShapes = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3 != camshapeTool_0)];
-            bool result = LeadHelper.TryMoveLeadPoint(wpfcamCanvas_0, leadPoint_0, camshapeTool_0, unitPoint_1, toolPath, num, currentCamShapes, leadPointValidityInput);
+            AutoOrderedCommonCutCloseShapeLeadPoint.CurrentCanvas = currentCanvas;
+            currentCamShapes = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3 != camShape)];
+            bool result = LeadHelper.TryMoveLeadPoint(currentCanvas, leadPoint_0, camShape, unitPoint, toolPath, num, currentCamShapes, leadPointValidityInput);
             AutoOrderedCommonCutCloseShapeLeadPoint.CurrentCanvas = null;
             return result;
         }

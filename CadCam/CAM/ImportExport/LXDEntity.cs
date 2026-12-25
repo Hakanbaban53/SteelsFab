@@ -9,14 +9,14 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 
         public List<LXDCoordinates> CordinateList { get; set; } = [];
 
-        public void AddCordinate(UnitPoint unitPoint0)
+        public void AddCordinate(UnitPoint unitPoint)
         {
-            CordinateList.Add(new LXDCoordinates(unitPoint0));
+            CordinateList.Add(new LXDCoordinates(unitPoint));
         }
 
-        public void AddCordinate(UnitPoint unitPoint0, double double0)
+        public void AddCordinate(UnitPoint unitPoint, double double0)
         {
-            CordinateList.Add(new LXDCoordinates(unitPoint0, double0));
+            CordinateList.Add(new LXDCoordinates(unitPoint, double0));
         }
     }
 }

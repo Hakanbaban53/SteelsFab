@@ -176,10 +176,10 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
             if (CurrentCommand is DrawCommand && (snapPointSettings.TemporaryTrackSnapPointEnable || snapPointSettings.ExtensionSnapPointEnable))
             {
-                List<IDrawObject> list2 = ShapeFinder.FindLayerObjectsAt(this, DataModel.SnapPointLayer, mousePoint);
-                if (!list2.IsNullOrEmpty())
+                List<IDrawObject> layerObjectsAt = ShapeFinder.FindLayerObjectsAt(this, DataModel.SnapPointLayer, mousePoint);
+                if (!layerObjectsAt.IsNullOrEmpty())
                 {
-                    list.AddRange(list2);
+                    list.AddRange(layerObjectsAt);
                 }
             }
             if (!flag)
@@ -193,7 +193,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             {
                 return null;
             }
-            List<SnapPointData> list3 = [];
+            List<SnapPointData> snapPointDatas = [];
             for (int num = 0; num < list.Count; num++)
             {
                 IDrawObject drawObject = list[num];
@@ -226,7 +226,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     ISnapPoint snapPoint2 = snapPoints[num2];
                     if (snapPoint2 != null)
                     {
-                        list3.Add(new SnapPointData
+                        snapPointDatas.Add(new SnapPointData
                         {
                             Mode = snapPointMode,
                             SnapPoint = snapPoint2
@@ -234,20 +234,20 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     }
                 }
             }
-            return list3.IsNullOrEmpty() ? null : SnapPointHelper.FindNearestSnapCandidate(list3, mousePoint);
+            return snapPointDatas.IsNullOrEmpty() ? null : SnapPointHelper.FindNearestSnapCandidate(snapPointDatas, mousePoint);
         }
 
-        public bool CanDrawNonCalculativeSnapPoints(IDrawObject idrawObject0)
+        public bool CanDrawNonCalculativeSnapPoints(IDrawObject drawObject)
         {
-            if (CurrentCommand is DrawCommand && NewDrawingObject != null && idrawObject0 == NewDrawingObject)
+            if (CurrentCommand is DrawCommand && NewDrawingObject != null && drawObject == NewDrawingObject)
             {
                 return true;
             }
-            if ((CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && NewDrawingObject != null && idrawObject0 == NewDrawingObject)
+            if ((CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && NewDrawingObject != null && drawObject == NewDrawingObject)
             {
                 return true;
             }
-            CommonEnums.SnapPointMode snapPointMode = GetSnapPointMode(idrawObject0);
+            CommonEnums.SnapPointMode snapPointMode = GetSnapPointMode(drawObject);
             return snapPointMode == CommonEnums.SnapPointMode.NonCalculative;
         }
 

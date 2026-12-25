@@ -5,16 +5,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static partial class LineHelper
     {
-        public static double LineAngle(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static double LineAngle(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            if (unitPoint0.X == unitPoint1.X)
+            if (firstUnitPoint.X == secondUnitPoint.X)
             {
-                return !(unitPoint0.Y > unitPoint1.Y)
-                    ? !(unitPoint0.Y < unitPoint1.Y) ? 0.0 : ConversionHelper.RadiansToDegrees(Math.PI / 2.0)
+                return !(firstUnitPoint.Y > secondUnitPoint.Y)
+                    ? !(firstUnitPoint.Y < secondUnitPoint.Y) ? 0.0 : ConversionHelper.RadiansToDegrees(Math.PI / 2.0)
                     : ConversionHelper.RadiansToDegrees(4.71238898038469);
             }
-            double num = unitPoint1.X - unitPoint0.X;
-            double num2 = unitPoint1.Y - unitPoint0.Y;
+            double num = secondUnitPoint.X - firstUnitPoint.X;
+            double num2 = secondUnitPoint.Y - firstUnitPoint.Y;
             double num3 = Math.Atan(num2 / num);
             if (num < 0.0)
             {
@@ -56,9 +56,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return Math.Sqrt((num * num) + (num2 * num2));
         }
 
-        public static UnitPoint LineMidpoint(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static UnitPoint LineMidpoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return LineMidpoint(unitPoint0.X, unitPoint0.Y, unitPoint1.X, unitPoint1.Y);
+            return LineMidpoint(firstUnitPoint.X, firstUnitPoint.Y, secondUnitPoint.X, secondUnitPoint.Y);
         }
 
         public static UnitPoint LineMidpoint(double double0, double double1, double double2, double double3)
@@ -66,9 +66,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint((double0 + double2) / 2.0, (double1 + double3) / 2.0);
         }
 
-        public static double LineAngleR(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
+        public static double LineAngleR(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double0)
         {
-            return LineAngleR(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, double0);
+            return LineAngleR(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, double0);
         }
 
         public static double LineAngleR(double double0, double double1, double double2, double double3, double double4)

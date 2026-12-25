@@ -92,22 +92,22 @@ namespace SteelsFab.CadCam.CAM.Sheets
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), rectangleF.Width, rectangleF.Height));
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
             IReadOnlyList<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer());
-            List<UsedPortionTool> list2 = [];
+            List<UsedPortionTool> usedPortions = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {
                 CloseShapeTool closeShapeTool_ = usedOuterCloseShapes[i];
-                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, bool0: true);
-                list2.Add(item);
+                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, isOuterShape: true);
+                usedPortions.Add(item);
             }
             for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
             {
-                CloseShapeTool closeShapeTool_2 = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
-                UsedPortionTool item2 = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_2, bool0: true);
-                list2.Add(item2);
+                CloseShapeTool closeShape = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
+                UsedPortionTool usedPortionTool = ImportDxfHelper.CreateUsedPortionTool(closeShape, isOuterShape: true);
+                usedPortions.Add(usedPortionTool);
             }
             Geometry geometry = Display.CreateCamSheetGeometry(
-                new Avalonia.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height), list2);
-            StockUsedPortionInfo stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
+                new Avalonia.Rect(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height), usedPortions);
+            StockUsedPortionInfo stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions);
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(stockUsedPortionInfo.UsedSheetDrawObjs.ToList());
             SelectedStockSheetInfo = new StockUsedSheetInfo
             {

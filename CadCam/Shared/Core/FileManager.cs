@@ -191,14 +191,14 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return string_0;
             }
-            string string_1 = GetFileExtension(string_0);
-            if (string.IsNullOrEmpty(string_1))
+            string fileExtension = GetFileExtension(string_0);
+            if (string.IsNullOrEmpty(fileExtension))
             {
                 return string_0;
             }
             IReadOnlyList<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
             return allExtensions != null && allExtensions.Count != 0
-                ? allExtensions.Any(text => string.Equals(text.Trim(), string_1.Trim(), StringComparison.OrdinalIgnoreCase))
+                ? allExtensions.Any(text => string.Equals(text.Trim(), fileExtension.Trim(), StringComparison.OrdinalIgnoreCase))
                     ? Path.GetFileNameWithoutExtension(string_0)
                     : string_0
                 : string_0;

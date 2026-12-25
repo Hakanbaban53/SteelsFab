@@ -9,19 +9,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     {
         private static bool AlignStartSegment(ref List<IDrawObject> shapes, IShapeParameter firstShapeParam)
         {
-            UnitPoint[] unitPoint_0 = firstShapeParam.Points;
+            UnitPoint[] unitPoints = firstShapeParam.Points;
             IDrawObject? drawObject = shapes.FirstOrDefault(idrawObject_0 =>
             {
-                if (idrawObject_0.ShapeParam.Points.Length == unitPoint_0.Length)
+                if (idrawObject_0.ShapeParam.Points.Length == unitPoints.Length)
                 {
                     int num2 = 0;
                     while (true)
                     {
-                        if (num2 >= unitPoint_0.Length)
+                        if (num2 >= unitPoints.Length)
                         {
                             return true;
                         }
-                        if (!unitPoint_0[num2].IsConnected(idrawObject_0.ShapeParam.Points[num2], 0.09))
+                        if (!unitPoints[num2].IsConnected(idrawObject_0.ShapeParam.Points[num2], 0.09))
                         {
                             break;
                         }
@@ -61,19 +61,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             CloseShapeTool closeShapeTool = (CloseShapeTool)contour.Clone();
             closeShapeTool.UpdateMeasurementsAndLocation();
-            CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
-            List<IDrawObject> list = [closeShapeTool2];
+            CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
+            List<IDrawObject> list = [closeShape];
             CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.YFlip);
-            List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects;
             ReverseLineParameters(list_);
             list_.Reverse();
             IShapeParameter shapeParam = closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam;
             if (AlignStartSegment(ref list_, shapeParam))
             {
-                closeShapeTool2.CloseShapeParam.DrawingObjects = list_;
+                closeShape.CloseShapeParam.DrawingObjects = list_;
             }
-            closeShapeTool2.UpdateMeasurementsAndLocation();
-            List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
+            closeShape.UpdateMeasurementsAndLocation();
+            List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
             List<IDrawObject> drawingObjects2 = closeShapeTool.CloseShapeParam.DrawingObjects;
             if (drawingObjects.Count != drawingObjects2.Count)
             {
@@ -113,19 +113,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             CloseShapeTool closeShapeTool = (CloseShapeTool)contour.Clone();
             closeShapeTool.UpdateMeasurementsAndLocation();
-            CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
-            List<IDrawObject> list = [closeShapeTool2];
+            CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
+            List<IDrawObject> list = [closeShape];
             CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.XFlip);
-            List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects;
             ReverseLineParameters(list_);
             list_.Reverse();
             IShapeParameter shapeParam = closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam;
             if (AlignStartSegment(ref list_, shapeParam))
             {
-                closeShapeTool2.CloseShapeParam.DrawingObjects = list_;
+                closeShape.CloseShapeParam.DrawingObjects = list_;
             }
-            closeShapeTool2.UpdateMeasurementsAndLocation();
-            List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
+            closeShape.UpdateMeasurementsAndLocation();
+            List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
             List<IDrawObject> drawingObjects2 = closeShapeTool.CloseShapeParam.DrawingObjects;
             if (drawingObjects.Count != drawingObjects2.Count)
             {

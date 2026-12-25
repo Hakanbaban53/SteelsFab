@@ -312,9 +312,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return obj is not null && obj is UnitPoint && this == (UnitPoint)obj;
         }
 
-        public readonly bool IsEqual(UnitPoint unitPoint0)
+        public readonly bool IsEqual(UnitPoint unitPoint)
         {
-            return this.EqualsInPrecision4(unitPoint0);
+            return this.EqualsInPrecision4(unitPoint);
         }
 
         public override readonly int GetHashCode()
@@ -327,38 +327,38 @@ namespace SteelsFab.CadCam.Shared.Core
             return $"[{X:f4}, {Y:f4}]";
         }
 
-        public readonly bool IsConnected(UnitPoint unitPoint0)
+        public readonly bool IsConnected(UnitPoint unitPoint)
         {
-            return unitPoint0.XWhole == XWhole && unitPoint0.YWhole == YWhole;
+            return unitPoint.XWhole == XWhole && unitPoint.YWhole == YWhole;
         }
 
-        public readonly bool IsConnected(UnitPoint unitPoint0, double double0)
+        public readonly bool IsConnected(UnitPoint unitPoint, double double0)
         {
-            return PointHelper.Distance(unitPoint0.XWhole, unitPoint0.YWhole, XWhole, YWhole, bool0: true) <= double0;
+            return PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true) <= double0;
         }
 
-        public readonly bool IsConnected(UnitPoint unitPoint0, double double0, ref double double1)
+        public readonly bool IsConnected(UnitPoint unitPoint, double double0, ref double double1)
         {
-            double1 = PointHelper.Distance(unitPoint0.XWhole, unitPoint0.YWhole, XWhole, YWhole, bool0: true);
+            double1 = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true);
             return double1 <= double0;
         }
 
-        public static bool IsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
+        public static bool IsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double0)
         {
-            return Math.Abs(unitPoint0.X - unitPoint1.X) <= double0 && Math.Abs(unitPoint0.Y - unitPoint1.Y) <= double0;
+            return Math.Abs(firstUnitPoint.X - secondUnitPoint.X) <= double0 && Math.Abs(firstUnitPoint.Y - secondUnitPoint.Y) <= double0;
         }
 
-        public UnitPoint Add(UnitPoint unitPoint0)
+        public UnitPoint Add(UnitPoint unitPoint)
         {
-            XWhole += unitPoint0.XWhole;
-            YWhole += unitPoint0.YWhole;
+            XWhole += unitPoint.XWhole;
+            YWhole += unitPoint.YWhole;
             return this;
         }
 
-        public UnitPoint Subtract(UnitPoint unitPoint0)
+        public UnitPoint Subtract(UnitPoint unitPoint)
         {
-            XWhole -= unitPoint0.XWhole;
-            YWhole -= unitPoint0.YWhole;
+            XWhole -= unitPoint.XWhole;
+            YWhole -= unitPoint.YWhole;
             return this;
         }
 
@@ -408,21 +408,21 @@ namespace SteelsFab.CadCam.Shared.Core
             YWhole *= double0;
         }
 
-        public readonly UnitPoint Difference(UnitPoint unitPoint0)
+        public readonly UnitPoint Difference(UnitPoint unitPoint)
         {
-            return new UnitPoint(XWhole - unitPoint0.XWhole, YWhole - unitPoint0.YWhole);
+            return new UnitPoint(XWhole - unitPoint.XWhole, YWhole - unitPoint.YWhole);
         }
 
-        public readonly double Distance(UnitPoint unitPoint0)
+        public readonly double Distance(UnitPoint unitPoint)
         {
-            double num = XWhole - unitPoint0.XWhole;
-            double num2 = YWhole - unitPoint0.YWhole;
+            double num = XWhole - unitPoint.XWhole;
+            double num2 = YWhole - unitPoint.YWhole;
             return Math.Sqrt((num * num) + (num2 * num2));
         }
 
-        public readonly double Dot(UnitPoint unitPoint0)
+        public readonly double Dot(UnitPoint unitPoint)
         {
-            return (XWhole * unitPoint0.XWhole) + (YWhole * unitPoint0.YWhole);
+            return (XWhole * unitPoint.XWhole) + (YWhole * unitPoint.YWhole);
         }
 
         public readonly UnitPoint Orthogonal()

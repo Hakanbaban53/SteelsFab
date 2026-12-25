@@ -23,15 +23,15 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             return new UnitPoint(unitPoint0.XWhole + (num4 * unitPoint1.XWhole), unitPoint0.YWhole + (num4 * unitPoint1.YWhole));
         }
 
-        public List<UnitPoint> CalcOmbb(IReadOnlyList<UnitPoint> list2)
+        public List<UnitPoint> CalcOmbb(IReadOnlyList<UnitPoint> unitPoints)
         {
             double_0 = double.MaxValue;
             list_0 = [];
             list_1 = [];
-            ArgumentNullException.ThrowIfNull(list2);
-            for (int i = 0; i < list2.Count; i++)
+            ArgumentNullException.ThrowIfNull(unitPoints);
+            for (int i = 0; i < unitPoints.Count; i++)
             {
-                list_1.Add(list2[(i + 1) % list2.Count].Difference(list2[i]));
+                list_1.Add(unitPoints[(i + 1) % unitPoints.Count].Difference(unitPoints[i]));
                 list_1[i] = list_1[i].Normalize();
             }
             UnitPoint unitPoint = new(double.PositiveInfinity, double.PositiveInfinity);
@@ -40,9 +40,9 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             int num2 = 0;
             int num3 = 0;
             int num4 = 0;
-            for (int j = 0; j < list2.Count; j++)
+            for (int j = 0; j < unitPoints.Count; j++)
             {
-                UnitPoint unitPoint3 = list2[j];
+                UnitPoint unitPoint3 = unitPoints[j];
                 if (unitPoint3.XWhole < unitPoint.XWhole)
                 {
                     unitPoint.XWhole = unitPoint3.XWhole;
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             UnitPoint unitPoint_3 = new(-1.0, 0.0);
             UnitPoint unitPoint_4 = new(1.0, 0.0);
             double[] array = new double[4];
-            for (int k = 0; k < list2.Count; k++)
+            for (int k = 0; k < unitPoints.Count; k++)
             {
                 UnitPoint unitPoint4 = list_1[num];
                 UnitPoint unitPoint5 = list_1[num2];
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                 double num5 = array[0];
                 if (double.IsNaN(num5))
                 {
-                    Method0(list2[num], unitPoint_, list2[num2], unitPoint_2, list2[num3], unitPoint_3, list2[num4], unitPoint_4);
+                    Method0(unitPoints[num], unitPoint_, unitPoints[num2], unitPoint_2, unitPoints[num3], unitPoint_3, unitPoints[num4], unitPoint_4);
                     continue;
                 }
                 int num6 = 0;
@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                             unitPoint_3 = unitPoint_.Orthogonal();
                             unitPoint_4 = unitPoint_3.Clone();
                             unitPoint_4.Negate();
-                            num = (num + 1) % list2.Count;
+                            num = (num + 1) % unitPoints.Count;
                             break;
                         case 1:
                             unitPoint_2 = list_1[num2].Clone();
@@ -123,7 +123,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                             unitPoint_3 = unitPoint_.Orthogonal();
                             unitPoint_4 = unitPoint_3.Clone();
                             unitPoint_4.Negate();
-                            num2 = (num2 + 1) % list2.Count;
+                            num2 = (num2 + 1) % unitPoints.Count;
                             break;
                         case 2:
                             unitPoint_3 = list_1[num3].Clone();
@@ -132,7 +132,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                             unitPoint_ = unitPoint_4.Orthogonal();
                             unitPoint_2 = unitPoint_.Clone();
                             unitPoint_2.Negate();
-                            num3 = (num3 + 1) % list2.Count;
+                            num3 = (num3 + 1) % unitPoints.Count;
                             break;
                         case 3:
                             unitPoint_4 = list_1[num4].Clone();
@@ -141,14 +141,14 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                             unitPoint_ = unitPoint_4.Orthogonal();
                             unitPoint_2 = unitPoint_.Clone();
                             unitPoint_2.Negate();
-                            num4 = (num4 + 1) % list2.Count;
+                            num4 = (num4 + 1) % unitPoints.Count;
                             break;
                         default:
                             break;
                     }
                     break;
                 }
-                Method0(list2[num], unitPoint_, list2[num2], unitPoint_2, list2[num3], unitPoint_3, list2[num4], unitPoint_4);
+                Method0(unitPoints[num], unitPoint_, unitPoints[num2], unitPoint_2, unitPoints[num3], unitPoint_3, unitPoints[num4], unitPoint_4);
             }
             return list_0;
         }

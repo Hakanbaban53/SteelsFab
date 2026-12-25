@@ -20,13 +20,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             get => commonCutObjects ?? throw new UnreachableException("CommonCutObjects has no value."); set => commonCutObjects = value;
         }
 
-        public IEnumerable<CloseShapeTool> InnerCloseShapes => ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.ClosedShapeInnerObjects);
+        public IEnumerable<CloseShapeTool> InnerCloseShapes => ShapesMatrixEntries.SelectMany(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.ClosedShapeInnerObjects);
 
-        public IEnumerable<CloseShapeTool> MarkingShapes => ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.MarkingShapes);
+        public IEnumerable<CloseShapeTool> MarkingShapes => ShapesMatrixEntries.SelectMany(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.MarkingShapes);
 
-        public IEnumerable<CloseShapeTool> OpenShapes => ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.OpenShapes);
+        public IEnumerable<CloseShapeTool> OpenShapes => ShapesMatrixEntries.SelectMany(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.OpenShapes);
 
-        public IEnumerable<CommonCutType> CommonCutTypes => ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.CommonCutType);
+        public IEnumerable<CommonCutType> CommonCutTypes => ShapesMatrixEntries.Select(shapesMatrixEntry => shapesMatrixEntry.CommonCutType);
 
         public string? DrawingFillColor { get; set; } = string.Empty;
 
@@ -34,9 +34,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public List<CloseShapeTool> TempHoles { get; set; }
 
-        public List<UnitPoint> GetOriginalShapeLocations => [.. ShapesMatrixEntries.Select(shapesMatrixEntry_0 => new UnitPoint(shapesMatrixEntry_0.AssociatedCloseShape.CurrentLocation.Location))];
+        public List<UnitPoint> GetOriginalShapeLocations => [.. ShapesMatrixEntries.Select(shapesMatrixEntry => new UnitPoint(shapesMatrixEntry.AssociatedCloseShape.CurrentLocation.Location))];
 
-        public List<CAMShapeTool> AllCamShapes => [.. ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape)];
+        public List<CAMShapeTool> AllCamShapes => [.. ShapesMatrixEntries.Select(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape)];
 
         public ShapesMatrix()
         {
@@ -45,14 +45,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             TempHoles = [];
         }
 
-        public void AddShapesMatrixEntry(UnitPoint unitPoint0, List<string> list4, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? list5 = null)
+        public void AddShapesMatrixEntry(UnitPoint unitPoint, List<string> list4, CloseShapeTool closeShape, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? list5 = null)
         {
-            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint0, list4, closeShapeTool1, camshapeTool0, commonCutType0, list5));
+            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint, list4, closeShape, camshapeTool0, commonCutType0, list5));
         }
 
-        public bool CheckIsAllotedCenterPoint(UnitPoint unitPoint0)
+        public bool CheckIsAllotedCenterPoint(UnitPoint unitPoint)
         {
-            int num = ShapesMatrixEntries.FindIndex(shapesMatrixEntry_0 => shapesMatrixEntry_0.AllotedCenterPoint.EqualsInPrecision(unitPoint0, 0.09));
+            int num = ShapesMatrixEntries.FindIndex(shapesMatrixEntry => shapesMatrixEntry.AllotedCenterPoint.EqualsInPrecision(unitPoint, 0.09));
             return num > -1;
         }
 
@@ -62,26 +62,26 @@ namespace SteelsFab.CadCam.CAM.Commands
             return num > -1;
         }
 
-        public bool IsIntersectWithEntries(CloseShapeTool closeShapeTool1)
+        public bool IsIntersectWithEntries(CloseShapeTool closeShape)
         {
-            System.ArgumentNullException.ThrowIfNull(closeShapeTool1);
-            UnitPoint[] ienumerable_ = [.. closeShapeTool1.CloseShapeParam.DrawingObjects.Select(idrawObject_0 =>
+            System.ArgumentNullException.ThrowIfNull(closeShape);
+            UnitPoint[] ienumerable_ = [.. closeShape.CloseShapeParam.DrawingObjects.Select(drawObject =>
             {
-                if (idrawObject_0 is LineTool line)
+                if (drawObject is LineTool line)
                 {
                     LineParameter lineParam = line.LineParam;
                     return LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint);
                 }
-                return idrawObject_0 is CurveTool curveTool
+                return drawObject is CurveTool curveTool
                     ? curveTool.CurveParam.ArcCenter
-                    : (idrawObject_0 is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : idrawObject_0.GetPolylinePoints(isAllPoints: false).Last();
+                    : (drawObject is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : drawObject.GetPolylinePoints(isAllPoints: false).Last();
             })];
             return IsIntersectWithEntries(ienumerable_);
         }
 
         public bool IsIntersectWithEntries(IEnumerable<UnitPoint> ienumerable0)
         {
-            return ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShapeTool_0 => ienumerable0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0)));
+            return ShapesMatrixEntries.Select(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, bool0: false, 0.1) && closeShape.IsPointInside(unitPoint)));
         }
 
     }

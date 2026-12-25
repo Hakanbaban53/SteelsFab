@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending(camshapeTool_2 => camshapeTool_2.CAMShapeParam.CommonCutObjects.Sum(idrawObject_0 => PolylineHelper.GetLength(((PolyLineTool)idrawObject_0).PolyLineParam.Points))).First();
+            CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending(camShape => camShape.CAMShapeParam.CommonCutObjects.Sum(drawObject => PolylineHelper.GetLength(((PolyLineTool)drawObject).PolyLineParam.Points))).First();
             Tuple<CAMShapeTool, List<CommonCutType>> tuple = Method_1(cAMShapeTool, autoCommonCutShapes[cAMShapeTool]);
             CAMShapeTool item = tuple.Item1;
             item.UniqueID = IDrawObject.GenerateNewID("UID");
@@ -54,16 +54,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             CommonCutTypes = tuple.Item2;
         }
 
-        private static Tuple<CAMShapeTool, List<CommonCutType>> Method_1(CAMShapeTool camshapeTool_2, List<CommonCutType> list_1)
+        private static Tuple<CAMShapeTool, List<CommonCutType>> Method_1(CAMShapeTool camShape, List<CommonCutType> commonCutTypes)
         {
-            UnitPoint unitPoint_0 = camshapeTool_2.BoundingBoxCenter;
-            CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_2.Clone();
+            UnitPoint unitPoint = camShape.BoundingBoxCenter;
+            CAMShapeTool cAMShapeTool = (CAMShapeTool)camShape.Clone();
             int int_0 = 0;
             int num = 0;
             int num2 = 5;
             while (num2 < 360)
             {
-                CAMShapeTool cAMShapeTool2 = CAMShapeTool.NewRotation(camshapeTool_2, num2, unitPoint_0, num);
+                CAMShapeTool cAMShapeTool2 = CAMShapeTool.NewRotation(camShape, num2, unitPoint, num);
                 if (cAMShapeTool.CurrentLocation.Width.Round(3) > cAMShapeTool2.CurrentLocation.Width.Round(3))
                 {
                     int_0 = num2;
@@ -75,11 +75,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 num2 += 5;
                 num++;
             }
-            list_1.ForEach(commonCutType_0 =>
+            commonCutTypes.ForEach(commonCutType =>
             {
-                commonCutType_0.Rotate(unitPoint_0, int_0);
+                commonCutType.Rotate(unitPoint, int_0);
             });
-            return new Tuple<CAMShapeTool, List<CommonCutType>>(cAMShapeTool, list_1);
+            return new Tuple<CAMShapeTool, List<CommonCutType>>(cAMShapeTool, commonCutTypes);
         }
 
     }

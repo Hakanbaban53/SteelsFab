@@ -94,44 +94,44 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method0(ICanvasLayer icanvasLayer_0, IModel imodel_0)
+        private bool Method0(ICanvasLayer canvasLayer, IModel model)
         {
             if (_drawObjects.IsNullOrEmpty())
             {
                 return false;
             }
-            imodel_0.DeleteObjects(icanvasLayer_0, _drawObjects);
+            model.DeleteObjects(canvasLayer, _drawObjects);
             return true;
         }
 
-        private bool Method_1(ICanvasLayer icanvasLayer_0, IModel imodel_0)
+        private bool Method_1(ICanvasLayer canvasLayer, IModel model)
         {
             if (_drawObjects.IsNullOrEmpty())
             {
                 return false;
             }
-            imodel_0.AddObjects(icanvasLayer_0, _drawObjects);
+            model.AddObjects(canvasLayer, _drawObjects);
             return true;
         }
 
-        private void Method2(CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
+        private void Method2(CamCanvas camCanvas, IEnumerable<CAMShapeTool> camShapes)
         {
-            _leadObjs = [.. from camshapeTool_0 in ienumerable_0
-                         select wpfcamCanvas_0.ToolPath.FindAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_0.UniqueID) into list_0
+            _leadObjs = [.. from camshapeTool_0 in camShapes
+                         select camCanvas.ToolPath.FindAll(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == camshapeTool_0.UniqueID) into list_0
                          where list_0.Count > 0
                          from leadPoint_0 in list_0
                          select new UndoRedoLeadPoint
                          {
                              LeadPoint = leadPoint_0,
-                             LeadPointIndex = wpfcamCanvas_0.ToolPath.IndexOf(leadPoint_0)
+                             LeadPointIndex = camCanvas.ToolPath.IndexOf(leadPoint_0)
                          }];
-            _leadObjs.ForEach(undoRedoLeadPoint_0 =>
+            _leadObjs.ForEach(undoRedoLeadPoint =>
             {
-                _ = wpfcamCanvas_0.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
+                _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
             });
         }
 
-        private void Method3(CamCanvas wpfcamCanvas_0)
+        private void Method3(CamCanvas camCanvas)
         {
             if (_leadObjs.IsNullOrEmpty())
             {
@@ -139,17 +139,17 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             foreach (UndoRedoLeadPoint leadObj in _leadObjs)
             {
-                if (leadObj.LeadPointIndex >= 0 && leadObj.LeadPointIndex <= wpfcamCanvas_0.ToolPath.Count)
+                if (leadObj.LeadPointIndex >= 0 && leadObj.LeadPointIndex <= camCanvas.ToolPath.Count)
                 {
-                    wpfcamCanvas_0.ToolPath.Insert(leadObj.LeadPointIndex, leadObj.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
+                    camCanvas.ToolPath.Insert(leadObj.LeadPointIndex, leadObj.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
                 }
             }
             _leadObjs.Clear();
         }
 
-        private static void Method4(bool bool_0, CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static void Method4(bool bool_0, CamCanvas camCanvas, IEnumerable<CAMShapeTool> camShapes)
         {
-            wpfcamCanvas_0.RaiseUndoRedoPartsQuantityChanged(ienumerable_0, !bool_0);
+            camCanvas.RaiseUndoRedoPartsQuantityChanged(camShapes, !bool_0);
         }
 
     }

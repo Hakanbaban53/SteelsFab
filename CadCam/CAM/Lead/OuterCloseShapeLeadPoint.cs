@@ -169,10 +169,10 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
-        public static LeadPoint? CreateTransformedOuterLead(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, Configuration configuration0, List<CAMShapeTool> list0)
+        public static LeadPoint? CreateTransformedOuterLead(CAMShapeTool camshapeTool0, CloseShapeTool closeShape, Configuration configuration0, List<CAMShapeTool> camShapes)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(closeShapeTool0, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
+            NewLeadPointInput newLeadPointInput = new(closeShape, camshapeTool0, camShapes, leadPointValidityInput_, null, configuration0)
             {
                 IsAllowedToValidate = true
             };

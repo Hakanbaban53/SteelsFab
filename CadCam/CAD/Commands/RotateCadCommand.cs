@@ -165,12 +165,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 IDrawObject drawObject = list[i];
                 IDrawObject item = drawObject.Clone();
-                List<CompositeDimensionTool> list2 = DimensionHelper.FindAssociatedDimensions(drawObject, allDimensionShapes);
-                if (!list2.IsNullOrEmpty())
+                List<CompositeDimensionTool> associatedDimensions = DimensionHelper.FindAssociatedDimensions(drawObject, allDimensionShapes);
+                if (!associatedDimensions.IsNullOrEmpty())
                 {
-                    foreach (CompositeDimensionTool item2 in list2)
+                    foreach (CompositeDimensionTool compositeDimension in associatedDimensions)
                     {
-                        _ = dictionary.Add(item2);
+                        _ = dictionary.Add(compositeDimension);
                     }
                 }
                 list_0.Add(drawObject);
@@ -290,9 +290,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        private void Method10(Key key_0)
+        private void Method10(Key key)
         {
-            if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
+            if (key == Key.Enter && ucDrawingInputControlBase_0 != null)
             {
                 ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
                 if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
@@ -321,10 +321,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 item.RotateShape(RotationAngle, ReferencePoint);
                 item.UpdateInRTree();
             }
-            foreach (CompositeDimensionTool item2 in list_1)
+            foreach (CompositeDimensionTool compositeDimension in list_1)
             {
-                item2.RotateDimension(RotationAngle, ReferencePoint);
-                item2.UpdateInRTree();
+                compositeDimension.RotateDimension(RotationAngle, ReferencePoint);
+                compositeDimension.UpdateInRTree();
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateCAD(RotationAngle, ReferencePoint, list_0));
@@ -343,9 +343,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             DeleteGuideLine();
             ucDrawingInputControlBase_0 = null;
             CurrentCanvas.DataModel.ClearTemporaryLayer();
-            CurrentCanvas.DataModel.DrawingObjects.ForEach(idrawObject_0 =>
+            CurrentCanvas.DataModel.DrawingObjects.ForEach(drawObject =>
             {
-                idrawObject_0.IsRotateObject = false;
+                drawObject.IsRotateObject = false;
             });
             list_0 = [];
             list_1 = [];

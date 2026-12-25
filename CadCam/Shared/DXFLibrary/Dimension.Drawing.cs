@@ -14,18 +14,18 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             {
                 case CommonEnums.DimensionType.Angular:
                     {
-                        if (Object1 is not LineTool lineTool || Object2 is not LineTool lineTool2)
+                        if (Object1 is not LineTool lineTool || Object2 is not LineTool line)
                         {
                             throw new System.InvalidOperationException();
                         }
-                        AddReplace(10, lineTool2.LineParam.EndPoint.XWhole);
-                        AddReplace(20, lineTool2.LineParam.EndPoint.YWhole);
+                        AddReplace(10, line.LineParam.EndPoint.XWhole);
+                        AddReplace(20, line.LineParam.EndPoint.YWhole);
                         AddReplace(13, lineTool.LineParam.StartPoint.XWhole);
                         AddReplace(23, lineTool.LineParam.StartPoint.YWhole);
                         AddReplace(14, lineTool.LineParam.EndPoint.XWhole);
                         AddReplace(24, lineTool.LineParam.EndPoint.YWhole);
-                        AddReplace(15, lineTool2.LineParam.StartPoint.XWhole);
-                        AddReplace(25, lineTool2.LineParam.StartPoint.YWhole);
+                        AddReplace(15, line.LineParam.StartPoint.XWhole);
+                        AddReplace(25, line.LineParam.StartPoint.YWhole);
                         AddReplace(16, ArcDefinitionPoint.X);
                         AddReplace(26, ArcDefinitionPoint.Y);
                         break;

@@ -62,14 +62,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             return empty;
         }
 
-        private string? Method0(PdfExportSettings pdfExportSettings_0, string? string_3, int int_1, bool bool_4)
+        private string? Method0(PdfExportSettings pdfExportSettings, string? string_3, int int_1, bool bool_4)
         {
             int existingCounter = ExistingCounter;
             if (existingCounter > 0)
             {
                 ExistingCounter++;
             }
-            return FormatExportStem(pdfExportSettings_0, string_3, int_1, bool_4, existingCounter);
+            return FormatExportStem(pdfExportSettings, string_3, int_1, bool_4, existingCounter);
         }
 
         internal static string? FormatExportStem(PdfExportSettings settings, string? stem, int sheetIndex, bool multipleSheets, int existingCounter = 0)

@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             List<IDrawObject> list = [];
             List<List<IDrawObject>> list2 = [];
             List<StartPointEndPointPair?> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(list0);
-            List<UnitPoint> list3 = [];
+            List<UnitPoint> unitPoints = [];
             while (list0.Count > 0)
             {
                 if (drawObject == null)
@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                     startPointEdnPointPairCollection.RemoveAt(0);
                     list.Add(drawObject);
                 }
-                ConnectionCandidate? @class = Smethod0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, list3);
+                ConnectionCandidate? @class = Smethod0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, unitPoints);
                 if (@class == null || startPointEdnPointPairCollection[@class.Index] is not { } connectedEndpoints)
                 {
                     drawObject = null;
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                     default:
                         break;
                 }
-                list3.Add(@class.UnitPoint_0);
+                unitPoints.Add(@class.UnitPoint_0);
             }
             if (!list.IsNullOrEmpty())
             {
@@ -95,27 +95,27 @@ namespace SteelsFab.CadCam.CAM.Connections
             return list2;
         }
 
-        private static ConnectionCandidate? Smethod0(double double_0, StartPointEndPointPair? startPointEndPointPair_0, List<StartPointEndPointPair?> list_0, List<IDrawObject> list_1, List<UnitPoint> list_2)
+        private static ConnectionCandidate? Smethod0(double double_0, StartPointEndPointPair? startPointEndPointPair, List<StartPointEndPointPair?> startPointEndPointPairs, List<IDrawObject> drawObjects, List<UnitPoint> unitPoints)
         {
-            if (startPointEndPointPair_0 == null || list_1.Count == 0)
+            if (startPointEndPointPair == null || drawObjects.Count == 0)
             {
                 return null;
             }
-            int count = list_1.Count;
+            int count = drawObjects.Count;
             ConnectionCandidate?[] class1249_0 = new ConnectionCandidate?[count];
             _ = Parallel.For(0, count, int_0 =>
             {
-                if (list_0[int_0] is { } candidateEndpoints)
+                if (startPointEndPointPairs[int_0] is { } candidateEndpoints)
                 {
-                    class1249_0[int_0] = Smethod3(int_0, double_0, startPointEndPointPair_0, candidateEndpoints, list_1[int_0]);
+                    class1249_0[int_0] = Smethod3(int_0, double_0, startPointEndPointPair, candidateEndpoints, drawObjects[int_0]);
                 }
             });
-            return !Smethod2(class1249_0, list_2) ? null : Smethod4(class1249_0);
+            return !Smethod2(class1249_0, unitPoints) ? null : Smethod4(class1249_0);
         }
 
-        private static bool Smethod2(ConnectionCandidate?[] class1249_0, List<UnitPoint> list_0)
+        private static bool Smethod2(ConnectionCandidate?[] class1249_0, List<UnitPoint> unitPoints)
         {
-            if (list_0.IsNullOrEmpty())
+            if (unitPoints.IsNullOrEmpty())
             {
                 return true;
             }
@@ -125,7 +125,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                 if (num < class1249_0.Length)
                 {
                     ConnectionCandidate? class1249_1 = class1249_0[num];
-                    if (class1249_1 != null && list_0.Any(unitPoint_0 => unitPoint_0.EqualsInPrecision4(class1249_1.UnitPoint_0)))
+                    if (class1249_1 != null && unitPoints.Any(unitPoint => unitPoint.EqualsInPrecision4(class1249_1.UnitPoint_0)))
                     {
                         break;
                     }
@@ -137,12 +137,12 @@ namespace SteelsFab.CadCam.CAM.Connections
             return false;
         }
 
-        private static ConnectionCandidate? Smethod3(int int_0, double double_0, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1, IDrawObject idrawObject_0)
+        private static ConnectionCandidate? Smethod3(int index, double double_0, StartPointEndPointPair firstStartPointEndPointPair, StartPointEndPointPair secondStartPointEndPointPair, IDrawObject drawObject)
         {
-            UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
-            UnitPoint endPoint = startPointEndPointPair_0.EndPoint;
-            UnitPoint startPoint2 = startPointEndPointPair_1.StartPoint;
-            UnitPoint endPoint2 = startPointEndPointPair_1.EndPoint;
+            UnitPoint startPoint = firstStartPointEndPointPair.StartPoint;
+            UnitPoint endPoint = firstStartPointEndPointPair.EndPoint;
+            UnitPoint startPoint2 = secondStartPointEndPointPair.StartPoint;
+            UnitPoint endPoint2 = secondStartPointEndPointPair.EndPoint;
             double double_1 = double.NaN;
             bool flag = endPoint.IsConnected(startPoint2, double_0, ref double_1);
             double double_2 = double.NaN;
@@ -192,10 +192,10 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
             ConnectionCandidate @class = new()
             {
-                Index = int_0,
+                Index = index,
                 Double_0 = num,
                 Enum13_0 = enum13_,
-                IDrawObject_0 = idrawObject_0,
+                IDrawObject_0 = drawObject,
                 UnitPoint_0 = unitPoint_
             };
             return @class;

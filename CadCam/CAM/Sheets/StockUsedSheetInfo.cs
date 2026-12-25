@@ -87,8 +87,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
             MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
             double num = (MeasurementUnit != CommonEnums.EMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId);
-            List<IDrawObject> list = [.. (IEnumerable<IDrawObject>)UsedPortionInfo.UsedSheetPoints.Select(list_1 => PolyLineTool.GetPolyLine(new PolyLineParameter([.. list_1])))];
-            List<IDrawObject> list2 = [];
+            List<IDrawObject> list = [.. (IEnumerable<IDrawObject>)UsedPortionInfo.UsedSheetPoints.Select(unitPoints => PolyLineTool.GetPolyLine(new PolyLineParameter([.. unitPoints])))];
+            List<IDrawObject> drawObjects = [];
             foreach (IDrawObject item in list)
             {
                 RectangleF boundingRect = item.GetBoundingRect();
@@ -100,12 +100,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         RectangleF boundingRect2 = item2.GetBoundingRect();
                         if (boundingRect.ContainsIn4Precision(boundingRect2))
                         {
-                            list2.Add(item2);
+                            drawObjects.Add(item2);
                         }
                     }
                 }
             }
-            list = [.. list.Except(list2)];
+            list = [.. list.Except(drawObjects)];
             double num2 = list.Sum(idrawObject_0 => idrawObject_0.Area());
             double num3 = Math.Round(SheetHelper.CalculateWeight(num2, MaterialThickness, num, MeasurementUnit), 2);
             return weight - num3;

@@ -150,21 +150,21 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static VectorTextParam? Method0(TextToolInputDataParameter? textToolInputDataParameter_0)
+        private static VectorTextParam? Method0(TextToolInputDataParameter? textToolInputDataParameter)
         {
-            if (textToolInputDataParameter_0 == null)
+            if (textToolInputDataParameter == null)
             {
                 return null;
             }
             VectorTextParam vectorTextParam = new()
             {
-                FontAngle = textToolInputDataParameter_0.FontAngle,
-                FontHeight = textToolInputDataParameter_0.FontSize,
-                SkewAngle = textToolInputDataParameter_0.SkewAngle,
-                Text = textToolInputDataParameter_0.Text,
-                TextWidth = textToolInputDataParameter_0.TextWidth,
-                Units = textToolInputDataParameter_0.Units,
-                VectorTextType = textToolInputDataParameter_0.VectorTextType
+                FontAngle = textToolInputDataParameter.FontAngle,
+                FontHeight = textToolInputDataParameter.FontSize,
+                SkewAngle = textToolInputDataParameter.SkewAngle,
+                Text = textToolInputDataParameter.Text,
+                TextWidth = textToolInputDataParameter.TextWidth,
+                Units = textToolInputDataParameter.Units,
+                VectorTextType = textToolInputDataParameter.VectorTextType
             };
             return vectorTextParam;
         }

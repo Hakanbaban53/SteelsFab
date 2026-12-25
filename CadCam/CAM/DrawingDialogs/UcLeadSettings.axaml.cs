@@ -109,28 +109,28 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        public void Load(LeadSettings leadSettings2, LeadSettings leadSettings3, int int4)
+        public void Load(LeadSettings leadSettings2, LeadSettings leadSettings3, int materialThicknessId)
         {
             DefaultLeadSettings = leadSettings2;
             AlternativeLeadSettings = leadSettings3;
-            MaterialThicknessId = int4;
+            MaterialThicknessId = materialThicknessId;
             standardRow = null;
             alternativeRow = null;
             UseManualLeadSetting();
         }
 
-        public void Load(int int4)
+        public void Load(int materialThicknessId)
         {
-            MaterialThicknessId = int4;
+            MaterialThicknessId = materialThicknessId;
             UseLeadSettingFromDatabase();
         }
 
-        public void Load(int int4, int int5, int int6, int int7)
+        public void Load(int selectedMachineId, int selectedMaterialId, int selectedMaterialTypeId, int materialThicknessId)
         {
-            MaterialThicknessId = int7;
-            SelectedMachineId = int4;
-            SelectedMaterialId = int5;
-            SelectedMaterialTypeId = int6;
+            MaterialThicknessId = materialThicknessId;
+            SelectedMachineId = selectedMachineId;
+            SelectedMaterialId = selectedMaterialId;
+            SelectedMaterialTypeId = selectedMaterialTypeId;
             UseLeadSettingFromDatabase();
         }
 
@@ -420,15 +420,15 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private static bool Method7(LeadSettings leadSettings_2, LeadSettings leadSettings_3)
+        private static bool Method7(LeadSettings firstLeadSettings, LeadSettings secondLeadSettings)
         {
-            return leadSettings_2 != null && leadSettings_3 != null && (leadSettings_2.InnerLeadInAngle != leadSettings_3.InnerLeadInAngle || leadSettings_2.InnerLeadInArcLength != leadSettings_3.InnerLeadInArcLength || leadSettings_2.InnerLeadInArcRadius != leadSettings_3.InnerLeadInArcRadius || leadSettings_2.InnerLeadInLength != leadSettings_3.InnerLeadInLength || leadSettings_2.InnerLeadOutAngle != leadSettings_3.InnerLeadOutAngle || leadSettings_2.InnerLeadOutArcLength != leadSettings_3.InnerLeadOutArcLength || leadSettings_2.InnerLeadOutArcRadius != leadSettings_3.InnerLeadOutArcRadius || leadSettings_2.InnerLeadOutLength != leadSettings_3.InnerLeadOutLength || leadSettings_2.IsInnerLeadInAsArcSelected != leadSettings_3.IsInnerLeadInAsArcSelected || leadSettings_2.IsInnerLeadOutAsArcSelected != leadSettings_3.IsInnerLeadOutAsArcSelected || leadSettings_2.IsOuterLeadInAsArcSelected != leadSettings_3.IsOuterLeadInAsArcSelected || leadSettings_2.IsOuterLeadOutAsArcSelected != leadSettings_3.IsOuterLeadOutAsArcSelected || leadSettings_2.OuterLeadInAngle != leadSettings_3.OuterLeadInAngle || leadSettings_2.OuterLeadInArcLength != leadSettings_3.OuterLeadInArcLength
-                    || leadSettings_2.OuterLeadInArcRadius != leadSettings_3.OuterLeadInArcRadius
-                    || leadSettings_2.OuterLeadInLength != leadSettings_3.OuterLeadInLength
-                    || leadSettings_2.OuterLeadOutAngle != leadSettings_3.OuterLeadOutAngle
-                    || leadSettings_2.OuterLeadOutArcLength != leadSettings_3.OuterLeadOutArcLength
-                    || leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius
-                    || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength);
+            return firstLeadSettings != null && secondLeadSettings != null && (firstLeadSettings.InnerLeadInAngle != secondLeadSettings.InnerLeadInAngle || firstLeadSettings.InnerLeadInArcLength != secondLeadSettings.InnerLeadInArcLength || firstLeadSettings.InnerLeadInArcRadius != secondLeadSettings.InnerLeadInArcRadius || firstLeadSettings.InnerLeadInLength != secondLeadSettings.InnerLeadInLength || firstLeadSettings.InnerLeadOutAngle != secondLeadSettings.InnerLeadOutAngle || firstLeadSettings.InnerLeadOutArcLength != secondLeadSettings.InnerLeadOutArcLength || firstLeadSettings.InnerLeadOutArcRadius != secondLeadSettings.InnerLeadOutArcRadius || firstLeadSettings.InnerLeadOutLength != secondLeadSettings.InnerLeadOutLength || firstLeadSettings.IsInnerLeadInAsArcSelected != secondLeadSettings.IsInnerLeadInAsArcSelected || firstLeadSettings.IsInnerLeadOutAsArcSelected != secondLeadSettings.IsInnerLeadOutAsArcSelected || firstLeadSettings.IsOuterLeadInAsArcSelected != secondLeadSettings.IsOuterLeadInAsArcSelected || firstLeadSettings.IsOuterLeadOutAsArcSelected != secondLeadSettings.IsOuterLeadOutAsArcSelected || firstLeadSettings.OuterLeadInAngle != secondLeadSettings.OuterLeadInAngle || firstLeadSettings.OuterLeadInArcLength != secondLeadSettings.OuterLeadInArcLength
+                    || firstLeadSettings.OuterLeadInArcRadius != secondLeadSettings.OuterLeadInArcRadius
+                    || firstLeadSettings.OuterLeadInLength != secondLeadSettings.OuterLeadInLength
+                    || firstLeadSettings.OuterLeadOutAngle != secondLeadSettings.OuterLeadOutAngle
+                    || firstLeadSettings.OuterLeadOutArcLength != secondLeadSettings.OuterLeadOutArcLength
+                    || firstLeadSettings.OuterLeadOutArcRadius != secondLeadSettings.OuterLeadOutArcRadius
+                    || firstLeadSettings.OuterLeadOutLength != secondLeadSettings.OuterLeadOutLength);
         }
 
     }

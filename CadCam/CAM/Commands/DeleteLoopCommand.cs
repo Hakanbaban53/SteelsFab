@@ -290,66 +290,66 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private bool Method2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_1)
+        private bool Method2(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint, UnitPoint unitPoint)
         {
-            return Method3(wpfcamCanvas_0, selectedLeadPoint_0, unitPoint_1, out _);
+            return Method3(camCanvas, selectedLeadPoint, unitPoint, out _);
         }
 
-        private bool Method3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint? selectedLeadPoint_0, UnitPoint unitPoint_1, out List<IDrawObject>? list_1)
+        private bool Method3(CamCanvas camCanvas, SelectedLeadPoint? selectedLeadPoint, UnitPoint unitPoint, out List<IDrawObject>? drawObjects)
         {
-            list_1 = null;
-            if (selectedLeadPoint_0 == null)
+            drawObjects = null;
+            if (selectedLeadPoint == null)
             {
                 return false;
             }
-            CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool);
+            CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(selectedLeadPoint.LeadPoint.OriginalDrawObject as CloseShapeTool);
             if (closeShapeTool == null)
             {
                 return false;
             }
             BevelCuttingType bevelCuttingType = BevelCuttingType.Side;
-            if (selectedLeadPoint_0.LeadPoint is not BevelCloseShapeLeadPoint and not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)
+            if (selectedLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint and not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)
             {
-                bevelCuttingType = selectedLeadPoint_0.LeadPoint.Type;
+                bevelCuttingType = selectedLeadPoint.LeadPoint.Type;
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint_0.LeadPoint.DrawObjects);
+                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint.LeadPoint.DrawObjects);
             }
             else
             {
-                bevelCuttingType = (selectedLeadPoint_0.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).Type;
+                bevelCuttingType = (selectedLeadPoint.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).Type;
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint_0.ChildLeadPoint.DrawObjects);
+                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint.ChildLeadPoint.DrawObjects);
             }
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
             if (loops != null && loops.Count != 0)
             {
-                List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, unitPoint_1);
+                List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(camCanvas, loops, unitPoint);
                 if (clickedLoop != null && clickedLoop.Count >= 3)
                 {
                     CurrentLoop = clickedLoop;
-                    if (selectedLeadPoint_0.IsOuterCloseShapeLead && LeadPoint.HasSideAndBevelTransition(closeShapeTool))
+                    if (selectedLeadPoint.IsOuterCloseShapeLead && LeadPoint.HasSideAndBevelTransition(closeShapeTool))
                     {
-                        IDrawObject? idrawObject_0 = ShapeHelper.GetPreviousNonLoopShape(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
+                        IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
                         IDrawObject? idrawObject_1 = ShapeHelper.GetNextNonLoopShape(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: false);
-                        bool flag = (idrawObject_0 ?? throw new UnreachableException("idrawObject_0 has no value.")).ShapeParam.HasBevel() || (idrawObject_0.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
+                        bool flag = (previousNonLoopShape ?? throw new UnreachableException("idrawObject_0 has no value.")).ShapeParam.HasBevel() || (previousNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
                         bool flag2 = (idrawObject_1 ?? throw new UnreachableException("idrawObject_1 has no value.")).ShapeParam.HasBevel() || (idrawObject_1.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
                         if (flag || flag2)
                         {
-                            CloseShapeTool closedShapeOuterLayer = selectedLeadPoint_0.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();
-                            _ = selectedLeadPoint_0.LeadPoint.RequireCamShape().UniqueID;
+                            CloseShapeTool closedShapeOuterLayer = selectedLeadPoint.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();
+                            _ = selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID;
                             _ = closedShapeOuterLayer.Id;
-                            CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
-                            _ = closeShapeTool2.CloseShapeParam.DrawingObjects;
+                            CloseShapeTool closeShape = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
+                            _ = closeShape.CloseShapeParam.DrawingObjects;
                             List<IDrawObject> list = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
-                            IDrawObject? idrawObject_2 = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == idrawObject_0.FamilyId);
+                            IDrawObject? idrawObject_2 = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == previousNonLoopShape.FamilyId);
                             IDrawObject? drawObject = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == idrawObject_1.FamilyId);
-                            list_1 = [];
+                            drawObjects = [];
                             if (idrawObject_2 != null)
                             {
                                 IDrawObject? drawObject2 = ShapeHelper.GetNextNonLoopShape(idrawObject_2, list, bool_0: false);
                                 while (drawObject != drawObject2 && drawObject2 != null)
                                 {
-                                    list_1.Add(drawObject2);
+                                    drawObjects.Add(drawObject2);
                                     _ = list.Remove(drawObject2);
                                     drawObject2 = ShapeHelper.GetNextNonLoopShape(idrawObject_2, list, bool_0: false);
                                 }
@@ -357,14 +357,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                     }
                     bool result;
-                    if (result = (bevelCuttingType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop, ((BevelCloseShapeLeadPoint)selectedLeadPoint_0.OriginalLeadPoint).OriginalSideCloseShape) : LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop))
+                    if (result = (bevelCuttingType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop, ((BevelCloseShapeLeadPoint)selectedLeadPoint.OriginalLeadPoint).OriginalSideCloseShape) : LoopHelper.DeleteLoopsManually(bevelCuttingType, closeShapeTool, clickedLoop))
                     {
                         if (BevelShapeHelper.HasBevelParameters(closeShapeTool))
                         {
                             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
                             BevelShapeHelper.Smethod20(closeShapeTool);
                         }
-                        LoopHelper.UpdateSelectedLeadDrawing(selectedLeadPoint_0, closeShapeTool);
+                        LoopHelper.UpdateSelectedLeadDrawing(selectedLeadPoint, closeShapeTool);
                     }
                     return result;
                 }
@@ -373,16 +373,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private bool Method4(LeadPoint leadPoint_0)
+        private bool Method4(LeadPoint leadPoint)
         {
-            return leadPoint_0 == null || leadPoint_0 is not OuterCloseShapeLeadPoint || (CurrentLoop != null && !CurrentLoop.Any(idrawObject_0 => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel));
+            return leadPoint == null || leadPoint is not OuterCloseShapeLeadPoint || (CurrentLoop != null && !CurrentLoop.Any(drawObject => drawObject.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel));
         }
 
-        private static void Method5(CloseShapeTool closeShapeTool_0)
+        private static void Method5(CloseShapeTool closeShape)
         {
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
-            closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
+            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+            closeShape.CloseShapeParam.DrawingObjects.Clear();
+            closeShape.CloseShapeParam.DrawingObjects.AddRange(collection);
         }
     }
 }

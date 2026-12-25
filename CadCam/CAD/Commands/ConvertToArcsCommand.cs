@@ -99,15 +99,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             Method20(CommonFunction.GetUIMessage("OperationCancelled"));
         }
 
-        private void Method_1(Exception? exception_0)
+        private void Method_1(Exception? exception)
         {
             Method17();
             Method18();
             CurrentCanvas.EnableMouseMove();
             Method20(CommonFunction.GetUIMessage("OperationCancelled"));
-            if (exception_0 != null)
+            if (exception != null)
             {
-                ExceptionHelper.LogError(exception_0);
+                ExceptionHelper.LogError(exception);
             }
         }
 
@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method3(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument_0)
+        private void Method3(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument)
         {
             switch (CurrentCommandStatusExtended)
             {
@@ -178,15 +178,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method6(List<IDrawObject> list_1)
+        private void Method6(List<IDrawObject> drawObjects)
         {
             ibusyIndicator_0.IsBusy = true;
             nestingTaskContext_0.ReportProgress(0.0, string_1, string_0);
             nestingTaskContext_0.StartNestingTaskAsync(async () =>
             {
-                Method22(list_1);
-                int_1 = Method8(list_1);
-                int_0 = Method9(list_1);
+                Method22(drawObjects);
+                int_1 = Method8(drawObjects);
+                int_0 = Method9(drawObjects);
                 await ConfirmConversion().ConfigureAwait(true);
             });
         }
@@ -224,10 +224,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private int Method8(List<IDrawObject> list_1)
+        private int Method8(List<IDrawObject> drawObjects)
         {
             int num = 0;
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in drawObjects)
             {
                 IsCancellationRequested(nestingTaskContext_0);
                 switch (item.ObjectType)
@@ -287,8 +287,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 IsCancellationRequested(nestingTaskContext_0);
                 if (!keyValuePair_0.Value.IsNullOrEmpty())
                 {
-                    List<QuadrantDrawingObject>? list2 = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.GetContour, keyValuePair_0.Value);
-                    QuadrantMatrix? quadrantMatrix_ = QuadrantMatrixHelper.DistributeDrawingObjects(list2);
+                    List<QuadrantDrawingObject>? quadrantDrawingObjects = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.GetContour, keyValuePair_0.Value);
+                    QuadrantMatrix? quadrantMatrix_ = QuadrantMatrixHelper.DistributeDrawingObjects(quadrantDrawingObjects);
                     if (quadrantMatrix_ is null)
                     {
                         return;
@@ -344,16 +344,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             list_0 = [];
             int_7 = Method11();
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            DateTime dateTime_0 = DateTime.Now;
+            DateTime now = DateTime.Now;
             _ = Task.Factory.StartNew(() =>
             {
                 bool_3 = true;
                 while (bool_3)
                 {
-                    if (Method21(dateTime_0, int_5))
+                    if (Method21(now, int_5))
                     {
                         nestingTaskContext_0.ReportProgressUsingDispatcher(int_6 * 100 / int_7, string_2, string_0);
-                        dateTime_0 = DateTime.Now;
+                        now = DateTime.Now;
                     }
                     Thread.Sleep(100);
                 }
@@ -408,12 +408,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void ConvertToArcs(CommonEnums.EOperationMode eOperationMode_0, List<List<IDrawObject>> list_1)
+        private void ConvertToArcs(CommonEnums.EOperationMode eOperationMode, List<List<IDrawObject>> list_1)
         {
             _ = Parallel.ForEach(list_1, list_2 =>
             {
                 IsCancellationRequested(nestingTaskContext_0);
-                ConvertToArcs(eOperationMode_0, list_2);
+                ConvertToArcs(eOperationMode, list_2);
                 lock (object_1)
                 {
                     int_6++;
@@ -421,7 +421,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private void ConvertToArcs(CommonEnums.EOperationMode eOperationMode_0, List<IDrawObject> list_1)
+        private void ConvertToArcs(CommonEnums.EOperationMode mode, List<IDrawObject> list_1)
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -455,16 +455,16 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else
                 {
-                    List<UnitPoint> list4 = [.. drawObject.GetPolylinePoints(isAllPoints: true)];
+                    List<UnitPoint> unitPoints = [.. drawObject.GetPolylinePoints(isAllPoints: true)];
                     if (list.IsNullOrEmpty())
                     {
-                        list.AddRange(list4);
+                        list.AddRange(unitPoints);
                     }
                     else
                     {
-                        item = list4[^1];
-                        list4.RemoveAt(list4.Count - 1);
-                        list.AddRange(list4);
+                        item = unitPoints[^1];
+                        unitPoints.RemoveAt(unitPoints.Count - 1);
+                        list.AddRange(unitPoints);
                     }
                 }
                 list_1.RemoveAt(0);
@@ -492,7 +492,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             foreach (IDrawObject item2 in list2)
             {
                 item2.IsSelected = false;
-                item2.OperationMode.Mode = eOperationMode_0;
+                item2.OperationMode.Mode = mode;
             }
             lock (object_0)
             {
@@ -638,9 +638,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     if (polylinePoints[0] == polylinePoints[^1])
                     {
-                        List<UnitPoint> list3 = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
-                        list3.Add(polylinePoints[0]);
-                        polylinePoints = [.. list3];
+                        List<UnitPoint> unitPoints = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
+                        unitPoints.Add(polylinePoints[0]);
+                        polylinePoints = [.. unitPoints];
                     }
                     else
                     {
@@ -657,20 +657,20 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private List<IDrawObject> Method14(List<IDrawObject> list_1)
+        private List<IDrawObject> Method14(List<IDrawObject> drawObjects)
         {
-            if (list_1.Count <= 1)
+            if (drawObjects.Count <= 1)
             {
-                return list_1;
+                return drawObjects;
             }
-            IDrawObject drawObject = list_1[0];
+            IDrawObject drawObject = drawObjects[0];
             StartPointEndPointPair startPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(drawObject)
                 ?? throw new InvalidOperationException();
             List<IDrawObject> list = [drawObject];
-            list_1.RemoveAt(0);
-            while (list_1.Count > 0)
+            drawObjects.RemoveAt(0);
+            while (drawObjects.Count > 0)
             {
-                IDrawObject drawObject2 = list_1[0];
+                IDrawObject drawObject2 = drawObjects[0];
                 StartPointEndPointPair startPointEndPointPair2 = ShapeHelper.GetStartPointEndPointPair(drawObject2)
                     ?? throw new InvalidOperationException();
                 if (startPointEndPointPair.EndPoint.IsConnected(startPointEndPointPair2.StartPoint, double_1))
@@ -695,7 +695,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     list.Add(drawObject2);
                     startPointEndPointPair.EndPoint = startPointEndPointPair2.StartPoint;
                 }
-                list_1.RemoveAt(0);
+                drawObjects.RemoveAt(0);
             }
             return list;
         }
@@ -715,16 +715,16 @@ namespace SteelsFab.CadCam.CAD.Commands
                     list.Add(item);
                 }
             }
-            foreach (IDrawObject item2 in list2)
+            foreach (IDrawObject drawObject in list2)
             {
-                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(item2);
+                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(drawObject);
             }
             return list;
         }
 
-        private static bool Method16(IDrawObject idrawObject_0)
+        private static bool Method16(IDrawObject drawObject)
         {
-            return idrawObject_0.ObjectType switch
+            return drawObject.ObjectType switch
             {
                 CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or CommonEnums.EShape.Remnant or CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or CommonEnums.EShape.MText or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.Image => false,
                 CommonEnums.EShape.Line
@@ -797,10 +797,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             return (DateTime.Now - dateTime_0).TotalMilliseconds > int_8;
         }
 
-        private void Method22(List<IDrawObject> list_1)
+        private void Method22(List<IDrawObject> drawObjects)
         {
             dictionary_1 = [];
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in drawObjects)
             {
                 try
                 {
@@ -820,14 +820,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method23(ConvertToArcsInputParam convertToArcsInputParam_0)
+        private void Method23(ConvertToArcsInputParam convertToArcsInputParam)
         {
             Dictionary<CommonEnums.EShape, int> shapeCounts = dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.");
-            convertToArcsInputParam_0.LinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.Line, out int value) ? value : 0;
-            convertToArcsInputParam_0.ArcCount = shapeCounts.TryGetValue(CommonEnums.EShape.Arc, out int value1) ? value1 : 0;
-            convertToArcsInputParam_0.PolyLinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.PolyLine, out int value2) ? value2 : 0;
-            convertToArcsInputParam_0.SplineCount = shapeCounts.TryGetValue(CommonEnums.EShape.Spline, out int value3) ? value3 : 0;
-            convertToArcsInputParam_0.TotalVectorNumber = convertToArcsInputParam_0.LinesCount + convertToArcsInputParam_0.ArcCount + convertToArcsInputParam_0.PolyLinesCount + convertToArcsInputParam_0.SplineCount;
+            convertToArcsInputParam.LinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.Line, out int value) ? value : 0;
+            convertToArcsInputParam.ArcCount = shapeCounts.TryGetValue(CommonEnums.EShape.Arc, out int value1) ? value1 : 0;
+            convertToArcsInputParam.PolyLinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.PolyLine, out int value2) ? value2 : 0;
+            convertToArcsInputParam.SplineCount = shapeCounts.TryGetValue(CommonEnums.EShape.Spline, out int value3) ? value3 : 0;
+            convertToArcsInputParam.TotalVectorNumber = convertToArcsInputParam.LinesCount + convertToArcsInputParam.ArcCount + convertToArcsInputParam.PolyLinesCount + convertToArcsInputParam.SplineCount;
         }
 
         public void Dispose()

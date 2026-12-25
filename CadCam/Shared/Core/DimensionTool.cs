@@ -114,13 +114,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
+            return (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(drawObject => drawObject.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             int int_0 = -1;
-            _ = (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
+            _ = (DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value.")).Any(drawObject => (int_0 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
             return int_0;
         }
 
@@ -369,18 +369,18 @@ namespace SteelsFab.CadCam.Shared.Core
             if (DimensionParam != null && DimensionParam.DimensionObjects != null)
             {
                 List<ISnapPoint> list = [];
-                List<UnitPoint> list2 = [];
+                List<UnitPoint> unitPoints = [];
                 foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
                 {
                     if (dimensionObject.ObjectType != CommonEnums.EShape.Text)
                     {
-                        list2.Add(ShapeHelper.GetStartPoint(dimensionObject));
-                        list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
+                        unitPoints.Add(ShapeHelper.GetStartPoint(dimensionObject));
+                        unitPoints.Add(ShapeHelper.GetEndPoint(dimensionObject));
                     }
                 }
-                list2 = [.. list2.Distinct()];
+                unitPoints = [.. unitPoints.Distinct()];
                 {
-                    foreach (UnitPoint item in list2)
+                    foreach (UnitPoint item in unitPoints)
                     {
                         list.Add(new VertexSnapPoint(this, item));
                     }
@@ -397,17 +397,17 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             List<ISnapPoint> list = [];
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
                 if (dimensionObject.ObjectType != CommonEnums.EShape.Text)
                 {
-                    list2.Add(ShapeHelper.GetStartPoint(dimensionObject));
-                    list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
+                    unitPoints.Add(ShapeHelper.GetStartPoint(dimensionObject));
+                    unitPoints.Add(ShapeHelper.GetEndPoint(dimensionObject));
                 }
             }
-            list2 = [.. list2.Distinct()];
-            foreach (UnitPoint item in list2)
+            unitPoints = [.. unitPoints.Distinct()];
+            foreach (UnitPoint item in unitPoints)
             {
                 list.Add(new VertexSnapPoint(this, item));
             }

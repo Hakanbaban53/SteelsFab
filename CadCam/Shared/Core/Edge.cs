@@ -39,10 +39,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public void Add(UnitPoint unitPoint0)
+        public void Add(UnitPoint unitPoint)
         {
-            StartPoint = StartPoint.Add(unitPoint0);
-            EndPoint = EndPoint.Add(unitPoint0);
+            StartPoint = StartPoint.Add(unitPoint);
+            EndPoint = EndPoint.Add(unitPoint);
         }
     }
 }

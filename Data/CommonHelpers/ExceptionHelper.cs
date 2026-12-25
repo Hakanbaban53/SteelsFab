@@ -35,22 +35,22 @@ namespace SteelsFab.Data.CommonHelpers
             }
         }
 
-        private static string FormatException(Exception exception_0)
+        private static string FormatException(Exception exception)
         {
             Assembly assembly = Assembly.GetExecutingAssembly() ?? Assembly.GetEntryAssembly() ?? Assembly.GetCallingAssembly();
             string value = $"Version : {assembly.GetName().Version} {Environment.NewLine}";
             StringBuilder stringBuilder = new(value);
             _ = stringBuilder.AppendLine();
             _ = stringBuilder.AppendLine();
-            _ = stringBuilder.AppendLine(exception_0.ToString());
+            _ = stringBuilder.AppendLine(exception.ToString());
             _ = stringBuilder.AppendLine();
-            _ = stringBuilder.AppendLine(exception_0.StackTrace);
-            while (exception_0.InnerException != null)
+            _ = stringBuilder.AppendLine(exception.StackTrace);
+            while (exception.InnerException != null)
             {
-                exception_0 = exception_0.InnerException;
+                exception = exception.InnerException;
                 _ = stringBuilder.AppendLine();
                 _ = stringBuilder.AppendLine();
-                _ = stringBuilder.AppendLine(exception_0.ToString());
+                _ = stringBuilder.AppendLine(exception.ToString());
             }
             return stringBuilder.ToString();
         }

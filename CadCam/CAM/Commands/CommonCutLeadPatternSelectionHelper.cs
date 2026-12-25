@@ -171,15 +171,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             Reset();
         }
 
-        public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas1, IReadOnlyList<CAMShapeTool> list6)
+        public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas1, IReadOnlyList<CAMShapeTool> camShapes)
         {
             if (CommonCutLeadDetailList.Count == 0)
             {
                 return;
             }
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
-            ArgumentNullException.ThrowIfNull(list6);
-            List<int> list = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CommoncutGroupId).Distinct()];
+            ArgumentNullException.ThrowIfNull(camShapes);
+            List<int> list = [.. camShapes.Select(camShape => camShape.CommoncutGroupId).Distinct()];
             foreach (int int_0 in list)
             {
                 if (int_0 == CommonConstants.DefaultCommonCutGroupId)
@@ -204,11 +204,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        public static bool IsPatternExist(IReadOnlyList<CAMShapeTool> list6)
+        public static bool IsPatternExist(IReadOnlyList<CAMShapeTool> camShapes)
         {
-            ArgumentNullException.ThrowIfNull(list6);
+            ArgumentNullException.ThrowIfNull(camShapes);
             return CommonCutLeadDetailList.Count != 0
-                && list6.Any(part => part.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
+                && camShapes.Any(part => part.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
                     && CommonCutLeadDetailList.Exists(pattern => pattern.CommonCutGroupId == part.CommoncutGroupId));
         }
 
@@ -351,45 +351,45 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static PatternPath? Smethod17(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections_0, List<PatternPath> list_6)
+        private static PatternPath? Smethod17(IDrawObject idrawObject_1, CommonCutLeadGuideArrowDirections commonCutLeadGuideArrowDirections, List<PatternPath> patternPaths)
         {
-            if (list_6.Count < 2)
+            if (patternPaths.Count < 2)
             {
                 return null;
             }
-            if (list_6.Any(class781_0 => class781_0.Edges.Any(class2 => class2.Geometry.OperationMode.Mode == CommonEnums.EOperationMode.Loop)))
+            if (patternPaths.Any(class781_0 => class781_0.Edges.Any(class2 => class2.Geometry.OperationMode.Mode == CommonEnums.EOperationMode.Loop)))
             {
-                foreach (PatternPath item in list_6)
+                foreach (PatternPath item in patternPaths)
                 {
-                    foreach (PatternEdge item2 in item.Edges)
+                    foreach (PatternEdge patternEdge in item.Edges)
                     {
-                        if (item2.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
+                        if (patternEdge.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                         {
                             continue;
                         }
-                        List<IDrawObject>? list = Smethod28(item2.Geometry, item2.Direction);
+                        List<IDrawObject>? list = Smethod28(patternEdge.Geometry, patternEdge.Direction);
                         if (list == null || list.Count == 0)
                         {
                             continue;
                         }
-                        List<PatternEdge> list2 = [];
+                        List<PatternEdge> patternEdges = [];
                         PatternEdge? @class = null;
-                        UnitPoint unitPoint_ = Smethod19(idrawObject_1, commonCutLeadGuideArrowDirections_0);
+                        UnitPoint unitPoint_ = Smethod19(idrawObject_1, commonCutLeadGuideArrowDirections);
                         foreach (IDrawObject item3 in list)
                         {
-                            if (!(item3.Id == item2.Geometry.Id))
+                            if (!(item3.Id == patternEdge.Geometry.Id))
                             {
                                 @class = Smethod22(unitPoint_, item3);
                                 if (@class != null)
                                 {
-                                    list2.Add(@class);
+                                    patternEdges.Add(@class);
                                     unitPoint_ = Smethod19(@class.Geometry, @class.Direction);
                                 }
                             }
                         }
-                        foreach (PatternEdge class780_0 in list2)
+                        foreach (PatternEdge class780_0 in patternEdges)
                         {
-                            if (!Smethod30(class780_0, list_6) && !Smethod13(class780_0.Geometry) && !item.Edges.Any(class2 => class2.Geometry.Id == class780_0.Geometry.Id))
+                            if (!Smethod30(class780_0, patternPaths) && !Smethod13(class780_0.Geometry) && !item.Edges.Any(class2 => class2.Geometry.Id == class780_0.Geometry.Id))
                             {
                                 item.Edges.Add(class780_0);
                             }
@@ -470,10 +470,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return new PatternEdge { Geometry = edge, Direction = direction, IsGenerated = edge.ShapeParam.IsGenerated };
         }
 
-        private static List<PatternPath> Smethod23(List<PatternEdge> list_6)
+        private static List<PatternPath> Smethod23(List<PatternEdge> patternEdges)
         {
             List<PatternPath> list = [];
-            foreach (PatternEdge item in list_6)
+            foreach (PatternEdge item in patternEdges)
             {
                 PatternPath @class = new()
                 {
@@ -484,31 +484,31 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<PatternPath> Smethod24(List<PatternPath> list_6)
+        private static List<PatternPath> Smethod24(List<PatternPath> patternPaths)
         {
             do
             {
-                for (int i = 0; i < list_6.ToList().Count; i++)
+                for (int i = 0; i < patternPaths.ToList().Count; i++)
                 {
-                    if (list_6[i].NeedsContinuation)
+                    if (patternPaths[i].NeedsContinuation)
                     {
-                        PatternPath class781_ = list_6[i];
-                        Smethod25(class781_, list_6);
+                        PatternPath class781_ = patternPaths[i];
+                        Smethod25(class781_, patternPaths);
                     }
                 }
-                foreach (PatternPath item in list_6.ToList())
+                foreach (PatternPath item in patternPaths.ToList())
                 {
                     if (!item.NeedsContinuation && (item.Edges.Count == 0 || !item.Edges.Any(class780_0 => !class780_0.Geometry.ShapeParam.IsGenerated)))
                     {
-                        _ = list_6.Remove(item);
+                        _ = patternPaths.Remove(item);
                     }
                 }
             }
-            while (list_6.Any(@class => @class.NeedsContinuation));
-            return list_6;
+            while (patternPaths.Any(@class => @class.NeedsContinuation));
+            return patternPaths;
         }
 
-        private static void Smethod25(PatternPath class781_0, List<PatternPath> list_6)
+        private static void Smethod25(PatternPath class781_0, List<PatternPath> patternPaths)
         {
             PatternEdge? @class = class781_0.Edges.LastOrDefault();
             if (@class == null)
@@ -530,15 +530,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<PatternEdge> list = Smethod20(unitPoint, @class.Geometry);
             if (list != null && list.Count != 0)
             {
-                if (list.Any(class4 => class4.Geometry.OperationMode.Mode == CommonEnums.EOperationMode.Loop) && Smethod27(class781_0, @class, list, list_6))
+                if (list.Any(class4 => class4.Geometry.OperationMode.Mode == CommonEnums.EOperationMode.Loop) && Smethod27(class781_0, @class, list, patternPaths))
                 {
-                    Smethod25(class781_0, list_6);
+                    Smethod25(class781_0, patternPaths);
                 }
                 bool flag = false;
                 bool flag2 = false;
                 foreach (PatternEdge class780_0 in list.ToList())
                 {
-                    if (!Smethod30(class780_0, list_6) && !Smethod13(class780_0.Geometry) && !class781_0.Edges.Any(class4 => class4.Geometry.Id == class780_0.Geometry.Id))
+                    if (!Smethod30(class780_0, patternPaths) && !Smethod13(class780_0.Geometry) && !class781_0.Edges.Any(class4 => class4.Geometry.Id == class780_0.Geometry.Id))
                     {
                         if (class780_0.Geometry.ShapeParam.IsGenerated)
                         {
@@ -560,7 +560,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     }
                                 }
                                 class2.Edges.Add(class780_0);
-                                list_6.Add(class2);
+                                patternPaths.Add(class2);
                                 continue;
                             }
                             class781_0.Edges.Add(class780_0);
@@ -580,7 +580,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             Edges = [.. class781_0.Edges, class780_0],
                             NeedsContinuation = false
                         };
-                        list_6.Add(class3);
+                        patternPaths.Add(class3);
                     }
                     else
                     {
@@ -598,7 +598,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static bool Smethod27(PatternPath class781_0, PatternEdge class780_0, List<PatternEdge> list_6, List<PatternPath> list_7)
+        private static bool Smethod27(PatternPath class781_0, PatternEdge class780_0, List<PatternEdge> list_6, List<PatternPath> patternPaths)
         {
             UnitPoint unitPoint_ = Smethod19(class780_0.Geometry, class780_0.Direction);
             foreach (PatternEdge item in list_6)
@@ -614,11 +614,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 List<PatternEdge> list2 = [];
                 PatternEdge? @class = null;
-                foreach (IDrawObject item2 in list)
+                foreach (IDrawObject drawObject in list)
                 {
-                    if (!(item2.Id == class780_0.Geometry.Id))
+                    if (!(drawObject.Id == class780_0.Geometry.Id))
                     {
-                        @class = Smethod22(unitPoint_, item2);
+                        @class = Smethod22(unitPoint_, drawObject);
                         if (@class != null)
                         {
                             list2.Add(@class);
@@ -628,7 +628,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 foreach (PatternEdge class780_1 in list2)
                 {
-                    if (!Smethod30(class780_1, list_7) && !Smethod13(class780_1.Geometry) && !class781_0.Edges.Any(class2 => class2.Geometry.Id == class780_1.Geometry.Id))
+                    if (!Smethod30(class780_1, patternPaths) && !Smethod13(class780_1.Geometry) && !class781_0.Edges.Any(class2 => class2.Geometry.Id == class780_1.Geometry.Id))
                     {
                         class781_0.Edges.Add(class780_1);
                     }
@@ -652,17 +652,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                 && (endpoint.IsConnected(endpoints.Start, tolerance) || endpoint.IsConnected(endpoints.End, tolerance))));
         }
 
-        private static bool Smethod30(PatternEdge class780_0, List<PatternPath> list_6)
+        private static bool Smethod30(PatternEdge class780_0, List<PatternPath> patternPaths)
         {
             if (class780_0.Geometry.ShapeParam.IsGenerated)
             {
                 return false;
             }
-            foreach (PatternPath item in list_6)
+            foreach (PatternPath item in patternPaths)
             {
-                foreach (PatternEdge item2 in item.Edges)
+                foreach (PatternEdge patternEdge in item.Edges)
                 {
-                    if (item2.Geometry.Id == class780_0.Geometry.Id)
+                    if (patternEdge.Geometry.Id == class780_0.Geometry.Id)
                     {
                         return true;
                     }

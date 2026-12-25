@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public override void Move(UnitPoint offSet)
         {
-            UsedIDrawObjs.ForEach(idrawObject_0 =>
+            UsedIDrawObjs.ForEach(drawObject =>
             {
-                idrawObject_0.Move(offSet);
+                drawObject.Move(offSet);
             });
             base.Move(offSet);
         }
@@ -61,23 +61,23 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         protected override IDrawObject CloneMembers()
         {
-            UsedPortionTool usedPortionTool_0 = new()
+            UsedPortionTool usedPortion = new()
             {
-                UsedIDrawObjs = [.. UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone())]
+                UsedIDrawObjs = [.. UsedIDrawObjs.Select(drawObject => drawObject.Clone())]
             };
-            usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = (CloseShapeTool)CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
-            usedPortionTool_0.ShowNodePoint = ShowNodePoint;
-            usedPortionTool_0.Data = Data;
-            usedPortionTool_0.ShapeName = ShapeName;
-            usedPortionTool_0.UniqueID = GenerateNewID("UsedPortion");
-            usedPortionTool_0.OperationMode = OperationMode;
-            usedPortionTool_0.GroupId = GroupId;
-            usedPortionTool_0.Rotation = Rotation;
-            usedPortionTool_0.RotationAngle = RotationAngle;
-            usedPortionTool_0.DrawingFillColor = DrawingFillColor;
-            usedPortionTool_0.DrawingOffset = DrawingOffset;
-            usedPortionTool_0.Id = Id;
-            return usedPortionTool_0;
+            usedPortion.CAMShapeParam.ClosedShapeOuterLayer = (CloseShapeTool)CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
+            usedPortion.ShowNodePoint = ShowNodePoint;
+            usedPortion.Data = Data;
+            usedPortion.ShapeName = ShapeName;
+            usedPortion.UniqueID = GenerateNewID("UsedPortion");
+            usedPortion.OperationMode = OperationMode;
+            usedPortion.GroupId = GroupId;
+            usedPortion.Rotation = Rotation;
+            usedPortion.RotationAngle = RotationAngle;
+            usedPortion.DrawingFillColor = DrawingFillColor;
+            usedPortion.DrawingOffset = DrawingOffset;
+            usedPortion.Id = Id;
+            return usedPortion;
         }
 
     }

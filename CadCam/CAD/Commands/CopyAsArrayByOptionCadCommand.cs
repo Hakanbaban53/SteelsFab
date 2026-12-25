@@ -224,7 +224,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method5(List<IDrawObject> list_2)
+        private void Method5(List<IDrawObject> drawObjects)
         {
             double horizontalDistanceBetweenParts = InputParam.HorizontalDistanceBetweenParts;
             double verticalDistanceBetweenParts = InputParam.VerticalDistanceBetweenParts;
@@ -237,9 +237,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                         continue;
                     }
                     List<IDrawObject> list = [];
-                    for (int k = 0; k < list_2.Count; k++)
+                    for (int k = 0; k < drawObjects.Count; k++)
                     {
-                        IDrawObject drawObject = list_2[k];
+                        IDrawObject drawObject = drawObjects[k];
                         IDrawObject drawObject2 = drawObject.Clone();
                         UnitPoint offSet = new(j * horizontalDistanceBetweenParts, i * verticalDistanceBetweenParts);
                         drawObject2.Move(offSet);

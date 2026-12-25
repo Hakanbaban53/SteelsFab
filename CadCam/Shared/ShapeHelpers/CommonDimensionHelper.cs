@@ -18,29 +18,29 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         private const double double_3 = 5.0;
 
-        public static bool GetMousePointDirection(LineTool lineTool0, UnitPoint unitPoint0)
+        public static bool GetMousePointDirection(LineTool line, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(lineTool0);
-            double degree = (lineTool0.LineParam.Angle > 90.0) ? (0.0 - (lineTool0.LineParam.Angle - 90.0)) : (90.0 - lineTool0.LineParam.Angle);
-            UnitPoint startPoint = lineTool0.LineParam.StartPoint;
-            lineTool0.RotateShape(degree, startPoint);
-            unitPoint0 = PointHelper.GetRotatedPoint(unitPoint0, startPoint, degree);
-            return unitPoint0.XWhole > startPoint.XWhole;
+            ArgumentNullException.ThrowIfNull(line);
+            double degree = (line.LineParam.Angle > 90.0) ? (0.0 - (line.LineParam.Angle - 90.0)) : (90.0 - line.LineParam.Angle);
+            UnitPoint startPoint = line.LineParam.StartPoint;
+            line.RotateShape(degree, startPoint);
+            unitPoint = PointHelper.GetRotatedPoint(unitPoint, startPoint, degree);
+            return unitPoint.XWhole > startPoint.XWhole;
         }
 
-        public static UnitPoint GetDimensionLineEP(UnitPoint unitPoint0, UnitPoint unitPoint1, double double4, double double5, CommonEnums.DimensionType dimensionType0)
+        public static UnitPoint GetDimensionLineEP(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double4, double double5, CommonEnums.DimensionType dimensionType0)
         {
             UnitPoint result = UnitPoint.Null;
             switch (dimensionType0)
             {
                 case CommonEnums.DimensionType.Horizontal:
-                    result = new UnitPoint(unitPoint0.X, unitPoint1.Y);
+                    result = new UnitPoint(firstUnitPoint.X, secondUnitPoint.Y);
                     break;
                 case CommonEnums.DimensionType.Vertical:
-                    result = new UnitPoint(unitPoint1.X, unitPoint0.Y);
+                    result = new UnitPoint(secondUnitPoint.X, firstUnitPoint.Y);
                     break;
                 case CommonEnums.DimensionType.Align:
-                    result = HitUtil.LineEndpoint(unitPoint0, double4, double5, bool0: false);
+                    result = HitUtil.LineEndpoint(firstUnitPoint, double4, double5, bool0: false);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                 case CommonEnums.DimensionType.Angular:
@@ -52,19 +52,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return result;
         }
 
-        public static string GetDimensionValue(UnitPoint unitPoint0, UnitPoint unitPoint1, CommonEnums.DimensionType dimensionType0)
+        public static string GetDimensionValue(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, CommonEnums.DimensionType dimensionType0)
         {
             double num = 0.0;
             switch (dimensionType0)
             {
                 case CommonEnums.DimensionType.Horizontal:
-                    num = Math.Round(Math.Abs(unitPoint0.XWhole - unitPoint1.XWhole), 4);
+                    num = Math.Round(Math.Abs(firstUnitPoint.XWhole - secondUnitPoint.XWhole), 4);
                     break;
                 case CommonEnums.DimensionType.Vertical:
-                    num = Math.Round(Math.Abs(unitPoint0.YWhole - unitPoint1.YWhole), 4);
+                    num = Math.Round(Math.Abs(firstUnitPoint.YWhole - secondUnitPoint.YWhole), 4);
                     break;
                 case CommonEnums.DimensionType.Align:
-                    num = Math.Round(Math.Abs(PointHelper.Distance(unitPoint0, unitPoint1)), 4);
+                    num = Math.Round(Math.Abs(PointHelper.Distance(firstUnitPoint, secondUnitPoint)), 4);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                 case CommonEnums.DimensionType.Angular:
@@ -96,38 +96,38 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return textParameter;
         }
 
-        public static LineTool GetArrowLine(UnitPoint unitPoint0, double double4, double double5, double double6)
+        public static LineTool GetArrowLine(UnitPoint unitPoint, double double4, double double5, double double6)
         {
-            UnitPoint p = HitUtil.LineEndpoint(unitPoint0, ConversionHelper.DegressToRadians(double4 + double5), double6, bool0: false);
-            LineParameter lineParameter_ = new(unitPoint0, p);
+            UnitPoint p = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(double4 + double5), double6, bool0: false);
+            LineParameter lineParameter_ = new(unitPoint, p);
             return LineTool.GetLine(lineParameter_);
         }
 
-        public static LineTool GetDimensionLine(UnitPoint unitPoint0, UnitPoint unitPoint1, double double4, double double5, CommonEnums.DimensionType dimensionType0)
+        public static LineTool GetDimensionLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double4, double double5, CommonEnums.DimensionType dimensionType0)
         {
-            UnitPoint dimensionLineEP = GetDimensionLineEP(unitPoint0, unitPoint1, double4, double5, dimensionType0);
-            LineParameter lineParameter_ = new(unitPoint0, dimensionLineEP);
+            UnitPoint dimensionLineEP = GetDimensionLineEP(firstUnitPoint, secondUnitPoint, double4, double5, dimensionType0);
+            LineParameter lineParameter_ = new(firstUnitPoint, dimensionLineEP);
             return LineTool.GetLine(lineParameter_);
         }
 
-        public static ConnectingLineDetails GetConnectingLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static ConnectingLineDetails GetConnectingLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            LineTool line = LineTool.GetLine(new LineParameter(unitPoint0, unitPoint1));
+            LineTool line = LineTool.GetLine(new LineParameter(firstUnitPoint, secondUnitPoint));
             return new ConnectingLineDetails { Line = line, MidPoint = line.GetCenterPoint() };
         }
 
-        public static LineTool GetBrokenConnectingLine(UnitPoint unitPoint0, UnitPoint unitPoint1, double double4)
+        public static LineTool GetBrokenConnectingLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double4)
         {
-            double num = LineHelper.LineAngle(unitPoint0, unitPoint1);
-            UnitPoint p = HitUtil.LineEndpoint(unitPoint0, ConversionHelper.DegressToRadians(num), double4, bool0: false);
-            return LineTool.GetLine(new LineParameter(unitPoint1, p));
+            double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
+            UnitPoint p = HitUtil.LineEndpoint(firstUnitPoint, ConversionHelper.DegressToRadians(num), double4, bool0: false);
+            return LineTool.GetLine(new LineParameter(secondUnitPoint, p));
         }
 
-        public static void DecideLineStartPointEndPoint(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1)
+        public static void DecideLineStartPointEndPoint(ref UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint)
         {
-            if (unitPoint0.YWhole > unitPoint1.YWhole)
+            if (firstUnitPoint.YWhole > secondUnitPoint.YWhole)
             {
-                (unitPoint1, unitPoint0) = (unitPoint0, unitPoint1);
+                (secondUnitPoint, firstUnitPoint) = (firstUnitPoint, secondUnitPoint);
             }
         }
 

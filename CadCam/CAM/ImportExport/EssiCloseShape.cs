@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     return markingShapes;
                 }
                 CloseShapeTool originalDrawObject = markingShapes.Count > 1
-                    ? markingShapes.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.GetNetArea()).First()
+                    ? markingShapes.OrderByDescending(closeShape => closeShape.GetNetArea()).First()
                     : markingShapes[0];
                 LeadInOutPoint.OriginalDrawObject = originalDrawObject;
                 return markingShapes;
@@ -49,7 +49,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     return openShapes;
                 }
                 CloseShapeTool originalDrawObject = openShapes.Count > 1
-                    ? openShapes.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.GetNetArea()).First()
+                    ? openShapes.OrderByDescending(closeShape => closeShape.GetNetArea()).First()
                     : openShapes[0];
                 LeadInOutPoint.OriginalDrawObject = originalDrawObject;
                 return openShapes;
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             }
             List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, CommonConstants.CheckCloseShapeTolerance, bool0: false, bool1: false);
             CloseShapeTool? closeShapeTool = closedShape.Count > 1
-                ? closedShape.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.GetNetArea()).First()
+                ? closedShape.OrderByDescending(closeShape => closeShape.GetNetArea()).First()
                 : (closedShape.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : closedShape.First();
             if (closeShapeTool is not null)
             {
@@ -102,11 +102,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 DrawingShapes.Add(LeadDrawingShapes.Last());
                 IsLeadOutPresent = false;
             }
-            DrawingShapes.ForEach(idrawObject_0 =>
+            DrawingShapes.ForEach(drawObject =>
             {
-                if (idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
+                if (drawObject.OperationMode.Mode != CommonEnums.EOperationMode.CommoncutIgnore)
                 {
-                    idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
+                    drawObject.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
                 }
             });
             OperationMode = CommonEnums.EOperationMode.OpenShape;

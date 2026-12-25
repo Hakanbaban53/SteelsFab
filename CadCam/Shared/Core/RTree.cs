@@ -30,9 +30,9 @@ namespace SteelsFab.CadCam.Shared.Core
             bool_0 = bool1;
         }
 
-        public void AddToUpdateList(IDrawObject idrawObject0)
+        public void AddToUpdateList(IDrawObject drawObject)
         {
-            UpdateItems.Add(idrawObject0);
+            UpdateItems.Add(drawObject);
         }
 
         public void UpdateTree()
@@ -93,20 +93,20 @@ namespace SteelsFab.CadCam.Shared.Core
             Smethod4(rtreeNode_0);
         }
 
-        public void Remove(IDrawObject idrawObject0)
+        public void Remove(IDrawObject drawObject)
         {
-            ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.RTreeNode != null)
+            ArgumentNullException.ThrowIfNull(drawObject);
+            if (drawObject.RTreeNode != null)
             {
                 RTreeNode? rTreeNode = null;
-                RTreeNode? parent = idrawObject0.RTreeNode.Parent;
+                RTreeNode? parent = drawObject.RTreeNode.Parent;
                 if (parent == null)
                 {
                     Clear();
                 }
                 else
                 {
-                    _ = parent.Children.Remove(idrawObject0.RTreeNode);
+                    _ = parent.Children.Remove(drawObject.RTreeNode);
                     rTreeNode = parent;
                 }
                 if (rTreeNode != null)
@@ -116,11 +116,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public void Remove(IReadOnlyList<IDrawObject> list1)
+        public void Remove(IReadOnlyList<IDrawObject> drawObjects)
         {
             HashSet<RTreeNode> dictionary = [];
-            ArgumentNullException.ThrowIfNull(list1);
-            foreach (IDrawObject item in list1)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            foreach (IDrawObject item in drawObjects)
             {
                 if (item.RTreeNode == null)
                 {
@@ -299,9 +299,9 @@ namespace SteelsFab.CadCam.Shared.Core
             };
         }
 
-        private RTreeNode Method0(List<RTreeNode> list_1, int int_2, int int_3)
+        private RTreeNode Method0(List<RTreeNode> rTreeNodes, int int_2, int height)
         {
-            int count = list_1.Count;
+            int count = rTreeNodes.Count;
             int num = int_0;
             RTreeNode rTreeNode2;
             if (count <= num)
@@ -312,7 +312,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     Height = 1
                 };
                 rTreeNode2 = rTreeNode;
-                foreach (RTreeNode item in list_1)
+                foreach (RTreeNode item in rTreeNodes)
                 {
                     rTreeNode2.Children.Add(item);
                     item.Parent = rTreeNode2;
@@ -322,28 +322,28 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (int_2 == 0)
                 {
-                    int_3 = (int)Math.Ceiling(Math.Log(count) / Math.Log(num));
-                    num = (int)Math.Ceiling(count / Math.Pow(num, int_3 - 1));
+                    height = (int)Math.Ceiling(Math.Log(count) / Math.Log(num));
+                    num = (int)Math.Ceiling(count / Math.Pow(num, height - 1));
                     if (bool_0)
                     {
-                        list_1.Sort(Smethod10);
+                        rTreeNodes.Sort(Smethod10);
                     }
                 }
                 RTreeNode rTreeNode3 = new()
                 {
-                    Height = int_3
+                    Height = height
                 };
                 rTreeNode2 = rTreeNode3;
                 int num2 = (int)(Math.Ceiling(count / (double)num) * Math.Ceiling(Math.Sqrt(num)));
                 int num3 = (int)Math.Ceiling(count / (double)num);
                 for (int i = 0; i < count; i += num2)
                 {
-                    int count2 = (i + num2 >= list_1.Count) ? (list_1.Count - i) : num2;
-                    List<RTreeNode> range = list_1.GetRange(i, count2);
+                    int count2 = (i + num2 >= rTreeNodes.Count) ? (rTreeNodes.Count - i) : num2;
+                    List<RTreeNode> range = rTreeNodes.GetRange(i, count2);
                     for (int j = 0; j < range.Count; j += num3)
                     {
                         int count3 = (j + num3 >= range.Count) ? (range.Count - j) : num3;
-                        RTreeNode rTreeNode4 = Method0(range.GetRange(j, count3), int_2 + 1, int_3 - 1);
+                        RTreeNode rTreeNode4 = Method0(range.GetRange(j, count3), int_2 + 1, height - 1);
                         rTreeNode4.Parent = rTreeNode2;
                         rTreeNode2.Children.Add(rTreeNode4);
                     }
@@ -353,23 +353,23 @@ namespace SteelsFab.CadCam.Shared.Core
             return rTreeNode2;
         }
 
-        private static void Smethod0(RTreeNode? rtreeNode_1, List<RTreeNode> list_1)
+        private static void Smethod0(RTreeNode? rTreeNode, List<RTreeNode> rTreeNodes)
         {
             Stack<RTreeNode> stack = new();
-            while (rtreeNode_1 != null)
+            while (rTreeNode != null)
             {
-                if (rtreeNode_1.IsLeaf)
+                if (rTreeNode.IsLeaf)
                 {
-                    list_1.AddRange(rtreeNode_1.Children);
+                    rTreeNodes.AddRange(rTreeNode.Children);
                 }
                 else
                 {
-                    foreach (RTreeNode child in rtreeNode_1.Children)
+                    foreach (RTreeNode child in rTreeNode.Children)
                     {
                         stack.Push(child);
                     }
                 }
-                _ = stack.TryPop(out rtreeNode_1);
+                _ = stack.TryPop(out rTreeNode);
             }
         }
 
@@ -392,25 +392,25 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static double Smethod2(Envelope envelope_0, Envelope envelope_1)
+        private static double Smethod2(Envelope firstEnvelope, Envelope secondEnvelope)
         {
-            double num = Math.Max(envelope_0.X1, envelope_1.X1);
-            double num2 = Math.Max(envelope_0.Y1, envelope_1.Y1);
-            double num3 = Math.Min(envelope_0.X2, envelope_1.X2);
-            double num4 = Math.Min(envelope_0.Y2, envelope_1.Y2);
+            double num = Math.Max(firstEnvelope.X1, secondEnvelope.X1);
+            double num2 = Math.Max(firstEnvelope.Y1, secondEnvelope.Y1);
+            double num3 = Math.Min(firstEnvelope.X2, secondEnvelope.X2);
+            double num4 = Math.Min(firstEnvelope.Y2, secondEnvelope.Y2);
             return (num3 - num) * (num4 - num2);
         }
 
-        private static double Smethod3(Envelope envelope_0, Envelope envelope_1)
+        private static double Smethod3(Envelope firstEnvelope, Envelope secondEnvelope)
         {
-            double num = Math.Max(envelope_0.X1, envelope_1.X1);
-            double num2 = Math.Max(envelope_0.Y1, envelope_1.Y1);
-            double num3 = Math.Min(envelope_0.X2, envelope_1.X2);
-            double num4 = Math.Min(envelope_0.Y2, envelope_1.Y2);
+            double num = Math.Max(firstEnvelope.X1, secondEnvelope.X1);
+            double num2 = Math.Max(firstEnvelope.Y1, secondEnvelope.Y1);
+            double num3 = Math.Min(firstEnvelope.X2, secondEnvelope.X2);
+            double num4 = Math.Min(firstEnvelope.Y2, secondEnvelope.Y2);
             return Math.Max(0.0, num3 - num) * Math.Max(0.0, num4 - num2);
         }
 
-        private static RTreeNode? Method2(Envelope envelope_0, RTreeNode? rtreeNode_1, int int_2, List<RTreeNode> list_1)
+        private static RTreeNode? Method2(Envelope envelope, RTreeNode? rtreeNode_1, int int_2, List<RTreeNode> rTreeNodes)
         {
             if (rtreeNode_1 == null)
             {
@@ -418,26 +418,26 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             while (rtreeNode_1 is not null)
             {
-                list_1.Add(rtreeNode_1);
-                if (rtreeNode_1.IsLeaf || list_1.Count - 1 == int_2)
+                rTreeNodes.Add(rtreeNode_1);
+                if (rtreeNode_1.IsLeaf || rTreeNodes.Count - 1 == int_2)
                 {
                     break;
                 }
                 double num = double.MaxValue;
-                double num2 = double.MaxValue;
+                double maxValue = double.MaxValue;
                 RTreeNode? rTreeNode = null;
                 for (int i = 0; i < rtreeNode_1.Children.Count; i++)
                 {
                     RTreeNode rTreeNode2 = rtreeNode_1.Children[i];
                     double area = rTreeNode2.Envelope.Area;
-                    double num3 = Smethod2(envelope_0, rTreeNode2.Envelope) - area;
-                    if (num3 < num2)
+                    double num3 = Smethod2(envelope, rTreeNode2.Envelope) - area;
+                    if (num3 < maxValue)
                     {
-                        num2 = num3;
+                        maxValue = num3;
                         num = (area < num) ? area : num;
                         rTreeNode = rTreeNode2;
                     }
-                    else if (num3 == num2 && area < num)
+                    else if (num3 == maxValue && area < num)
                     {
                         num = area;
                         rTreeNode = rTreeNode2;
@@ -448,73 +448,73 @@ namespace SteelsFab.CadCam.Shared.Core
             return rtreeNode_1;
         }
 
-        private void Method3(List<RTreeNode> list_1, int int_2)
+        private void Method3(List<RTreeNode> rTreeNodes, int int_2)
         {
-            RTreeNode rTreeNode = list_1[int_2];
+            RTreeNode rTreeNode = rTreeNodes[int_2];
             int count = rTreeNode.Children.Count;
             Smethod8(rTreeNode, int_1, count);
-            RTreeNode rtreeNode_0 = new()
+            RTreeNode parent = new()
             {
                 Height = rTreeNode.Height
             };
             int num = Method5(rTreeNode, int_1, count);
             List<RTreeNode> range = rTreeNode.Children.GetRange(num, rTreeNode.Children.Count - num);
-            rtreeNode_0.Children.AddRange(range);
+            parent.Children.AddRange(range);
             range.ForEach(rTreeNode3 =>
             {
-                rTreeNode3.Parent = rtreeNode_0;
+                rTreeNode3.Parent = parent;
             });
             rTreeNode.Children.RemoveRange(num, rTreeNode.Children.Count - num);
             if (rTreeNode.IsLeaf)
             {
-                rtreeNode_0.IsLeaf = true;
+                parent.IsLeaf = true;
             }
             Smethod4(rTreeNode);
-            Smethod4(rtreeNode_0);
+            Smethod4(parent);
             if (int_2 > 0)
             {
-                RTreeNode rTreeNode2 = list_1[int_2 - 1];
-                rTreeNode2.Children.Add(rtreeNode_0);
-                rtreeNode_0.Parent = rTreeNode2;
+                RTreeNode rTreeNode2 = rTreeNodes[int_2 - 1];
+                rTreeNode2.Children.Add(parent);
+                parent.Parent = rTreeNode2;
             }
             else
             {
-                Method4(rTreeNode, rtreeNode_0);
+                Method4(rTreeNode, parent);
             }
         }
 
-        private void Method4(RTreeNode rtreeNode_1, RTreeNode rtreeNode_2)
+        private void Method4(RTreeNode firstRTreeNode, RTreeNode secondRTreeNode)
         {
             rtreeNode_0 = new RTreeNode
             {
-                Children = { rtreeNode_1, rtreeNode_2 },
-                Height = rtreeNode_1.Height + 1
+                Children = { firstRTreeNode, secondRTreeNode },
+                Height = firstRTreeNode.Height + 1
             };
-            rtreeNode_1.Parent = rtreeNode_0;
-            rtreeNode_2.Parent = rtreeNode_0;
+            firstRTreeNode.Parent = rtreeNode_0;
+            secondRTreeNode.Parent = rtreeNode_0;
             Smethod4(rtreeNode_0);
         }
 
-        private static int Method5(RTreeNode rtreeNode_1, int int_2, int int_3)
+        private static int Method5(RTreeNode rTreeNode, int int_2, int int_3)
         {
             double num = double.MaxValue;
-            double num2 = double.MaxValue;
+            double maxValue = double.MaxValue;
             int result = 0;
             for (int i = int_2; i <= int_3 - int_2; i++)
             {
-                Envelope envelope = Smethod6(rtreeNode_1, 0, i);
-                Envelope envelope2 = Smethod6(rtreeNode_1, i, int_3);
+                Envelope envelope = Smethod6(rTreeNode, 0, i);
+                Envelope envelope2 = Smethod6(rTreeNode, i, int_3);
                 double num3 = Smethod3(envelope, envelope2);
                 double num4 = envelope.Area + envelope2.Area;
                 if (num3 < num)
                 {
                     num = num3;
                     result = i;
-                    num2 = (num4 < num2) ? num4 : num2;
+                    maxValue = (num4 < maxValue) ? num4 : maxValue;
                 }
-                else if (num3 == num && num4 < num2)
+                else if (num3 == num && num4 < maxValue)
                 {
-                    num2 = num4;
+                    maxValue = num4;
                     result = i;
                 }
             }
@@ -549,32 +549,32 @@ namespace SteelsFab.CadCam.Shared.Core
             Clear();
         }
 
-        private static void Smethod4(RTreeNode rtreeNode_1)
+        private static void Smethod4(RTreeNode rTreeNode)
         {
-            rtreeNode_1.Envelope = Smethod6(rtreeNode_1, 0, rtreeNode_1.Children.Count);
+            rTreeNode.Envelope = Smethod6(rTreeNode, 0, rTreeNode.Children.Count);
         }
 
-        private static Envelope Smethod6(RTreeNode rtreeNode_1, int int_2, int int_3)
+        private static Envelope Smethod6(RTreeNode rTreeNode, int int_2, int int_3)
         {
-            Envelope envelope = new(rtreeNode_1.Children[int_2].Envelope);
+            Envelope envelope = new(rTreeNode.Children[int_2].Envelope);
             for (int i = int_2 + 1; i < int_3; i++)
             {
-                envelope.Extend(rtreeNode_1.Children[i].Envelope);
+                envelope.Extend(rTreeNode.Children[i].Envelope);
             }
             return envelope;
         }
 
-        private static void Smethod7(Envelope envelope_0, List<RTreeNode> list_1, int int_2)
+        private static void Smethod7(Envelope envelope, List<RTreeNode> rTreeNodes, int int_2)
         {
             for (int num = int_2; num >= 0; num--)
             {
-                list_1[num].Envelope.Extend(envelope_0);
+                rTreeNodes[num].Envelope.Extend(envelope);
             }
         }
 
-        private static void Smethod8(RTreeNode rtreeNode_1, int int_2, int int_3)
+        private static void Smethod8(RTreeNode rTreeNode, int int_2, int int_3)
         {
-            _ = Smethod11(rtreeNode_1, int_2, int_3, Smethod10);
+            _ = Smethod11(rTreeNode, int_2, int_3, Smethod10);
         }
 
         private static int Smethod9(double double_0, double double_1)
@@ -582,9 +582,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return double_0 < double_1 ? -1 : double_0 > double_1 ? 1 : 0;
         }
 
-        private static int Smethod10(RTreeNode rtreeNode_1, RTreeNode rtreeNode_2)
+        private static int Smethod10(RTreeNode firstRTreeNode, RTreeNode secondRTreeNode)
         {
-            return Smethod9(rtreeNode_1.Envelope.X1, rtreeNode_2.Envelope.X1);
+            return Smethod9(firstRTreeNode.Envelope.X1, secondRTreeNode.Envelope.X1);
         }
 
         private static double Smethod11(RTreeNode rtreeNode_1, int int_2, int int_3, Comparison<RTreeNode> comparison_0)

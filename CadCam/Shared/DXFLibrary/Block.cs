@@ -42,25 +42,25 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        public void SetLayer(string string3)
+        public void SetLayer(string layerName)
         {
-            LayerName = string3;
+            LayerName = layerName;
             int num = IndexOfGroup(8);
             if (num > -1)
             {
                 GroupValues.RemoveAt(num);
-                GroupValues.Insert(num, new DxfGroup(8, string3));
+                GroupValues.Insert(num, new DxfGroup(8, layerName));
             }
             else
             {
-                _ = GroupValues.Add(new DxfGroup(8, string3));
+                _ = GroupValues.Add(new DxfGroup(8, layerName));
             }
         }
 
-        public void SetName(string string3)
+        public void SetName(string blockName)
         {
-            BlockName = string3;
-            AddReplace(2, string3);
+            BlockName = blockName;
+            AddReplace(2, blockName);
         }
 
         public void SetHandle(string string3)

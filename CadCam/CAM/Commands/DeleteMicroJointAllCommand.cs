@@ -40,14 +40,14 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
+            List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension)];
             foreach (CAMShapeTool item in list.Cast<CAMShapeTool>())
             {
                 bool flag = Method_1(wPFCamCanvas, item, item.CAMShapeParam.RequireClosedShapeOuterLayer());
                 List<CloseShapeTool> closedShapeInnerObjects = item.CAMShapeParam.ClosedShapeInnerObjects;
-                foreach (CloseShapeTool item2 in closedShapeInnerObjects)
+                foreach (CloseShapeTool closeShape in closedShapeInnerObjects)
                 {
-                    bool flag2 = Method_1(wPFCamCanvas, item, item2);
+                    bool flag2 = Method_1(wPFCamCanvas, item, closeShape);
                     if (!flag)
                     {
                         flag = flag2;
@@ -63,15 +63,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             wPFCamCanvas.DoInvalidate();
         }
 
-        private bool Method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
+        private bool Method_1(CamCanvas camCanvas, CAMShapeTool camShape, CloseShapeTool closeShape)
         {
             bool flag;
-            if (!(flag = MicroJointHelper.HasMicroJoint(closeShapeTool_0)))
+            if (!(flag = MicroJointHelper.HasMicroJoint(closeShape)))
             {
                 return false;
             }
-            List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            List<IDrawObject> list = closeShape.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             int num = list.IndexOf(list.First(LeadHelper.HasMicroJoint));
             int num2 = num;
             bool flag2 = false;
@@ -98,7 +98,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     num = nextIndex;
                 }
                 int num3 = num;
-                List<IDrawObject> list2 = [drawObject];
+                List<IDrawObject> drawObjects = [drawObject];
                 int num4 = -1;
                 bool flag3 = true;
                 while (flag3)
@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num4 != -1)
                     {
                         num = num4;
-                        list2.Insert(0, list[num4]);
+                        drawObjects.Insert(0, list[num4]);
                     }
                     num4 = ShapeHelper.GetPreviousIndex(num, list.Count);
                     flag3 = !MicroJointHelper.IsValidObjectToGenerateMicroJoint(list[num4]);
@@ -119,34 +119,34 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num4 != -1)
                     {
                         num = num4;
-                        list2.Add(list[num4]);
+                        drawObjects.Add(list[num4]);
                     }
                     num4 = ShapeHelper.GetNextIndex(num, list.Count);
                     flag3 = !MicroJointHelper.IsValidObjectToGenerateMicroJoint(list[num4]);
                 }
-                if (list2 != null && list2.Count > 0)
+                if (drawObjects != null && drawObjects.Count > 0)
                 {
-                    int nextIndex2 = ShapeHelper.GetNextIndex(list.IndexOf(list2.Last()), list.Count);
+                    int nextIndex2 = ShapeHelper.GetNextIndex(list.IndexOf(drawObjects.Last()), list.Count);
                     if (nextIndex2 != -1)
                     {
                         IDrawObject drawObject2 = list[nextIndex2];
                         if (MicroJointHelper.IsValidObjectToGenerateMicroJoint(drawObject2))
                         {
-                            list2.Add(drawObject2);
+                            drawObjects.Add(drawObject2);
                         }
                     }
                 }
-                _ = (list2 ?? throw new UnreachableException("list2 has no value.")).RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
-                if (list2.Count > 0 && !MicroJointHelper.HasMicroJoint(list2))
+                _ = (drawObjects ?? throw new UnreachableException("list2 has no value.")).RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
+                if (drawObjects.Count > 0 && !MicroJointHelper.HasMicroJoint(drawObjects))
                 {
-                    list2.Clear();
+                    drawObjects.Clear();
                 }
-                foreach (IDrawObject item in list2)
+                foreach (IDrawObject item in drawObjects)
                 {
                     int int_ = list.IndexOf(item);
                     if (list.Count >= 3 || !list.All(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc) || LeadHelper.HasMicroJoint(item))
                     {
-                        list = MicroJointHelper.DeleteMicroJoints(list, closeShapeTool_0.IsOuterShape, int_);
+                        list = MicroJointHelper.DeleteMicroJoints(list, closeShape.IsOuterShape, int_);
                         flag2 = true;
                         continue;
                     }
@@ -179,8 +179,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return flag2;
             }
-            MicroJointHelper.Smethod_3(closeShapeTool_0, wpfcamCanvas_0.ToolPath);
-            UndoRedoMicroJoint iundoRedoBase_ = new(camshapeTool_0.UniqueID, closeShapeTool_0.Id, list, list_);
+            MicroJointHelper.Smethod_3(closeShape, camCanvas.ToolPath);
+            UndoRedoMicroJoint iundoRedoBase_ = new(camShape.UniqueID, closeShape.Id, list, list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(iundoRedoBase_);
             return flag2;
         }

@@ -45,7 +45,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
         {
             CloseShapeTool closedShapeOuterLayer = CamShape.CAMShapeParam.RequireClosedShapeOuterLayer();
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
+            List<IDrawObject> drawObjects = [];
             List<IDrawObject>? list3 = GetBevelContourObjects(BevelCuttingType.Bottom, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
             if (list3 != null && list3.Count > 0)
             {
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
             List<IDrawObject>? list4 = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.TopBevelCloseShape);
             if (list4 != null && list4.Count > 0)
             {
-                list2.AddRange(list4);
+                drawObjects.AddRange(list4);
             }
             foreach (CloseShapeTool closedShapeInnerObject in CamShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
@@ -66,35 +66,35 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 List<IDrawObject>? list6 = GetBevelContourObjects(BevelCuttingType.Top, toolPath0, closedShapeInnerObject, closedShapeInnerObject.TopBevelCloseShape);
                 if (list6 != null && list6.Count > 0)
                 {
-                    list2.AddRange(list6);
+                    drawObjects.AddRange(list6);
                 }
             }
             BottomBevel = CreateGeometry(list, _retainFigures);
-            TopBevel = CreateGeometry(list2, _retainFigures);
+            TopBevel = CreateGeometry(drawObjects, _retainFigures);
             UpdateBounds();
         }
 
-        private static List<IDrawObject>? GetBevelContourObjects(BevelCuttingType bevelCuttingType_0, ToolPath? toolPath_0, CloseShapeTool closeShapeTool_0, CloseShapeTool? closeShapeTool_1)
+        private static List<IDrawObject>? GetBevelContourObjects(BevelCuttingType bevelCuttingType, ToolPath? toolPath, CloseShapeTool firstCloseShape, CloseShapeTool? secondCloseShape)
         {
-            if (closeShapeTool_1 == null)
+            if (secondCloseShape == null)
             {
                 return null;
             }
-            List<IDrawObject> list = [.. closeShapeTool_1.CloseShapeParam.DrawingObjects];
-            LeadPoint? leadPoint = toolPath_0?.FindLeadPointByCloseShapeID(closeShapeTool_1.Id);
+            List<IDrawObject> list = [.. secondCloseShape.CloseShapeParam.DrawingObjects];
+            LeadPoint? leadPoint = toolPath?.FindLeadPointByCloseShapeID(secondCloseShape.Id);
             if (leadPoint == null)
             {
-                leadPoint = toolPath_0?.FindLeadPointByCloseShapeID(closeShapeTool_0.Id);
+                leadPoint = toolPath?.FindLeadPointByCloseShapeID(firstCloseShape.Id);
                 if (leadPoint is not null and LastCutCloseShapeLeadPoint)
                 {
-                    List<IDrawObject> list2 = [];
+                    List<IDrawObject> drawObjects = [];
                     if (leadPoint is LastCutCloseShapeLeadPoint { LastCutEdgeLeadPoints: not null } lastCutCloseShapeLeadPoint)
                     {
-                        list2 = lastCutCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(bevelCuttingType_0);
+                        drawObjects = lastCutCloseShapeLeadPoint.GetLeadPointDrawingObjectsToDraw(bevelCuttingType);
                     }
-                    if (list2 != null && list2.Count > 0)
+                    if (drawObjects != null && drawObjects.Count > 0)
                     {
-                        return list2;
+                        return drawObjects;
                     }
                 }
                 leadPoint = null;
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 }
                 if (list.Count == 0)
                 {
-                    list.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects);
+                    list.AddRange(secondCloseShape.CloseShapeParam.DrawingObjects);
                 }
             }
             return list;
@@ -497,13 +497,13 @@ namespace SteelsFab.CadCam.CAM.Rendering
             return new PathGeometry { Figures = [CreateFaceFigure(vertices)] };
         }
 
-        private static List<Geometry> CreateOuterBevelFaces(IReadOnlyList<Preview3DBevelHelper.PointsData> list_4, IReadOnlyList<Preview3DBevelHelper.PointsData> list_5)
+        private static List<Geometry> CreateOuterBevelFaces(IReadOnlyList<Preview3DBevelHelper.PointsData> firstPointsDatas, IReadOnlyList<Preview3DBevelHelper.PointsData> secondPointsDatas)
         {
             List<Geometry> list = [];
-            for (int num = 0; num < list_4.Count; num++)
+            for (int num = 0; num < firstPointsDatas.Count; num++)
             {
-                Preview3DBevelHelper.PointsData pointsData = list_4[num];
-                Preview3DBevelHelper.PointsData pointsData2 = list_5[num];
+                Preview3DBevelHelper.PointsData pointsData = firstPointsDatas[num];
+                Preview3DBevelHelper.PointsData pointsData2 = secondPointsDatas[num];
                 int num2 = num + 1;
                 int num3 = num - 1;
                 List<Point>? list2 = null;
@@ -533,37 +533,37 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     }
                     continue;
                 }
-                bool flag = num3 > -1 && list_5[num3].ObjectType == CommonEnums.EShape.Point;
+                bool flag = num3 > -1 && secondPointsDatas[num3].ObjectType == CommonEnums.EShape.Point;
                 list2 = [.. pointsData.Points.Select(ToContourPoint)];
-                if (num2 < list_4.Count)
+                if (num2 < firstPointsDatas.Count)
                 {
-                    if (list_5[num2].ObjectType == CommonEnums.EShape.Point)
+                    if (secondPointsDatas[num2].ObjectType == CommonEnums.EShape.Point)
                     {
-                        list2.AddRange([.. list_4[num2].Points.Select(ToContourPoint)]);
-                        list2.Add(ToContourPoint(list_5[num2].Points[0]));
+                        list2.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
+                        list2.Add(ToContourPoint(secondPointsDatas[num2].Points[0]));
                         num++;
                     }
-                    else if (list_5[num2].ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
+                    else if (secondPointsDatas[num2].ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
                     {
-                        list2.AddRange([.. list_4[num2].Points.Select(ToContourPoint)]);
-                        List<Point> list4 = [.. list_5[num2].Points.Select(ToContourPoint)];
+                        list2.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
+                        List<Point> list4 = [.. secondPointsDatas[num2].Points.Select(ToContourPoint)];
                         list4.Reverse();
                         list2.AddRange(list4);
                         num++;
                     }
                 }
-                List<UnitPoint> list5 = [.. pointsData2.Points];
-                list5.Reverse();
-                list2.AddRange([.. list5.Select(ToContourPoint)]);
+                List<UnitPoint> unitPoints = [.. pointsData2.Points];
+                unitPoints.Reverse();
+                list2.AddRange([.. unitPoints.Select(ToContourPoint)]);
                 if (flag)
                 {
                     if (list2.First() == list2.Last())
                     {
-                        list2.Add(ToContourPoint(list_5[num3].Points[0]));
+                        list2.Add(ToContourPoint(secondPointsDatas[num3].Points[0]));
                     }
                     else
                     {
-                        List<Point> list6 = [.. list_5[num3].Points.Select(ToContourPoint)];
+                        List<Point> list6 = [.. secondPointsDatas[num3].Points.Select(ToContourPoint)];
                         list6.Reverse();
                         list2.AddRange(list6);
                     }
@@ -575,24 +575,24 @@ namespace SteelsFab.CadCam.CAM.Rendering
             return [.. list.OrderByDescending(face => face.Bounds.Width)];
         }
 
-        private static PathGeometry CreateInnerBevelFace(IReadOnlyList<Preview3DBevelHelper.PointsData> list_4, IReadOnlyList<Preview3DBevelHelper.PointsData> list_5)
+        private static PathGeometry CreateInnerBevelFace(IReadOnlyList<Preview3DBevelHelper.PointsData> firstPointsDatas, IReadOnlyList<Preview3DBevelHelper.PointsData> secondPointsDatas)
         {
             PathFigures figures = [];
-            for (int num = 0; num < list_4.Count; num++)
+            for (int num = 0; num < firstPointsDatas.Count; num++)
             {
-                Preview3DBevelHelper.PointsData pointsData = list_4[num];
-                Preview3DBevelHelper.PointsData pointsData2 = list_5[num];
+                Preview3DBevelHelper.PointsData pointsData = firstPointsDatas[num];
+                Preview3DBevelHelper.PointsData pointsData2 = secondPointsDatas[num];
                 int num2 = num + 1;
                 List<Point> list = [.. pointsData.Points.Select(ToContourPoint)];
                 if (pointsData.ObjectType == CommonEnums.EShape.Circle)
                 {
                     list.Add(list[0]);
                 }
-                if (num2 < list_4.Count && list_5[num2].ObjectType == CommonEnums.EShape.Point)
+                if (num2 < firstPointsDatas.Count && secondPointsDatas[num2].ObjectType == CommonEnums.EShape.Point)
                 {
-                    list.AddRange([.. from unitPoint_0 in list_4[num2].Points.Skip(1)
+                    list.AddRange([.. from unitPoint_0 in firstPointsDatas[num2].Points.Skip(1)
                                    select ToContourPoint(unitPoint_0)]);
-                    list.Add(ToContourPoint(list_5[num2].Points[0]));
+                    list.Add(ToContourPoint(secondPointsDatas[num2].Points[0]));
                     num++;
                 }
                 if (pointsData2.ObjectType == CommonEnums.EShape.Point)
@@ -601,13 +601,13 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 }
                 else
                 {
-                    List<UnitPoint> list2 = [.. pointsData2.Points];
-                    list2.Reverse();
+                    List<UnitPoint> unitPoints = [.. pointsData2.Points];
+                    unitPoints.Reverse();
                     if (pointsData2.ObjectType == CommonEnums.EShape.Circle)
                     {
-                        list2.Add(list2[0]);
+                        unitPoints.Add(unitPoints[0]);
                     }
-                    list.AddRange([.. list2.Select(ToContourPoint)]);
+                    list.AddRange([.. unitPoints.Select(ToContourPoint)]);
                 }
                 Point point = list[0];
                 list.Add(point);
@@ -616,11 +616,11 @@ namespace SteelsFab.CadCam.CAM.Rendering
             return new PathGeometry { Figures = figures };
         }
 
-        private static List<IDrawObject>? Method24(CloseShapeTool closeShapeTool_0)
+        private static List<IDrawObject>? Method24(CloseShapeTool closeShape)
         {
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];
-            if (!closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(LeadHelper.HasMicroJoint))
+            List<IDrawObject> list2 = [.. closeShape.CloseShapeParam.DrawingObjects];
+            if (!closeShape.CloseShapeParam.DrawingObjects.Any(LeadHelper.HasMicroJoint))
             {
                 return null;
             }
@@ -689,16 +689,16 @@ namespace SteelsFab.CadCam.CAM.Rendering
             return list;
         }
 
-        private static IDrawObject[] CreateMicroJointArrowLines(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        private static IDrawObject[] CreateMicroJointArrowLines(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             double double_ = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
-            double num2 = LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, num2 + num + Math.PI, double_, roundToWhole: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint0, num2 - num + Math.PI, double_, roundToWhole: false);
+            double num2 = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
+            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, num2 + num + Math.PI, double_, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(firstUnitPoint, num2 - num + Math.PI, double_, roundToWhole: false);
             return [
-                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0, p)),
-                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0, p2)),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstUnitPoint, p)),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstUnitPoint, p2)),
             ];
         }
 

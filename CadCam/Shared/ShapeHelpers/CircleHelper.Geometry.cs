@@ -5,9 +5,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static partial class CircleHelper
     {
-        public static UnitPoint PointOnCircle(UnitPoint unitPoint0, double double0, double double1)
+        public static UnitPoint PointOnCircle(UnitPoint unitPoint, double double0, double double1)
         {
-            return PointOnCircle(unitPoint0.XWhole, unitPoint0.YWhole, double0, double1);
+            return PointOnCircle(unitPoint.XWhole, unitPoint.YWhole, double0, double1);
         }
 
         public static UnitPoint PointOnCircle(double double0, double double1, double double2, double double3)
@@ -17,13 +17,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint(double_5, double_4);
         }
 
-        public static UnitPoint PointOnCircle(UnitPoint unitPoint0, double double0, double double1, bool bool0)
+        public static UnitPoint PointOnCircle(UnitPoint unitPoint, double double0, double double1, bool bool0)
         {
             if (bool0)
             {
                 double1 = ConversionHelper.DegressToRadians(double1);
             }
-            return PointOnCircle(unitPoint0, double0, double1);
+            return PointOnCircle(unitPoint, double0, double1);
         }
 
         public static int CircleCirlceIntersection(double double0, double double1, double double2, double double3, double double4, double double5, ref double double6, ref double double7, ref double double8, ref double double9)

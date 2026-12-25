@@ -18,12 +18,12 @@ namespace SteelsFab.CadCam.Shared.Core
         [ProtoMember(4)]
         public double MarkCenterCross { get; set; }
 
-        internal void Method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
+        internal void Method_0(ConfigMeasurementUnitConverter configMeasurementUnitConverter)
         {
-            MarkDrillingPoint = configMeasurementUnitConverter_0.GetConvertedValue(MarkDrillingPoint);
-            PierceDrillingPoint = configMeasurementUnitConverter_0.GetConvertedValue(PierceDrillingPoint);
-            MarkCirclePoint = configMeasurementUnitConverter_0.GetConvertedValue(MarkCirclePoint);
-            MarkCenterCross = configMeasurementUnitConverter_0.GetConvertedValue(MarkCenterCross);
+            MarkDrillingPoint = configMeasurementUnitConverter.GetConvertedValue(MarkDrillingPoint);
+            PierceDrillingPoint = configMeasurementUnitConverter.GetConvertedValue(PierceDrillingPoint);
+            MarkCirclePoint = configMeasurementUnitConverter.GetConvertedValue(MarkCirclePoint);
+            MarkCenterCross = configMeasurementUnitConverter.GetConvertedValue(MarkCenterCross);
         }
 
         public static MarkingOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter0)

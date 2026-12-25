@@ -32,15 +32,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             if (Method0())
             {
-                UnitPoint unitPoint_0 = default;
-                ref UnitPoint reference = ref unitPoint_0;
+                UnitPoint unitPoint = default;
+                ref UnitPoint reference = ref unitPoint;
                 reference = new UnitPoint(0.0 - _offset.X, 0.0 - _offset.Y);
                 if (canvas is CamCanvas camCanvas)
                 {
                     List<CAMShapeTool> list = [.. _drawObjects.OfType<CAMShapeTool>()];
                     list.ForEach(camshapeTool_0 =>
                     {
-                        camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, unitPoint_0);
+                        camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, unitPoint);
                     });
                     list.ForEach(camshapeTool_0 =>
                     {

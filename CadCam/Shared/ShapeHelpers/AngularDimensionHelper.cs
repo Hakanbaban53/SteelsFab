@@ -30,11 +30,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return result;
         }
 
-        private static List<IDrawObject> CreateDimension(LineTool lineTool_0, LineTool lineTool_1, UnitPoint unitPoint_0, DimensionParameter dimensionParameter_0)
+        private static List<IDrawObject> CreateDimension(LineTool lineTool_0, LineTool lineTool_1, UnitPoint unitPoint_0, DimensionParameter dimensionParameter)
         {
             double num = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
-            double num2 = CommonDimensionHelper.GetConnectingLineMinLength();
+            double connectingLineMinLength = CommonDimensionHelper.GetConnectingLineMinLength();
             double double_ = CommonDimensionHelper.GetDimensionTextGuideLineLength();
             List<IDrawObject> list = [];
             UnitPoint unitPoint_1 = lineTool_0.LineParam.StartPoint;
@@ -82,14 +82,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 lineTool_3 = LineTool.GetLine(new LineParameter(unitPoint, line2.LineParam.StartPoint));
             }
-            List<AngleLineInfo> list2 = [];
+            List<AngleLineInfo> angleLineInfos = [];
             AngleLineInfo @class = new()
             {
                 Line = line,
                 Boolean_0 = false
             };
             AngleLineInfo item = @class;
-            list2.Add(item);
+            angleLineInfos.Add(item);
             AngleLineInfo class2 = new()
             {
                 Line = lineTool,
@@ -97,14 +97,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 Boolean_0 = true
             };
             item = class2;
-            list2.Add(item);
+            angleLineInfos.Add(item);
             AngleLineInfo class3 = new()
             {
                 Line = line2,
                 Boolean_0 = false
             };
             item = class3;
-            list2.Add(item);
+            angleLineInfos.Add(item);
             AngleLineInfo class4 = new()
             {
                 Line = lineTool2,
@@ -112,16 +112,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 Boolean_0 = true
             };
             item = class4;
-            list2.Add(item);
-            list2 = [.. list2.OrderBy(class1253_0 => class1253_0.Line.LineParam.Angle)];
+            angleLineInfos.Add(item);
+            angleLineInfos = [.. angleLineInfos.OrderBy(class1253_0 => class1253_0.Line.LineParam.Angle)];
             double num7 = LineHelper.LineAngle(unitPoint, unitPoint_0);
             int num8 = -1;
             int num9 = -1;
-            for (int num10 = 0; num10 < list2.Count; num10++)
+            for (int num10 = 0; num10 < angleLineInfos.Count; num10++)
             {
-                int num11 = (num10 + 1) % list2.Count;
-                double angle = list2[num10].Line.LineParam.Angle;
-                double angle2 = list2[num11].Line.LineParam.Angle;
+                int num11 = (num10 + 1) % angleLineInfos.Count;
+                double angle = angleLineInfos[num10].Line.LineParam.Angle;
+                double angle2 = angleLineInfos[num11].Line.LineParam.Angle;
                 if (num7 > angle && num7 < angle2)
                 {
                     num8 = num10;
@@ -130,90 +130,90 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             if (num8 == -1 && num9 == -1)
             {
-                num8 = list2.Count - 1;
+                num8 = angleLineInfos.Count - 1;
                 num9 = 0;
             }
             double num12 = PointHelper.Distance(unitPoint, unitPoint_0);
-            double angle3 = list2[num8].Line.LineParam.Angle;
-            double angle4 = list2[num9].Line.LineParam.Angle;
+            double angle3 = angleLineInfos[num8].Line.LineParam.Angle;
+            double angle4 = angleLineInfos[num9].Line.LineParam.Angle;
             angle4 = (angle4 < angle3) ? (angle4 + 360.0) : angle4;
             double num13 = Math.Round(Math.Abs(angle3 - angle4), 0);
-            CurveParameter curveParameter = new(unitPoint, num12, list2[num8].Line.LineParam.Angle, list2[num9].Line.LineParam.Angle)
+            CurveParameter curveParameter = new(unitPoint, num12, angleLineInfos[num8].Line.LineParam.Angle, angleLineInfos[num9].Line.LineParam.Angle)
             {
                 Direction = CommonEnums.EArc3PDirection.kCCW
             };
             CurveParameter curveParameter_ = curveParameter;
             CurveTool curve = CurveTool.GetCurve(curveParameter_);
-            dimensionParameter_0.ArcCenterPoint = curve.CurveParam.ArcCenter;
-            if (!list2[num8].Boolean_0)
+            dimensionParameter.ArcCenterPoint = curve.CurveParam.ArcCenter;
+            if (!angleLineInfos[num8].Boolean_0)
             {
-                if (!LineHelper.IsPointInLine(list2[num8].Line.LineParam, curve.CurveParam.StartPoint, 0.0) && !list2[num8].Boolean_0)
+                if (!LineHelper.IsPointInLine(angleLineInfos[num8].Line.LineParam, curve.CurveParam.StartPoint, 0.0) && !angleLineInfos[num8].Boolean_0)
                 {
-                    double num14 = PointHelper.Distance(unitPoint, list2[num8].Line.LineParam.StartPoint);
-                    double num15 = PointHelper.Distance(unitPoint, list2[num8].Line.LineParam.EndPoint);
+                    double num14 = PointHelper.Distance(unitPoint, angleLineInfos[num8].Line.LineParam.StartPoint);
+                    double num15 = PointHelper.Distance(unitPoint, angleLineInfos[num8].Line.LineParam.EndPoint);
                     if (num12 < num14)
                     {
                         LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
                         list.Add(line3);
-                        AddReferencedLine(dimensionParameter_0, line3);
+                        AddReferencedLine(dimensionParameter, line3);
                     }
                     else if (num12 > num15)
                     {
-                        LineTool line4 = LineTool.GetLine(new LineParameter(list2[num8].Line.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                        LineTool line4 = LineTool.GetLine(new LineParameter(angleLineInfos[num8].Line.LineParam.EndPoint, curve.CurveParam.StartPoint));
                         list.Add(line4);
-                        AddReferencedLine(dimensionParameter_0, line4);
+                        AddReferencedLine(dimensionParameter, line4);
                     }
                 }
             }
-            else if (list2[num8].LineTool_0 is { } startExtension)
+            else if (angleLineInfos[num8].LineTool_0 is { } startExtension)
             {
                 if (num12 > startExtension.LineParam.Length)
                 {
-                    LineTool line5 = LineTool.GetLine(new LineParameter(list2[num8].Line.LineParam.StartPoint, curve.CurveParam.StartPoint));
+                    LineTool line5 = LineTool.GetLine(new LineParameter(angleLineInfos[num8].Line.LineParam.StartPoint, curve.CurveParam.StartPoint));
                     list.Add(line5);
-                    AddReferencedLine(dimensionParameter_0, line5);
+                    AddReferencedLine(dimensionParameter, line5);
                 }
             }
             else
             {
                 LineTool line6 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
                 list.Add(line6);
-                AddReferencedLine(dimensionParameter_0, line6);
+                AddReferencedLine(dimensionParameter, line6);
             }
-            if (!list2[num9].Boolean_0)
+            if (!angleLineInfos[num9].Boolean_0)
             {
-                if (!LineHelper.IsPointInLine(list2[num9].Line.LineParam, curve.CurveParam.EndPoint, 0.0) && !list2[num9].Boolean_0)
+                if (!LineHelper.IsPointInLine(angleLineInfos[num9].Line.LineParam, curve.CurveParam.EndPoint, 0.0) && !angleLineInfos[num9].Boolean_0)
                 {
-                    double num16 = PointHelper.Distance(unitPoint, list2[num9].Line.LineParam.StartPoint);
-                    double num17 = PointHelper.Distance(unitPoint, list2[num9].Line.LineParam.EndPoint);
+                    double num16 = PointHelper.Distance(unitPoint, angleLineInfos[num9].Line.LineParam.StartPoint);
+                    double num17 = PointHelper.Distance(unitPoint, angleLineInfos[num9].Line.LineParam.EndPoint);
                     if (num12 < num16)
                     {
                         LineTool line7 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
                         list.Add(line7);
-                        AddReferencedLine(dimensionParameter_0, line7);
+                        AddReferencedLine(dimensionParameter, line7);
                     }
                     else if (num12 > num17)
                     {
-                        LineTool line8 = LineTool.GetLine(new LineParameter(list2[num9].Line.LineParam.EndPoint, curve.CurveParam.EndPoint));
+                        LineTool line8 = LineTool.GetLine(new LineParameter(angleLineInfos[num9].Line.LineParam.EndPoint, curve.CurveParam.EndPoint));
                         list.Add(line8);
-                        AddReferencedLine(dimensionParameter_0, line8);
+                        AddReferencedLine(dimensionParameter, line8);
                     }
                 }
             }
-            else if (list2[num9].LineTool_0 is { } endExtension)
+            else if (angleLineInfos[num9].LineTool_0 is { } endExtension)
             {
                 if (num12 > endExtension.LineParam.Length)
                 {
-                    LineTool line9 = LineTool.GetLine(new LineParameter(list2[num9].Line.LineParam.StartPoint, curve.CurveParam.EndPoint));
+                    LineTool line9 = LineTool.GetLine(new LineParameter(angleLineInfos[num9].Line.LineParam.StartPoint, curve.CurveParam.EndPoint));
                     list.Add(line9);
-                    AddReferencedLine(dimensionParameter_0, line9);
+                    AddReferencedLine(dimensionParameter, line9);
                 }
             }
             else
             {
                 LineTool line10 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
                 list.Add(line10);
-                AddReferencedLine(dimensionParameter_0, line10);
+                AddReferencedLine(dimensionParameter, line10);
             }
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
             LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, CommonDimensionHelper.ArrowAngle, num);
@@ -221,8 +221,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
             string text = $"{num13} {'°'}";
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
-            UnitPoint unitPoint2 = new(curve.CurveParam.ArcCenter.X - (textBoundingBox.Width / 2.0), curve.CurveParam.ArcCenter.Y + (textBoundingBox.Height / 2.0));
-            TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint2, text, dimensionTextSize);
+            UnitPoint firstPoint = new(curve.CurveParam.ArcCenter.X - (textBoundingBox.Width / 2.0), curve.CurveParam.ArcCenter.Y + (textBoundingBox.Height / 2.0));
+            TextParameter textParameter = CommonDimensionHelper.GetTextParameter(firstPoint, text, dimensionTextSize);
             double arcSweepAngle = ArcHelper.GetArcSweepAngle(num12, textBoundingBox.Width + (4.0 * CommonConstants.MMScan));
             double num18 = LineHelper.LineAngle(unitPoint, curve.CurveParam.ArcCenter);
             double endAngle = num18 - (arcSweepAngle / 2.0);
@@ -238,17 +238,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             };
             CurveTool curve3 = CurveTool.GetCurve(curveParameter3);
             double curveLenght = ArcHelper.GetCurveLenght(curve.CurveParam);
-            if (curveLenght < textBoundingBox.Width + (2.0 * num2))
+            if (curveLenght < textBoundingBox.Width + (2.0 * connectingLineMinLength))
             {
                 double num19 = ArcHelper.GetCurveLenght(curve.CurveParam.Radius, 360.0) - curveLenght;
                 double num20 = (num19 / 2.0) - (2.0 * CommonConstants.MMScan);
-                if (num20 < num2)
+                if (num20 < connectingLineMinLength)
                 {
-                    num2 = num20;
+                    connectingLineMinLength = num20;
                     num = num20 / 4.0;
                     double_ = num20 / 2.0;
                 }
-                double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(num12, num2);
+                double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(num12, connectingLineMinLength);
                 double startAngle = curve2.CurveParam.StartAngle - arcSweepAngle2;
                 CurveParameter curveParameter4 = new(unitPoint, num12, startAngle, curve2.CurveParam.StartAngle)
                 {
@@ -293,17 +293,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 LineTool line11 = LineTool.GetLine(lineParameter_);
                 if (num21 == 0.0)
                 {
-                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line11.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
+                    firstPoint = new UnitPoint(line11.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line11.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
                 else if (num21 == 180.0)
                 {
-                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line11.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
+                    firstPoint = new UnitPoint(line11.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line11.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
                 else if (num21 == 90.0)
                 {
-                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line11.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
+                    firstPoint = new UnitPoint(line11.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line11.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
                 }
-                textParameter.FirstPoint = unitPoint2;
+                textParameter.FirstPoint = firstPoint;
                 list.Add(line11);
             }
             list.Add(curve2);
@@ -316,48 +316,48 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        private static void AddReferencedLine(DimensionParameter dimensionParameter_0, LineTool lineTool_0)
+        private static void AddReferencedLine(DimensionParameter dimensionParameter, LineTool line)
         {
-            if (dimensionParameter_0.ReferencedLine1 == null)
+            if (dimensionParameter.ReferencedLine1 == null)
             {
-                dimensionParameter_0.ReferencedLine1 = lineTool_0;
+                dimensionParameter.ReferencedLine1 = line;
             }
             else
             {
-                dimensionParameter_0.ReferencedLine2 = lineTool_0;
+                dimensionParameter.ReferencedLine2 = line;
             }
         }
 
-        public static LineTool? GetLineObjectFromIdrawObject(IDrawObject idrawObject0, UnitPoint unitPoint0, double double0)
+        public static LineTool? GetLineObjectFromIdrawObject(IDrawObject drawObject, UnitPoint unitPoint, double double0)
         {
             LineTool? result = null;
-            ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.EShape.Line)
+            ArgumentNullException.ThrowIfNull(drawObject);
+            if (drawObject.ObjectType == CommonEnums.EShape.Line)
             {
-                result = idrawObject0 as LineTool;
+                result = drawObject as LineTool;
             }
             else
             {
-                List<IDrawObject> list = [idrawObject0];
-                List<IDrawObject> list2 = ExplodeHelper.ExplodeObjects(list);
-                if (list2 != null && list2.Count > 0)
+                List<IDrawObject> list = [drawObject];
+                List<IDrawObject> drawObjects = ExplodeHelper.ExplodeObjects(list);
+                if (drawObjects != null && drawObjects.Count > 0)
                 {
-                    result = FindLineAt(list2, unitPoint0, double0);
+                    result = FindLineAt(drawObjects, unitPoint, double0);
                 }
             }
             return result;
         }
 
-        private static LineTool? FindLineAt(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
+        private static LineTool? FindLineAt(List<IDrawObject> drawObjects, UnitPoint unitPoint, double double_0)
         {
             LineTool? result = null;
-            List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
+            List<IDrawObject> list = [.. drawObjects.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Line)];
             if (list != null && list.Count > 0)
             {
                 foreach (IDrawObject item in list)
                 {
                     LineTool lineTool = (LineTool)item;
-                    if (LineHelper.IsPointInLine(lineTool.LineParam, unitPoint_0, double_0))
+                    if (LineHelper.IsPointInLine(lineTool.LineParam, unitPoint, double_0))
                     {
                         result = lineTool;
                         break;

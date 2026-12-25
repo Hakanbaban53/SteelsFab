@@ -129,9 +129,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ImageParameter.Scale(double0, double1);
         }
 
-        public void Scale(UnitPoint unitPoint0, double double0, double double1)
+        public void Scale(UnitPoint unitPoint, double double0, double double1)
         {
-            ImageParameter.Scale(unitPoint0, double0, double1);
+            ImageParameter.Scale(unitPoint, double0, double1);
         }
 
         internal override Entity? GetDXFEntity()
@@ -169,13 +169,13 @@ namespace SteelsFab.CadCam.Shared.Core
             List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
-                List<UnitPoint> list2 = [.. ShapeParam.Points];
-                for (int i = 0; i < list2.Count; i++)
+                List<UnitPoint> unitPoints = [.. ShapeParam.Points];
+                for (int i = 0; i < unitPoints.Count; i++)
                 {
-                    UnitPoint unitPoint_0 = list2[i];
-                    if (!list.Exists(isnapPoint_0 => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
+                    UnitPoint unitPoint = unitPoints[i];
+                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(unitPoint)))
                     {
-                        list.Add(new VertexSnapPoint(this, unitPoint_0));
+                        list.Add(new VertexSnapPoint(this, unitPoint));
                     }
                 }
             }
@@ -189,13 +189,13 @@ namespace SteelsFab.CadCam.Shared.Core
         protected override void NonCalculativeSnapPoints(ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
         {
             List<ISnapPoint> list = [];
-            List<UnitPoint> list2 = [.. ShapeParam.Points];
-            for (int i = 0; i < list2.Count; i++)
+            List<UnitPoint> unitPoints = [.. ShapeParam.Points];
+            for (int i = 0; i < unitPoints.Count; i++)
             {
-                UnitPoint unitPoint_0 = list2[i];
-                if (!list.Exists(isnapPoint_0 => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
+                UnitPoint unitPoint = unitPoints[i];
+                if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(unitPoint)))
                 {
-                    list.Add(new VertexSnapPoint(this, unitPoint_0));
+                    list.Add(new VertexSnapPoint(this, unitPoint));
                 }
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);

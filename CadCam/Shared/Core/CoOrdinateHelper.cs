@@ -172,15 +172,15 @@ namespace SteelsFab.CadCam.Shared.Core
             rectangleF_1 = new RectangleF(pointF, sizeF_);
             UnitPerPixel = 0.0;
             double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, rectangleF_0.Width));
-            double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, rectangleF_0.Height));
-            if (num > num2)
+            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, rectangleF_0.Height));
+            if (num > unitPerPixel)
             {
                 UnitPerPixel = num;
                 rectangleF_1.Height = rectangleF_0.Height * UnitPerPixel;
             }
             else
             {
-                UnitPerPixel = num2;
+                UnitPerPixel = unitPerPixel;
                 rectangleF_1.Width = rectangleF_0.Width * UnitPerPixel;
             }
         }
@@ -216,15 +216,15 @@ namespace SteelsFab.CadCam.Shared.Core
             rectangleF_1 = new RectangleF(pointF, sizeF_);
             UnitPerPixel = 0.0;
             double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, int2));
-            double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, int1));
-            if (num > num2)
+            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, int1));
+            if (num > unitPerPixel)
             {
                 UnitPerPixel = num;
                 rectangleF_1.Height = rectangleF_0.Height * UnitPerPixel;
             }
             else
             {
-                UnitPerPixel = num2;
+                UnitPerPixel = unitPerPixel;
                 rectangleF_1.Width = rectangleF_0.Width * UnitPerPixel;
             }
             rectangleF_1 = new RectangleF(rectangleF_1.X, rectangleF_1.Y, rectangleF_1.Width, 0.0 - rectangleF_1.Height);

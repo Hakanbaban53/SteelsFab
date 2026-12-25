@@ -224,9 +224,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public void Clear()
         {
-            CanvasLayers.ForEach(icanvasLayer_9 =>
+            CanvasLayers.ForEach(canvasLayer =>
             {
-                icanvasLayer_9.DeleteAll();
+                canvasLayer.DeleteAll();
             });
         }
 

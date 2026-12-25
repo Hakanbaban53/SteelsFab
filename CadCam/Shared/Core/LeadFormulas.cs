@@ -13,17 +13,17 @@ internal class LeadFormulas
 
     internal const double double_5 = 20.0;
 
-    internal static double Smethod_0(Configuration configuration_0)
+    internal static double Smethod_0(Configuration configuration)
     {
-        double num = Smethod1(configuration_0, bool_0: false);
+        double num = Smethod1(configuration, bool_0: false);
         double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(num);
         return piercingHoleRadius * 2.0 * 2.0;
     }
 
-    internal static double Smethod1(Configuration configuration_0, bool bool_0)
+    internal static double Smethod1(Configuration configuration, bool bool_0)
     {
-        double result = configuration_0.LeadCuttingOffset;
-        if (configuration_0.IsLaserMachine)
+        double result = configuration.LeadCuttingOffset;
+        if (configuration.IsLaserMachine)
         {
             result = Smethod2(bool_0);
         }
@@ -50,9 +50,9 @@ internal class LeadFormulas
         return class209_0 == null ? null : class209_0.IsOuter ? Smethod10(class209_0) : Smethod13(class209_0);
     }
 
-    internal static double Smethod_6(Configuration configuration_0, bool bool_0)
+    internal static double Smethod_6(Configuration configuration, bool bool_0)
     {
-        return Smethod1(configuration_0, bool_0) * 1.5 / 2.0;
+        return Smethod1(configuration, bool_0) * 1.5 / 2.0;
     }
 
     private static LeadFormulaOutput Smethod8(LeadFormulaInput class209_0)
@@ -371,16 +371,16 @@ internal class LeadFormulas
         return leadFormulaOutput;
     }
 
-    internal static double Smethod14(IDrawObject idrawObject_0)
+    internal static double Smethod14(IDrawObject drawObject)
     {
-        return idrawObject_0 == null
+        return drawObject == null
             ? 0.0
-            : idrawObject_0.ObjectType switch
+            : drawObject.ObjectType switch
             {
-                CommonEnums.EShape.Curve => ((CurveParameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.EShape.Arc3 => ((Arc3Parameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.EShape.Circle => ((CircleParameter)idrawObject_0.ShapeParam).Radius,
-                CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 => ((ArcParameter)idrawObject_0.ShapeParam).Radius,
+                CommonEnums.EShape.Curve => ((CurveParameter)drawObject.ShapeParam).Radius,
+                CommonEnums.EShape.Arc3 => ((Arc3Parameter)drawObject.ShapeParam).Radius,
+                CommonEnums.EShape.Circle => ((CircleParameter)drawObject.ShapeParam).Radius,
+                CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 => ((ArcParameter)drawObject.ShapeParam).Radius,
                 CommonEnums.EShape.Line
                     or CommonEnums.EShape.Rectangle
                     or CommonEnums.EShape.Ellipse

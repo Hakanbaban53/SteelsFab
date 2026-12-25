@@ -18,10 +18,10 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static partial class TypeExtensions
     {
 
-        private static List<IDrawObject> Smethod1(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod1(List<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in drawObjects)
             {
                 CommonEnums.EShape objectType = item.ObjectType;
                 CommonEnums.EOperationMode mode = item.OperationMode.Mode;
@@ -72,15 +72,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static List<IDrawObject> FilterCloseShapeIDrawObjects(this List<IDrawObject> list0)
+        public static List<IDrawObject> FilterCloseShapeIDrawObjects(this List<IDrawObject> drawObjects)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            return Smethod1(list0);
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            return Smethod1(drawObjects);
         }
 
-        public static List<IDrawObject> GetFilterCloseShapeIDrawObjects(this IEnumerable<IDrawObject> list0)
+        public static List<IDrawObject> GetFilterCloseShapeIDrawObjects(this IEnumerable<IDrawObject> drawObjects)
         {
-            return [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension && idrawObject_0.ObjectType != CommonEnums.EShape.Text && idrawObject_0.ObjectType != CommonEnums.EShape.MText && idrawObject_0.ObjectType != CommonEnums.EShape.Insert && idrawObject_0.ObjectType != CommonEnums.EShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.EShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Marking && idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape)];
+            return [.. drawObjects.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension && drawObject.ObjectType != CommonEnums.EShape.Text && drawObject.ObjectType != CommonEnums.EShape.MText && drawObject.ObjectType != CommonEnums.EShape.Insert && drawObject.ObjectType != CommonEnums.EShape.ErrorTool && drawObject.ObjectType != CommonEnums.EShape.Remnant && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Marking && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape)];
         }
 
         private static List<IDrawObject> Smethod2(IReadOnlyList<IDrawObject> list_0, bool preserveOperations = false)
@@ -125,10 +125,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return list.FilterCloseShapeIDrawObjects();
         }
 
-        private static List<IDrawObject> Smethod4(IDrawObject idrawObject_0)
+        private static List<IDrawObject> Smethod4(IDrawObject drawObject)
         {
             List<IDrawObject> list = [];
-            if (idrawObject_0.ShapeParam is not InsertParameter { InsertObjects: var insertObjects })
+            if (drawObject.ShapeParam is not InsertParameter { InsertObjects: var insertObjects })
             {
                 return list;
             }
@@ -151,10 +151,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static IReadOnlyList<IDrawObject> FilterIdrawObjectsForInsertTool(this IReadOnlyList<IDrawObject> list0)
+        public static IReadOnlyList<IDrawObject> FilterIdrawObjectsForInsertTool(this IReadOnlyList<IDrawObject> drawObjects)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            return Smethod2(list0);
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            return Smethod2(drawObjects);
         }
 
         internal static List<IDrawObject> ExpandInsertsForTransfer(this List<IDrawObject> drawing)
@@ -162,9 +162,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return Smethod2(drawing, preserveOperations: true);
         }
 
-        public static List<IDrawObject> CloneWithSameId(this IReadOnlyList<IDrawObject> list0)
+        public static List<IDrawObject> CloneWithSameId(this IReadOnlyList<IDrawObject> drawObjects)
         {
-            return [.. list0.Select(idrawObject_0 =>
+            return [.. drawObjects.Select(idrawObject_0 =>
             {
                 IDrawObject drawObject = idrawObject_0.Clone();
                 drawObject.Id = idrawObject_0.Id;
@@ -178,9 +178,9 @@ namespace SteelsFab.CadCam.Shared.Core
             streamWriter0.WriteLine(string0);
         }
 
-        public static bool IsNullOrEmpty([NotNullWhen(false)] this StringBuilder? stringBuilder0)
+        public static bool IsNullOrEmpty([NotNullWhen(false)] this StringBuilder? stringBuilder)
         {
-            return stringBuilder0 == null || stringBuilder0.Length <= 0;
+            return stringBuilder == null || stringBuilder.Length <= 0;
         }
 
         public static double ToPercentage(this double double1, int int0)
@@ -200,19 +200,19 @@ namespace SteelsFab.CadCam.Shared.Core
             return drawObject;
         }
 
-        [return: NotNullIfNotNull(nameof(list0))]
-        public static List<IDrawObject>? CloneWithSameId(this List<IDrawObject>? list0, bool bool0)
+        [return: NotNullIfNotNull(nameof(drawObjects))]
+        public static List<IDrawObject>? CloneWithSameId(this List<IDrawObject>? drawObjects, bool bool0)
         {
-            if (list0 == null)
+            if (drawObjects == null)
             {
                 return null;
             }
             if (!bool0)
             {
-                return list0.CloneWithSameId();
+                return drawObjects.CloneWithSameId();
             }
             List<IDrawObject> list = [];
-            foreach (IDrawObject item in list0)
+            foreach (IDrawObject item in drawObjects)
             {
                 IDrawObject drawObject = item.Clone();
                 drawObject.Id = item.Id;
@@ -243,43 +243,43 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        [return: NotNullIfNotNull(nameof(closeShapeTool0))]
-        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShapeTool0)
+        [return: NotNullIfNotNull(nameof(closeShape))]
+        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShape)
         {
-            if (closeShapeTool0 == null)
+            if (closeShape == null)
             {
                 return null;
             }
-            List<IDrawObject> collection = closeShapeTool0.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool0.Clone();
-            closeShapeTool.Id = closeShapeTool0.Id;
-            closeShapeTool.IsTopBevelDirty = closeShapeTool0.IsTopBevelDirty;
-            closeShapeTool.IsBottomBevelDirty = closeShapeTool0.IsBottomBevelDirty;
+            List<IDrawObject> collection = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
+            closeShapeTool.Id = closeShape.Id;
+            closeShapeTool.IsTopBevelDirty = closeShape.IsTopBevelDirty;
+            closeShapeTool.IsBottomBevelDirty = closeShape.IsBottomBevelDirty;
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(collection);
             return closeShapeTool;
         }
 
-        [return: NotNullIfNotNull(nameof(closeShapeTool0))]
-        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShapeTool0, bool bool0)
+        [return: NotNullIfNotNull(nameof(closeShape))]
+        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShape, bool bool0)
         {
-            if (closeShapeTool0 == null)
+            if (closeShape == null)
             {
                 return null;
             }
             if (!bool0)
             {
-                return closeShapeTool0.CloneWithSameId();
+                return closeShape.CloneWithSameId();
             }
-            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool0.Clone();
-            closeShapeTool.Id = closeShapeTool0.Id;
-            closeShapeTool.IsTopBevelDirty = closeShapeTool0.IsTopBevelDirty;
-            closeShapeTool.IsBottomBevelDirty = closeShapeTool0.IsBottomBevelDirty;
-            CloseShapeTool? topBevelCloseShape = closeShapeTool0.TopBevelCloseShape.CloneWithSameId();
+            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
+            closeShapeTool.Id = closeShape.Id;
+            closeShapeTool.IsTopBevelDirty = closeShape.IsTopBevelDirty;
+            closeShapeTool.IsBottomBevelDirty = closeShape.IsBottomBevelDirty;
+            CloseShapeTool? topBevelCloseShape = closeShape.TopBevelCloseShape.CloneWithSameId();
             closeShapeTool.SetTopBevelCloseShape(topBevelCloseShape);
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool0.BottomBevelCloseShape.CloneWithSameId();
+            CloseShapeTool? bottomBevelCloseShape = closeShape.BottomBevelCloseShape.CloneWithSameId();
             closeShapeTool.SetBottomBevelCloseShape(bottomBevelCloseShape);
-            List<IDrawObject> list = closeShapeTool0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0);
+            List<IDrawObject> list = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0);
             if (list != null)
             {
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
@@ -364,15 +364,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return cancellationToken0.CanBeCanceled && cancellationToken0.IsCancellationRequested;
         }
 
-        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> list0, params CommonEnums.EShape[] eShape0)
+        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> drawObjects, params CommonEnums.EShape[] eShape0)
         {
             List<IDrawObject> list = [];
-            if (list0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return list;
             }
             HashSet<CommonEnums.EShape> hashSet = [.. eShape0];
-            foreach (IDrawObject item in list0)
+            foreach (IDrawObject item in drawObjects)
             {
                 if (!hashSet.Contains(item.ObjectType))
                 {
@@ -382,15 +382,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> list0, params CommonEnums.EOperationMode[] eOperationMode0)
+        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> drawObjects, params CommonEnums.EOperationMode[] eOperationMode0)
         {
             List<IDrawObject> list = [];
-            if (list0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return list;
             }
             HashSet<CommonEnums.EOperationMode> hashSet = [.. eOperationMode0];
-            foreach (IDrawObject item in list0)
+            foreach (IDrawObject item in drawObjects)
             {
                 if (!hashSet.Contains(item.OperationMode.Mode))
                 {
@@ -462,17 +462,17 @@ namespace SteelsFab.CadCam.Shared.Core
             return bevelCutProcessType0 == BevelCutProcessType.OnePiercing;
         }
 
-        public static void UpdateParameterAsPerSide(this CloseShapeTool? closeShapeTool0, List<IDrawObject> list0)
+        public static void UpdateParameterAsPerSide(this CloseShapeTool? closeShape, List<IDrawObject> drawObjects)
         {
             try
             {
-                ShapeHelper.ConvertCurveToArc(list0, bool0: true);
-                ArgumentNullException.ThrowIfNull(list0);
-                for (int i = 0; i < list0.Count; i++)
+                ShapeHelper.ConvertCurveToArc(drawObjects, bool0: true);
+                ArgumentNullException.ThrowIfNull(drawObjects);
+                for (int i = 0; i < drawObjects.Count; i++)
                 {
-                    IDrawObject idrawObject_0 = list0[i];
-                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
-                    IDrawObject? drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects.FirstOrDefault(d => d.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal));
+                    IDrawObject idrawObject_0 = drawObjects[i];
+                    ArgumentNullException.ThrowIfNull(closeShape);
+                    IDrawObject? drawObject = closeShape.CloseShapeParam.DrawingObjects.FirstOrDefault(d => d.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal));
                     if (!(drawObject ?? throw new UnreachableException("drawObject has no value.")).ShapeParam.HasBevel() || drawObject.BevelObjects == null)
                     {
                         continue;

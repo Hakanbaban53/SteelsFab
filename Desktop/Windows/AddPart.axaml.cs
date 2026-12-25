@@ -93,7 +93,7 @@ namespace SteelsFab.Desktop.Windows
 
         public bool IsAddPart { get; set; }
 
-        public List<AddPartDataGrid> SelectedShapes => [.. observableCollection_0.OrderByDescending(addPartDataGrid_0 => addPartDataGrid_0.Width * addPartDataGrid_0.Height)];
+        public List<AddPartDataGrid> SelectedShapes => [.. observableCollection_0.OrderByDescending(addPartDataGrid => addPartDataGrid.Width * addPartDataGrid.Height)];
 
         public AddPart()
         {
@@ -331,35 +331,35 @@ namespace SteelsFab.Desktop.Windows
             return Task.Run(() =>
             {
                 NestingShapeGroupList.Clear();
-                foreach (AddPartDataGrid item3 in parts)
+                foreach (AddPartDataGrid addPartDataGrid in parts)
                 {
-                    if (item3 == null)
+                    if (addPartDataGrid == null)
                     {
                         return false;
                     }
-                    CAMShapeTool cAMShapeTool = (CAMShapeTool)item3.DrawingShapes.First();
+                    CAMShapeTool cAMShapeTool = (CAMShapeTool)addPartDataGrid.DrawingShapes.First();
                     if (cAMShapeTool.BoundingBox.Width <= CommonConstants.MMScan || !(cAMShapeTool.BoundingBox.Height > CommonConstants.MMScan))
                     {
                         return false;
                     }
                     cAMShapeTool = NestingHelper.GetBestRotation(cAMShapeTool);
-                    cAMShapeTool.Data = item3.FilePath;
+                    cAMShapeTool.Data = addPartDataGrid.FilePath;
                     cAMShapeTool.Rotation = 1;
-                    if (item3.OffsetDrawingShapes.IsNullOrEmpty())
+                    if (addPartDataGrid.OffsetDrawingShapes.IsNullOrEmpty())
                     {
                         CAMShapeTool? cAMShapeTool2 = ShapeOffsetHelper.OffsetCamShape(double_1 / 2.0, (CAMShapeTool)cAMShapeTool.Clone());
                         if (cAMShapeTool2 != null)
                         {
-                            item3.OffsetDrawingShapes.Add(cAMShapeTool2);
+                            addPartDataGrid.OffsetDrawingShapes.Add(cAMShapeTool2);
                         }
                         else
                         {
-                            item3.OffsetDrawingShapes.Add((CAMShapeTool)cAMShapeTool.Clone());
+                            addPartDataGrid.OffsetDrawingShapes.Add((CAMShapeTool)cAMShapeTool.Clone());
                         }
                     }
                     else
                     {
-                        CAMShapeTool cAMShapeTool3 = (CAMShapeTool)item3.OffsetDrawingShapes.First();
+                        CAMShapeTool cAMShapeTool3 = (CAMShapeTool)addPartDataGrid.OffsetDrawingShapes.First();
                         cAMShapeTool3.RotateShape(cAMShapeTool.RotationAngleAdjusted, cAMShapeTool3.BoundingBoxCenter);
                         cAMShapeTool3.Rotation = 1;
                         cAMShapeTool3.RotationAngle = 0.0;
@@ -371,7 +371,7 @@ namespace SteelsFab.Desktop.Windows
                     NestingHelper.AddRotationsToRealShapes(cAMShapeTool);
                     if (automatic)
                     {
-                        NestingShapeGroup item = new(cAMShapeTool, item3.Quantity);
+                        NestingShapeGroup item = new(cAMShapeTool, addPartDataGrid.Quantity);
                         NestingShapeGroupList.Add(item);
                     }
                     else
@@ -726,11 +726,11 @@ namespace SteelsFab.Desktop.Windows
             e.Row.Header = (e.Row.Index + 1).ToString(CultureInfo.CurrentCulture);
         }
 
-        private static void ShowSelectedPartPreview(AddPartDataGrid addPartDataGrid_0)
+        private static void ShowSelectedPartPreview(AddPartDataGrid addPartDataGrid)
         {
             if (ApplicationInfo.IsPipeCAM())
             {
-                _ = (addPartDataGrid_0?.DrawingShapes.FirstOrDefault());
+                _ = (addPartDataGrid?.DrawingShapes.FirstOrDefault());
             }
         }
 
@@ -836,9 +836,9 @@ namespace SteelsFab.Desktop.Windows
                 {
                     if (num < observableCollection_0.Count)
                     {
-                        string string_0 = observableCollection_0[num].FilePath;
+                        string filePath = observableCollection_0[num].FilePath;
                         string shapeName = observableCollection_0[num].ShapeName;
-                        if (File.Exists(string_0))
+                        if (File.Exists(filePath))
                         {
                             CAMShapeTool? cAMShapeTool = observableCollection_0[num].DrawingShapes.First() as CAMShapeTool;
                             if (cAMShapeTool!.CAMShapeParam.ClosedShapeOuterLayer == null)
@@ -846,25 +846,25 @@ namespace SteelsFab.Desktop.Windows
                                 break;
                             }
                             cAMShapeTool.DrawingFillColor = observableCollection_0[num].DrawingFillColor;
-                            cAMShapeTool.Data = string_0;
+                            cAMShapeTool.Data = filePath;
                             cAMShapeTool.ShapeName = shapeName;
                             list.Add(cAMShapeTool);
                             int quantity = observableCollection_0[num].Quantity;
                             dictionary[cAMShapeTool.Id] = quantity;
-                            NestingShape? nestingShape = list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0);
+                            NestingShape? nestingShape = list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == filePath);
                             if (nestingShape == null)
                             {
                                 list2.Add(new NestingShape
                                 {
                                     ShapeName = shapeName,
-                                    ShapeFilePath = string_0,
+                                    ShapeFilePath = filePath,
                                     Quantity = quantity,
                                     Notes = observableCollection_0[num].Notes
                                 });
                             }
                             else
                             {
-                                list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0)!.Quantity += quantity;
+                                list2.Find(nestingShape_0 => nestingShape_0.ShapeFilePath == filePath)!.Quantity += quantity;
                             }
                             num++;
                             continue;
@@ -1419,7 +1419,7 @@ namespace SteelsFab.Desktop.Windows
             return OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target);
         }
 
-        private async Task ValidatePart(string string_3, List<IDrawObject> list_2, CAMShapeTool? camshapeTool_0)
+        private async Task ValidatePart(string pathOfFileToEdit, List<IDrawObject> list_2, CAMShapeTool? camshapeTool_0)
         {
             try
             {
@@ -1428,7 +1428,7 @@ namespace SteelsFab.Desktop.Windows
                     _ = await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), Title, MessageBoxButtons.Ok, MessageBoxIcon.Warning).ConfigureAwait(true);
                     return;
                 }
-                PathOfFileToEdit = string_3;
+                PathOfFileToEdit = pathOfFileToEdit;
                 if (camshapeTool_0 != null && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer != null)
                 {
                     if (!(camshapeTool_0.BoundingBox.Width < CommonConstants.MMScan) && camshapeTool_0.BoundingBox.Height >= CommonConstants.MMScan)
@@ -1439,12 +1439,12 @@ namespace SteelsFab.Desktop.Windows
                         }
                         return;
                     }
-                    await AskToEditShortGeometry(string_3).ConfigureAwait(true);
+                    await AskToEditShortGeometry(pathOfFileToEdit).ConfigureAwait(true);
                     return;
                 }
                 if (camshapeTool_0 != null)
                 {
-                    List<CAMShapeTool> list = BuildShapeFiles(string_3, list_2);
+                    List<CAMShapeTool> list = BuildShapeFiles(pathOfFileToEdit, list_2);
                     if (list.Count > 0)
                     {
                         List<CAMShapeTool> list2 = [];
@@ -1458,7 +1458,7 @@ namespace SteelsFab.Desktop.Windows
                         }
                         if (list2.IsNullOrEmpty())
                         {
-                            await AskToEditShortGeometry(string_3).ConfigureAwait(true);
+                            await AskToEditShortGeometry(pathOfFileToEdit).ConfigureAwait(true);
                         }
                         else if (list2.Any(IsLargeEnoughShape) || await ConfirmShortGeometry(list.First().Data!.ToString()!).ConfigureAwait(true))
                         {
@@ -1470,7 +1470,7 @@ namespace SteelsFab.Desktop.Windows
                         return;
                     }
                 }
-                await ShowShapeError(string_3).ConfigureAwait(true);
+                await ShowShapeError(pathOfFileToEdit).ConfigureAwait(true);
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
             {
@@ -1577,7 +1577,7 @@ namespace SteelsFab.Desktop.Windows
             return offset;
         }
 
-        private void AddShapeRow(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, int int_3, ExtraInfo extraInfo_0,
+        private void AddShapeRow(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, int quantity, ExtraInfo extraInfo_0,
             string? sourcePath = null)
         {
             if (!FormClosed)
@@ -1588,23 +1588,23 @@ namespace SteelsFab.Desktop.Windows
                 string? empty = ApplicationInfo.IsPipeCAM()
                     ? (!Path.GetExtension(text)!.Equals(".pipe", StringComparison.OrdinalIgnoreCase)) ? "#000000" : camshapeTool_0.DrawingFillColor
                     : PartColor(text!);
-                AddPartDataGrid addPartDataGrid_0 = new()
+                AddPartDataGrid addPartDataGrid = new()
                 {
                     DrawingShapes = [camshapeTool_0],
                     ShapeName = Path.GetFileNameWithoutExtension(text)!,
                     FilePath = text!,
                     SourceFilePath = sourcePath!,
-                    Quantity = int_3,
+                    Quantity = quantity,
                     Height = size.Height.Round(2),
                     Width = size.Width.Round(2),
                     DrawingFillColor = empty!,
                     Notes = extraInfo_0 ?? new ExtraInfo()
                 };
-                addPartDataGrid_0.OffsetDrawingShapes.Add(camshapeTool_1);
-                camshapeTool_0.DrawingFillColor = addPartDataGrid_0.DrawingFillColor;
-                camshapeTool_1.DrawingFillColor = addPartDataGrid_0.DrawingFillColor;
-                ShowSelectedPartPreview(addPartDataGrid_0);
-                observableCollection_0.Add(addPartDataGrid_0);
+                addPartDataGrid.OffsetDrawingShapes.Add(camshapeTool_1);
+                camshapeTool_0.DrawingFillColor = addPartDataGrid.DrawingFillColor;
+                camshapeTool_1.DrawingFillColor = addPartDataGrid.DrawingFillColor;
+                ShowSelectedPartPreview(addPartDataGrid);
+                observableCollection_0.Add(addPartDataGrid);
                 ScrollToLastRow();
             }
         }

@@ -319,7 +319,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Dimension Smethod1(string string_5, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType_1, short short_1, string string_6)
+        private static Dimension Smethod1(string string_5, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType, short short_1, string string_6)
         {
             bool bool_ = false;
             if (string_6 == " ")
@@ -329,14 +329,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             string_6 = string_6.Trim();
             if (string_6.Equals("null", StringComparison.OrdinalIgnoreCase) || string_6 == "<>")
             {
-                string_6 = Smethod2(pointF_10, pointF_11, dimensionType_1);
+                string_6 = Smethod2(pointF_10, pointF_11, dimensionType);
             }
-            return new Dimension(string_5, pointF_10, pointF_11, pointF_12, pointF_13, pointF_14, pointF_15, pointF_16, dimensionType_1, short_1, string_6, bool_);
+            return new Dimension(string_5, pointF_10, pointF_11, pointF_12, pointF_13, pointF_14, pointF_15, pointF_16, dimensionType, short_1, string_6, bool_);
         }
 
-        private static string Smethod2(System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, CommonEnums.DimensionType dimensionType_1)
+        private static string Smethod2(System.Drawing.PointF firstPointF, System.Drawing.PointF secondPointF, CommonEnums.DimensionType dimensionType)
         {
-            return Math.Abs((dimensionType_1 == CommonEnums.DimensionType.Horizontal) ? (pointF_10.X - pointF_11.X) : (pointF_10.Y - pointF_11.Y)).ToString(CultureInfo.CurrentCulture);
+            return Math.Abs((dimensionType == CommonEnums.DimensionType.Horizontal) ? (firstPointF.X - secondPointF.X) : (firstPointF.Y - secondPointF.Y)).ToString(CultureInfo.CurrentCulture);
         }
     }
 }

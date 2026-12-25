@@ -32,34 +32,34 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            List<IDrawObject> list2 = ShapeJoiner.FilterJoinableShapes(list);
-            if (list2.IsNullOrEmpty())
+            List<IDrawObject> drawObjects = ShapeJoiner.FilterJoinableShapes(list);
+            if (drawObjects.IsNullOrEmpty())
             {
                 return;
             }
-            List<JoinTool>? list3 = ShapeJoiner.Join(list2);
-            if (list3.IsNullOrEmpty())
+            List<JoinTool>? joins = ShapeJoiner.Join(drawObjects);
+            if (joins.IsNullOrEmpty())
             {
                 return;
             }
             lock (CurrentCanvas.DataModel.UndoRedoBuffer)
             {
                 CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
-                CurrentCanvas.DataModel.DeleteObjects(list2);
-                list3.ForEach(CurrentCanvas.DataModel.AddObject);
-                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(list3.ConvertAll((Converter<JoinTool, IDrawObject>)(joinTool_0 => joinTool_0)));
+                CurrentCanvas.DataModel.DeleteObjects(drawObjects);
+                joins.ForEach(CurrentCanvas.DataModel.AddObject);
+                CurrentCanvas.DataModel.RemoveFromSelectedObjectList(joins.ConvertAll((Converter<JoinTool, IDrawObject>)(joinTool_0 => joinTool_0)));
                 CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = true;
             }
             UndoRedoBunch undoRedoBunch = new();
-            undoRedoBunch.AddUndoRedoCommand(new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list2));
-            undoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [.. list3.OfType<IDrawObject>()]));
+            undoRedoBunch.AddUndoRedoCommand(new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, drawObjects));
+            undoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [.. joins.OfType<IDrawObject>()]));
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBunch);
             Method2();
         }
 
         private void Method2()
         {
-            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsSelected);
+            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(drawObject => drawObject.IsSelected);
             foreach (IDrawObject item in enumerable)
             {
                 item.IsSelected = false;

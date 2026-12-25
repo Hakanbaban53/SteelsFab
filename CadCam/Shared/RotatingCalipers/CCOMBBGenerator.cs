@@ -10,11 +10,11 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
 {
     internal static partial class CCOMBBGenerator
     {
-        public static OBBData? CreateOrientedBoundingBox(IReadOnlyList<UnitPoint> list0)
+        public static OBBData? CreateOrientedBoundingBox(IReadOnlyList<UnitPoint> unitPoints)
         {
             try
             {
-                return Smethod0(list0);
+                return Smethod0(unitPoints);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
@@ -22,10 +22,10 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             return null;
         }
 
-        private static OBBData Smethod0(IReadOnlyList<UnitPoint> list_0)
+        private static OBBData Smethod0(IReadOnlyList<UnitPoint> unitPoints)
         {
             OBBData oBBData = new();
-            Coordinate[] coordinates = [.. list_0.Select(point => new Coordinate(point.XWhole, point.YWhole))];
+            Coordinate[] coordinates = [.. unitPoints.Select(point => new Coordinate(point.XWhole, point.YWhole))];
             Geometry hull = NtsGeometryServices.Instance.CreateGeometryFactory().CreateMultiPointFromCoords(coordinates).ConvexHull();
             Coordinate[] vertices = hull.Coordinates;
             if (hull is Polygon)

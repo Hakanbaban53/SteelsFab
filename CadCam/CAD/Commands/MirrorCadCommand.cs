@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 list_0.Add(item);
                 list_1.Add(item.Clone());
             }
-            List<IDrawObject> list_ = [.. list_1.Where(idrawObject_0 => string.IsNullOrEmpty(idrawObject_0.MarkingGroupId))];
+            List<IDrawObject> list_ = [.. list_1.Where(drawObject => string.IsNullOrEmpty(drawObject.MarkingGroupId))];
             CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_0);
             Method_1();
             bool_4 = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
@@ -159,9 +159,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                     RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list_);
                     UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
                     UnitPoint unitPoint_0 = unitPoint2 - unitPoint;
-                    list.ForEach(idrawObject_0 =>
+                    list.ForEach(drawObject =>
                     {
-                        idrawObject_0.Move(unitPoint_0);
+                        drawObject.Move(unitPoint_0);
                     });
                 }
             }

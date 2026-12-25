@@ -8,24 +8,24 @@ namespace SteelsFab.CadCam.CAM.CommonCut
 {
     internal static class CommonCutHelper
     {
-        public static bool HasCommonCut(CloseShapeTool? closeShapeTool0)
+        public static bool HasCommonCut(CloseShapeTool? closeShape)
         {
-            return closeShapeTool0 != null && HasCommonCut(closeShapeTool0.CloseShapeParam.DrawingObjects);
+            return closeShape != null && HasCommonCut(closeShape.CloseShapeParam.DrawingObjects);
         }
 
-        public static bool HasCommonCut(IReadOnlyList<IDrawObject>? list0)
+        public static bool HasCommonCut(IReadOnlyList<IDrawObject>? drawObjects)
         {
-            return list0 != null && list0.Count != 0 && list0.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore);
+            return drawObjects != null && drawObjects.Count != 0 && drawObjects.Any(drawObject => drawObject.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore);
         }
 
-        public static bool GetTrimmedShapes(bool bool0, double double0, IList<IDrawObject> list0)
+        public static bool GetTrimmedShapes(bool bool0, double double0, IList<IDrawObject> drawObjects)
         {
             do
             {
-                ArgumentNullException.ThrowIfNull(list0);
-                if (list0.Count != 0)
+                ArgumentNullException.ThrowIfNull(drawObjects);
+                if (drawObjects.Count != 0)
                 {
-                    IDrawObject drawObject = bool0 ? list0.First() : list0.Last();
+                    IDrawObject drawObject = bool0 ? drawObjects.First() : drawObjects.Last();
                     switch (drawObject)
                     {
                         case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
@@ -36,7 +36,7 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                                 if (num4 < 0.0)
                                 {
                                     double0 = Math.Abs(num4);
-                                    _ = list0.Remove(curveTool);
+                                    _ = drawObjects.Remove(curveTool);
                                     break;
                                 }
                                 double num5 = num4 * 360.0 / (Math.PI * 2.0 * curveTool.CurveParam.Radius);
@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                                 if (num2 < 0.0)
                                 {
                                     double0 = Math.Abs(num2);
-                                    _ = list0.Remove(lineTool);
+                                    _ = drawObjects.Remove(lineTool);
                                     break;
                                 }
                                 double double_1 = LineHelper.LineAngleR(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);

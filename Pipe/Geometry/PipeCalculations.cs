@@ -593,7 +593,7 @@ namespace SteelsFab.Pipe.Geometry
             double num16 = 90.0 - (w3 - w2);
             double num19;
             double num20;
-            double num21;
+            double circumference;
             double startX = 0.0;
             double startY = 0.0;
             double num24;
@@ -609,88 +609,88 @@ namespace SteelsFab.Pipe.Geometry
             {
                 num27 = num * Math.Sin(num20 / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                num21 = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
+                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
                 if (num20 != -1.0 * num30)
                 {
-                    ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
-                startX = num21 - k1;
+                startX = circumference - k1;
                 startY = num20 + num30;
             }
             for (num20 = 1.0 * num30; num20 >= -1.0 * num30; num20 -= num19)
             {
                 num27 = num * Math.Sin(num20 / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                num21 = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30));
+                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num21 - k1;
+                startX = circumference - k1;
                 startY = num20 + num30;
             }
             num20 = -1.0 * num30;
             num27 = num * Math.Sin(num20 / num);
             num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            num21 = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30));
+            circumference = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
             {
                 num27 = num * Math.Sin(num20 / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                num21 = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
+                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
                 if (num20 != -1.0 * num30)
                 {
-                    ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 2));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 2));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
-                startX = num21 - k1;
+                startX = circumference - k1;
                 startY = num20 + num30;
             }
             for (num20 = 1.0 * num30; num20 >= -1.0 * num30; num20 -= num19)
             {
                 num27 = num * Math.Sin(num20 / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                num21 = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 2));
+                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 2));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num21 - k1;
+                startX = circumference - k1;
                 startY = num20 + num30;
             }
             num20 = -1.0 * num30;
             num27 = num * Math.Sin(num20 / num);
             num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            num21 = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 2));
+            circumference = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 2));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
             {
                 num27 = num * Math.Sin(num20 / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                num21 = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
+                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
                 if (num20 != -1.0 * num30)
                 {
-                    ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 3));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 3));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
-                startX = num21 - k1;
+                startX = circumference - k1;
                 startY = num20 + num30;
             }
             for (num20 = 1.0 * num30; num20 >= -1.0 * num30; num20 -= num19)
             {
                 num27 = num * Math.Sin(num20 / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                num21 = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 3));
+                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 3));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num21 - k1;
+                startX = circumference - k1;
                 startY = num20 + num30;
             }
             num20 = -1.0 * num30;
             num27 = num * Math.Sin(num20 / num);
             num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            num21 = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 3));
+            circumference = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 3));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -704,7 +704,7 @@ namespace SteelsFab.Pipe.Geometry
             num24 = 0.0;
             num25 = 0.0;
             startX = 0.0;
-            num21 = 0.0;
+            circumference = 0.0;
             double num31 = 0.0;
             double num32 = 0.0;
             double num33 = 0.0;
@@ -827,7 +827,7 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (num20 == num41 / 4 * 3)
                 {
-                    Circumference = num21;
+                    Circumference = circumference;
                 }
                 if (num20 != 0.0)
                 {
@@ -865,7 +865,7 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (num20 == num41 / 4 * 3)
                 {
-                    Circumference = num21;
+                    Circumference = circumference;
                 }
                 if (num20 != 0.0)
                 {
@@ -923,7 +923,7 @@ namespace SteelsFab.Pipe.Geometry
             double num3;
             double num4;
             double num5;
-            double num6;
+            double circumference;
             double num7;
             double num8;
             double startX = 0.0;
@@ -960,7 +960,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num16 = num * Math.Sin(num5 / num);
                     num18 = Math.Sqrt(Math.Abs((num2 * num2) - (num16 * num16)));
-                    num6 = (num * Math.Cos(num5 / num) * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
+                    circumference = (num * Math.Cos(num5 / num) * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
                     if (num5 + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
                     {
                         num9 = num5 + num15 + num14 - (Math.PI * 2.0 * num);
@@ -985,10 +985,10 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (num5 != -1.0 * num20 && num12 == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 1));
+                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 1));
                         _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
-                    startX = num6 - expertPipes.offsetlengthK;
+                    startX = circumference - expertPipes.offsetlengthK;
                     startY = num9;
                 }
                 num11 = 0;
@@ -996,7 +996,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num16 = num * Math.Sin(num5 / num);
                     num18 = Math.Sqrt(Math.Abs((num2 * num2) - (num16 * num16)));
-                    num6 = (num * Math.Cos(num5 / num) * Math.Tan(num3 * num13)) - (1.0 / Math.Cos(num3 * num13) * num18);
+                    circumference = (num * Math.Cos(num5 / num) * Math.Tan(num3 * num13)) - (1.0 / Math.Cos(num3 * num13) * num18);
                     if (num5 + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
                     {
                         num9 = num5 + num15 + num14 - (Math.PI * 2.0 * num);
@@ -1021,25 +1021,25 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (num12 == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 1));
+                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 1));
                         _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
-                    startX = num6 - expertPipes.offsetlengthK;
+                    startX = circumference - expertPipes.offsetlengthK;
                     startY = num9;
                 }
                 num5 = -1.0 * num20;
                 num16 = num * Math.Sin(num5 / num);
                 num18 = Math.Sqrt(Math.Abs((num2 * num2) - (num16 * num16)));
-                num6 = (num * Math.Cos(num5 / num) * Math.Tan(num3 * num13)) - (1.0 / Math.Cos(num3 * num13) * num18);
+                circumference = (num * Math.Cos(num5 / num) * Math.Tan(num3 * num13)) - (1.0 / Math.Cos(num3 * num13) * num18);
                 num9 = (!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - (Math.PI * 2.0 * num));
-                num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 1));
+                num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 1));
                 _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 num20 = num * Math.Atan(num21 / num / Math.Sqrt(1.0 - (num21 / num * (num21 / num))));
                 for (num5 = -1.0 * num20; num5 <= num20; num5++)
                 {
                     num16 = num * Math.Sin(num5 / num);
                     num18 = Math.Sqrt(Math.Abs((num21 * num21) - (num16 * num16)));
-                    num6 = (num * Math.Cos(num5 / num) * Math.Tan(num4 * num13)) + (1.0 / Math.Cos(num4 * num13) * num18);
+                    circumference = (num * Math.Cos(num5 / num) * Math.Tan(num4 * num13)) + (1.0 / Math.Cos(num4 * num13) * num18);
                     if (num5 + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
                     {
                         num9 = num5 + num15 + num14 - (Math.PI * 2.0 * num);
@@ -1064,10 +1064,10 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (num5 != -1.0 * num20 && num12 == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 2));
+                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 2));
                         _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
-                    startX = num6 - expertPipes.offsetlengthK;
+                    startX = circumference - expertPipes.offsetlengthK;
                     startY = num9;
                 }
                 num11 = 0;
@@ -1075,7 +1075,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num16 = num * Math.Sin(num5 / num);
                     num18 = Math.Sqrt(Math.Abs((num21 * num21) - (num16 * num16)));
-                    num6 = (num * Math.Cos(num5 / num) * Math.Tan(num4 * num13)) - (1.0 / Math.Cos(num4 * num13) * num18);
+                    circumference = (num * Math.Cos(num5 / num) * Math.Tan(num4 * num13)) - (1.0 / Math.Cos(num4 * num13) * num18);
                     if (num5 + num15 + num14 > Math.PI * 2.0 * num && num11 == 0)
                     {
                         num9 = num5 + num15 + num14 - (Math.PI * 2.0 * num);
@@ -1100,18 +1100,18 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (num12 == 0)
                     {
-                        num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 2));
+                        num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 2));
                         _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
-                    startX = num6 - expertPipes.offsetlengthK;
+                    startX = circumference - expertPipes.offsetlengthK;
                     startY = num9;
                 }
                 num5 = -1.0 * num20;
                 num16 = num * Math.Sin(num5 / num);
                 num18 = Math.Sqrt(Math.Abs((num21 * num21) - (num16 * num16)));
-                num6 = (num * Math.Cos(num5 / num) * Math.Tan(num4 * num13)) - (1.0 / Math.Cos(num4 * num13) * num18);
+                circumference = (num * Math.Cos(num5 / num) * Math.Tan(num4 * num13)) - (1.0 / Math.Cos(num4 * num13) * num18);
                 num9 = (!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - (Math.PI * 2.0 * num));
-                num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 2));
+                num10 = drwList[0].Add(new Line(startX, startY, circumference - expertPipes.offsetlengthK, num9, 2));
                 _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 num10 = drwList[0].Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
                 _ = objIdentifier[0].Add(new DrawingObject(2, num10));
@@ -1130,14 +1130,14 @@ namespace SteelsFab.Pipe.Geometry
                     num24 = num2 * Math.Cos(num5 / num2);
                     num17 = num2 * Math.Sin(num5 / num2);
                     num18 = Math.Sqrt((num * num) - (num24 * num24));
-                    num6 = (num17 * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
+                    circumference = (num17 * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
                     if (num5 == 0.0)
                     {
-                        num25 = num6;
+                        num25 = circumference;
                     }
-                    else if (num6 < num25)
+                    else if (circumference < num25)
                     {
-                        num25 = num6;
+                        num25 = circumference;
                     }
                 }
                 startY = 0.0;
@@ -1147,24 +1147,24 @@ namespace SteelsFab.Pipe.Geometry
                     num24 = num2 * Math.Cos(num5 / num2);
                     num17 = num2 * Math.Sin(num5 / num2);
                     num18 = Math.Sqrt((num * num) - (num24 * num24));
-                    num6 = (num17 * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
+                    circumference = (num17 * Math.Tan(num3 * num13)) + (1.0 / Math.Cos(num3 * num13) * num18);
                     num7 = (num17 * Math.Tan(num4 * num13)) + (1.0 / Math.Cos(num4 * num13) * num18);
-                    num8 = num7 - num6;
+                    num8 = num7 - circumference;
                     if (num8 <= 0.0)
                     {
-                        num6 -= num8;
+                        circumference -= num8;
                     }
                     if (num5 == num23 / 4 * 3)
                     {
-                        Circumference = num6;
+                        Circumference = circumference;
                     }
                     if (num5 != 0.0)
                     {
-                        num10 = drwList[i + 1].Add(new Line(startX, startY, num6, num5));
+                        num10 = drwList[i + 1].Add(new Line(startX, startY, circumference, num5));
                         _ = objIdentifier[i + 1].Add(new DrawingObject(2, num10));
                     }
                     startY = num5;
-                    startX = num6;
+                    startX = circumference;
                 }
             }
         }

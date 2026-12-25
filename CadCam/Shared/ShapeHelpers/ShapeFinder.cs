@@ -77,20 +77,20 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        internal static ShapeHit? FindOutlineHit(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
+        internal static ShapeHit? FindOutlineHit(UnitPoint unitPoint, CamCanvas camCanvas, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
         {
-            return wpfcamCanvas_0.GetCurrentCamShapes()
-                .Select(shape => HitOutline(unitPoint_0, shape, wpfcamCanvas_0, func_0))
+            return camCanvas.GetCurrentCamShapes()
+                .Select(shape => HitOutline(unitPoint, shape, camCanvas, func_0))
                 .FirstOrDefault(hit => hit != null);
         }
 
-        internal static ShapeHit? HitOutline(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
+        internal static ShapeHit? HitOutline(UnitPoint unitPoint, CAMShapeTool camShape, CamCanvas camCanvas, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
         {
             IDrawObject? idrawObject_ = null;
             double double_ = 0.0;
             int int_ = -1;
             CAMShapeTool cAMShapeTool;
-            UnitPoint pointOnShapeBorder = camshapeTool_0.GetPointOnShapeBorder(wpfcamCanvas_0, unitPoint_0, ref idrawObject_, ref double_, ref int_);
+            UnitPoint pointOnShapeBorder = camShape.GetPointOnShapeBorder(camCanvas, unitPoint, ref idrawObject_, ref double_, ref int_);
             if (pointOnShapeBorder.IsEmpty)
             {
                 return null;
@@ -99,45 +99,45 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 throw new UnreachableException("A point on the border belongs to a shape.");
             }
-            if (func_0 != null && !func_0(camshapeTool_0, idrawObject_))
+            if (func_0 != null && !func_0(camShape, idrawObject_))
             {
                 return null;
             }
-            cAMShapeTool = camshapeTool_0;
-            unitPoint_0 = pointOnShapeBorder;
+            cAMShapeTool = camShape;
+            unitPoint = pointOnShapeBorder;
             bool bool_ = int_ > -1;
-            return new ShapeHit(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_);
+            return new ShapeHit(idrawObject_, unitPoint, cAMShapeTool, double_, bool_);
         }
 
-        internal static CloseShapeHit? FindSegmentHit(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
+        internal static CloseShapeHit? FindSegmentHit(UnitPoint unitPoint, CamCanvas camCanvas, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
-            ShapeHit? hit = FindOutlineHit(unitPoint_0, wpfcamCanvas_0, func_0);
-            return hit?.IDrawObject_0 is CloseShapeTool ? GetSegmentHit(hit, unitPoint_0, wpfcamCanvas_0, func_1) : null;
+            ShapeHit? hit = FindOutlineHit(unitPoint, camCanvas, func_0);
+            return hit?.IDrawObject_0 is CloseShapeTool ? GetSegmentHit(hit, unitPoint, camCanvas, func_1) : null;
         }
 
-        internal static CloseShapeHit? HitSegment(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
+        internal static CloseShapeHit? HitSegment(UnitPoint unitPoint, CAMShapeTool camShape, CamCanvas camCanvas, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
-            ShapeHit? hit = HitOutline(unitPoint_0, camshapeTool_0, wpfcamCanvas_0, func_0);
-            return hit == null ? null : GetSegmentHit(hit, unitPoint_0, wpfcamCanvas_0, func_1);
+            ShapeHit? hit = HitOutline(unitPoint, camShape, camCanvas, func_0);
+            return hit == null ? null : GetSegmentHit(hit, unitPoint, camCanvas, func_1);
         }
 
-        internal static CloseShapeHit? GetSegmentHit(ShapeHit class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool>? func_0 = null, double double_0 = -1.0, bool bool_0 = true)
+        internal static CloseShapeHit? GetSegmentHit(ShapeHit class2133_0, UnitPoint unitPoint, CamCanvas camCanvas, Func<IDrawObject, bool>? func_0 = null, double double_0 = -1.0, bool bool_0 = true)
         {
             if (double_0 == -1.0)
             {
-                double_0 = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+                double_0 = camCanvas.CoOrdinateSys.GetHitWidth();
             }
             CloseShapeTool closeShapeTool = (CloseShapeTool)class2133_0.IDrawObject_0;
-            int num = FindSegmentIndex(closeShapeTool, unitPoint_0, double_0, func_0, bool_0);
+            int num = FindSegmentIndex(closeShapeTool, unitPoint, double_0, func_0, bool_0);
             return num == -1
                 ? null
-                : new CloseShapeHit(num, closeShapeTool, unitPoint_0, class2133_0.CAMShapeTool_0, class2133_0.Double_0, class2133_0.Boolean_0);
+                : new CloseShapeHit(num, closeShapeTool, unitPoint, class2133_0.CAMShapeTool_0, class2133_0.Double_0, class2133_0.Boolean_0);
         }
 
-        internal static int FindSegmentIndex(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)
+        internal static int FindSegmentIndex(CloseShapeTool closeShape, UnitPoint unitPoint, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)
         {
             IDrawObject? drawObject = null;
-            List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
             int num = -1;
             for (int i = 0; i < drawingObjects.Count; i++)
             {
@@ -146,7 +146,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 UnitPoint[] polylinePoints = drawObject2.GetPolylinePoints(isAllPoints: true);
                 for (int j = 0; j < polylinePoints.Length - 1; j++)
                 {
-                    if (LineHelper.IsFloatingPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint_0, double_0) && (func_0 == null || func_0(drawObject2)))
+                    if (LineHelper.IsFloatingPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, double_0) && (func_0 == null || func_0(drawObject2)))
                     {
                         if (num == -1)
                         {
@@ -200,52 +200,52 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num;
         }
 
-        internal static ShapeHit? FindBorderHit(CamCanvas? wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
+        internal static ShapeHit? FindBorderHit(CamCanvas? camCanvas, UnitPoint unitPoint, bool bool_0 = true, bool bool_1 = false)
         {
-            return wpfcamCanvas_0?.GetCurrentCamShapes()?
-                .Select(shape => HitBorder(wpfcamCanvas_0, shape, unitPoint_0, bool_0, bool_1))
+            return camCanvas?.GetCurrentCamShapes()?
+                .Select(shape => HitBorder(camCanvas, shape, unitPoint, bool_0, bool_1))
                 .FirstOrDefault(hit => hit != null);
         }
 
-        private static ShapeHit? HitBorder(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
+        private static ShapeHit? HitBorder(CamCanvas camCanvas, CAMShapeTool camShape, UnitPoint unitPoint, bool bool_0, bool bool_1)
         {
             CAMShapeTool cAMShapeTool;
             IDrawObject? idrawObject_ = null;
-            IDrawObject? idrawObject_2 = null;
+            IDrawObject? drawObject = null;
             double double_ = 0.0;
             int int_ = -1;
             BevelCuttingType bevelCuttingType_ = BevelCuttingType.Side;
-            UnitPoint pointOnShapeBorder = camshapeTool_0.GetPointOnShapeBorder(wpfcamCanvas_0, unitPoint_0, ref idrawObject_, ref idrawObject_2, ref double_, ref int_, ref bevelCuttingType_, bool_0, bool_1);
+            UnitPoint pointOnShapeBorder = camShape.GetPointOnShapeBorder(camCanvas, unitPoint, ref idrawObject_, ref drawObject, ref double_, ref int_, ref bevelCuttingType_, bool_0, bool_1);
             if (pointOnShapeBorder.IsEmpty)
             {
                 return null;
             }
-            cAMShapeTool = camshapeTool_0;
-            unitPoint_0 = pointOnShapeBorder;
+            cAMShapeTool = camShape;
+            unitPoint = pointOnShapeBorder;
             bool bool_2 = int_ > -1;
-            return new ShapeHit(idrawObject_ ?? throw new UnreachableException("A point on the border belongs to a shape."), unitPoint_0, cAMShapeTool, double_, bool_2, bevelCuttingType_, idrawObject_2);
+            return new ShapeHit(idrawObject_ ?? throw new UnreachableException("A point on the border belongs to a shape."), unitPoint, cAMShapeTool, double_, bool_2, bevelCuttingType_, drawObject);
         }
 
-        internal static List<CAMShapeTool>? FindShapesAt(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CAMShapeTool>? FindShapesAt(CamCanvas camCanvas, UnitPoint unitPoint, bool bool_0 = true)
         {
-            IEnumerable<RTreeNode> ienumerable_ = wpfcamCanvas_0.DataModel.ActiveLayer.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, wpfcamCanvas_0.CoOrdinateSys.GetHitWidth());
+            IEnumerable<RTreeNode> ienumerable_ = camCanvas.DataModel.ActiveLayer.RTree.Search(unitPoint.XWhole, unitPoint.YWhole, camCanvas.CoOrdinateSys.GetHitWidth());
             List<IDrawObject> list = RTreeHelper.ExtractIDrawObjects(ienumerable_);
             if (list.IsNullOrEmpty())
             {
                 return null;
             }
-            List<CAMShapeTool> list2 = [.. list.OfType<CAMShapeTool>()];
-            return list2.IsNullOrEmpty() ? null : FilterByBoundingBox(list2, unitPoint_0, bool_0);
+            List<CAMShapeTool> camShapes = [.. list.OfType<CAMShapeTool>()];
+            return camShapes.IsNullOrEmpty() ? null : FilterByBoundingBox(camShapes, unitPoint, bool_0);
         }
 
-        internal static List<CAMShapeTool>? FilterByBoundingBox(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CAMShapeTool>? FilterByBoundingBox(List<CAMShapeTool> camShapes, UnitPoint unitPoint, bool bool_0 = true)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (camShapes != null && camShapes.Count != 0)
             {
                 List<CAMShapeTool> list = [];
-                for (int i = 0; i < list_0.Count; i++)
+                for (int i = 0; i < camShapes.Count; i++)
                 {
-                    CAMShapeTool cAMShapeTool = list_0[i];
+                    CAMShapeTool cAMShapeTool = camShapes[i];
                     RectangleF boundingBox = cAMShapeTool.BoundingBox;
                     RectangleF rectangleF_ = RectangleF.Empty;
                     RectangleF rectangleF_2 = RectangleF.Empty;
@@ -263,7 +263,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     RectangleF rectangleF_3 = RectangleF.Union(rectangleF_2, boundingBox);
                     rectangleF_3 = RectangleF.Union(rectangleF_3, rectangleF_);
                     boundingBox = rectangleF_3;
-                    if (RectangleHelper.IsPointInsideRectangle(boundingBox, unitPoint_0))
+                    if (RectangleHelper.IsPointInsideRectangle(boundingBox, unitPoint))
                     {
                         list.Add(cAMShapeTool);
                     }
@@ -273,20 +273,20 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool>? FindContoursAt(List<CAMShapeTool>? list_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CloseShapeTool>? FindContoursAt(List<CAMShapeTool>? camShapes, UnitPoint unitPoint, bool bool_0 = true)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (camShapes != null && camShapes.Count != 0)
             {
                 List<CloseShapeTool> list = [];
-                for (int i = 0; i < list_0.Count; i++)
+                for (int i = 0; i < camShapes.Count; i++)
                 {
-                    CAMShapeTool cAMShapeTool = list_0[i];
+                    CAMShapeTool cAMShapeTool = camShapes[i];
                     if (cAMShapeTool != null)
                     {
-                        List<CloseShapeTool>? list2 = FindContoursOfShapeAt(cAMShapeTool, unitPoint_0, bool_0);
-                        if (list2 != null)
+                        List<CloseShapeTool>? contoursOfShapeAt = FindContoursOfShapeAt(cAMShapeTool, unitPoint, bool_0);
+                        if (contoursOfShapeAt != null)
                         {
-                            list.AddRange(list2);
+                            list.AddRange(contoursOfShapeAt);
                         }
                     }
                 }
@@ -295,54 +295,54 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool>? FindContoursOfShapeAt(CAMShapeTool? camshapeTool_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CloseShapeTool>? FindContoursOfShapeAt(CAMShapeTool? camShape, UnitPoint unitPoint, bool bool_0 = true)
         {
-            return camshapeTool_0 == null
+            return camShape == null
                 ? null
-                : [.. new List<CloseShapeTool?> { camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer }.Concat(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects).SelectMany(contour => FindContourAndBevelsAt(contour, unitPoint_0, bool_0) ?? [])];
+                : [.. new List<CloseShapeTool?> { camShape.CAMShapeParam.ClosedShapeOuterLayer }.Concat(camShape.CAMShapeParam.ClosedShapeInnerObjects).SelectMany(contour => FindContourAndBevelsAt(contour, unitPoint, bool_0) ?? [])];
         }
 
-        private static List<CloseShapeTool>? FindContourAndBevelsAt(CloseShapeTool? closeShapeTool_0, UnitPoint unitPoint_0, bool bool_0)
+        private static List<CloseShapeTool>? FindContourAndBevelsAt(CloseShapeTool? closeShape, UnitPoint unitPoint, bool bool_0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShape == null)
             {
                 return null;
             }
             List<CloseShapeTool> list = [];
             if (bool_0)
             {
-                CloseShapeTool? bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-                if (bottomBevelCloseShape != null && RectangleHelper.IsPointInsideRectangle(bottomBevelCloseShape.BoundingBox, unitPoint_0))
+                CloseShapeTool? bottomBevelCloseShape = closeShape.BottomBevelCloseShape;
+                if (bottomBevelCloseShape != null && RectangleHelper.IsPointInsideRectangle(bottomBevelCloseShape.BoundingBox, unitPoint))
                 {
                     list.Add(bottomBevelCloseShape);
                 }
-                CloseShapeTool? topBevelCloseShape = closeShapeTool_0.TopBevelCloseShape;
-                if (topBevelCloseShape != null && RectangleHelper.IsPointInsideRectangle(topBevelCloseShape.BoundingBox, unitPoint_0))
+                CloseShapeTool? topBevelCloseShape = closeShape.TopBevelCloseShape;
+                if (topBevelCloseShape != null && RectangleHelper.IsPointInsideRectangle(topBevelCloseShape.BoundingBox, unitPoint))
                 {
                     list.Add(topBevelCloseShape);
                 }
             }
-            if (RectangleHelper.IsPointInsideRectangle(closeShapeTool_0.BoundingBox, unitPoint_0))
+            if (RectangleHelper.IsPointInsideRectangle(closeShape.BoundingBox, unitPoint))
             {
-                list.Add(closeShapeTool_0);
+                list.Add(closeShape);
             }
             return list;
         }
 
-        internal static List<IDrawObject>? FindContourObjectsAt(ICanvas icanvas_0, List<CloseShapeTool>? list_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? FindContourObjectsAt(ICanvas canvas, List<CloseShapeTool>? closeShapes, UnitPoint unitPoint)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (closeShapes != null && closeShapes.Count != 0)
             {
                 List<IDrawObject> list = [];
-                for (int i = 0; i < list_0.Count; i++)
+                for (int i = 0; i < closeShapes.Count; i++)
                 {
-                    CloseShapeTool closeShapeTool = list_0[i];
+                    CloseShapeTool closeShapeTool = closeShapes[i];
                     if (closeShapeTool != null)
                     {
-                        List<IDrawObject>? list2 = FindObjectsOfContourAt(icanvas_0, closeShapeTool, unitPoint_0);
-                        if (list2 != null)
+                        List<IDrawObject>? objectsOfContourAt = FindObjectsOfContourAt(canvas, closeShapeTool, unitPoint);
+                        if (objectsOfContourAt != null)
                         {
-                            list.AddRange(list2);
+                            list.AddRange(objectsOfContourAt);
                         }
                     }
                 }
@@ -351,23 +351,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static List<IDrawObject> FindObjectsOfContourAt(ICanvas icanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> FindObjectsOfContourAt(ICanvas canvas, CloseShapeTool closeShape, UnitPoint unitPoint)
         {
-            return FilterUnderPoint(icanvas_0, closeShapeTool_0.CloseShapeParam.DrawingObjects, unitPoint_0);
+            return FilterUnderPoint(canvas, closeShape.CloseShapeParam.DrawingObjects, unitPoint);
         }
 
-        internal static List<IDrawObject> FindLayerObjectsAt(ICanvas icanvas_0, ICanvasLayer icanvasLayer_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> FindLayerObjectsAt(ICanvas canvas, ICanvasLayer canvasLayer, UnitPoint unitPoint)
         {
-            IEnumerable<RTreeNode> nodes = icanvasLayer_0.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, icanvas_0.CoOrdinateSys.GetHitWidth());
-            return FilterUnderPoint(icanvas_0, RTreeHelper.ExtractIDrawObjects(nodes), unitPoint_0);
+            IEnumerable<RTreeNode> nodes = canvasLayer.RTree.Search(unitPoint.XWhole, unitPoint.YWhole, canvas.CoOrdinateSys.GetHitWidth());
+            return FilterUnderPoint(canvas, RTreeHelper.ExtractIDrawObjects(nodes), unitPoint);
         }
 
-        internal static List<IDrawObject> FilterUnderPoint(ICanvas icanvas_0, IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> FilterUnderPoint(ICanvas canvas, IEnumerable<IDrawObject> drawObjects, UnitPoint unitPoint)
         {
-            return ienumerable_0.IsNullOrEmpty() ? [] : [.. ienumerable_0.Where(item => IsUnderPoint(icanvas_0, item, unitPoint_0))];
+            return drawObjects.IsNullOrEmpty() ? [] : [.. drawObjects.Where(item => IsUnderPoint(canvas, item, unitPoint))];
         }
 
-        internal static bool IsUnderPoint(ICanvas icanvas_0, IDrawObject? idrawObject_0, UnitPoint unitPoint_0)
+        internal static bool IsUnderPoint(ICanvas canvas, IDrawObject? idrawObject_0, UnitPoint unitPoint)
         {
             if (idrawObject_0 == null)
             {
@@ -383,39 +383,39 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             RectangleTool displayBoundingRectangle = image.ImageParameter.DisplayBoundingRectangle;
                             if (displayBoundingRectangle != null)
                             {
-                                result = RectangleHelper.IsPointInsideRectangleQuick(displayBoundingRectangle, unitPoint_0);
+                                result = RectangleHelper.IsPointInsideRectangleQuick(displayBoundingRectangle, unitPoint);
                             }
                             break;
                         }
                     case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
-                        if (!(result = CircleHelper.IsPointInsideCircle(circle.CircleParam, unitPoint_0)))
+                        if (!(result = CircleHelper.IsPointInsideCircle(circle.CircleParam, unitPoint)))
                         {
-                            result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                            result = idrawObject_0.PointInObject(canvas, unitPoint);
                         }
                         break;
                     case RectangleTool rectangle when rectangle.ObjectType == CommonEnums.EShape.Rectangle:
-                        if (!(result = RectangleHelper.IsPointInsideRectangleQuick(rectangle, unitPoint_0)))
+                        if (!(result = RectangleHelper.IsPointInsideRectangleQuick(rectangle, unitPoint)))
                         {
-                            result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                            result = idrawObject_0.PointInObject(canvas, unitPoint);
                         }
                         break;
                     case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
-                        if (!(result = EllipseHelper.IsPointInSideEllipse(ellipse.EllipseParam, unitPoint_0)))
+                        if (!(result = EllipseHelper.IsPointInSideEllipse(ellipse.EllipseParam, unitPoint)))
                         {
-                            result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                            result = idrawObject_0.PointInObject(canvas, unitPoint);
                         }
                         break;
                     default:
-                        result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                        result = idrawObject_0.PointInObject(canvas, unitPoint);
                         break;
                     case { ObjectType: CommonEnums.EShape.Polygon }:
                         {
                             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: true);
                             List<UnitPoint> list = [.. polylinePoints.Take(polylinePoints.Length).Distinct()];
                             list.Add(polylinePoints[0]);
-                            if (!(result = ShapeHelper.IsPointInsidePolygon(unitPoint_0, list)))
+                            if (!(result = ShapeHelper.IsPointInsidePolygon(unitPoint, list)))
                             {
-                                result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                                result = idrawObject_0.PointInObject(canvas, unitPoint);
                             }
                             break;
                         }
@@ -428,30 +428,30 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                         {
                             Arc3Parameter arc3Param = arc3.Arc3Param;
-                            if (!(result = ArcHelper.IsPointInsideArcSegment(arc3Param.CenterPoint, arc3Param.Radius, arc3Param.StartAngle, arc3Param.EndAngle, unitPoint_0)))
+                            if (!(result = ArcHelper.IsPointInsideArcSegment(arc3Param.CenterPoint, arc3Param.Radius, arc3Param.StartAngle, arc3Param.EndAngle, unitPoint)))
                             {
-                                result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                                result = idrawObject_0.PointInObject(canvas, unitPoint);
                             }
                             break;
                         }
                     case { ObjectType: CommonEnums.EShape.Line }:
                         if (!idrawObject_0.IsGuideObject())
                         {
-                            result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                            result = idrawObject_0.PointInObject(canvas, unitPoint);
                         }
                         break;
                     case { ObjectType: CommonEnums.EShape.Arc }:
                     case { ObjectType: CommonEnums.EShape.Arc2 }:
                         {
                             ArcParameter arcParam = ((ArcTool)idrawObject_0).ArcParam;
-                            if (!(result = ArcHelper.IsPointInsideArcSegment(arcParam.CenterPoint, arcParam.Radius, arcParam.StartAngle, arcParam.EndAngle, unitPoint_0)))
+                            if (!(result = ArcHelper.IsPointInsideArcSegment(arcParam.CenterPoint, arcParam.Radius, arcParam.StartAngle, arcParam.EndAngle, unitPoint)))
                             {
-                                result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                                result = idrawObject_0.PointInObject(canvas, unitPoint);
                             }
                             break;
                         }
                     default:
-                        result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                        result = idrawObject_0.PointInObject(canvas, unitPoint);
                         break;
                     case { ObjectType: CommonEnums.EShape.JoinTool }:
                         {
@@ -459,7 +459,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             for (int i = 0; i < (jointToolParameter ?? throw new UnreachableException("jointToolParameter has no value.")).DrawingObjects.Count; i++)
                             {
                                 IDrawObject idrawObject_1 = jointToolParameter.DrawingObjects[i];
-                                if (result = IsUnderPoint(icanvas_0, idrawObject_1, unitPoint_0))
+                                if (result = IsUnderPoint(canvas, idrawObject_1, unitPoint))
                                 {
                                     break;
                                 }
@@ -467,9 +467,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             break;
                         }
                     case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
-                        if (!(result = CircleHelper.IsPointInsideCircle(curve.CurveParam.CenterPoint, curve.CurveParam.Radius, unitPoint_0)))
+                        if (!(result = CircleHelper.IsPointInsideCircle(curve.CurveParam.CenterPoint, curve.CurveParam.Radius, unitPoint)))
                         {
-                            result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
+                            result = idrawObject_0.PointInObject(canvas, unitPoint);
                         }
                         break;
                 }
@@ -477,15 +477,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return result;
         }
 
-        internal static List<IDrawObject>? FilterPointInObject(ICanvas icanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? FilterPointInObject(ICanvas canvas, List<IDrawObject> drawObjects, UnitPoint unitPoint)
         {
-            if (list_0 != null && list_0.Count != 0 && !unitPoint_0.IsEmpty)
+            if (drawObjects != null && drawObjects.Count != 0 && !unitPoint.IsEmpty)
             {
                 List<IDrawObject> list = [];
-                for (int i = 0; i < list_0.Count; i++)
+                for (int i = 0; i < drawObjects.Count; i++)
                 {
-                    IDrawObject drawObject = list_0[i];
-                    if (drawObject != null && drawObject.PointInObject(icanvas_0, unitPoint_0))
+                    IDrawObject drawObject = drawObjects[i];
+                    if (drawObject != null && drawObject.PointInObject(canvas, unitPoint))
                     {
                         list.Add(drawObject);
                     }
@@ -495,9 +495,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static CAMShapeTool? FindShapeByUniqueId(CamCanvas wpfcamCanvas_0, string string_0)
+        internal static CAMShapeTool? FindShapeByUniqueId(CamCanvas camCanvas, string string_0)
         {
-            return wpfcamCanvas_0.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+            return camCanvas.DataModel.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
     }
 }

@@ -25,33 +25,33 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
 
-            double num3 = 0.0;
-            double num4 = 0.0;
+            double usedWidth = 0.0;
+            double usedHeight = 0.0;
             Configuration configuration = Configuration.GetConfiguration();
             double num = configuration.SheetWidth;
-            double num2 = configuration.SheetHeight;
+            double height = configuration.SheetHeight;
             if (wPFCamCanvas.GetCamShapes().Any())
             {
                 foreach (CAMShapeTool camShape in wPFCamCanvas.GetCamShapes())
                 {
-                    if (camShape.BoundingBox.Right > num3)
+                    if (camShape.BoundingBox.Right > usedWidth)
                     {
-                        num3 = camShape.BoundingBox.Right;
+                        usedWidth = camShape.BoundingBox.Right;
                     }
-                    if (camShape.BoundingBox.Bottom > num4)
+                    if (camShape.BoundingBox.Bottom > usedHeight)
                     {
-                        num4 = camShape.BoundingBox.Bottom;
+                        usedHeight = camShape.BoundingBox.Bottom;
                     }
                 }
-                num4 = Math.Round(num4, 3) + configuration.SheetTopMargin;
-                num3 = Math.Round(num3, 3) + configuration.SheetRightMargin;
+                usedHeight = Math.Round(usedHeight, 3) + configuration.SheetTopMargin;
+                usedWidth = Math.Round(usedWidth, 3) + configuration.SheetRightMargin;
             }
             NewSheetSize newSheetSize = new()
             {
-                Height = num2,
-                UsedHeight = num4,
+                Height = height,
+                UsedHeight = usedHeight,
                 Width = num,
-                UsedWidth = num3
+                UsedWidth = usedWidth
             };
             if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.SheetSize, newSheetSize).ConfigureAwait(true))
             {

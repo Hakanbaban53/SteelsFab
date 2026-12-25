@@ -171,9 +171,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void ShowLinearDimension(CommonEnums.DimensionType current, UnitPoint mousePoint, IDrawObject? idrawObject_2, IDrawObject? idrawObject_3)
+        private void ShowLinearDimension(CommonEnums.DimensionType current, UnitPoint mousePoint, IDrawObject? firstDrawObject, IDrawObject? secondDrawObject)
         {
-            if (idrawObject_2 is null)
+            if (firstDrawObject is null)
             {
                 return;
             }
@@ -182,7 +182,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 case CommonEnums.DimensionType.Horizontal:
                     {
-                        HorizontalDimensionParameter horizontalDimensionParameter = new(mousePoint, idrawObject_2, idrawObject_3)
+                        HorizontalDimensionParameter horizontalDimensionParameter = new(mousePoint, firstDrawObject, secondDrawObject)
                         {
                             Step1point = firstPoint,
                             Step2point = secondPoint
@@ -192,7 +192,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        VerticalDimensionParameter verticalDimensionParameter = new(mousePoint, idrawObject_2, idrawObject_3)
+                        VerticalDimensionParameter verticalDimensionParameter = new(mousePoint, firstDrawObject, secondDrawObject)
                         {
                             Step1point = firstPoint,
                             Step2point = secondPoint,
@@ -203,7 +203,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommonEnums.DimensionType.Align:
                     {
-                        AlignDimensionParameter alignDimensionParameter = new(mousePoint, idrawObject_2, idrawObject_3)
+                        AlignDimensionParameter alignDimensionParameter = new(mousePoint, firstDrawObject, secondDrawObject)
                         {
                             Step1point = firstPoint,
                             Step2point = secondPoint,
@@ -226,9 +226,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void ShowRadiusDimension(UnitPoint mousePoint, IDrawObject idrawObject_2, IDrawObject? idrawObject_3 = null)
+        private void ShowRadiusDimension(UnitPoint mousePoint, IDrawObject firstDrawObject, IDrawObject? secondDrawObject = null)
         {
-            RadiusDimensionParameter radiusDimensionParameter = new(mousePoint, idrawObject_2, idrawObject_3)
+            RadiusDimensionParameter radiusDimensionParameter = new(mousePoint, firstDrawObject, secondDrawObject)
             {
                 Step1point = mousePoint,
                 Step3point = mousePoint
@@ -241,9 +241,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void ShowDiameterDimension(UnitPoint mousePoint, IDrawObject idrawObject_2, IDrawObject? idrawObject_3 = null)
+        private void ShowDiameterDimension(UnitPoint mousePoint, IDrawObject firstDrawObject, IDrawObject? secondDrawObject = null)
         {
-            DiameterDimensionParameter diameterDimensionParameter = new(mousePoint, idrawObject_2, idrawObject_3);
+            DiameterDimensionParameter diameterDimensionParameter = new(mousePoint, firstDrawObject, secondDrawObject);
             CompositeDimensionTool dimesion = DiameterDimensionTool.GetDimesion(diameterDimensionParameter);
             diameterDimensionParameter.Step3point = mousePoint;
             if (dimesion != null)
@@ -272,7 +272,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private CommonEnums.DimensionType TypeForTextAt(CommonEnums.DimensionType current, UnitPoint mousePoint, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private CommonEnums.DimensionType TypeForTextAt(CommonEnums.DimensionType current, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             if (!isTypeAutomatic)
             {
@@ -280,13 +280,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (current is not CommonEnums.DimensionType.Radius and not CommonEnums.DimensionType.Diameter)
             {
-                bool flag = IsBetween(mousePoint.X, unitPoint_5.X, unitPoint_6.X);
-                bool flag2 = IsBetween(mousePoint.Y, unitPoint_5.Y, unitPoint_6.Y);
+                bool flag = IsBetween(mousePoint.X, firstUnitPoint.X, secondUnitPoint.X);
+                bool flag2 = IsBetween(mousePoint.Y, firstUnitPoint.Y, secondUnitPoint.Y);
                 return current == CommonEnums.DimensionType.Horizontal && flag
                     ? CommonEnums.DimensionType.Horizontal
                     : current == CommonEnums.DimensionType.Vertical && flag2
                     ? CommonEnums.DimensionType.Vertical
-                    : current == CommonEnums.DimensionType.Align && IsBesideSegment(mousePoint, unitPoint_5, unitPoint_6)
+                    : current == CommonEnums.DimensionType.Align && IsBesideSegment(mousePoint, firstUnitPoint, secondUnitPoint)
                     ? CommonEnums.DimensionType.Align
                     : flag ? CommonEnums.DimensionType.Horizontal : flag2 ? CommonEnums.DimensionType.Vertical : CommonEnums.DimensionType.Align;
             }
@@ -294,9 +294,9 @@ namespace SteelsFab.CadCam.CAD.Commands
         }
 
         /// <returns>Whether the point lies beside the line between the two points, not past either end.</returns>
-        private static bool IsBesideSegment(UnitPoint mousePoint, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static bool IsBesideSegment(UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return IsBesideEnd(mousePoint, unitPoint_5, unitPoint_6) && IsBesideEnd(mousePoint, unitPoint_6, unitPoint_5);
+            return IsBesideEnd(mousePoint, firstUnitPoint, secondUnitPoint) && IsBesideEnd(mousePoint, secondUnitPoint, firstUnitPoint);
         }
 
         /// <returns>Whether the point is within a right angle of the line, seen from <paramref name="end"/>.</returns>
@@ -308,9 +308,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 || LineHelper.IsAngleInBetween(direction, along, (along + 90.0 + 360.0) % 360.0);
         }
 
-        private static bool CanMeasure([NotNullWhen(true)] IDrawObject? idrawObject_2)
+        private static bool CanMeasure([NotNullWhen(true)] IDrawObject? drawObject)
         {
-            return idrawObject_2 != null && idrawObject_2.ObjectType switch
+            return drawObject != null && drawObject.ObjectType switch
             {
                 CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.CAMShape or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve or CommonEnums.EShape.JoinTool => true,
                 CommonEnums.EShape.Ellipse
@@ -348,11 +348,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             };
         }
 
-        private static void OrderBottomUp(ref UnitPoint mousePoint, ref UnitPoint unitPoint_5)
+        private static void OrderBottomUp(ref UnitPoint mousePoint, ref UnitPoint unitPoint)
         {
-            if (mousePoint.YWhole > unitPoint_5.YWhole)
+            if (mousePoint.YWhole > unitPoint.YWhole)
             {
-                (unitPoint_5, mousePoint) = (mousePoint, unitPoint_5);
+                (unitPoint, mousePoint) = (mousePoint, unitPoint);
             }
         }
 
@@ -446,15 +446,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
-        private static void RememberTextPoint(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_6)
+        private static void RememberTextPoint(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint)
         {
             if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter radiusDimensionParameter)
             {
-                radiusDimensionParameter.Step3point = unitPoint_6;
+                radiusDimensionParameter.Step3point = unitPoint;
             }
             if (dimensionToolV7_1.ShapeParam is DiameterDimensionParameter diameterDimensionParameter)
             {
-                diameterDimensionParameter.Step3point = unitPoint_6;
+                diameterDimensionParameter.Step3point = unitPoint;
             }
         }
     }

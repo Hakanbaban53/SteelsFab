@@ -35,11 +35,11 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new LineParameter(lineParameter_0);
         }
 
-        public static LineTool GetLine(LineParameter lineParameter0)
+        public static LineTool GetLine(LineParameter lineParameter)
         {
-            LineTool lineTool = new(lineParameter0);
-            ArgumentNullException.ThrowIfNull(lineParameter0);
-            lineParameter0.CloneExtraPropertiesTo(lineTool.LineParam);
+            LineTool lineTool = new(lineParameter);
+            ArgumentNullException.ThrowIfNull(lineParameter);
+            lineParameter.CloneExtraPropertiesTo(lineTool.LineParam);
             return lineTool;
         }
 
@@ -190,10 +190,10 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     if (snapPointSettings.NearestSnapPointEnable)
                     {
-                        UnitPoint unitPoint2 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
-                        if (unitPoint2 != UnitPoint.Empty)
+                        UnitPoint directionalSnap = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
+                        if (directionalSnap != UnitPoint.Empty)
                         {
-                            list.Add(new NearestSnapPoint(this, unitPoint2));
+                            list.Add(new NearestSnapPoint(this, directionalSnap));
                         }
                     }
                     if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)

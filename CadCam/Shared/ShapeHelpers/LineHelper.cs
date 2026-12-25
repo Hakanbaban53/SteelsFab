@@ -108,25 +108,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsFloatingPointInLine(ref double double0, ref double double1, ref double double2, ref double double3, ref UnitPoint unitPoint0, ref double double4)
+        public static bool IsFloatingPointInLine(ref double double0, ref double double1, ref double double2, ref double double3, ref UnitPoint unitPoint, ref double double4)
         {
-            if ((unitPoint0.XWhole == double0 && unitPoint0.YWhole == double1) || (unitPoint0.XWhole == double2 && unitPoint0.YWhole == double3))
+            if ((unitPoint.XWhole == double0 && unitPoint.YWhole == double1) || (unitPoint.XWhole == double2 && unitPoint.YWhole == double3))
             {
                 return true;
             }
             double num = Math.Min(double0, double2) - double4;
             double num2 = Math.Max(double0, double2) + double4;
-            if (!(unitPoint0.XWhole < num) && unitPoint0.XWhole <= num2)
+            if (!(unitPoint.XWhole < num) && unitPoint.XWhole <= num2)
             {
                 double num3 = Math.Min(double1, double3) - double4;
                 double num4 = Math.Max(double1, double3) + double4;
-                if (!(unitPoint0.YWhole < num3) && unitPoint0.YWhole <= num4)
+                if (!(unitPoint.YWhole < num3) && unitPoint.YWhole <= num4)
                 {
-                    if (CircleHelper.CircleHitPointFloating(ref double0, ref double1, double4, ref unitPoint0))
+                    if (CircleHelper.CircleHitPointFloating(ref double0, ref double1, double4, ref unitPoint))
                     {
                         return true;
                     }
-                    if (CircleHelper.CircleHitPointFloating(ref double2, ref double3, double4, ref unitPoint0))
+                    if (CircleHelper.CircleHitPointFloating(ref double2, ref double3, double4, ref unitPoint))
                     {
                         return true;
                     }
@@ -134,23 +134,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         double num5 = Math.Min(double0, double2) - double4;
                         double num6 = Math.Max(double0, double2) + double4;
-                        return unitPoint0.XWhole >= num5 && unitPoint0.XWhole <= num6;
+                        return unitPoint.XWhole >= num5 && unitPoint.XWhole <= num6;
                     }
                     if (double0 == double2)
                     {
                         double num7 = Math.Min(double1, double3) - double4;
                         double num8 = Math.Max(double1, double3) + double4;
-                        return unitPoint0.YWhole >= num7 && unitPoint0.YWhole <= num8;
+                        return unitPoint.YWhole >= num7 && unitPoint.YWhole <= num8;
                     }
-                    double x = Math.Abs(double2 - unitPoint0.XWhole);
-                    double x2 = Math.Abs(double3 - unitPoint0.YWhole);
+                    double x = Math.Abs(double2 - unitPoint.XWhole);
+                    double x2 = Math.Abs(double3 - unitPoint.YWhole);
                     double num9 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     x = Math.Abs(double0 - double2);
                     x2 = Math.Abs(double1 - double3);
                     double num10 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num11 = Math.Sqrt(num10);
-                    x = Math.Abs(double0 - unitPoint0.XWhole);
-                    x2 = Math.Abs(double1 - unitPoint0.YWhole);
+                    x = Math.Abs(double0 - unitPoint.XWhole);
+                    x2 = Math.Abs(double1 - unitPoint.YWhole);
                     double num12 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num13 = Math.Sqrt(num12);
                     double a = Math.Acos((float)((num9 - num10 - num12) / (-2.0 * num11 * num13)));
@@ -276,15 +276,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return TryIntersect(double0, double1, double2, double3, double4, double5, double6, double7, ref double8, ref double9, bool_0: true, bool_1: false, bool_2: false);
         }
 
-        public static UnitPoint LineMidpointWhole(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static UnitPoint LineMidpointWhole(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return LineMidpoint(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole);
+            return LineMidpoint(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole);
         }
 
-        public static void LineMidpointWhole(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, ref double double0, ref double double1)
+        public static void LineMidpointWhole(ref UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint, ref double double0, ref double double1)
         {
-            double0 = (unitPoint0.XWhole + unitPoint1.XWhole) / 2.0;
-            double1 = (unitPoint0.YWhole + unitPoint1.YWhole) / 2.0;
+            double0 = (firstUnitPoint.XWhole + secondUnitPoint.XWhole) / 2.0;
+            double1 = (firstUnitPoint.YWhole + secondUnitPoint.YWhole) / 2.0;
         }
 
         public static bool LinesIntersect(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, ref double double0, ref double double1, bool bool0, bool bool1, bool bool2)
@@ -537,9 +537,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return NearestPointOnLine(unitPoint0, unitPoint1, unitPoint2, bool0: false);
         }
 
-        public static double LineSlope(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static double LineSlope(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return (unitPoint1.Y - unitPoint0.Y) / (unitPoint1.X - unitPoint0.X);
+            return (secondUnitPoint.Y - firstUnitPoint.Y) / (secondUnitPoint.X - firstUnitPoint.X);
         }
 
         public static double AngleBetweenTwoLines(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3)
@@ -548,11 +548,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return ConversionHelper.RadiansToDegrees(double_);
         }
 
-        public static UnitPoint FindApparentIntersectPoint(LineTool lineTool0, LineTool? lineTool1, bool bool0, bool bool1)
+        public static UnitPoint FindApparentIntersectPoint(LineTool firstLine, LineTool? secondLine, bool bool0, bool bool1)
         {
-            ArgumentNullException.ThrowIfNull(lineTool0);
-            ArgumentNullException.ThrowIfNull(lineTool1);
-            return FindApparentIntersectPoint(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint, bool0, bool1);
+            ArgumentNullException.ThrowIfNull(firstLine);
+            ArgumentNullException.ThrowIfNull(secondLine);
+            return FindApparentIntersectPoint(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, bool0, bool1);
         }
 
         public static List<LineTool> GetLines(IEnumerable<IDrawObject> ienumerable0)
@@ -590,65 +590,65 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : CommonEnums.LineOverLapType.NoOverlap;
         }
 
-        public static UnitPoint[] GetPolylinePoints(LineTool lineTool0, int int0)
+        public static UnitPoint[] GetPolylinePoints(LineTool line, int int0)
         {
             List<UnitPoint> list = [];
-            ArgumentNullException.ThrowIfNull(lineTool0);
-            if (lineTool0.LineParam.Length == 0.0)
+            ArgumentNullException.ThrowIfNull(line);
+            if (line.LineParam.Length == 0.0)
             {
                 return
                 [
-                    lineTool0.LineParam.StartPoint,
-                    lineTool0.LineParam.EndPoint
+                    line.LineParam.StartPoint,
+                    line.LineParam.EndPoint
                 ];
             }
-            double double_ = lineTool0.LineParam.Length / int0;
-            double num = LineAngleR(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, 0.0);
-            list.Add(lineTool0.LineParam.StartPoint);
-            UnitPoint unitPoint = lineTool0.LineParam.StartPoint;
+            double double_ = line.LineParam.Length / int0;
+            double num = LineAngleR(line.LineParam.StartPoint, line.LineParam.EndPoint, 0.0);
+            list.Add(line.LineParam.StartPoint);
+            UnitPoint unitPoint = line.LineParam.StartPoint;
             int num2 = int0 - 2;
             for (int i = 0; i < num2; i++)
             {
                 UnitPoint unitPoint2 = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, double_);
-                if (HasLineAngle(unitPoint2, lineTool0.LineParam.EndPoint, num))
+                if (HasLineAngle(unitPoint2, line.LineParam.EndPoint, num))
                 {
                     list.Add(unitPoint2);
                     unitPoint = unitPoint2;
                 }
             }
-            list.Add(lineTool0.LineParam.EndPoint);
+            list.Add(line.LineParam.EndPoint);
             if (int0 > list.Count)
             {
                 int num3 = int0 - list.Count;
                 for (int j = 0; j < num3; j++)
                 {
-                    list.Add(lineTool0.LineParam.EndPoint);
+                    list.Add(line.LineParam.EndPoint);
                 }
             }
             return [.. list];
         }
 
-        private static bool HasLineAngle(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
+        private static bool HasLineAngle(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double_0)
         {
-            return LineAngleR(unitPoint_0, unitPoint_1, 0.0).EqualsInPrecision4(double_0);
+            return LineAngleR(firstUnitPoint, secondUnitPoint, 0.0).EqualsInPrecision4(double_0);
         }
 
-        public static double GetAngleBetweenLines(LineTool? lineTool0, LineTool? lineTool1)
+        public static double GetAngleBetweenLines(LineTool? firstLine, LineTool? secondLine)
         {
-            return GetAngleBetweenLines(lineTool0, lineTool1, IntersectionOf(lineTool0, lineTool1));
+            return GetAngleBetweenLines(firstLine, secondLine, IntersectionOf(firstLine, secondLine));
         }
 
-        public static double GetAngleBetweenLines(LineTool? lineTool0, LineTool? lineTool1, UnitPoint unitPoint0)
+        public static double GetAngleBetweenLines(LineTool? lineTool0, LineTool? lineTool1, UnitPoint unitPoint)
         {
-            if (!unitPoint0.IsEmpty && lineTool0 != null && lineTool1 != null)
+            if (!unitPoint.IsEmpty && lineTool0 != null && lineTool1 != null)
             {
                 LineTool lineTool = (LineTool)lineTool0.Clone();
                 LineTool lineTool2 = (LineTool)lineTool1.Clone();
-                if (IsNotNearerToFirst(unitPoint0, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
+                if (IsNotNearerToFirst(unitPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
                 {
                     lineTool.RotateShape(180.0, lineTool.GetCenterPoint());
                 }
-                if (IsNotNearerToFirst(unitPoint0, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
+                if (IsNotNearerToFirst(unitPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
                 {
                     lineTool2.RotateShape(180.0, lineTool2.GetCenterPoint());
                 }
@@ -658,28 +658,28 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return -1.0;
         }
 
-        public static double GetAngleBetweenLines(bool bool0, bool bool1, LineTool? lineTool0, LineTool? lineTool1)
+        public static double GetAngleBetweenLines(bool bool0, bool bool1, LineTool? firstLine, LineTool? secondLine)
         {
-            return GetAngleBetweenLines(bool0, bool1, IntersectionOf(lineTool0, lineTool1), lineTool0, lineTool1);
+            return GetAngleBetweenLines(bool0, bool1, IntersectionOf(firstLine, secondLine), firstLine, secondLine);
         }
 
-        public static double GetAngleBetweenLines(bool bool0, bool bool1, UnitPoint unitPoint0, LineTool? lineTool0, LineTool? lineTool1)
+        public static double GetAngleBetweenLines(bool bool0, bool bool1, UnitPoint unitPoint, LineTool? lineTool0, LineTool? lineTool1)
         {
-            if (!unitPoint0.IsEmpty && lineTool0 != null && lineTool1 != null)
+            if (!unitPoint.IsEmpty && lineTool0 != null && lineTool1 != null)
             {
                 LineTool lineTool = (LineTool)lineTool0.Clone();
                 LineTool lineTool2 = (LineTool)lineTool1.Clone();
-                if (IsNotNearerToFirst(unitPoint0, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
+                if (IsNotNearerToFirst(unitPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
                 {
                     lineTool.RotateShape(180.0, lineTool.GetCenterPoint());
                 }
-                if (IsNotNearerToFirst(unitPoint0, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
+                if (IsNotNearerToFirst(unitPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
                 {
                     lineTool2.RotateShape(180.0, lineTool2.GetCenterPoint());
                 }
                 double radius = 5.0;
                 CommonEnums.EArc3PDirection eArc3PDirection = bool0 ? ((!bool1) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW) : (bool1 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW);
-                CurveParameter curveParameter = new(unitPoint0, radius, lineTool.LineParam.Angle, lineTool2.LineParam.Angle)
+                CurveParameter curveParameter = new(unitPoint, radius, lineTool.LineParam.Angle, lineTool2.LineParam.Angle)
                 {
                     Direction = eArc3PDirection
                 };
@@ -701,10 +701,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return CounterClockwiseSweep(double1, double2) >= CounterClockwiseSweep(double1, double0);
         }
 
-        private static UnitPoint IntersectionOf(LineTool? lineTool_0, LineTool? lineTool_1)
+        private static UnitPoint IntersectionOf(LineTool? firstLine, LineTool? secondLine)
         {
-            return lineTool_0 != null && lineTool_1 != null
-                ? LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, bool0: true, bool1: true)
+            return firstLine != null && secondLine != null
+                ? LinesIntersectPoint(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, bool0: true, bool1: true)
                 : UnitPoint.Empty;
         }
 

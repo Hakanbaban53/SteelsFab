@@ -281,13 +281,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private IDrawObject? FindPickedObject(UnitPoint unitPoint_1)
+        private IDrawObject? FindPickedObject(UnitPoint unitPoint)
         {
             if (CurrentCanvas is CadCanvas)
             {
                 foreach (IDrawObject activeDrawingObject in CurrentCanvas.DataModel.ActiveDrawingObjects)
                 {
-                    if (activeDrawingObject.PointInObject(CurrentCanvas, unitPoint_1))
+                    if (activeDrawingObject.PointInObject(CurrentCanvas, unitPoint))
                     {
                         return activeDrawingObject;
                     }
@@ -295,27 +295,27 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else if (CurrentCanvas is CamCanvas)
             {
-                List<IDrawObject> hitObjects = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, CurrentCanvas.DataModel.ActiveLayer, unitPoint_1);
+                List<IDrawObject> hitObjects = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, CurrentCanvas.DataModel.ActiveLayer, unitPoint);
                 if (hitObjects.IsNullOrEmpty() || hitObjects[0] is not CAMShapeTool cAMShapeTool)
                 {
                     return null;
                 }
                 foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
                 {
-                    if (drawingObject.PointInObject(CurrentCanvas, unitPoint_1))
+                    if (drawingObject.PointInObject(CurrentCanvas, unitPoint))
                     {
                         return drawingObject;
                     }
                 }
                 foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                 {
-                    if (!closedShapeInnerObject.PointInObject(CurrentCanvas, unitPoint_1))
+                    if (!closedShapeInnerObject.PointInObject(CurrentCanvas, unitPoint))
                     {
                         continue;
                     }
                     foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
                     {
-                        if (drawingObject2.PointInObject(CurrentCanvas, unitPoint_1))
+                        if (drawingObject2.PointInObject(CurrentCanvas, unitPoint))
                         {
                             return drawingObject2;
                         }
@@ -325,7 +325,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return null;
         }
 
-        private void PlaceDimension(UnitPoint unitPoint_1)
+        private void PlaceDimension(UnitPoint unitPoint)
         {
             if (CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step3)
             {
@@ -342,7 +342,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.DimensionType.Vertical:
                 case CommonEnums.DimensionType.Align:
                     {
-                        IDrawObject? drawObject3 = CreateBetweenPoints(unitPoint_1);
+                        IDrawObject? drawObject3 = CreateBetweenPoints(unitPoint);
                         if (drawObject3 == null)
                         {
                             return;
@@ -352,7 +352,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommonEnums.DimensionType.Angular:
                     {
-                        IDrawObject? drawObject2 = CreateFromObjects(unitPoint_1);
+                        IDrawObject? drawObject2 = CreateFromObjects(unitPoint);
                         if (drawObject2 == null)
                         {
                             _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("LINES_ARE_PARALLEL"), CommonFunction.GetUIMessage("ANGULAR_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -366,7 +366,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 case CommonEnums.DimensionType.Diameter:
                     {
-                        IDrawObject? drawObject = CreateFromObjects(unitPoint_1);
+                        IDrawObject? drawObject = CreateFromObjects(unitPoint);
                         if (drawObject == null)
                         {
                             _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SPECIFY_CURVED_OBJECT"), CommonFunction.GetUIMessage("DIAMETER_DIMENSION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);

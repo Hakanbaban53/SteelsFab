@@ -48,9 +48,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private void Method0(ICanvas icanvas_0)
+        private void Method0(ICanvas canvas)
         {
-            if (icanvas_0 is CamCanvas wpfcamCanvas_)
+            if (canvas is CamCanvas wpfcamCanvas_)
             {
                 ShapeFinder.FindShapeByUniqueId(wpfcamCanvas_, _camShapeUniqeId)?.CAMShapeParam.SetDirty(isDirty: true);
             }

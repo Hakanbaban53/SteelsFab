@@ -83,9 +83,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             if (MTextParam.lstShapePolyLines.Count > 0)
             {
-                MTextParam.lstShapePolyLines.ForEach(idrawObject_0 =>
+                MTextParam.lstShapePolyLines.ForEach(drawObject =>
                 {
-                    idrawObject_0.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
+                    drawObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
                 });
             }
         }

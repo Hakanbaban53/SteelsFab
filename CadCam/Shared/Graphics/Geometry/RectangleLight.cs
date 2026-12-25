@@ -146,19 +146,19 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return FromLTRB(double_, double_3, double_2, double_4);
         }
 
-        public static RectangleLight UnionAll(IReadOnlyList<RectangleLight> list0)
+        public static RectangleLight UnionAll(IReadOnlyList<RectangleLight> rectangleLights)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count == 0)
+            ArgumentNullException.ThrowIfNull(rectangleLights);
+            if (rectangleLights.Count == 0)
             {
                 return Zero;
             }
-            RectangleLight rectangleLight = list0[0];
+            RectangleLight rectangleLight = rectangleLights[0];
             double left = rectangleLight.Left;
             double top = rectangleLight.Top;
             double right = rectangleLight.Right;
             double bottom = rectangleLight.Bottom;
-            foreach (RectangleLight item in list0)
+            foreach (RectangleLight item in rectangleLights)
             {
                 if (item.Left < left)
                 {

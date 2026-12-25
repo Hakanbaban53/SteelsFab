@@ -80,7 +80,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return !DimensionParameter.DimensionObjects.IsNullOrEmpty() && DimensionParameter.DimensionObjects.Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
+            return !DimensionParameter.DimensionObjects.IsNullOrEmpty() && DimensionParameter.DimensionObjects.Any(drawObject => drawObject.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
@@ -90,7 +90,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return int_0;
             }
-            _ = DimensionParameter.DimensionObjects.Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
+            _ = DimensionParameter.DimensionObjects.Any(drawObject => (int_0 = drawObject.IsHitPoint(canvas, pointToCheck)) != -1);
             return int_0;
         }
 
@@ -133,18 +133,18 @@ namespace SteelsFab.CadCam.Shared.Core
             if (DimensionParameter != null && !DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
                 List<ISnapPoint> list = [];
-                List<UnitPoint> list2 = [];
+                List<UnitPoint> unitPoints = [];
                 foreach (IDrawObject dimensionObject in DimensionParameter.DimensionObjects)
                 {
                     if (dimensionObject.ObjectType != CommonEnums.EShape.Text)
                     {
-                        list2.Add(ShapeHelper.GetStartPoint(dimensionObject));
-                        list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
+                        unitPoints.Add(ShapeHelper.GetStartPoint(dimensionObject));
+                        unitPoints.Add(ShapeHelper.GetEndPoint(dimensionObject));
                     }
                 }
-                list2 = [.. list2.Distinct()];
+                unitPoints = [.. unitPoints.Distinct()];
                 {
-                    foreach (UnitPoint item in list2)
+                    foreach (UnitPoint item in unitPoints)
                     {
                         list.Add(new VertexSnapPoint(this, item));
                     }
@@ -161,17 +161,17 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             List<ISnapPoint> list = [];
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             foreach (IDrawObject dimensionObject in DimensionParameter.DimensionObjects)
             {
                 if (dimensionObject.ObjectType != CommonEnums.EShape.Text)
                 {
-                    list2.Add(ShapeHelper.GetStartPoint(dimensionObject));
-                    list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
+                    unitPoints.Add(ShapeHelper.GetStartPoint(dimensionObject));
+                    unitPoints.Add(ShapeHelper.GetEndPoint(dimensionObject));
                 }
             }
-            list2 = [.. list2.Distinct()];
-            foreach (UnitPoint item in list2)
+            unitPoints = [.. unitPoints.Distinct()];
+            foreach (UnitPoint item in unitPoints)
             {
                 list.Add(new VertexSnapPoint(this, item));
             }
@@ -187,47 +187,47 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public bool IsAssociated(IDrawObject idrawObject0)
+        public bool IsAssociated(IDrawObject drawObject)
         {
-            DimensionOwnerDetail? dimensionOwnerDetail = Method0(idrawObject0);
+            DimensionOwnerDetail? dimensionOwnerDetail = Method0(drawObject);
             return dimensionOwnerDetail != null;
         }
 
-        public void UpdateOwnerObject(IDrawObject idrawObject0, IDrawObject? idrawObject1)
+        public void UpdateOwnerObject(IDrawObject drawObject, IDrawObject? ownerObject)
         {
-            if (idrawObject1 != null)
+            if (ownerObject != null)
             {
-                DimensionOwnerDetail? dimensionOwnerDetail = Method0(idrawObject0);
+                DimensionOwnerDetail? dimensionOwnerDetail = Method0(drawObject);
                 if (dimensionOwnerDetail != null)
                 {
-                    dimensionOwnerDetail.OwnerObject = idrawObject1;
+                    dimensionOwnerDetail.OwnerObject = ownerObject;
                 }
             }
         }
 
-        public void UpdateOwnerObjects(IDrawObject idrawObject0, IDrawObject? idrawObject1)
+        public void UpdateOwnerObjects(IDrawObject drawObject, IDrawObject? ownerObject)
         {
-            if (idrawObject1 == null)
+            if (ownerObject == null)
             {
                 return;
             }
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                List<DimensionOwnerDetail>? list = Method_1(idrawObject0);
+                List<DimensionOwnerDetail>? list = Method_1(drawObject);
                 if (!list.IsNullOrEmpty())
                 {
                     list.ForEach(dimensionOwnerDetail_0 =>
                     {
-                        dimensionOwnerDetail_0.OwnerObject = idrawObject1;
+                        dimensionOwnerDetail_0.OwnerObject = ownerObject;
                     });
                 }
             }
             else
             {
-                DimensionOwnerDetail? dimensionOwnerDetail = Method0(idrawObject0);
+                DimensionOwnerDetail? dimensionOwnerDetail = Method0(drawObject);
                 if (dimensionOwnerDetail != null)
                 {
-                    dimensionOwnerDetail.OwnerObject = idrawObject1;
+                    dimensionOwnerDetail.OwnerObject = ownerObject;
                 }
             }
         }
@@ -295,9 +295,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        private DimensionOwnerDetail? Method0(IDrawObject idrawObject_0)
+        private DimensionOwnerDetail? Method0(IDrawObject drawObject)
         {
-            if (idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
+            if (drawObject != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 List<DimensionOwnerDetail> dimensionOwnerDetails = DimensionParameter.DimensionOwnerDetails;
                 int num = 0;
@@ -307,7 +307,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (num < dimensionOwnerDetails.Count)
                     {
                         dimensionOwnerDetail = dimensionOwnerDetails[num];
-                        if (dimensionOwnerDetail != null && dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject == idrawObject_0)
+                        if (dimensionOwnerDetail != null && dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject == drawObject)
                         {
                             break;
                         }
@@ -321,10 +321,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        private List<DimensionOwnerDetail>? Method_1(IDrawObject idrawObject_0)
+        private List<DimensionOwnerDetail>? Method_1(IDrawObject drawObject)
         {
-            return idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty()
-                ? [.. DimensionParameter.DimensionOwnerDetails.Where((DimensionOwnerDetail dimensionOwnerDetail_0) => dimensionOwnerDetail_0.OwnerObject == idrawObject_0)]
+            return drawObject != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty()
+                ? [.. DimensionParameter.DimensionOwnerDetails.Where((DimensionOwnerDetail dimensionOwnerDetail) => dimensionOwnerDetail.OwnerObject == drawObject)]
                 : null;
         }
     }

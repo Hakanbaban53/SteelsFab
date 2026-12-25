@@ -350,8 +350,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (snapPointSettings.CenterSnapPointEnable)
             {
-                CenterSnapPoint item2 = new(this, EllipseParam.CenterPoint);
-                list.Add(item2);
+                CenterSnapPoint centerSnapPoint = new(this, EllipseParam.CenterPoint);
+                list.Add(centerSnapPoint);
             }
             if (snapPointMode == CommonEnums.SnapPointMode.Calculative && snapPointSettings.SnapPointEnable)
             {
@@ -365,10 +365,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (snapPointSettings.TangentSnapPointEnable)
                 {
-                    UnitPoint unitPoint2 = SnapPointHelper.FindTangentSnap(canvas, newDrawingObject, this, mousePoint);
-                    if (unitPoint2 != UnitPoint.Empty)
+                    UnitPoint tangentSnap = SnapPointHelper.FindTangentSnap(canvas, newDrawingObject, this, mousePoint);
+                    if (tangentSnap != UnitPoint.Empty)
                     {
-                        list.Add(new TangentSnapPoint(this, unitPoint2));
+                        list.Add(new TangentSnapPoint(this, tangentSnap));
                     }
                 }
                 if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
@@ -377,10 +377,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (snapPointSettings.NearestSnapPointEnable)
                 {
-                    UnitPoint unitPoint3 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
-                    if (unitPoint3 != UnitPoint.Empty)
+                    UnitPoint directionalSnap = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
+                    if (directionalSnap != UnitPoint.Empty)
                     {
-                        list.Add(new NearestSnapPoint(this, unitPoint3));
+                        list.Add(new NearestSnapPoint(this, directionalSnap));
                     }
                 }
             }
@@ -419,16 +419,16 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 list = [];
                 UnitPoint pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num));
-                VertexSnapPoint item2 = new(this, pointOnEllipseUsingLinearEqn2);
-                list.Add(item2);
+                VertexSnapPoint vertexSnapPoint = new(this, pointOnEllipseUsingLinearEqn2);
+                list.Add(vertexSnapPoint);
                 pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num2));
-                item2 = new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn2);
-                list.Add(item2);
+                vertexSnapPoint = new VertexSnapPoint(this, pointOnEllipseUsingLinearEqn2);
+                list.Add(vertexSnapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             list = [];
-            CenterSnapPoint item3 = new(this, EllipseParam.CenterPoint);
-            list.Add(item3);
+            CenterSnapPoint centerSnapPoint = new(this, EllipseParam.CenterPoint);
+            list.Add(centerSnapPoint);
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
         }
     }

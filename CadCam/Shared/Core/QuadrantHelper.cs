@@ -12,13 +12,13 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private static double double_2;
 
-        public static Quadrant? DistributeDrawingObjectsAccordingToQuadrants(double double3, IReadOnlyList<QuadrantDrawingObject>? list0)
+        public static Quadrant? DistributeDrawingObjectsAccordingToQuadrants(double double3, IReadOnlyList<QuadrantDrawingObject>? quadrantDrawingObjects)
         {
-            if (list0.IsNullOrEmpty())
+            if (quadrantDrawingObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            RectangleF rectangleF = UnionBounds(list0, 50.0 * CommonConstants.MMScan);
+            RectangleF rectangleF = UnionBounds(quadrantDrawingObjects, 50.0 * CommonConstants.MMScan);
             if (rectangleF.IsEmpty)
             {
                 return null;
@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.Shared.Core
             Quadrant quadrant = new(unitPoint, rectangleF);
             double_2 = double3;
             quadrant.SetSmallestQuadrantSize(Smethod0(rectangleF));
-            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(list0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
+            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(quadrantDrawingObjects, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
             if (!Smethod2(dictionary))
             {
                 return null;
@@ -44,14 +44,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return quadrant;
         }
 
-        private static double Smethod0(RectangleF rectangleF_0)
+        private static double Smethod0(RectangleF rectangleF)
         {
             double num = 50.0 * CommonConstants.MMScan;
-            if (rectangleF_0.IsEmpty)
+            if (rectangleF.IsEmpty)
             {
                 return num;
             }
-            double num2 = (rectangleF_0.Width > rectangleF_0.Height) ? rectangleF_0.Height : rectangleF_0.Width;
+            double num2 = (rectangleF.Width > rectangleF.Height) ? rectangleF.Height : rectangleF.Width;
             double num3 = num2 * 0.1;
             if (num2.LessOrEqualsInPrecision4(num))
             {
@@ -61,38 +61,38 @@ namespace SteelsFab.CadCam.Shared.Core
             return !(num3 < num) ? num3 : num;
         }
 
-        private static void Smethod1(CommonEnums.Quadrant quadrant_0, Quadrant quadrant_1, List<QuadrantDrawingObject>? list_0)
+        private static void Smethod1(CommonEnums.Quadrant firstQuadrant, Quadrant secondQuadrant, List<QuadrantDrawingObject>? quadrantDrawingObjects)
         {
-            if (list_0.IsNullOrEmpty())
+            if (quadrantDrawingObjects.IsNullOrEmpty())
             {
                 return;
             }
-            if (quadrant_1.CanCreateChildQuadrants())
+            if (secondQuadrant.CanCreateChildQuadrants())
             {
-                Quadrant newChildQuadrant = quadrant_1.GetNewChildQuadrant(quadrant_0);
+                Quadrant newChildQuadrant = secondQuadrant.GetNewChildQuadrant(firstQuadrant);
                 List<LineTool> innerQuadrantLines = newChildQuadrant.GetInnerQuadrantLines();
                 List<List<LineTool>> outerQuadrantLines = newChildQuadrant.GetOuterQuadrantLines();
                 List<RectangleF> quadrantBoundingBoxes = newChildQuadrant.GetQuadrantBoundingBoxes();
-                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(list_0, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
+                Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = Smethod3(quadrantDrawingObjects, quadrantBoundingBoxes, innerQuadrantLines, outerQuadrantLines);
                 if (!Smethod2(dictionary))
                 {
-                    Smethod9(quadrant_1, list_0);
+                    Smethod9(secondQuadrant, quadrantDrawingObjects);
                     return;
                 }
                 innerQuadrantLines.Clear();
                 outerQuadrantLines.Clear();
                 quadrantBoundingBoxes.Clear();
-                quadrant_1.AddChildQuadrant(newChildQuadrant);
+                secondQuadrant.AddChildQuadrant(newChildQuadrant);
                 foreach (KeyValuePair<CommonEnums.Quadrant, List<QuadrantDrawingObject>> item in dictionary)
                 {
                     Smethod1(item.Key, newChildQuadrant, item.Value);
                 }
                 newChildQuadrant.CountDistributedDrawingObjects();
-                quadrant_1.CountDistributedDrawingObjects();
+                secondQuadrant.CountDistributedDrawingObjects();
             }
             else
             {
-                Smethod9(quadrant_1, list_0);
+                Smethod9(secondQuadrant, quadrantDrawingObjects);
             }
         }
 
@@ -101,7 +101,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return !dictionary_0.IsNullOrEmpty() && dictionary_0.Any(keyValuePair_0 => !keyValuePair_0.Value.IsNullOrEmpty());
         }
 
-        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(IReadOnlyList<QuadrantDrawingObject> list_0, List<RectangleF> list_1, List<LineTool> list_2, List<List<LineTool>> list_3)
+        private static Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> Smethod3(IReadOnlyList<QuadrantDrawingObject> list_0, List<RectangleF> rectangleFs, List<LineTool> firstLines, List<List<LineTool>> secondLines)
         {
             int count = list_0.Count;
             bool[] bool_0 = new bool[count];
@@ -112,7 +112,7 @@ namespace SteelsFab.CadCam.Shared.Core
             _ = Parallel.For(0, count, int_0 =>
             {
                 QuadrantDrawingObject quadrantDrawingObject = list_0[int_0];
-                List<CommonEnums.Quadrant> list = Smethod4(quadrantDrawingObject, list_1, list_2, list_3);
+                List<CommonEnums.Quadrant> list = Smethod4(quadrantDrawingObject, rectangleFs, firstLines, secondLines);
                 if (!list.IsNullOrEmpty())
                 {
                     bool_0[int_0] = true;
@@ -152,16 +152,16 @@ namespace SteelsFab.CadCam.Shared.Core
             return dictionary;
         }
 
-        private static List<CommonEnums.Quadrant> Smethod4(QuadrantDrawingObject quadrantDrawingObject_0, List<RectangleF> list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
+        private static List<CommonEnums.Quadrant> Smethod4(QuadrantDrawingObject quadrantDrawingObject, List<RectangleF> rectangleFs, List<LineTool> firstLines, List<List<LineTool>> secondLines)
         {
-            IDrawObject drawingObject = quadrantDrawingObject_0.DrawingObject;
+            IDrawObject drawingObject = quadrantDrawingObject.DrawingObject;
             bool bool_ = false;
-            List<CommonEnums.Quadrant> list = Smethod6(drawingObject.ShapeParam.Points.First(), drawingObject.ShapeParam.Points.Last(), quadrantDrawingObject_0.BoundingBox, list_0, ref bool_);
+            List<CommonEnums.Quadrant> list = Smethod6(drawingObject.ShapeParam.Points.First(), drawingObject.ShapeParam.Points.Last(), quadrantDrawingObject.BoundingBox, rectangleFs, ref bool_);
             if (!bool_ && !list.IsNullOrEmpty())
             {
                 return [.. list.Distinct()];
             }
-            List<CommonEnums.Quadrant> list2 = Smethod7(drawingObject, quadrantDrawingObject_0.PolyPoints, list_1, list_2);
+            List<CommonEnums.Quadrant> list2 = Smethod7(drawingObject, quadrantDrawingObject.PolyPoints, firstLines, secondLines);
             List<CommonEnums.Quadrant> list3 = [];
             if (!list.IsNullOrEmpty())
             {
@@ -174,7 +174,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [.. list3.Distinct()];
         }
 
-        private static List<CommonEnums.Quadrant> Smethod6(UnitPoint unitPoint_0, UnitPoint unitPoint_1, RectangleF rectangleF_0, List<RectangleF> list_0, ref bool bool_0)
+        private static List<CommonEnums.Quadrant> Smethod6(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, RectangleF rectangleF_0, List<RectangleF> rectangleFs, ref bool bool_0)
         {
             List<CommonEnums.Quadrant> list = [];
             if (rectangleF_0.IsEmpty)
@@ -182,10 +182,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 return list;
             }
             double num = 0.01;
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < rectangleFs.Count; i++)
             {
-                RectangleF rectangleF_1 = list_0[i];
-                if (rectangleF_1.FullyContains(rectangleF_0) && RectangleHelper.IsPointInsideRectangle(rectangleF_1, unitPoint_0) && RectangleHelper.IsPointInsideRectangle(rectangleF_1, unitPoint_1))
+                RectangleF rectangleF_1 = rectangleFs[i];
+                if (rectangleF_1.FullyContains(rectangleF_0) && RectangleHelper.IsPointInsideRectangle(rectangleF_1, firstUnitPoint) && RectangleHelper.IsPointInsideRectangle(rectangleF_1, secondUnitPoint))
                 {
                     switch (i)
                     {
@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             break;
                     }
                 }
-                if (rectangleF_1.IsOverlapppingAtAnySide(rectangleF_0, num) && (RectangleHelper.IsPointOnOrInsideRectangle(rectangleF_1, unitPoint_0, num) || RectangleHelper.IsPointOnOrInsideRectangle(rectangleF_1, unitPoint_1, num)))
+                if (rectangleF_1.IsOverlapppingAtAnySide(rectangleF_0, num) && (RectangleHelper.IsPointOnOrInsideRectangle(rectangleF_1, firstUnitPoint, num) || RectangleHelper.IsPointOnOrInsideRectangle(rectangleF_1, secondUnitPoint, num)))
                 {
                     bool_0 = true;
                     switch (i)
@@ -230,14 +230,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<CommonEnums.Quadrant> Smethod7(IDrawObject idrawObject_0, List<UnitPoint>? list_0, List<LineTool> list_1, List<List<LineTool>> list_2)
+        private static List<CommonEnums.Quadrant> Smethod7(IDrawObject drawObject, List<UnitPoint>? unitPoints, List<LineTool> firstLines, List<List<LineTool>> secondLines)
         {
             List<CommonEnums.Quadrant> list = [];
-            for (int i = 0; i < list_1.Count; i++)
+            for (int i = 0; i < firstLines.Count; i++)
             {
-                LineTool idrawObject_1 = list_1[i];
-                CollisionStatus? collisionStatus = IntersectionHelper.QuickCheckIntersectionOnly(idrawObject_0, idrawObject_1, double_2);
-                if (collisionStatus is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(idrawObject_0, idrawObject_1, list_0))
+                LineTool idrawObject_1 = firstLines[i];
+                CollisionStatus? collisionStatus = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, idrawObject_1, double_2);
+                if (collisionStatus is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(drawObject, idrawObject_1, unitPoints))
                 {
                     switch (i)
                     {
@@ -266,13 +266,13 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return list;
             }
-            for (int j = 0; j < list_2.Count; j++)
+            for (int j = 0; j < secondLines.Count; j++)
             {
-                for (int k = 0; k < list_2[j].Count; k++)
+                for (int k = 0; k < secondLines[j].Count; k++)
                 {
-                    LineTool idrawObject_2 = list_2[j][k];
-                    CollisionStatus? collisionStatus2 = IntersectionHelper.QuickCheckIntersectionOnly(idrawObject_0, idrawObject_2, double_2);
-                    if (collisionStatus2 is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(idrawObject_0, idrawObject_2, list_0))
+                    LineTool idrawObject_2 = secondLines[j][k];
+                    CollisionStatus? collisionStatus2 = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, idrawObject_2, double_2);
+                    if (collisionStatus2 is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(drawObject, idrawObject_2, unitPoints))
                     {
                         switch (j)
                         {
@@ -298,22 +298,22 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static bool Smethod8(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<UnitPoint>? list_0)
+        private static bool Smethod8(IDrawObject firstDrawObject, IDrawObject secondDrawObject, List<UnitPoint>? unitPoints)
         {
-            return (list_0 ?? throw new UnreachableException("PolyPoints has no value.")).Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_1, unitPoint_0, double_2)) || idrawObject_1.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, unitPoint_0, double_2));
+            return (unitPoints ?? throw new UnreachableException("PolyPoints has no value.")).Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(secondDrawObject, unitPoint_0, double_2)) || secondDrawObject.ShapeParam.Points.Any(unitPoint_0 => ShapeHelper.IsPointOnGeometry(firstDrawObject, unitPoint_0, double_2));
         }
 
-        private static void Smethod9(Quadrant quadrant_0, List<QuadrantDrawingObject> list_0)
+        private static void Smethod9(Quadrant quadrant, List<QuadrantDrawingObject> quadrantDrawingObjects)
         {
-            if (quadrant_0 == null || list_0.IsNullOrEmpty())
+            if (quadrant == null || quadrantDrawingObjects.IsNullOrEmpty())
             {
                 return;
             }
-            foreach (QuadrantDrawingObject item in list_0)
+            foreach (QuadrantDrawingObject item in quadrantDrawingObjects)
             {
-                if (quadrant_0.CanAddDrawingObject(item.DrawingObject))
+                if (quadrant.CanAddDrawingObject(item.DrawingObject))
                 {
-                    quadrant_0.AddObject(item);
+                    quadrant.AddObject(item);
                 }
             }
         }

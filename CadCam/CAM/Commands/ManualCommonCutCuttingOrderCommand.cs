@@ -34,20 +34,20 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is CamCanvas;
         }
 
-        public void ManualCommonCutCuttingOrder(UnitPoint unitPoint1)
+        public void ManualCommonCutCuttingOrder(UnitPoint unitPoint)
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (wPFCamCanvas.CurrentShape != CommonEnums.EShape.LeadInLeadOut)
             {
                 wPFCamCanvas.CurrentShape = CommonEnums.EShape.LeadInLeadOut;
             }
-            ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(unitPoint1, wPFCamCanvas, (camshapeTool_0, idrawObject_0) => camshapeTool_0.CAMShapeParam.CommonCutObjects != null && camshapeTool_0.CAMShapeParam.CommonCutObjects.Count != 0);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(unitPoint, wPFCamCanvas, (camShape, drawObject) => camShape.CAMShapeParam.CommonCutObjects != null && camShape.CAMShapeParam.CommonCutObjects.Count != 0);
             if (@class != null)
             {
                 IDrawObject iDrawObject_ = @class.IDrawObject_0;
                 CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                LeadHelper.SetManualCommonCutCuttingOrder(cAMShapeTool_, unitPoint1, wPFCamCanvas);
+                LeadHelper.SetManualCommonCutCuttingOrder(cAMShapeTool_, unitPoint, wPFCamCanvas);
                 wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
         }

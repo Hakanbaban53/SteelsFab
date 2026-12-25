@@ -37,9 +37,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method0(List<IDrawObject> list_0)
+        private void Method0(List<IDrawObject> shapesToPerformMarking)
         {
-            if (list_0.Count == 0)
+            if (shapesToPerformMarking.Count == 0)
             {
                 return;
             }
@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 SelectedMarkingValue = dialog.SelectedMarkingValue,
                 SelectedMarkingOption = dialog.SelectedMarkingOption,
                 IsOverWrite = dialog.IsOverWrite,
-                ShapesToPerformMarking = list_0
+                ShapesToPerformMarking = shapesToPerformMarking
             };
             MarkingCommandArgs markingCommandArgs_ = markingCommandArgs;
             MarkingCommand? markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs_);

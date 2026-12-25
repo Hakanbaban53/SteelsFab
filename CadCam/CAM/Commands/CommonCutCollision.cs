@@ -14,9 +14,9 @@ namespace SteelsFab.CadCam.CAM.Commands
         public static bool TrySplitSharedEdges(List<ShapesMatrixEntry> entries, CloseShapeTool shape, HashSet<string> intersectedIds, HashSet<string> commonIds, out List<string> sameLineIds, bool keepEdges, bool markSingle)
         {
             sameLineIds = [];
-            RectangleF rectangleF_0 = shape.BoundingBox;
-            rectangleF_0.Inflate(1.0, 1.0);
-            ShapesMatrixEntry[] candidates = [.. entries.Where(entry => entry.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF_0))];
+            RectangleF rectangleF = shape.BoundingBox;
+            rectangleF.Inflate(1.0, 1.0);
+            ShapesMatrixEntry[] candidates = [.. entries.Where(entry => entry.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF))];
             foreach (ShapesMatrixEntry item in candidates)
             {
                 CloseShapeTool associatedCloseShape = item.AssociatedCloseShape;
@@ -28,9 +28,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return false;
                 }
             }
-            foreach (ShapesMatrixEntry item2 in candidates)
+            foreach (ShapesMatrixEntry shapesMatrixEntry in candidates)
             {
-                CloseShapeTool associatedCloseShape2 = item2.AssociatedCloseShape;
+                CloseShapeTool associatedCloseShape2 = shapesMatrixEntry.AssociatedCloseShape;
                 List<string> list_3 = [];
                 Dictionary<string, List<string>> dictionary_2 = [];
                 ManualNestingCollisionResult manualNestingCollisionResult2 = Collide(associatedCloseShape2, shape, list_3, dictionary_2);
@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (!keepEdges && dictionary_2.Count > 0)
                 {
                     List<CommonCutLine> list = [];
-                    List<CommonCutLine> list2 = [];
+                    List<CommonCutLine> commonCutLines = [];
                     List<string> list_4 = [.. dictionary_2.Keys.Distinct()];
                     List<IDrawObject> source = [.. associatedCloseShape2.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => list_4.Contains(idrawObject_0.Id))];
                     List<string> list_5 = [.. dictionary_2.Values.SelectMany(result => result).Distinct()];
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         if (flag2)
                         {
-                            list2.Add(new CommonCutLine
+                            commonCutLines.Add(new CommonCutLine
                             {
                                 Line = line,
                                 Boolean_0 = boolean_
@@ -84,26 +84,26 @@ namespace SteelsFab.CadCam.CAM.Commands
                         unitPoint_0[0] = item3;
                     }
                     _ = shape.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => list_5.Contains(idrawObject_0.Id));
-                    shape.CloseShapeParam.DrawingObjects.AddRange(list2.Select(class1918_0 => class1918_0.Line));
-                    foreach (string item4 in from class1918_0 in list2
+                    shape.CloseShapeParam.DrawingObjects.AddRange(commonCutLines.Select(class1918_0 => class1918_0.Line));
+                    foreach (string item4 in from class1918_0 in commonCutLines
                                              where class1918_0.Boolean_0
                                              select class1918_0.Line.Id)
                     {
                         _ = commonIds.Add(item4);
                     }
                     shape.ForceUpdate();
-                    _ = item2.AllEdges.RemoveAll(edge_0 => list_4.Contains(edge_0.DrawObject.Id));
-                    _ = item2.AssociatedCloseShape.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => list_4.Contains(idrawObject_0.Id));
-                    item2.AssociatedCloseShape.CloseShapeParam.DrawingObjects.AddRange(list.Select(class1918_0 => class1918_0.Line));
-                    item2.CommonCutType.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = item2.AssociatedCloseShape.CloseShapeParam.DrawingObjects;
-                    item2.AllEdges.AddRange(list.Select(class1918_0 => new Edge(class1918_0.Line)));
+                    _ = shapesMatrixEntry.AllEdges.RemoveAll(edge_0 => list_4.Contains(edge_0.DrawObject.Id));
+                    _ = shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects.RemoveAll(idrawObject_0 => list_4.Contains(idrawObject_0.Id));
+                    shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects.AddRange(list.Select(class1918_0 => class1918_0.Line));
+                    shapesMatrixEntry.CommonCutType.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects;
+                    shapesMatrixEntry.AllEdges.AddRange(list.Select(class1918_0 => new Edge(class1918_0.Line)));
                     foreach (string item5 in from class1918_0 in list
                                              where class1918_0.Boolean_0
                                              select class1918_0.Line.Id)
                     {
-                        item2.AddCommonDrawObjId(item5);
+                        shapesMatrixEntry.AddCommonDrawObjId(item5);
                     }
-                    item2.AssociatedCloseShape.ForceUpdate();
+                    shapesMatrixEntry.AssociatedCloseShape.ForceUpdate();
                 }
                 if (list_3.Count == 0)
                 {
@@ -122,10 +122,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     UnitPoint unitPoint_1 = shape.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.First();
                     UnitPoint unitPoint_2 = shape.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.Last();
-                    int num2 = item2.AllEdges.FindIndex(edge => HasEnds(edge, unitPoint_1, unitPoint_2));
-                    if (num2 > -1)
+                    int index = shapesMatrixEntry.AllEdges.FindIndex(edge => HasEnds(edge, unitPoint_1, unitPoint_2));
+                    if (index > -1)
                     {
-                        item2.AddCommonDrawObjId(item2.AllEdges[num2].DrawObject.Id);
+                        shapesMatrixEntry.AddCommonDrawObjId(shapesMatrixEntry.AllEdges[index].DrawObject.Id);
                     }
                     continue;
                 }
@@ -165,12 +165,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             RectangleF rectangleF3 = RectangleF.Intersect(rectangleF, rectangleF2);
             rectangleF3.Inflate(1.0, 1.0);
             IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
-            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
+            IReadOnlyList<IShapeParameter> shapeParameters = ShapeIntersectionHelper.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
             foreach (IShapeParameter item in list)
             {
                 if (item is LightLineParameter lightLineParameter_)
                 {
-                    foreach (IShapeParameter item2 in list2)
+                    foreach (IShapeParameter item2 in shapeParameters)
                     {
                         if (item2 is LightLineParameter lightLineParameter_2)
                         {
@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                foreach (IShapeParameter item3 in list2)
+                foreach (IShapeParameter item3 in shapeParameters)
                 {
                     if (item3 is LightLineParameter lightLineParameter_3)
                     {

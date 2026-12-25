@@ -185,7 +185,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         public override void Cancel()
         {
             TemporaryLayer.DeleteAll();
-            CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.DeleteObject);
+            CurrentCanvas.DataModel.DrawingObjects.Where(drawObject => drawObject.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.DeleteObject);
             list_1.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.IsCopyAsArrayOriginal = false;
@@ -248,13 +248,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private void Method2(IEnumerable<CAMShapeTool> ienumerable_0)
+        private void Method2(IEnumerable<CAMShapeTool> camShapes)
         {
             list_0 = [];
             Stopwatch stopwatch = new();
             stopwatch.Start();
-            SizeF sizeForCopyAsArrayCommand = CopyAsArrayHelper.GetSizeForCopyAsArrayCommand(ienumerable_0);
-            SizeF sizeForCopyAsArraySingleRow = CopyAsArrayHelper.GetSizeForCopyAsArraySingleRow(ienumerable_0);
+            SizeF sizeForCopyAsArrayCommand = CopyAsArrayHelper.GetSizeForCopyAsArrayCommand(camShapes);
+            SizeF sizeForCopyAsArraySingleRow = CopyAsArrayHelper.GetSizeForCopyAsArraySingleRow(camShapes);
             stopwatch.Stop();
             string value = $"Time elapsed: {stopwatch.Elapsed:hh\\:mm\\:ss\\:fffff}";
             Console.WriteLine(value);
@@ -264,7 +264,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             list_0.Clear();
             list_0.Add(double_2);
             list_0.Add(double_1);
-            foreach (CAMShapeTool item in ienumerable_0)
+            foreach (CAMShapeTool item in camShapes)
             {
                 item.IsCopyAsArrayOriginal = true;
             }
@@ -335,8 +335,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             UnitPoint unitPoint2 = new(num6 * num4, num5 * num3);
-            Dictionary<Vector2, int> dictionary3 = [];
-            List<List<Tuple<string, UnitPoint>>> list2 = [];
+            Dictionary<Vector2, int> bitmapOffsets = [];
+            List<List<Tuple<string, UnitPoint>>> shapeOffsetsByGroup = [];
             for (int num12 = 0; num12 < num11; num12++)
             {
                 double num13 = unitPoint_1.XWhole + (unitPoint2.XWhole * num12);
@@ -365,19 +365,19 @@ namespace SteelsFab.CadCam.CAM.Commands
                             break;
                         }
                         Vector2 key2 = new((float)item.XWhole, 0f - (float)item.YWhole);
-                        _ = dictionary3.TryAdd(key2, num14);
+                        _ = bitmapOffsets.TryAdd(key2, num14);
                         list3.Add(new Tuple<string, UnitPoint>(cAMShapeTool.UniqueID, item));
                         dictionary[partKey] = remaining - 1;
                     }
-                    list2.Add(list3);
+                    shapeOffsetsByGroup.Add(list3);
                 }
             }
             if (CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData == null)
             {
                 CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData = new CopyArrayCommandData();
             }
-            CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.BitmapOffsets = dictionary3;
-            CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.ShapeOffsetsByGroup = list2;
+            CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.BitmapOffsets = bitmapOffsets;
+            CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.ShapeOffsetsByGroup = shapeOffsetsByGroup;
             CurrentCanvas.DoInvalidate();
         }
 
@@ -392,19 +392,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (List<Tuple<string, UnitPoint>> item2 in shapeOffsetsByGroup)
             {
                 List<CAMShapeTool> list2 = [];
-                using (List<Tuple<string, UnitPoint>>.Enumerator enumerator2 = item2.GetEnumerator())
+                using (List<Tuple<string, UnitPoint>>.Enumerator enumerator = item2.GetEnumerator())
                 {
-                    while (enumerator2.MoveNext())
+                    while (enumerator.MoveNext())
                     {
                         Func<CAMShapeTool, bool>? func = null;
-                        Tuple<string, UnitPoint> tuple_0 = enumerator2.Current;
+                        Tuple<string, UnitPoint> current = enumerator.Current;
                         List<CAMShapeTool> source = list_1;
-                        func = camshapeTool_0 => camshapeTool_0.UniqueID == tuple_0.Item1;
+                        func = camshapeTool_0 => camshapeTool_0.UniqueID == current.Item1;
                         CAMShapeTool? cAMShapeTool = source.SingleOrDefault(func);
                         if (cAMShapeTool != null)
                         {
                             CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
-                            UnitPoint item = tuple_0.Item2;
+                            UnitPoint item = current.Item2;
                             cAMShapeTool2.Move(item);
                             cAMShapeTool2.OffsettedPart = cAMShapeTool.OffsettedPart?.CloneWithSameId(bool0: true);
                             if (cAMShapeTool2.OffsettedPart != null)
@@ -433,7 +433,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 num2 = num - CommonConstants.LineIntersectionTestTolerance;
             }
             List<IDrawObject> list4 = [.. camCanvas.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => !idrawObject_0.IsCopyAsArrayObject && !idrawObject_0.IsCopyAsArrayOriginal)];
-            List<UsedPortionTool> list5 = [.. camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
+            List<UsedPortionTool> usedPortions = [.. camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             List<IDrawObject> list6 = [];
             foreach (CAMShapeTool item3 in list3)
             {
@@ -515,11 +515,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                     camCanvas.DataModel.DeleteObject(item3);
                     break;
                 }
-                if (!flag && !list5.IsNullOrEmpty())
+                if (!flag && !usedPortions.IsNullOrEmpty())
                 {
-                    for (int num5 = 0; num5 < list5.Count; num5++)
+                    for (int num5 = 0; num5 < usedPortions.Count; num5++)
                     {
-                        UsedPortionTool usedPortionTool = list5[num5];
+                        UsedPortionTool usedPortionTool = usedPortions[num5];
                         cAMShapeTool3.UpdateMeasurementsAndLocation();
                         ContourRelation intersectionDetail = cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer()
                             .CompareContour(usedPortionTool.CAMShapeParam.RequireClosedShapeOuterLayer());

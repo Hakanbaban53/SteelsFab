@@ -224,7 +224,7 @@ namespace SteelsFab.Tests
                     null!, 0, null!, null!, null!, ref leadPoint,
                     ref firstFlag, ref secondFlag, default, default));
 
-            Assert.Equal("leadPoint1", error.ParamName);
+            Assert.Equal("leadPoint", error.ParamName);
         }
 
         /// <summary>Preserves the false result when validating a missing cut-edge lead shape.</summary>

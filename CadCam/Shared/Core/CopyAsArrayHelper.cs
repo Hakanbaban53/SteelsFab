@@ -11,34 +11,34 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static class CopyAsArrayHelper
     {
 
-        private static void Smethod0(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
+        private static void Smethod0(CloseShapeTool closeShape, UnitPoint unitPoint)
         {
-            closeShapeTool_0.MoveShape(unitPoint_0, bool0: true);
-            closeShapeTool_0.UpdateMeasurementsAndLocation();
-            closeShapeTool_0.BottomBevelCloseShape?.UpdateMeasurementsAndLocation();
+            closeShape.MoveShape(unitPoint, bool0: true);
+            closeShape.UpdateMeasurementsAndLocation();
+            closeShape.BottomBevelCloseShape?.UpdateMeasurementsAndLocation();
         }
 
-        private static bool Smethod1(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1)
+        private static bool Smethod1(List<CloseShapeTool> firstCloseShapes, List<CloseShapeTool> secondCloseShapes)
         {
-            return ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray(list_0, list_1);
+            return ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray(firstCloseShapes, secondCloseShapes);
         }
 
         public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable0, Action? action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
-            double double_0 = configuration.DistanceBetweenShapes;
+            double distanceBetweenShapes = configuration.DistanceBetweenShapes;
             List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer())];
             bool bool_0 = list.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
             List<CloseShapeTool> list2 = [.. ienumerable0.Select(camshapeTool_0 =>
             {
                 action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true)
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(distanceBetweenShapes, bool0: true)
                     ?? throw new InvalidOperationException("The part offset could not be created.");
                 if (bool_0 && camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {
-                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
+                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, distanceBetweenShapes, bool3: false);
                 }
                 return closeShapeTool;
             })];
@@ -52,18 +52,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 Smethod0(closeShapeTool_0, unitPoint_0);
             });
             rectangleF.Y = rectangleF_1.Bottom;
-            List<UnitPoint> list3 = [.. list.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
+            List<UnitPoint> unitPoints = [.. list.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
             if (bool_0)
             {
                 foreach (CloseShapeTool item in list)
                 {
                     if (item.BottomBevelCloseShape != null)
                     {
-                        list3.AddRange(item.BottomBevelCloseShape.PolylinePoints);
+                        unitPoints.AddRange(item.BottomBevelCloseShape.PolylinePoints);
                     }
                 }
             }
-            List<double> list4 = [.. from result in list3.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
+            List<double> list4 = [.. from result in unitPoints.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
                                   orderby result descending
                                   select result];
             bool flag = false;
@@ -131,11 +131,11 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true)
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(distanceBetweenShapes, bool0: true)
                     ?? throw new InvalidOperationException("The part offset could not be created.");
                 if (bool_0 && camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {
-                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
+                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, distanceBetweenShapes, bool3: false);
                 }
                 return closeShapeTool;
             })];
@@ -147,18 +147,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 Smethod0(closeShapeTool_0, new UnitPoint(0.0, rectangleF_2.Height));
             });
             rectangleF2.Y = rectangleF_2.Bottom;
-            list3 = [.. list5.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
+            unitPoints = [.. list5.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
             if (bool_0)
             {
                 foreach (CloseShapeTool item2 in list5)
                 {
                     if (item2.BottomBevelCloseShape != null)
                     {
-                        list3.AddRange(item2.BottomBevelCloseShape.PolylinePoints);
+                        unitPoints.AddRange(item2.BottomBevelCloseShape.PolylinePoints);
                     }
                 }
             }
-            list4 = [.. from result in list3.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
+            list4 = [.. from result in unitPoints.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
                      orderby result descending
                      select result];
             flag = false;
@@ -231,18 +231,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 Smethod0(closeShapeTool_0, unitPoint_0);
             });
             rectangleF.Y = rectangleF_1.Bottom;
-            List<UnitPoint> list4 = [.. list.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
+            List<UnitPoint> unitPoints = [.. list.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
             if (bool_0)
             {
                 foreach (CloseShapeTool item3 in list)
                 {
                     if (item3.BottomBevelCloseShape != null)
                     {
-                        list4.AddRange(item3.BottomBevelCloseShape.PolylinePoints);
+                        unitPoints.AddRange(item3.BottomBevelCloseShape.PolylinePoints);
                     }
                 }
             }
-            List<double> list5 = [.. from result in list4.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
+            List<double> list5 = [.. from result in unitPoints.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
                                   orderby result descending
                                   select result];
             bool flag = false;
@@ -319,18 +319,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 Smethod0(closeShapeTool_0, new UnitPoint(0.0, rectangleF_2.Height));
             });
             rectangleF2.Y = rectangleF_2.Bottom;
-            list4 = [.. list6.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
+            unitPoints = [.. list6.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
             if (bool_0)
             {
                 foreach (CloseShapeTool item4 in list6)
                 {
                     if (item4.BottomBevelCloseShape != null)
                     {
-                        list4.AddRange(item4.BottomBevelCloseShape.PolylinePoints);
+                        unitPoints.AddRange(item4.BottomBevelCloseShape.PolylinePoints);
                     }
                 }
             }
-            list5 = [.. from result in list4.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
+            list5 = [.. from result in unitPoints.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
                      orderby result descending
                      select result];
             flag = false;
@@ -399,18 +399,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 Smethod0(closeShapeTool_0, unitPoint_0);
             });
             rectangleF.Y = rectangleF_1.Bottom;
-            List<UnitPoint> list3 = [.. list.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
+            List<UnitPoint> unitPoints = [.. list.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
             if (bool_0)
             {
                 foreach (CloseShapeTool item in list)
                 {
                     if (item.BottomBevelCloseShape != null)
                     {
-                        list3.AddRange(item.BottomBevelCloseShape.PolylinePoints);
+                        unitPoints.AddRange(item.BottomBevelCloseShape.PolylinePoints);
                     }
                 }
             }
-            List<double> list4 = [.. from result in list3.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
+            List<double> list4 = [.. from result in unitPoints.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
                                   orderby result descending
                                   select result];
             bool flag = false;
@@ -496,18 +496,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 Smethod0(closeShapeTool_0, new UnitPoint(0.0, rectangleF_2.Height));
             });
             rectangleF2.Y = rectangleF_2.Bottom;
-            list3 = [.. list5.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
+            unitPoints = [.. list5.SelectMany(closeShapeTool_0 => closeShapeTool_0.PolylinePoints)];
             if (bool_0)
             {
                 foreach (CloseShapeTool item2 in list5)
                 {
                     if (item2.BottomBevelCloseShape != null)
                     {
-                        list3.AddRange(item2.BottomBevelCloseShape.PolylinePoints);
+                        unitPoints.AddRange(item2.BottomBevelCloseShape.PolylinePoints);
                     }
                 }
             }
-            list4 = [.. from result in list3.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
+            list4 = [.. from result in unitPoints.Select(unitPoint3 => unitPoint3.YWhole).Distinct()
                      orderby result descending
                      select result];
             flag = false;
@@ -580,23 +580,23 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static double Smethod5(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1, double double_0)
+        private static double Smethod5(List<CloseShapeTool> firstCloseShapes, List<CloseShapeTool> secondCloseShapes, double double_0)
         {
             double num = 0.0;
-            for (int i = 0; i < list_1.Count; i++)
+            for (int i = 0; i < secondCloseShapes.Count; i++)
             {
-                CloseShapeTool closeShapeTool_ = list_1[i];
-                for (int j = 0; j < list_0.Count; j++)
+                CloseShapeTool closeShapeTool_ = secondCloseShapes[i];
+                for (int j = 0; j < firstCloseShapes.Count; j++)
                 {
-                    CloseShapeTool closeShapeTool_2 = list_0[j];
-                    ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShapeTool_2, closeShapeTool_);
+                    CloseShapeTool closeShape = firstCloseShapes[j];
+                    ShapeIntersectionResult shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShape, closeShapeTool_);
                     if (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                     {
                         while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                         {
-                            Smethod6(list_1, shapeIntersectionResult.VerticalDistance, double_0);
+                            Smethod6(secondCloseShapes, shapeIntersectionResult.VerticalDistance, double_0);
                             num += (shapeIntersectionResult.VerticalDistance < double_0) ? double_0 : shapeIntersectionResult.VerticalDistance;
-                            shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShapeTool_2, closeShapeTool_);
+                            shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(closeShape, closeShapeTool_);
                         }
                         i = -1;
                     }
@@ -605,28 +605,28 @@ namespace SteelsFab.CadCam.Shared.Core
             return num;
         }
 
-        private static void Smethod6(List<CloseShapeTool> list_0, double double_0, double double_1)
+        private static void Smethod6(List<CloseShapeTool> closeShapes, double double_0, double double_1)
         {
             double double_2 = (double_0 < double_1) ? double_1 : double_0;
-            list_0.ForEach(closeShapeTool_0 =>
+            closeShapes.ForEach(closeShape =>
             {
-                closeShapeTool_0.MoveShape(new UnitPoint(0.0, double_2));
-                closeShapeTool_0.UpdateMeasurementsAndLocation();
+                closeShape.MoveShape(new UnitPoint(0.0, double_2));
+                closeShape.UpdateMeasurementsAndLocation();
             });
         }
 
-        private static RectangleF Smethod7(List<CloseShapeTool> list_0, bool bool_0)
+        private static RectangleF Smethod7(List<CloseShapeTool> closeShapes, bool bool_0)
         {
-            RectangleF rectangleF = list_0[0].CurrentLocation;
-            for (int i = 1; i < list_0.Count; i++)
+            RectangleF rectangleF = closeShapes[0].CurrentLocation;
+            for (int i = 1; i < closeShapes.Count; i++)
             {
-                rectangleF = RectangleF.Union(rectangleF, list_0[i].CurrentLocation);
+                rectangleF = RectangleF.Union(rectangleF, closeShapes[i].CurrentLocation);
             }
             if (bool_0)
             {
-                for (int j = 0; j < list_0.Count; j++)
+                for (int j = 0; j < closeShapes.Count; j++)
                 {
-                    if (list_0[j].BottomBevelCloseShape is { } bottomBevelCloseShape)
+                    if (closeShapes[j].BottomBevelCloseShape is { } bottomBevelCloseShape)
                     {
                         rectangleF = RectangleF.Union(rectangleF, bottomBevelCloseShape.CurrentLocation);
                     }

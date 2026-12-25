@@ -41,18 +41,18 @@ namespace SteelsFab.CadCam.CAM.Connections
             return EffectiveObject2 ?? throw new InvalidOperationException("The connection side has no second connected object.");
         }
 
-        public IDrawObject? PeformRevertFor(CAMShapeTool camshapeTool0, List<CAMShapeTool> list0, LineTool lineTool0, LineTool lineTool1)
+        public IDrawObject? PeformRevertFor(CAMShapeTool camshapeTool0, List<CAMShapeTool> camShapes, LineTool firstLine, LineTool secondLine)
         {
-            return (RevertConnectionType ?? throw new InvalidOperationException("The connection side cannot be reverted.")).PerformRevert(camshapeTool0, this, list0, lineTool0, lineTool1);
+            return (RevertConnectionType ?? throw new InvalidOperationException("The connection side cannot be reverted.")).PerformRevert(camshapeTool0, this, camShapes, firstLine, secondLine);
         }
 
         public void Rotate(double degree, UnitPoint referencePoint)
         {
             if (!ListOfRemovedObjects.IsNullOrEmpty())
             {
-                ListOfRemovedObjects.ForEach(idrawObject_0 =>
+                ListOfRemovedObjects.ForEach(drawObject =>
                 {
-                    idrawObject_0.RotateShape(degree, referencePoint);
+                    drawObject.RotateShape(degree, referencePoint);
                 });
             }
             EffectiveObject1?.RotateShape(degree, referencePoint);
@@ -64,9 +64,9 @@ namespace SteelsFab.CadCam.CAM.Connections
         {
             if (!ListOfRemovedObjects.IsNullOrEmpty())
             {
-                ListOfRemovedObjects.ForEach(idrawObject_0 =>
+                ListOfRemovedObjects.ForEach(drawObject =>
                 {
-                    idrawObject_0.ShapeParam.AddOffset(referencePoint);
+                    drawObject.ShapeParam.AddOffset(referencePoint);
                 });
             }
             EffectiveObject1?.ShapeParam.AddOffset(referencePoint);
@@ -95,7 +95,7 @@ namespace SteelsFab.CadCam.CAM.Connections
         {
             ShapeData shapeData = new()
             {
-                ListOfRemovedObjects = [.. RequireRemovedObjects().Select(idrawObject_0 => idrawObject_0.Clone())]
+                ListOfRemovedObjects = [.. RequireRemovedObjects().Select(drawObject => drawObject.Clone())]
             };
             if (EffectiveObject1 != null)
             {

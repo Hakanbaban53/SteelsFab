@@ -8,9 +8,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal partial class ArcHelper
     {
-        public static bool IsPointInArc(UnitPoint unitPoint0, double double0, double double1, double double2, UnitPoint unitPoint1, double double3)
+        public static bool IsPointInArc(UnitPoint firstUnitPoint, double double0, double double1, double double2, UnitPoint secondUnitPoint, double double3)
         {
-            if (CircleHelper.IsPointInCircle(unitPoint0, double0, unitPoint1, double3))
+            if (CircleHelper.IsPointInCircle(firstUnitPoint, double0, secondUnitPoint, double3))
             {
                 bool result = false;
                 if (double1 >= 360.0)
@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     double2 -= 360.0;
                 }
-                double double_4 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0));
+                double double_4 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0));
                 double_4 = double_4.RoundToThreePrecision();
                 if (double1 > double2)
                 {
@@ -39,9 +39,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInsideArcSegment(UnitPoint unitPoint0, double double0, double double1, double double2, UnitPoint unitPoint1)
+        public static bool IsPointInsideArcSegment(UnitPoint firstUnitPoint, double double0, double double1, double double2, UnitPoint secondUnitPoint)
         {
-            if (CircleHelper.IsPointInsideCircle(unitPoint0, double0, unitPoint1))
+            if (CircleHelper.IsPointInsideCircle(firstUnitPoint, double0, secondUnitPoint))
             {
                 bool result = false;
                 if (double1 >= 360.0)
@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     double2 -= 360.0;
                 }
-                double double_3 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0));
+                double double_3 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0));
                 double_3 = double_3.RoundToThreePrecision();
                 if (double1 > double2)
                 {
@@ -70,9 +70,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInCurve(UnitPoint unitPoint0, double double0, double double1, double double2, UnitPoint unitPoint1, double double3, CommonEnums.EArc3PDirection eArc3PDirection0)
+        public static bool IsPointInCurve(UnitPoint firstUnitPoint, double double0, double double1, double double2, UnitPoint secondUnitPoint, double double3, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
-            if (CircleHelper.IsPointInCircle(unitPoint0, double0, unitPoint1, double3))
+            if (CircleHelper.IsPointInCircle(firstUnitPoint, double0, secondUnitPoint, double3))
             {
                 bool result = false;
                 if (double1 >= 360.0)
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     double2 -= 360.0;
                 }
-                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0));
+                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0));
                 if (double1 > double2)
                 {
                     switch (eArc3PDirection0)
@@ -129,9 +129,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInCurve(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref UnitPoint unitPoint0, double double5, CommonEnums.EArc3PDirection eArc3PDirection0)
+        public static bool IsPointInCurve(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref UnitPoint unitPoint, double double5, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
-            if (CircleHelper.IsPointInCircle(ref double0, ref double1, ref double2, ref unitPoint0, double5))
+            if (CircleHelper.IsPointInCircle(ref double0, ref double1, ref double2, ref unitPoint, double5))
             {
                 bool result = false;
                 if (double3 >= 360.0)
@@ -142,9 +142,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     double4 -= 360.0;
                 }
-                double double_6 = unitPoint0.XWhole;
-                double double_7 = unitPoint0.YWhole;
-                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(double0, double1, double_6, double_7, 0.0));
+                double xWhole = unitPoint.XWhole;
+                double yWhole = unitPoint.YWhole;
+                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(double0, double1, xWhole, yWhole, 0.0));
                 if (double3 > double4)
                 {
                     switch (eArc3PDirection0)
@@ -214,10 +214,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : angle.GreaterOrEqualsInPrecision(num, tolerance) && angle.LessOrEqualsInPrecision(num2, tolerance);
         }
 
-        public static bool IsAngleOnCurve(CurveTool curveTool0, double double0, double double1)
+        public static bool IsAngleOnCurve(CurveTool curve, double double0, double double1)
         {
-            ArgumentNullException.ThrowIfNull(curveTool0);
-            ArcTool arcTool = ConvertCurveToArc((CurveTool)curveTool0.Clone());
+            ArgumentNullException.ThrowIfNull(curve);
+            ArcTool arcTool = ConvertCurveToArc((CurveTool)curve.Clone());
             return IsAngleOnArc(arcTool.ArcParam, double0, double1);
         }
 
@@ -411,21 +411,21 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return circleTool;
         }
 
-        public static ArcTool ConvertCurveToArc(CurveTool curveTool0, bool bool0)
+        public static ArcTool ConvertCurveToArc(CurveTool curve, bool bool0)
         {
             if (!bool0)
             {
-                return ConvertCurveToArc(curveTool0);
+                return ConvertCurveToArc(curve);
             }
-            ArcTool arcTool = ConvertCurveToArc(curveTool0);
-            ShapeHelper.AssignExistingObjectId(curveTool0, arcTool);
+            ArcTool arcTool = ConvertCurveToArc(curve);
+            ShapeHelper.AssignExistingObjectId(curve, arcTool);
             return arcTool;
         }
 
-        public static ArcTool ConvertCurveToArc(CurveTool curveTool0)
+        public static ArcTool ConvertCurveToArc(CurveTool curve)
         {
-            ArgumentNullException.ThrowIfNull(curveTool0);
-            CurveParameter curveParameter = (CurveParameter)curveTool0.ShapeParam;
+            ArgumentNullException.ThrowIfNull(curve);
+            CurveParameter curveParameter = (CurveParameter)curve.ShapeParam;
             if (curveParameter.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 curveParameter.ChangeParameterOrder();
@@ -436,45 +436,45 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 IsConvertedToNormal = curveParameter.IsConvertedToNormal,
                 IsLastCut = curveParameter.IsLastCut
             });
-            ShapeHelper.AssignExistingFamilyId(curveTool0, arcTool);
-            arcTool.SetProperties(curveTool0);
-            arcTool.ArcParam.SpExtendedDistance = curveTool0.CurveParam.SpExtendedDistance;
-            arcTool.ArcParam.EpExtendedDistance = curveTool0.CurveParam.EpExtendedDistance;
-            arcTool.BevelObjects = curveTool0.BevelObjects;
-            arcTool.LoopId = curveTool0.LoopId;
-            arcTool.ObjectIndex = curveTool0.ObjectIndex;
+            ShapeHelper.AssignExistingFamilyId(curve, arcTool);
+            arcTool.SetProperties(curve);
+            arcTool.ArcParam.SpExtendedDistance = curve.CurveParam.SpExtendedDistance;
+            arcTool.ArcParam.EpExtendedDistance = curve.CurveParam.EpExtendedDistance;
+            arcTool.BevelObjects = curve.BevelObjects;
+            arcTool.LoopId = curve.LoopId;
+            arcTool.ObjectIndex = curve.ObjectIndex;
             return arcTool;
         }
 
-        public static bool IsCurveCenterPointInsideShape(CloseShapeTool? closeShapeTool0, CurveTool? curveTool0, double double0 = -1.0)
+        public static bool IsCurveCenterPointInsideShape(CloseShapeTool? closeShape, CurveTool? curve, double double0 = -1.0)
         {
-            if (closeShapeTool0 != null && curveTool0 != null)
+            if (closeShape != null && curve != null)
             {
-                double curveBisectorAngle = curveTool0.CurveParam.GetCurveBisectorAngle();
-                double num = curveTool0.CurveParam.Radius + CommonConstants.MMScan;
+                double curveBisectorAngle = curve.CurveParam.GetCurveBisectorAngle();
+                double num = curve.CurveParam.Radius + CommonConstants.MMScan;
                 if (double0 != -1.0)
                 {
                     num += double0;
                 }
-                UnitPoint unitPoint_ = CircleHelper.PointOnCircle(curveTool0.CurveParam.CenterPoint, num, curveBisectorAngle, bool0: true);
-                return !closeShapeTool0.IsPointInside(unitPoint_);
+                UnitPoint unitPoint_ = CircleHelper.PointOnCircle(curve.CurveParam.CenterPoint, num, curveBisectorAngle, bool0: true);
+                return !closeShape.IsPointInside(unitPoint_);
             }
             return false;
         }
 
-        public static bool IsConvexArc(ArcTool? arcTool0, CloseShapeTool? closeShapeTool0)
+        public static bool IsConvexArc(ArcTool? arcTool0, CloseShapeTool? closeShape)
         {
-            return arcTool0 != null && closeShapeTool0 != null && !IsArcCenterPointInsideShape(closeShapeTool0, arcTool0);
+            return arcTool0 != null && closeShape != null && !IsArcCenterPointInsideShape(closeShape, arcTool0);
         }
 
-        public static bool IsConvexCurve(CurveTool? curveTool0, CloseShapeTool? closeShapeTool0)
+        public static bool IsConvexCurve(CurveTool? curve, CloseShapeTool? closeShape)
         {
-            return curveTool0 != null && closeShapeTool0 != null && !IsCurveCenterPointInsideShape(closeShapeTool0, curveTool0);
+            return curve != null && closeShape != null && !IsCurveCenterPointInsideShape(closeShape, curve);
         }
 
-        public static bool IsArcCenterPointInsideShape(CloseShapeTool? closeShapeTool0, ArcTool? arcTool0, double double0 = -1.0)
+        public static bool IsArcCenterPointInsideShape(CloseShapeTool? closeShape, ArcTool? arcTool0, double double0 = -1.0)
         {
-            if (closeShapeTool0 != null && arcTool0 != null)
+            if (closeShape != null && arcTool0 != null)
             {
                 double arcBisectorAngle = arcTool0.ArcParam.GetArcBisectorAngle();
                 double num = arcTool0.ArcParam.Radius + CommonConstants.MMScan;
@@ -483,7 +483,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     num += double0;
                 }
                 UnitPoint unitPoint_ = CircleHelper.PointOnCircle(arcTool0.ArcParam.CenterPoint, num, arcBisectorAngle, bool0: true);
-                return !closeShapeTool0.IsPointInside(unitPoint_);
+                return !closeShape.IsPointInside(unitPoint_);
             }
             return false;
         }
@@ -561,35 +561,35 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return arcTool0.ArcParam.StartPoint.EqualsInPrecision(arcTool0.ArcParam.EndPoint, double0) && (Math.Abs(arcTool0.ArcParam.SweepAngle) % 360.0).EqualsInPrecision(360.0, 0.1);
         }
 
-        public static bool IsCurveBecomeCircle(CurveTool curveTool0, double double0 = 0.01)
+        public static bool IsCurveBecomeCircle(CurveTool curve, double double0 = 0.01)
         {
-            ArgumentNullException.ThrowIfNull(curveTool0);
-            return curveTool0.CurveParam.StartPoint.EqualsInPrecision(curveTool0.CurveParam.EndPoint, double0) && (Math.Abs(curveTool0.CurveParam.SweepAngle) % 360.0).EqualsInPrecision(360.0, 0.1);
+            ArgumentNullException.ThrowIfNull(curve);
+            return curve.CurveParam.StartPoint.EqualsInPrecision(curve.CurveParam.EndPoint, double0) && (Math.Abs(curve.CurveParam.SweepAngle) % 360.0).EqualsInPrecision(360.0, 0.1);
         }
 
-        public static LineTool GetTangentLineAtBisectorAngle(CurveTool curveTool0)
+        public static LineTool GetTangentLineAtBisectorAngle(CurveTool curve)
         {
-            ArgumentNullException.ThrowIfNull(curveTool0);
-            double double_ = Math.Abs(PointHelper.Distance(curveTool0.CurveParam.StartPoint, curveTool0.CurveParam.EndPoint)) / 2.0;
-            UnitPoint arcCenter = curveTool0.CurveParam.ArcCenter;
-            double curveBisectorAngle = curveTool0.CurveParam.GetCurveBisectorAngle();
+            ArgumentNullException.ThrowIfNull(curve);
+            double double_ = Math.Abs(PointHelper.Distance(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint)) / 2.0;
+            UnitPoint arcCenter = curve.CurveParam.ArcCenter;
+            double curveBisectorAngle = curve.CurveParam.GetCurveBisectorAngle();
             UnitPoint p = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle + 90.0), double_, roundToWhole: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle - 90.0), double_, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
-            LineTool line2 = LineTool.GetLine(new LineParameter(curveTool0.CurveParam.StartPoint, curveTool0.CurveParam.EndPoint));
+            LineTool line2 = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint));
             ShapeHelper.OrderShape(line2, line);
             return line;
         }
 
-        public static LineTool GetTangentLineAtGivenAngle(CurveTool curveTool0, double double0, double double1)
+        public static LineTool GetTangentLineAtGivenAngle(CurveTool curve, double double0, double double1)
         {
             double double_2 = double1 / 2.0;
-            ArgumentNullException.ThrowIfNull(curveTool0);
-            UnitPoint unitPoint_ = CircleHelper.PointOnCircle(curveTool0.CurveParam.CenterPoint, curveTool0.CurveParam.Radius, double0, bool0: true);
+            ArgumentNullException.ThrowIfNull(curve);
+            UnitPoint unitPoint_ = CircleHelper.PointOnCircle(curve.CurveParam.CenterPoint, curve.CurveParam.Radius, double0, bool0: true);
             UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 + 90.0), double_2, roundToWhole: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 - 90.0), double_2, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
-            LineTool line2 = LineTool.GetLine(new LineParameter(curveTool0.CurveParam.StartPoint, curveTool0.CurveParam.EndPoint));
+            LineTool line2 = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint));
             ShapeHelper.OrderShape(line2, line);
             return line;
         }

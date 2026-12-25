@@ -21,14 +21,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Abs(double1 - double2) <= 0.001;
         }
 
-        public static bool EqualsInPrecision4(this UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static bool EqualsInPrecision4(this UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return PointHelper.Distance(unitPoint0, unitPoint1) <= 0.001;
+            return PointHelper.Distance(firstUnitPoint, secondUnitPoint) <= 0.001;
         }
 
-        public static bool EqualsInPrecision(this UnitPoint unitPoint0, UnitPoint unitPoint1, double double1)
+        public static bool EqualsInPrecision(this UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double1)
         {
-            return PointHelper.Distance(unitPoint0, unitPoint1) <= double1;
+            return PointHelper.Distance(firstUnitPoint, secondUnitPoint) <= double1;
         }
 
         public static bool EqualsInPrecision(this double double1, double double2, double double3)

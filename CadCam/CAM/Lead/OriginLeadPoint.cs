@@ -97,13 +97,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        public void ChangeOrigin(UnitPoint unitPoint0)
+        public void ChangeOrigin(UnitPoint unitPoint)
         {
-            LeadInPoint = unitPoint0;
-            LeadOutPoint = unitPoint0;
-            LiPointOnShape = unitPoint0;
-            LoPointOnShape = unitPoint0;
-            LiloPointOnShape = unitPoint0;
+            LeadInPoint = unitPoint;
+            LeadOutPoint = unitPoint;
+            LiPointOnShape = unitPoint;
+            LoPointOnShape = unitPoint;
+            LiloPointOnShape = unitPoint;
         }
 
         protected override LeadPoint CloneMember()

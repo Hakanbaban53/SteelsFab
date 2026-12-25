@@ -357,10 +357,10 @@ namespace SteelsFab.CadCam.Shared.Commands
         public override void ShowCommandStatus()
         {
             string string_ = string.Empty;
-            string string_2 = string.Empty;
+            string empty = string.Empty;
             if (ParentCommandType == CommonEnums.ECommandType.Move)
             {
-                string_2 = CurrentCanvas.GetStatusBarMessage("MOVESHAPE");
+                empty = CurrentCanvas.GetStatusBarMessage("MOVESHAPE");
                 switch (CurrentCommandStatusExtended)
                 {
                     case CommandEnums.CommandStatusExtended.OperationFailed:
@@ -385,7 +385,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (ParentCommandType == CommonEnums.ECommandType.Copy)
             {
-                string_2 = CurrentCanvas.GetStatusBarMessage("COPYSHAPE");
+                empty = CurrentCanvas.GetStatusBarMessage("COPYSHAPE");
                 switch (CurrentCommandStatusExtended)
                 {
                     case CommandEnums.CommandStatusExtended.OperationFailed:
@@ -408,7 +408,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         break;
                 }
             }
-            CurrentCanvas.SetStatusBarMessage(string_2, string_);
+            CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
         public override void Complete()
@@ -438,15 +438,15 @@ namespace SteelsFab.CadCam.Shared.Commands
                 CreateGuideLine(unitPoint_2, MousePoint);
                 return;
             }
-            MovingCamShapeData movingCamShapeData_0 = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
+            MovingCamShapeData movingCamShapeData = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
             CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
             {
-                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.Offset);
+                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData.Offset);
                 camshapeTool_0.UpdateMeasurementsAndLocation();
             });
             CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
             {
-                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
+                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData.ShadowOffset);
                 camshapeTool_0.UpdateMeasurementsAndLocation();
             });
             Method4();
@@ -472,15 +472,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             return MCanShowMoveCursor;
         }
 
-        private void Method0(UnitPoint unitPoint_8)
+        private void Method0(UnitPoint unitPoint)
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
-                unitPoint_8 = Method15(unitPoint_8);
+                unitPoint = Method15(unitPoint);
             }
             if (CurrentCanvas is CamCanvas)
             {
-                Method7(unitPoint_8);
+                Method7(unitPoint);
             }
             else
             {
@@ -510,25 +510,25 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method_1(UnitPoint unitPoint_8)
+        private void Method_1(UnitPoint unitPoint)
         {
-            unitPoint_8 = Method15(unitPoint_8);
+            unitPoint = Method15(unitPoint);
             if (CurrentCanvas is CamCanvas)
             {
-                Method8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint_8);
+                Method8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint);
                 return;
             }
             if (ucDrawingInputControlBase_0 != null)
             {
-                unitPoint_8 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, unitPoint_8, null);
+                unitPoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, unitPoint, null);
             }
-            _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMoveQuick(unitPoint_8);
-            UpdateGuideLine(bool3: false, unitPoint_8);
+            _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMoveQuick(unitPoint);
+            UpdateGuideLine(bool3: false, unitPoint);
         }
 
-        private void Method2(Key key_0)
+        private void Method2(Key key)
         {
-            if (key_0 == Key.Enter && ucDrawingInputControlBase_0 != null)
+            if (key == Key.Enter && ucDrawingInputControlBase_0 != null)
             {
                 ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, CommandParam.MousePoint, null, Key.Enter);
                 if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
@@ -553,9 +553,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             CurrentCanvas.MCommandHelper.OriginPoint = unitPoint_8;
             UnitPoint originPoint = CurrentCanvas.MCommandHelper.OriginPoint;
-            UnitPoint unitPoint_9 = unitPoint_8;
-            double num = PointHelper.Distance(originPoint, unitPoint_9);
-            double double_ = LineHelper.LineAngle(originPoint, unitPoint_9);
+            UnitPoint mousePoint = unitPoint_8;
+            double num = PointHelper.Distance(originPoint, mousePoint);
+            double double_ = LineHelper.LineAngle(originPoint, mousePoint);
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstOriginals);
             originPoint = new UnitPoint(boundingRectangle.Left, boundingRectangle.Top);
             MoveInput gparam_ = new(originPoint, num, double_);
@@ -563,7 +563,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (dialogInputV == null)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                Method_1(unitPoint_9);
+                Method_1(mousePoint);
                 return;
             }
             if (CurrentCanvas.MCommandHelper.LstOriginals.Count == 0 && (ParentCommandType == CommonEnums.ECommandType.Copy || ParentCommandType == CommonEnums.ECommandType.Move))
@@ -585,15 +585,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             double_ = dialogInputV.Angle;
             num = dialogInputV.Double_2;
             double num2 = ConversionHelper.DegressToRadians(double_);
-            unitPoint_9 = HitUtil.LineEndpointFloating(originPoint, num2, num, roundToWhole: false);
+            mousePoint = HitUtil.LineEndpointFloating(originPoint, num2, num, roundToWhole: false);
             RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstCopy);
-            UnitPoint unitPoint_10 = unitPoint_9 - new UnitPoint(boundingRectangle2.Left, boundingRectangle2.Top);
+            UnitPoint unitPoint = mousePoint - new UnitPoint(boundingRectangle2.Left, boundingRectangle2.Top);
             CurrentCanvas.MCommandHelper.LstCopy.ForEach(idrawObject_0 =>
             {
-                idrawObject_0.Move(unitPoint_10);
+                idrawObject_0.Move(unitPoint);
             });
-            CommandParam.MousePoint = unitPoint_9;
-            Method0(unitPoint_9);
+            CommandParam.MousePoint = mousePoint;
+            Method0(mousePoint);
         }
 
         private void Method4()
@@ -624,7 +624,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.Count == 0;
         }
 
-        private void Method7(UnitPoint unitPoint_8)
+        private void Method7(UnitPoint unitPoint)
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (wPFCamCanvas.CrossSheetDragInProgress)
@@ -659,26 +659,26 @@ namespace SteelsFab.CadCam.Shared.Commands
             CrossSheetCommandHelper = ((CamCanvas)CurrentCanvas).CrossSheetCommandHelper;
             if (CrossSheetCommandHelper != null)
             {
-                bool flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesAcrossSheetsExtended(ref unitPoint_8, ParentCommandType, CrossSheetCommandHelper, wPFCamCanvas);
+                bool flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesAcrossSheetsExtended(ref unitPoint, ParentCommandType, CrossSheetCommandHelper, wPFCamCanvas);
                 if (CrossSheetCommandHelper.OperationStatus == CrossSheetCommands.Status.Completed)
                 {
-                    if (!SheetHelper.LoadSheet(CrossSheetCommandHelper.OriginSheetName, out SheetInfo? sheetInfo_0))
+                    if (!SheetHelper.LoadSheet(CrossSheetCommandHelper.OriginSheetName, out SheetInfo? sheetInfo))
                     {
                         return;
                     }
-                    List<CAMShapeTool> allCamShapes = sheetInfo_0.GetAllCamShapes() ?? [];
+                    List<CAMShapeTool> allCamShapes = sheetInfo.GetAllCamShapes() ?? [];
                     foreach (CAMShapeTool camshapeTool_0 in CrossSheetCommandHelper.Shapes)
                     {
                         _ = allCamShapes.RemoveAll(cAMShapeTool => cAMShapeTool.UniqueID == camshapeTool_0.UniqueID);
                     }
-                    if (sheetInfo_0.ActiveLayer is not { } activeLayer)
+                    if (sheetInfo.ActiveLayer is not { } activeLayer)
                     {
                         return;
                     }
 
                     activeLayer.DeleteAll();
                     allCamShapes.ForEach(activeLayer.AddObject);
-                    _ = SheetHelper.SaveSheet(sheetInfo_0);
+                    _ = SheetHelper.SaveSheet(sheetInfo);
                     CrossSheetCommandHelper = null;
                 }
             }
@@ -689,7 +689,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     ToggleRotation();
                 }
                 bool flag;
-                if (!(flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([.. wPFCamCanvas.DataModel.SelectedObjects], ref unitPoint_8, ParentCommandType)))
+                if (!(flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([.. wPFCamCanvas.DataModel.SelectedObjects], ref unitPoint, ParentCommandType)))
                 {
                     MCanShowMoveCursor = true;
                     wPFCamCanvas.SetCursor(CommonEnums.CursorType.Move);
@@ -737,7 +737,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 CAMShapeTool camshapeTool_1 = (CAMShapeTool)selectedObject;
                                 if (camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().IsSelected)
                                 {
-                                    wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().IsSelected && leadPoint_0.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().Id == camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().Id);
+                                    wPFCamCanvas.ToolPath.RemoveAll(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().IsSelected && leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer().Id == camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer().Id);
                                 }
                             }
                             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
@@ -756,11 +756,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void Method8(double double_3, UnitPoint unitPoint_8)
+        private void Method8(double double_3, UnitPoint unitPoint)
         {
             if (!bool_3)
             {
-                _ = CurrentCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(double_3, ref unitPoint_8);
+                _ = CurrentCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(double_3, ref unitPoint);
             }
             else
             {
@@ -788,14 +788,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             ucDrawingInputControlBase_0 = null;
         }
 
-        private UnitPoint Method15(UnitPoint unitPoint_8)
+        private UnitPoint Method15(UnitPoint mousePoint)
         {
             if (CurrentCanvas.CanDrawStraight && !CurrentCanvas.MCommandHelper.OriginPoint.IsNullOrEmpty())
             {
-                unitPoint_8 = CanvasCommandHelper.GetAngleSnapPoints(CurrentCanvas.MCommandHelper.OriginPoint, unitPoint_8);
-                CommandParam.MousePoint = unitPoint_8;
+                mousePoint = CanvasCommandHelper.GetAngleSnapPoints(CurrentCanvas.MCommandHelper.OriginPoint, mousePoint);
+                CommandParam.MousePoint = mousePoint;
             }
-            return unitPoint_8;
+            return mousePoint;
         }
     }
 }

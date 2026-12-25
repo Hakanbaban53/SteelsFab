@@ -44,11 +44,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             UpdatePiercingHole(updateLeadPointInput0.Configuration);
         }
 
-        private void UpdatePiercingHole(Configuration configuration_0)
+        private void UpdatePiercingHole(Configuration configuration)
         {
             if (LeadHelper.HasLeadInPoint(this))
             {
-                LeadHelper.SetPiercingHoleForLead(this, LeadFormulas.Smethod1(configuration_0, IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.SetPiercingHoleForLead(this, LeadFormulas.Smethod1(configuration, IsOuterLead), configuration.IsLaserMachine);
             }
         }
 

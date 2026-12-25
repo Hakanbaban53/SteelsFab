@@ -31,11 +31,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             RemnantParameter remnantParam = remnantTool0.RemnantParam;
             int num = remnantTool0.RemnantParam.Points.Length;
             LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[0], remnantParam.Points[1]));
-            LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[num - 2], remnantParam.Points[num - 1]));
+            LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[num - 2], remnantParam.Points[num - 1]));
             LiPointOnShape = lineTool.LineParam.StartPoint;
             LeadInPoint = lineTool.LineParam.StartPoint;
-            LeadOutPoint = lineTool2.LineParam.EndPoint;
-            LoPointOnShape = lineTool2.LineParam.EndPoint;
+            LeadOutPoint = shape.LineParam.EndPoint;
+            LoPointOnShape = shape.LineParam.EndPoint;
         }
 
         public RemnantLeadPoint(RemnantTool remnantTool0, UpdateLeadPointInput updateLeadPointInput0)
@@ -55,11 +55,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             RemnantParameter remnantParam = remnantTool.RemnantParam;
             int num = remnantTool.RemnantParam.Points.Length;
             LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[0], remnantParam.Points[1]));
-            LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[num - 2], remnantParam.Points[num - 1]));
+            LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[num - 2], remnantParam.Points[num - 1]));
             LiPointOnShape = lineTool.LineParam.StartPoint;
             LeadInPoint = lineTool.LineParam.StartPoint;
-            LeadOutPoint = lineTool2.LineParam.EndPoint;
-            LoPointOnShape = lineTool2.LineParam.EndPoint;
+            LeadOutPoint = shape.LineParam.EndPoint;
+            LoPointOnShape = shape.LineParam.EndPoint;
         }
 
         public override bool Mirror(double axisForFlip, CommonEnums.EFlipType flipType)
@@ -82,9 +82,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 LeadOutArcCenterPoint += offset;
             }
-            DrawObjects.ForEach(idrawObject_0 =>
+            DrawObjects.ForEach(drawObject =>
             {
-                idrawObject_0.Move(offset);
+                drawObject.Move(offset);
             });
             LeadInObject?.Move(offset);
             LeadOutObject?.Move(offset);

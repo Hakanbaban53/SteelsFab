@@ -268,12 +268,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 return;
             }
             double num = width.RoundToThreePrecision();
-            double num2 = height.RoundToThreePrecision();
-            if (!Method4(num, num2))
+            double sheetHeight = height.RoundToThreePrecision();
+            if (!Method4(num, sheetHeight))
             {
                 return;
             }
-            SheetSize = new SizeF(num, num2);
+            SheetSize = new SizeF(num, sheetHeight);
             _ = new SheetInfo();
             if (SheetHelper.LoadSheet(sheetName, out SheetInfo? sheetInfo_))
             {
@@ -281,9 +281,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 _ = SheetHelper.SaveSheet(sheetInfo_);
                 if (wpfcamCanvas_0?.SelectedPanel == this)
                 {
-                    wpfcamCanvas_0.ConfigurationSettings.SheetHeight = num2;
+                    wpfcamCanvas_0.ConfigurationSettings.SheetHeight = sheetHeight;
                     wpfcamCanvas_0.ConfigurationSettings.SheetWidth = num;
-                    wpfcamCanvas_0.ConfigurationSettings.PipeDiameter = (num2 / Math.PI).RoundToThreePrecision();
+                    wpfcamCanvas_0.ConfigurationSettings.PipeDiameter = (sheetHeight / Math.PI).RoundToThreePrecision();
                     Configuration.Save(wpfcamCanvas_0.ConfigurationSettings);
                     Configuration.ReadAndUpdateLastJobConfig();
                     wpfcamCanvas_0.UpdateConfiguration();

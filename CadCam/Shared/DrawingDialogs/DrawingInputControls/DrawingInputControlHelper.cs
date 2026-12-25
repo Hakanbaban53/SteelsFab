@@ -72,22 +72,22 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             return icommand0 is DrawCommand or EditDrawingNodesCommand or MoveCommand or RotateCadCommand;
         }
 
-        private static UcDrawingInputControlBase? Smethod0(CommonEnums.EShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        private static UcDrawingInputControlBase? Smethod0(CommonEnums.EShape eShape, CommandEnums.CommandStatusExtended commandStatusExtended)
         {
-            return eShape_0 switch
+            return eShape switch
             {
-                CommonEnums.EShape.Point => new UcDrawPointInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Oval => new UcDrawSlotInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.RadiusSlot => new UcDrawRadiusSlotInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Spline => new UcDrawSplineInputControl(commandStatusExtended_0),
+                CommonEnums.EShape.Point => new UcDrawPointInputControl(commandStatusExtended),
+                CommonEnums.EShape.Oval => new UcDrawSlotInputControl(commandStatusExtended),
+                CommonEnums.EShape.RadiusSlot => new UcDrawRadiusSlotInputControl(commandStatusExtended),
+                CommonEnums.EShape.Spline => new UcDrawSplineInputControl(commandStatusExtended),
                 CommonEnums.EShape.Line => new UcDrawLineInputControl(),
-                CommonEnums.EShape.Circle => new UcDrawCircleInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Arc => new UcDrawArcInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Rectangle => new UcDrawRectangleInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Ellipse => new UcDrawEllipseInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Polygon => new UcDrawPolygonInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Arc2 => new UcDrawArc2InputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Arc3 => new UcDrawArc3InputControl(commandStatusExtended_0),
+                CommonEnums.EShape.Circle => new UcDrawCircleInputControl(commandStatusExtended),
+                CommonEnums.EShape.Arc => new UcDrawArcInputControl(commandStatusExtended),
+                CommonEnums.EShape.Rectangle => new UcDrawRectangleInputControl(commandStatusExtended),
+                CommonEnums.EShape.Ellipse => new UcDrawEllipseInputControl(commandStatusExtended),
+                CommonEnums.EShape.Polygon => new UcDrawPolygonInputControl(commandStatusExtended),
+                CommonEnums.EShape.Arc2 => new UcDrawArc2InputControl(commandStatusExtended),
+                CommonEnums.EShape.Arc3 => new UcDrawArc3InputControl(commandStatusExtended),
                 CommonEnums.EShape.PolyLine => throw new System.NotImplementedException(),
                 CommonEnums.EShape.Text => throw new System.NotImplementedException(),
                 CommonEnums.EShape.ClosedShape => throw new System.NotImplementedException(),
@@ -122,20 +122,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingInputControlBase? Smethod1(CommonEnums.EShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        private static UcDrawingInputControlBase? Smethod1(CommonEnums.EShape eShape, CommandEnums.CommandStatusExtended commandStatusExtended)
         {
-            return eShape_0 switch
+            return eShape switch
             {
-                CommonEnums.EShape.Spline => new UcEditSplineInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Circle => new UcEditCircleInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Arc => new UcEditArcInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Rectangle => new UcEditRectangleInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Ellipse => new UcEditEllipseInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Line or CommonEnums.EShape.PolyLine => new UcEditLineInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Polygon => new UcEditPolygonInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Arc3 => new UcEditArc2InputControl(commandStatusExtended_0),
-                CommonEnums.EShape.JoinTool => new UcEditMultipleDrawingObjectInputControl(commandStatusExtended_0),
-                CommonEnums.EShape.Point => new UcEditPointInputControl(commandStatusExtended_0),
+                CommonEnums.EShape.Spline => new UcEditSplineInputControl(commandStatusExtended),
+                CommonEnums.EShape.Circle => new UcEditCircleInputControl(commandStatusExtended),
+                CommonEnums.EShape.Arc => new UcEditArcInputControl(commandStatusExtended),
+                CommonEnums.EShape.Rectangle => new UcEditRectangleInputControl(commandStatusExtended),
+                CommonEnums.EShape.Ellipse => new UcEditEllipseInputControl(commandStatusExtended),
+                CommonEnums.EShape.Line or CommonEnums.EShape.PolyLine => new UcEditLineInputControl(commandStatusExtended),
+                CommonEnums.EShape.Polygon => new UcEditPolygonInputControl(commandStatusExtended),
+                CommonEnums.EShape.Arc3 => new UcEditArc2InputControl(commandStatusExtended),
+                CommonEnums.EShape.JoinTool => new UcEditMultipleDrawingObjectInputControl(commandStatusExtended),
+                CommonEnums.EShape.Point => new UcEditPointInputControl(commandStatusExtended),
                 CommonEnums.EShape.Text => throw new System.NotImplementedException(),
                 CommonEnums.EShape.ClosedShape => throw new System.NotImplementedException(),
                 CommonEnums.EShape.LeadInLeadOut => throw new System.NotImplementedException(),
@@ -171,9 +171,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingInputControlBase? Smethod2(CommonEnums.ECommandType eCommandType_0)
+        private static UcDrawingInputControlBase? Smethod2(CommonEnums.ECommandType eCommandType)
         {
-            return eCommandType_0 switch
+            return eCommandType switch
             {
                 CommonEnums.ECommandType.Rotate => new UcRotateInputControl(),
                 CommonEnums.ECommandType.Move or CommonEnums.ECommandType.Copy => new UcMoveCopyInputControl(),

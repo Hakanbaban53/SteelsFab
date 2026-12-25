@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private List<IDrawObject> _dimensionObjects = [];
 
         [ProtoMember(2, AsReference = true)]
-        private readonly List<string> _dimensionObjectsIds = [.. ienumerable0.Select(idrawObject_0 => idrawObject_0.Id)];
+        private readonly List<string> _dimensionObjectsIds = [.. ienumerable0.Select(drawObject => drawObject.Id)];
 
         [ProtoMember(3, AsReference = true)]
         private readonly ICanvasLayer _canvasLayer = icanvasLayer0;
@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
             if (!_dimensionObjectsIds.IsNullOrEmpty())
             {
@@ -58,21 +58,21 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 });
                 if (_dimensionObjects.Count > 0)
                 {
-                    imodel_0.DeleteObjects(_canvasLayer, _dimensionObjects);
+                    model.DeleteObjects(_canvasLayer, _dimensionObjects);
                 }
             }
             return true;
         }
 
-        private bool Method2(IModel imodel_0)
+        private bool Method2(IModel model)
         {
             if (!_dimensionObjects.IsNullOrEmpty())
             {
-                _dimensionObjects.ForEach(idrawObject_0 =>
+                _dimensionObjects.ForEach(drawObject =>
                 {
-                    idrawObject_0.IsSelected = false;
+                    drawObject.IsSelected = false;
                 });
-                imodel_0.AddObjects(_canvasLayer, _dimensionObjects);
+                model.AddObjects(_canvasLayer, _dimensionObjects);
             }
             return true;
         }

@@ -49,18 +49,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static CommonEnums.EFlipType FlipType { get; set; }
 
         [Obsolete("Not in use now", true)]
-        public static void MapOriginalCloneObject(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list1, IDrawObject idrawObject0, IDrawObject idrawObject1)
+        public static void MapOriginalCloneObject(CommonCanvas wpfcommonCanvas0, List<IDrawObject> drawObjects, IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
-            ArgumentNullException.ThrowIfNull(list1);
-            if (list1.Count == 0)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            if (drawObjects.Count == 0)
             {
                 return;
             }
-            FlippedDimensionState? @class = list_0.FirstOrDefault(class1254_0 => class1254_0.String_0 == idrawObject0.Id);
+            FlippedDimensionState? @class = list_0.FirstOrDefault(class1254_0 => class1254_0.String_0 == firstDrawObject.Id);
             if (@class != null)
             {
-                ArgumentNullException.ThrowIfNull(idrawObject1);
-                @class.String_1 = idrawObject1.Id;
+                ArgumentNullException.ThrowIfNull(secondDrawObject);
+                @class.String_1 = secondDrawObject.Id;
                 return;
             }
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
@@ -69,33 +69,33 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return;
             }
-            foreach (DimensionTool dimensionTool_0 in list)
+            foreach (DimensionTool dimension in list)
             {
-                if (!dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Exists(string_0 => string_0 == idrawObject0.Id))
+                if (!dimension.DimensionParam.AssociatedIDrawObjects.Exists(string_0 => string_0 == firstDrawObject.Id))
                 {
                     continue;
                 }
-                if (dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Count > 1)
+                if (dimension.DimensionParam.AssociatedIDrawObjects.Count > 1)
                 {
-                    ArgumentNullException.ThrowIfNull(idrawObject0);
-                    if (dimensionTool_0.DimensionParam.AssociatedIDrawObjects.First() == idrawObject0.Id)
+                    ArgumentNullException.ThrowIfNull(firstDrawObject);
+                    if (dimension.DimensionParam.AssociatedIDrawObjects.First() == firstDrawObject.Id)
                     {
-                        if (list1.Exists(drawObject => drawObject.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Last()))
+                        if (drawObjects.Exists(drawObject => drawObject.Id == dimension.DimensionParam.AssociatedIDrawObjects.Last()))
                         {
                             FlippedDimensionState class2 = new()
                             {
-                                String_0 = dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Last(),
+                                String_0 = dimension.DimensionParam.AssociatedIDrawObjects.Last(),
                                 String_1 = string.Empty
                             };
                             FlippedDimensionState item = class2;
                             list_0.Add(item);
                         }
                     }
-                    else if (list1.Exists(drawObject => drawObject.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.First()))
+                    else if (drawObjects.Exists(drawObject => drawObject.Id == dimension.DimensionParam.AssociatedIDrawObjects.First()))
                     {
                         FlippedDimensionState class3 = new()
                         {
-                            String_0 = dimensionTool_0.DimensionParam.AssociatedIDrawObjects.First(),
+                            String_0 = dimension.DimensionParam.AssociatedIDrawObjects.First(),
                             String_1 = string.Empty
                         };
                         FlippedDimensionState item2 = class3;
@@ -104,12 +104,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else
                 {
-                    ArgumentNullException.ThrowIfNull(idrawObject0);
-                    ArgumentNullException.ThrowIfNull(idrawObject1);
+                    ArgumentNullException.ThrowIfNull(firstDrawObject);
+                    ArgumentNullException.ThrowIfNull(secondDrawObject);
                     FlippedDimensionState class4 = new()
                     {
-                        String_0 = idrawObject0.Id,
-                        String_1 = idrawObject1.Id
+                        String_0 = firstDrawObject.Id,
+                        String_1 = secondDrawObject.Id
                     };
                     FlippedDimensionState item3 = class4;
                     list_0.Add(item3);
@@ -117,39 +117,39 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        public static void MapOriginalCloneObject(IReadOnlyList<IDrawObject> list1, IReadOnlyList<IDrawObject> list2)
+        public static void MapOriginalCloneObject(IReadOnlyList<IDrawObject> firstDrawObjects, IReadOnlyList<IDrawObject> secondDrawObjects)
         {
-            ArgumentNullException.ThrowIfNull(list1);
-            for (int i = 0; i < list1.Count; i++)
+            ArgumentNullException.ThrowIfNull(firstDrawObjects);
+            for (int i = 0; i < firstDrawObjects.Count; i++)
             {
-                ArgumentNullException.ThrowIfNull(list2);
+                ArgumentNullException.ThrowIfNull(secondDrawObjects);
                 FlippedDimensionState @class = new()
                 {
-                    String_0 = list1[i].Id,
-                    String_1 = list2[i].Id
+                    String_0 = firstDrawObjects[i].Id,
+                    String_1 = secondDrawObjects[i].Id
                 };
                 FlippedDimensionState item = @class;
                 list_0.Add(item);
             }
         }
 
-        public static void UpdateCloneObjectsInMapping(IReadOnlyList<IDrawObject> list1)
+        public static void UpdateCloneObjectsInMapping(IReadOnlyList<IDrawObject> drawObjects)
         {
             for (int i = 0; i < list_0.Count; i++)
             {
-                ArgumentNullException.ThrowIfNull(list1);
-                list_0[i].String_1 = list1[i].Id;
+                ArgumentNullException.ThrowIfNull(drawObjects);
+                list_0[i].String_1 = drawObjects[i].Id;
             }
         }
 
-        public static void UpdateAssociatedDrawingObjectIds(DataModel dataModel0, IReadOnlyList<IDrawObject> list1)
+        public static void UpdateAssociatedDrawingObjectIds(DataModel dataModel0, IReadOnlyList<IDrawObject> drawObjects)
         {
-            if (list1 == null || list1.Count == 0 || list_0.Count == 0)
+            if (drawObjects == null || drawObjects.Count == 0 || list_0.Count == 0)
             {
                 return;
             }
             ArgumentNullException.ThrowIfNull(dataModel0);
-            List<DimensionTool> list = [.. dataModel0.InactiveLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension).Cast<DimensionTool>()];
+            List<DimensionTool> list = [.. dataModel0.InactiveLayer.Objects.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Dimension).Cast<DimensionTool>()];
             if (list == null || list.Count == 0)
             {
                 return;
@@ -157,15 +157,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             for (int num = 0; num < list_0.Count; num++)
             {
                 string string_0 = list_0[num].String_1;
-                string id = list1[num].Id;
-                List<DimensionTool> list2 = [.. list.Where(dimensionTool_0 => dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Any(text => text == string_0))];
-                if (list2 == null || list2.Count <= 0)
+                string id = drawObjects[num].Id;
+                List<DimensionTool> dimensions = [.. list.Where(dimension => dimension.DimensionParam.AssociatedIDrawObjects.Any(text => text == string_0))];
+                if (dimensions == null || dimensions.Count <= 0)
                 {
                     continue;
                 }
-                for (int num2 = 0; num2 < list2.Count; num2++)
+                for (int num2 = 0; num2 < dimensions.Count; num2++)
                 {
-                    DimensionTool dimensionTool = list2[num2];
+                    DimensionTool dimensionTool = dimensions[num2];
                     if (dimensionTool != null && dimensionTool.DimensionParam.AssociatedIDrawObjects.Exists(text => text == string_0))
                     {
                         _ = dimensionTool.DimensionParam.AssociatedIDrawObjects.Remove(string_0);
@@ -180,10 +180,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             list_0.Clear();
         }
 
-        public static IReadOnlyList<IDrawObject> GetIDrawObjectsFromCamShape(IReadOnlyList<IDrawObject> list1)
+        public static IReadOnlyList<IDrawObject> GetIDrawObjectsFromCamShape(IReadOnlyList<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject item in list1.ToList())
+            foreach (IDrawObject item in drawObjects.ToList())
             {
                 if (item is not CAMShapeTool)
                 {
@@ -214,7 +214,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static bool IsAnyDimensionExistOnCanvas(ICanvasLayer icanvasLayer0)
         {
             ArgumentNullException.ThrowIfNull(icanvasLayer0);
-            return icanvasLayer0.Objects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension);
+            return icanvasLayer0.Objects.Any(drawObject => drawObject.ObjectType == CommonEnums.EShape.Dimension);
         }
 
     }

@@ -38,47 +38,47 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             CurrentCanvas.SetCommand(new NoneCommand());
             RectangleF rectangleF = default;
-            List<IDrawObject> list_0 = [];
+            List<IDrawObject> drawObjects = [];
             if (CurrentCanvas is CamCanvas)
             {
                 CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-                list_0.AddRange(CurrentCanvas.DataModel.DrawingObjects);
-                bool flag = list_0.Any(idrawObject_0 => BevelShapeHelper.HasAnyBevelCloseShape(idrawObject_0 as CAMShapeTool));
+                drawObjects.AddRange(CurrentCanvas.DataModel.DrawingObjects);
+                bool flag = drawObjects.Any(drawObject => BevelShapeHelper.HasAnyBevelCloseShape(drawObject as CAMShapeTool));
                 IEnumerable<IDrawObject> objects = CurrentCanvas.DataModel.DimensionLayer.Objects;
                 if (!objects.IsNullOrEmpty())
                 {
-                    list_0.AddRange(objects);
+                    drawObjects.AddRange(objects);
                 }
-                (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).RemnantShapes?.ForEach(list_0.Add);
+                (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).RemnantShapes?.ForEach(drawObjects.Add);
                 if (!wPFCamCanvas.RemanantMarkingTexts.IsNullOrEmpty())
                 {
-                    wPFCamCanvas.RemanantMarkingTexts.ForEach(list_0.Add);
+                    wPFCamCanvas.RemanantMarkingTexts.ForEach(drawObjects.Add);
                 }
                 if (flag)
                 {
-                    rectangleF = Method2(list_0);
+                    rectangleF = Method2(drawObjects);
                 }
                 else
                 {
-                    rectangleF = RectangleHelper.GetFullBoundingRectangle(list_0);
+                    rectangleF = RectangleHelper.GetFullBoundingRectangle(drawObjects);
                     rectangleF.Inflate(15.0 * CommonConstants.MMScan, 15.0 * CommonConstants.MMScan);
                 }
             }
             else
             {
-                list_0.AddRange(CurrentCanvas.DataModel.DrawingObjects);
+                drawObjects.AddRange(CurrentCanvas.DataModel.DrawingObjects);
                 IEnumerable<IDrawObject> objects2 = CurrentCanvas.DataModel.DimensionLayer.Objects;
                 if (!objects2.IsNullOrEmpty())
                 {
-                    list_0.AddRange(objects2);
+                    drawObjects.AddRange(objects2);
                 }
                 if (!CurrentCanvas.DataModel.BackgroundLayer.Objects.IsNullOrEmpty())
                 {
-                    list_0.AddRange(CurrentCanvas.DataModel.BackgroundLayer.Objects);
+                    drawObjects.AddRange(CurrentCanvas.DataModel.BackgroundLayer.Objects);
                 }
-                rectangleF = RectangleHelper.GetFullBoundingRectangle(list_0);
+                rectangleF = RectangleHelper.GetFullBoundingRectangle(drawObjects);
             }
-            (Avalonia.Media.DrawingGroup drawing, Avalonia.Size size) = CanvasObjectDrawing.RecordPrint(list_0, (CurrentCanvas as CamCanvas)?.ToolPath,
+            (Avalonia.Media.DrawingGroup drawing, Avalonia.Size size) = CanvasObjectDrawing.RecordPrint(drawObjects, (CurrentCanvas as CamCanvas)?.ToolPath,
                 rectangleF, CurrentCanvas.ConfigurationSettings);
             if (PresentPreview is { } present)
             {

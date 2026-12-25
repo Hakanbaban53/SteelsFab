@@ -9,76 +9,76 @@ internal class ArcFitter
     internal static List<IDrawObject> Smethod_0(List<IDrawObject> list_0)
     {
         List<IDrawObject> list = [];
-        List<UnitPoint> list2 = [];
+        List<UnitPoint> unitPoints = [];
         List<IDrawObject> list3 = [];
         foreach (IDrawObject item in list_0)
         {
             if (item.ObjectType is not CommonEnums.EShape.PolyLine and not CommonEnums.EShape.Spline and not CommonEnums.EShape.Ellipse)
             {
-                list2.AddRange(item.GetPolylinePoints(isAllPoints: false));
+                unitPoints.AddRange(item.GetPolylinePoints(isAllPoints: false));
             }
             else
             {
                 list3.Add(item);
             }
         }
-        list.AddRange(Smethod1(list2));
-        foreach (IDrawObject item2 in list3)
+        list.AddRange(Smethod1(unitPoints));
+        foreach (IDrawObject drawObject in list3)
         {
-            list2 = [.. item2.GetPolylinePoints(isAllPoints: false)];
-            list.AddRange(Smethod1(list2));
+            unitPoints = [.. drawObject.GetPolylinePoints(isAllPoints: false)];
+            list.AddRange(Smethod1(unitPoints));
         }
         return list;
     }
 
-    internal static List<IDrawObject> Smethod1(List<UnitPoint> list_0)
+    internal static List<IDrawObject> Smethod1(List<UnitPoint> unitPoints)
     {
-        List<IDrawObject> list = Smethod4(list_0);
+        List<IDrawObject> list = Smethod4(unitPoints);
         return list.IsNullOrEmpty() ? list : Smethod5(list);
     }
 
-    internal static List<IDrawObject> Smethod2(bool bool_0, List<UnitPoint> list_0)
+    internal static List<IDrawObject> Smethod2(bool bool_0, List<UnitPoint> unitPoints)
     {
-        List<IDrawObject> list = Smethod4(list_0);
+        List<IDrawObject> list = Smethod4(unitPoints);
         return list.IsNullOrEmpty() ? list : !bool_0 ? list : Smethod5(list);
     }
 
-    internal static List<IDrawObject> Smethod_3(List<IDrawObject> list_0)
+    internal static List<IDrawObject> Smethod_3(List<IDrawObject> drawObjects)
     {
-        return Smethod5(list_0);
+        return Smethod5(drawObjects);
     }
 
-    private static List<IDrawObject> Smethod4(List<UnitPoint> list_0)
+    private static List<IDrawObject> Smethod4(List<UnitPoint> unitPoints)
     {
         List<IDrawObject> list = [];
-        if (list_0.Count < 2)
+        if (unitPoints.Count < 2)
         {
             return list;
         }
         int num;
-        for (num = 0; num < list_0.Count - 1; num++)
+        for (num = 0; num < unitPoints.Count - 1; num++)
         {
             int i = num + 1;
-            UnitPoint unitPoint = list_0[num];
-            UnitPoint unitPoint2 = list_0[i];
-            while (i < list_0.Count - 1 && unitPoint.EqualsInPrecision4(unitPoint2))
+            UnitPoint unitPoint = unitPoints[num];
+            UnitPoint unitPoint2 = unitPoints[i];
+            while (i < unitPoints.Count - 1 && unitPoint.EqualsInPrecision4(unitPoint2))
             {
                 i++;
-                unitPoint2 = list_0[i];
+                unitPoint2 = unitPoints[i];
             }
             int num2 = i + 1;
             UnitPoint empty;
-            if (num2 < list_0.Count)
+            if (num2 < unitPoints.Count)
             {
-                empty = list_0[num2];
-                while (num2 < list_0.Count && unitPoint2.EqualsInPrecision4(empty))
+                empty = unitPoints[num2];
+                while (num2 < unitPoints.Count && unitPoint2.EqualsInPrecision4(empty))
                 {
                     num2++;
-                    if (num2 == list_0.Count)
+                    if (num2 == unitPoints.Count)
                     {
                         break;
                     }
-                    empty = list_0[num2];
+                    empty = unitPoints[num2];
                 }
                 ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(unitPoint, unitPoint2, empty, checkStraightLine: true);
                 if (validArcParamFromThreePoints != null)
@@ -90,7 +90,7 @@ internal class ArcFitter
                 else
                 {
                     int index = (num > 0) ? (num - 1) : 0;
-                    UnitPoint unitPoint3 = list_0[index];
+                    UnitPoint unitPoint3 = unitPoints[index];
                     empty = unitPoint2;
                     unitPoint2 = unitPoint;
                     unitPoint = unitPoint3;
@@ -104,11 +104,11 @@ internal class ArcFitter
                     else
                     {
                         list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint2, empty)));
-                        if (num2 == list_0.Count - 1)
+                        if (num2 == unitPoints.Count - 1)
                         {
                             for (; i < num2; i++)
                             {
-                                list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(list_0[i], list_0[i + 1])));
+                                list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoints[i], unitPoints[i + 1])));
                             }
                         }
                         num = i - 1;
@@ -117,15 +117,15 @@ internal class ArcFitter
             }
             else
             {
-                num2 = list_0.Count - 1;
+                num2 = unitPoints.Count - 1;
                 i = num--;
                 if (num < 0)
                 {
                     num = 0;
                 }
-                unitPoint = list_0[num];
-                unitPoint2 = list_0[i];
-                empty = list_0[num2];
+                unitPoint = unitPoints[num];
+                unitPoint2 = unitPoints[i];
+                empty = unitPoints[num2];
                 ArcParameter? validArcParamFromPreviousPoints = GetValidArcParamFromPreviousPoints(unitPoint, unitPoint2, empty);
                 if (validArcParamFromPreviousPoints != null)
                 {
@@ -142,11 +142,11 @@ internal class ArcFitter
         return list;
     }
 
-    private static List<IDrawObject> Smethod5(List<IDrawObject> list_0)
+    private static List<IDrawObject> Smethod5(List<IDrawObject> drawObjects)
     {
         List<IDrawObject> list = [];
         IDrawObject? drawObject = null;
-        foreach (IDrawObject item in list_0)
+        foreach (IDrawObject item in drawObjects)
         {
             if (drawObject == null)
             {
@@ -221,29 +221,29 @@ internal class ArcFitter
         double num2 = LineHelper.LineAngle(p1, p3);
         double double_2 = ConversionHelper.DegressToRadians(num2 - 90.0);
         UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, double_2, 1.0, roundToWhole: false);
-        UnitPoint unitPoint2 = LineHelper.FindApparentIntersectPoint(unitPoint_, unitPoint_2, unitPoint, unitPoint_3, bool0: true, bool1: true);
+        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint_, unitPoint_2, unitPoint, unitPoint_3, bool0: true, bool1: true);
         ArcParameter? result = null;
-        if (unitPoint2.IsNaN)
+        if (apparentIntersectPoint.IsNaN)
         {
             return result;
         }
-        double r = PointHelper.Distance(unitPoint2, p3);
-        double sAngle = LineHelper.LineAngle(unitPoint2, p1);
-        double eAngle = LineHelper.LineAngle(unitPoint2, p3);
-        List<UnitPoint> list = [p1, p2, p3, unitPoint2, p1];
+        double r = PointHelper.Distance(apparentIntersectPoint, p3);
+        double sAngle = LineHelper.LineAngle(apparentIntersectPoint, p1);
+        double eAngle = LineHelper.LineAngle(apparentIntersectPoint, p3);
+        List<UnitPoint> list = [p1, p2, p3, apparentIntersectPoint, p1];
         List<UnitPoint> ienumerable_ = list;
         if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.EArc3PDirection.kCW)
         {
-            sAngle = LineHelper.LineAngle(unitPoint2, p3);
-            eAngle = LineHelper.LineAngle(unitPoint2, p1);
+            sAngle = LineHelper.LineAngle(apparentIntersectPoint, p3);
+            eAngle = LineHelper.LineAngle(apparentIntersectPoint, p1);
         }
-        return new ArcParameter(unitPoint2, r, sAngle, eAngle);
+        return new ArcParameter(apparentIntersectPoint, r, sAngle, eAngle);
     }
 
-    private static bool Smethod6(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+    private static bool Smethod6(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
     {
         double num = 0.45;
-        double num2 = LineHelper.LineAngle(unitPoint_0, unitPoint_1) % 90.0;
+        double num2 = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint) % 90.0;
         double num3 = Math.Abs((90.0 - num2) % 90.0);
         return num3 <= num;
     }

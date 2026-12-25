@@ -6,9 +6,9 @@ namespace SteelsFab.CadCam.CAM.Nesting
 {
     internal static class NestingShapesOrderManager
     {
-        public static List<NestingShapeGroup> GetOrderedShapesGroup(IReadOnlyList<NestingShapeGroup> list0)
+        public static List<NestingShapeGroup> GetOrderedShapesGroup(IReadOnlyList<NestingShapeGroup> nestingShapeGroups)
         {
-            return [.. from nestingShapeGroup_0 in list0
+            return [.. from nestingShapeGroup_0 in nestingShapeGroups
                     orderby nestingShapeGroup_0.Shapes[0].BoundingBox.Width * nestingShapeGroup_0.Shapes[0].BoundingBox.Height descending, nestingShapeGroup_0.Shapes[0].CAMShapeParam.RequireClosedShapeOuterLayer().Area() descending
                     select nestingShapeGroup_0];
         }

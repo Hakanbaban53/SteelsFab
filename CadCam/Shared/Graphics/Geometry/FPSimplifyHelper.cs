@@ -8,15 +8,15 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     internal static class FPSimplifyHelper
     {
-        public static List<PolyLineTool> Simplify(IReadOnlyList<PolyLineTool> list0, float float0)
+        public static List<PolyLineTool> Simplify(IReadOnlyList<PolyLineTool> polyLines, float float0)
         {
             List<PolyLineTool> list = [];
-            System.ArgumentNullException.ThrowIfNull(list0);
-            foreach (PolyLineTool item in list0)
+            System.ArgumentNullException.ThrowIfNull(polyLines);
+            foreach (PolyLineTool item in polyLines)
             {
                 Vertices vertices =
                 [
-                    .. item.PolyLineParam.PolylinePoints.ConvertAll(unitPoint_0 => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)),
+                    .. item.PolyLineParam.PolylinePoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
                 ];
                 Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float0);
                 list.Add(PolyLineTool.GetPolyLine([.. vertices2.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y))]));
@@ -24,35 +24,35 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return list;
         }
 
-        public static IEnumerable<UnitPoint> Simplify(List<UnitPoint> list0, float float0)
+        public static IEnumerable<UnitPoint> Simplify(List<UnitPoint> unitPoints, float float0)
         {
-            System.ArgumentNullException.ThrowIfNull(list0);
+            System.ArgumentNullException.ThrowIfNull(unitPoints);
             Vertices vertices =
             [
-                .. list0.ConvertAll(unitPoint_0 => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)),
+                .. unitPoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
             ];
             Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float0);
             return vertices2.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y));
         }
 
-        public static PolyLineTool Simplify(List<IDrawObject> list0, float float0)
+        public static PolyLineTool Simplify(List<IDrawObject> drawObjects, float float0)
         {
             Vertices vertices_0 = [];
-            System.ArgumentNullException.ThrowIfNull(list0);
-            list0.ForEach(idrawObject_0 =>
+            System.ArgumentNullException.ThrowIfNull(drawObjects);
+            drawObjects.ForEach(drawObject =>
             {
-                vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint_0 => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
+                vertices_0.AddRange(drawObject.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)));
             });
             Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(vertices_0, float0);
             return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y))]);
         }
 
-        public static CloseShapeTool? Simplify(CloseShapeTool closeShapeTool0, float float0)
+        public static CloseShapeTool? Simplify(CloseShapeTool closeShape, float float0)
         {
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
-            System.ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            foreach (IDrawObject drawingObject in closeShapeTool0.CloseShapeParam.DrawingObjects)
+            List<IDrawObject> drawObjects = [];
+            System.ArgumentNullException.ThrowIfNull(closeShape);
+            foreach (IDrawObject drawingObject in closeShape.CloseShapeParam.DrawingObjects)
             {
                 if (drawingObject is CircleTool)
                 {
@@ -60,20 +60,20 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 }
                 if (drawingObject is LineTool)
                 {
-                    list2.Add(drawingObject);
+                    drawObjects.Add(drawingObject);
                 }
                 else if (drawingObject is PolyLineTool)
                 {
-                    list2.Add(drawingObject);
+                    drawObjects.Add(drawingObject);
                 }
                 else if (drawingObject is ArcTool or CurveTool)
                 {
-                    if (list2.Count > 0)
+                    if (drawObjects.Count > 0)
                     {
-                        list.Add(Simplify(list2, float0));
+                        list.Add(Simplify(drawObjects, float0));
                     }
                     list.Add(drawingObject);
-                    list2.Clear();
+                    drawObjects.Clear();
                 }
             }
             return CloseShapeTool.CreateCloseShapeFromShapes(list);

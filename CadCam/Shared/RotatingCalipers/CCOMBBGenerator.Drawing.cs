@@ -6,16 +6,16 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
 {
     internal partial class CCOMBBGenerator
     {
-        public static OBBData? CreateOrientedBoundingBox(IReadOnlyList<IDrawObject> list0)
+        public static OBBData? CreateOrientedBoundingBox(IReadOnlyList<IDrawObject> drawObjects)
         {
-            List<UnitPoint> list_1 = Smethod1(list0);
-            return CreateOrientedBoundingBox(list_1);
+            List<UnitPoint> unitPoints = Smethod1(drawObjects);
+            return CreateOrientedBoundingBox(unitPoints);
         }
 
-        private static List<UnitPoint> Smethod1(IReadOnlyList<IDrawObject> list_0)
+        private static List<UnitPoint> Smethod1(IReadOnlyList<IDrawObject> drawObjects)
         {
             List<UnitPoint> list = [];
-            foreach (UnitPoint[] item in list_0.Select(idrawObject_0 => idrawObject_0.GetPolylinePoints(isAllPoints: false)))
+            foreach (UnitPoint[] item in drawObjects.Select(drawObject => drawObject.GetPolylinePoints(isAllPoints: false)))
             {
                 if (list.Count > 0)
                 {

@@ -90,9 +90,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private void Method3(string string_3, ToolPath toolPath_0)
+        private void Method3(string string_3, ToolPath toolPath)
         {
-            if (string.IsNullOrEmpty(string_3) || toolPath_0.IsNullOrEmpty())
+            if (string.IsNullOrEmpty(string_3) || toolPath.IsNullOrEmpty())
             {
                 return;
             }
@@ -105,11 +105,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             using (StreamWriter streamWriter = new(fileStream))
             {
                 streamWriter.WriteLine("<?xml version=\"1.0\" encoding=\"utf-8\"?><LXDDocument><DocHeader ><ExtMin /><ExtMax /><InsertBase/></DocHeader><Technical ><Channels><Channel ParamFlag=\"256\"/><Channel ChannelPort=\"1\" ParamFlag=\"768\" DefPwmFreqFunc=\"true\" DefPwmRatioFunc=\"true\"><CamParams CutCurrent=\"100\" CutDefocus=\"0\" CutFreq=\"5000\" CutHeight=\"1\" CutLaserMode=\"-1\" CutPressure=\"5\" CutRatio=\"1\" DelayBeforeLaserOff=\"0\" ExplodeCurrent=\"100\" ExplodeDefocus=\"0\" ExplodeFreq=\"1000\" ExplodeHeight=\"15\" ExplodePressure=\"5\" ExplodeRatio=\"0.5\" ExplodeTime=\"500\" FollowerDownDelay=\"500\" LaserOnDelay=\"200\" LaserOffAndBlowTime1=\"500\" LaserOffAndBlowTime2=\"500\" LiftHeight=\"10\" PierceRatio=\"1\" PunchCurrent=\"100\" PunchDefocus=\"0\" PunchDelay=\"200\" PunchFreq=\"1000\" PunchHeight=\"5\" PunchLaserMode=\"-1\" PunchPressure=\"5\" PunchRatio=\"0.5\" PunchStopHeight=\"0\" SlowLeadSpeed=\"3\" SlowLeadLength=\"2\" StepPunchSpeed=\"5\" StepPunchSpeed2=\"5\" UseDynamicPwm=\"1\" UseShortMove=\"1\" Version=\"15070101\" WorkSpeed=\"100\"/><PwmFreqFunc/><PwmRatioFunc/></Channel><Channel ChannelPort=\"2\" ParamFlag=\"768\" DefPwmFreqFunc=\"true\" DefPwmRatioFunc=\"true\"><CamParams CutCurrent=\"20\" CutDefocus=\"0\" CutFreq=\"1000\" CutHeight=\"5\" CutLaserMode=\"-1\" CutPressure=\"1\" CutRatio=\"0.2\" DelayBeforeLaserOff=\"0\" ExplodeCurrent=\"100\" ExplodeDefocus=\"0\" ExplodeFreq=\"1000\" ExplodeHeight=\"15\" ExplodePressure=\"5\" ExplodeRatio=\"0.5\" ExplodeTime=\"500\" FollowerDownDelay=\"500\" LaserOnDelay=\"200\" LaserOffAndBlowTime1=\"500\" LaserOffAndBlowTime2=\"500\" LiftHeight=\"9\" PierceRatio=\"0.2\" PunchCurrent=\"100\" PunchDefocus=\"0\" PunchDelay=\"200\" PunchFreq=\"1000\" PunchHeight=\"5\" PunchLaserMode=\"-1\" PunchPressure=\"5\" PunchRatio=\"0.5\" PunchStopHeight=\"0\" SlowLeadSpeed=\"3\" SlowLeadLength=\"2\" StepPunchSpeed=\"5\" StepPunchSpeed2=\"5\" UseDynamicPwm=\"1\" UseShortMove=\"1\" Version=\"15070101\" WorkSpeed=\"100\"/><PwmFreqFunc/><PwmRatioFunc/></Channel><Channel ChannelPort=\"3\"/><Channel ChannelPort=\"4\"/><Channel ChannelPort=\"5\"/></Channels></Technical><Viewports ><VPort ><ViewCenter/><ViewHeight>100</ViewHeight><AspectRatio>1</AspectRatio><DisplayRect><Right>1024</Right><Bottom>768</Bottom></DisplayRect></VPort></Viewports><Entities>");
-                _ = toolPath_0.FirstOrDefault();
+                _ = toolPath.FirstOrDefault();
                 string text = string.Empty;
                 double num = double.NaN;
-                IReadOnlyList<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(toolPath_0);
-                bool bool_ = leadPointsForExport.Any(leadPoint_0 => leadPoint_0 is BevelLeadPoint);
+                IReadOnlyList<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(toolPath);
+                bool bool_ = leadPointsForExport.Any(leadPoint => leadPoint is BevelLeadPoint);
                 foreach (LeadPoint item in leadPointsForExport)
                 {
                     BevelCuttingType type = item.Type;
@@ -223,11 +223,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             fileStream.Close();
         }
 
-        private void Method4(List<LXDEntity> list_0, StreamWriter streamWriter_0, bool bool_4 = false)
+        private void Method4(List<LXDEntity> lxdEntities, StreamWriter streamWriter, bool bool_4 = false)
         {
             List<LXDCoordinates> list = [];
             int_1++;
-            foreach (LXDEntity item in list_0)
+            foreach (LXDEntity item in lxdEntities)
             {
                 if (item.ShapeType == CommonEnums.EShape.Curve)
                 {
@@ -241,18 +241,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (!bool_4)
             {
-                streamWriter_0.WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, "<Polyline2D ChannelPort=\"1\" Handle=\"{1}\"  PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
+                streamWriter.WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, "<Polyline2D ChannelPort=\"1\" Handle=\"{1}\"  PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
             }
             else
             {
-                streamWriter_0.WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, "<Polyline2D ChannelPort=\"2\" Handle=\"{1}\" PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
+                streamWriter.WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, "<Polyline2D ChannelPort=\"2\" Handle=\"{1}\" PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
             }
-            foreach (LXDCoordinates item2 in list)
+            foreach (LXDCoordinates lxdCoordinates in list)
             {
-                item2.Rotate(ExportRotation);
-                streamWriter_0.WriteLine(item2.ToString());
+                lxdCoordinates.Rotate(ExportRotation);
+                streamWriter.WriteLine(lxdCoordinates.ToString());
             }
-            streamWriter_0.WriteLine("</Polyline2D>");
+            streamWriter.WriteLine("</Polyline2D>");
         }
 
         private static void AddArc(List<LXDEntity> list, ArcParameter arc)
@@ -264,16 +264,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             list.Add(lXDEntity);
         }
 
-        private static void Method5(List<LXDEntity> list_0, UnitPoint unitPoint_1)
+        private static void Method5(List<LXDEntity> lxdEntities, UnitPoint unitPoint)
         {
             LXDEntity lXDEntity = new(CommonEnums.EShape.Point);
-            lXDEntity.AddCordinate(unitPoint_1);
-            list_0.Add(lXDEntity);
+            lXDEntity.AddCordinate(unitPoint);
+            lxdEntities.Add(lXDEntity);
         }
 
-        private static string Smethod0(string string_3, bool bool_4, BevelCuttingType bevelCuttingType_0)
+        private static string Smethod0(string string_3, bool bool_4, BevelCuttingType bevelCuttingType)
         {
-            if (string.IsNullOrEmpty(string_3) && bool_4 && bevelCuttingType_0 == BevelCuttingType.Side)
+            if (string.IsNullOrEmpty(string_3) && bool_4 && bevelCuttingType == BevelCuttingType.Side)
             {
                 string_3 = string.Format(System.Globalization.CultureInfo.CurrentCulture, DefaultBevelFormat, "+0", "+0");
             }

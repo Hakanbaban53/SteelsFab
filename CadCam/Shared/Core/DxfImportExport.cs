@@ -40,23 +40,23 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public CancellationToken CancellationToken { get; set; }
 
-        public static bool SaveOld(IReadOnlyList<IDrawObject>? list0, string? string0)
+        public static bool SaveOld(IReadOnlyList<IDrawObject>? drawObjects, string? string0)
         {
-            if (list0 == null || string0 == null)
+            if (drawObjects == null || string0 == null)
             {
                 return false;
             }
 
             try
             {
-                if (list0.Any(ContainsSpline))
+                if (drawObjects.Any(ContainsSpline))
                 {
                     return false;
                 }
 
                 string path = string0.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? string0[..^3] + "DXF" : string0 + ".DXF";
                 Document document = Writer.CreateR12Document();
-                foreach (IDrawObject item in list0)
+                foreach (IDrawObject item in drawObjects)
                 {
                     if (item is OvalTool ovalTool)
                     {
@@ -136,23 +136,23 @@ namespace SteelsFab.CadCam.Shared.Core
                 insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child))));
         }
 
-        public static bool SaveInOldFormat(IReadOnlyList<IDrawObject>? list0, string? string0)
+        public static bool SaveInOldFormat(IReadOnlyList<IDrawObject>? drawObjects, string? string0)
         {
-            if (list0 == null || string0 == null)
+            if (drawObjects == null || string0 == null)
             {
                 return false;
             }
 
             try
             {
-                if (list0.Any(ContainsSpline))
+                if (drawObjects.Any(ContainsSpline))
                 {
                     return false;
                 }
 
                 Document document = Writer.CreateR12Document();
                 bool flag = false;
-                foreach (IDrawObject item in list0)
+                foreach (IDrawObject item in drawObjects)
                 {
                     if (item is OvalTool ovalTool)
                     {
@@ -191,11 +191,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return true;
         }
 
-        private bool SaveModernDxf(List<IDrawObject> list_0, string string_0, bool unicodeText)
+        private bool SaveModernDxf(List<IDrawObject> drawObjects, string string_0, bool unicodeText)
         {
             try
             {
-                List<IDrawObject> layerObjects = [.. EnumerateLayerObjects(list_0)];
+                List<IDrawObject> layerObjects = [.. EnumerateLayerObjects(drawObjects)];
                 bool needs2007 = unicodeText || layerObjects.Any(shape => shape.DxfEntityColor?.Rgb != null || shape.DxfLayerColor?.Rgb != null);
                 DxfDocument dxfDocument = needs2007 ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
                 dxfDocument.BuildDimensionBlocks = false;
@@ -220,7 +220,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
                 int num = 1;
-                foreach (IDrawObject item in list_0)
+                foreach (IDrawObject item in drawObjects)
                 {
                     if (item is DimensionTool dimensionTool)
                     {
@@ -409,21 +409,21 @@ namespace SteelsFab.CadCam.Shared.Core
                 LayerVisibility visibility = new(reader.D.Tables, globalLinetypeScale);
                 Dictionary<IDrawObject, Dimension> dimensions = [];
                 BlockExpansion? blockExpansion = null;
-                foreach (Entity entity_0 in reader.D.Entities.GetChildren())
+                foreach (Entity entity in reader.D.Entities.GetChildren())
                 {
-                    if (entity_0 == null)
+                    if (entity == null)
                     {
                         continue;
                     }
                     if (!CancellationToken.IsCancelled())
                     {
-                        if (entity_0 is UnsupportedEntity unsupported)
+                        if (entity is UnsupportedEntity unsupported)
                         {
                             throw unsupported.ImportError();
                         }
 
                         IDrawObject? drawObject = null;
-                        switch (entity_0)
+                        switch (entity)
                         {
                             case Line line:
                                 drawObject = DrawLineDXF(line);
@@ -487,9 +487,9 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                         if (drawObject != null)
                         {
-                            if (entity_0 is not Insert)
+                            if (entity is not Insert)
                             {
-                                visibility.Apply(entity_0, drawObject);
+                                visibility.Apply(entity, drawObject);
                             }
 
                             drawObject.IsSelected = false;
@@ -1050,13 +1050,13 @@ namespace SteelsFab.CadCam.Shared.Core
             return drawing;
         }
 
-        private static CompositeDimensionTool? CreateImportedDimension(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> list_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
+        private static CompositeDimensionTool? CreateImportedDimension(CommonEnums.DimensionType dimensionType, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> drawObjects, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
         {
-            switch (dimensionType_0)
+            switch (dimensionType)
             {
                 case CommonEnums.DimensionType.Horizontal:
                     {
-                        HorizontalDimensionParameter horizontalDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, list_0)
+                        HorizontalDimensionParameter horizontalDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
                         {
                             Step1point = unitPoint_3,
                             Step2point = unitPoint_4,
@@ -1066,7 +1066,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        VerticalDimensionParameter verticalDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, list_0)
+                        VerticalDimensionParameter verticalDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
                         {
                             Step1point = unitPoint_3,
                             Step2point = unitPoint_4,
@@ -1079,7 +1079,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     return null;
                 case CommonEnums.DimensionType.Align:
                     {
-                        AlignDimensionParameter alignDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, list_0)
+                        AlignDimensionParameter alignDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
                         {
                             Step1point = unitPoint_3,
                             Step2point = unitPoint_4,
@@ -1089,7 +1089,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 case CommonEnums.DimensionType.Angular:
                     {
-                        AngularDimensionParameter angularDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, list_0)
+                        AngularDimensionParameter angularDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
                         {
                             Step1point = unitPoint_3,
                             Step2point = unitPoint_4,
@@ -1099,14 +1099,14 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 case CommonEnums.DimensionType.Diameter:
                     {
-                        DiameterDimensionParameter diameterDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, list_0);
+                        DiameterDimensionParameter diameterDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects);
                         diameterDimensionParameter.SetPointOntarget(unitPoint_3);
                         diameterDimensionParameter.Step3point = unitPoint_5;
                         return DiameterDimensionTool.GetDimesion(diameterDimensionParameter);
                     }
                 case CommonEnums.DimensionType.Radius:
                     {
-                        RadiusDimensionParameter radiusDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, list_0);
+                        RadiusDimensionParameter radiusDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects);
                         radiusDimensionParameter.SetPointOntarget(unitPoint_3);
                         radiusDimensionParameter.Step1point = unitPoint_3;
                         radiusDimensionParameter.Step3point = unitPoint_5;
@@ -1483,11 +1483,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return points.Length != 0 && contour.IsPointInside(points[0]) && contour.IsPointInside(points[^1]);
         }
 
-        public static IReadOnlyList<CloseShapeTool> GetConnectedShapes(IReadOnlyList<IDrawObject> list0, double double0)
+        public static IReadOnlyList<CloseShapeTool> GetConnectedShapes(IReadOnlyList<IDrawObject> drawObjects, double double0)
         {
-            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(drawObjects);
             List<(IDrawObject Edge, UnitPoint Start, UnitPoint End)> remaining = [];
-            foreach (IDrawObject shape in list0.FilterIdrawObjectsForInsertTool())
+            foreach (IDrawObject shape in drawObjects.FilterIdrawObjectsForInsertTool())
             {
                 foreach (IDrawObject edge in GetConnectionEdges(shape))
                 {
@@ -1574,30 +1574,30 @@ namespace SteelsFab.CadCam.Shared.Core
             return [shape];
         }
 
-        private static void Smethod11(Document document_0)
+        private static void Smethod11(Document document)
         {
             Table table = new("STYLE");
             table.AddTableEntry(new Style("SerifStyle", bool0: false, 0.0, 1.0, 0.0, bool1: false, bool2: false, "Microsoft Sans Serif"));
             Tables tables = new();
             tables.AddTable(table);
-            document_0.SetTables(tables);
+            document.SetTables(tables);
         }
 
-        private static string Smethod12(Tables tables_0, string string_0)
+        private static string Smethod12(Tables tables, string string_0)
         {
-            foreach (Table item in tables_0.GetChildren())
+            foreach (Table item in tables.GetChildren())
             {
-                foreach (TableEntry item2 in item.GetChildren())
+                foreach (TableEntry tableEntry in item.GetChildren())
                 {
-                    if (!(item2.Name == string_0))
+                    if (!(tableEntry.Name == string_0))
                     {
                         continue;
                     }
-                    for (int i = 0; i < item2.GetGroupCount(); i++)
+                    for (int i = 0; i < tableEntry.GetGroupCount(); i++)
                     {
-                        if (item2.GetGroupAt(i).Code == 3)
+                        if (tableEntry.GetGroupAt(i).Code == 3)
                         {
-                            return Convert.ToString(item2.GetGroupAt(i).Value, CultureInfo.CurrentCulture)?.Trim() ?? string.Empty;
+                            return Convert.ToString(tableEntry.GetGroupAt(i).Value, CultureInfo.CurrentCulture)?.Trim() ?? string.Empty;
                         }
                     }
                 }

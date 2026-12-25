@@ -22,14 +22,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        public static double GetLength(UnitPoint[] unitPoint0)
+        public static double GetLength(UnitPoint[] unitPoints)
         {
             double num = 0.0;
-            System.ArgumentNullException.ThrowIfNull(unitPoint0);
-            for (int i = 0; i < unitPoint0.Length - 1; i++)
+            System.ArgumentNullException.ThrowIfNull(unitPoints);
+            for (int i = 0; i < unitPoints.Length - 1; i++)
             {
                 int num2 = i + 1;
-                num += PointHelper.Distance(unitPoint0[i], unitPoint0[num2], bool0: true).RoundToSmallPrecision();
+                num += PointHelper.Distance(unitPoints[i], unitPoints[num2], bool0: true).RoundToSmallPrecision();
             }
             return num;
         }

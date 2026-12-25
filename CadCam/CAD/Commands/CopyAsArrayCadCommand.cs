@@ -154,7 +154,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
             for (int i = 0; i < int_0; i++)
             {
-                List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => idrawObject_0.Clone())];
+                List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Select(drawObject => drawObject.Clone())];
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list);
                 list_0.Add(list);
             }
@@ -179,7 +179,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     return;
                 }
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(lineTool_1);
-                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject)];
+                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
                 list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 foreach (IDrawObject item in list)
@@ -206,7 +206,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     MousePoint = CanvasCommandHelper.GetAngleSnapPoints((lineTool_1 ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.StartPoint, MousePoint);
                 }
                 UnitPoint unitPoint_ = MousePoint - unitPoint_2;
-                Method3(list_0, unitPoint_, bool_3: true);
+                Method3(list_0, unitPoint_, isCopyAsArrayObject: true);
                 (lineTool_1 ?? throw new UnreachableException("lineTool_1 has no value.")).LineParam.EndPoint = MousePoint;
                 unitPoint_2 = MousePoint;
                 CurrentCanvas.DoInvalidate();
@@ -233,15 +233,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             return false;
         }
 
-        private static void Method3(List<List<IDrawObject>> list_1, UnitPoint unitPoint_3, bool bool_3)
+        private static void Method3(List<List<IDrawObject>> drawObjects, UnitPoint unitPoint, bool isCopyAsArrayObject)
         {
-            for (int i = 1; i <= list_1.Count; i++)
+            for (int i = 1; i <= drawObjects.Count; i++)
             {
-                UnitPoint offSet = unitPoint_3 * i;
-                foreach (IDrawObject item in list_1[i - 1])
+                UnitPoint offSet = unitPoint * i;
+                foreach (IDrawObject item in drawObjects[i - 1])
                 {
                     item.Move(offSet);
-                    item.IsCopyAsArrayObject = bool_3;
+                    item.IsCopyAsArrayObject = isCopyAsArrayObject;
                 }
             }
         }
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 UnitPoint unitPoint = MousePoint = new UnitPoint(0.0, 0.0);
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(lineTool_1);
-                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject)];
+                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(drawObject => drawObject.IsCopyAsArrayObject)];
                 list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 list_0.Clear();
                 Method0();

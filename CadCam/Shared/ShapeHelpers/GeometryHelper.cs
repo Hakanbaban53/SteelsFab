@@ -6,25 +6,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class GeometryHelper
     {
-        public static Point GetAnyPointInside(IReadOnlyList<Point> list0)
+        public static Point GetAnyPointInside(IReadOnlyList<Point> points)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            Point result = list0[0];
+            ArgumentNullException.ThrowIfNull(points);
+            Point result = points[0];
             double double_ = 0.004;
             int num = 1;
             Point point4;
             while (true)
             {
-                if (num <= list0.Count)
+                if (num <= points.Count)
                 {
-                    Point point = list0[num % list0.Count];
+                    Point point = points[num % points.Count];
                     Point point2 = Midpoint(result.X, result.Y, point.X, point.Y);
                     double num2 = DirectionAngle(result.X, result.Y, point.X, point.Y, 0.0);
                     Point point3 = OffsetPoint(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_);
-                    if (!IsInsidePolygon(list0, point3))
+                    if (!IsInsidePolygon(points, point3))
                     {
                         point4 = OffsetPoint(point2.X, point2.Y, num2 - (Math.PI / 2.0), double_);
-                        if (IsInsidePolygon(list0, point4))
+                        if (IsInsidePolygon(points, point4))
                         {
                             break;
                         }
@@ -74,13 +74,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num3;
         }
 
-        private static bool IsInsidePolygon(IReadOnlyList<Point> list_0, Point point_0)
+        private static bool IsInsidePolygon(IReadOnlyList<Point> points, Point point_0)
         {
             int num = 0;
-            Point point = list_0[0];
-            for (int i = 1; i <= list_0.Count; i++)
+            Point point = points[0];
+            for (int i = 1; i <= points.Count; i++)
             {
-                Point point2 = list_0[i % list_0.Count];
+                Point point2 = points[i % points.Count];
                 if (point_0.Y > Math.Min(point.Y, point2.Y) && point_0.Y <= Math.Max(point.Y, point2.Y) && point_0.X <= Math.Max(point.X, point2.X) && point.Y != point2.Y)
                 {
                     double num2 = ((point_0.Y - point.Y) * (point2.X - point.X) / (point2.Y - point.Y)) + point.X;

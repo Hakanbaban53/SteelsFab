@@ -14,11 +14,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 
         public bool IsChanged { get; set; }
 
-        public static List<CAngleData> CloneCAngleDataList(IReadOnlyList<CAngleData> list0)
+        public static List<CAngleData> CloneCAngleDataList(IReadOnlyList<CAngleData> cAngleDatas)
         {
             List<CAngleData> list = [];
-            System.ArgumentNullException.ThrowIfNull(list0);
-            foreach (CAngleData item in list0)
+            System.ArgumentNullException.ThrowIfNull(cAngleDatas);
+            foreach (CAngleData item in cAngleDatas)
             {
                 list.Add(item.Clone());
             }

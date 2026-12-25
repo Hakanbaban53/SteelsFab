@@ -31,21 +31,21 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            List<IDrawObject> list2 = [];
-            list2 = ExplodeHelper.ExplodeObjects(list);
-            if (list2.Count > 0)
+            List<IDrawObject> drawObjects = [];
+            drawObjects = ExplodeHelper.ExplodeObjects(list);
+            if (drawObjects.Count > 0)
             {
                 lock (CurrentCanvas.DataModel.UndoRedoBuffer)
                 {
                     CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
                     CurrentCanvas.DataModel.DeleteObjects(list);
-                    list2.ForEach(CurrentCanvas.DataModel.AddObject);
-                    CurrentCanvas.DataModel.RemoveFromSelectedObjectList(list2);
+                    drawObjects.ForEach(CurrentCanvas.DataModel.AddObject);
+                    CurrentCanvas.DataModel.RemoveFromSelectedObjectList(drawObjects);
                     CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = true;
                 }
                 UndoRedoBunch undoRedoBunch = new();
                 undoRedoBunch.AddUndoRedoCommand(new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list));
-                undoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list2));
+                undoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, drawObjects));
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBunch);
             }
             Method0();
@@ -53,7 +53,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void Method0()
         {
-            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsSelected);
+            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(drawObject => drawObject.IsSelected);
             foreach (IDrawObject item in enumerable)
             {
                 item.IsSelected = false;

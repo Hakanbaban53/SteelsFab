@@ -521,29 +521,29 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     num++;
                     continue;
                 }
-                string text2 = Path.GetFileName(item.FullName);
+                string fileName = Path.GetFileName(item.FullName);
                 cancellationToken.ThrowIfCancellationRequested();
-                ReportProgress((num + 1) * 100.0 / count, text2);
-                string text3 = Path.GetFileName(sheetStockDetails.RequireSheetFilePath());
-                string text4 = Path.Combine(string_1, text3);
+                ReportProgress((num + 1) * 100.0 / count, fileName);
+                string sheetFilePath = Path.GetFileName(sheetStockDetails.RequireSheetFilePath());
+                string text4 = Path.Combine(string_1, sheetFilePath);
                 if (!File.Exists(text4))
                 {
                     num++;
                     continue;
                 }
-                if (File.Exists(Path.Combine(text, text3)))
+                if (File.Exists(Path.Combine(text, sheetFilePath)))
                 {
-                    text3 = Method7(text3, text);
+                    sheetFilePath = Method7(sheetFilePath, text);
                 }
-                string destFileName = Path.Combine(text, text3);
+                string destFileName = Path.Combine(text, sheetFilePath);
                 File.Copy(text4, destFileName);
-                if (File.Exists(Path.Combine(text, text2)))
+                if (File.Exists(Path.Combine(text, fileName)))
                 {
-                    text2 = Method7(text2, text);
-                    sheetStockDetails.Code = Path.GetFileNameWithoutExtension(text2);
+                    fileName = Method7(fileName, text);
+                    sheetStockDetails.Code = Path.GetFileNameWithoutExtension(fileName);
                 }
-                sheetStockDetails.SheetFilePath = text3;
-                string text5 = Path.Combine(text, text2);
+                sheetStockDetails.SheetFilePath = sheetFilePath;
+                string text5 = Path.Combine(text, fileName);
                 _ = SerializationHelper.ProtoSerialize(sheetStockDetails, text5);
                 num++;
             }

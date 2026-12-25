@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 {
                     if (wPFCamCanvas.ToolPath.Count > 1)
                     {
-                        List<UndoRedoLeadPoint> list = [.. _leadObjs.OrderBy(undoRedoLeadPoint_0 => undoRedoLeadPoint_0.LeadPointIndex)];
+                        List<UndoRedoLeadPoint> list = [.. _leadObjs.OrderBy(undoRedoLeadPoint => undoRedoLeadPoint.LeadPointIndex)];
                         foreach (UndoRedoLeadPoint item in list)
                         {
                             if (item.LeadPointIndex >= 0 && item.LeadPointIndex <= wPFCamCanvas.ToolPath.Count)
@@ -79,9 +79,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             {
                 if (canvas is CamCanvas camCanvas)
                 {
-                    _leadObjs.ForEach(undoRedoLeadPoint_0 =>
+                    _leadObjs.ForEach(undoRedoLeadPoint =>
                     {
-                        _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
+                        _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
                     });
                     camCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool12: false);
                 }
@@ -90,32 +90,32 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
             foreach (KeyValuePair<ICanvasLayer, List<IDrawObject>> drawObj in _drawObjs)
             {
-                ICanvasLayer? layer = imodel_0.GetLayer(drawObj.Key.Type);
+                ICanvasLayer? layer = model.GetLayer(drawObj.Key.Type);
                 if (layer != null)
                 {
                     List<IDrawObject> value = drawObj.Value;
-                    value.ForEach(idrawObject_0 =>
+                    value.ForEach(drawObject =>
                     {
-                        idrawObject_0.IsSelected = false;
+                        drawObject.IsSelected = false;
                     });
-                    imodel_0.AddObjects(layer, value);
+                    model.AddObjects(layer, value);
                 }
             }
             return true;
         }
 
-        private bool Method2(IModel imodel_0)
+        private bool Method2(IModel model)
         {
             foreach (KeyValuePair<ICanvasLayer, List<IDrawObject>> drawObj in _drawObjs)
             {
-                ICanvasLayer? layer = imodel_0.GetLayer(drawObj.Key.Type);
+                ICanvasLayer? layer = model.GetLayer(drawObj.Key.Type);
                 if (layer != null)
                 {
-                    imodel_0.DeleteObjects(layer, drawObj.Value);
+                    model.DeleteObjects(layer, drawObj.Value);
                 }
             }
             return true;

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -45,7 +45,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public StockSheetInfo? FindStockSheetInfo(int int0)
         {
-            return StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == int0);
+            return StockSheetInfos.FirstOrDefault(stockSheetInfo => stockSheetInfo.StockSheetInfoId == int0);
         }
 
         public void Save()
@@ -85,15 +85,15 @@ namespace SteelsFab.CadCam.CAM.Sheets
             stockManager_0 = null;
         }
 
-        internal void UpdateSheetInfo(List<SheetInfo> list1)
+        internal void UpdateSheetInfo(List<SheetInfo> sheetInfos)
         {
-            System.ArgumentNullException.ThrowIfNull(list1);
-            list1.ForEach(sheetInfo_0 =>
+            System.ArgumentNullException.ThrowIfNull(sheetInfos);
+            sheetInfos.ForEach(sheetInfo =>
             {
-                StockSheetInfo? stockSheetInfo = StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
+                StockSheetInfo? stockSheetInfo = StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo.StockSheetId);
                 if (stockSheetInfo != null)
                 {
-                    stockSheetInfo.Quantity -= sheetInfo_0.ReplicationCount;
+                    stockSheetInfo.Quantity -= sheetInfo.ReplicationCount;
                 }
             });
             Save();

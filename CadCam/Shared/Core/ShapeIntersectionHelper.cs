@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.Shared.Core
             Parallel
         }
 
-        public static IReadOnlyList<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF0, IReadOnlyList<IShapeParameter> list0)
+        public static IReadOnlyList<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF0, IReadOnlyList<IShapeParameter> shapeParameters)
         {
-            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(shapeParameters);
             List<IShapeParameter> list = [];
-            foreach (IShapeParameter item in list0)
+            foreach (IShapeParameter item in shapeParameters)
             {
                 bool intersects = item switch
                 {
@@ -216,17 +216,17 @@ namespace SteelsFab.CadCam.Shared.Core
                 return 0.0;
             }
             UnitPoint point = new(double_, double_2);
-            UnitPoint point2 = new(double_3, double_4);
+            UnitPoint unitPoint = new(double_3, double_4);
             return num == 1
                 ? IsPointOnCurveExtended(curve, ref point, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point, ref tolerance)
                     ? upperPointY - point.YWhole
                     : 0.0
                 : IsPointOnCurveExtended(curve, ref point, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point, ref tolerance)
-                ? IsPointOnCurveExtended(curve, ref point2, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point2, ref tolerance)
-                    ? !(point.YWhole < point2.YWhole) ? upperPointY - point2.YWhole : upperPointY - point.YWhole
+                ? IsPointOnCurveExtended(curve, ref unitPoint, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref unitPoint, ref tolerance)
+                    ? !(point.YWhole < unitPoint.YWhole) ? upperPointY - unitPoint.YWhole : upperPointY - point.YWhole
                     : upperPointY - point.YWhole
-                : IsPointOnCurveExtended(curve, ref point2, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point2, ref tolerance)
-                ? upperPointY - point2.YWhole
+                : IsPointOnCurveExtended(curve, ref unitPoint, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref unitPoint, ref tolerance)
+                ? upperPointY - unitPoint.YWhole
                 : 0.0;
         }
 
@@ -250,11 +250,11 @@ namespace SteelsFab.CadCam.Shared.Core
             if (ArcHelper.IsPointInCurve(ref curve.CX, ref curve.CY, ref curve.Radius, ref curve.StartAngle, ref curve.EndAngle, ref unitPoint_, 1.0, curve.Direction))
             {
                 double double_9 = ((line.Y1 > line.Y2) ? line.Y1 : line.Y2) + 1.0;
-                double double_10 = unitPoint_.XWhole;
-                double double_11 = unitPoint_.YWhole;
-                if (LineHelper.LinesIntersectPoint(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, ref double_10, ref double_11, ref double_10, ref double_9, ref double_5, ref double_6))
+                double xWhole = unitPoint_.XWhole;
+                double yWhole = unitPoint_.YWhole;
+                if (LineHelper.LinesIntersectPoint(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, ref xWhole, ref yWhole, ref xWhole, ref double_9, ref double_5, ref double_6))
                 {
-                    return double_6 - double_11;
+                    return double_6 - yWhole;
                 }
             }
             return 0.0;
@@ -363,19 +363,19 @@ namespace SteelsFab.CadCam.Shared.Core
                 return 0.0;
             }
             UnitPoint unitPoint_ = new(double_, double_2);
-            UnitPoint unitPoint_2 = new(double_3, double_4);
-            double double_5 = CommonConstants.IntersectionTestTolerance;
+            UnitPoint unitPoint = new(double_3, double_4);
+            double intersectionTestTolerance = CommonConstants.IntersectionTestTolerance;
             return num == 1
-                ? !LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_, ref double_5)
+                ? !LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_, ref intersectionTestTolerance)
                     ? 0.0
                     : lineUpperY - unitPoint_.YWhole
-                : LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_, ref double_5)
-                ? LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_2, ref double_5)
-                    ? !(unitPoint_.YWhole < unitPoint_2.YWhole) ? lineUpperY - unitPoint_2.YWhole : lineUpperY - unitPoint_.YWhole
+                : LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_, ref intersectionTestTolerance)
+                ? LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint, ref intersectionTestTolerance)
+                    ? !(unitPoint_.YWhole < unitPoint.YWhole) ? lineUpperY - unitPoint.YWhole : lineUpperY - unitPoint_.YWhole
                     : lineUpperY - unitPoint_.YWhole
-                : !LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_2, ref double_5)
+                : !LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint, ref intersectionTestTolerance)
                 ? 0.0
-                : lineUpperY - unitPoint_2.YWhole;
+                : lineUpperY - unitPoint.YWhole;
         }
 
         public static double LineCirclePerpendicularVerticalDistanceUpwardExtended(LightLineParameter line, CircleParameter circle, ref UnitPoint p1, ref UnitPoint p2)
@@ -1251,18 +1251,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 return 0.0;
             }
             UnitPoint unitPoint_ = new(double_, double_2);
-            UnitPoint unitPoint_2 = new(double_3, double_4);
+            UnitPoint unitPoint = new(double_3, double_4);
             return num == 1
                 ? !LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_, ref tolerance)
                     ? 0.0
                     : unitPoint_.YWhole - ly1
                 : LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_, ref tolerance)
-                ? LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_2, ref tolerance)
-                    ? !(unitPoint_.YWhole < unitPoint_2.YWhole) ? unitPoint_2.YWhole - ly1 : unitPoint_.YWhole - ly1
+                ? LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint, ref tolerance)
+                    ? !(unitPoint_.YWhole < unitPoint.YWhole) ? unitPoint.YWhole - ly1 : unitPoint_.YWhole - ly1
                     : unitPoint_.YWhole - ly1
-                : !LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_2, ref tolerance)
+                : !LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint, ref tolerance)
                 ? 0.0
-                : unitPoint_2.YWhole - ly1;
+                : unitPoint.YWhole - ly1;
         }
 
         public static double CircleLinePerpendicularVerticalDistanceDownwardExtended(CircleParameter circle, LightLineParameter line, ref UnitPoint ip1, ref UnitPoint ip2)
@@ -2379,20 +2379,20 @@ namespace SteelsFab.CadCam.Shared.Core
                 return 0.0;
             }
             UnitPoint unitPoint_ = new(double_, double_2);
-            UnitPoint unitPoint_2 = new(double_3, double_4);
+            UnitPoint unitPoint = new(double_3, double_4);
             return num == 1
                 ? !LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_, CommonConstants.IntersectionTestTolerance)
                     ? 0.0
                     : verticalLineUpperPoint.YWhole - unitPoint_.YWhole
                 : LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_, CommonConstants.IntersectionTestTolerance)
-                ? LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_2, CommonConstants.IntersectionTestTolerance)
-                    ? !(unitPoint_.YWhole < unitPoint_2.YWhole)
-                        ? verticalLineUpperPoint.YWhole - unitPoint_2.YWhole
+                ? LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint, CommonConstants.IntersectionTestTolerance)
+                    ? !(unitPoint_.YWhole < unitPoint.YWhole)
+                        ? verticalLineUpperPoint.YWhole - unitPoint.YWhole
                         : verticalLineUpperPoint.YWhole - unitPoint_.YWhole
                     : verticalLineUpperPoint.YWhole - unitPoint_.YWhole
-                : !LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_2, CommonConstants.IntersectionTestTolerance)
+                : !LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint, CommonConstants.IntersectionTestTolerance)
                 ? 0.0
-                : verticalLineUpperPoint.YWhole - unitPoint_2.YWhole;
+                : verticalLineUpperPoint.YWhole - unitPoint.YWhole;
         }
 
         public static double LineCirclePerpendicularVerticalDistanceUpward(LineParameter line, CircleParameter circle, UnitPoint ip1, UnitPoint ip2)
@@ -2586,15 +2586,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return CircleCircleVerticalDistance(fixedCircle.CenterPoint, fixedCircle.Radius, movingCircle.CenterPoint, movingCircle.Radius);
         }
 
-        public static double CircleCircleVerticalDistance(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1)
+        public static double CircleCircleVerticalDistance(UnitPoint firstUnitPoint, double double0, UnitPoint secondUnitPoint, double double1)
         {
-            double x = Math.Abs(unitPoint0.XWhole - unitPoint1.XWhole);
-            double num = Math.Sqrt(Math.Pow(unitPoint0.XWhole - unitPoint1.XWhole, 2.0) + Math.Pow(unitPoint0.YWhole - unitPoint1.YWhole, 2.0));
+            double x = Math.Abs(firstUnitPoint.XWhole - secondUnitPoint.XWhole);
+            double num = Math.Sqrt(Math.Pow(firstUnitPoint.XWhole - secondUnitPoint.XWhole, 2.0) + Math.Pow(firstUnitPoint.YWhole - secondUnitPoint.YWhole, 2.0));
             double num2 = double0 + double1;
             if (num < num2)
             {
-                double num3 = unitPoint0.YWhole + Math.Abs(Math.Sqrt(Math.Pow(num2, 2.0) - Math.Pow(x, 2.0)));
-                return num3 - unitPoint1.YWhole;
+                double num3 = firstUnitPoint.YWhole + Math.Abs(Math.Sqrt(Math.Pow(num2, 2.0) - Math.Pow(x, 2.0)));
+                return num3 - secondUnitPoint.YWhole;
             }
             return 0.0;
         }

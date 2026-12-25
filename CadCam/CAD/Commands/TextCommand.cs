@@ -77,21 +77,21 @@ namespace SteelsFab.CadCam.CAD.Commands
                 (CommandEnums.CommandStatusExtended.Step2, "SELECT_START_POINT"));
         }
 
-        private void Method2(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
+        private void Method2(UnitPoint unitPoint, CommandEnums.CommandSenderType commandSenderType)
         {
             if (editingSettings || CurrentCommandStatusExtended != CommandEnums.CommandStatusExtended.Step2)
             {
                 return;
             }
 
-            switch (commandSenderType_0)
+            switch (commandSenderType)
             {
                 case CommandEnums.CommandSenderType.MouseDown:
                     if (CurrentCanvas.NewDrawingObject == null && InputParam is { } textToolInputData)
                     {
                         textToolInputData.Font = new CadFont(textToolInputData.FontFamily, (float)textToolInputData.FontSize, textToolInputData.FontStyle);
-                        unitPoint_1 = new UnitPoint(unitPoint_1.XWhole, unitPoint_1.YWhole + textToolInputData.FontSize);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CommonEnums.EShape.Text, new TextParameter(unitPoint_1, (textToolInputData.Text ?? throw new UnreachableException("Text has no value.")).Trim(), 0.0, textToolInputData.SkewAngle, textToolInputData.Font, textToolInputData.FontStyle, textToolInputData.FontSize, textToolInputData.TextWidth, 0.0));
+                        unitPoint = new UnitPoint(unitPoint.XWhole, unitPoint.YWhole + textToolInputData.FontSize);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CommonEnums.EShape.Text, new TextParameter(unitPoint, (textToolInputData.Text ?? throw new UnreachableException("Text has no value.")).Trim(), 0.0, textToolInputData.SkewAngle, textToolInputData.Font, textToolInputData.FontStyle, textToolInputData.FontSize, textToolInputData.TextWidth, 0.0));
                         if (CommandType == TextToolsCommandType.TextToVectorTool)
                         {
                             CurrentCanvas.DataModel.AddObjectToSelectedList(CurrentCanvas.NewDrawingObject);

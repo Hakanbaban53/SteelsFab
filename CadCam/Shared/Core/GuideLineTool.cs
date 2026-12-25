@@ -14,11 +14,11 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new LineParameter(lineParameter_0);
         }
 
-        public static GuideLineTool GetGuideLine(LineParameter lineParameter0)
+        public static GuideLineTool GetGuideLine(LineParameter lineParameter)
         {
-            GuideLineTool guideLineTool = new(lineParameter0);
-            System.ArgumentNullException.ThrowIfNull(lineParameter0);
-            lineParameter0.CloneExtraPropertiesTo(guideLineTool.LineParam);
+            GuideLineTool guideLineTool = new(lineParameter);
+            System.ArgumentNullException.ThrowIfNull(lineParameter);
+            lineParameter.CloneExtraPropertiesTo(guideLineTool.LineParam);
             return guideLineTool;
         }
 

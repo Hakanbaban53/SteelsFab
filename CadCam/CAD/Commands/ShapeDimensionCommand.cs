@@ -45,11 +45,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                 SetValues(lineParameter0);
             }
 
-            public void SetValues(LineParameter lineParameter0)
+            public void SetValues(LineParameter lineParameter)
             {
-                System.ArgumentNullException.ThrowIfNull(lineParameter0);
-                Angle = LineHelper.LineAngle(lineParameter0.StartPoint, lineParameter0.EndPoint);
-                Length = PointHelper.Distance(lineParameter0.StartPoint, lineParameter0.EndPoint);
+                System.ArgumentNullException.ThrowIfNull(lineParameter);
+                Angle = LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
+                Length = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint);
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -230,16 +230,16 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 CurrentCanvas.DataModel.AddObjectToSelectedList(hitList.First());
                 CurrentCanvas.DoInvalidate();
-                Smethod0(CurrentCanvas.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(hitList.First().Id, System.StringComparison.Ordinal)) ?? throw new UnreachableException("The clicked shape is not in the drawing."));
+                Smethod0(CurrentCanvas.DataModel.DrawingObjects.Find(drawObject => drawObject.Id.Equals(hitList.First().Id, System.StringComparison.Ordinal)) ?? throw new UnreachableException("The clicked shape is not in the drawing."));
                 CurrentOperationStatus = CommandEnums.CommandStatus.ShapeDimensionStartSelect;
                 CurrentCanvas.DoInvalidate();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
 
-        private static void Smethod0(IDrawObject idrawObject_0)
+        private static void Smethod0(IDrawObject drawObject)
         {
-            IShapeParameter shapeParameter = idrawObject_0.ShapeParam;
+            IShapeParameter shapeParameter = drawObject.ShapeParam;
             IDrawObjDimension? drawObjDimension = ShapeDimensionAdapter.GetDrawObjDimension(shapeParameter);
             if (drawObjDimension != null)
             {

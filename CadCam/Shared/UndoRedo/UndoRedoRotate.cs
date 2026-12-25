@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             if (canvas is CommonCanvas wPFCommonCanvas)
             {
                 double double_ = (360.0 - _degree) % 360.0;
-                wPFCommonCanvas.MCommandHelper.HandleRotate(double_, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains(camShape.UniqueID)));
+                wPFCommonCanvas.MCommandHelper.HandleRotate(double_, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(drawObject => (drawObject is not CAMShapeTool camShape) ? _lstshapeIds.Contains(drawObject.Id) : _lstshapeIds.Contains(camShape.UniqueID)));
                 return true;
             }
             ArgumentNullException.ThrowIfNull(canvas);
@@ -54,23 +54,23 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             if (canvas is CommonCanvas wPFCommonCanvas)
             {
-                wPFCommonCanvas.MCommandHelper.HandleRotate(_degree, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains(camShape.UniqueID)));
+                wPFCommonCanvas.MCommandHelper.HandleRotate(_degree, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(drawObject => (drawObject is not CAMShapeTool camShape) ? _lstshapeIds.Contains(drawObject.Id) : _lstshapeIds.Contains(camShape.UniqueID)));
                 return true;
             }
             ArgumentNullException.ThrowIfNull(canvas);
             return Method_1(canvas.DataModel);
         }
 
-        private bool Method0(IModel imodel_0)
+        private bool Method0(IModel model)
         {
             bool result = false;
             using IEnumerator<string> enumerator = _lstshapeIds.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Predicate<IDrawObject>? predicate = null;
-                string string_0 = enumerator.Current;
-                List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
-                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                string current = enumerator.Current;
+                List<IDrawObject> drawingObjects = model.DrawingObjects;
+                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(current, StringComparison.Ordinal) : camShape.UniqueID.Equals(current, StringComparison.OrdinalIgnoreCase);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
@@ -82,16 +82,16 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return result;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
             bool result = false;
             using IEnumerator<string> enumerator = _lstshapeIds.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Predicate<IDrawObject>? predicate = null;
-                string string_0 = enumerator.Current;
-                List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
-                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                string current = enumerator.Current;
+                List<IDrawObject> drawingObjects = model.DrawingObjects;
+                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(current, StringComparison.Ordinal) : camShape.UniqueID.Equals(current, StringComparison.OrdinalIgnoreCase);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {

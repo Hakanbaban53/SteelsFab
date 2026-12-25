@@ -18,15 +18,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             return resultCamshape != null;
         }
 
-        private CAMShapeTool? ConnectCorners(CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput_1)
+        private CAMShapeTool? ConnectCorners(CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput)
         {
-            CAMShapeTool camShape = cornerToCornerConnectionStrategyInput_1.CamShape1;
-            CAMShapeTool camShape2 = cornerToCornerConnectionStrategyInput_1.CamShape2;
-            ConnectingResult firstSelection = cornerToCornerConnectionStrategyInput_1.ConnectingResult1;
-            ConnectingResult secondSelection = cornerToCornerConnectionStrategyInput_1.ConnectingResult2;
-            double hitWidth = GetHitWidth(cornerToCornerConnectionStrategyInput_1.CamCanvas);
+            CAMShapeTool camShape = cornerToCornerConnectionStrategyInput.CamShape1;
+            CAMShapeTool camShape2 = cornerToCornerConnectionStrategyInput.CamShape2;
+            ConnectingResult firstSelection = cornerToCornerConnectionStrategyInput.ConnectingResult1;
+            ConnectingResult secondSelection = cornerToCornerConnectionStrategyInput.ConnectingResult2;
+            double hitWidth = GetHitWidth(cornerToCornerConnectionStrategyInput.CamCanvas);
 
-            if (GetEffectingAndCornerShapes(secondSelection, cornerToCornerConnectionStrategyInput_1.Point2, hitWidth)
+            if (GetEffectingAndCornerShapes(secondSelection, cornerToCornerConnectionStrategyInput.Point2, hitWidth)
                 is not { Count: >= 2 } secondCorner)
             {
                 return null;
@@ -44,8 +44,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
 
-            cornerToCornerConnectionStrategyInput_1.CornerConnectingPoint2 = secondPoint;
-            if (GetEffectingAndCornerShapes(firstSelection, cornerToCornerConnectionStrategyInput_1.CornerConnectingPoint1, hitWidth)
+            cornerToCornerConnectionStrategyInput.CornerConnectingPoint2 = secondPoint;
+            if (GetEffectingAndCornerShapes(firstSelection, cornerToCornerConnectionStrategyInput.CornerConnectingPoint1, hitWidth)
                 is not { Count: >= 2 } firstCorner)
             {
                 return null;
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint firstPoint;
             IReadOnlyList<LineTool>? connectingLines;
             bool bool_;
-            double lineOffset = cornerToCornerConnectionStrategyInput_1.LineOffset;
+            double lineOffset = cornerToCornerConnectionStrategyInput.LineOffset;
             if (firstCorner[0] is LineTool previousLine && firstCorner[^1] is LineTool nextLine)
             {
                 firstPoint = ExtendObjectForLineLine(previousLine, nextLine);
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
 
-            cornerToCornerConnectionStrategyInput_1.CornerConnectingPoint1 = firstPoint;
+            cornerToCornerConnectionStrategyInput.CornerConnectingPoint1 = firstPoint;
             if (connectingLines == null ||
                 !IsPossibleValidCornerConnectionBetween(firstCorner) ||
                 !IsPossibleValidCornerConnectionBetween(secondCorner))
@@ -118,10 +118,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ConnectionLine1 = connectionLine,
                 ConnectionLine2 = connectionLine2
             };
-            connectionData_0.ShapeData1.CamShapeId = cornerToCornerConnectionStrategyInput_1.CamShape1.UniqueID;
+            connectionData_0.ShapeData1.CamShapeId = cornerToCornerConnectionStrategyInput.CamShape1.UniqueID;
             connectionData_0.ShapeData1.EffectiveObject1 = idrawObject_2.CloneDrawingObjectWithSameId();
             connectionData_0.ShapeData1.EffectiveObject2 = idrawObject_3.CloneDrawingObjectWithSameId();
-            connectionData_0.ShapeData2.CamShapeId = cornerToCornerConnectionStrategyInput_1.CamShape2.UniqueID;
+            connectionData_0.ShapeData2.CamShapeId = cornerToCornerConnectionStrategyInput.CamShape2.UniqueID;
             connectionData_0.ShapeData2.EffectiveObject1 = idrawObject_0.CloneDrawingObjectWithSameId();
             connectionData_0.ShapeData2.EffectiveObject2 = idrawObject_1.CloneDrawingObjectWithSameId();
             if (!IsValidConnectionData(connectionData_0, camShape, camShape2))
@@ -135,9 +135,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             int int_2 = list_3.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData1.EffectiveObject2.Id, StringComparison.Ordinal));
             List<IDrawObject>? objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_3, int_, int_2);
             List<IDrawObject>? objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_3, int_2, int_);
-            if (cornerToCornerConnectionStrategyInput_1.ConnectingResult1.IsGeneratedObject)
+            if (cornerToCornerConnectionStrategyInput.ConnectingResult1.IsGeneratedObject)
             {
-                idrawObject_4 = list_3[cornerToCornerConnectionStrategyInput_1.ConnectingResult1.ObjectIndex];
+                idrawObject_4 = list_3[cornerToCornerConnectionStrategyInput.ConnectingResult1.ObjectIndex];
             }
             if (objectsBetweenIndexes != null && objectsBetweenIndexes2 != null && idrawObject_4 != null)
             {
@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint unitPoint_2 = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
             UnitPoint unitPoint_3 = UnitPoint.Null;
             UnitPoint unitPoint_4 = UnitPoint.Null;
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint_, unitPoint_2, cornerToCornerConnectionStrategyInput_1.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput_1.ConnectingResult2.OuterCloseShapeDrawObjects);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint_, unitPoint_2, cornerToCornerConnectionStrategyInput.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput.ConnectingResult2.OuterCloseShapeDrawObjects);
             if (!pointOnShapeV.IsNullOrEmpty())
             {
                 unitPoint_3 = pointOnShapeV[0].IntersectingPoint;
@@ -182,9 +182,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             int_2 = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData2.RequireEffectiveObject2().Id, StringComparison.Ordinal));
             objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_4, int_, int_2);
             objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(list_4, int_2, int_);
-            if (cornerToCornerConnectionStrategyInput_1.ConnectingResult2.IsGeneratedObject)
+            if (cornerToCornerConnectionStrategyInput.ConnectingResult2.IsGeneratedObject)
             {
-                idrawObject_5 = list_4[cornerToCornerConnectionStrategyInput_1.ConnectingResult2.ObjectIndex];
+                idrawObject_5 = list_4[cornerToCornerConnectionStrategyInput.ConnectingResult2.ObjectIndex];
             }
             if (objectsBetweenIndexes != null && objectsBetweenIndexes2 != null && idrawObject_5 != null)
             {
@@ -223,27 +223,27 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
             cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
-            cAMShapeTool.DrawingFillColor = cornerToCornerConnectionStrategyInput_1.CamShape1.DrawingFillColor;
-            if (!cornerToCornerConnectionStrategyInput_1.CamShape1.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
+            cAMShapeTool.DrawingFillColor = cornerToCornerConnectionStrategyInput.CamShape1.DrawingFillColor;
+            if (!cornerToCornerConnectionStrategyInput.CamShape1.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
             {
-                cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. cornerToCornerConnectionStrategyInput_1.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
+                cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. cornerToCornerConnectionStrategyInput.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
             }
-            if (!cornerToCornerConnectionStrategyInput_1.CamShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
+            if (!cornerToCornerConnectionStrategyInput.CamShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
             {
                 if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. cornerToCornerConnectionStrategyInput_1.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
+                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. cornerToCornerConnectionStrategyInput.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                 }
                 else
                 {
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. cornerToCornerConnectionStrategyInput_1.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
+                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. cornerToCornerConnectionStrategyInput.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                 }
             }
             if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
             {
-                connectionData_0.ConnectionIndex = cornerToCornerConnectionStrategyInput_1.ConnectionIndex;
-                connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput_1.CamShape1);
-                connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput_1.CamShape2);
+                connectionData_0.ConnectionIndex = cornerToCornerConnectionStrategyInput.ConnectionIndex;
+                connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput.CamShape1);
+                connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput.CamShape2);
                 cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer
                 {
                     ConnectionsList = [connectionData_0]
@@ -251,27 +251,27 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                connectionData_0.ConnectionIndex = cornerToCornerConnectionStrategyInput_1.ConnectionIndex;
+                connectionData_0.ConnectionIndex = cornerToCornerConnectionStrategyInput.ConnectionIndex;
                 ConnectionData connectionData = connectionData_0;
-                if (cornerToCornerConnectionStrategyInput_1.CamShape1.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
+                if (cornerToCornerConnectionStrategyInput.CamShape1.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput_1.CamShape1);
+                    connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput.CamShape1);
                 }
                 else
                 {
-                    ConnectionData? connectionData2 = cornerToCornerConnectionStrategyInput_1.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
+                    ConnectionData? connectionData2 = cornerToCornerConnectionStrategyInput.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
                     if (connectionData2 != null)
                     {
                         connectionData.ParticipantCamShapes.AddRange(connectionData2.ParticipantCamShapes);
                     }
                 }
-                if (cornerToCornerConnectionStrategyInput_1.CamShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
+                if (cornerToCornerConnectionStrategyInput.CamShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput_1.CamShape2);
+                    connectionData_0.ParticipantCamShapes.Add(cornerToCornerConnectionStrategyInput.CamShape2);
                 }
                 else
                 {
-                    ConnectionData? connectionData3 = cornerToCornerConnectionStrategyInput_1.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
+                    ConnectionData? connectionData3 = cornerToCornerConnectionStrategyInput.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
                     if (connectionData3 != null)
                     {
                         connectionData.ParticipantCamShapes.AddRange(connectionData3.ParticipantCamShapes);

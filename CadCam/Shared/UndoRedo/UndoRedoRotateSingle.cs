@@ -98,9 +98,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private void Method0(double double_0)
+        private void Method0(double rotationAngle)
         {
-            DimensionUpdateHelper.RotationAngle = double_0;
+            DimensionUpdateHelper.RotationAngle = rotationAngle;
             DimensionUpdateHelper.ReferencePoint = _referencePoint;
         }
 

@@ -10,14 +10,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return Distance(double0, double1, double2, double3, bool0: true);
         }
 
-        public static double Distance(ref double double0, ref double double1, ref UnitPoint unitPoint0)
+        public static double Distance(ref double double0, ref double double1, ref UnitPoint unitPoint)
         {
-            return Distance(double0, double1, unitPoint0.XWhole, unitPoint0.YWhole, bool0: true);
+            return Distance(double0, double1, unitPoint.XWhole, unitPoint.YWhole, bool0: true);
         }
 
-        public static double Distance(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static double Distance(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return Distance(unitPoint0, unitPoint1, bool0: true);
+            return Distance(firstUnitPoint, secondUnitPoint, bool0: true);
         }
 
         public static double Distance(double double0, double double1, double double2, double double3, bool bool0)
@@ -32,9 +32,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num == 0.0 ? num2 : num2 == 0.0 ? num : Math.Sqrt(Math.Pow(num, 2.0) + Math.Pow(num2, 2.0));
         }
 
-        public static double Distance(UnitPoint unitPoint0, UnitPoint unitPoint1, bool bool0)
+        public static double Distance(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool bool0)
         {
-            return Distance(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, bool0);
+            return Distance(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, bool0);
         }
     }
 }

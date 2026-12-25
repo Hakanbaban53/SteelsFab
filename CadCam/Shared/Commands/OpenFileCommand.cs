@@ -424,18 +424,18 @@ namespace SteelsFab.CadCam.Shared.Commands
                 if (!list.IsNullOrEmpty())
                 {
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-                    UnitPoint unitPoint_0 = default;
-                    ref UnitPoint reference = ref unitPoint_0;
+                    UnitPoint unitPoint = default;
+                    ref UnitPoint reference = ref unitPoint;
                     reference = new UnitPoint(MousePoint.XWhole - boundingRectangle.X, MousePoint.YWhole - boundingRectangle.Y);
                     List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
                     List<IDrawObject> list3 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension)];
                     list2.ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.Move(unitPoint_0);
+                        idrawObject_0.Move(unitPoint);
                     });
                     list3.ForEach(idrawObject_0 =>
                     {
-                        idrawObject_0.Move(unitPoint_0);
+                        idrawObject_0.Move(unitPoint);
                     });
                     if (!list2.IsNullOrEmpty())
                     {
@@ -577,13 +577,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        private void Method10(List<SheetStockDetails>? list_2)
+        private void Method10(List<SheetStockDetails>? selectedSSHFiles)
         {
             eventHandler_1?.Invoke(this, new OpenNestingEventArgs
             {
                 SelectedFiles = ImportFiles,
                 MaterialThicknessId = MaterialThicknessId,
-                SelectedSSHFiles = list_2
+                SelectedSSHFiles = selectedSSHFiles
             });
         }
 

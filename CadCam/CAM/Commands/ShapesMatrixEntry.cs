@@ -32,13 +32,13 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public List<string>? IntesectedEdgesIds { get; set; }
 
-        public IEnumerable<Edge> AvailableEdges => AllEdges.Where(edge_0 => !edge_0.IsAdded);
+        public IEnumerable<Edge> AvailableEdges => AllEdges.Where(edge => !edge.IsAdded);
 
         public List<IDrawObject> CommonDrawObjs { get; set; }
 
         public ShapesMatrixEntry(UnitPoint unitPoint1, List<string> list3, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool1, CommonCutType commonCutType1, List<string>? list4)
         {
-            ShapesMatrixEntry shapesMatrixEntry_0 = this;
+            ShapesMatrixEntry shapesMatrixEntry = this;
             AllotedCenterPoint = unitPoint1;
             AssociatedCamShape = camshapeTool1;
             ArgumentNullException.ThrowIfNull(closeShapeTool1);
@@ -69,11 +69,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public void AddCommonDrawObjId(string string1)
         {
-            int num = AllEdges.FindIndex(edge_0 => edge_0.DrawObject.Id.Equals(string1, StringComparison.Ordinal));
+            int num = AllEdges.FindIndex(edge => edge.DrawObject.Id.Equals(string1, StringComparison.Ordinal));
             if (num > -1)
             {
                 AllEdges.RemoveAt(num);
-                IDrawObject item = AssociatedCloseShape.CloseShapeParam.DrawingObjects.Single(idrawObject_0 => idrawObject_0.Id.Equals(string1, StringComparison.Ordinal));
+                IDrawObject item = AssociatedCloseShape.CloseShapeParam.DrawingObjects.Single(drawObject => drawObject.Id.Equals(string1, StringComparison.Ordinal));
                 CommonDrawObjs.Add(item);
             }
         }

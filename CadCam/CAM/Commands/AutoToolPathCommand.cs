@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
-            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             LeadHelper.SetLeadValidationParameters();
             wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
 
-            LeadHelper.SetLeadDistortionWarning(bool_2: false, bool_3: true);
+            LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
-        private static void Method_1(CamCanvas wpfcamCanvas_0, ref SheetInfo sheetInfo_0)
+        private static void Method_1(CamCanvas camCanvas, ref SheetInfo sheetInfo)
         {
             if (!ApplicationInfo.IsPipeCAM())
             {
@@ -117,8 +117,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             try
             {
-                UnitPoint rightBottomPartFindVectorPoint = LeadHelper.GetRightBottomPartFindVectorPoint(wpfcamCanvas_0.GetCurrentCamShapes(), wpfcamCanvas_0.OriginPoint);
-                sheetInfo_0.OriginPoint = rightBottomPartFindVectorPoint;
+                UnitPoint rightBottomPartFindVectorPoint = LeadHelper.GetRightBottomPartFindVectorPoint(camCanvas.GetCurrentCamShapes(), camCanvas.OriginPoint);
+                sheetInfo.OriginPoint = rightBottomPartFindVectorPoint;
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {

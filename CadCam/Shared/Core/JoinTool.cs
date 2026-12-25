@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     mPolylinePoints.AddRange(GetPolylinePoints(isAllPoints: false));
                 }
                 return !_geometryOffset.IsZero
-                    ? [.. mPolylinePoints.Select(unitPoint_0 => unitPoint_0 + _geometryOffset)]
+                    ? [.. mPolylinePoints.Select(unitPoint => unitPoint + _geometryOffset)]
                     : mPolylinePoints;
             }
             set
@@ -157,13 +157,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         protected override IDrawObject CloneMembers()
         {
-            JointToolParameter jointToolParameter_0 = new();
-            JointToolParameter.DrawingObjects.ForEach(idrawObject_0 =>
+            JointToolParameter jointToolParameter = new();
+            JointToolParameter.DrawingObjects.ForEach(drawObject =>
             {
-                IDrawObject item = idrawObject_0.Clone();
-                jointToolParameter_0.DrawingObjects.Add(item);
+                IDrawObject item = drawObject.Clone();
+                jointToolParameter.DrawingObjects.Add(item);
             });
-            JoinTool joinTool = new(jointToolParameter_0)
+            JoinTool joinTool = new(jointToolParameter)
             {
                 FamilyId = FamilyId,
                 BoundingArea = BoundingArea,
@@ -283,38 +283,38 @@ namespace SteelsFab.CadCam.Shared.Core
             List<UnitPoint> list = [];
             for (int i = 0; i < JointToolParameter.DrawingObjects.Count; i++)
             {
-                List<UnitPoint> list2 = [.. JointToolParameter.DrawingObjects[i].GetPolylinePoints(isAllPoints)];
+                List<UnitPoint> unitPoints = [.. JointToolParameter.DrawingObjects[i].GetPolylinePoints(isAllPoints)];
                 if (i == 0)
                 {
-                    list.AddRange(list2);
+                    list.AddRange(unitPoints);
                     continue;
                 }
                 bool flag = false;
-                if (Smethod0(list[^1], list2[0]))
+                if (Smethod0(list[^1], unitPoints[0]))
                 {
                     flag = true;
                 }
-                else if (Smethod0(list[^1], list2[^1]))
+                else if (Smethod0(list[^1], unitPoints[^1]))
                 {
-                    list2.Reverse();
+                    unitPoints.Reverse();
                     flag = true;
                 }
-                else if (Smethod0(list[0], list2[0]))
+                else if (Smethod0(list[0], unitPoints[0]))
                 {
                     list.Reverse();
                     flag = true;
                 }
-                else if (Smethod0(list[0], list2[^1]))
+                else if (Smethod0(list[0], unitPoints[^1]))
                 {
                     list.Reverse();
-                    list2.Reverse();
+                    unitPoints.Reverse();
                     flag = true;
                 }
                 if (flag)
                 {
-                    list2.RemoveAt(0);
+                    unitPoints.RemoveAt(0);
                 }
-                list.AddRange(list2);
+                list.AddRange(unitPoints);
             }
             list.Reverse();
             return [.. list];
@@ -325,46 +325,46 @@ namespace SteelsFab.CadCam.Shared.Core
             List<UnitPoint> list = [];
             for (int i = 0; i < JointToolParameter.DrawingObjects.Count; i++)
             {
-                List<UnitPoint> list2 = [.. JointToolParameter.DrawingObjects[i].GetPolyLinePointsForDirection() ?? throw new UnreachableException("GetPolyLinePointsForDirection has no value.")];
+                List<UnitPoint> unitPoints = [.. JointToolParameter.DrawingObjects[i].GetPolyLinePointsForDirection() ?? throw new UnreachableException("GetPolyLinePointsForDirection has no value.")];
                 if (i == 0)
                 {
-                    list.AddRange(list2);
+                    list.AddRange(unitPoints);
                     continue;
                 }
                 bool flag = false;
-                if (Smethod0(list[^1], list2[0]))
+                if (Smethod0(list[^1], unitPoints[0]))
                 {
                     flag = true;
                 }
-                else if (Smethod0(list[^1], list2[^1]))
+                else if (Smethod0(list[^1], unitPoints[^1]))
                 {
-                    list2.Reverse();
+                    unitPoints.Reverse();
                     flag = true;
                 }
-                else if (Smethod0(list[0], list2[0]))
+                else if (Smethod0(list[0], unitPoints[0]))
                 {
                     list.Reverse();
                     flag = true;
                 }
-                else if (Smethod0(list[0], list2[^1]))
+                else if (Smethod0(list[0], unitPoints[^1]))
                 {
                     list.Reverse();
-                    list2.Reverse();
+                    unitPoints.Reverse();
                     flag = true;
                 }
                 if (flag)
                 {
-                    list2.RemoveAt(0);
+                    unitPoints.RemoveAt(0);
                 }
-                list.AddRange(list2);
+                list.AddRange(unitPoints);
             }
             list.Reverse();
             return [.. list];
         }
 
-        private static bool Smethod0(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static bool Smethod0(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return Convert.ToInt32(unitPoint_0.X) == Convert.ToInt32(unitPoint_1.X) && Convert.ToInt32(unitPoint_0.Y) == Convert.ToInt32(unitPoint_1.Y);
+            return Convert.ToInt32(firstUnitPoint.X) == Convert.ToInt32(secondUnitPoint.X) && Convert.ToInt32(firstUnitPoint.Y) == Convert.ToInt32(secondUnitPoint.Y);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)
@@ -403,9 +403,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
-            JointToolParameter.DrawingObjects.ForEach(idrawObject_0 =>
+            JointToolParameter.DrawingObjects.ForEach(drawObject =>
             {
-                idrawObject_0.GetGCodeEntity(sr, hasBevelLead);
+                drawObject.GetGCodeEntity(sr, hasBevelLead);
             });
         }
 
@@ -424,21 +424,21 @@ namespace SteelsFab.CadCam.Shared.Core
             return JointToolParameter.DrawingObjects.Count != 1 ? CloseShapeTool.PolygonCenterOfGravity(PolylinePoints, BoundingArea, mIsCogAreaPositive) : JointToolParameter.DrawingObjects[0].CenterOfGravity();
         }
 
-        public static JoinTool? CreateJoinToolFromShapes(IReadOnlyList<IDrawObject> list0)
+        public static JoinTool? CreateJoinToolFromShapes(IReadOnlyList<IDrawObject> drawObjects)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count == 0)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            if (drawObjects.Count == 0)
             {
                 return null;
             }
             JointToolParameter jointToolParameter = new();
-            foreach (IDrawObject drawing in list0)
+            foreach (IDrawObject drawing in drawObjects)
             {
                 jointToolParameter.DrawingObjects.Add(ShapeHelper.CloneDrawingObjectWithSameId(drawing));
             }
             JoinTool joinTool = (JoinTool)ShapeFactory.CreateShape(CommonEnums.EShape.JoinTool, jointToolParameter);
-            joinTool.OperationMode = list0[0].OperationMode;
-            joinTool.MarkingGroupId = list0[0].MarkingGroupId;
+            joinTool.OperationMode = drawObjects[0].OperationMode;
+            joinTool.MarkingGroupId = drawObjects[0].MarkingGroupId;
             return joinTool;
         }
 
@@ -596,7 +596,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list_1);
             bool closed = ShapeHelper.GetStartPoint(list_1[0]).IsConnected(ShapeHelper.GetEndPoint(list_1[^1]), 1e-9);
-            List<Polyline2DVertex> list = [.. list_1.Select(idrawObject_0 => Method8(idrawObject_0, bool_0: true))];
+            List<Polyline2DVertex> list = [.. list_1.Select(drawObject => Method8(drawObject, bool_0: true))];
             if (!closed)
             {
                 list.Add(Method8(list_1[^1], bool_0: false));
@@ -610,20 +610,20 @@ namespace SteelsFab.CadCam.Shared.Core
             return lwPolyline;
         }
 
-        private static List<IDrawObject> Method7(List<IDrawObject> list_0)
+        private static List<IDrawObject> Method7(List<IDrawObject> drawObjects)
         {
-            return ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_0);
+            return ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawObjects);
         }
 
-        private static Polyline2DVertex Method8(IDrawObject idrawObject_0, bool bool_0)
+        private static Polyline2DVertex Method8(IDrawObject drawObject, bool bool_0)
         {
             if (!bool_0)
             {
-                UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_0);
+                UnitPoint endPoint = ShapeHelper.GetEndPoint(drawObject);
                 return new Polyline2DVertex(endPoint.XWhole, endPoint.YWhole);
             }
-            UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
-            switch (idrawObject_0.ObjectType)
+            UnitPoint startPoint = ShapeHelper.GetStartPoint(drawObject);
+            switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                     CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
@@ -645,14 +645,14 @@ namespace SteelsFab.CadCam.Shared.Core
                     return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole);
                 case CommonEnums.EShape.Curve:
                     {
-                        double double_ = Method10(idrawObject_0);
+                        double double_ = Method10(drawObject);
                         return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole, Method9(double_));
                     }
                 case CommonEnums.EShape.Arc:
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
                     {
-                        double double_ = Method10(idrawObject_0);
+                        double double_ = Method10(drawObject);
                         return new Polyline2DVertex(startPoint.XWhole, startPoint.YWhole, Method9(double_));
                     }
             }
@@ -663,9 +663,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Tan(ConversionHelper.DegressToRadians(double_0 / 4.0));
         }
 
-        private static double Method10(IDrawObject idrawObject_0)
+        private static double Method10(IDrawObject drawObject)
         {
-            switch (idrawObject_0)
+            switch (drawObject)
             {
                 default:
                     return 0.0;
@@ -676,17 +676,17 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 case { ObjectType: CommonEnums.EShape.Arc2 }:
                 case { ObjectType: CommonEnums.EShape.Arc3 }:
-                    return ((Arc3Tool)idrawObject_0).Arc3Param.SweepAngle;
+                    return ((Arc3Tool)drawObject).Arc3Param.SweepAngle;
                 case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                     return arc.ArcParam.SweepAngle;
             }
         }
 
-        private LWPolyLine Method11(List<IDrawObject> list_0)
+        private LWPolyLine Method11(List<IDrawObject> drawObjects)
         {
             string text = "0";
             LWPolyLine lWPolyLine = new(text, OperationMode.ToColorCode());
-            List<IDrawObject> list = Method7(list_0);
+            List<IDrawObject> list = Method7(drawObjects);
             foreach (IDrawObject item in list)
             {
                 lWPolyLine.AddVertex(Method_12(text, item, bool_0: true));
@@ -695,15 +695,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return lWPolyLine;
         }
 
-        private static Vertex Method_12(string string_0, IDrawObject idrawObject_0, bool bool_0)
+        private static Vertex Method_12(string string_0, IDrawObject drawObject, bool bool_0)
         {
             if (bool_0)
             {
-                UnitPoint unitPoint = idrawObject_0.ShapeParam.Points.First();
+                UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
                 return new Vertex(unitPoint.X, unitPoint.Y, string_0);
             }
-            UnitPoint unitPoint2 = idrawObject_0.ShapeParam.Points.Last();
-            switch (idrawObject_0.ObjectType)
+            UnitPoint unitPoint2 = drawObject.ShapeParam.Points.Last();
+            switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                     CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
@@ -727,7 +727,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
                     {
-                        double double_ = Method10(idrawObject_0);
+                        double double_ = Method10(drawObject);
                         return new Vertex(unitPoint2.X, unitPoint2.Y, string_0, Method9(double_));
                     }
             }

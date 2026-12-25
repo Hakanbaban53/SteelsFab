@@ -7,12 +7,12 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class ScreenUtils
     {
-        public static RectangleF GetRect(UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public static RectangleF GetRect(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            double double_ = Math.Min(unitPoint0.XWhole, unitPoint1.XWhole);
-            double double_2 = Math.Min(unitPoint0.YWhole, unitPoint1.YWhole);
-            double double_3 = Math.Abs(unitPoint0.XWhole - unitPoint1.XWhole);
-            double double_4 = Math.Abs(unitPoint0.YWhole - unitPoint1.YWhole);
+            double double_ = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
+            double double_2 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
+            double double_3 = Math.Abs(firstUnitPoint.XWhole - secondUnitPoint.XWhole);
+            double double_4 = Math.Abs(firstUnitPoint.YWhole - secondUnitPoint.YWhole);
             return GetRect(double_, double_2, double_3, double_4);
         }
 
@@ -37,32 +37,32 @@ namespace SteelsFab.CadCam.Shared.Core
             return new Envelope(double0, double1, double2, double3);
         }
 
-        public static RectangleF GetRect(UnitPoint[] unitPoint0)
+        public static RectangleF GetRect(UnitPoint[] unitPoints)
         {
-            ArgumentNullException.ThrowIfNull(unitPoint0);
-            if (unitPoint0.Length > 0)
+            ArgumentNullException.ThrowIfNull(unitPoints);
+            if (unitPoints.Length > 0)
             {
-                double xWhole = unitPoint0[0].XWhole;
-                double xWhole2 = unitPoint0[0].XWhole;
-                double yWhole = unitPoint0[0].YWhole;
-                double yWhole2 = unitPoint0[0].YWhole;
-                for (int i = 1; i < unitPoint0.Length; i++)
+                double xWhole = unitPoints[0].XWhole;
+                double xWhole2 = unitPoints[0].XWhole;
+                double yWhole = unitPoints[0].YWhole;
+                double yWhole2 = unitPoints[0].YWhole;
+                for (int i = 1; i < unitPoints.Length; i++)
                 {
-                    if (xWhole2 < unitPoint0[i].XWhole)
+                    if (xWhole2 < unitPoints[i].XWhole)
                     {
-                        xWhole2 = unitPoint0[i].XWhole;
+                        xWhole2 = unitPoints[i].XWhole;
                     }
-                    if (xWhole > unitPoint0[i].XWhole)
+                    if (xWhole > unitPoints[i].XWhole)
                     {
-                        xWhole = unitPoint0[i].XWhole;
+                        xWhole = unitPoints[i].XWhole;
                     }
-                    if (yWhole > unitPoint0[i].YWhole)
+                    if (yWhole > unitPoints[i].YWhole)
                     {
-                        yWhole = unitPoint0[i].YWhole;
+                        yWhole = unitPoints[i].YWhole;
                     }
-                    if (yWhole2 < unitPoint0[i].YWhole)
+                    if (yWhole2 < unitPoints[i].YWhole)
                     {
-                        yWhole2 = unitPoint0[i].YWhole;
+                        yWhole2 = unitPoints[i].YWhole;
                     }
                 }
                 return new RectangleF(xWhole, yWhole, xWhole2 - xWhole, yWhole2 - yWhole);
@@ -70,9 +70,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(0.0, 0.0, 0.0, 0.0);
         }
 
-        public static RectangleF GetRect(UnitPoint unitPoint0, double double0)
+        public static RectangleF GetRect(UnitPoint unitPoint, double double0)
         {
-            return GetRect(unitPoint0, double0, double0);
+            return GetRect(unitPoint, double0, double0);
         }
 
         public static RectangleF GetRect(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, double double1, UnitPoint unitPoint2, double double2)
@@ -159,41 +159,41 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(num, num3, num2 - num, num4 - num3);
         }
 
-        public static RectangleF GetRect(UnitPoint unitPoint0, double double0, double double1)
+        public static RectangleF GetRect(UnitPoint unitPoint, double double0, double double1)
         {
-            double double_2 = unitPoint0.XWhole - double0;
-            double double_3 = unitPoint0.YWhole - double1;
+            double double_2 = unitPoint.XWhole - double0;
+            double double_3 = unitPoint.YWhole - double1;
             double double_4 = double0 * 2.0;
             double double_5 = double1 * 2.0;
             return GetRect(double_2, double_3, double_4, double_5);
         }
 
-        public static RectangleF GetRect(IReadOnlyList<UnitPoint> list0)
+        public static RectangleF GetRect(IReadOnlyList<UnitPoint> unitPoints)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count > 0)
+            ArgumentNullException.ThrowIfNull(unitPoints);
+            if (unitPoints.Count > 0)
             {
-                double xWhole = list0[0].XWhole;
-                double xWhole2 = list0[0].XWhole;
-                double yWhole = list0[0].YWhole;
-                double yWhole2 = list0[0].YWhole;
-                for (int i = 1; i < list0.Count; i++)
+                double xWhole = unitPoints[0].XWhole;
+                double xWhole2 = unitPoints[0].XWhole;
+                double yWhole = unitPoints[0].YWhole;
+                double yWhole2 = unitPoints[0].YWhole;
+                for (int i = 1; i < unitPoints.Count; i++)
                 {
-                    if (xWhole2 < list0[i].XWhole)
+                    if (xWhole2 < unitPoints[i].XWhole)
                     {
-                        xWhole2 = list0[i].XWhole;
+                        xWhole2 = unitPoints[i].XWhole;
                     }
-                    if (xWhole > list0[i].XWhole)
+                    if (xWhole > unitPoints[i].XWhole)
                     {
-                        xWhole = list0[i].XWhole;
+                        xWhole = unitPoints[i].XWhole;
                     }
-                    if (yWhole > list0[i].YWhole)
+                    if (yWhole > unitPoints[i].YWhole)
                     {
-                        yWhole = list0[i].YWhole;
+                        yWhole = unitPoints[i].YWhole;
                     }
-                    if (yWhole2 < list0[i].YWhole)
+                    if (yWhole2 < unitPoints[i].YWhole)
                     {
-                        yWhole2 = list0[i].YWhole;
+                        yWhole2 = unitPoints[i].YWhole;
                     }
                 }
                 return new RectangleF(xWhole, yWhole, xWhole2 - xWhole, yWhole2 - yWhole);
@@ -201,21 +201,21 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(0.0, 0.0, 0.0, 0.0);
         }
 
-        internal static Envelope Smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        internal static Envelope Smethod_0(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            double double_ = Math.Min(unitPoint_0.XWhole, unitPoint_1.XWhole);
-            double double_2 = Math.Min(unitPoint_0.YWhole, unitPoint_1.YWhole);
-            double double_3 = Math.Max(unitPoint_0.XWhole, unitPoint_1.XWhole);
-            double double_4 = Math.Max(unitPoint_0.YWhole, unitPoint_1.YWhole);
+            double double_ = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
+            double double_2 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
+            double double_3 = Math.Max(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
+            double double_4 = Math.Max(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
             return GetEnvelope(double_, double_2, double_3, double_4);
         }
 
-        internal static Envelope Smethod1(UnitPoint unitPoint_0, double double_0, double double_1)
+        internal static Envelope Smethod1(UnitPoint unitPoint, double double_0, double double_1)
         {
-            double double_2 = unitPoint_0.XWhole - double_0;
-            double double_3 = unitPoint_0.YWhole - double_1;
-            double double_4 = unitPoint_0.XWhole + double_0;
-            double double_5 = unitPoint_0.YWhole + double_1;
+            double double_2 = unitPoint.XWhole - double_0;
+            double double_3 = unitPoint.YWhole - double_1;
+            double double_4 = unitPoint.XWhole + double_0;
+            double double_5 = unitPoint.YWhole + double_1;
             return GetEnvelope(double_2, double_3, double_4, double_5);
         }
 
@@ -303,19 +303,19 @@ namespace SteelsFab.CadCam.Shared.Core
             return GetEnvelope(num, num3, num2, num4);
         }
 
-        internal static Envelope Smethod_4(IList<UnitPoint> ilist_0)
+        internal static Envelope Smethod_4(IList<UnitPoint> unitPoints)
         {
-            if (ilist_0.IsNullOrEmpty())
+            if (unitPoints.IsNullOrEmpty())
             {
                 return new Envelope();
             }
-            double xWhole = ilist_0[0].XWhole;
-            double xWhole2 = ilist_0[0].XWhole;
-            double yWhole = ilist_0[0].YWhole;
-            double yWhole2 = ilist_0[0].YWhole;
-            for (int i = 1; i < ilist_0.Count; i++)
+            double xWhole = unitPoints[0].XWhole;
+            double xWhole2 = unitPoints[0].XWhole;
+            double yWhole = unitPoints[0].YWhole;
+            double yWhole2 = unitPoints[0].YWhole;
+            for (int i = 1; i < unitPoints.Count; i++)
             {
-                UnitPoint unitPoint = ilist_0[i];
+                UnitPoint unitPoint = unitPoints[i];
                 if (xWhole2 < unitPoint.XWhole)
                 {
                     xWhole2 = unitPoint.XWhole;
@@ -336,20 +336,20 @@ namespace SteelsFab.CadCam.Shared.Core
             return GetEnvelope(xWhole, yWhole, xWhole2, yWhole2);
         }
 
-        internal static Envelope Smethod5(List<IDrawObject>? list_0)
+        internal static Envelope Smethod5(List<IDrawObject>? drawObjects)
         {
-            if (list_0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return new Envelope();
             }
-            Envelope envelope = list_0[0].GetEnvelope();
+            Envelope envelope = drawObjects[0].GetEnvelope();
             double x = envelope.X1;
             double y = envelope.Y1;
             double x2 = envelope.X2;
             double y2 = envelope.Y2;
-            for (int i = 1; i < list_0.Count; i++)
+            for (int i = 1; i < drawObjects.Count; i++)
             {
-                Envelope envelope2 = list_0[i].GetEnvelope();
+                Envelope envelope2 = drawObjects[i].GetEnvelope();
                 if (x2 < envelope2.X2)
                 {
                     x2 = envelope2.X2;

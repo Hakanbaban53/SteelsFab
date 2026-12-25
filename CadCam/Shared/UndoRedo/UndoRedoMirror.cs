@@ -28,33 +28,33 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return Method_1(canvas.DataModel);
         }
 
-        private bool Method0(IModel imodel_0)
+        private bool Method0(IModel model)
         {
             if (_drawObjectsIds.Count > 0)
             {
-                List<IDrawObject> list_0 = [];
+                List<IDrawObject> drawObjects = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
-                        list_0.Add(drawObject);
+                        drawObjects.Add(drawObject);
                     }
                 });
-                if (list_0.Count > 0)
+                if (drawObjects.Count > 0)
                 {
-                    if (list_0[0] is CAMShapeTool)
+                    if (drawObjects[0] is CAMShapeTool)
                     {
-                        CanvasCommandHelper.FlipSelectedCAMShapes(list_0, _flipType);
-                        list_0.ForEach(idrawObject_0 =>
+                        CanvasCommandHelper.FlipSelectedCAMShapes(drawObjects, _flipType);
+                        drawObjects.ForEach(idrawObject_0 =>
                         {
                             idrawObject_0.UpdateInRTree();
                         });
-                        imodel_0.UpdateRTree();
+                        model.UpdateRTree();
                     }
                     else
                     {
-                        CanvasCommandHelper.HandleFlipForCAD(list_0, _flipType);
+                        CanvasCommandHelper.HandleFlipForCAD(drawObjects, _flipType);
                     }
                     return true;
                 }
@@ -62,33 +62,33 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
             if (_drawObjectsIds.Count > 0)
             {
-                List<IDrawObject> list_0 = [];
+                List<IDrawObject> drawObjects = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = model.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool camShape) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
-                        list_0.Add(drawObject);
+                        drawObjects.Add(drawObject);
                     }
                 });
-                if (list_0.Count > 0)
+                if (drawObjects.Count > 0)
                 {
-                    if (list_0[0] is CAMShapeTool)
+                    if (drawObjects[0] is CAMShapeTool)
                     {
-                        CanvasCommandHelper.FlipSelectedCAMShapes(list_0, _flipType);
-                        list_0.ForEach(idrawObject_0 =>
+                        CanvasCommandHelper.FlipSelectedCAMShapes(drawObjects, _flipType);
+                        drawObjects.ForEach(idrawObject_0 =>
                         {
                             idrawObject_0.UpdateInRTree();
                         });
-                        imodel_0.UpdateRTree();
+                        model.UpdateRTree();
                     }
                     else
                     {
-                        CanvasCommandHelper.HandleFlipForCAD(list_0, _flipType);
+                        CanvasCommandHelper.HandleFlipForCAD(drawObjects, _flipType);
                     }
                     return true;
                 }

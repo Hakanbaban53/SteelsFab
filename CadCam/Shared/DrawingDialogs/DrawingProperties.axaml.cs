@@ -326,17 +326,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private static string Smethod2(IDrawObject idrawObject_0)
+        private static string Smethod2(IDrawObject drawObject)
         {
-            switch (idrawObject_0.ObjectType)
+            switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Dimension:
-                    if (idrawObject_0 is CompositeDimensionTool compositeDimension2)
+                    if (drawObject is CompositeDimensionTool compositeDimension2)
                     {
                         CommonEnums.DimensionType dimensionType = compositeDimension2.DimensionType;
                         return $"{CommonEnums.EShape.Dimension}-{dimensionType}";
                     }
-                    return idrawObject_0.ObjectType.ToString();
+                    return drawObject.ObjectType.ToString();
                 case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                     CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
                     CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
@@ -354,7 +354,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
                     CommonEnums.EShape.TextMark:
                 default:
-                    return idrawObject_0.ObjectType.ToString();
+                    return drawObject.ObjectType.ToString();
                 case CommonEnums.EShape.Arc:
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
@@ -434,20 +434,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method8(CommonEnums.DimensionType dimensionType_0, DrawingItem drawingItem_0)
+        private void Method8(CommonEnums.DimensionType dimensionType, DrawingItem drawingItem)
         {
-            switch (dimensionType_0)
+            switch (dimensionType)
             {
                 case CommonEnums.DimensionType.Angular:
                     {
-                        IDrawObject idrawObject_4 = drawingItem_0.ObjectList.First();
+                        IDrawObject idrawObject_4 = drawingItem.ObjectList.First();
                         CurrentCanvas.SetCommand(new AngularDimensionCommand(bool_4: true, idrawObject_4.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
                 case CommonEnums.DimensionType.Align:
                     {
-                        IDrawObject idrawObject_3 = drawingItem_0.ObjectList.First();
+                        IDrawObject idrawObject_3 = drawingItem.ObjectList.First();
                         CurrentCanvas.SetCommand(new AlignDimensionCommand(bool_4: true, idrawObject_3.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
@@ -455,7 +455,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommonEnums.DimensionType.Diameter:
                 case CommonEnums.DimensionType.Radius:
                     {
-                        IDrawObject idrawObject_2 = drawingItem_0.ObjectList.First();
+                        IDrawObject idrawObject_2 = drawingItem.ObjectList.First();
                         CurrentCanvas.SetCommand(new SmartDimensionCommand(bool_5: true, idrawObject_2.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
@@ -463,7 +463,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommonEnums.DimensionType.Horizontal:
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        IDrawObject idrawObject_ = drawingItem_0.ObjectList.First();
+                        IDrawObject idrawObject_ = drawingItem.ObjectList.First();
                         CurrentCanvas.SetCommand(new LinearDimensionCommand(bool_5: true, idrawObject_.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
@@ -518,9 +518,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             SelectPoint?.Invoke();
         }
 
-        private static bool Method13(DrawingItem drawingItem_0)
+        private static bool Method13(DrawingItem drawingItem)
         {
-            return drawingItem_0.ShapeType.Equals(CommonEnums.EShape.JoinTool.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.EShape.PolyLine.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.EShape.MText.ToString(), StringComparison.Ordinal);
+            return drawingItem.ShapeType.Equals(CommonEnums.EShape.JoinTool.ToString(), StringComparison.Ordinal) || drawingItem.ShapeType.Equals(CommonEnums.EShape.PolyLine.ToString(), StringComparison.Ordinal) || drawingItem.ShapeType.Equals(CommonEnums.EShape.MText.ToString(), StringComparison.Ordinal);
         }
 
         private void Method14()
@@ -975,16 +975,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     else
                     {
                         double double_ = double.PositiveInfinity;
-                        double double_2 = double.PositiveInfinity;
+                        double positiveInfinity = double.PositiveInfinity;
                         if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.XWhole.EqualsInPrecision4(firstArcParam.CenterPoint.XWhole)))
                         {
                             double_ = firstArcParam.CenterPoint.XWhole;
                         }
                         if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.YWhole.EqualsInPrecision4(firstArcParam.CenterPoint.YWhole)))
                         {
-                            double_2 = firstArcParam.CenterPoint.YWhole;
+                            positiveInfinity = firstArcParam.CenterPoint.YWhole;
                         }
-                        arcInputParameter.CenterPoint = new UnitPoint(double_, double_2);
+                        arcInputParameter.CenterPoint = new UnitPoint(double_, positiveInfinity);
                     }
                     int num = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).Radius.EqualsInPrecision4(firstArcParam.Radius));
                     bool flag = num == selectedObjectShapeParamList.Count;
@@ -1034,12 +1034,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         matchedObjectParameter.UpdateOriginalObjects(updateDrawingItem.Value.ObjectList);
                     }
-                    List<IShapeParameter> list_2 = [];
+                    List<IShapeParameter> shapeParameters = [];
                     updateDrawingItem.Value.ObjectList.ForEach(idrawObject_0 =>
                     {
-                        list_2.Add(idrawObject_0.ShapeParam);
+                        shapeParameters.Add(idrawObject_0.ShapeParam);
                     });
-                    wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit(list_, list, list_2));
+                    wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit(list_, list, shapeParameters));
                 }
                 CurrentCanvas.DataModel.UpdateRTree();
             }
@@ -1059,13 +1059,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method16(CommonEnums.DimensionType dimensionType_0)
+        private void Method16(CommonEnums.DimensionType dimensionType)
         {
             if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
             {
                 return;
             }
-            switch (dimensionType_0)
+            switch (dimensionType)
             {
                 case CommonEnums.DimensionType.Angular:
                     if (CurrentCanvas.CurrentCommand is AngularDimensionCommand angularDimensionCommand)

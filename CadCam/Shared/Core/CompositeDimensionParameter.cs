@@ -210,8 +210,8 @@ namespace SteelsFab.CadCam.Shared.Core
             double double_ = 2.5 * CommonConstants.MMScan;
             double num = LineHelper.LineAngle(targetPoint, anotherPoint);
             UnitPoint item = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num + 30.0), double_, bool0: false);
-            UnitPoint item2 = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num - 30.0), double_, bool0: false);
-            List<UnitPoint> list = [item, targetPoint, item2, item];
+            UnitPoint unitPoint = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num - 30.0), double_, bool0: false);
+            List<UnitPoint> list = [item, targetPoint, unitPoint, item];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list));
             return CloseShapeTool.CreateCloseShapeFromDrawObject(polyLine);
         }

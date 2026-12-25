@@ -1003,47 +1003,47 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void Method6()
         {
-            Configuration configuration_0 = Configuration.Clone();
+            Configuration configuration = Configuration.Clone();
             bool flag = false;
-            TxtSheetLeftMargin.Text = configuration_0.SheetLeftMargin.ToString(CultureInfo.CurrentCulture);
-            TxtSheetTopMargin.Text = configuration_0.SheetTopMargin.ToString(CultureInfo.CurrentCulture);
-            TxtSheetRightMargin.Text = configuration_0.SheetRightMargin.ToString(CultureInfo.CurrentCulture);
-            TxtSheetBottomMargin.Text = configuration_0.SheetBottomMargin.ToString(CultureInfo.CurrentCulture);
-            TxtDistanceBetweenShapes.Text = configuration_0.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture);
-            CmbMachine.SelectedValue = configuration_0.MachineId;
-            CmbMateril.SelectedValue = configuration_0.MaterialId;
-            CmbMaterilType.SelectedValue = configuration_0.MaterialTypeId;
-            if (CmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(keyValuePair_0 => keyValuePair_0.Key == configuration_0.MaterialThicknessId))
+            TxtSheetLeftMargin.Text = configuration.SheetLeftMargin.ToString(CultureInfo.CurrentCulture);
+            TxtSheetTopMargin.Text = configuration.SheetTopMargin.ToString(CultureInfo.CurrentCulture);
+            TxtSheetRightMargin.Text = configuration.SheetRightMargin.ToString(CultureInfo.CurrentCulture);
+            TxtSheetBottomMargin.Text = configuration.SheetBottomMargin.ToString(CultureInfo.CurrentCulture);
+            TxtDistanceBetweenShapes.Text = configuration.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture);
+            CmbMachine.SelectedValue = configuration.MachineId;
+            CmbMateril.SelectedValue = configuration.MaterialId;
+            CmbMaterilType.SelectedValue = configuration.MaterialTypeId;
+            if (CmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(keyValuePair_0 => keyValuePair_0.Key == configuration.MaterialThicknessId))
             {
-                CmbThickness.SelectedValue = configuration_0.MaterialThicknessId;
+                CmbThickness.SelectedValue = configuration.MaterialThicknessId;
             }
             if (CmbMachine != null && (CmbMachine.SelectedValue == null || CmbMachine.SelectedIndex < 0) && CmbMachine.Items != null && CmbMachine.Items.Count > 0)
             {
                 CmbMachine.SelectedIndex = 0;
             }
-            LeadSettings.Load(configuration_0.DefaultLeadSettings, configuration_0.AlternativeLeadSettings, configuration_0.MaterialThicknessId);
-            ChkAllowLeadInOutPointOutsideCanvas.IsChecked = configuration_0.AllowLeadOutsideSheet;
-            if (!configuration_0.UseLeadSettingsFromDatabase)
+            LeadSettings.Load(configuration.DefaultLeadSettings, configuration.AlternativeLeadSettings, configuration.MaterialThicknessId);
+            ChkAllowLeadInOutPointOutsideCanvas.IsChecked = configuration.AllowLeadOutsideSheet;
+            if (!configuration.UseLeadSettingsFromDatabase)
             {
-                configuration_0.UseLeadSettingsFromDatabase = true;
+                configuration.UseLeadSettingsFromDatabase = true;
             }
-            ChkUseLeadSettingsFromDB.IsChecked = configuration_0.UseLeadSettingsFromDatabase;
-            UdLeadThickness.Value = (decimal)configuration_0.LeadInOutThickness;
-            TxtCuttingOffset.Text = Convert.ToString(configuration_0.CuttingOffset, CultureInfo.CurrentCulture);
-            TxtCuttingOffset.IsEnabled = !configuration_0.UseOffsetFromDatabase;
-            TxtDAIBValue.Text = configuration_0.DAngleIncreaseByValue.ToString(CultureInfo.CurrentCulture);
-            ChkMergeLinesHavingSameDangle.IsChecked = configuration_0.MergeLinesHavingSameDAngle;
-            bool_5 = configuration_0.DoNotShowUseManualLeadInLeadOutSettingsWarning;
-            ChkUseOffsetFromDatabase.IsChecked = !configuration_0.UseOffsetFromDatabase;
-            ChkManualLeadInput.IsChecked = configuration_0.UseManualLeadInLeadOutSettings;
+            ChkUseLeadSettingsFromDB.IsChecked = configuration.UseLeadSettingsFromDatabase;
+            UdLeadThickness.Value = (decimal)configuration.LeadInOutThickness;
+            TxtCuttingOffset.Text = Convert.ToString(configuration.CuttingOffset, CultureInfo.CurrentCulture);
+            TxtCuttingOffset.IsEnabled = !configuration.UseOffsetFromDatabase;
+            TxtDAIBValue.Text = configuration.DAngleIncreaseByValue.ToString(CultureInfo.CurrentCulture);
+            ChkMergeLinesHavingSameDangle.IsChecked = configuration.MergeLinesHavingSameDAngle;
+            bool_5 = configuration.DoNotShowUseManualLeadInLeadOutSettingsWarning;
+            ChkUseOffsetFromDatabase.IsChecked = !configuration.UseOffsetFromDatabase;
+            ChkManualLeadInput.IsChecked = configuration.UseManualLeadInLeadOutSettings;
             if (ChkManualLeadInput.IsChecked != true)
             {
                 Method38(false);
             }
-            SheetWidth = configuration_0.SheetWidth.RoundToThreePrecision();
-            SheetHeight = configuration_0.SheetHeight.RoundToThreePrecision();
-            ChkGenerateLeadOppositeToCuttingStrategy.IsChecked = configuration_0.GenerateLeadOppositeToCuttingStrategy;
-            switch (configuration_0.CuttingStrategy)
+            SheetWidth = configuration.SheetWidth.RoundToThreePrecision();
+            SheetHeight = configuration.SheetHeight.RoundToThreePrecision();
+            ChkGenerateLeadOppositeToCuttingStrategy.IsChecked = configuration.GenerateLeadOppositeToCuttingStrategy;
+            switch (configuration.CuttingStrategy)
             {
                 case CommonEnums.CuttingStrategy.Strategy1:
                     RbtnOuterStrategy1.IsChecked = true;
@@ -1061,23 +1061,23 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 default:
                     break;
             }
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive && configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
+            if (configuration.XAxisDirection == CommonEnums.AxisDirection.Positive && configuration.YAxisDirection == CommonEnums.AxisDirection.Positive)
             {
                 RbOuterXPlusYPlus.IsChecked = true;
             }
-            else if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive && configuration_0.YAxisDirection == CommonEnums.AxisDirection.Negetive)
+            else if (configuration.XAxisDirection == CommonEnums.AxisDirection.Positive && configuration.YAxisDirection == CommonEnums.AxisDirection.Negetive)
             {
                 RbOuterXPlusYMinus.IsChecked = true;
             }
-            else if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Negetive && configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
+            else if (configuration.XAxisDirection == CommonEnums.AxisDirection.Negetive && configuration.YAxisDirection == CommonEnums.AxisDirection.Positive)
             {
                 RbOuterXMinusYPlus.IsChecked = true;
             }
-            else if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Negetive && configuration_0.YAxisDirection == CommonEnums.AxisDirection.Negetive)
+            else if (configuration.XAxisDirection == CommonEnums.AxisDirection.Negetive && configuration.YAxisDirection == CommonEnums.AxisDirection.Negetive)
             {
                 RbOuterXMinusYMinus.IsChecked = true;
             }
-            if (configuration_0.CommonCutStrategy == CommonEnums.CommonCutType.SliceCut)
+            if (configuration.CommonCutStrategy == CommonEnums.CommonCutType.SliceCut)
             {
                 RbtnSliceCut.IsChecked = true;
             }
@@ -1085,7 +1085,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 RbtnPartCut.IsChecked = true;
             }
-            switch (configuration_0.InnerCuttingStrategy)
+            switch (configuration.InnerCuttingStrategy)
             {
                 case CommonEnums.CuttingStrategy.Strategy1:
                     RbtnInnerStrategy1.IsChecked = true;
@@ -1105,85 +1105,85 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 default:
                     break;
             }
-            if (configuration_0.InnerXAxisDirection == CommonEnums.AxisDirection.Positive && configuration_0.InnerYAxisDirection == CommonEnums.AxisDirection.Positive)
+            if (configuration.InnerXAxisDirection == CommonEnums.AxisDirection.Positive && configuration.InnerYAxisDirection == CommonEnums.AxisDirection.Positive)
             {
                 RbInnerXPlusYPlus.IsChecked = true;
             }
-            else if (configuration_0.InnerXAxisDirection == CommonEnums.AxisDirection.Positive && configuration_0.InnerYAxisDirection == CommonEnums.AxisDirection.Negetive)
+            else if (configuration.InnerXAxisDirection == CommonEnums.AxisDirection.Positive && configuration.InnerYAxisDirection == CommonEnums.AxisDirection.Negetive)
             {
                 RbInnerXPlusYMinus.IsChecked = true;
             }
-            else if (configuration_0.InnerXAxisDirection == CommonEnums.AxisDirection.Negetive && configuration_0.InnerYAxisDirection == CommonEnums.AxisDirection.Positive)
+            else if (configuration.InnerXAxisDirection == CommonEnums.AxisDirection.Negetive && configuration.InnerYAxisDirection == CommonEnums.AxisDirection.Positive)
             {
                 RbInnerXMinusYPlus.IsChecked = true;
             }
-            else if (configuration_0.InnerXAxisDirection == CommonEnums.AxisDirection.Negetive && configuration_0.InnerYAxisDirection == CommonEnums.AxisDirection.Negetive)
+            else if (configuration.InnerXAxisDirection == CommonEnums.AxisDirection.Negetive && configuration.InnerYAxisDirection == CommonEnums.AxisDirection.Negetive)
             {
                 RbInnerXMinusYMinus.IsChecked = true;
             }
-            CpDwColor.Color = configuration_0.DrawingColor;
-            CpBGColor.Color = configuration_0.BackgroundColor;
-            CpSelColor.Color = configuration_0.SelectedObjectColor;
-            CpMarColor.Color = configuration_0.MarkingColor;
-            CpOpenShapeColor.Color = configuration_0.OpenShapeColor;
-            CpToolPathColor.Color = configuration_0.ToolPathColor;
-            CpRemnantColor.Color = configuration_0.RemnantColor;
-            CpInvalidRemnantColor.Color = configuration_0.InvalidRemnantColor;
-            CpSnapPointColor.Color = configuration_0.SnapPointColor;
-            CpTrackLineColor.Color = configuration_0.TrackLineColor;
-            CpAcquiredSnapPointColor.Color = configuration_0.AcquiredSnapPointColor;
-            CpLeadInColor.Color = configuration_0.LeadInColor;
-            CpLeadOutColor.Color = configuration_0.LeadOutColor;
-            CpDimensionColor.Color = configuration_0.DimensionColor;
-            CpGuideLineColor.Color = configuration_0.GuideLineColor;
-            CpPiercingHoleColor.Color = configuration_0.PiercingHoleColor;
-            CpBevelPiercingHoleColor.Color = configuration_0.BevelPiercingHoleColor;
-            CpZeroPiercingHoleColor.Color = configuration_0.ZeroPiercingHoleColor;
-            CpCrossHairLinesColor.Color = configuration_0.CrossHairLinesColor;
-            CpTopBevelColor.Color = configuration_0.TopBevelColor;
-            CpBottomBevelColor.Color = configuration_0.BottomBevelColor;
-            CpCutEdgeColor.Color = configuration_0.CutEdgeColor;
-            CpNotCutEdgeColor.Color = configuration_0.NotCutEdgeColor;
-            ChbIsFillColorAllowed.IsChecked = configuration_0.PdfExportSettings.IsFillColorAllowed;
-            ChbIsDrawToolPathAllowed.IsChecked = configuration_0.PdfExportSettings.IsDrawToolPathAllowed;
-            ChbIsAddNumbersAllowed.IsChecked = configuration_0.PdfExportSettings.IsAddNumbersAllowed;
-            ChbShowCost.IsChecked = configuration_0.PdfExportSettings.ShowCuttingCost;
-            ChbTotalCutList.IsChecked = configuration_0.PdfExportSettings.ShowTotalCutList;
-            ChbShowExtraCutting.IsChecked = configuration_0.PdfExportSettings.ShowExtraCutting;
-            ChbShowOnlyLeadGeneratedObjects.IsChecked = configuration_0.PdfExportSettings.ShowOnlyLeadGeneratedParts;
-            ChbSavePdfSeparately.IsChecked = configuration_0.PdfExportSettings.SavePdfSeparately;
-            ChbShowPartBarcode.IsChecked = configuration_0.PdfExportSettings.ShowPartBarcodeCode;
-            ChbPartCuttingTime.IsChecked = configuration_0.PdfExportSettings.ShowPartCuttingTime;
-            ChbLeadInOutTime.IsChecked = configuration_0.PdfExportSettings.ShowLeadInOutCuttingTime;
-            ChbRapidTraverseTime.IsChecked = configuration_0.PdfExportSettings.ShowRapidTraverseTime;
-            CpPdfNumberColor.Color = configuration_0.PdfExportSettings.NumbersFillColor;
-            TxtCustomerName.Text = configuration_0.PdfExportSettings.CustomerName;
+            CpDwColor.Color = configuration.DrawingColor;
+            CpBGColor.Color = configuration.BackgroundColor;
+            CpSelColor.Color = configuration.SelectedObjectColor;
+            CpMarColor.Color = configuration.MarkingColor;
+            CpOpenShapeColor.Color = configuration.OpenShapeColor;
+            CpToolPathColor.Color = configuration.ToolPathColor;
+            CpRemnantColor.Color = configuration.RemnantColor;
+            CpInvalidRemnantColor.Color = configuration.InvalidRemnantColor;
+            CpSnapPointColor.Color = configuration.SnapPointColor;
+            CpTrackLineColor.Color = configuration.TrackLineColor;
+            CpAcquiredSnapPointColor.Color = configuration.AcquiredSnapPointColor;
+            CpLeadInColor.Color = configuration.LeadInColor;
+            CpLeadOutColor.Color = configuration.LeadOutColor;
+            CpDimensionColor.Color = configuration.DimensionColor;
+            CpGuideLineColor.Color = configuration.GuideLineColor;
+            CpPiercingHoleColor.Color = configuration.PiercingHoleColor;
+            CpBevelPiercingHoleColor.Color = configuration.BevelPiercingHoleColor;
+            CpZeroPiercingHoleColor.Color = configuration.ZeroPiercingHoleColor;
+            CpCrossHairLinesColor.Color = configuration.CrossHairLinesColor;
+            CpTopBevelColor.Color = configuration.TopBevelColor;
+            CpBottomBevelColor.Color = configuration.BottomBevelColor;
+            CpCutEdgeColor.Color = configuration.CutEdgeColor;
+            CpNotCutEdgeColor.Color = configuration.NotCutEdgeColor;
+            ChbIsFillColorAllowed.IsChecked = configuration.PdfExportSettings.IsFillColorAllowed;
+            ChbIsDrawToolPathAllowed.IsChecked = configuration.PdfExportSettings.IsDrawToolPathAllowed;
+            ChbIsAddNumbersAllowed.IsChecked = configuration.PdfExportSettings.IsAddNumbersAllowed;
+            ChbShowCost.IsChecked = configuration.PdfExportSettings.ShowCuttingCost;
+            ChbTotalCutList.IsChecked = configuration.PdfExportSettings.ShowTotalCutList;
+            ChbShowExtraCutting.IsChecked = configuration.PdfExportSettings.ShowExtraCutting;
+            ChbShowOnlyLeadGeneratedObjects.IsChecked = configuration.PdfExportSettings.ShowOnlyLeadGeneratedParts;
+            ChbSavePdfSeparately.IsChecked = configuration.PdfExportSettings.SavePdfSeparately;
+            ChbShowPartBarcode.IsChecked = configuration.PdfExportSettings.ShowPartBarcodeCode;
+            ChbPartCuttingTime.IsChecked = configuration.PdfExportSettings.ShowPartCuttingTime;
+            ChbLeadInOutTime.IsChecked = configuration.PdfExportSettings.ShowLeadInOutCuttingTime;
+            ChbRapidTraverseTime.IsChecked = configuration.PdfExportSettings.ShowRapidTraverseTime;
+            CpPdfNumberColor.Color = configuration.PdfExportSettings.NumbersFillColor;
+            TxtCustomerName.Text = configuration.PdfExportSettings.CustomerName;
             pendingPdfLogo = null;
-            ShowPdfLogoPreview(configuration_0.PdfExportSettings);
-            ChbPdfShowTotalJobList.IsChecked = configuration_0.PdfExportSettings.ShowTotalJobList;
-            ChkAddNumberCounterForFileName.IsChecked = configuration_0.PdfExportSettings.IsAddNumberCounterForFileName;
-            ChkExcludeFirstfileFromCounting.IsChecked = configuration_0.PdfExportSettings.IsExcludeFirstFileFromCounting;
-            TxtSymbolBetweenFileNameAndNumber.Text = configuration_0.PdfExportSettings.SymbolBetweenFileNameAndNumber;
-            TxtFileCounter.Text = configuration_0.PdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture);
-            ChbExIsFillColorAllowed.IsChecked = configuration_0.ExcelExportSettings.IsFillColorAllowed;
-            ChbExIsDrawToolPathAllowed.IsChecked = configuration_0.ExcelExportSettings.IsDrawToolPathAllowed;
-            ChbExIsAddNumbersAllowed.IsChecked = configuration_0.ExcelExportSettings.IsAddNumbersAllowed;
-            ChbExShowCost.IsChecked = configuration_0.ExcelExportSettings.ShowCuttingCost;
-            ChbExTotalCutList.IsChecked = configuration_0.ExcelExportSettings.ShowTotalCutList;
-            ChbExShowExtraCutting.IsChecked = configuration_0.ExcelExportSettings.ShowExtraCutting;
-            ChbExShowOnlyLeadGeneratedObjects.IsChecked = configuration_0.ExcelExportSettings.ShowOnlyLeadGeneratedParts;
-            ChbExShowPartBarcode.IsChecked = configuration_0.ExcelExportSettings.ShowPartBarcodeCode;
-            ChbExPartCuttingTime.IsChecked = configuration_0.ExcelExportSettings.ShowPartCuttingTime;
-            ChbExLeadInOutTime.IsChecked = configuration_0.ExcelExportSettings.ShowLeadInOutCuttingTime;
-            ChbExRapidTraverseTime.IsChecked = configuration_0.ExcelExportSettings.ShowRapidTraverseTime;
-            CpExcelNumberColor.Color = configuration_0.ExcelExportSettings.NumbersFillColor;
-            ChbExShowTotalJobList.IsChecked = configuration_0.ExcelExportSettings.ShowTotalJobList;
-            ChbSaveExcelSeparately.IsChecked = configuration_0.ExcelExportSettings.SavePdfSeparately;
-            ChkIsFillPartsDisplay.IsChecked = configuration_0.IsFillPartsWithColor;
-            ChkShowRuler.IsChecked = configuration_0.IsRulerVisible;
-            ChkShowCrossHairLines.IsChecked = configuration_0.IsCrossHairLinesVisible;
-            ChkReverseZoom.IsChecked = configuration_0.IsReverseZoom;
-            switch (configuration_0.RulerStyle)
+            ShowPdfLogoPreview(configuration.PdfExportSettings);
+            ChbPdfShowTotalJobList.IsChecked = configuration.PdfExportSettings.ShowTotalJobList;
+            ChkAddNumberCounterForFileName.IsChecked = configuration.PdfExportSettings.IsAddNumberCounterForFileName;
+            ChkExcludeFirstfileFromCounting.IsChecked = configuration.PdfExportSettings.IsExcludeFirstFileFromCounting;
+            TxtSymbolBetweenFileNameAndNumber.Text = configuration.PdfExportSettings.SymbolBetweenFileNameAndNumber;
+            TxtFileCounter.Text = configuration.PdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture);
+            ChbExIsFillColorAllowed.IsChecked = configuration.ExcelExportSettings.IsFillColorAllowed;
+            ChbExIsDrawToolPathAllowed.IsChecked = configuration.ExcelExportSettings.IsDrawToolPathAllowed;
+            ChbExIsAddNumbersAllowed.IsChecked = configuration.ExcelExportSettings.IsAddNumbersAllowed;
+            ChbExShowCost.IsChecked = configuration.ExcelExportSettings.ShowCuttingCost;
+            ChbExTotalCutList.IsChecked = configuration.ExcelExportSettings.ShowTotalCutList;
+            ChbExShowExtraCutting.IsChecked = configuration.ExcelExportSettings.ShowExtraCutting;
+            ChbExShowOnlyLeadGeneratedObjects.IsChecked = configuration.ExcelExportSettings.ShowOnlyLeadGeneratedParts;
+            ChbExShowPartBarcode.IsChecked = configuration.ExcelExportSettings.ShowPartBarcodeCode;
+            ChbExPartCuttingTime.IsChecked = configuration.ExcelExportSettings.ShowPartCuttingTime;
+            ChbExLeadInOutTime.IsChecked = configuration.ExcelExportSettings.ShowLeadInOutCuttingTime;
+            ChbExRapidTraverseTime.IsChecked = configuration.ExcelExportSettings.ShowRapidTraverseTime;
+            CpExcelNumberColor.Color = configuration.ExcelExportSettings.NumbersFillColor;
+            ChbExShowTotalJobList.IsChecked = configuration.ExcelExportSettings.ShowTotalJobList;
+            ChbSaveExcelSeparately.IsChecked = configuration.ExcelExportSettings.SavePdfSeparately;
+            ChkIsFillPartsDisplay.IsChecked = configuration.IsFillPartsWithColor;
+            ChkShowRuler.IsChecked = configuration.IsRulerVisible;
+            ChkShowCrossHairLines.IsChecked = configuration.IsCrossHairLinesVisible;
+            ChkReverseZoom.IsChecked = configuration.IsReverseZoom;
+            switch (configuration.RulerStyle)
             {
                 case CommonEnums.RulerStyle.Thin:
                     CmbRulerStyle.SelectedIndex = 0;
@@ -1194,30 +1194,30 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 default:
                     break;
             }
-            TxtRotationAngle.Text = configuration_0.RotationAngle.ToString(CultureInfo.CurrentCulture);
-            TxtExportDirectoryPath.Text = configuration_0.ExportDirectoryPath;
-            TxtNestFileLocation.Text = configuration_0.SheetStockHoldingDirectoryPath;
-            TxtEssiDistanceTolerance.Text = configuration_0.EssiDistanceTolerance.ToString(CultureInfo.CurrentCulture);
-            TxtPointRadius.Text = configuration_0.PointRadius.ToString(CultureInfo.CurrentCulture);
-            TxtZoomFactor.Text = configuration_0.ZoomFactor.ToString(CultureInfo.CurrentCulture);
-            CmbMeasurementUnit.SelectedIndex = configuration_0.MeasurementUnit.ConvertToInt16Safe();
-            CurrentLanguage = configuration_0.CurrentLanguage.ToString();
+            TxtRotationAngle.Text = configuration.RotationAngle.ToString(CultureInfo.CurrentCulture);
+            TxtExportDirectoryPath.Text = configuration.ExportDirectoryPath;
+            TxtNestFileLocation.Text = configuration.SheetStockHoldingDirectoryPath;
+            TxtEssiDistanceTolerance.Text = configuration.EssiDistanceTolerance.ToString(CultureInfo.CurrentCulture);
+            TxtPointRadius.Text = configuration.PointRadius.ToString(CultureInfo.CurrentCulture);
+            TxtZoomFactor.Text = configuration.ZoomFactor.ToString(CultureInfo.CurrentCulture);
+            CmbMeasurementUnit.SelectedIndex = configuration.MeasurementUnit.ConvertToInt16Safe();
+            CurrentLanguage = configuration.CurrentLanguage.ToString();
             CmbLanguage.SelectedValue = CurrentLanguage;
-            if (configuration_0.SnapPointSettings != null)
+            if (configuration.SnapPointSettings != null)
             {
-                CbVertexSnapPoint.IsChecked = configuration_0.SnapPointSettings.VertexSnapPointEnable;
-                CbMidSnapPoint.IsChecked = configuration_0.SnapPointSettings.MidPointSnapPointEnable;
-                CbIntersectSnapPoint.IsChecked = configuration_0.SnapPointSettings.IntersectSnapPointEnable;
-                CbCenterSnapPoint.IsChecked = configuration_0.SnapPointSettings.CenterSnapPointEnable;
-                CbQuadrantSnapPoint.IsChecked = configuration_0.SnapPointSettings.QuadrantSnapPointEnable;
-                CbDivisionSnapPoint.IsChecked = configuration_0.SnapPointSettings.DivisionSnapPointEnable;
-                CbPerpendicularSnapPoint.IsChecked = configuration_0.SnapPointSettings.PerpendicularSnapPointEnable;
-                CbTangentSnapPoint.IsChecked = configuration_0.SnapPointSettings.TangentSnapPointEnable;
-                CbNearestSnapPoint.IsChecked = configuration_0.SnapPointSettings.NearestSnapPointEnable;
-                CbNodeSnapPoint.IsChecked = configuration_0.SnapPointSettings.NodeSnapPointEnable;
-                CbTemporaryTrackSnapPoint.IsChecked = configuration_0.SnapPointSettings.TemporaryTrackSnapPointEnable;
-                CbExtensionSnapPoint.IsChecked = configuration_0.SnapPointSettings.ExtensionSnapPointEnable;
-                if (configuration_0.SnapPointSettings.IsAcquisitionModeAutomatic)
+                CbVertexSnapPoint.IsChecked = configuration.SnapPointSettings.VertexSnapPointEnable;
+                CbMidSnapPoint.IsChecked = configuration.SnapPointSettings.MidPointSnapPointEnable;
+                CbIntersectSnapPoint.IsChecked = configuration.SnapPointSettings.IntersectSnapPointEnable;
+                CbCenterSnapPoint.IsChecked = configuration.SnapPointSettings.CenterSnapPointEnable;
+                CbQuadrantSnapPoint.IsChecked = configuration.SnapPointSettings.QuadrantSnapPointEnable;
+                CbDivisionSnapPoint.IsChecked = configuration.SnapPointSettings.DivisionSnapPointEnable;
+                CbPerpendicularSnapPoint.IsChecked = configuration.SnapPointSettings.PerpendicularSnapPointEnable;
+                CbTangentSnapPoint.IsChecked = configuration.SnapPointSettings.TangentSnapPointEnable;
+                CbNearestSnapPoint.IsChecked = configuration.SnapPointSettings.NearestSnapPointEnable;
+                CbNodeSnapPoint.IsChecked = configuration.SnapPointSettings.NodeSnapPointEnable;
+                CbTemporaryTrackSnapPoint.IsChecked = configuration.SnapPointSettings.TemporaryTrackSnapPointEnable;
+                CbExtensionSnapPoint.IsChecked = configuration.SnapPointSettings.ExtensionSnapPointEnable;
+                if (configuration.SnapPointSettings.IsAcquisitionModeAutomatic)
                 {
                     RbAutomatic.IsChecked = true;
                 }
@@ -1225,7 +1225,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     RbShiftToAcquire.IsChecked = true;
                 }
-                if (configuration_0.SnapPointSettings.TrackOrthogonallyOnly)
+                if (configuration.SnapPointSettings.TrackOrthogonallyOnly)
                 {
                     RbTrackOrthogonalOnly.IsChecked = true;
                 }
@@ -1233,7 +1233,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     RbTrackAllPolarAngles.IsChecked = true;
                 }
-                List<double> incrementAngles = configuration_0.SnapPointSettings.IncrementAngles;
+                List<double> incrementAngles = configuration.SnapPointSettings.IncrementAngles;
                 if (incrementAngles != null && incrementAngles.Count > 0)
                 {
                     incrementAngles.Distinct().ToList().ForEach(double_4 =>
@@ -1241,12 +1241,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         _ = LbIncrementTrackAngles.Items.Add(double_4);
                     });
                 }
-                TxtPolarDistance.Text = configuration_0.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
+                TxtPolarDistance.Text = configuration.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
             }
             else
             {
-                Method36(bool_16: true);
-                configuration_0.SnapPointSettings = new SnapPointSettings(bool0: true)
+                Method36(isChecked: true);
+                configuration.SnapPointSettings = new SnapPointSettings(bool0: true)
                 {
                     VertexSnapPointEnable = CbVertexSnapPoint.IsChecked == true,
                     MidPointSnapPointEnable = CbMidSnapPoint.IsChecked == true,
@@ -1263,7 +1263,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     IsAcquisitionModeAutomatic = RbAutomatic.IsChecked == true,
                     TrackOrthogonallyOnly = RbTrackOrthogonalOnly.IsChecked == true
                 };
-                List<double> incrementAngles2 = configuration_0.SnapPointSettings.IncrementAngles;
+                List<double> incrementAngles2 = configuration.SnapPointSettings.IncrementAngles;
                 if (incrementAngles2 != null && incrementAngles2.Count > 0)
                 {
                     incrementAngles2.Distinct().ToList().ForEach(double_4 =>
@@ -1271,18 +1271,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         _ = LbIncrementTrackAngles.Items.Add(double_4);
                     });
                 }
-                TxtPolarDistance.Text = configuration_0.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
+                TxtPolarDistance.Text = configuration.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
             }
-            bool_2 = configuration_0.ShowBevelTopObjects;
-            bool_3 = configuration_0.ShowBevelSideObjects;
-            bool_4 = configuration_0.ShowBevelBottomObjects;
-            TxtWorkDistance.Text = configuration_0.BevelSetting.WorkDistance.ToString(CultureInfo.CurrentCulture);
-            ChkHeightControl.IsChecked = configuration_0.BevelSetting.HeightControl;
-            ChkShowTopBevelObjects.IsChecked = configuration_0.ShowBevelTopObjects;
-            ChkShowSideBevelObjects.IsChecked = configuration_0.ShowBevelSideObjects;
-            ChkShowBottomBevelObjects.IsChecked = configuration_0.ShowBevelBottomObjects;
-            ChkFillPartsWithColor.IsChecked = configuration_0.IsFillPartsWithColor;
-            if (configuration_0.IsNewTorch)
+            bool_2 = configuration.ShowBevelTopObjects;
+            bool_3 = configuration.ShowBevelSideObjects;
+            bool_4 = configuration.ShowBevelBottomObjects;
+            TxtWorkDistance.Text = configuration.BevelSetting.WorkDistance.ToString(CultureInfo.CurrentCulture);
+            ChkHeightControl.IsChecked = configuration.BevelSetting.HeightControl;
+            ChkShowTopBevelObjects.IsChecked = configuration.ShowBevelTopObjects;
+            ChkShowSideBevelObjects.IsChecked = configuration.ShowBevelSideObjects;
+            ChkShowBottomBevelObjects.IsChecked = configuration.ShowBevelBottomObjects;
+            ChkFillPartsWithColor.IsChecked = configuration.IsFillPartsWithColor;
+            if (configuration.IsNewTorch)
             {
                 ChkNewTorchType.IsChecked = true;
                 ChkOldTorchType.IsChecked = false;
@@ -1292,25 +1292,25 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 ChkOldTorchType.IsChecked = true;
                 ChkNewTorchType.IsChecked = false;
             }
-            SetSimulationKerfValueInDropDown(configuration_0);
-            TxtEssiTolerance.Text = configuration_0.EssiCodeXYTolerance.RoundToSmallPrecision().ToString(CultureInfo.CurrentCulture);
-            TxtCAxis.Text = configuration_0.PipeCAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
-            TxtDAxisMinvalue.Text = configuration_0.PipeMinDAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
-            TxtDAxisMaxvalue.Text = configuration_0.PipeMaxDAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
-            TxtSegmentLength.Text = configuration_0.PipeSegmentLength.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
-            ChkZeroLeadInOut.IsChecked = configuration_0.PipeZeroLeadInOut;
+            SetSimulationKerfValueInDropDown(configuration);
+            TxtEssiTolerance.Text = configuration.EssiCodeXYTolerance.RoundToSmallPrecision().ToString(CultureInfo.CurrentCulture);
+            TxtCAxis.Text = configuration.PipeCAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
+            TxtDAxisMinvalue.Text = configuration.PipeMinDAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
+            TxtDAxisMaxvalue.Text = configuration.PipeMaxDAxis.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
+            TxtSegmentLength.Text = configuration.PipeSegmentLength.RoundToThreePrecision().ToString(CultureInfo.CurrentCulture);
+            ChkZeroLeadInOut.IsChecked = configuration.PipeZeroLeadInOut;
             if (ApplicationInfo.ApplicationMode.Equals(CommonEnums.EApplicationMode.PipeCam))
             {
                 GrdPipeFields.IsVisible = true;
                 ChkZeroLeadInOut.IsVisible = true;
                 Method37(!(ChkZeroLeadInOut.IsChecked ?? true));
             }
-            TxtConvertToArcsTolerance.Text = configuration_0.ConvertToArcsTolerance.ToString(CultureInfo.CurrentCulture);
-            TxtDetectErrorTolerance.Text = configuration_0.ToleranceValue.ToString(CultureInfo.CurrentCulture);
-            TxtReduceNodesTolerance.Text = configuration_0.ReduceNodesTolerance.ToString(CultureInfo.CurrentCulture);
+            TxtConvertToArcsTolerance.Text = configuration.ConvertToArcsTolerance.ToString(CultureInfo.CurrentCulture);
+            TxtDetectErrorTolerance.Text = configuration.ToleranceValue.ToString(CultureInfo.CurrentCulture);
+            TxtReduceNodesTolerance.Text = configuration.ReduceNodesTolerance.ToString(CultureInfo.CurrentCulture);
             if (flag)
             {
-                Configuration.Save(configuration_0);
+                Configuration.Save(configuration);
             }
         }
 
@@ -1857,33 +1857,33 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), rectangleF.Width, rectangleF.Height));
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
             IReadOnlyList<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer());
-            List<UsedPortionTool> list2 = [];
+            List<UsedPortionTool> usedPortions = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {
                 CloseShapeTool closeShapeTool_ = usedOuterCloseShapes[i];
-                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, bool0: true);
-                list2.Add(item);
+                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, isOuterShape: true);
+                usedPortions.Add(item);
             }
             for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
             {
-                CloseShapeTool closeShapeTool_2 = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
-                UsedPortionTool item2 = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_2, bool0: true);
-                list2.Add(item2);
+                CloseShapeTool closeShape = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
+                UsedPortionTool usedPortionTool = ImportDxfHelper.CreateUsedPortionTool(closeShape, isOuterShape: true);
+                usedPortions.Add(usedPortionTool);
             }
             StockUsedSheetInfo stockUsedSheetInfo = new()
             {
                 StockSheetInfoId = -1,
                 MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit,
-                UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2)
+                UsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions)
             };
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
             Rect sheet = new(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height);
-            using SKPath remaining = RemnantHelper.CreateStockBoundary(sheet, list2);
+            using SKPath remaining = RemnantHelper.CreateStockBoundary(sheet, usedPortions);
             SKRect bounds = remaining.TightBounds;
             stockUsedSheetInfo2.Height = Math.Round(bounds.Height, 2);
             stockUsedSheetInfo2.Width = Math.Round(bounds.Width, 2);
             stockUsedSheetInfo2.UsedPortionInfo = null;
-            StockUsedPortionInfo stockUsedPortionInfo = stockUsedSheetInfo2.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
+            StockUsedPortionInfo stockUsedPortionInfo = stockUsedSheetInfo2.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions);
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(stockUsedPortionInfo.UsedSheetDrawObjs.ToList());
             stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
             stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
@@ -2079,17 +2079,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return path;
         }
 
-        private void Method36(bool bool_16)
+        private void Method36(bool isChecked)
         {
-            CbVertexSnapPoint.IsChecked = bool_16;
-            CbMidSnapPoint.IsChecked = bool_16;
-            CbIntersectSnapPoint.IsChecked = bool_16;
-            CbCenterSnapPoint.IsChecked = bool_16;
-            CbQuadrantSnapPoint.IsChecked = bool_16;
-            CbDivisionSnapPoint.IsChecked = bool_16;
-            CbPerpendicularSnapPoint.IsChecked = bool_16;
-            CbTangentSnapPoint.IsChecked = bool_16;
-            CbTemporaryTrackSnapPoint.IsChecked = bool_16;
+            CbVertexSnapPoint.IsChecked = isChecked;
+            CbMidSnapPoint.IsChecked = isChecked;
+            CbIntersectSnapPoint.IsChecked = isChecked;
+            CbCenterSnapPoint.IsChecked = isChecked;
+            CbQuadrantSnapPoint.IsChecked = isChecked;
+            CbDivisionSnapPoint.IsChecked = isChecked;
+            CbPerpendicularSnapPoint.IsChecked = isChecked;
+            CbTangentSnapPoint.IsChecked = isChecked;
+            CbTemporaryTrackSnapPoint.IsChecked = isChecked;
         }
 
         private void OnFillPartsWithColorChecked(object? sender, RoutedEventArgs e)
@@ -2104,11 +2104,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             ChkFillPartsWithColor.IsChecked = false;
         }
 
-        private void Method37(bool bool_16)
+        private void Method37(bool isEnabled)
         {
-            LeadSettings.IsEnabled = bool_16;
-            ChkManualLeadInput.IsEnabled = bool_16;
-            UdLeadThickness.IsEnabled = bool_16;
+            LeadSettings.IsEnabled = isEnabled;
+            ChkManualLeadInput.IsEnabled = isEnabled;
+            UdLeadThickness.IsEnabled = isEnabled;
         }
 
         private void ChkZeroLeadInOutChecked(object? sender, RoutedEventArgs e)
@@ -2141,25 +2141,25 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Method38(true);
         }
 
-        private void Method38(bool bool_16)
+        private void Method38(bool isEnabled)
         {
-            ChkUseLeadSettingsFromDB.IsEnabled = bool_16;
-            LeadSettings.IsEnabled = bool_16 && !workspaceUnitChanged;
+            ChkUseLeadSettingsFromDB.IsEnabled = isEnabled;
+            LeadSettings.IsEnabled = isEnabled && !workspaceUnitChanged;
             if (!autosaveWorkspace)
             {
-                LeadSettings.UpdateTextBoxBackground(bool_16);
+                LeadSettings.UpdateTextBoxBackground(isEnabled);
             }
         }
 
-        public void LoadPartInfo(List<IPartInfo>? list3)
+        public void LoadPartInfo(List<IPartInfo>? mPartInfos)
         {
-            if (list3 == null)
+            if (mPartInfos == null)
             {
                 return;
             }
-            MPartInfos = list3;
+            MPartInfos = mPartInfos;
             MPartInfosList = [];
-            foreach (IPartInfo item in list3)
+            foreach (IPartInfo item in mPartInfos)
             {
                 if (item is SinglePartInfo singlePartInfo)
                 {
@@ -2194,20 +2194,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Configuration configuration = Configuration.GetConfiguration();
             foreach (IPartInfo mPartInfo in MPartInfos)
             {
-                if (mPartInfo is not SinglePartInfo singlePartInfo_0)
+                if (mPartInfo is not SinglePartInfo singlePartInfo)
                 {
                     continue;
                 }
-                PartInfoItem? @class = MPartInfosList.FirstOrDefault(class2439_0 => class2439_0.Part == singlePartInfo_0.Part);
+                PartInfoItem? @class = MPartInfosList.FirstOrDefault(class2439_0 => class2439_0.Part == singlePartInfo.Part);
                 if (@class == null)
                 {
                     continue;
                 }
-                singlePartInfo_0.ExtraInfo ??= new ExtraInfo();
+                singlePartInfo.ExtraInfo ??= new ExtraInfo();
                 if (@class.ExtraInfo != null)
                 {
-                    singlePartInfo_0.ExtraInfo.Note = @class.ExtraInfo.Note;
-                    singlePartInfo_0.ExtraInfo.Note1 = @class.ExtraInfo.Note1;
+                    singlePartInfo.ExtraInfo.Note = @class.ExtraInfo.Note;
+                    singlePartInfo.ExtraInfo.Note1 = @class.ExtraInfo.Note1;
                 }
                 if (!configuration.LastNestingShapes.IsNullOrEmpty())
                 {
@@ -2215,8 +2215,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(nestingShape_0 => nestingShape_0.ShapeFilePath == string_0);
                     if (nestingShape != null && nestingShape.Notes != null)
                     {
-                        nestingShape.Notes.Note = singlePartInfo_0.ExtraInfo.Note;
-                        nestingShape.Notes.Note1 = singlePartInfo_0.ExtraInfo.Note1;
+                        nestingShape.Notes.Note = singlePartInfo.ExtraInfo.Note;
+                        nestingShape.Notes.Note1 = singlePartInfo.ExtraInfo.Note1;
                     }
                 }
             }
@@ -2301,13 +2301,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method40(CAMShapeTool? camshapeTool_1)
+        private void Method40(CAMShapeTool? camShape)
         {
             if (!CanGenerate3DSheet || CamCanvas == null || CmbThickness.SelectedItem == null)
             {
                 return;
             }
-            if (camshapeTool_1 == null)
+            if (camShape == null)
             {
                 (bool widthValid, double num) = ReadSheetDimension(TxtSheetWidth);
                 (bool heightValid, double num2) = ReadSheetDimension(TxtSheetHeight);
@@ -2317,8 +2317,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), num, num2));
                 CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-                camshapeTool_1 = CAMShapeTool.CreateCAMShape(closeShapeTool_);
-                if (camshapeTool_1 == null)
+                camShape = CAMShapeTool.CreateCAMShape(closeShapeTool_);
+                if (camShape == null)
                 {
                     return;
                 }
@@ -2332,7 +2332,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 SideHeight = value,
                 Mode = 2,
                 Type = 3
-            }, camshapeTool_1, value, null);
+            }, camShape, value, null);
         }
 
         private void SheetSizeChanged(object? sender, TextChangingEventArgs e)
@@ -2368,12 +2368,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private void Method41()
         {
-            StringBuilder stringBuilder_0 = new();
+            StringBuilder stringBuilder = new();
             Path.GetInvalidFileNameChars().ToList().ForEach(char_0 =>
             {
-                _ = stringBuilder_0.Append(Method42(char_0));
+                _ = stringBuilder.Append(Method42(char_0));
             });
-            TbkInvalidFileNameChar.Text = stringBuilder_0.ToString();
+            TbkInvalidFileNameChar.Text = stringBuilder.ToString();
         }
 
         private static string Method42(char char_0)

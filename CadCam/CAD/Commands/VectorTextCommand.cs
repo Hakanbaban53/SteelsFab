@@ -96,16 +96,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (list.Count > 0)
             {
                 UnitPoint unitPoint = new(RectangleHelper.GetBoundingRectangle(list).Location);
-                List<PolyLineTool> list3 = [.. list.Select(idrawObject_0 => idrawObject_0.GetPolyLine())];
-                foreach (PolyLineTool item in list3)
+                List<PolyLineTool> polyLines = [.. list.Select(idrawObject_0 => idrawObject_0.GetPolyLine())];
+                foreach (PolyLineTool item in polyLines)
                 {
                     item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint2 => PointHelper.GetSkewPoint(unitPoint2, vectorTextParam1.SkewAngle))];
                 }
-                RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list3.Cast<IDrawObject>().ToList());
+                RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(polyLines.Cast<IDrawObject>().ToList());
                 double double_ = (vectorTextParam1.TextWidth.RoundToSmallPrecision() > 0.0) ? GeometryMath.SafeRatio(vectorTextParam1.TextWidth, boundingRectangle2.Width) : 1.0;
                 double double_2 = GeometryMath.SafeRatio(vectorTextParam1.FontHeight, boundingRectangle2.Height);
-                list3 = [.. ScaleCommand.ScaleShapes(list3, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>()];
-                list = [.. list3.Cast<IDrawObject>()];
+                polyLines = [.. ScaleCommand.ScaleShapes(polyLines, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>()];
+                list = [.. polyLines.Cast<IDrawObject>()];
                 UnitPoint unitPoint_4 = unitPoint - new UnitPoint(boundingRectangle2.Location);
                 list.ForEach(idrawObject_0 =>
                 {
@@ -124,13 +124,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list4;
         }
 
-        public static void AssignMarkGroupToText(IReadOnlyList<IDrawObject>? list0)
+        public static void AssignMarkGroupToText(IReadOnlyList<IDrawObject>? drawObjects)
         {
-            if (list0 is { Count: > 0 })
+            if (drawObjects is { Count: > 0 })
             {
-                IDrawObject first = list0[0];
+                IDrawObject first = drawObjects[0];
                 first.AssignNewIdForgroup();
-                foreach (IDrawObject drawObject in list0)
+                foreach (IDrawObject drawObject in drawObjects)
                 {
                     drawObject.MarkingGroupId = first.MarkingGroupId;
                 }
@@ -140,24 +140,24 @@ namespace SteelsFab.CadCam.CAD.Commands
         private static List<IDrawObject> Smethod0(char char_0, double double_0)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject item3 in Smethod3(char_0))
+            foreach (IDrawObject drawObject in Smethod3(char_0))
             {
-                if (item3 is LineTool lineTool)
+                if (drawObject is LineTool lineTool)
                 {
                     UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, double_0);
                     UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, double_0);
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
-                else if (item3 is ArcTool arc)
+                else if (drawObject is ArcTool arc)
                 {
                     ArcParameter arcParam = arc.ArcParam;
                     UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
                     UnitPoint a2 = Smethod4(arcParam.EndPoint, double_0);
                     UnitPoint c = Smethod4(arcParam.CenterPoint, double_0);
                     double r = arcParam.Radius * double_0;
-                    ArcTool item2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
-                    list.Add(item2);
+                    ArcTool shape = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
+                    list.Add(shape);
                 }
             }
             return list;
@@ -166,16 +166,16 @@ namespace SteelsFab.CadCam.CAD.Commands
         private static List<IDrawObject> Smethod1(char char_0, double double_0)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject item4 in Smethod2(char_0))
+            foreach (IDrawObject drawObject in Smethod2(char_0))
             {
-                if (item4 is LineTool lineTool)
+                if (drawObject is LineTool lineTool)
                 {
                     UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, double_0);
                     UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, double_0);
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
-                else if (item4 is ArcTool arc2)
+                else if (drawObject is ArcTool arc2)
                 {
                     ArcParameter arcParam = arc2.ArcParam;
                     UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
@@ -185,7 +185,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ArcTool item2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
                     list.Add(item2);
                 }
-                else if (item4 is CurveTool curve)
+                else if (drawObject is CurveTool curve)
                 {
                     CurveParameter curveParam = curve.CurveParam;
                     UnitPoint startPoint = Smethod4(curveParam.StartPoint, double_0);
@@ -1779,16 +1779,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static UnitPoint Smethod4(UnitPoint unitPoint_2, double double_0)
+        private static UnitPoint Smethod4(UnitPoint unitPoint, double double_0)
         {
-            return new UnitPoint(unitPoint_2.XWhole * double_0, unitPoint_2.YWhole * double_0);
+            return new UnitPoint(unitPoint.XWhole * double_0, unitPoint.YWhole * double_0);
         }
 
-        private void Method0(UnitPoint unitPoint_2)
+        private void Method0(UnitPoint unitPoint)
         {
             if (CommandParam != null)
             {
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, GetVectorTextDrawObjs(unitPoint_2, CommandParam));
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, GetVectorTextDrawObjs(unitPoint, CommandParam));
                 CurrentCanvas.DoInvalidate();
             }
         }

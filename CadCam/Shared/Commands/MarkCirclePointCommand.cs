@@ -51,13 +51,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (!bool_3)
             {
                 List<CAMShapeTool> list = [.. list_0.OfType<CAMShapeTool>()];
-                List<Tuple<string, List<CloseShapeTool>>> list2 = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool0: true);
-                if (list2.IsNullOrEmpty())
+                List<Tuple<string, List<CloseShapeTool>>> elligibleMarkingCloseShapes = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool0: true);
+                if (elligibleMarkingCloseShapes.IsNullOrEmpty())
                 {
                     return false;
                 }
                 List<Tuple<string, List<IDrawObject>>> list_1 = [];
-                list2.ForEach(tuple_0 =>
+                elligibleMarkingCloseShapes.ForEach(tuple_0 =>
                 {
                     list_1.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(result => result))));
                 });
@@ -77,29 +77,29 @@ namespace SteelsFab.CadCam.Shared.Commands
                     string string_0 = item.Item1;
                     foreach (IDrawObject item2 in item.Item2)
                     {
-                        if (item2 is not CloseShapeTool closeShapeTool_0 || !closeShapeTool_0.IsCircle)
+                        if (item2 is not CloseShapeTool markedCloseShape || !markedCloseShape.IsCircle)
                         {
                             continue;
                         }
-                        CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
+                        CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camShape => camShape.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
-                            closeShapeTool_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
-                            closeShapeTool_0.IsMarkingCommandApplied = true;
-                            closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
+                            markedCloseShape.SetOperationMode(CommonEnums.EOperationMode.Marking);
+                            markedCloseShape.IsMarkingCommandApplied = true;
+                            markedCloseShape.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                             {
                                 idrawObject_0.SetOperationMode(CommonEnums.EOperationMode.Marking);
-                                idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
+                                idrawObject_0.IsMarkingCommandApplied = markedCloseShape.IsMarkingCommandApplied;
                             });
-                            _ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Remove(closeShapeTool_0);
-                            cAMShapeTool.CAMShapeParam.MarkingShapes.Add(closeShapeTool_0);
+                            _ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Remove(markedCloseShape);
+                            cAMShapeTool.CAMShapeParam.MarkingShapes.Add(markedCloseShape);
                             if (!dictionary.ContainsKey(string_0))
                             {
                                 dictionary.Add(string_0,
                                 [
                                     new() {
                                         ParentCloseShapeId = item2.Id,
-                                        MarkedCloseShape = closeShapeTool_0
+                                        MarkedCloseShape = markedCloseShape
                                     }
                                 ]);
                             }
@@ -109,8 +109,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 _ = dictionary.TryGetValue(string_0, out value);
                                 (value ?? throw new UnreachableException("value has no value.")).Add(new MappedData
                                 {
-                                    ParentCloseShapeId = closeShapeTool_0.Id,
-                                    MarkedCloseShape = closeShapeTool_0
+                                    ParentCloseShapeId = markedCloseShape.Id,
+                                    MarkedCloseShape = markedCloseShape
                                 });
                             }
                             cAMShapeTool.SetDirtyFlagOn();
@@ -125,18 +125,18 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             else
             {
-                List<IDrawObject>? list3 = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
-                if (list3.IsNullOrEmpty())
+                List<IDrawObject>? elligibleMarkingCadObjects = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
+                if (elligibleMarkingCadObjects.IsNullOrEmpty())
                 {
                     return false;
                 }
-                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, bool_5, list3, [.. list_0]);
-                if (!MarkingCommandOptionHelper.HasAnyHoleFoundFromCad(list3))
+                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, bool_5, elligibleMarkingCadObjects, [.. list_0]);
+                if (!MarkingCommandOptionHelper.HasAnyHoleFoundFromCad(elligibleMarkingCadObjects))
                 {
                     return false;
                 }
                 Dictionary<string, List<IDrawObject>> dictionary2 = [];
-                foreach (IDrawObject item3 in list3)
+                foreach (IDrawObject item3 in elligibleMarkingCadObjects)
                 {
                     List<IDrawObject>? list4 = AddMark(item3);
                     if (list4 != null)

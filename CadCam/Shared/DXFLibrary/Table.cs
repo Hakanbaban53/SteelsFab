@@ -129,10 +129,10 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Style Smethod0(Reader reader_0)
+        private static Style Smethod0(Reader reader)
         {
             string string_ = string.Empty;
-            string string_2 = string.Empty;
+            string empty = string.Empty;
             bool bool_ = false;
             bool bool_2 = false;
             double result = 0.0;
@@ -140,118 +140,118 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             double result3 = 0.0;
             while (true)
             {
-                if (reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
+                if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
+                    reader.IncreaseCurrentLineNumberBy1();
                 }
-                if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
-                    string_ = reader_0.ReadCurrentLine();
+                    reader.IncreaseCurrentLineNumberBy1();
+                    string_ = reader.ReadCurrentLine();
                 }
-                else if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.STYLEFONTFILE, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                else if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.STYLEFONTFILE, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
-                    string_2 = reader_0.ReadCurrentLine();
+                    reader.IncreaseCurrentLineNumberBy1();
+                    empty = reader.ReadCurrentLine();
                 }
-                else if (reader_0.ReadCurrentLine() == "40")
+                else if (reader.ReadCurrentLine() == "40")
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
-                    _ = Reader.TryReadDouble(reader_0.ReadCurrentLine(), out result);
+                    reader.IncreaseCurrentLineNumberBy1();
+                    _ = Reader.TryReadDouble(reader.ReadCurrentLine(), out result);
                 }
-                else if (reader_0.ReadCurrentLine() == "41")
+                else if (reader.ReadCurrentLine() == "41")
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
-                    _ = Reader.TryReadDouble(reader_0.ReadCurrentLine(), out result2);
+                    reader.IncreaseCurrentLineNumberBy1();
+                    _ = Reader.TryReadDouble(reader.ReadCurrentLine(), out result2);
                     if (result2 is < 0.01 or > 100.0)
                     {
                         result2 = 1.0;
                     }
                 }
-                else if (reader_0.ReadCurrentLine() == "50")
+                else if (reader.ReadCurrentLine() == "50")
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
-                    _ = Reader.TryReadDouble(reader_0.ReadCurrentLine(), out result3);
+                    reader.IncreaseCurrentLineNumberBy1();
+                    _ = Reader.TryReadDouble(reader.ReadCurrentLine(), out result3);
                     if (result3 is < -85.0 or > 85.0)
                     {
                         result3 = 0.0;
                     }
                 }
-                else if (reader_0.ReadCurrentLine() == "71")
+                else if (reader.ReadCurrentLine() == "71")
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
-                    if (reader_0.ReadCurrentLine() == "6")
+                    reader.IncreaseCurrentLineNumberBy1();
+                    if (reader.ReadCurrentLine() == "6")
                     {
                         bool_ = true;
                         bool_2 = true;
                     }
-                    else if (reader_0.ReadCurrentLine() == "2")
+                    else if (reader.ReadCurrentLine() == "2")
                     {
                         bool_ = true;
                     }
-                    else if (reader_0.ReadCurrentLine() == "4")
+                    else if (reader.ReadCurrentLine() == "4")
                     {
                         bool_2 = true;
                     }
                 }
-                else if (!(reader_0.ReadCurrentLine() == "42") && !(reader_0.ReadCurrentLine() == "70") && !(reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.SUBCLASSMARKER100, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
+                else if (!(reader.ReadCurrentLine() == "42") && !(reader.ReadCurrentLine() == "70") && !(reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.SUBCLASSMARKER100, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
                 {
-                    if (reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
+                    if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                     {
                         break;
                     }
                 }
                 else
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
+                    reader.IncreaseCurrentLineNumberBy1();
                 }
-                reader_0.IncreaseCurrentLineNumberBy1();
+                reader.IncreaseCurrentLineNumberBy1();
             }
-            return new Style(string_, bool0: false, result, result2, result3, bool_, bool_2, string_2);
+            return new Style(string_, bool0: false, result, result2, result3, bool_, bool_2, empty);
         }
 
-        private static Layer Smethod1(Reader reader_0)
+        private static Layer Smethod1(Reader reader)
         {
             string string_ = string.Empty;
-            string string_2 = string.Empty;
+            string empty = string.Empty;
             short short_ = 0;
             while (true)
             {
-                if (!reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
+                if (!reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
                 {
-                    if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                    if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                     {
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        string_2 = reader_0.ReadCurrentLine();
+                        reader.IncreaseCurrentLineNumberBy1();
+                        empty = reader.ReadCurrentLine();
                     }
-                    else if (reader_0.ReadCurrentLine() == "70")
+                    else if (reader.ReadCurrentLine() == "70")
                     {
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        _ = Convert.ToInt16(reader_0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        reader.IncreaseCurrentLineNumberBy1();
+                        _ = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                     }
-                    else if (reader_0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.COLOR62, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
+                    else if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.COLOR62, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                     {
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        short_ = Convert.ToInt16(reader_0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        reader.IncreaseCurrentLineNumberBy1();
+                        short_ = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                     }
-                    else if (reader_0.ReadCurrentLine() == "6")
+                    else if (reader.ReadCurrentLine() == "6")
                     {
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        string_ = reader_0.ReadCurrentLine();
+                        reader.IncreaseCurrentLineNumberBy1();
+                        string_ = reader.ReadCurrentLine();
                     }
-                    else if (reader_0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
+                    else if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                     {
                         break;
                     }
                 }
                 else
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
+                    reader.IncreaseCurrentLineNumberBy1();
                 }
-                reader_0.ThrowExceptionIfEOFBeforeExpected();
-                reader_0.IncreaseCurrentLineNumberBy1();
+                reader.ThrowExceptionIfEOFBeforeExpected();
+                reader.IncreaseCurrentLineNumberBy1();
             }
-            return new Layer(string_2, short_, string_);
+            return new Layer(empty, short_, string_);
         }
     }
 }

@@ -45,9 +45,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)
         {
-            RadiusSlotParameter.DrawingObjects.ForEach(idrawObject_0 =>
+            RadiusSlotParameter.DrawingObjects.ForEach(drawObject =>
             {
-                idrawObject_0.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
+                drawObject.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
             });
         }
 
@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return RadiusSlotParameter.DrawingObjects.Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
+            return RadiusSlotParameter.DrawingObjects.Any(drawObject => drawObject.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
@@ -83,9 +83,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     return PointToEdit;
                 }
             }
-            foreach (ArcTool item2 in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
+            foreach (ArcTool arc in RadiusSlotParameter.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
             {
-                int num2 = item2.IsHitPoint(canvas, pointToCheck);
+                int num2 = arc.IsHitPoint(canvas, pointToCheck);
                 if (num2 > 0)
                 {
                     PointToEdit = 2;
@@ -102,40 +102,40 @@ namespace SteelsFab.CadCam.Shared.Core
 
         internal override Entity GetDXFEntity()
         {
-            List<UnitPoint[]> list = [.. RadiusSlotParameter.DrawingObjects.Select(idrawObject_0 => idrawObject_0.GetPolylinePoints(isAllPoints: true))];
-            List<UnitPoint> list_0 = [];
-            list.ForEach(list_0.AddRange);
-            PolyLineParameter polyLineParameter_ = new([.. list_0]);
+            List<UnitPoint[]> list = [.. RadiusSlotParameter.DrawingObjects.Select(drawObject => drawObject.GetPolylinePoints(isAllPoints: true))];
+            List<UnitPoint> unitPoints = [];
+            list.ForEach(unitPoints.AddRange);
+            PolyLineParameter polyLineParameter_ = new([.. unitPoints]);
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(polyLineParameter_);
             return polyLine.GetDXFEntity();
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
-            RadiusSlotParameter.DrawingObjects.ForEach(idrawObject_0 =>
+            RadiusSlotParameter.DrawingObjects.ForEach(drawObject =>
             {
-                idrawObject_0.GetGCodeEntity(sr, hasBevelLead);
+                drawObject.GetGCodeEntity(sr, hasBevelLead);
             });
         }
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            List<UnitPoint> list_0 = [];
-            RadiusSlotParameter.DrawingObjects.ForEach(idrawObject_0 =>
+            List<UnitPoint> unitPoints = [];
+            RadiusSlotParameter.DrawingObjects.ForEach(drawObject =>
             {
-                list_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints));
+                unitPoints.AddRange(drawObject.GetPolylinePoints(isAllPoints));
             });
-            return [.. list_0];
+            return [.. unitPoints];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
         {
-            List<UnitPoint> list_0 = [];
-            RadiusSlotParameter.DrawingObjects.ForEach(idrawObject_0 =>
+            List<UnitPoint> unitPoints = [];
+            RadiusSlotParameter.DrawingObjects.ForEach(drawObject =>
             {
-                list_0.AddRange(idrawObject_0.GetPolyLinePointsForDirection() ?? throw new UnreachableException("The shape has no direction points."));
+                unitPoints.AddRange(drawObject.GetPolyLinePointsForDirection() ?? throw new UnreachableException("The shape has no direction points."));
             });
-            return [.. list_0];
+            return [.. unitPoints];
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.ENearestPointType type)
@@ -175,9 +175,9 @@ namespace SteelsFab.CadCam.Shared.Core
             RadiusSlotParameter.CenterPoint = PointHelper.GetRotatedPoint(RadiusSlotParameter.CenterPoint, referencePoint, degree);
             RadiusSlotParameter.StartAngle += degree;
             RadiusSlotParameter.EndAngle += degree;
-            RadiusSlotParameter.DrawingObjects.ForEach(idrawObject_0 =>
+            RadiusSlotParameter.DrawingObjects.ForEach(drawObject =>
             {
-                idrawObject_0.RotateShape(degree, referencePoint);
+                drawObject.RotateShape(degree, referencePoint);
             });
         }
 

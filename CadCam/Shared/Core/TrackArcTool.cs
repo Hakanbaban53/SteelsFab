@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter0)
         {
-            return Smethod0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, bool_0: false, bool_1: true);
+            return Smethod0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, bool_1: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -69,37 +69,37 @@ namespace SteelsFab.CadCam.Shared.Core
                         list.AddRange(activeDrawingObjects);
                     }
                 }
-                List<ISnapPoint> list2 = [];
+                List<ISnapPoint> snapPoints = [];
                 UnitPoint unitPoint = SnapPointHelper.FindIntersectionSnap(canvas, this, list, mousePoint);
                 if (unitPoint != UnitPoint.Empty)
                 {
-                    list2.Add(new IntersectSnapPoint(null, unitPoint));
+                    snapPoints.Add(new IntersectSnapPoint(null, unitPoint));
                 }
-                _ = list2.RemoveAll(snap => TemporaryTrackSnapPointHelper.HasTrackingPoint(wPFCadCanvas, snap.SnapPoint, this));
+                _ = snapPoints.RemoveAll(snap => TemporaryTrackSnapPointHelper.HasTrackingPoint(wPFCadCanvas, snap.SnapPoint, this));
                 TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.FindTrackData(wPFCadCanvas, this);
                 if (temporaryTrackPointData != null)
                 {
-                    list2.InsertRange(0, temporaryTrackPointData.TemporaryTrackPoints);
+                    snapPoints.InsertRange(0, temporaryTrackPointData.TemporaryTrackPoints);
                 }
-                return list2;
+                return snapPoints;
             }
             return [];
         }
 
-        private static TrackArcTool Smethod0(CommonEnums.TrackingTypes trackingTypes_0, ArcParameter arcParameter_0, bool bool_0, bool bool_1)
+        private static TrackArcTool Smethod0(CommonEnums.TrackingTypes trackingType, ArcParameter arcParameter, bool isSelected, bool bool_1)
         {
-            ArgumentNullException.ThrowIfNull(arcParameter_0);
-            TrackArcTool trackArcTool = new(arcParameter_0)
+            ArgumentNullException.ThrowIfNull(arcParameter);
+            TrackArcTool trackArcTool = new(arcParameter)
             {
-                IsSelected = bool_0,
-                TrackingType = trackingTypes_0
+                IsSelected = isSelected,
+                TrackingType = trackingType
             };
             TrackArcTool trackArcTool2 = trackArcTool;
             if (!bool_1)
             {
                 trackArcTool2.SetMouseHover(isTrue: false);
             }
-            arcParameter_0.CloneExtraPropertiesTo(trackArcTool2.ArcParam);
+            arcParameter.CloneExtraPropertiesTo(trackArcTool2.ArcParam);
             return trackArcTool2;
         }
 
@@ -159,17 +159,17 @@ namespace SteelsFab.CadCam.Shared.Core
             IsVisibleOnCanvas = true;
         }
 
-        private bool Method2([NotNullWhen(true)] CadCanvas? wpfcadCanvas_0)
+        private bool Method2([NotNullWhen(true)] CadCanvas? cadCanvas)
         {
-            if (wpfcadCanvas_0 == null)
+            if (cadCanvas == null)
             {
                 return false;
             }
-            if (!CircleHelper.IsPointInCircle(ArcParam.CenterPoint, ArcParam.Radius, wpfcadCanvas_0.MousePoint, CommonConstants.ExtensionObjectHitwidth))
+            if (!CircleHelper.IsPointInCircle(ArcParam.CenterPoint, ArcParam.Radius, cadCanvas.MousePoint, CommonConstants.ExtensionObjectHitwidth))
             {
                 return false;
             }
-            double angle = LineHelper.LineAngle(ArcParam.CenterPoint, wpfcadCanvas_0.MousePoint) % 360.0;
+            double angle = LineHelper.LineAngle(ArcParam.CenterPoint, cadCanvas.MousePoint) % 360.0;
             ArcParameter arcParameter = new(ArcParam.CenterPoint, ArcParam.Radius, ReferenceStartAngle % 360.0, ReferenceEndAngle % 360.0)
             {
                 Direction = CommonEnums.EArc3PDirection.kCCW
@@ -179,11 +179,11 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return false;
             }
-            if (wpfcadCanvas_0.ViewPort == RectangleF.Empty)
+            if (cadCanvas.ViewPort == RectangleF.Empty)
             {
                 return false;
             }
-            TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.FindTrackData(wpfcadCanvas_0, this);
+            TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.FindTrackData(cadCanvas, this);
             if (temporaryTrackPointData != null)
             {
                 temporaryTrackPointData.PointOnTrackObject = UnitPoint.Empty;
@@ -191,9 +191,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 for (int i = 0; i < temporaryTrackPointData.TemporaryTrackPoints.Count; i++)
                 {
                     ISnapPoint snapPoint = temporaryTrackPointData.TemporaryTrackPoints[i];
-                    if (!snapPoint.SnapPoint.EqualsInPrecision4(wpfcadCanvas_0.MousePoint))
+                    if (!snapPoint.SnapPoint.EqualsInPrecision4(cadCanvas.MousePoint))
                     {
-                        if (RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, snapPoint.SnapPoint))
+                        if (RectangleHelper.IsPointInsideRectangle(cadCanvas.ViewPort, snapPoint.SnapPoint))
                         {
                             result = true;
                             break;

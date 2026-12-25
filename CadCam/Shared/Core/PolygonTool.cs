@@ -66,12 +66,12 @@ namespace SteelsFab.CadCam.Shared.Core
             Method0(point);
         }
 
-        private void Method0(UnitPoint unitPoint_0)
+        private void Method0(UnitPoint unitPoint)
         {
             double[] array = new double[PolygonParam.Sides];
             double[] array2 = new double[PolygonParam.Sides];
             double num = Math.PI * 2.0 / PolygonParam.Sides;
-            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(PolygonParam.PolygonPoints[^1], unitPoint_0, 0.0)) * Math.PI / 180.0;
+            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(PolygonParam.PolygonPoints[^1], unitPoint, 0.0)) * Math.PI / 180.0;
             PolygonParam.PolygonPoints.Clear();
             for (int i = 0; i < PolygonParam.Sides; i++)
             {
@@ -143,22 +143,22 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             PointToEdit = -1;
             int num = ShapeParam.Points.Length - 1;
-            int num2 = 0;
+            int pointToEdit = 0;
             while (true)
             {
-                if (num2 < num)
+                if (pointToEdit < num)
                 {
                     ArgumentNullException.ThrowIfNull(canvas);
-                    if (CircleHelper.PointInPoint(ShapeParam.Points[num2], pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
+                    if (CircleHelper.PointInPoint(ShapeParam.Points[pointToEdit], pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
                     {
                         break;
                     }
-                    num2++;
+                    pointToEdit++;
                     continue;
                 }
                 return PointToEdit;
             }
-            PointToEdit = num2;
+            PointToEdit = pointToEdit;
             return PointToEdit;
         }
 
@@ -312,17 +312,17 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (snapPointSettings.CenterSnapPointEnable)
             {
-                CenterSnapPoint item2 = new(this, PolygonParam.CenterPoint);
-                list.Add(item2);
+                CenterSnapPoint centerSnapPoint = new(this, PolygonParam.CenterPoint);
+                list.Add(centerSnapPoint);
             }
             if (snapPointSettings.MidPointSnapPointEnable)
             {
-                List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Length - 1)];
-                for (int i = 0; i < list2.Count; i++)
+                List<UnitPoint> unitPoints = [.. PolygonParam.Points.Take(PolygonParam.Points.Length - 1)];
+                for (int i = 0; i < unitPoints.Count; i++)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(i, list2.Count);
-                    UnitPoint unitPoint_ = list2[i];
-                    UnitPoint unitPoint_2 = list2[nextIndex];
+                    int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
+                    UnitPoint unitPoint_ = unitPoints[i];
+                    UnitPoint unitPoint_2 = unitPoints[nextIndex];
                     UnitPoint unitPoint_3 = LineHelper.LineMidpoint(unitPoint_, unitPoint_2);
                     if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
                     {
@@ -346,10 +346,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (snapPointSettings.NearestSnapPointEnable)
                 {
-                    UnitPoint unitPoint2 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
-                    if (unitPoint2 != UnitPoint.Empty)
+                    UnitPoint directionalSnap = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
+                    if (directionalSnap != UnitPoint.Empty)
                     {
-                        list.Add(new NearestSnapPoint(this, unitPoint2));
+                        list.Add(new NearestSnapPoint(this, directionalSnap));
                     }
                 }
                 if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
@@ -371,16 +371,16 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             list = [];
-            CenterSnapPoint item2 = new(this, PolygonParam.CenterPoint);
-            list.Add(item2);
+            CenterSnapPoint centerSnapPoint = new(this, PolygonParam.CenterPoint);
+            list.Add(centerSnapPoint);
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
-            List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Length - 1)];
+            List<UnitPoint> unitPoints = [.. PolygonParam.Points.Take(PolygonParam.Points.Length - 1)];
             list = [];
-            for (int i = 0; i < list2.Count; i++)
+            for (int i = 0; i < unitPoints.Count; i++)
             {
-                int nextIndex = ShapeHelper.GetNextIndex(i, list2.Count);
-                UnitPoint unitPoint_ = list2[i];
-                UnitPoint unitPoint_2 = list2[nextIndex];
+                int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
+                UnitPoint unitPoint_ = unitPoints[i];
+                UnitPoint unitPoint_2 = unitPoints[nextIndex];
                 UnitPoint unitPoint_3 = LineHelper.LineMidpoint(unitPoint_, unitPoint_2);
                 list.Add(new VertexSnapPoint(this, unitPoint_3));
             }

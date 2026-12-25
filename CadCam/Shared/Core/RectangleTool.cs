@@ -268,12 +268,12 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (snapPointSettings.MidPointSnapPointEnable)
             {
-                List<UnitPoint> list2 = [.. GetPolylinePoints(isAllPoints: true).Distinct()];
-                for (int j = 0; j < list2.Count; j++)
+                List<UnitPoint> unitPoints = [.. GetPolylinePoints(isAllPoints: true).Distinct()];
+                for (int j = 0; j < unitPoints.Count; j++)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(j, list2.Count);
-                    UnitPoint unitPoint_2 = list2[j];
-                    UnitPoint unitPoint_3 = list2[nextIndex];
+                    int nextIndex = ShapeHelper.GetNextIndex(j, unitPoints.Count);
+                    UnitPoint unitPoint_2 = unitPoints[j];
+                    UnitPoint unitPoint_3 = unitPoints[nextIndex];
                     UnitPoint unitPoint_4 = LineHelper.LineMidpoint(unitPoint_2, unitPoint_3);
                     if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
                     {
@@ -297,10 +297,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (snapPointSettings.NearestSnapPointEnable)
                 {
-                    UnitPoint unitPoint2 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
-                    if (unitPoint2 != UnitPoint.Empty)
+                    UnitPoint directionalSnap = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
+                    if (directionalSnap != UnitPoint.Empty)
                     {
-                        list.Add(new NearestSnapPoint(this, unitPoint2));
+                        list.Add(new NearestSnapPoint(this, directionalSnap));
                     }
                 }
                 if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
@@ -324,13 +324,13 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint centerPoint = GetCenterPoint();
             list.Add(new CenterSnapPoint(this, centerPoint));
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
-            List<UnitPoint> list2 = [.. GetPolylinePoints(isAllPoints: true).Distinct()];
+            List<UnitPoint> unitPoints = [.. GetPolylinePoints(isAllPoints: true).Distinct()];
             list = [];
-            for (int j = 0; j < list2.Count; j++)
+            for (int j = 0; j < unitPoints.Count; j++)
             {
-                int nextIndex = ShapeHelper.GetNextIndex(j, list2.Count);
-                UnitPoint unitPoint_2 = list2[j];
-                UnitPoint unitPoint_3 = list2[nextIndex];
+                int nextIndex = ShapeHelper.GetNextIndex(j, unitPoints.Count);
+                UnitPoint unitPoint_2 = unitPoints[j];
+                UnitPoint unitPoint_3 = unitPoints[nextIndex];
                 UnitPoint unitPoint_4 = LineHelper.LineMidpoint(unitPoint_2, unitPoint_3);
                 list.Add(new VertexSnapPoint(this, unitPoint_4));
             }

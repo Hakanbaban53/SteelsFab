@@ -62,10 +62,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static List<LineTool> Smethod0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
+        private static List<LineTool> Smethod0(IEnumerable<UnitPoint> unitPoints, bool bool_0)
         {
             List<LineTool> list = [];
-            using IEnumerator<UnitPoint> points = ienumerable_0.GetEnumerator();
+            using IEnumerator<UnitPoint> points = unitPoints.GetEnumerator();
             if (!points.MoveNext())
             {
                 return list;
@@ -91,17 +91,17 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> list0)
+        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> drawObjects)
         {
-            System.ArgumentNullException.ThrowIfNull(list0);
-            List<IDrawObject> list = Smethod1(list0);
+            System.ArgumentNullException.ThrowIfNull(drawObjects);
+            List<IDrawObject> list = Smethod1(drawObjects);
             if (list.Count > 0)
             {
                 System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
                 lock (wpfcommonCanvas0.DataModel.UndoRedoBuffer)
                 {
                     wpfcommonCanvas0.DataModel.UndoRedoBuffer.CanCapture = false;
-                    wpfcommonCanvas0.DataModel.DeleteObjects(list0);
+                    wpfcommonCanvas0.DataModel.DeleteObjects(drawObjects);
                     list.ForEach(wpfcommonCanvas0.DataModel.AddObject);
                     wpfcommonCanvas0.DataModel.UndoRedoBuffer.CanCapture = true;
                 }

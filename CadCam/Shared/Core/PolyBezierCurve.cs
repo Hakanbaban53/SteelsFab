@@ -37,9 +37,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return new PolyBezierCurve(shapeParam);
         }
 
-        public static PolyBezierCurve GetPolyBezierCurve(UnitPoint[] unitPoint0)
+        public static PolyBezierCurve GetPolyBezierCurve(UnitPoint[] unitPoints)
         {
-            return new PolyBezierCurve(unitPoint0);
+            return new PolyBezierCurve(unitPoints);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()

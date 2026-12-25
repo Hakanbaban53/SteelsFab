@@ -2644,10 +2644,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                List<CAngleData> list3 = [];
+                List<CAngleData> cAngleDatas = [];
                 CAngleData? cAngleData = null;
                 CAngleData cAngleData2 = FindCAngleBefore(lines, i);
-                list3.Add(cAngleData2);
+                cAngleDatas.Add(cAngleData2);
                 while (text.Trim() != "8")
                 {
                     i++;
@@ -2686,11 +2686,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                             default:
                                 break;
                         }
-                        list3.Add(cAngleData4);
+                        cAngleDatas.Add(cAngleData4);
                         cAngleData = cAngleData4;
                     }
                 }
-                list.Add(list3);
+                list.Add(cAngleDatas);
             }
             if (CAngleProcessor.Process(list))
             {

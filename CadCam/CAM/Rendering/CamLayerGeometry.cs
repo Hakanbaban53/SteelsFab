@@ -57,18 +57,18 @@ namespace SteelsFab.CadCam.CAM.Rendering
             hashSet_0 = [];
         }
 
-        private void Method2(ICanvasLayer icanvasLayer_0)
+        private void Method2(ICanvasLayer canvasLayer)
         {
-            icanvasLayer_0.IsDirty = false;
-            if (!icanvasLayer_0.Objects.IsNullOrEmpty())
+            canvasLayer.IsDirty = false;
+            if (!canvasLayer.Objects.IsNullOrEmpty())
             {
-                Method3(icanvasLayer_0);
+                Method3(canvasLayer);
             }
         }
 
-        private void Method3(ICanvasLayer icanvasLayer_0)
+        private void Method3(ICanvasLayer canvasLayer)
         {
-            foreach (IDrawObject item in icanvasLayer_0.Objects.ToList())
+            foreach (IDrawObject item in canvasLayer.Objects.ToList())
             {
                 if (item is CAMShapeTool)
                 {

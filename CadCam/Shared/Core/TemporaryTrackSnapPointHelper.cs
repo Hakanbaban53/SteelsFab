@@ -122,16 +122,16 @@ namespace SteelsFab.CadCam.Shared.Core
             return drawing is null ? null : canvas?.TemporaryTrackPointData.FirstOrDefault(track => track.TrackObject == drawing);
         }
 
-        internal static void ExtendTrackingLine(RectangleF rectangleF_0, TrackLineTool trackLineTool_0, UnitPoint unitPoint_0)
+        internal static void ExtendTrackingLine(RectangleF rectangleF, TrackLineTool trackLine, UnitPoint unitPoint)
         {
-            if (!(rectangleF_0 == RectangleF.Empty) && trackLineTool_0 != null && (RectangleHelper.IsPointInsideRectangle(rectangleF_0, trackLineTool_0.LineParam.StartPoint) || RectangleHelper.IsPointInsideRectangle(rectangleF_0, trackLineTool_0.LineParam.EndPoint)))
+            if (!(rectangleF == RectangleF.Empty) && trackLine != null && (RectangleHelper.IsPointInsideRectangle(rectangleF, trackLine.LineParam.StartPoint) || RectangleHelper.IsPointInsideRectangle(rectangleF, trackLine.LineParam.EndPoint)))
             {
-                double angle = trackLineTool_0.LineParam.Angle;
-                double double_ = (rectangleF_0.Height > rectangleF_0.Width) ? rectangleF_0.Height : rectangleF_0.Width;
-                UnitPoint startPoint = CircleHelper.PointOnCircle(unitPoint_0, double_, ConversionHelper.DegressToRadians(angle));
-                UnitPoint endPoint = CircleHelper.PointOnCircle(unitPoint_0, double_, ConversionHelper.DegressToRadians(angle + 180.0));
-                trackLineTool_0.LineParam.StartPoint = startPoint;
-                trackLineTool_0.LineParam.EndPoint = endPoint;
+                double angle = trackLine.LineParam.Angle;
+                double double_ = (rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width;
+                UnitPoint startPoint = CircleHelper.PointOnCircle(unitPoint, double_, ConversionHelper.DegressToRadians(angle));
+                UnitPoint endPoint = CircleHelper.PointOnCircle(unitPoint, double_, ConversionHelper.DegressToRadians(angle + 180.0));
+                trackLine.LineParam.StartPoint = startPoint;
+                trackLine.LineParam.EndPoint = endPoint;
             }
         }
 
@@ -224,17 +224,17 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static void UpdateCrosshairLine(RectangleF rectangleF_0, TrackLineTool trackLineTool_0, UnitPoint unitPoint_0, bool extendBothDirections)
+        internal static void UpdateCrosshairLine(RectangleF rectangleF, TrackLineTool trackLine, UnitPoint unitPoint, bool extendBothDirections)
         {
-            if (!(rectangleF_0 == RectangleF.Empty) && trackLineTool_0 != null)
+            if (!(rectangleF == RectangleF.Empty) && trackLine != null)
             {
-                double angle = trackLineTool_0.LineParam.Angle;
-                double double_ = (rectangleF_0.Height > rectangleF_0.Width) ? rectangleF_0.Height : rectangleF_0.Width;
-                List<UnitPoint> list = Smethod16(angle, double_, unitPoint_0, extendBothDirections);
+                double angle = trackLine.LineParam.Angle;
+                double double_ = (rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width;
+                List<UnitPoint> list = Smethod16(angle, double_, unitPoint, extendBothDirections);
                 if (list != null && list.Count >= 2)
                 {
-                    trackLineTool_0.LineParam.StartPoint = list.First();
-                    trackLineTool_0.LineParam.EndPoint = list.Last();
+                    trackLine.LineParam.StartPoint = list.First();
+                    trackLine.LineParam.EndPoint = list.Last();
                 }
             }
         }
@@ -247,68 +247,68 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static void ToggleTrackingPoint(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+        private static void ToggleTrackingPoint(CadCanvas cadCanvas, ISnapPoint isnapPoint_0)
         {
-            if (wpfcadCanvas_0.CurrentCommand is not DrawCommand || wpfcadCanvas_0.DataModel.SnapPointLayer is null)
+            if (cadCanvas.CurrentCommand is not DrawCommand || cadCanvas.DataModel.SnapPointLayer is null)
             {
                 return;
             }
             bool flag = false;
-            for (int i = 0; i < wpfcadCanvas_0.TemporaryTrackPointData.Count; i++)
+            for (int i = 0; i < cadCanvas.TemporaryTrackPointData.Count; i++)
             {
-                TemporaryTrackPointData temporaryTrackPointData_0 = wpfcadCanvas_0.TemporaryTrackPointData[i];
-                if (temporaryTrackPointData_0 == null)
+                TemporaryTrackPointData temporaryTrackPointData = cadCanvas.TemporaryTrackPointData[i];
+                if (temporaryTrackPointData == null)
                 {
                     continue;
                 }
-                if (temporaryTrackPointData_0.TemporaryTrackPoints.Count > 0)
+                if (temporaryTrackPointData.TemporaryTrackPoints.Count > 0)
                 {
-                    for (int j = 0; j < temporaryTrackPointData_0.TemporaryTrackPoints.Count; j++)
+                    for (int j = 0; j < temporaryTrackPointData.TemporaryTrackPoints.Count; j++)
                     {
-                        ISnapPoint snapPoint = temporaryTrackPointData_0.TemporaryTrackPoints[j];
+                        ISnapPoint snapPoint = temporaryTrackPointData.TemporaryTrackPoints[j];
                         if (snapPoint != null && isnapPoint_0.SnapPoint.EqualsInPrecision4(snapPoint.SnapPoint))
                         {
                             flag = true;
-                            temporaryTrackPointData_0.TemporaryTrackPoints.RemoveAt(j);
+                            temporaryTrackPointData.TemporaryTrackPoints.RemoveAt(j);
                             break;
                         }
                     }
                 }
-                if (temporaryTrackPointData_0.TemporaryTrackPoints.Count != 0)
+                if (temporaryTrackPointData.TemporaryTrackPoints.Count != 0)
                 {
                     continue;
                 }
-                wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
+                cadCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
-                    wpfcadCanvas_0.DataModel.SnapPointLayer.DeleteObject(temporaryTrackPointData_0.TrackObject);
+                    cadCanvas.DataModel.SnapPointLayer.DeleteObject(temporaryTrackPointData.TrackObject);
                 });
-                wpfcadCanvas_0.TemporaryTrackPointData.RemoveAt(i);
+                cadCanvas.TemporaryTrackPointData.RemoveAt(i);
                 i--;
             }
             if (!flag)
             {
-                if (wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable)
+                if (cadCanvas.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable)
                 {
-                    Smethod11(wpfcadCanvas_0, isnapPoint_0);
+                    Smethod11(cadCanvas, isnapPoint_0);
                 }
-                if (wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.ExtensionSnapPointEnable && isnapPoint_0.Type == CommonEnums.SnapPointType.VertexSnapPoint)
+                if (cadCanvas.ConfigurationSettings.SnapPointSettings.ExtensionSnapPointEnable && isnapPoint_0.Type == CommonEnums.SnapPointType.VertexSnapPoint)
                 {
-                    Smethod12(wpfcadCanvas_0, isnapPoint_0);
+                    Smethod12(cadCanvas, isnapPoint_0);
                 }
             }
         }
 
-        private static void Smethod11(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+        private static void Smethod11(CadCanvas cadCanvas, ISnapPoint snapPoint)
         {
             List<double>? list = null;
-            if (wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.TrackOrthogonallyOnly)
+            if (cadCanvas.ConfigurationSettings.SnapPointSettings.TrackOrthogonallyOnly)
             {
                 List<double> list2 = [0.0, 90.0];
                 list = list2;
             }
             else
             {
-                List<double> incrementAngles = wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.IncrementAngles;
+                List<double> incrementAngles = cadCanvas.ConfigurationSettings.SnapPointSettings.IncrementAngles;
                 if (incrementAngles == null || incrementAngles.Count == 0)
                 {
                     return;
@@ -334,16 +334,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 list = [.. list.Distinct()];
             }
             double halfLineWidth = 0.001;
-            for (int k = 0; k < wpfcadCanvas_0.TemporaryTrackPointData.Count; k++)
+            for (int k = 0; k < cadCanvas.TemporaryTrackPointData.Count; k++)
             {
-                TemporaryTrackPointData temporaryTrackPointData = wpfcadCanvas_0.TemporaryTrackPointData[k];
-                if (temporaryTrackPointData == null || temporaryTrackPointData.TrackObject == null || !(temporaryTrackPointData.TrackObject is TrackLineTool { TrackingType: not CommonEnums.TrackingTypes.ExtentionTracking } trackLineTool) || !LineHelper.IsFloatingPointInLine(trackLineTool.LineParam, isnapPoint_0.SnapPoint, halfLineWidth))
+                TemporaryTrackPointData temporaryTrackPointData = cadCanvas.TemporaryTrackPointData[k];
+                if (temporaryTrackPointData == null || temporaryTrackPointData.TrackObject == null || !(temporaryTrackPointData.TrackObject is TrackLineTool { TrackingType: not CommonEnums.TrackingTypes.ExtentionTracking } trackLineTool) || !LineHelper.IsFloatingPointInLine(trackLineTool.LineParam, snapPoint.SnapPoint, halfLineWidth))
                 {
                     continue;
                 }
-                temporaryTrackPointData.TemporaryTrackPoints.Add(new TemporaryTrackingSnapPoint(isnapPoint_0.Owner, new UnitPoint(isnapPoint_0.SnapPoint.X, isnapPoint_0.SnapPoint.Y))
+                temporaryTrackPointData.TemporaryTrackPoints.Add(new TemporaryTrackingSnapPoint(snapPoint.Owner, new UnitPoint(snapPoint.SnapPoint.X, snapPoint.SnapPoint.Y))
                 {
-                    Text = isnapPoint_0.Text
+                    Text = snapPoint.Text
                 });
                 double double_ = trackLineTool.LineParam.Angle % 180.0;
                 for (int l = 0; l < list.Count; l++)
@@ -355,40 +355,40 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
             }
-            List<IDrawObject>? list3 = Smethod13(wpfcadCanvas_0, list, isnapPoint_0.SnapPoint);
-            if (list3 == null || list3.Count == 0)
+            List<IDrawObject>? drawObjects = Smethod13(cadCanvas, list, snapPoint.SnapPoint);
+            if (drawObjects == null || drawObjects.Count == 0)
             {
                 return;
             }
-            for (int m = 0; m < list3.Count; m++)
+            for (int m = 0; m < drawObjects.Count; m++)
             {
-                IDrawObject idrawObject_0 = list3[m];
-                if (idrawObject_0 != null)
+                IDrawObject trackObject = drawObjects[m];
+                if (trackObject != null)
                 {
                     TemporaryTrackPointData temporaryTrackPointData2 = new()
                     {
-                        TrackObject = idrawObject_0,
+                        TrackObject = trackObject,
                         TemporaryTrackPoints =
                         {
-                            new TemporaryTrackingSnapPoint(isnapPoint_0.Owner, new UnitPoint(isnapPoint_0.SnapPoint.X, isnapPoint_0.SnapPoint.Y))
+                            new TemporaryTrackingSnapPoint(snapPoint.Owner, new UnitPoint(snapPoint.SnapPoint.X, snapPoint.SnapPoint.Y))
                             {
-                                Text = isnapPoint_0.Text
+                                Text = snapPoint.Text
                             }
                         }
                     };
                     TemporaryTrackPointData item = temporaryTrackPointData2;
-                    wpfcadCanvas_0.TemporaryTrackPointData.Add(item);
-                    wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
+                    cadCanvas.TemporaryTrackPointData.Add(item);
+                    cadCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
-                        wpfcadCanvas_0.DataModel.AddObject(wpfcadCanvas_0.DataModel.SnapPointLayer, idrawObject_0);
+                        cadCanvas.DataModel.AddObject(cadCanvas.DataModel.SnapPointLayer, trackObject);
                     });
                 }
             }
         }
 
-        private static void Smethod12(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+        private static void Smethod12(CadCanvas cadCanvas, ISnapPoint snapPoint)
         {
-            List<IDrawObject>? list = ShapeFinder.FilterPointInObject(wpfcadCanvas_0, wpfcadCanvas_0.DataModel.ActiveDrawingObjects, isnapPoint_0.SnapPoint);
+            List<IDrawObject>? list = ShapeFinder.FilterPointInObject(cadCanvas, cadCanvas.DataModel.ActiveDrawingObjects, snapPoint.SnapPoint);
             if (list == null || list.Count == 0)
             {
                 return;
@@ -401,21 +401,21 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     continue;
                 }
-                List<IDrawObject>? list3 = ShapeHelper.ExplodeToLines(drawObject);
-                if (list3 == null || list3.Count == 0)
+                List<IDrawObject>? drawObjects = ShapeHelper.ExplodeToLines(drawObject);
+                if (drawObjects == null || drawObjects.Count == 0)
                 {
                     continue;
                 }
-                for (int j = 0; j < list3.Count; j++)
+                for (int j = 0; j < drawObjects.Count; j++)
                 {
-                    IDrawObject drawObject2 = list3[j];
-                    if (drawObject2 != null && Smethod18(drawObject2) && !HasArcExtensionTracking(drawObject2, wpfcadCanvas_0.TemporaryTrackPointData))
+                    IDrawObject drawObject2 = drawObjects[j];
+                    if (drawObject2 != null && Smethod18(drawObject2) && !HasArcExtensionTracking(drawObject2, cadCanvas.TemporaryTrackPointData))
                     {
-                        if (ShapeHelper.IsStartPoint(drawObject2, isnapPoint_0.SnapPoint))
+                        if (ShapeHelper.IsStartPoint(drawObject2, snapPoint.SnapPoint))
                         {
                             list2.Add(Tuple.Create(drawObject2, item2: true));
                         }
-                        else if (ShapeHelper.IsEndPoint(drawObject2, isnapPoint_0.SnapPoint))
+                        else if (ShapeHelper.IsEndPoint(drawObject2, snapPoint.SnapPoint))
                         {
                             list2.Add(Tuple.Create(drawObject2, item2: false));
                         }
@@ -435,35 +435,35 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 IDrawObject item = tuple.Item1;
                 bool item2 = tuple.Item2;
-                IDrawObject? idrawObject_0 = Smethod15(wpfcadCanvas_0.ViewPort, item, item2);
-                if (idrawObject_0 != null)
+                IDrawObject? trackObject = Smethod15(cadCanvas.ViewPort, item, item2);
+                if (trackObject != null)
                 {
                     TemporaryTrackPointData temporaryTrackPointData = new()
                     {
-                        TrackObject = idrawObject_0,
+                        TrackObject = trackObject,
                         TemporaryTrackPoints =
                         {
-                            new TemporaryTrackingSnapPoint(isnapPoint_0.Owner, new UnitPoint(isnapPoint_0.SnapPoint.X, isnapPoint_0.SnapPoint.Y), CommonEnums.SnapPointType.ExtensionSnapPoint)
+                            new TemporaryTrackingSnapPoint(snapPoint.Owner, new UnitPoint(snapPoint.SnapPoint.X, snapPoint.SnapPoint.Y), CommonEnums.SnapPointType.ExtensionSnapPoint)
                             {
-                                Text = isnapPoint_0.Text
+                                Text = snapPoint.Text
                             }
                         }
                     };
                     TemporaryTrackPointData item3 = temporaryTrackPointData;
-                    wpfcadCanvas_0.TemporaryTrackPointData.Add(item3);
-                    wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
+                    cadCanvas.TemporaryTrackPointData.Add(item3);
+                    cadCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
-                        wpfcadCanvas_0.DataModel.AddObject(wpfcadCanvas_0.DataModel.SnapPointLayer, idrawObject_0);
+                        cadCanvas.DataModel.AddObject(cadCanvas.DataModel.SnapPointLayer, trackObject);
                     });
                 }
             }
         }
 
-        private static List<IDrawObject>? Smethod13(CadCanvas wpfcadCanvas_0, List<double> list_0, UnitPoint unitPoint_0)
+        private static List<IDrawObject>? Smethod13(CadCanvas cadCanvas, List<double> list_0, UnitPoint unitPoint)
         {
-            if (wpfcadCanvas_0 != null && list_0 != null && list_0.Count != 0)
+            if (cadCanvas != null && list_0 != null && list_0.Count != 0)
             {
-                RectangleF viewPort = wpfcadCanvas_0.ViewPort;
+                RectangleF viewPort = cadCanvas.ViewPort;
                 if (viewPort == RectangleF.Empty)
                 {
                     return null;
@@ -472,8 +472,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 List<IDrawObject> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
-                    UnitPoint p = CircleHelper.PointOnCircle(unitPoint_0, double_, ConversionHelper.DegressToRadians(list_0[i]));
-                    UnitPoint p2 = CircleHelper.PointOnCircle(unitPoint_0, double_, ConversionHelper.DegressToRadians(list_0[i] + 180.0));
+                    UnitPoint p = CircleHelper.PointOnCircle(unitPoint, double_, ConversionHelper.DegressToRadians(list_0[i]));
+                    UnitPoint p2 = CircleHelper.PointOnCircle(unitPoint, double_, ConversionHelper.DegressToRadians(list_0[i] + 180.0));
                     TrackLineTool trackLine = TrackLineTool.GetTrackLine(new LineParameter(p, p2));
                     if (trackLine != null)
                     {
@@ -485,7 +485,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        private static List<IDrawObject>? Smethod14(RectangleF rectangleF_0, List<double> list_0, UnitPoint unitPoint_0, bool bool_0)
+        private static List<IDrawObject>? Smethod14(RectangleF rectangleF_0, List<double> list_0, UnitPoint unitPoint, bool bool_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -498,11 +498,11 @@ namespace SteelsFab.CadCam.Shared.Core
                 List<IDrawObject> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
-                    List<UnitPoint> list2 = Smethod16(list_0[i], double_, unitPoint_0, bool_0);
-                    if (list2 != null && list2.Count >= 2)
+                    List<UnitPoint> unitPoints = Smethod16(list_0[i], double_, unitPoint, bool_0);
+                    if (unitPoints != null && unitPoints.Count >= 2)
                     {
-                        UnitPoint p = list2.First();
-                        UnitPoint p2 = list2.Last();
+                        UnitPoint p = unitPoints.First();
+                        UnitPoint p2 = unitPoints.Last();
                         TrackLineTool crossHairTrackLine = TrackLineTool.GetCrossHairTrackLine(new LineParameter(p, p2));
                         if (crossHairTrackLine != null)
                         {
@@ -515,13 +515,13 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        private static IDrawObject? Smethod15(RectangleF rectangleF_0, IDrawObject? idrawObject_0, bool bool_0)
+        private static IDrawObject? Smethod15(RectangleF rectangleF_0, IDrawObject? drawObject, bool bool_0)
         {
-            if (idrawObject_0 == null)
+            if (drawObject == null)
             {
                 return null;
             }
-            if (SnapPointHelper.GetLineParameter(idrawObject_0) is { } lineParameter)
+            if (SnapPointHelper.GetLineParameter(drawObject) is { } lineParameter)
             {
                 RectangleF rectangleF = rectangleF_0;
                 if (rectangleF == RectangleF.Empty)
@@ -538,7 +538,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num), double_, roundToWhole: false);
                 return TrackLineTool.GetExtensionTrackLine(new LineParameter(unitPoint, p));
             }
-            ArcParameter? extension = idrawObject_0.ShapeParam switch
+            ArcParameter? extension = drawObject.ShapeParam switch
             {
                 Arc3Parameter arc => new ArcParameter(arc.CenterPoint, arc.Radius, arc.P3, arc.P1, CommonEnums.EArc3PDirection.kCCW),
                 ArcParameter arc => new ArcParameter(arc.CenterPoint, arc.Radius, arc.EndPoint, arc.StartPoint, CommonEnums.EArc3PDirection.kCCW),
@@ -555,27 +555,27 @@ namespace SteelsFab.CadCam.Shared.Core
             return extensionTrackArc;
         }
 
-        private static List<UnitPoint> Smethod16(double double_0, double double_1, UnitPoint unitPoint_0, bool bool_0)
+        private static List<UnitPoint> Smethod16(double double_0, double double_1, UnitPoint unitPoint, bool bool_0)
         {
             UnitPoint empty;
             UnitPoint empty2;
             if (bool_0)
             {
-                empty = CircleHelper.PointOnCircle(unitPoint_0, double_1, ConversionHelper.DegressToRadians(double_0));
-                empty2 = CircleHelper.PointOnCircle(unitPoint_0, double_1, ConversionHelper.DegressToRadians(double_0 + 180.0));
+                empty = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(double_0));
+                empty2 = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(double_0 + 180.0));
             }
             else
             {
-                empty = unitPoint_0;
-                empty2 = CircleHelper.PointOnCircle(unitPoint_0, double_1, ConversionHelper.DegressToRadians(double_0));
+                empty = unitPoint;
+                empty2 = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(double_0));
             }
             List<UnitPoint> list = [empty, empty2];
             return list;
         }
 
-        private static bool Smethod18(IDrawObject idrawObject_0)
+        private static bool Smethod18(IDrawObject drawObject)
         {
-            return idrawObject_0.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon;
+            return drawObject.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon;
         }
 
         private static bool HasArcExtensionTracking(IDrawObject drawing, IReadOnlyList<TemporaryTrackPointData> tracks)

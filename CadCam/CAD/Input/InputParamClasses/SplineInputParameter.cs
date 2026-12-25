@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 {
                     selectIndex = value;
                     double num = SplineInputParamActual.ControlPoints[selectIndex].X;
-                    double num2 = SplineInputParamActual.ControlPoints[selectIndex].Y;
+                    double y = SplineInputParamActual.ControlPoints[selectIndex].Y;
                     X = num;
-                    Y = num2;
+                    Y = y;
                 }
             }
         }

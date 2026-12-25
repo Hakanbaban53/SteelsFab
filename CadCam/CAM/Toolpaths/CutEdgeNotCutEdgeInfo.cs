@@ -20,9 +20,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             Mode = cutEdgeNotCutEdgeMode0;
         }
 
-        public void SetInfo(bool bool0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
+        public void SetInfo(bool isAppliedAutomatically, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
         {
-            IsAppliedAutomatically = bool0;
+            IsAppliedAutomatically = isAppliedAutomatically;
             Mode = cutEdgeNotCutEdgeMode0;
         }
 

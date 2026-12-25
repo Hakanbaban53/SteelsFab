@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.CAM.Nesting
         private double Method0()
         {
             double double_0 = 0.0;
-            Shapes.ForEach(camshapeTool_0 =>
+            Shapes.ForEach(camShape =>
             {
-                double_0 += camshapeTool_0.Area();
+                double_0 += camShape.Area();
             });
             return double_0;
         }

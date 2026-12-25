@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         public override void ShowCommandStatus()
         {
             string string_ = string.Empty;
-            string string_2 = string.Empty;
+            string empty = string.Empty;
             CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
             if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.EditProperty)
             {
@@ -64,27 +64,27 @@ namespace SteelsFab.CadCam.Shared.Commands
                 switch (drawObject.ObjectType)
                 {
                     case CommonEnums.EShape.Line:
-                        string_2 = CurrentCanvas.GetStatusBarMessage("LINE");
+                        empty = CurrentCanvas.GetStatusBarMessage("LINE");
                         string_ = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_AND_ANGLE");
                         break;
                     case CommonEnums.EShape.Circle:
-                        string_2 = CurrentCanvas.GetStatusBarMessage("CIRCLE");
+                        empty = CurrentCanvas.GetStatusBarMessage("CIRCLE");
                         string_ = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
                         break;
                     case CommonEnums.EShape.Arc:
-                        string_2 = CurrentCanvas.GetStatusBarMessage("ARC");
+                        empty = CurrentCanvas.GetStatusBarMessage("ARC");
                         string_ = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
                         break;
                     case CommonEnums.EShape.Rectangle:
-                        string_2 = CurrentCanvas.GetStatusBarMessage("RECTANGLE");
+                        empty = CurrentCanvas.GetStatusBarMessage("RECTANGLE");
                         string_ = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH_AND_ANGLE");
                         break;
                     case CommonEnums.EShape.Ellipse:
-                        string_2 = CurrentCanvas.GetStatusBarMessage("ELLIPSE");
+                        empty = CurrentCanvas.GetStatusBarMessage("ELLIPSE");
                         string_ = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH");
                         break;
                     case CommonEnums.EShape.Polygon:
-                        string_2 = CurrentCanvas.GetStatusBarMessage("POLYGON");
+                        empty = CurrentCanvas.GetStatusBarMessage("POLYGON");
                         string_ = CurrentCanvas.GetStatusBarMessage("INPUT_SIDES_RADIUS");
                         break;
                     case CommonEnums.EShape.PolyLine or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
@@ -108,17 +108,17 @@ namespace SteelsFab.CadCam.Shared.Commands
                         break;
                 }
             }
-            CurrentCanvas.SetStatusBarMessage(string_2, string_);
+            CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        internal async Task UpdateProperties(CadCanvas wpfcadCanvas_0, IEnumerable<IDrawObject> ienumerable_0)
+        internal async Task UpdateProperties(CadCanvas cadCanvas, IEnumerable<IDrawObject> ienumerable_0)
         {
             IEnumerable<IDrawObject> enumerable = ienumerable_0.Where(shape => shape.CanEditInCad);
             if (!enumerable.Any())
             {
                 return;
             }
-            List<IDrawObject> list = [.. enumerable.Where(idrawObject_0 => idrawObject_0 is CompositeDimensionTool)];
+            List<IDrawObject> list = [.. enumerable.Where(drawObject => drawObject is CompositeDimensionTool)];
             List<IDrawObject> ienumerable_1 = [.. enumerable.Except(list)];
             bool flag = ienumerable_1.IsNullOrEmpty() && !list.IsNullOrEmpty();
             bool flag2 = !ienumerable_1.IsNullOrEmpty() && list.IsNullOrEmpty();
@@ -128,23 +128,23 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     enumerable = enumerable.Except(list);
                 }
-                if (wpfcadCanvas_0.PresentProperties is { } present)
+                if (cadCanvas.PresentProperties is { } present)
                 {
-                    DrawingProperties form = new(wpfcadCanvas_0, [.. enumerable]);
+                    DrawingProperties form = new(cadCanvas, [.. enumerable]);
                     await present(form).ConfigureAwait(true);
                     if (form.Accepted)
                     {
                         form.UpdateAllSelectedItems();
                     }
 
-                    if (wpfcadCanvas_0.CurrentCommand is DimensionBaseCommand)
+                    if (cadCanvas.CurrentCommand is DimensionBaseCommand)
                     {
-                        wpfcadCanvas_0.NewDrawingObject = null;
+                        cadCanvas.NewDrawingObject = null;
                     }
                 }
                 else
                 {
-                    PropertyGridWindow dialog = new(wpfcadCanvas_0, enumerable);
+                    PropertyGridWindow dialog = new(cadCanvas, enumerable);
                     if (!ShowPropertyDialog(dialog))
                     {
                         return;
@@ -154,8 +154,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
             }
             Method2();
-            wpfcadCanvas_0.DoInvalidate();
-            wpfcadCanvas_0.Focus();
+            cadCanvas.DoInvalidate();
+            cadCanvas.Focus();
         }
 
         public bool ShowPropertyDialog(PropertyGridWindow? frmPropertyDialogV20)

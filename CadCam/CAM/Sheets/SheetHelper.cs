@@ -66,35 +66,35 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return sheet;
         }
 
-        public static bool SaveSheet(CamCanvas wpfcamCanvas0, string? string0 = null)
+        public static bool SaveSheet(CamCanvas wpfcamCanvas0, string? fileName = null)
         {
-            if (string.IsNullOrEmpty(string0))
+            if (string.IsNullOrEmpty(fileName))
             {
                 return SaveSheet(GetSheet(wpfcamCanvas0));
             }
             SheetInfo sheet = GetSheet(wpfcamCanvas0);
-            sheet.FileName = string0;
+            sheet.FileName = fileName;
             return SaveSheet(sheet);
         }
 
-        public static bool SaveNestedSheet(CamCanvas wpfcamCanvas0, string? string0 = null)
+        public static bool SaveNestedSheet(CamCanvas wpfcamCanvas0, string? fileName = null)
         {
-            if (string.IsNullOrEmpty(string0))
+            if (string.IsNullOrEmpty(fileName))
             {
                 return SaveSheet(GetSheet(wpfcamCanvas0));
             }
             SheetInfo sheetInfo_ = GetSheet(wpfcamCanvas0);
-            sheetInfo_.FileName = string0;
+            sheetInfo_.FileName = fileName;
             List<IPartInfo> parts = sheetInfo_.PartsColletion ??= [];
             List<SheetNestingEntry> list = [];
-            foreach (IPartInfo item2 in parts)
+            foreach (IPartInfo partInfo in parts)
             {
-                if (item2 is not GroupedPartInfo)
+                if (partInfo is not GroupedPartInfo)
                 {
                     SheetNestingEntry @class = new()
                     {
-                        String_0 = item2.RequirePart().Id,
-                        NestedParts = item2.NestedParts
+                        String_0 = partInfo.RequirePart().Id,
+                        NestedParts = partInfo.NestedParts
                     };
                     SheetNestingEntry item = @class;
                     list.Add(item);
@@ -116,11 +116,11 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return result;
         }
 
-        private static void Smethod0(ref SheetInfo sheetInfo_0, CamCanvas wpfcamCanvas_0)
+        private static void Smethod0(ref SheetInfo sheetInfo, CamCanvas camCanvas)
         {
-            List<IPartInfo> parts = sheetInfo_0.PartsColletion ??= [];
-            List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
-            Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(currentCamShapes, wpfcamCanvas_0);
+            List<IPartInfo> parts = sheetInfo.PartsColletion ??= [];
+            List<CAMShapeTool> currentCamShapes = camCanvas.GetCurrentCamShapes();
+            Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(currentCamShapes, camCanvas);
             if (singlePartInfosFromCamShapes is { Count: > 0 })
             {
                 parts.Where(ipartInfo_0 => ipartInfo_0 is not GroupedPartInfo).ToList().ForEach(ipartInfo_0 =>
@@ -404,13 +404,13 @@ namespace SteelsFab.CadCam.CAM.Sheets
             });
         }
 
-        public static void SaveEmptyObjectsToFile(string string0, SizeF? nullable0)
+        public static void SaveEmptyObjectsToFile(string fileName, SizeF? nullable0)
         {
             Configuration configuration = Configuration.GetConfiguration();
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
             SheetInfo sheetInfo = new()
             {
-                FileName = string0,
+                FileName = fileName,
                 ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool0: true),
                 InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool0: false),
                 ToolPath = [],
@@ -421,7 +421,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             _ = SaveSheet(sheetInfo_);
         }
 
-        public static void SaveEmptyObjectsToFile(string string0, CamCanvas wpfcamCanvas0)
+        public static void SaveEmptyObjectsToFile(string fileName, CamCanvas wpfcamCanvas0)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings;
@@ -429,7 +429,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             wpfcamCanvas0.CreateRemnantMarkingTexts();
             SheetInfo sheetInfo = new()
             {
-                FileName = string0,
+                FileName = fileName,
                 ActiveLayer = wpfcamCanvas0.DataModel.ActiveLayer,
                 InformerLayer = wpfcamCanvas0.DataModel.InformerLayer,
                 ToolPath = wpfcamCanvas0.ToolPath,

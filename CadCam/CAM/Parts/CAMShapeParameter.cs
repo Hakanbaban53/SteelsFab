@@ -16,9 +16,9 @@ namespace SteelsFab.CadCam.CAM.Parts
             get
             {
                 List<UnitPoint> lstPoints = [.. RequireClosedShapeOuterLayer().ShapeParam.Points];
-                ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
+                ClosedShapeInnerObjects.ForEach(closeShape =>
                 {
-                    lstPoints.AddRange(closeShapeTool_0.ShapeParam.Points);
+                    lstPoints.AddRange(closeShape.ShapeParam.Points);
                 });
                 return [.. lstPoints];
             }
@@ -137,23 +137,23 @@ namespace SteelsFab.CadCam.CAM.Parts
             return cloneParameter;
         }
 
-        private static void Method0(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        private static void Method0(BevelCuttingType bevelCuttingType, CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape)
         {
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_1);
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(secondCloseShape);
             closeShapeTool.Id = IDrawObject.GenerateNewID(closeShapeTool.ObjectType.ToString());
-            switch (bevelCuttingType_0)
+            switch (bevelCuttingType)
             {
                 case BevelCuttingType.Top:
-                    closeShapeTool_0.SetTopBevelCloseShape(closeShapeTool);
+                    firstCloseShape.SetTopBevelCloseShape(closeShapeTool);
                     break;
                 case BevelCuttingType.Bottom:
-                    closeShapeTool_0.SetBottomBevelCloseShape(closeShapeTool);
+                    firstCloseShape.SetBottomBevelCloseShape(closeShapeTool);
                     break;
                 case BevelCuttingType.Side:
                 default:
                     break;
             }
-            Method_1(closeShapeTool_0, closeShapeTool, bevelCuttingType_0);
+            Method_1(firstCloseShape, closeShapeTool, bevelCuttingType);
         }
 
         private static List<CloseShapeTool> GetClonedCloseShapes(List<CloseShapeTool> closeShapes)
@@ -170,11 +170,11 @@ namespace SteelsFab.CadCam.CAM.Parts
             return list;
         }
 
-        private static void Method_1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
+        private static void Method_1(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType)
         {
-            if (closeShapeTool_0 != null && closeShapeTool_1 != null)
+            if (firstCloseShape != null && secondCloseShape != null)
             {
-                SyncObjectIds(closeShapeTool_0.CloseShapeParam.DrawingObjects, closeShapeTool_1.CloseShapeParam.DrawingObjects, bevelCuttingType_0);
+                SyncObjectIds(firstCloseShape.CloseShapeParam.DrawingObjects, secondCloseShape.CloseShapeParam.DrawingObjects, bevelCuttingType);
             }
         }
 

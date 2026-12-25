@@ -16,16 +16,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             return resultCamshape != null;
         }
 
-        private CAMShapeTool? Method_1(ConnectionStrategyInput connectionStrategyInput_1)
+        private CAMShapeTool? Method_1(ConnectionStrategyInput connectionStrategyInput)
         {
-            int connectionIndex = connectionStrategyInput_1.ConnectionIndex;
-            CamCanvas camCanvas = connectionStrategyInput_1.CamCanvas;
-            CAMShapeTool camShape = connectionStrategyInput_1.CamShape1;
-            CAMShapeTool camShape2 = connectionStrategyInput_1.CamShape2;
-            ConnectingResult connectingResult = connectionStrategyInput_1.ConnectingResult1;
-            ConnectingResult connectingResult2 = connectionStrategyInput_1.ConnectingResult2;
-            UnitPoint point = connectionStrategyInput_1.Point1;
-            UnitPoint point2 = connectionStrategyInput_1.Point2;
+            int connectionIndex = connectionStrategyInput.ConnectionIndex;
+            CamCanvas camCanvas = connectionStrategyInput.CamCanvas;
+            CAMShapeTool camShape = connectionStrategyInput.CamShape1;
+            CAMShapeTool camShape2 = connectionStrategyInput.CamShape2;
+            ConnectingResult connectingResult = connectionStrategyInput.ConnectingResult1;
+            ConnectingResult connectingResult2 = connectionStrategyInput.ConnectingResult2;
+            UnitPoint point = connectionStrategyInput.Point1;
+            UnitPoint point2 = connectionStrategyInput.Point2;
             ConnectionData? connectionData_ = Method2(point, point2, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
             if (connectionData_ == null)
             {
@@ -120,17 +120,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        private ConnectionData? Method2(UnitPoint unitPoint_0, UnitPoint unitPoint_1, List<IDrawObject> list_0, List<IDrawObject> list_1)
+        private ConnectionData? Method2(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, List<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects)
         {
             double lineOffset = ConnectionStrategyInput.LineOffset;
             ConnectionData connectionData = new();
             connectionData.ShapeData1.CamShapeId = ConnectionStrategyInput.CamShape1.UniqueID;
             connectionData.ShapeData2.CamShapeId = ConnectionStrategyInput.CamShape2.UniqueID;
             ConnectionData connectionData2 = connectionData;
-            IReadOnlyList<LineTool> connectingLinesFromPoints = GetConnectingLinesFromPoints(unitPoint_0, unitPoint_1, lineOffset);
+            IReadOnlyList<LineTool> connectingLinesFromPoints = GetConnectingLinesFromPoints(firstUnitPoint, secondUnitPoint, lineOffset);
             LineTool lineTool = connectingLinesFromPoints[0];
-            LineTool lineTool2 = connectingLinesFromPoints[1];
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, list_0, list_1);
+            LineTool line = connectingLinesFromPoints[1];
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, firstDrawObjects, secondDrawObjects);
             if (pointOnShapeV.IsNullOrEmpty())
             {
                 return null;
@@ -140,7 +140,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             connectionData2.ShapeData1.EffectiveObject1 = possibleConnectionObject.DrawObject.CloneDrawingObjectWithSameId();
             connectionData2.ShapeData2.EffectiveObject1 = possibleConnectionObject2.DrawObject.CloneDrawingObjectWithSameId();
             LineParameter lineParameter = new(possibleConnectionObject.IntersectingPoint, possibleConnectionObject2.IntersectingPoint);
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV2 = GetPointOnShapeV2(lineTool2.LineParam.EndPoint, lineTool2.LineParam.StartPoint, list_0, list_1);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV2 = GetPointOnShapeV2(line.LineParam.EndPoint, line.LineParam.StartPoint, firstDrawObjects, secondDrawObjects);
             if (pointOnShapeV2.IsNullOrEmpty())
             {
                 return null;
@@ -183,25 +183,25 @@ namespace SteelsFab.CadCam.CAM.Commands
             return connectionData2;
         }
 
-        public static IReadOnlyList<LineTool> GetConnectingLinesFromPoints(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
+        public static IReadOnlyList<LineTool> GetConnectingLinesFromPoints(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double0)
         {
-            double num = LineHelper.LineAngle(unitPoint0, unitPoint1);
+            double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
             double0 /= 2.0;
             double double_1 = ConversionHelper.DegressToRadians(num + 90.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, double_1, double0, roundToWhole: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint1, double_1, double0, roundToWhole: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, double_1, double0, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(secondUnitPoint, double_1, double0, roundToWhole: false);
             double double_2 = ConversionHelper.DegressToRadians(num - 90.0);
-            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint1, double_2, double0, roundToWhole: false);
-            UnitPoint p4 = HitUtil.LineEndpointFloating(unitPoint0, double_2, double0, roundToWhole: false);
+            UnitPoint p3 = HitUtil.LineEndpointFloating(secondUnitPoint, double_2, double0, roundToWhole: false);
+            UnitPoint p4 = HitUtil.LineEndpointFloating(firstUnitPoint, double_2, double0, roundToWhole: false);
             LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
-            LineTool item2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
-            List<LineTool> list = [item, item2];
+            LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
+            List<LineTool> list = [item, shape];
             return list;
         }
 
-        private bool Method3(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, ConnectionData connectionData_0)
+        private bool Method3(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape, ConnectionData connectionData)
         {
-            return IsValidConnectionData(connectionData_0, camshapeTool_0, camshapeTool_1);
+            return IsValidConnectionData(connectionData, firstCamShape, secondCamShape);
         }
     }
 }

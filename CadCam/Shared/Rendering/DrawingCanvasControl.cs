@@ -620,11 +620,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
             Zoom(pointer.X, pointer.Y, zoomIn ? 40f : -40f);
         }
 
-        protected RectangleF CalculateViewportForPan(UnitPoint unitPoint2, out RectangleF rectangleF0, bool allowRotation = true)
+        protected RectangleF CalculateViewportForPan(UnitPoint unitPoint, out RectangleF rectangleF0, bool allowRotation = true)
         {
             _ = CanvasD2D.UpdateViewPort();
             RectangleF viewPort = CanvasD2D.ViewPort;
-            Vector2 vector = new((float)unitPoint2.XWhole, (float)unitPoint2.YWhole);
+            Vector2 vector = new((float)unitPoint.XWhole, (float)unitPoint.YWhole);
             float num = vector.X - viewPort.Width;
             float halfHeight = allowRotation ? viewPort.Width : viewPort.Height;
             float num2 = vector.Y - halfHeight;

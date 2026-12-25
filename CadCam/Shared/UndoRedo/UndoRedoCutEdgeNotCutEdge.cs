@@ -35,46 +35,46 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return Method_1(canvas.DataModel);
         }
 
-        private bool Method0(IModel imodel_0)
+        private bool Method0(IModel model)
         {
-            CloseShapeTool? closeShapeTool = Method3(imodel_0, _camShapeUniqId, _closeShapeId);
+            CloseShapeTool? closeShapeTool = Method3(model, _camShapeUniqId, _closeShapeId);
             if (closeShapeTool == null)
             {
                 return false;
             }
             if (_originalShapes.Count > 0)
             {
-                CAMShapeTool? camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
+                CAMShapeTool? camshapeTool_ = Method2(model, _camShapeUniqId);
                 _modifiedShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
                 Method4(camshapeTool_, closeShapeTool, _originalShapes);
             }
             return true;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
-            CloseShapeTool? closeShapeTool = Method3(imodel_0, _camShapeUniqId, _closeShapeId);
+            CloseShapeTool? closeShapeTool = Method3(model, _camShapeUniqId, _closeShapeId);
             if (closeShapeTool == null)
             {
                 return false;
             }
             if ((_modifiedShapes ?? throw new UnreachableException("_modifiedShapes has no value.")).Count > 0)
             {
-                CAMShapeTool? camshapeTool_ = Method2(imodel_0, _camShapeUniqId);
+                CAMShapeTool? camshapeTool_ = Method2(model, _camShapeUniqId);
                 _originalShapes = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
                 Method4(camshapeTool_, closeShapeTool, _modifiedShapes);
             }
             return true;
         }
 
-        private static CAMShapeTool? Method2(IModel imodel_0, string string_0)
+        private static CAMShapeTool? Method2(IModel model, string string_0)
         {
-            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+            return model.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
-        private static CloseShapeTool? Method3(IModel imodel_0, string string_0, string string_1)
+        private static CloseShapeTool? Method3(IModel model, string string_0, string string_1)
         {
-            CAMShapeTool? cAMShapeTool = Method2(imodel_0, string_0);
+            CAMShapeTool? cAMShapeTool = Method2(model, string_0);
             if (cAMShapeTool != null)
             {
                 CloseShapeTool? result = null;
@@ -99,15 +99,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return null;
         }
 
-        private static void Method4(CAMShapeTool? camshapeTool_0, CloseShapeTool closeShapeTool_0, List<IDrawObject>? list_0)
+        private static void Method4(CAMShapeTool? camShape, CloseShapeTool closeShape, List<IDrawObject>? drawObjects)
         {
-            if (camshapeTool_0 != null && closeShapeTool_0 != null && list_0 != null)
+            if (camShape != null && closeShape != null && drawObjects != null)
             {
-                closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange([.. list_0]);
-                closeShapeTool_0.ForceUpdate();
-                camshapeTool_0.InvalidateOverlayGeometry();
-                camshapeTool_0.ShapeParam.SetDirty(isDirty: true);
+                closeShape.CloseShapeParam.DrawingObjects.Clear();
+                closeShape.CloseShapeParam.DrawingObjects.AddRange([.. drawObjects]);
+                closeShape.ForceUpdate();
+                camShape.InvalidateOverlayGeometry();
+                camShape.ShapeParam.SetDirty(isDirty: true);
             }
         }
     }

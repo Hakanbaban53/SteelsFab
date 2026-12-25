@@ -193,26 +193,26 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             double num = startPoint.XWhole;
             double num2 = startPoint.YWhole;
-            double num3 = movingPoint.XWhole;
+            double xWhole = movingPoint.XWhole;
             double num4 = movingPoint.YWhole;
-            if (num > num3)
+            if (num > xWhole)
             {
-                (num3, num) = (num, num3);
+                (xWhole, num) = (num, xWhole);
             }
             if (num2 > num4)
             {
                 (num4, num2) = (num2, num4);
             }
             UnitPoint startPoint2 = new(num, num2);
-            double num7 = num3 - num;
-            double num8 = num4 - num2;
-            if (num7 < num8)
+            double width = xWhole - num;
+            double height = num4 - num2;
+            if (width < height)
             {
-                num7 = num8;
+                width = height;
             }
-            Width = num7;
-            Height = num8;
-            GenerateDrawingObjects(num7, num8, startPoint2);
+            Width = width;
+            Height = height;
+            GenerateDrawingObjects(width, height, startPoint2);
         }
 
         private void GenerateDrawingObjects(double width, double height, UnitPoint startPoint)

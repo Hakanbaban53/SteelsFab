@@ -165,8 +165,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         else
                         {
-                            List<UnitPoint> list2 = [arc3Parameter.P1, unitPoint2, arc3Parameter.P3, arc3Parameter.P1];
-                            direction = ShapeHelper.GetDirection(list2);
+                            List<UnitPoint> unitPoints = [arc3Parameter.P1, unitPoint2, arc3Parameter.P3, arc3Parameter.P1];
+                            direction = ShapeHelper.GetDirection(unitPoints);
                             mousePoint = (direction != arc3Parameter.Direction) ? unitPoint : unitPoint2;
                         }
                         Radius.SetValue(Radius.Value);

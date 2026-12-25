@@ -132,7 +132,7 @@ namespace SteelsFab.CadCam.Shared.Core
             Method8(SelectedObjects);
             Method4([.. SelectedObjects]);
             ClearDrawingObjectsLayerReference(SelectedObjects);
-            _ = mlstIdrawObjects.RemoveAll(idrawObject_0 => idrawObject_0.IsSelected);
+            _ = mlstIdrawObjects.RemoveAll(drawObject => drawObject.IsSelected);
             ArgumentNullException.ThrowIfNull(undoRedoBuffer);
             if (undoRedoBuffer.CanCapture)
             {
@@ -182,11 +182,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static void ClearDrawingObjectLayerReference(IDrawObject? idrawObject0)
+        public static void ClearDrawingObjectLayerReference(IDrawObject? drawObject)
         {
-            if (idrawObject0 != null)
+            if (drawObject != null)
             {
-                idrawObject0.ShapeParam.Layer = null;
+                drawObject.ShapeParam.Layer = null;
             }
         }
 
@@ -227,74 +227,74 @@ namespace SteelsFab.CadCam.Shared.Core
             GuideObjects = [];
         }
 
-        private void Method_1(IDrawObject idrawObject_0)
+        private void Method_1(IDrawObject drawObject)
         {
             if (_CanUpdate)
             {
-                RTree.Insert(new RTreeNode(idrawObject_0, idrawObject_0.GetEnvelope()));
+                RTree.Insert(new RTreeNode(drawObject, drawObject.GetEnvelope()));
             }
         }
 
-        private void Method2(IReadOnlyList<IDrawObject> list_0)
+        private void Method2(IReadOnlyList<IDrawObject> drawObjects)
         {
             if (_CanUpdate)
             {
-                int count = list_0.Count;
-                RTreeNode[] rtreeNode_0 = new RTreeNode[count];
+                int count = drawObjects.Count;
+                RTreeNode[] rTreeNodes = new RTreeNode[count];
                 _ = Parallel.For(0, count, int_0 =>
                 {
-                    IDrawObject drawObject = list_0[int_0];
+                    IDrawObject drawObject = drawObjects[int_0];
                     Envelope envelope = drawObject.GetEnvelope();
                     RTreeNode rTreeNode = new(drawObject, envelope);
-                    rtreeNode_0[int_0] = rTreeNode;
+                    rTreeNodes[int_0] = rTreeNode;
                 });
-                RTree.Insert(rtreeNode_0);
+                RTree.Insert(rTreeNodes);
             }
         }
 
-        private void Method3(IDrawObject idrawObject_0)
+        private void Method3(IDrawObject drawObject)
         {
             if (_CanUpdate)
             {
-                RTree.Remove(idrawObject_0);
+                RTree.Remove(drawObject);
             }
         }
 
-        private void Method4(List<IDrawObject> list_0)
+        private void Method4(List<IDrawObject> drawObjects)
         {
             if (_CanUpdate)
             {
-                if (Objects.Count() == list_0.Count)
+                if (Objects.Count() == drawObjects.Count)
                 {
                     ClearRTree();
                 }
                 else
                 {
-                    RTree.Remove(list_0);
+                    RTree.Remove(drawObjects);
                 }
             }
         }
 
-        private void Method5(IDrawObject idrawObject_0)
+        private void Method5(IDrawObject drawObject)
         {
-            if (idrawObject_0.IsSelected && !SelectedObjects.Contains(idrawObject_0))
+            if (drawObject.IsSelected && !SelectedObjects.Contains(drawObject))
             {
-                _ = SelectedObjects.Add(idrawObject_0);
+                _ = SelectedObjects.Add(drawObject);
             }
         }
 
-        private void Method7(IDrawObject idrawObject_0)
+        private void Method7(IDrawObject drawObject)
         {
-            LayerGeometry?.DeleteDrawObject(idrawObject_0);
+            LayerGeometry?.DeleteDrawObject(drawObject);
         }
 
-        private void Method8(IEnumerable<IDrawObject> ienumerable_0)
+        private void Method8(IEnumerable<IDrawObject> drawObjects)
         {
             if (LayerGeometry == null)
             {
                 return;
             }
-            foreach (IDrawObject item in ienumerable_0)
+            foreach (IDrawObject item in drawObjects)
             {
                 LayerGeometry.DeleteDrawObject(item, createOrUpdateGeometry: false);
             }

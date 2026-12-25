@@ -38,34 +38,34 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return list2;
         }
 
-        [return: NotNullIfNotNull(nameof(list0))]
-        public static List<UnitPoint>? DouglasPeuckerReduction(List<UnitPoint>? list0, double double0)
+        [return: NotNullIfNotNull(nameof(unitPoints))]
+        public static List<UnitPoint>? DouglasPeuckerReduction(List<UnitPoint>? unitPoints, double double0)
         {
-            if (list0 != null && list0.Count >= 3)
+            if (unitPoints != null && unitPoints.Count >= 3)
             {
-                int num = list0.Count - 1;
+                int num = unitPoints.Count - 1;
                 List<int> list_1 = [0, num];
-                Smethod0(list0, 0, num, double0, ref list_1);
+                Smethod0(unitPoints, 0, num, double0, ref list_1);
                 List<UnitPoint> list = [];
                 list_1.Sort();
                 {
                     foreach (int item in list_1)
                     {
-                        list.Add(list0[item]);
+                        list.Add(unitPoints[item]);
                     }
                     return list;
                 }
             }
-            return list0;
+            return unitPoints;
         }
 
-        private static void Smethod0(List<UnitPoint> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
+        private static void Smethod0(List<UnitPoint> unitPoints, int int_0, int int_1, double double_0, ref List<int> list_1)
         {
             double num = 0.0;
             int num2 = 0;
             for (int i = int_0; i < int_1; i++)
             {
-                double num3 = Smethod1(list_0[int_0], list_0[int_1], list_0[i]);
+                double num3 = Smethod1(unitPoints[int_0], unitPoints[int_1], unitPoints[i]);
                 if (num3 > num)
                 {
                     num = num3;
@@ -75,8 +75,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             if (num > double_0 && num2 != 0)
             {
                 list_1.Add(num2);
-                Smethod0(list_0, int_0, num2, double_0, ref list_1);
-                Smethod0(list_0, num2, int_1, double_0, ref list_1);
+                Smethod0(unitPoints, int_0, num2, double_0, ref list_1);
+                Smethod0(unitPoints, num2, int_1, double_0, ref list_1);
             }
         }
 

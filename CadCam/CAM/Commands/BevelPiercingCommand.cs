@@ -34,48 +34,48 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is not null and CamCanvas;
         }
 
-        private void Method0(UnitPoint unitPoint_1)
+        private void Method0(UnitPoint unitPoint)
         {
             if (CurrentCanvas is not CamCanvas camCanvas)
             {
                 return;
             }
-            SelectedLeadPoint? selectedLeadPoint_0 = LeadSelectionHelper.GetLeadPoint(camCanvas, unitPoint_1);
-            if (selectedLeadPoint_0 == null)
+            SelectedLeadPoint? leadPoint = LeadSelectionHelper.GetLeadPoint(camCanvas, unitPoint);
+            if (leadPoint == null)
             {
                 return;
             }
-            if (selectedLeadPoint_0.ChildLeadPoint == null)
+            if (leadPoint.ChildLeadPoint == null)
             {
-                if (!Method_1(selectedLeadPoint_0.LeadPoint))
+                if (!Method_1(leadPoint.LeadPoint))
                 {
                     return;
                 }
-                selectedLeadPoint_0.LeadPoint.ToggleBevelPiercing();
+                leadPoint.LeadPoint.ToggleBevelPiercing();
             }
             else
             {
-                if (!Method_1(selectedLeadPoint_0.ChildLeadPoint))
+                if (!Method_1(leadPoint.ChildLeadPoint))
                 {
                     return;
                 }
-                selectedLeadPoint_0.ChildLeadPoint.ToggleBevelPiercing();
+                leadPoint.ChildLeadPoint.ToggleBevelPiercing();
             }
             camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
             {
-                camCanvas.ToolPath[selectedLeadPoint_0.LeadPointIndex] = selectedLeadPoint_0.OriginalLeadPoint;
+                camCanvas.ToolPath[leadPoint.LeadPointIndex] = leadPoint.OriginalLeadPoint;
             });
-            camCanvas.ToolPath[selectedLeadPoint_0.LeadPointIndex] = selectedLeadPoint_0.LeadPoint;
+            camCanvas.ToolPath[leadPoint.LeadPointIndex] = leadPoint.LeadPoint;
         }
 
-        private static bool Method_1(LeadPoint? leadPoint_0)
+        private static bool Method_1(LeadPoint? leadPoint)
         {
-            if (leadPoint_0 == null)
+            if (leadPoint == null)
             {
                 return false;
             }
-            IDrawObject? drawObject = leadPoint_0.DrawObjects.FirstOrDefault();
-            return drawObject != null && drawObject.ShapeParam.Bevel != null && (drawObject.ShapeParam.Bevel.TopAngle != 0.0 || drawObject.ShapeParam.Bevel.TopHeight != 0.0 || drawObject.ShapeParam.Bevel.BottomAngle != 0.0 || drawObject.ShapeParam.Bevel.BottomHeight != 0.0) && (leadPoint_0.Type != BevelCuttingType.Side || drawObject.ShapeParam.Bevel.SideHeight <= 0.0);
+            IDrawObject? drawObject = leadPoint.DrawObjects.FirstOrDefault();
+            return drawObject != null && drawObject.ShapeParam.Bevel != null && (drawObject.ShapeParam.Bevel.TopAngle != 0.0 || drawObject.ShapeParam.Bevel.TopHeight != 0.0 || drawObject.ShapeParam.Bevel.BottomAngle != 0.0 || drawObject.ShapeParam.Bevel.BottomHeight != 0.0) && (leadPoint.Type != BevelCuttingType.Side || drawObject.ShapeParam.Bevel.SideHeight <= 0.0);
         }
     }
 }

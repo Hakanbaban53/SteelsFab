@@ -28,11 +28,11 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public static CurveTool GetCurve(CurveParameter curveParameter0)
+        public static CurveTool GetCurve(CurveParameter curveParameter)
         {
-            CurveTool curveTool = new(curveParameter0);
-            ArgumentNullException.ThrowIfNull(curveParameter0);
-            curveParameter0.CloneExtraPropertiesTo(curveTool.CurveParam);
+            CurveTool curveTool = new(curveParameter);
+            ArgumentNullException.ThrowIfNull(curveParameter);
+            curveParameter.CloneExtraPropertiesTo(curveTool.CurveParam);
             return curveTool;
         }
 
@@ -116,15 +116,15 @@ namespace SteelsFab.CadCam.Shared.Core
         public override void RotateShape(double degree, UnitPoint referencePoint)
         {
             UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
-            UnitPoint[] array2 = [.. ShapeParam.Points];
+            UnitPoint[] unitPoints = [.. ShapeParam.Points];
             if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
-                array2 = [.. array2.Reverse()];
+                unitPoints = [.. unitPoints.Reverse()];
             }
-            for (int i = 0; i < array2.Length; i++)
+            for (int i = 0; i < unitPoints.Length; i++)
             {
                 ref UnitPoint reference = ref array[i];
-                reference = PointHelper.GetRotatedPoint(array2[i], referencePoint, degree);
+                reference = PointHelper.GetRotatedPoint(unitPoints[i], referencePoint, degree);
             }
             ShapeParam.Points = array;
             UnitPoint unitPoint_ = array[0];
@@ -152,17 +152,17 @@ namespace SteelsFab.CadCam.Shared.Core
             double yWhole = CurveParam.CenterPoint.YWhole;
             double radius = CurveParam.Radius;
             double num = CurveParam.StartAngle;
-            double num2 = CurveParam.EndAngle;
+            double endAngle = CurveParam.EndAngle;
             if (num < 0.0)
             {
                 num += 360.0;
             }
-            if (num2 < 0.0)
+            if (endAngle < 0.0)
             {
-                num2 += 360.0;
+                endAngle += 360.0;
             }
             num %= 360.0;
-            num2 %= 360.0;
+            endAngle %= 360.0;
             List<UnitPoint> list = [];
             double num3 = Math.Abs(CurveParam.SweepAngle);
             double num4 = num3 / 10.0;
@@ -183,7 +183,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 num7 = Math.PI / 180.0;
             }
             double num8 = num * (Math.PI / 180.0);
-            double num9 = num2 * (Math.PI / 180.0);
+            double num9 = endAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
                 X = (Math.Cos(num8) * radius) + xWhole,
@@ -192,7 +192,7 @@ namespace SteelsFab.CadCam.Shared.Core
             list.Add(item);
             if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
-                if (num < num2)
+                if (num < endAngle)
                 {
                     for (double num10 = num8 - num7; num10 >= 0.0; num10 -= num7)
                     {
@@ -226,7 +226,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
             }
-            else if (num > num2)
+            else if (num > endAngle)
             {
                 for (double num13 = num8 + num7; num13 <= Math.PI * 2.0; num13 += num7)
                 {
@@ -272,18 +272,18 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num16 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
             double num17 = (CurveParam.Radius * CurveParam.Radius / num16) - CurveParam.Radius;
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             int num18 = list.Count - 1;
             for (int i = 1; i < num18; i++)
             {
                 UnitPoint unitPoint = list[i] - CurveParam.CenterPoint;
                 double double_ = num17 * unitPoint.XWhole / CurveParam.Radius;
                 double double_2 = num17 * unitPoint.YWhole / CurveParam.Radius;
-                list2.Add(list[i] + new UnitPoint(double_, double_2));
+                unitPoints.Add(list[i] + new UnitPoint(double_, double_2));
             }
-            list2.Insert(0, list.First());
-            list2.Add(list.Last());
-            return [.. list2];
+            unitPoints.Insert(0, list.First());
+            unitPoints.Add(list.Last());
+            return [.. unitPoints];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -296,13 +296,13 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 num += 360.0;
             }
-            double num2 = CurveParam.EndAngle;
-            if (num2 < 0.0)
+            double endAngle = CurveParam.EndAngle;
+            if (endAngle < 0.0)
             {
-                num2 += 360.0;
+                endAngle += 360.0;
             }
             num %= 360.0;
-            num2 %= 360.0;
+            endAngle %= 360.0;
             List<UnitPoint> list = [];
             double a = Math.Abs(CurveParam.SweepAngle);
             int num3 = 4;
@@ -314,7 +314,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 num5 = Math.PI / 180.0;
             }
             double num6 = num * (Math.PI / 180.0);
-            double num7 = num2 * (Math.PI / 180.0);
+            double num7 = endAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
                 X = (Math.Cos(num6) * radius) + xWhole,
@@ -323,7 +323,7 @@ namespace SteelsFab.CadCam.Shared.Core
             list.Add(item);
             if (CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
-                if (num < num2)
+                if (num < endAngle)
                 {
                     for (double num8 = num6 - num5; num8 >= 0.0; num8 -= num5)
                     {
@@ -357,7 +357,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                 }
             }
-            else if (num > num2)
+            else if (num > endAngle)
             {
                 for (double num11 = num6 + num5; num11 <= Math.PI * 2.0; num11 += num5)
                 {
@@ -403,18 +403,18 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num14 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
             double num15 = (CurveParam.Radius * CurveParam.Radius / num14) - CurveParam.Radius;
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             int num16 = list.Count - 1;
             for (int i = 1; i < num16; i++)
             {
                 UnitPoint unitPoint = list[i] - CurveParam.CenterPoint;
                 double double_ = num15 * unitPoint.XWhole / CurveParam.Radius;
                 double double_2 = num15 * unitPoint.YWhole / CurveParam.Radius;
-                list2.Add(list[i] + new UnitPoint(double_, double_2));
+                unitPoints.Add(list[i] + new UnitPoint(double_, double_2));
             }
-            list2.Insert(0, list.First());
-            list2.Add(list.Last());
-            return [.. list2];
+            unitPoints.Insert(0, list.First());
+            unitPoints.Add(list.Last());
+            return [.. unitPoints];
         }
 
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
@@ -453,8 +453,8 @@ namespace SteelsFab.CadCam.Shared.Core
             _ = ShapeParam.HasBevel() ? ShapeParam.Bevel.CAxisEndAngle : double.NaN;
             if (ShapeParam.HasBevel())
             {
-                double num3 = ShapeParam.Bevel.CAxisEndAngle;
-                text = ExportGCodeCommand.GetBevelString(ShapeParam.Bevel, num3, bevelCutting);
+                double cAxisEndAngle = ShapeParam.Bevel.CAxisEndAngle;
+                text = ExportGCodeCommand.GetBevelString(ShapeParam.Bevel, cAxisEndAngle, bevelCutting);
             }
             if (string.IsNullOrEmpty(text) && hasBevelLead && bevelCutting == BevelCuttingType.Side)
             {

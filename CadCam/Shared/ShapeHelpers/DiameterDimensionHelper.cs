@@ -8,15 +8,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class DiameterDimensionHelper
     {
-        public static List<IDrawObject> GetDimensionObjects(IDrawObject? idrawObject0, UnitPoint unitPoint0, CommonEnums.DimensionType dimensionType0)
+        public static List<IDrawObject> GetDimensionObjects(IDrawObject? drawObject, UnitPoint unitPoint0, CommonEnums.DimensionType dimensionType0)
         {
             double dimensionArrowLength = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
             List<IDrawObject> list = [];
             CurveTool? curveTool = null;
-            ArgumentNullException.ThrowIfNull(idrawObject0);
-            switch (idrawObject0)
+            ArgumentNullException.ThrowIfNull(drawObject);
+            switch (drawObject)
             {
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     curveTool = curve;

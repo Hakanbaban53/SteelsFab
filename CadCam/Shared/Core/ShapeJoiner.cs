@@ -5,21 +5,21 @@ using System.Linq;
 
 internal class ShapeJoiner
 {
-    internal static List<JoinTool>? Join(List<IDrawObject> list_0)
+    internal static List<JoinTool>? Join(List<IDrawObject> drawObjects)
     {
-        return Smethod6(Smethod2(list_0));
+        return Smethod6(Smethod2(drawObjects));
     }
 
-    internal static List<IDrawObject> FilterJoinableShapes(List<IDrawObject> list_0)
+    internal static List<IDrawObject> FilterJoinableShapes(List<IDrawObject> drawObjects)
     {
-        if (list_0.IsNullOrEmpty())
+        if (drawObjects.IsNullOrEmpty())
         {
-            return list_0;
+            return drawObjects;
         }
         List<IDrawObject> list = [];
-        for (int i = 0; i < list_0.Count; i++)
+        for (int i = 0; i < drawObjects.Count; i++)
         {
-            IDrawObject drawObject = list_0[i];
+            IDrawObject drawObject = drawObjects[i];
             if (Smethod1(drawObject))
             {
                 list.Add(drawObject);
@@ -28,9 +28,9 @@ internal class ShapeJoiner
         return list;
     }
 
-    private static bool Smethod1(IDrawObject idrawObject_0)
+    private static bool Smethod1(IDrawObject drawObject)
     {
-        return idrawObject_0 != null && !idrawObject_0.IsDxfHatch && idrawObject_0.ObjectType switch
+        return drawObject != null && !drawObject.IsDxfHatch && drawObject.ObjectType switch
         {
             CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Curve or CommonEnums.EShape.Spline or CommonEnums.EShape.JoinTool => true,
             CommonEnums.EShape.Circle => throw new System.NotImplementedException(),
@@ -160,24 +160,24 @@ internal class ShapeJoiner
                 List<IDrawObject> list = list_0[i];
                 List<IDrawObject> list2 = list_0[nextIndex];
                 IDrawObject? idrawObject_ = list.LastOrDefault();
-                IDrawObject? idrawObject_2 = list2.FirstOrDefault();
-                if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, double_0)))
+                IDrawObject? drawObject = list2.FirstOrDefault();
+                if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0)))
                 {
                     idrawObject_ = list.LastOrDefault();
-                    idrawObject_2 = list2.LastOrDefault();
-                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, double_0);
+                    drawObject = list2.LastOrDefault();
+                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0);
                 }
                 if (!flag)
                 {
                     idrawObject_ = list.FirstOrDefault();
-                    idrawObject_2 = list2.LastOrDefault();
-                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, double_0);
+                    drawObject = list2.LastOrDefault();
+                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0);
                 }
                 if (!flag)
                 {
                     idrawObject_ = list.FirstOrDefault();
-                    idrawObject_2 = list2.FirstOrDefault();
-                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, double_0);
+                    drawObject = list2.FirstOrDefault();
+                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0);
                 }
                 if (flag)
                 {
@@ -225,16 +225,16 @@ internal class ShapeJoiner
         return list_0;
     }
 
-    private static List<IDrawObject> Smethod5(List<IDrawObject> list_0)
+    private static List<IDrawObject> Smethod5(List<IDrawObject> drawObjects)
     {
-        if (list_0.IsNullOrEmpty())
+        if (drawObjects.IsNullOrEmpty())
         {
-            return list_0;
+            return drawObjects;
         }
         List<IDrawObject> list = [];
-        for (int i = 0; i < list_0.Count; i++)
+        for (int i = 0; i < drawObjects.Count; i++)
         {
-            IDrawObject drawObject = list_0[i];
+            IDrawObject drawObject = drawObjects[i];
             if (drawObject != null)
             {
                 if (drawObject is JoinTool joinTool)

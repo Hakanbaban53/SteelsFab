@@ -110,12 +110,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref list_);
             }
-            NewLeadPointInput newLeadPointInput_1 = new(TargetCloseShape, newLeadPointInput0.TargetCamShape, newLeadPointInput0.NestedShapesOrEmpty, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
+            NewLeadPointInput newLeadPointInput = new(TargetCloseShape, newLeadPointInput0.TargetCamShape, newLeadPointInput0.NestedShapesOrEmpty, newLeadPointInput0.Validity, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.Configuration)
             {
                 OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape,
                 BevelType = Type
             };
-            if (!TryPlaceReversedLeads(newLeadPointInput_1, this, bool0, bool1))
+            if (!TryPlaceReversedLeads(newLeadPointInput, this, bool0, bool1))
             {
                 CuttingDrawingObjects = null;
                 throw new LeadPointFailedException();
@@ -127,57 +127,57 @@ namespace SteelsFab.CadCam.CAM.Lead
             CuttingDrawingObjects = null;
         }
 
-        private bool TryPlaceLeads(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
+        private bool TryPlaceLeads(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, bool bool_0, bool bool_1)
         {
-            List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
+            List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> drawObjects2 = drawObjects;
             bool bool_2 = true;
-            leadPoint_0.DrawObjects = drawObjects2;
+            leadPoint.DrawObjects = drawObjects2;
             Configuration configuration = Configuration.GetConfiguration();
-            IDrawObject drawObject = leadPoint_0.DrawObjects.First();
+            IDrawObject drawObject = leadPoint.DrawObjects.First();
             while (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
-                _ = leadPoint_0.DrawObjects.Remove(drawObject);
-                drawObject = leadPoint_0.DrawObjects.First();
+                _ = leadPoint.DrawObjects.Remove(drawObject);
+                drawObject = leadPoint.DrawObjects.First();
             }
-            IDrawObject drawObject2 = leadPoint_0.DrawObjects.Last();
+            IDrawObject drawObject2 = leadPoint.DrawObjects.Last();
             while (drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
-                _ = leadPoint_0.DrawObjects.Remove(drawObject2);
-                drawObject2 = leadPoint_0.DrawObjects.Last();
+                _ = leadPoint.DrawObjects.Remove(drawObject2);
+                drawObject2 = leadPoint.DrawObjects.Last();
             }
             UnitPoint startPoint = ShapeHelper.GetStartPoint(drawObject);
             UnitPoint endPoint = ShapeHelper.GetEndPoint(drawObject2);
-            leadPoint_0.LiPointOnShape = startPoint;
-            leadPoint_0.LoPointOnShape = endPoint;
+            leadPoint.LiPointOnShape = startPoint;
+            leadPoint.LoPointOnShape = endPoint;
             if (isInnerCloseShape)
             {
-                bool bool_3 = newLeadPointInput_0.IsAllowedToValidate;
+                bool bool_3 = newLeadPointInput.IsAllowedToValidate;
                 return bool_0
-                    ? newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
-                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
-                    : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
-                    : TryRestoreCornerLeads(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
+                    ? newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
+                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput.NestedShapesOrEmpty, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput.Configuration, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction)
+                    : newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                    : TryRestoreCornerLeads(drawObject, drawObject2, leadPoint, startPoint, endPoint, configuration, newLeadPointInput.BevelType, ref bool_2, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
             }
             if (bool_1)
             {
-                return TryTrimLeadOut(leadPoint_0, LeadFormulas.Smethod1(newLeadPointInput_0.Configuration, leadPoint_0.IsOuterLead));
+                return TryTrimLeadOut(leadPoint, LeadFormulas.Smethod1(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
             }
             if (bool_0)
             {
-                bool bool_4 = newLeadPointInput_0.IsAllowedToValidate;
-                return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool2: true)
-                    : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
+                bool bool_4 = newLeadPointInput.IsAllowedToValidate;
+                return newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref bool_4, bool2: true)
+                    : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput.NestedShapesOrEmpty, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput.Configuration, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction);
             }
-            return TryPlaceCornerLeads(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
+            return TryPlaceCornerLeads(drawObject, drawObject2, leadPoint, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput.BevelType, ref bool_2, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
         }
 
-        private bool TryPlaceReversedLeads(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
+        private bool TryPlaceReversedLeads(NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, bool bool_0, bool bool_1)
         {
-            if (leadPoint_0.CuttingDrawingObjects is not { Count: > 0 } cuttingDrawingObjects)
+            if (leadPoint.CuttingDrawingObjects is not { Count: > 0 } cuttingDrawingObjects)
             {
                 return false;
             }
@@ -187,7 +187,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             while (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
             {
                 _ = cuttingDrawingObjects.Remove(drawObject);
-                drawObject = leadPoint_0.DrawObjects.First();
+                drawObject = leadPoint.DrawObjects.First();
             }
             IDrawObject drawObject2 = cuttingDrawingObjects.Last();
             while (drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
@@ -197,73 +197,73 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             UnitPoint startPoint = ShapeHelper.GetStartPoint(drawObject);
             UnitPoint endPoint = ShapeHelper.GetEndPoint(drawObject2);
-            leadPoint_0.LiPointOnShape = startPoint;
-            leadPoint_0.LoPointOnShape = endPoint;
+            leadPoint.LiPointOnShape = startPoint;
+            leadPoint.LoPointOnShape = endPoint;
             if (isInnerCloseShape)
             {
-                bool bool_3 = newLeadPointInput_0.IsAllowedToValidate;
+                bool bool_3 = newLeadPointInput.IsAllowedToValidate;
                 return bool_0
-                    ? newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
-                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
-                    : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_3, bool2: false)
-                    : TryRestoreCornerLeads(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
+                    ? newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
+                        ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput.NestedShapesOrEmpty, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput.Configuration, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction)
+                    : newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref bool_3, bool2: false)
+                    : TryRestoreCornerLeads(drawObject, drawObject2, leadPoint, startPoint, endPoint, configuration, newLeadPointInput.BevelType, ref bool_2, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
             }
             if (bool_1)
             {
-                return TryTrimReversedLeadOut(leadPoint_0, LeadFormulas.Smethod1(newLeadPointInput_0.Configuration, leadPoint_0.IsOuterLead));
+                return TryTrimReversedLeadOut(leadPoint, LeadFormulas.Smethod1(newLeadPointInput.Configuration, leadPoint.IsOuterLead));
             }
             if (bool_0)
             {
-                bool bool_4 = newLeadPointInput_0.IsAllowedToValidate;
-                return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
-                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool2: true)
-                    : MicroJointLeadPoint.GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(this, newLeadPointInput_0.NestedShapesOrEmpty, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
+                bool bool_4 = newLeadPointInput.IsAllowedToValidate;
+                return newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings
+                    ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput.NestedShapesOrEmpty, ref bool_4, bool2: true)
+                    : MicroJointLeadPoint.GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(this, newLeadPointInput.NestedShapesOrEmpty, ref bool_4, bool1: false, OriginalSideCloseShape, newLeadPointInput.Configuration, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction);
             }
-            return TryPlaceCornerLeads(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.WarnIntersectionAction);
+            return TryPlaceCornerLeads(drawObject, drawObject2, leadPoint, startPoint, endPoint, isInnerCloseShape, configuration, newLeadPointInput.BevelType, ref bool_2, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.WarnIntersectionAction);
         }
 
-        private static void UpdatePiercingHole(LeadPoint leadPoint_0, Configuration? configuration_0)
+        private static void UpdatePiercingHole(LeadPoint leadPoint, Configuration? configuration)
         {
-            if (LeadHelper.HasLeadInPoint(leadPoint_0))
+            if (LeadHelper.HasLeadInPoint(leadPoint))
             {
-                configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.SetPiercingHoleForLead(leadPoint_0, LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                configuration ??= Configuration.GetConfiguration();
+                LeadHelper.SetPiercingHoleForLead(leadPoint, LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead), configuration.IsLaserMachine);
             }
         }
 
-        private bool TryPlaceCornerLeads(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool>? func_0)
+        private bool TryPlaceCornerLeads(IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadPoint leadPoint, UnitPoint liPointOnShape, UnitPoint loPointOnShape, bool bool_0, Configuration configuration, BevelCuttingType bevelCuttingType, ref bool bool_1, List<CAMShapeTool> camShapes, Func<bool>? func_0)
         {
-            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
-            leadPoint_0.LiPointOnShape = unitPoint_0;
-            if (idrawObject_0 is LineTool line)
+            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(firstDrawObject, bevelCuttingType);
+            leadPoint.LiPointOnShape = liPointOnShape;
+            if (firstDrawObject is LineTool line)
             {
-                PlaceLeadInOnLine(line, leadPoint_0, configuration_0);
+                PlaceLeadInOnLine(line, leadPoint, configuration);
             }
             else
             {
-                if (idrawObject_0 is not CurveTool curveTool)
+                if (firstDrawObject is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                PlaceLeadInOnCurve(curveTool, leadPoint_0, bool_0, configuration_0);
+                PlaceLeadInOnCurve(curveTool, leadPoint, bool_0, configuration);
             }
-            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
-            leadPoint_0.LoPointOnShape = unitPoint_1;
-            if (idrawObject_1 is LineTool line2)
+            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(secondDrawObject, bevelCuttingType);
+            leadPoint.LoPointOnShape = loPointOnShape;
+            if (secondDrawObject is LineTool line2)
             {
-                PlaceLeadOutOnLine(line2, leadPoint_0, configuration_0);
+                PlaceLeadOutOnLine(line2, leadPoint, configuration);
             }
             else
             {
-                if (idrawObject_1 is not CurveTool curveTool2)
+                if (secondDrawObject is not CurveTool curve)
                 {
                     throw new NotImplementedException();
                 }
-                PlaceLeadOutOnCurve(curveTool2, leadPoint_0, bool_0, configuration_0);
+                PlaceLeadOutOnCurve(curve, leadPoint, bool_0, configuration);
             }
-            if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0) && func_0 != null)
+            if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes) && func_0 != null)
             {
                 _ = func_0();
                 if (!LeadPartCheckState.bool_3)
@@ -272,65 +272,65 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 bool_1 = false;
             }
-            if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint_0))
+            if (!LeadStrategyHelper.TryApplyLeadBevels(leadPoint))
             {
                 return false;
             }
-            UpdatePiercingHole(leadPoint_0, configuration_0);
+            UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
-        private static void PlaceLeadInOnLine(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void PlaceLeadInOnLine(IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration)
         {
-            double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
-            bool isLeadInAsArcSelected = leadPoint_0.IsLeadInAsArcSelected;
-            double double_ = leadPoint_0.LeadInLength;
-            double double_2 = leadPoint_0.LeadInRadius;
-            double leadInAngle = leadPoint_0.LeadInAngle;
-            double double_3 = leadPoint_0.LeadInLength;
-            bool isModified = leadPoint_0.IsModified;
+            double shapeAngle = ShapeHelper.GetShapeAngle(drawObject);
+            bool isLeadInAsArcSelected = leadPoint.IsLeadInAsArcSelected;
+            double double_ = leadPoint.LeadInLength;
+            double leadInRadius = leadPoint.LeadInRadius;
+            double leadInAngle = leadPoint.LeadInAngle;
+            double leadInLength = leadPoint.LeadInLength;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_2, ref double_, ref double_3, ref double_4, ref double_5, ref double_6);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_, ref leadInLength, ref double_4, ref double_5, ref double_6);
             }
-            double num = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
             bool useManualLeadInLeadOutSettings;
-            if (!(useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings))
+            if (!(useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings))
             {
-                leadPoint_0.IsLeadInAsArcSelected = false;
-                isLeadInAsArcSelected = leadPoint_0.IsLeadInAsArcSelected;
+                leadPoint.IsLeadInAsArcSelected = false;
+                isLeadInAsArcSelected = leadPoint.IsLeadInAsArcSelected;
             }
             if (isLeadInAsArcSelected)
             {
-                if (double_ != 0.0 && double_2 != 0.0)
+                if (double_ != 0.0 && leadInRadius != 0.0)
                 {
                     if (!useManualLeadInLeadOutSettings)
                     {
-                        double_2 = 3.0 * num;
-                        double_ = (double_2 * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
+                        leadInRadius = 3.0 * num;
+                        double_ = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
                     }
-                    double num2 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
-                    UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), double_2, bool0: false);
-                    double num3 = LineHelper.LineAngle(unitPoint, leadPoint_0.LiPointOnShape);
-                    if (double_ != 0.0 && double_2 != 0.0)
+                    double num2 = double_ / (Math.PI * 2.0 * leadInRadius) * 360.0;
+                    UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), leadInRadius, bool0: false);
+                    double num3 = LineHelper.LineAngle(unitPoint, leadPoint.LiPointOnShape);
+                    if (double_ != 0.0 && leadInRadius != 0.0)
                     {
                         double double_7 = num3 - num2;
-                        leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, double_2, double_7, bool0: true);
-                        leadPoint_0.LeadInArcCenterPoint = unitPoint;
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInRadius, double_7, bool0: true);
+                        leadPoint.LeadInArcCenterPoint = unitPoint;
                     }
                     else
                     {
-                        leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                        leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                        leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                        leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                     }
                 }
                 else
                 {
-                    leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                    leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                    leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                    leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                 }
                 return;
             }
@@ -341,436 +341,436 @@ namespace SteelsFab.CadCam.CAM.Lead
                 num5 = num4 + 180.0;
                 if (!isModified)
                 {
-                    double_3 = (2.0 * num) + MExtraOffsetDistance;
+                    leadInLength = (2.0 * num) + MExtraOffsetDistance;
                 }
             }
             else
             {
                 num5 = shapeAngle + 180.0 - leadInAngle;
             }
-            leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, double_3, num5, bool0: true);
-            leadPoint_0.LeadInLength = double_3;
-            leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
+            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, num5, bool0: true);
+            leadPoint.LeadInLength = leadInLength;
+            leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
         }
 
-        private static void PlaceLeadOutOnLine(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void PlaceLeadOutOnLine(IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration)
         {
-            double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
-            bool isLeadOutAsArcSelected = leadPoint_0.IsLeadOutAsArcSelected;
-            double double_ = leadPoint_0.LeadOutLength;
-            double double_2 = leadPoint_0.LeadOutRadius;
-            double double_3 = leadPoint_0.LeadOutLength;
-            double num = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
-            if (configuration_0.IsLaserMachine)
+            double shapeAngle = ShapeHelper.GetShapeAngle(drawObject);
+            bool isLeadOutAsArcSelected = leadPoint.IsLeadOutAsArcSelected;
+            double double_ = leadPoint.LeadOutLength;
+            double leadOutRadius = leadPoint.LeadOutRadius;
+            double leadOutLength = leadPoint.LeadOutLength;
+            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            if (configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.ResetValues(ref double_, ref double_2, ref double_3);
-                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref double_, ref leadOutRadius, ref leadOutLength);
+                LeadStrategyHelper.ResetLeadOut(leadPoint);
             }
-            bool isModified = leadPoint_0.IsModified;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_4, ref double_5, ref double_6, ref double_2, ref double_, ref double_3);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref double_4, ref double_5, ref double_6, ref leadOutRadius, ref double_, ref leadOutLength);
             }
             bool useManualLeadInLeadOutSettings;
-            if (!(useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings))
+            if (!(useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings))
             {
-                leadPoint_0.IsLeadOutAsArcSelected = false;
-                isLeadOutAsArcSelected = leadPoint_0.IsLeadOutAsArcSelected;
+                leadPoint.IsLeadOutAsArcSelected = false;
+                isLeadOutAsArcSelected = leadPoint.IsLeadOutAsArcSelected;
             }
             if (isLeadOutAsArcSelected)
             {
-                if (isInnerCloseShape && leadPoint_0.Type != BevelCuttingType.Side)
+                if (isInnerCloseShape && leadPoint.Type != BevelCuttingType.Side)
                 {
                     double_ = 0.0;
-                    double_2 = 0.0;
+                    leadOutRadius = 0.0;
                 }
-                if (double_ != 0.0 && double_2 != 0.0)
+                if (double_ != 0.0 && leadOutRadius != 0.0)
                 {
-                    double num2 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
-                    UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), double_2, bool0: false);
-                    double num3 = LineHelper.LineAngle(unitPoint, leadPoint_0.LoPointOnShape);
+                    double num2 = double_ / (Math.PI * 2.0 * leadOutRadius) * 360.0;
+                    UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), leadOutRadius, bool0: false);
+                    double num3 = LineHelper.LineAngle(unitPoint, leadPoint.LoPointOnShape);
                     double double_7 = num3 + num2;
-                    leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, double_2, double_7, bool0: true);
-                    leadPoint_0.LeadOutArcCenterPoint = unitPoint;
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadOutRadius, double_7, bool0: true);
+                    leadPoint.LeadOutArcCenterPoint = unitPoint;
                 }
                 else
                 {
-                    leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                    leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                    leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                    leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
                 }
                 return;
             }
-            double double_8 = shapeAngle + leadPoint_0.LeadOutAngle;
+            double double_8 = shapeAngle + leadPoint.LeadOutAngle;
             if (!useManualLeadInLeadOutSettings)
             {
                 shapeAngle += 180.0;
                 double_8 = shapeAngle + 180.0;
                 if (!isModified)
                 {
-                    double_3 = num + MExtraOffsetDistance;
+                    leadOutLength = num + MExtraOffsetDistance;
                 }
             }
-            if (isInnerCloseShape && leadPoint_0.Type != BevelCuttingType.Side)
+            if (isInnerCloseShape && leadPoint.Type != BevelCuttingType.Side)
             {
-                double_3 = 0.0;
+                leadOutLength = 0.0;
             }
-            leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, double_8, bool0: true);
-            leadPoint_0.LeadOutLength = double_3;
-            leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
+            leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, double_8, bool0: true);
+            leadPoint.LeadOutLength = leadOutLength;
+            leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
         }
 
-        private void PlaceLeadInOnCurve(CurveTool curveTool_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0)
+        private void PlaceLeadInOnCurve(CurveTool curve, LeadPoint leadPoint, bool bool_0, Configuration configuration)
         {
-            double double_ = leadPoint_0.LeadInLength;
-            double double_2 = leadPoint_0.LeadInRadius;
-            double double_3 = leadPoint_0.LeadInLength;
-            bool isModified = leadPoint_0.IsModified;
+            double double_ = leadPoint.LeadInLength;
+            double leadInRadius = leadPoint.LeadInRadius;
+            double leadInLength = leadPoint.LeadInLength;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_2, ref double_, ref double_3, ref double_4, ref double_5, ref double_6);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_, ref leadInLength, ref double_4, ref double_5, ref double_6);
             }
-            bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
-            double num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
+            bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
+            double num = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LiPointOnShape);
             CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
             if (bool_0)
             {
                 if (useManualLeadInLeadOutSettings)
                 {
-                    if (leadPoint_0.IsLeadInAsArcSelected)
+                    if (leadPoint.IsLeadInAsArcSelected)
                     {
-                        if (leadPoint_0.LeadInLength == 0.0 && leadPoint_0.LeadInRadius == 0.0)
+                        if (leadPoint.LeadInLength == 0.0 && leadPoint.LeadInRadius == 0.0)
                         {
-                            leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                            leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                            leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                            leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                             return;
                         }
-                        double num2 = leadPoint_0.LeadInLength / (Math.PI * 2.0 * leadPoint_0.LeadInRadius) * 360.0;
-                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                        double num2 = leadPoint.LeadInLength / (Math.PI * 2.0 * leadPoint.LeadInRadius) * 360.0;
+                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                         {
-                            num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                            num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                         }
-                        UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num) : ConversionHelper.DegressToRadians(num + 180.0), leadPoint_0.LeadInRadius, bool0: false);
+                        UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num) : ConversionHelper.DegressToRadians(num + 180.0), leadPoint.LeadInRadius, bool0: false);
                         double double_7 = (!bool_0) ? (num - num2 + 180.0) : (num - num2);
-                        leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint_0.LeadInRadius, double_7, bool0: true);
-                        leadPoint_0.LeadInArcCenterPoint = unitPoint;
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadInRadius, double_7, bool0: true);
+                        leadPoint.LeadInArcCenterPoint = unitPoint;
                     }
-                    else if (leadPoint_0.LeadInLength == 0.0)
+                    else if (leadPoint.LeadInLength == 0.0)
                     {
-                        leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                        leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                        leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                        leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                     }
                     else
                     {
-                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                         {
-                            num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                            num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                         }
-                        double double_8 = (!bool_0) ? (num + 90.0 - leadPoint_0.LeadInAngle) : (num - 90.0 - leadPoint_0.LeadInAngle);
-                        leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadPoint_0.LeadInLength, double_8, bool0: true);
+                        double double_8 = (!bool_0) ? (num + 90.0 - leadPoint.LeadInAngle) : (num - 90.0 - leadPoint.LeadInAngle);
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, double_8, bool0: true);
                     }
                     return;
                 }
-                leadPoint_0.IsLeadInAsArcSelected = true;
-                double_2 = 3.0 * cuttingOffset;
-                double_ = (double_2 * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
-                IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
+                leadPoint.IsLeadInAsArcSelected = true;
+                leadInRadius = 3.0 * cuttingOffset;
+                double_ = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
+                IDrawObject originalSideObject = GetOriginalSideObject(curve);
                 double double_9 = -1.0;
-                if (originalSideObject == curveTool_0)
+                if (originalSideObject == curve)
                 {
-                    double_9 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
+                    double_9 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint.Type);
                 }
                 if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_9))
                     {
-                        num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                     }
                 }
                 else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_9))
                 {
-                    num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                    num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                 }
-                double num3 = curveTool_0.CurveParam.Radius * 2.0;
+                double num3 = curve.CurveParam.Radius * 2.0;
                 if (num3.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
                 {
-                    double_2 = num3 / 4.0;
+                    leadInRadius = num3 / 4.0;
                     double_ = 0.79 * num3;
-                    leadPoint_0.LeadInRadius = double_2;
-                    leadPoint_0.LeadInLength = double_;
+                    leadPoint.LeadInRadius = leadInRadius;
+                    leadPoint.LeadInLength = double_;
                 }
-                double num4 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
-                UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(num + 180.0), double_2, bool0: false);
+                double num4 = double_ / (Math.PI * 2.0 * leadInRadius) * 360.0;
+                UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(num + 180.0), leadInRadius, bool0: false);
                 double double_10 = num - num4;
-                leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint2, double_2, double_10, bool0: true);
-                leadPoint_0.LeadInArcCenterPoint = unitPoint2;
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint2, leadInRadius, double_10, bool0: true);
+                leadPoint.LeadInArcCenterPoint = unitPoint2;
                 return;
             }
             if (useManualLeadInLeadOutSettings)
             {
-                if (leadPoint_0.IsLeadInAsArcSelected)
+                if (leadPoint.IsLeadInAsArcSelected)
                 {
-                    if (leadPoint_0.LeadInLength == 0.0 && leadPoint_0.LeadInRadius == 0.0)
+                    if (leadPoint.LeadInLength == 0.0 && leadPoint.LeadInRadius == 0.0)
                     {
-                        leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                        leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                        leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                        leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                         return;
                     }
-                    double num5 = leadPoint_0.LeadInLength / (Math.PI * 2.0 * leadPoint_0.LeadInRadius) * 360.0;
-                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                    double num5 = leadPoint.LeadInLength / (Math.PI * 2.0 * leadPoint.LeadInRadius) * 360.0;
+                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                     {
-                        num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                     }
-                    UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num) : ConversionHelper.DegressToRadians(num + 180.0), leadPoint_0.LeadInRadius, bool0: false);
+                    UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num) : ConversionHelper.DegressToRadians(num + 180.0), leadPoint.LeadInRadius, bool0: false);
                     double double_11 = (!bool_0) ? (num - num5 + 180.0) : (num - num5);
-                    leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint_0.LeadInRadius, double_11, bool0: true);
-                    leadPoint_0.LeadInArcCenterPoint = unitPoint3;
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint.LeadInRadius, double_11, bool0: true);
+                    leadPoint.LeadInArcCenterPoint = unitPoint3;
                 }
-                else if (leadPoint_0.LeadInLength == 0.0)
+                else if (leadPoint.LeadInLength == 0.0)
                 {
-                    leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                    leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                    leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                    leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                 }
                 else
                 {
-                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                     {
-                        num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                     }
-                    double double_12 = (!bool_0) ? (num + 90.0 - leadPoint_0.LeadInAngle) : (num - 90.0 - leadPoint_0.LeadInAngle);
-                    leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadPoint_0.LeadInLength, double_12, bool0: true);
+                    double double_12 = (!bool_0) ? (num + 90.0 - leadPoint.LeadInAngle) : (num - 90.0 - leadPoint.LeadInAngle);
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadPoint.LeadInLength, double_12, bool0: true);
                 }
                 return;
             }
-            leadPoint_0.IsLeadInAsArcSelected = true;
+            leadPoint.IsLeadInAsArcSelected = true;
             if (!isModified)
             {
-                double_2 = 3.0 * cuttingOffset;
-                double_ = (double_2 * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
+                leadInRadius = 3.0 * cuttingOffset;
+                double_ = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
             }
-            if (double_ != 0.0 && double_2 != 0.0)
+            if (double_ != 0.0 && leadInRadius != 0.0)
             {
-                num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
-                IDrawObject originalSideObject2 = GetOriginalSideObject(curveTool_0);
+                num = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LiPointOnShape);
+                IDrawObject originalSideObject2 = GetOriginalSideObject(curve);
                 double double_13 = -1.0;
-                if (originalSideObject2 == curveTool_0)
+                if (originalSideObject2 == curve)
                 {
-                    double_13 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint_0.Type);
+                    double_13 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint.Type);
                 }
                 if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject2, double_13))
                     {
-                        num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                     }
                 }
                 else if (originalSideObject2.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_13))
                 {
-                    num = LineHelper.LineAngle(leadPoint_0.LiPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                    num = LineHelper.LineAngle(leadPoint.LiPointOnShape, curve.CurveParam.CenterPoint);
                 }
-                double num6 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
-                UnitPoint unitPoint4 = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(num), double_2, bool0: false);
-                double num7 = num - num6 + 180.0;
-                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
+                double num6 = double_ / (Math.PI * 2.0 * leadInRadius) * 360.0;
+                UnitPoint unitPoint4 = HitUtil.LineEndpoint(leadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(num), leadInRadius, bool0: false);
+                double leadInAngle = num - num6 + 180.0;
+                if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    num7 = num + num6 + 180.0;
+                    leadInAngle = num + num6 + 180.0;
                 }
-                leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint4, double_2, num7, bool0: true);
-                leadPoint_0.LeadInArcCenterPoint = unitPoint4;
-                leadPoint_0.LeadInLength = double_;
-                leadPoint_0.LeadInRadius = double_2;
-                leadPoint_0.LeadInAngle = num7;
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint4, leadInRadius, leadInAngle, bool0: true);
+                leadPoint.LeadInArcCenterPoint = unitPoint4;
+                leadPoint.LeadInLength = double_;
+                leadPoint.LeadInRadius = leadInRadius;
+                leadPoint.LeadInAngle = leadInAngle;
             }
             else
             {
-                leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
             }
         }
 
-        private void PlaceLeadOutOnCurve(CurveTool curveTool_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0)
+        private void PlaceLeadOutOnCurve(CurveTool curve, LeadPoint leadPoint, bool bool_0, Configuration configuration)
         {
-            double double_ = leadPoint_0.LeadOutLength;
-            double double_2 = leadPoint_0.LeadOutRadius;
-            double double_3 = leadPoint_0.LeadOutLength;
-            if (configuration_0.IsLaserMachine)
+            double double_ = leadPoint.LeadOutLength;
+            double leadOutRadius = leadPoint.LeadOutRadius;
+            double leadOutLength = leadPoint.LeadOutLength;
+            if (configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.ResetValues(ref double_, ref double_2, ref double_3);
-                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref double_, ref leadOutRadius, ref leadOutLength);
+                LeadStrategyHelper.ResetLeadOut(leadPoint);
             }
-            bool isModified = leadPoint_0.IsModified;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_4, ref double_5, ref double_6, ref double_2, ref double_, ref double_3);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref double_4, ref double_5, ref double_6, ref leadOutRadius, ref double_, ref leadOutLength);
             }
-            double num = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
-            bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
-            double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
+            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
+            bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
+            double num2 = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LoPointOnShape);
             CloseShapeTool? originalSideCloseShape = OriginalSideCloseShape;
             if (bool_0)
             {
                 if (useManualLeadInLeadOutSettings)
                 {
-                    if (leadPoint_0.IsLeadOutAsArcSelected)
+                    if (leadPoint.IsLeadOutAsArcSelected)
                     {
-                        if (leadPoint_0.LeadOutLength == 0.0 && leadPoint_0.LeadOutRadius == 0.0)
+                        if (leadPoint.LeadOutLength == 0.0 && leadPoint.LeadOutRadius == 0.0)
                         {
-                            leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                            leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                            leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                            leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
                             return;
                         }
-                        double num3 = leadPoint_0.LeadOutLength / (Math.PI * 2.0 * leadPoint_0.LeadOutRadius) * 360.0;
-                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                        double num3 = leadPoint.LeadOutLength / (Math.PI * 2.0 * leadPoint.LeadOutRadius) * 360.0;
+                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                         {
-                            num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                            num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                         }
-                        UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadOutRadius, bool0: false);
+                        UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint.LeadOutRadius, bool0: false);
                         double double_7 = (!bool_0) ? (num2 + num3 + 180.0) : (num2 + num3);
-                        leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint_0.LeadOutRadius, double_7, bool0: true);
-                        leadPoint_0.LeadOutArcCenterPoint = unitPoint;
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, leadPoint.LeadOutRadius, double_7, bool0: true);
+                        leadPoint.LeadOutArcCenterPoint = unitPoint;
                     }
-                    else if (leadPoint_0.LeadOutLength == 0.0)
+                    else if (leadPoint.LeadOutLength == 0.0)
                     {
-                        leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                        leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                        leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                        leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
                     }
                     else
                     {
-                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                        if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                         {
-                            num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                            num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                         }
-                        double double_8 = (!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle);
-                        leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutLength, double_8, bool0: true);
+                        double double_8 = (!bool_0) ? (num2 - 90.0 + leadPoint.LeadOutAngle) : (num2 + 90.0 + leadPoint.LeadOutAngle);
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadPoint.LeadOutLength, double_8, bool0: true);
                     }
                     return;
                 }
-                leadPoint_0.IsLeadOutAsArcSelected = true;
-                if (leadPoint_0.Type != BevelCuttingType.Side)
+                leadPoint.IsLeadOutAsArcSelected = true;
+                if (leadPoint.Type != BevelCuttingType.Side)
                 {
                     double_ = 0.0;
-                    double_2 = 0.0;
+                    leadOutRadius = 0.0;
                 }
-                if (double_ != 0.0 && double_2 != 0.0)
+                if (double_ != 0.0 && leadOutRadius != 0.0)
                 {
-                    num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
-                    IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
+                    num2 = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LoPointOnShape);
+                    IDrawObject originalSideObject = GetOriginalSideObject(curve);
                     double double_9 = -1.0;
-                    if (originalSideObject == curveTool_0)
+                    if (originalSideObject == curve)
                     {
-                        double_9 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint_0.Type);
+                        double_9 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint.Type);
                     }
                     if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                     {
                         if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject, double_9))
                         {
-                            num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                            num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                         }
                     }
                     else if (originalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject as ArcTool, double_9))
                     {
-                        num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                     }
-                    double num4 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
-                    UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num2 + 180.0), double_2, bool0: false);
+                    double num4 = double_ / (Math.PI * 2.0 * leadOutRadius) * 360.0;
+                    UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(num2 + 180.0), leadOutRadius, bool0: false);
                     double double_10 = num2 + num4;
-                    leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint2, double_2, double_10, bool0: true);
-                    leadPoint_0.LeadOutArcCenterPoint = unitPoint2;
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint2, leadOutRadius, double_10, bool0: true);
+                    leadPoint.LeadOutArcCenterPoint = unitPoint2;
                 }
                 else
                 {
-                    leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                    leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                    leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                    leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
                 }
                 return;
             }
             if (useManualLeadInLeadOutSettings)
             {
-                if (leadPoint_0.IsLeadOutAsArcSelected)
+                if (leadPoint.IsLeadOutAsArcSelected)
                 {
-                    if (leadPoint_0.LeadOutLength == 0.0 && leadPoint_0.LeadOutRadius == 0.0)
+                    if (leadPoint.LeadOutLength == 0.0 && leadPoint.LeadOutRadius == 0.0)
                     {
-                        leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                        leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                        leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                        leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
                         return;
                     }
-                    double num5 = leadPoint_0.LeadOutLength / (Math.PI * 2.0 * leadPoint_0.LeadOutRadius) * 360.0;
-                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                    double num5 = leadPoint.LeadOutLength / (Math.PI * 2.0 * leadPoint.LeadOutRadius) * 360.0;
+                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                     {
-                        num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                     }
-                    UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint_0.LeadOutRadius, bool0: false);
+                    UnitPoint unitPoint3 = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, (!bool_0) ? ConversionHelper.DegressToRadians(num2) : ConversionHelper.DegressToRadians(num2 + 180.0), leadPoint.LeadOutRadius, bool0: false);
                     double double_11 = (!bool_0) ? (num2 + num5 + 180.0) : (num2 + num5);
-                    leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint_0.LeadOutRadius, double_11, bool0: true);
-                    leadPoint_0.LeadOutArcCenterPoint = unitPoint3;
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint3, leadPoint.LeadOutRadius, double_11, bool0: true);
+                    leadPoint.LeadOutArcCenterPoint = unitPoint3;
                 }
-                else if (leadPoint_0.LeadOutLength == 0.0)
+                else if (leadPoint.LeadOutLength == 0.0)
                 {
-                    leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                    leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                    leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                    leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
                 }
                 else
                 {
-                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curveTool_0))
+                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, curve))
                     {
-                        num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                     }
-                    double double_12 = (!bool_0) ? (num2 - 90.0 + leadPoint_0.LeadOutAngle) : (num2 + 90.0 + leadPoint_0.LeadOutAngle);
-                    leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutLength, double_12, bool0: true);
+                    double double_12 = (!bool_0) ? (num2 - 90.0 + leadPoint.LeadOutAngle) : (num2 + 90.0 + leadPoint.LeadOutAngle);
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadPoint.LeadOutLength, double_12, bool0: true);
                 }
                 return;
             }
-            leadPoint_0.IsLeadOutAsArcSelected = true;
+            leadPoint.IsLeadOutAsArcSelected = true;
             if (!isModified)
             {
-                double_2 = 3.0 * num;
+                leadOutRadius = 3.0 * num;
                 double_ = (1.5 * num) + MExtraOffsetDistance;
             }
-            if (double_ != 0.0 && double_2 != 0.0)
+            if (double_ != 0.0 && leadOutRadius != 0.0)
             {
-                num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
-                IDrawObject originalSideObject2 = GetOriginalSideObject(curveTool_0);
+                num2 = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LoPointOnShape);
+                IDrawObject originalSideObject2 = GetOriginalSideObject(curve);
                 double double_13 = -1.0;
-                if (originalSideObject2 == curveTool_0)
+                if (originalSideObject2 == curve)
                 {
-                    double_13 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint_0.Type);
+                    double_13 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint.Type);
                 }
                 if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
                 {
                     if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape, (CurveTool)originalSideObject2, double_13))
                     {
-                        num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                        num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                     }
                 }
                 else if (originalSideObject2.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape, originalSideObject2 as ArcTool, double_13))
                 {
-                    num2 = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, curveTool_0.CurveParam.CenterPoint);
+                    num2 = LineHelper.LineAngle(leadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                 }
-                double num6 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
-                UnitPoint unitPoint4 = HitUtil.LineEndpoint(leadPoint_0.LoPointOnShape, ConversionHelper.DegressToRadians(num2), double_2, bool0: false);
-                double num7 = num2 + num6 + 180.0;
-                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
+                double num6 = double_ / (Math.PI * 2.0 * leadOutRadius) * 360.0;
+                UnitPoint unitPoint4 = HitUtil.LineEndpoint(leadPoint.LoPointOnShape, ConversionHelper.DegressToRadians(num2), leadOutRadius, bool0: false);
+                double leadOutAngle = num2 + num6 + 180.0;
+                if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    num7 = num2 - num6 + 180.0;
+                    leadOutAngle = num2 - num6 + 180.0;
                 }
-                leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint4, double_2, num7, bool0: true);
-                leadPoint_0.LeadOutArcCenterPoint = unitPoint4;
-                leadPoint_0.LeadOutLength = double_;
-                leadPoint_0.LeadOutRadius = double_2;
-                leadPoint_0.LeadOutAngle = num7;
+                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint4, leadOutRadius, leadOutAngle, bool0: true);
+                leadPoint.LeadOutArcCenterPoint = unitPoint4;
+                leadPoint.LeadOutLength = double_;
+                leadPoint.LeadOutRadius = leadOutRadius;
+                leadPoint.LeadOutAngle = leadOutAngle;
             }
             else
             {
-                leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
             }
         }
 
@@ -789,60 +789,60 @@ namespace SteelsFab.CadCam.CAM.Lead
             return OriginalSideCloseShape;
         }
 
-        private static bool TryTrimLeadOut(LeadPoint leadPoint_0, double double_0)
+        private static bool TryTrimLeadOut(LeadPoint leadPoint, double double_0)
         {
-            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, leadPoint_0.DrawObjects))
+            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, leadPoint.DrawObjects))
             {
                 return false;
             }
 
-            IDrawObject drawObject = leadPoint_0.DrawObjects.First();
-            IDrawObject drawObject2 = leadPoint_0.DrawObjects.Last();
-            leadPoint_0.IsLeadOutAsArcSelected = false;
-            leadPoint_0.IsLeadInAsArcSelected = false;
+            IDrawObject drawObject = leadPoint.DrawObjects.First();
+            IDrawObject drawObject2 = leadPoint.DrawObjects.Last();
+            leadPoint.IsLeadOutAsArcSelected = false;
+            leadPoint.IsLeadInAsArcSelected = false;
             bool flag;
             switch (drawObject)
             {
                 default:
                     {
                         LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;
-                        leadPoint_0.LiPointOnShape = lineParameter.StartPoint;
-                        leadPoint_0.LeadInPoint = lineParameter.StartPoint;
-                        leadPoint_0.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
-                        leadPoint_0.LoPointOnShape = leadPoint_0.LeadOutPoint;
+                        leadPoint.LiPointOnShape = lineParameter.StartPoint;
+                        leadPoint.LeadInPoint = lineParameter.StartPoint;
+                        leadPoint.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
+                        leadPoint.LoPointOnShape = leadPoint.LeadOutPoint;
                         flag = true;
                         break;
                     }
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
                         CurveTool curveTool = curve;
-                        leadPoint_0.LiPointOnShape = curveTool.CurveParam.StartPoint;
-                        leadPoint_0.LeadInPoint = curveTool.CurveParam.StartPoint;
-                        leadPoint_0.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
-                        leadPoint_0.LoPointOnShape = leadPoint_0.LeadOutPoint;
+                        leadPoint.LiPointOnShape = curveTool.CurveParam.StartPoint;
+                        leadPoint.LeadInPoint = curveTool.CurveParam.StartPoint;
+                        leadPoint.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
+                        leadPoint.LoPointOnShape = leadPoint.LeadOutPoint;
                         flag = true;
                         break;
                     }
                 case { ObjectType: CommonEnums.EShape.Circle }:
                     {
                         CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
-                        leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
-                        leadPoint_0.LeadInPoint = leadPoint_0.LiloPointOnShape;
-                        leadPoint_0.LeadOutPoint = leadPoint_0.LiloPointOnShape;
+                        leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
+                        leadPoint.LeadInPoint = leadPoint.LiloPointOnShape;
+                        leadPoint.LeadOutPoint = leadPoint.LiloPointOnShape;
                         flag = true;
                         break;
                     }
             }
             if (flag)
             {
-                UpdatePiercingHole(leadPoint_0, null);
+                UpdatePiercingHole(leadPoint, null);
             }
             return flag;
         }
 
-        private static bool TryTrimReversedLeadOut(LeadPoint leadPoint_0, double double_0)
+        private static bool TryTrimReversedLeadOut(LeadPoint leadPoint, double double_0)
         {
-            if (leadPoint_0.CuttingDrawingObjects is not { Count: > 0 } cuttingObjects
+            if (leadPoint.CuttingDrawingObjects is not { Count: > 0 } cuttingObjects
                 || !CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, cuttingObjects) || cuttingObjects.Count == 0)
             {
                 return false;
@@ -850,81 +850,81 @@ namespace SteelsFab.CadCam.CAM.Lead
 
             IDrawObject drawObject = cuttingObjects.First();
             IDrawObject drawObject2 = cuttingObjects.Last();
-            leadPoint_0.IsLeadOutAsArcSelected = false;
-            leadPoint_0.IsLeadInAsArcSelected = false;
+            leadPoint.IsLeadOutAsArcSelected = false;
+            leadPoint.IsLeadInAsArcSelected = false;
             bool flag;
             switch (drawObject)
             {
                 default:
                     {
                         LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;
-                        leadPoint_0.LiPointOnShape = lineParameter.StartPoint;
-                        leadPoint_0.LeadInPoint = lineParameter.StartPoint;
-                        leadPoint_0.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
-                        leadPoint_0.LoPointOnShape = leadPoint_0.LeadOutPoint;
+                        leadPoint.LiPointOnShape = lineParameter.StartPoint;
+                        leadPoint.LeadInPoint = lineParameter.StartPoint;
+                        leadPoint.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
+                        leadPoint.LoPointOnShape = leadPoint.LeadOutPoint;
                         flag = true;
                         break;
                     }
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
                         CurveTool curveTool = curve;
-                        leadPoint_0.LiPointOnShape = curveTool.CurveParam.StartPoint;
-                        leadPoint_0.LeadInPoint = curveTool.CurveParam.StartPoint;
-                        leadPoint_0.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
-                        leadPoint_0.LoPointOnShape = leadPoint_0.LeadOutPoint;
+                        leadPoint.LiPointOnShape = curveTool.CurveParam.StartPoint;
+                        leadPoint.LeadInPoint = curveTool.CurveParam.StartPoint;
+                        leadPoint.LeadOutPoint = drawObject2.GetPolylinePoints(isAllPoints: false).Last();
+                        leadPoint.LoPointOnShape = leadPoint.LeadOutPoint;
                         flag = true;
                         break;
                     }
                 case { ObjectType: CommonEnums.EShape.Circle }:
                     {
                         CircleParameter circleParameter = (CircleParameter)drawObject.ShapeParam;
-                        leadPoint_0.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
-                        leadPoint_0.LeadInPoint = leadPoint_0.LiloPointOnShape;
-                        leadPoint_0.LeadOutPoint = leadPoint_0.LiloPointOnShape;
+                        leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle(circleParameter.CenterPoint, circleParameter.Radius, 0.0, bool0: true);
+                        leadPoint.LeadInPoint = leadPoint.LiloPointOnShape;
+                        leadPoint.LeadOutPoint = leadPoint.LiloPointOnShape;
                         flag = true;
                         break;
                     }
             }
             if (flag)
             {
-                UpdatePiercingHole(leadPoint_0, null);
+                UpdatePiercingHole(leadPoint, null);
             }
             return flag;
         }
 
-        private bool TryRestoreCornerLeads(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_0, Func<bool>? func_0)
+        private bool TryRestoreCornerLeads(IDrawObject firstDrawObject, IDrawObject secondDrawObject, LeadPoint leadPoint, UnitPoint liPointOnShape, UnitPoint loPointOnShape, Configuration configuration, BevelCuttingType bevelCuttingType, ref bool bool_1, List<CAMShapeTool> camShapes, Func<bool>? func_0)
         {
-            leadPoint_0.IsLeadInAsArcSelected = false;
-            leadPoint_0.IsLeadOutAsArcSelected = false;
-            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
-            leadPoint_0.LiPointOnShape = unitPoint_0;
-            if (idrawObject_0 is LineTool line3)
+            leadPoint.IsLeadInAsArcSelected = false;
+            leadPoint.IsLeadOutAsArcSelected = false;
+            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(firstDrawObject, bevelCuttingType);
+            leadPoint.LiPointOnShape = liPointOnShape;
+            if (firstDrawObject is LineTool line3)
             {
-                RestoreLeadInOnLine(line3, leadPoint_0, configuration_0);
+                RestoreLeadInOnLine(line3, leadPoint, configuration);
             }
             else
             {
-                if (idrawObject_0 is not CurveTool curveTool)
+                if (firstDrawObject is not CurveTool curveTool)
                 {
                     throw new NotImplementedException();
                 }
-                RestoreLeadInOnCurve(curveTool, leadPoint_0, configuration_0);
+                RestoreLeadInOnCurve(curveTool, leadPoint, configuration);
             }
-            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
-            leadPoint_0.LoPointOnShape = unitPoint_1;
-            if (idrawObject_1 is LineTool line4)
+            MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(secondDrawObject, bevelCuttingType);
+            leadPoint.LoPointOnShape = loPointOnShape;
+            if (secondDrawObject is LineTool line4)
             {
-                RestoreLeadOutOnLine(line4, leadPoint_0, configuration_0);
+                RestoreLeadOutOnLine(line4, leadPoint, configuration);
             }
             else
             {
-                if (idrawObject_1 is not CurveTool curveTool2)
+                if (secondDrawObject is not CurveTool curve)
                 {
                     throw new NotImplementedException();
                 }
-                RestoreLeadOutOnCurve(curveTool2, leadPoint_0, configuration_0);
+                RestoreLeadOutOnCurve(curve, leadPoint, configuration);
             }
-            if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(leadPoint_0, list_0) && func_0 != null)
+            if (bool_1 && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(leadPoint, camShapes) && func_0 != null)
             {
                 _ = func_0();
                 if (!LeadPartCheckState.bool_3)
@@ -933,233 +933,233 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 bool_1 = false;
             }
-            UpdatePiercingHole(leadPoint_0, configuration_0);
+            UpdatePiercingHole(leadPoint, configuration);
             return true;
         }
 
-        private void RestoreLeadInOnLine(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private void RestoreLeadInOnLine(IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration)
         {
-            _ = ShapeHelper.GetShapeAngle(idrawObject_0);
-            double double_ = leadPoint_0.LeadInLength;
-            double double_2 = leadPoint_0.LeadInRadius;
-            double double_3 = leadPoint_0.LeadInLength;
-            bool isModified = leadPoint_0.IsModified;
+            _ = ShapeHelper.GetShapeAngle(drawObject);
+            double double_ = leadPoint.LeadInLength;
+            double leadInRadius = leadPoint.LeadInRadius;
+            double leadInLength = leadPoint.LeadInLength;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_2, ref double_, ref double_3, ref double_4, ref double_5, ref double_6);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_, ref leadInLength, ref double_4, ref double_5, ref double_6);
             }
-            double num = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool = null;
             LineTool? lineTool_ = null;
-            if (idrawObject_0.ObjectType == CommonEnums.EShape.Line)
+            if (drawObject.ObjectType == CommonEnums.EShape.Line)
             {
-                lineTool = idrawObject_0 as LineTool;
+                lineTool = drawObject as LineTool;
             }
-            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve)
+            else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
             {
-                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: true);
+                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: true);
             }
-            double num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 90.0 : (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (num2 / 2.0);
-            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
+            double angleBetweenLines = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
+            double num3 = angleBetweenLines == -1.0 || angleBetweenLines.EqualsInPrecision4(0.0) ? (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 90.0 : (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (angleBetweenLines / 2.0);
+            if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
             {
-                num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + (num2 / 2.0));
+                num3 = (angleBetweenLines == -1.0 || angleBetweenLines.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + (angleBetweenLines / 2.0));
             }
-            leadPoint_0.IsLeadInAsArcSelected = false;
+            leadPoint.IsLeadInAsArcSelected = false;
             if (!isModified)
             {
-                double_3 = (2.0 * num) + MExtraOffsetDistance;
+                leadInLength = (2.0 * num) + MExtraOffsetDistance;
             }
-            if (configuration_0.PipeZeroLeadInOut)
+            if (configuration.PipeZeroLeadInOut)
             {
-                double_3 = 0.0;
+                leadInLength = 0.0;
                 num3 = 0.0;
             }
-            leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, double_3, num3, bool0: true);
-            CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint_0).RequireOriginalSideCloseShape();
-            if (!originalSideCloseShape.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
+            leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, num3, bool0: true);
+            CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint).RequireOriginalSideCloseShape();
+            if (!originalSideCloseShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead))
             {
                 num3 += 180.0;
-                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
+                if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                 {
                     num3 -= 180.0;
                 }
-                leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, double_3, num3, bool0: true);
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, num3, bool0: true);
             }
-            leadPoint_0.LeadInLength = double_3;
-            leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
+            leadPoint.LeadInLength = leadInLength;
+            leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
         }
 
-        private void RestoreLeadInOnCurve(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private void RestoreLeadInOnCurve(CurveTool curve, LeadPoint leadPoint, Configuration configuration)
         {
-            double double_ = leadPoint_0.LeadInLength;
-            double double_2 = leadPoint_0.LeadInRadius;
-            double double_3 = leadPoint_0.LeadInLength;
-            bool isModified = leadPoint_0.IsModified;
+            double double_ = leadPoint.LeadInLength;
+            double leadInRadius = leadPoint.LeadInRadius;
+            double leadInLength = leadPoint.LeadInLength;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_2, ref double_, ref double_3, ref double_4, ref double_5, ref double_6);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref leadInRadius, ref double_, ref leadInLength, ref double_4, ref double_5, ref double_6);
             }
-            double num = LeadFormulas.Smethod1(configuration_0, leadPoint_0.IsOuterLead);
+            double num = LeadFormulas.Smethod1(configuration, leadPoint.IsOuterLead);
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool_ = null;
-            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: true);
-            double num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + (num2 / 2.0);
-            if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
+            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
+            double angleBetweenLines = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
+            double num3 = angleBetweenLines == -1.0 || angleBetweenLines.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + (angleBetweenLines / 2.0);
+            if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
             {
-                num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - (num2 / 2.0));
+                num3 = (angleBetweenLines == -1.0 || angleBetweenLines.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - (angleBetweenLines / 2.0));
             }
-            UnitPoint startPoint = curveTool_0.CurveParam.StartPoint;
+            UnitPoint startPoint = curve.CurveParam.StartPoint;
             _ = LeadHelper.MaterialThickness;
-            leadPoint_0.LiPointOnShape = startPoint;
-            double_2 = 3.0 * num;
-            double_ = (double_2 * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
-            double num4 = curveTool_0.CurveParam.Radius * 2.0;
+            leadPoint.LiPointOnShape = startPoint;
+            leadInRadius = 3.0 * num;
+            double_ = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
+            double num4 = curve.CurveParam.Radius * 2.0;
             if (num4.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
             {
-                double_2 = num4 / 4.0;
+                leadInRadius = num4 / 4.0;
                 double_ = (0.79 * num4) + MExtraOffsetDistance;
-                leadPoint_0.LeadInRadius = double_2;
-                leadPoint_0.LeadInLength = double_;
+                leadPoint.LeadInRadius = leadInRadius;
+                leadPoint.LeadInLength = double_;
             }
-            if (double_ != 0.0 && double_2 != 0.0)
+            if (double_ != 0.0 && leadInRadius != 0.0)
             {
-                leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, double_3, num3, bool0: true);
-                CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint_0).RequireOriginalSideCloseShape();
-                if (!originalSideCloseShape.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, num3, bool0: true);
+                CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint).RequireOriginalSideCloseShape();
+                if (!originalSideCloseShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead))
                 {
                     num3 += 180.0;
-                    leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, double_3, num3, bool0: true);
+                    leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiPointOnShape, leadInLength, num3, bool0: true);
                 }
-                leadPoint_0.LeadInLength = double_3;
-                leadPoint_0.LeadInAngle = LineHelper.LineAngle(leadPoint_0.LeadInPoint, leadPoint_0.LiPointOnShape);
+                leadPoint.LeadInLength = leadInLength;
+                leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiPointOnShape);
             }
             else
             {
-                leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
-                leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
+                leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
+                leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
             }
         }
 
-        private void RestoreLeadOutOnLine(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private void RestoreLeadOutOnLine(IDrawObject drawObject, LeadPoint leadPoint, Configuration configuration)
         {
-            _ = ShapeHelper.GetShapeAngle(idrawObject_0);
+            _ = ShapeHelper.GetShapeAngle(drawObject);
             double double_ = CommonConstants.MMScan;
-            double double_2 = CommonConstants.MMScan;
-            double double_3 = CommonConstants.MMScan;
-            bool isModified = leadPoint_0.IsModified;
+            double leadOutRadius = CommonConstants.MMScan;
+            double leadOutLength = CommonConstants.MMScan;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_4, ref double_5, ref double_6, ref double_2, ref double_, ref double_3);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref double_4, ref double_5, ref double_6, ref leadOutRadius, ref double_, ref leadOutLength);
             }
-            if (configuration_0.IsLaserMachine)
+            if (configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.ResetValues(ref double_3, ref double_, ref double_2);
-                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref leadOutLength, ref double_, ref leadOutRadius);
+                LeadStrategyHelper.ResetLeadOut(leadPoint);
             }
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool = null;
             LineTool? lineTool_ = null;
-            if (idrawObject_0.ObjectType == CommonEnums.EShape.Line)
+            if (drawObject.ObjectType == CommonEnums.EShape.Line)
             {
-                lineTool = idrawObject_0 as LineTool;
+                lineTool = drawObject as LineTool;
             }
-            else if (idrawObject_0.ObjectType == CommonEnums.EShape.Curve)
+            else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
             {
-                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)idrawObject_0, bool0: false);
+                lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)drawObject, bool0: false);
             }
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num2 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW
+            double num2 = leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW
                 ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - 45.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle - (num / 2.0))
                 : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + 45.0) : ((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.Angle + (num / 2.0));
-            leadPoint_0.IsLeadOutAsArcSelected = false;
-            if (configuration_0.PipeZeroLeadInOut)
+            leadPoint.IsLeadOutAsArcSelected = false;
+            if (configuration.PipeZeroLeadInOut)
             {
-                double_3 = 0.0;
+                leadOutLength = 0.0;
                 num2 = 0.0;
             }
-            if (LeadStrategyHelper.IsValidConfigurationForInnnerLeadOutZero(configuration_0.MachineId, configuration_0.MaterialId, configuration_0.MaterialTypeId, configuration_0.MaterialThicknessId))
+            if (LeadStrategyHelper.IsValidConfigurationForInnnerLeadOutZero(configuration.MachineId, configuration.MaterialId, configuration.MaterialTypeId, configuration.MaterialThicknessId))
             {
-                double_3 = 0.0;
+                leadOutLength = 0.0;
                 double_ = 0.0;
-                double_2 = 0.0;
-                leadPoint_0.LeadOutRadius = double_2;
-                leadPoint_0.LeadOutLength = double_;
+                leadOutRadius = 0.0;
+                leadPoint.LeadOutRadius = leadOutRadius;
+                leadPoint.LeadOutLength = double_;
             }
-            leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, num2, bool0: true);
-            leadPoint_0.LeadOutLength = double_3;
-            leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
+            leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, num2, bool0: true);
+            leadPoint.LeadOutLength = leadOutLength;
+            leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
         }
 
-        private void RestoreLeadOutOnCurve(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private void RestoreLeadOutOnCurve(CurveTool curve, LeadPoint leadPoint, Configuration configuration)
         {
             double double_ = CommonConstants.MMScan;
-            double double_2 = CommonConstants.MMScan;
-            double double_3 = CommonConstants.MMScan;
-            bool isModified = leadPoint_0.IsModified;
+            double mmScan = CommonConstants.MMScan;
+            double leadOutLength = CommonConstants.MMScan;
+            bool isModified = leadPoint.IsModified;
             double double_4 = 0.0;
             double double_5 = 0.0;
             double double_6 = 0.0;
             if (isModified)
             {
-                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint_0, ref double_4, ref double_5, ref double_6, ref double_2, ref double_, ref double_3);
+                LeadStrategyHelper.GetLeadInOutLengthAndRadiusOnlyFromOldLeadPoint(leadPoint, ref double_4, ref double_5, ref double_6, ref mmScan, ref double_, ref leadOutLength);
             }
-            if (configuration_0.IsLaserMachine)
+            if (configuration.IsLaserMachine)
             {
-                LeadStrategyHelper.ResetValues(ref double_3, ref double_, ref double_2);
-                LeadStrategyHelper.ResetLeadOut(leadPoint_0);
+                LeadStrategyHelper.ResetValues(ref leadOutLength, ref double_, ref mmScan);
+                LeadStrategyHelper.ResetLeadOut(leadPoint);
             }
-            leadPoint_0.IsLeadOutAsArcSelected = false;
+            leadPoint.IsLeadOutAsArcSelected = false;
             _ = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             LineTool? lineTool_ = null;
-            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: false);
+            LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num2 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW
+            double num2 = leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW
                 ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 45.0) : (lineTool.LineParam.Angle - (num / 2.0))
                 : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + (num / 2.0));
-            UnitPoint endPoint = curveTool_0.CurveParam.EndPoint;
-            leadPoint_0.LoPointOnShape = endPoint;
-            if (LeadStrategyHelper.IsValidConfigurationForInnnerLeadOutZero(configuration_0.MachineId, configuration_0.MaterialId, configuration_0.MaterialTypeId, configuration_0.MaterialThicknessId))
+            UnitPoint endPoint = curve.CurveParam.EndPoint;
+            leadPoint.LoPointOnShape = endPoint;
+            if (LeadStrategyHelper.IsValidConfigurationForInnnerLeadOutZero(configuration.MachineId, configuration.MaterialId, configuration.MaterialTypeId, configuration.MaterialThicknessId))
             {
-                double_3 = 0.0;
+                leadOutLength = 0.0;
                 double_ = 0.0;
-                double_2 = leadPoint_0.LeadOutRadius = 0.0;
-                leadPoint_0.LeadOutLength = double_;
+                mmScan = leadPoint.LeadOutRadius = 0.0;
+                leadPoint.LeadOutLength = double_;
             }
-            if (double_ != 0.0 && double_2 != 0.0)
+            if (double_ != 0.0 && mmScan != 0.0)
             {
-                if (curveTool_0.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
+                if (curve.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW)
                 {
                     num2 += 180.0;
                 }
-                if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
+                if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                 {
                     num2 -= 360.0;
                 }
-                leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, num2, bool0: true);
-                CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint_0).RequireOriginalSideCloseShape();
-                if (!originalSideCloseShape.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead))
+                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LoPointOnShape, leadOutLength, num2, bool0: true);
+                CloseShapeTool originalSideCloseShape = ((CutEdgeNotCutEdgeLeadPoint)leadPoint).RequireOriginalSideCloseShape();
+                if (!originalSideCloseShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead))
                 {
-                    leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(double1: (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? (num2 + 180.0) : (num2 - 180.0), unitPoint0: leadPoint_0.LoPointOnShape, double0: double_3, bool0: true);
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(double1: (leadPoint.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? (num2 + 180.0) : (num2 - 180.0), unitPoint: leadPoint.LoPointOnShape, double0: leadOutLength, bool0: true);
                 }
-                leadPoint_0.LeadOutLength = double_3;
-                leadPoint_0.LeadOutAngle = LineHelper.LineAngle(leadPoint_0.LoPointOnShape, leadPoint_0.LeadOutPoint);
+                leadPoint.LeadOutLength = leadOutLength;
+                leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LoPointOnShape, leadPoint.LeadOutPoint);
             }
             else
             {
-                leadPoint_0.LeadOutPoint = leadPoint_0.LoPointOnShape;
-                leadPoint_0.LeadOutArcCenterPoint = leadPoint_0.LoPointOnShape;
+                leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
             }
         }
 
@@ -1178,15 +1178,15 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public override bool IsPointOnLeadPointDrawingObjects(UnitPoint point, double halfLineWidth = 0.1)
         {
-            return DrawObjects.Any(idrawObject_0 => ShapeHelper.IsPointOnGeometry(idrawObject_0, point, halfLineWidth));
+            return DrawObjects.Any(drawObject => ShapeHelper.IsPointOnGeometry(drawObject, point, halfLineWidth));
         }
 
         public bool IsLeadOnSameObject(CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint0)
         {
             CloseShapeTool? closeShapeTool = TargetCloseShape;
             ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeLeadPoint0);
-            CloseShapeTool? closeShapeTool_0 = cutEdgeNotCutEdgeLeadPoint0.TargetCloseShape;
-            return closeShapeTool != null && closeShapeTool_0 != null && closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(drawObject => drawObject.Id == idrawObject_0.Id));
+            CloseShapeTool? closeShape = cutEdgeNotCutEdgeLeadPoint0.TargetCloseShape;
+            return closeShapeTool != null && closeShape != null && closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => closeShape.CloseShapeParam.DrawingObjects.Any(drawObject => drawObject.Id == idrawObject_0.Id));
         }
 
         protected override LeadPoint CloneMember()

@@ -48,76 +48,76 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             streamWriter.Close();
         }
 
-        private static void Smethod0(Header? header_0, StreamWriter streamWriter_0)
+        private static void Smethod0(Header? header, StreamWriter streamWriter)
         {
-            if (header_0 != null)
+            if (header != null)
             {
-                Smethod4(header_0, streamWriter_0);
+                Smethod4(header, streamWriter);
             }
         }
 
-        private static void Smethod1(Entities? entities_0, StreamWriter streamWriter_0)
+        private static void Smethod1(Entities? entities, StreamWriter streamWriter)
         {
-            if (entities_0 != null)
+            if (entities != null)
             {
-                Smethod4(entities_0, streamWriter_0);
+                Smethod4(entities, streamWriter);
             }
         }
 
-        private static void Smethod2(Blocks? blocks_0, StreamWriter streamWriter_0)
+        private static void Smethod2(Blocks? blocks, StreamWriter streamWriter)
         {
-            if (blocks_0 != null)
+            if (blocks != null)
             {
-                Smethod4(blocks_0, streamWriter_0);
+                Smethod4(blocks, streamWriter);
             }
         }
 
-        private static void Smethod3(Tables? tables_0, StreamWriter streamWriter_0)
+        private static void Smethod3(Tables? tables, StreamWriter streamWriter)
         {
-            if (tables_0 != null)
+            if (tables != null)
             {
-                Smethod4(tables_0, streamWriter_0);
+                Smethod4(tables, streamWriter);
             }
         }
 
-        private static void Smethod4(Element? element_0, StreamWriter streamWriter_0)
+        private static void Smethod4(Element? element, StreamWriter streamWriter)
         {
-            if (element_0 == null)
+            if (element == null)
             {
                 return;
             }
-            if (element_0.string_0 != null)
+            if (element.string_0 != null)
             {
-                streamWriter_0.Write(element_0.string_0);
+                streamWriter.Write(element.string_0);
                 return;
             }
-            Smethod5(element_0.data_0, streamWriter_0);
-            for (int i = 0; i < element_0.GetGroupCount(); i++)
+            Smethod5(element.data_0, streamWriter);
+            for (int i = 0; i < element.GetGroupCount(); i++)
             {
-                Smethod5(element_0.GetGroupAt(i), streamWriter_0);
+                Smethod5(element.GetGroupAt(i), streamWriter);
             }
-            for (int j = 0; j < element_0.GetChildCount(); j++)
+            for (int j = 0; j < element.GetChildCount(); j++)
             {
-                Smethod4(element_0.GetChildAt(j), streamWriter_0);
+                Smethod4(element.GetChildAt(j), streamWriter);
             }
-            Smethod5(element_0.data_1, streamWriter_0);
+            Smethod5(element.data_1, streamWriter);
         }
 
-        private static void Smethod5(DxfGroup data_0, StreamWriter streamWriter_0)
+        private static void Smethod5(DxfGroup dxfGroup, StreamWriter streamWriter)
         {
-            if (data_0.Code != -10)
+            if (dxfGroup.Code != -10)
             {
-                streamWriter_0.Write(data_0.Code);
-                streamWriter_0.Write("\n");
-                if (data_0.Value.GetType().ToString() is not "System.Single" and not "System.Double")
+                streamWriter.Write(dxfGroup.Code);
+                streamWriter.Write("\n");
+                if (dxfGroup.Value.GetType().ToString() is not "System.Single" and not "System.Double")
                 {
-                    streamWriter_0.Write(data_0.Value);
+                    streamWriter.Write(dxfGroup.Value);
                 }
                 else
                 {
-                    streamWriter_0.Write(Convert.ToDouble(data_0.Value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture));
+                    streamWriter.Write(Convert.ToDouble(dxfGroup.Value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture));
                 }
-                streamWriter_0.Write("\n");
+                streamWriter.Write("\n");
             }
         }
     }

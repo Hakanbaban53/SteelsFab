@@ -44,9 +44,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             TextTool textTool = (TextTool)CurrentCanvas.DataModel.SelectedObjects.ToList()[0];
-            textTool.TextParam.lstShapePolyLines.ForEach(idrawObject_0 =>
+            textTool.TextParam.lstShapePolyLines.ForEach(drawObject =>
             {
-                idrawObject_0.IsSelected = true;
+                drawObject.IsSelected = true;
             });
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteObject(textTool);
@@ -56,44 +56,44 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        internal static List<IDrawObject> Smethod_0(TextTool textTool_0, double double_1 = 0.0, Size? nullable_1 = null)
+        internal static List<IDrawObject> Smethod_0(TextTool text, double double_1 = 0.0, Size? size = null)
         {
-            List<IDrawObject> list = textTool_0.TextParam.lstShapePolyLines;
+            List<IDrawObject> list = text.TextParam.lstShapePolyLines;
             float float_ = 0.01f;
             for (int i = 0; i < list.Count; i++)
             {
                 list[i] = DouglasPeucker.DouglasPeuckerSimplify([list[i]], float_)[0];
             }
-            if (nullable_1.HasValue)
+            if (size.HasValue)
             {
-                bool flag = nullable_1.Value.Width.RoundToSmallPrecision() > 0.0;
-                RectangleF boundingRect = textTool_0.GetBoundingRect();
-                double num = flag ? GeometryMath.SafeRatio(nullable_1.Value.Width, boundingRect.Width) : 1.0;
-                double double_2 = GeometryMath.SafeRatio(nullable_1.Value.Height, boundingRect.Height);
+                bool flag = size.Value.Width.RoundToSmallPrecision() > 0.0;
+                RectangleF boundingRect = text.GetBoundingRect();
+                double num = flag ? GeometryMath.SafeRatio(size.Value.Width, boundingRect.Width) : 1.0;
+                double double_2 = GeometryMath.SafeRatio(size.Value.Height, boundingRect.Height);
                 list = ScaleCommand.ScaleShapes(list, new UnitPoint(boundingRect.Location), num, double_2);
             }
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             Smethod1(list, double_1);
-            UnitPoint unitPoint_0 = new UnitPoint(boundingRectangle.Location) - new UnitPoint(RectangleHelper.GetBoundingRectangle(list).Location);
-            list.ForEach(idrawObject_0 =>
+            UnitPoint unitPoint = new UnitPoint(boundingRectangle.Location) - new UnitPoint(RectangleHelper.GetBoundingRectangle(list).Location);
+            list.ForEach(drawObject =>
             {
-                idrawObject_0.Move(unitPoint_0);
+                drawObject.Move(unitPoint);
             });
-            List<IDrawObject> list2 = ArcFitter.Smethod_0(list);
-            foreach (IDrawObject item in list2)
+            List<IDrawObject> drawObjects = ArcFitter.Smethod_0(list);
+            foreach (IDrawObject item in drawObjects)
             {
                 item.IsSelected = false;
             }
-            VectorTextCommand.AssignMarkGroupToText(list2);
-            return list2;
+            VectorTextCommand.AssignMarkGroupToText(drawObjects);
+            return drawObjects;
         }
 
-        private static void Smethod1(List<IDrawObject> list_0, double double_1)
+        private static void Smethod1(List<IDrawObject> drawObjects, double double_1)
         {
-            IEnumerable<PolyLineTool> enumerable = list_0.OfType<PolyLineTool>();
+            IEnumerable<PolyLineTool> enumerable = drawObjects.OfType<PolyLineTool>();
             foreach (PolyLineTool item in enumerable)
             {
-                item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint_0 => PointHelper.GetSkewPoint(unitPoint_0, double_1))];
+                item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint => PointHelper.GetSkewPoint(unitPoint, double_1))];
             }
         }
 

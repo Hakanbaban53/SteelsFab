@@ -655,7 +655,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
         public void SetShapeAndHoleIndex()
         {
             List<IDrawObject> list = [.. DataModel.ActiveDrawingObjects.Where(idrawObject_0 => ((CAMShapeTool)idrawObject_0).HasHoles)];
-            List<IDrawObject> list2 = [.. DataModel.ActiveDrawingObjects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject)];
+            List<IDrawObject> drawObjects = [.. DataModel.ActiveDrawingObjects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject)];
             for (int num = 0; num < list.Count; num++)
             {
                 int shapeIndex = num;
@@ -665,9 +665,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 {
                     int holeIndex = num2;
                     CloseShapeTool closeShapeTool = closedShapeInnerObjects[num2];
-                    for (int num3 = 0; num3 < list2.Count; num3++)
+                    for (int num3 = 0; num3 < drawObjects.Count; num3++)
                     {
-                        IDrawObject drawObject2 = list2[num3];
+                        IDrawObject drawObject2 = drawObjects[num3];
                         if (drawObject2.Id != drawObject.Id && closeShapeTool.BoundingArea > ((CAMShapeTool)drawObject2).CAMShapeParam.RequireClosedShapeOuterLayer().BoundingArea && closeShapeTool.IsPointInside(((CAMShapeTool)drawObject2).CenterOfGravityPoint))
                         {
                             ((CAMShapeTool)drawObject2).ShapeIndex = shapeIndex;
@@ -730,11 +730,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void UpdateSheetPreview(int int6)
+        public void UpdateSheetPreview(int sheetIndexInPanel)
         {
             eventHandler_4?.Invoke(this, new UpdateSheetPreviewEventArgs
             {
-                SheetIndexInPanel = int6
+                SheetIndexInPanel = sheetIndexInPanel
             });
         }
 
@@ -856,9 +856,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
             RotationHelper.RotateSelectedOnly(this, double_7);
         }
 
-        private void Method60(List<CAMShapeTool> list_3, double double_7)
+        private void Method60(List<CAMShapeTool> camShapes, double double_7)
         {
-            RotationHelper.RotateParts(this, list_3, double_7);
+            RotationHelper.RotateParts(this, camShapes, double_7);
         }
 
         public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0, bool bool12)
@@ -898,10 +898,10 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 while (enumerator.MoveNext())
                 {
                     Func<CAMShapeTool, bool>? func = null;
-                    CAMShapeTool camshapeTool_0 = enumerator.Current;
-                    IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(camshapeTool_0.Data?.ToString() ?? string.Empty, this);
+                    CAMShapeTool camShape = enumerator.Current;
+                    IPartInfo? partInfoFromData = PartPanelHelper.GetPartInfoFromData(camShape.Data?.ToString() ?? string.Empty, this);
                     IEnumerable<CAMShapeTool> source = DataModel.DrawingObjects.OfType<CAMShapeTool>();
-                    func = cAMShapeTool => Equals(cAMShapeTool.Data, camshapeTool_0.Data);
+                    func = cAMShapeTool => Equals(cAMShapeTool.Data, camShape.Data);
                     int num = source.Count(func);
                     if (partInfoFromData is ConnectedPartInfo connectedPartInfo)
                     {
@@ -919,26 +919,26 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         public void InitNewSheet()
         {
-            Configuration configuration_0 = Configuration.GetConfiguration();
+            Configuration configuration = Configuration.GetConfiguration();
             IsStockSheetQtyUpdated = false;
-            StockSheetInfo? stockSheetInfo_0 = StockManager.GetStockSheetInfo();
-            if (stockSheetInfo_0 == null)
+            StockSheetInfo? stockSheetInfo = StockManager.GetStockSheetInfo();
+            if (stockSheetInfo == null)
             {
                 StockSheetId = -1;
                 return;
             }
             Dispatcher.EnsureUIThreadSync(() =>
             {
-                if (stockSheetInfo_0 is StockUsedSheetInfo usedSheet)
+                if (stockSheetInfo is StockUsedSheetInfo usedSheet)
                 {
                     List<UsedPortionTool> list = StockHelper.CreateUsedPortionTools(usedSheet);
-                    list.ForEach(usedPortionTool_0 =>
+                    list.ForEach(usedPortion =>
                     {
-                        DataModel.InformerLayer.AddObject(usedPortionTool_0);
+                        DataModel.InformerLayer.AddObject(usedPortion);
                     });
                 }
-                StockSheetId = stockSheetInfo_0.StockSheetInfoId;
-                SetSizeOfCanvas(new SizeF(configuration_0.SheetWidth, configuration_0.SheetHeight));
+                StockSheetId = stockSheetInfo.StockSheetInfoId;
+                SetSizeOfCanvas(new SizeF(configuration.SheetWidth, configuration.SheetHeight));
                 CurrentSheetReplicateCount = 1;
             });
         }
@@ -1028,9 +1028,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
             Method61(double_7);
         }
 
-        private void Method64(List<CAMShapeTool> list_3, double double_7, bool bool_12, bool bool_13 = false)
+        private void Method64(List<CAMShapeTool> camShapes, double double_7, bool bool_12, bool bool_13 = false)
         {
-            RotationHelper.RotateParts(this, list_3, double_7, bool_12, bool_13);
+            RotationHelper.RotateParts(this, camShapes, double_7, bool_12, bool_13);
         }
 
         private void Method65()
@@ -1058,20 +1058,20 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void AddRemnants(IReadOnlyList<RemnantTool>? list3, bool bool12 = false)
+        public void AddRemnants(IReadOnlyList<RemnantTool>? remnants, bool bool12 = false)
         {
-            if (list3 == null)
+            if (remnants == null)
             {
                 return;
             }
             List<RemnantTool> remnantShapes = RemnantShapes ??= [];
-            remnantShapes.AddRange(list3);
+            remnantShapes.AddRange(remnants);
             DataModel.ActiveLayer.IsDirty = true;
             if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
             {
-                for (int i = 0; i < list3.Count; i++)
+                for (int i = 0; i < remnants.Count; i++)
                 {
-                    RemnantTool remnantTool = list3[i];
+                    RemnantTool remnantTool = remnants[i];
                     DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemnantAdd(remnantTool, remnantShapes.IndexOf(remnantTool)));
                 }
             }
@@ -1143,21 +1143,21 @@ namespace SteelsFab.CadCam.CAM.Canvases
             {
                 return;
             }
-            List<RemnantHelper.RemnantCandidate>? list3 = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], remnantShapes, list);
-            if (list3 == null || list3.Count == 0)
+            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], remnantShapes, list);
+            if (remnantCandidates == null || remnantCandidates.Count == 0)
             {
                 return;
             }
-            List<CloseShapeTool> list4 = [];
-            for (int num = 0; num < list3.Count; num++)
+            List<CloseShapeTool> closeShapes = [];
+            for (int num = 0; num < remnantCandidates.Count; num++)
             {
-                RemnantHelper.RemnantCandidate @class = list3[num];
+                RemnantHelper.RemnantCandidate @class = remnantCandidates[num];
                 if (@class != null && @class.List_0 != null)
                 {
-                    list4.Add(@class.CloseShapeTool_0);
+                    closeShapes.Add(@class.CloseShapeTool_0);
                 }
             }
-            double num2 = list4.Sum(closeShapeTool_0 => closeShapeTool_0.GetNetArea());
+            double num2 = closeShapes.Sum(closeShape => closeShape.GetNetArea());
             double netArea = stockContours[0].GetNetArea();
             if (netArea > 0.0)
             {
@@ -1238,9 +1238,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
         public void RebuildCanvasGeometry()
         {
             leadValidationRegion = null;
-            DataModel.AllCanvasLayers.ForEach(icanvasLayer_0 =>
+            DataModel.AllCanvasLayers.ForEach(canvasLayer =>
             {
-                icanvasLayer_0.IsDirty = true;
+                canvasLayer.IsDirty = true;
             });
         }
 
@@ -1300,7 +1300,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 flag = true;
             }
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
-            List<SnapPointData> list2 = [];
+            List<SnapPointData> snapPointDatas = [];
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
@@ -1309,33 +1309,33 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     continue;
                 }
                 CommonEnums.SnapPointMode snapPointMode = GetSnapPointMode(drawObject);
-                List<ISnapPoint>? list3 = null;
+                List<ISnapPoint>? snapPoints = null;
                 if (CurrentCommand is RemnantCommand && RemnantShape != null)
                 {
                     IDrawObject? drawObject2 = PolyLineTool.GetLines(RemnantShape.ShapeParam.Points).LastOrDefault();
                     if (drawObject2 != null)
                     {
-                        list3 = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, drawObject2);
-                        if (list3?.Any(isnapPoint_2 => isnapPoint_2 is PerpendicularSnapPoint) == true)
+                        snapPoints = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, drawObject2);
+                        if (snapPoints?.Any(isnapPoint_2 => isnapPoint_2 is PerpendicularSnapPoint) == true)
                         {
-                            _ = list3.RemoveAll(isnapPoint_2 => isnapPoint_2 is not PerpendicularSnapPoint);
+                            _ = snapPoints.RemoveAll(isnapPoint_2 => isnapPoint_2 is not PerpendicularSnapPoint);
                         }
                     }
                 }
                 else
                 {
-                    list3 = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, null);
+                    snapPoints = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, null);
                 }
-                if (list3.IsNullOrEmpty())
+                if (snapPoints.IsNullOrEmpty())
                 {
                     continue;
                 }
-                for (int num = 0; num < list3.Count; num++)
+                for (int num = 0; num < snapPoints.Count; num++)
                 {
-                    ISnapPoint snapPoint = list3[num];
+                    ISnapPoint snapPoint = snapPoints[num];
                     if (snapPoint != null)
                     {
-                        list2.Add(new SnapPointData
+                        snapPointDatas.Add(new SnapPointData
                         {
                             Mode = snapPointMode,
                             SnapPoint = snapPoint
@@ -1343,39 +1343,39 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     }
                 }
             }
-            if (list2.Count == 0)
+            if (snapPointDatas.Count == 0)
             {
                 return null;
             }
             if (flag && !HasDefaultOriginPoint())
             {
-                SnapPointData? snapPointData = list2.FirstOrDefault(candidate => candidate.SnapPoint?.SnapPoint.EqualsInPrecision4(OriginPoint) == true);
+                SnapPointData? snapPointData = snapPointDatas.FirstOrDefault(candidate => candidate.SnapPoint?.SnapPoint.EqualsInPrecision4(OriginPoint) == true);
                 if (snapPointData != null)
                 {
-                    _ = list2.Remove(snapPointData);
+                    _ = snapPointDatas.Remove(snapPointData);
                 }
-                list2.Insert(0, new SnapPointData
+                snapPointDatas.Insert(0, new SnapPointData
                 {
                     Mode = CommonEnums.SnapPointMode.Calculative,
                     SnapPoint = new OriginSnapPoint(OriginPoint)
                 });
-                if (!list2.Exists(candidate => candidate.SnapPoint?.SnapPoint.EqualsInPrecision4(DefaultOriginPoint) == true))
+                if (!snapPointDatas.Exists(candidate => candidate.SnapPoint?.SnapPoint.EqualsInPrecision4(DefaultOriginPoint) == true))
                 {
-                    list2.Add(new SnapPointData
+                    snapPointDatas.Add(new SnapPointData
                     {
                         Mode = CommonEnums.SnapPointMode.Calculative,
                         SnapPoint = new VertexSnapPoint(null, DefaultOriginPoint)
                     });
                 }
             }
-            return SnapPointHelper.FindNearestSnapCandidate(list2, mousePoint);
+            return SnapPointHelper.FindNearestSnapCandidate(snapPointDatas, mousePoint);
         }
 
-        private List<IDrawObject>? Method66(UnitPoint unitPoint_1)
+        private List<IDrawObject>? Method66(UnitPoint unitPoint)
         {
-            List<CAMShapeTool>? list = ShapeFinder.FindShapesAt(this, unitPoint_1);
-            List<CloseShapeTool>? list2 = ShapeFinder.FindContoursAt(list, unitPoint_1);
-            return ShapeFinder.FindContourObjectsAt(this, list2, unitPoint_1);
+            List<CAMShapeTool>? list = ShapeFinder.FindShapesAt(this, unitPoint);
+            List<CloseShapeTool>? contoursAt = ShapeFinder.FindContoursAt(list, unitPoint);
+            return ShapeFinder.FindContourObjectsAt(this, contoursAt, unitPoint);
         }
 
         public override CommonEnums.SnapPointMode GetSnapPointMode(IDrawObject drawingObject)

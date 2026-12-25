@@ -171,17 +171,17 @@ namespace SteelsFab.CadCam.Shared.Core
             double num3 = Math.Abs(PointHelper.Distance(unitPoint_, CircleParam.CenterPoint));
             double num4 = (CircleParam.Radius * CircleParam.Radius / num3) - CircleParam.Radius;
             double num5 = num4 / CircleParam.Radius;
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             int count = list.Count;
             for (int j = 1; j < count; j++)
             {
                 double num6 = num5 * (list[j].XWhole - CircleParam.CenterPoint.XWhole);
                 double num7 = num5 * (list[j].YWhole - CircleParam.CenterPoint.YWhole);
-                list2.Add(new UnitPoint(list[j].XWhole + num6, list[j].YWhole + num7));
+                unitPoints.Add(new UnitPoint(list[j].XWhole + num6, list[j].YWhole + num7));
             }
-            list2.Insert(0, list.First());
-            list2.Add(list.First());
-            return [.. list2];
+            unitPoints.Insert(0, list.First());
+            unitPoints.Add(list.First());
+            return [.. unitPoints];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -207,17 +207,17 @@ namespace SteelsFab.CadCam.Shared.Core
             double num2 = Math.Abs(PointHelper.Distance(unitPoint_, CircleParam.CenterPoint));
             double num3 = (CircleParam.Radius * CircleParam.Radius / num2) - CircleParam.Radius;
             double num4 = num3 / CircleParam.Radius;
-            List<UnitPoint> list2 = [];
+            List<UnitPoint> unitPoints = [];
             int count = list.Count;
             for (int j = 1; j < count; j++)
             {
                 double num5 = num4 * (list[j].XWhole - CircleParam.CenterPoint.XWhole);
                 double num6 = num4 * (list[j].YWhole - CircleParam.CenterPoint.YWhole);
-                list2.Add(new UnitPoint(list[j].XWhole + num5, list[j].YWhole + num6));
+                unitPoints.Add(new UnitPoint(list[j].XWhole + num5, list[j].YWhole + num6));
             }
-            list2.Insert(0, list.First());
-            list2.Add(list.First());
-            return [.. list2];
+            unitPoints.Insert(0, list.First());
+            unitPoints.Add(list.First());
+            return [.. unitPoints];
         }
 
         public override IDrawObject? Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
@@ -306,18 +306,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (snapPointSettings.TangentSnapPointEnable)
                 {
-                    UnitPoint unitPoint2 = SnapPointHelper.FindTangentSnap(canvas, newDrawingObject, this, mousePoint);
-                    if (unitPoint2 != UnitPoint.Empty)
+                    UnitPoint tangentSnap = SnapPointHelper.FindTangentSnap(canvas, newDrawingObject, this, mousePoint);
+                    if (tangentSnap != UnitPoint.Empty)
                     {
-                        list.Add(new TangentSnapPoint(this, unitPoint2));
+                        list.Add(new TangentSnapPoint(this, tangentSnap));
                     }
                 }
                 if (snapPointSettings.NearestSnapPointEnable)
                 {
-                    UnitPoint unitPoint3 = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
-                    if (unitPoint3 != UnitPoint.Empty)
+                    UnitPoint directionalSnap = SnapPointHelper.FindDirectionalSnap(canvas, newDrawingObject, this);
+                    if (directionalSnap != UnitPoint.Empty)
                     {
-                        list.Add(new NearestSnapPoint(this, unitPoint3));
+                        list.Add(new NearestSnapPoint(this, directionalSnap));
                     }
                 }
                 if (snapPointSettings.IntersectSnapPointEnable && canvas?.DataModel.ActiveDrawingObjects.Count >= 2)
@@ -345,8 +345,8 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int num = 45; i < 359; i += num)
             {
                 double double_2 = ConversionHelper.DegressToRadians(i);
-                UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, roundToWhole: false);
-                ISnapPoint snapPoint2 = new VertexSnapPoint(this, unitPoint_2);
+                UnitPoint unitPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, roundToWhole: false);
+                ISnapPoint snapPoint2 = new VertexSnapPoint(this, unitPoint);
                 list.Add(snapPoint2);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.DivisionSnapPoint, list);

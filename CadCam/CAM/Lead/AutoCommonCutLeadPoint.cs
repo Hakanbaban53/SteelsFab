@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             CamShape = targetCamShape;
             CloseShapeTool closeShapeTool = (CloseShapeTool)targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
             closeShapeTool.Id = targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id;
-            CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(targetCamShape.CAMShapeParam.CommonCutObjects)
+            CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes(targetCamShape.CAMShapeParam.CommonCutObjects)
                 ?? throw new LeadPointFailedException();
-            closeShapeTool2.Id = targetShape.Id;
+            closeShape.Id = targetShape.Id;
             DrawObjects = [targetShape.Clone()];
             OriginalDrawObject = targetShape;
             if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? TryBuildCommonCutLead(this, closeShapeTool) : TryBuildType2CommonCutLead(this, closeShapeTool)))
@@ -43,18 +43,18 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool TryBuildCommonCutLead(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        private static bool TryBuildCommonCutLead(LeadPoint leadPoint, CloseShapeTool closeShape)
         {
-            IDrawObject drawObject = leadPoint_0.DrawObjects.First();
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            IDrawObject drawObject = leadPoint.DrawObjects.First();
+            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
             ShapeHelper.ConnectShapes(ref list_);
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_);
             if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 ShapeHelper.ReverseShapes(ref list_);
             }
-            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool_0.Clone();
-            closeShapeTool.Id = closeShapeTool_0.Id;
+            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
+            closeShapeTool.Id = closeShape.Id;
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             List<UnitPoint>? list = null;
             if (drawObject.ShapeParam is PolyLineParameter)
@@ -224,13 +224,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool flag4 = IsStartOfAnyShape(drawObject4.ShapeParam.Points.Last(), list2);
                 if (flag3 && !flag4)
                 {
-                    leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
-                    leadPoint_0.LoPointOnShape = drawObject4.ShapeParam.Points[0];
+                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
+                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points[0];
                 }
                 else
                 {
-                    leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points[0];
-                    leadPoint_0.LoPointOnShape = drawObject4.ShapeParam.Points.Last();
+                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points[0];
+                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points.Last();
                 }
             }
             else
@@ -242,31 +242,31 @@ namespace SteelsFab.CadCam.CAM.Lead
                 IDrawObject drawObject5 = (!list2[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                 list2.Add(drawObject5);
                 list2.AddRange(list3);
-                leadPoint_0.LiPointOnShape = drawObject5.ShapeParam.Points.Last();
-                leadPoint_0.LoPointOnShape = drawObject5.ShapeParam.Points[0];
+                leadPoint.LiPointOnShape = drawObject5.ShapeParam.Points.Last();
+                leadPoint.LoPointOnShape = drawObject5.ShapeParam.Points[0];
             }
-            leadPoint_0.DrawObjects.Clear();
-            leadPoint_0.DrawObjects.AddRange(list2);
+            leadPoint.DrawObjects.Clear();
+            leadPoint.DrawObjects.AddRange(list2);
             return true;
         }
 
-        private static bool IsStartOfAnyShape(UnitPoint unitPoint_0, List<IDrawObject> list_0)
+        private static bool IsStartOfAnyShape(UnitPoint unitPoint, List<IDrawObject> drawObjects)
         {
             bool result = false;
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in drawObjects)
             {
                 switch (item.ObjectType)
                 {
                     case CommonEnums.EShape.Curve:
                         {
                             CurveParameter curveParameter = (CurveParameter)item.ShapeParam;
-                            result = unitPoint_0.EqualsInPrecision(curveParameter.StartPoint, 0.001 * CommonConstants.MMScan);
+                            result = unitPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001 * CommonConstants.MMScan);
                             break;
                         }
                     case CommonEnums.EShape.Line:
                         {
                             LineParameter lineParameter = (LineParameter)item.ShapeParam;
-                            result = unitPoint_0.EqualsInPrecision(lineParameter.StartPoint, 0.001 * CommonConstants.MMScan);
+                            result = unitPoint.EqualsInPrecision(lineParameter.StartPoint, 0.001 * CommonConstants.MMScan);
                             break;
                         }
                     case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or CommonEnums.EShape.Rectangle or
@@ -295,18 +295,18 @@ namespace SteelsFab.CadCam.CAM.Lead
             return result;
         }
 
-        private static bool TryBuildType2CommonCutLead(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        private static bool TryBuildType2CommonCutLead(LeadPoint leadPoint, CloseShapeTool closeShape)
         {
-            IDrawObject drawObject = leadPoint_0.DrawObjects.First();
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            IDrawObject drawObject = leadPoint.DrawObjects.First();
+            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
             ShapeHelper.ConnectShapes(ref list_);
             CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list_);
             if (direction == CommonEnums.EArc3PDirection.kCCW)
             {
                 ShapeHelper.ReverseShapes(ref list_);
             }
-            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool_0.Clone();
-            closeShapeTool.Id = closeShapeTool_0.Id;
+            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShape.Clone();
+            closeShapeTool.Id = closeShape.Id;
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             List<UnitPoint>? list = null;
             if (drawObject.ShapeParam is PolyLineParameter)
@@ -430,57 +430,57 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            List<IDrawObject> list2 = [];
+            List<IDrawObject> drawObjects = [];
             List<IDrawObject> source = [.. list_];
             num3++;
             if (num3 <= list_.Count)
             {
-                list2.AddRange([.. source.Skip(num3 - 1)]);
-                list2.AddRange(source.Take(num3 - 1));
+                drawObjects.AddRange([.. source.Skip(num3 - 1)]);
+                drawObjects.AddRange(source.Take(num3 - 1));
             }
             else if (num2 == num3)
             {
                 for (int l = num3; l < list_.Count; l++)
                 {
-                    list2.Add(list_[l]);
+                    drawObjects.Add(list_[l]);
                 }
                 for (int m = 0; m < num3; m++)
                 {
-                    list2.Add(list_[m]);
+                    drawObjects.Add(list_[m]);
                 }
             }
             if (num2 == num3)
             {
-                if (ShapeHelper.GetDirection(list2) == CommonEnums.EArc3PDirection.kCW)
+                if (ShapeHelper.GetDirection(drawObjects) == CommonEnums.EArc3PDirection.kCW)
                 {
-                    list2.Reverse();
+                    drawObjects.Reverse();
                 }
-                UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
+                UnitPoint unitPoint_ = drawObjects[0].ShapeParam.Points.First();
                 IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                list2.Insert(0, drawObject4);
-                bool flag3 = IsStartOfAnyShape(drawObject4.ShapeParam.Points[0], list2);
-                bool flag4 = IsStartOfAnyShape(drawObject4.ShapeParam.Points.Last(), list2);
+                drawObjects.Insert(0, drawObject4);
+                bool flag3 = IsStartOfAnyShape(drawObject4.ShapeParam.Points[0], drawObjects);
+                bool flag4 = IsStartOfAnyShape(drawObject4.ShapeParam.Points.Last(), drawObjects);
                 if (flag3 && !flag4)
                 {
-                    leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
-                    leadPoint_0.LoPointOnShape = drawObject4.ShapeParam.Points[0];
+                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
+                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points[0];
                 }
                 else
                 {
-                    leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points[0];
-                    leadPoint_0.LoPointOnShape = drawObject4.ShapeParam.Points.Last();
+                    leadPoint.LiPointOnShape = drawObject4.ShapeParam.Points[0];
+                    leadPoint.LoPointOnShape = drawObject4.ShapeParam.Points.Last();
                 }
             }
             else
             {
-                _ = list2[0].ShapeParam.Points.First();
-                IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint));
-                list2.Insert(0, drawObject5);
-                leadPoint_0.LiPointOnShape = drawObject5.ShapeParam.Points.Last();
-                leadPoint_0.LoPointOnShape = drawObject5.ShapeParam.Points[0];
+                _ = drawObjects[0].ShapeParam.Points.First();
+                IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint));
+                drawObjects.Insert(0, shape);
+                leadPoint.LiPointOnShape = shape.ShapeParam.Points.Last();
+                leadPoint.LoPointOnShape = shape.ShapeParam.Points[0];
             }
-            leadPoint_0.DrawObjects.Clear();
-            leadPoint_0.DrawObjects.AddRange(list2);
+            leadPoint.DrawObjects.Clear();
+            leadPoint.DrawObjects.AddRange(drawObjects);
             return true;
         }
 

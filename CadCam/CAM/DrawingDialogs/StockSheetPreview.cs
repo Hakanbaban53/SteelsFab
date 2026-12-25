@@ -124,19 +124,19 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             context.DrawGeometry(brush, null, geometry);
         }
 
-        internal static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo>? list_2)
+        internal static List<TextMarkTool>? GetRemnantTextTools(IReadOnlyList<RemnantTextMarkInfo>? remnantTextMarkInfos)
         {
-            if (list_2.IsNullOrEmpty())
+            if (remnantTextMarkInfos.IsNullOrEmpty())
             {
                 return null;
             }
             List<TextMarkTool> list = [];
-            foreach (RemnantTextMarkInfo item in list_2)
+            foreach (RemnantTextMarkInfo item in remnantTextMarkInfos)
             {
-                List<CloseShapeTool> list2 = [];
+                List<CloseShapeTool> closeShapes = [];
                 try
                 {
-                    List<IDrawObject>? list3 = [];
+                    List<IDrawObject>? drawObjects = [];
                     UnitPoint location = item.Location;
                     VectorTextParam vectorTextParam = new()
                     {
@@ -149,19 +149,19 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         VectorTextType = item.TextInputParameter.VectorTextType
                     };
                     VectorTextParam vectorTextParam_ = vectorTextParam;
-                    list3 = Method0(location, vectorTextParam_);
-                    if (list3.IsNullOrEmpty())
+                    drawObjects = Method0(location, vectorTextParam_);
+                    if (drawObjects.IsNullOrEmpty())
                     {
                         return null;
                     }
-                    list3.ForEach(idrawObject_0 =>
+                    drawObjects.ForEach(drawObject =>
                     {
-                        idrawObject_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
+                        drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                     });
-                    list2 = MarkingHelper.GetMarkingShapes(list3);
-                    if (!list2.IsNullOrEmpty())
+                    closeShapes = MarkingHelper.GetMarkingShapes(drawObjects);
+                    if (!closeShapes.IsNullOrEmpty())
                     {
-                        TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(list2, item.TextInputParameter, location));
+                        TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(closeShapes, item.TextInputParameter, location));
                         if (textmarkShape != null)
                         {
                             list.Add(textmarkShape);
@@ -176,9 +176,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return list;
         }
 
-        private static List<IDrawObject>? Method0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
+        private static List<IDrawObject>? Method0(UnitPoint unitPoint, VectorTextParam vectorTextParam)
         {
-            List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint_0, vectorTextParam_0);
+            List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint, vectorTextParam);
             return vectorTextDrawObjs.Count == 0 ? null : vectorTextDrawObjs;
         }
     }

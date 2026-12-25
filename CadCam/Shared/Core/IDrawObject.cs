@@ -612,9 +612,9 @@ namespace SteelsFab.CadCam.Shared.Core
             drawObject.BevelOperationMode = BevelOperationMode;
             if (BevelObjects.TopBevelObject != null)
             {
-                IDrawObject drawObject2 = BevelObjects.TopBevelObject.Clone();
-                ShapeHelper.AssignExistingObjectId(drawObject, drawObject2);
-                drawObject.BevelObjects.TopBevelObject = drawObject2;
+                IDrawObject topBevelObject = BevelObjects.TopBevelObject.Clone();
+                ShapeHelper.AssignExistingObjectId(drawObject, topBevelObject);
+                drawObject.BevelObjects.TopBevelObject = topBevelObject;
             }
             if (BevelObjects.TopBevelAttachedObjects != null)
             {
@@ -622,9 +622,9 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (BevelObjects.BottomBevelObject != null)
             {
-                IDrawObject drawObject3 = BevelObjects.BottomBevelObject.Clone();
-                ShapeHelper.AssignExistingObjectId(drawObject, drawObject3);
-                drawObject.BevelObjects.BottomBevelObject = drawObject3;
+                IDrawObject bottomBevelObject = BevelObjects.BottomBevelObject.Clone();
+                ShapeHelper.AssignExistingObjectId(drawObject, bottomBevelObject);
+                drawObject.BevelObjects.BottomBevelObject = bottomBevelObject;
             }
             if (BevelObjects.BottomBevelAttachedObjects != null)
             {

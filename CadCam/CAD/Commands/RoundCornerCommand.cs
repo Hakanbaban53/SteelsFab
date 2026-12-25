@@ -57,33 +57,33 @@ namespace SteelsFab.CadCam.CAD.Commands
                 (CommandEnums.CommandStatusExtended.Step3, "INPUT_RADIUS"));
         }
 
-        private async Task Method0(List<IDrawObject> list_3, UnitPoint unitPoint_1)
+        private async Task Method0(List<IDrawObject> drawObjects, UnitPoint unitPoint)
         {
-            if (list_3.Count == 0 || CurrentCommandStatusExtended is not (CommandEnums.CommandStatusExtended.Step1 or CommandEnums.CommandStatusExtended.Step2))
+            if (drawObjects.Count == 0 || CurrentCommandStatusExtended is not (CommandEnums.CommandStatusExtended.Step1 or CommandEnums.CommandStatusExtended.Step2))
             {
                 return;
             }
 
-            List<IDrawObject> edges = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_3);
-            if (edges.Count > list_3.Count)
+            List<IDrawObject> edges = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, drawObjects);
+            if (edges.Count > drawObjects.Count)
             {
-                list_0.AddRange(list_3);
+                list_0.AddRange(drawObjects);
                 list_1.AddRange(edges);
             }
-            List<IDrawObject> hits = [.. edges.Where(edge => Method_1(edge) && edge.PointInObject(CurrentCanvas, unitPoint_1))];
+            List<IDrawObject> hits = [.. edges.Where(edge => Method_1(edge) && edge.PointInObject(CurrentCanvas, unitPoint))];
             if (hits.Count > 1)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
             else if (hits.Count == 1)
             {
-                await Method2(hits[0], unitPoint_1).ConfigureAwait(true);
+                await Method2(hits[0], unitPoint).ConfigureAwait(true);
             }
         }
 
-        private static bool Method_1(IDrawObject idrawObject_0)
+        private static bool Method_1(IDrawObject drawObject)
         {
-            return idrawObject_0.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3;
+            return drawObject.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Arc or CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3;
         }
 
         private async Task Method2(IDrawObject pickedEdge, UnitPoint hitPoint)
@@ -227,12 +227,12 @@ namespace SteelsFab.CadCam.CAD.Commands
                     lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, roundToWhole: false);
                     line2.RotateShape(90.0, lineParameter2.EndPoint);
                 }
-                UnitPoint unitPoint5 = LineHelper.FindApparentIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
-                if (unitPoint5 == UnitPoint.Empty)
+                UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
+                if (apparentIntersectPoint == UnitPoint.Empty)
                 {
                     return false;
                 }
-                double double_6 = LineHelper.LineAngle(unitPoint4, unitPoint5);
+                double double_6 = LineHelper.LineAngle(unitPoint4, apparentIntersectPoint);
                 UnitPoint centerPoint = HitUtil.LineEndpointFloating(unitPoint4, ConversionHelper.DegressToRadians(double_6), double_5, roundToWhole: false);
                 double num7 = LineHelper.LineAngle(centerPoint, unitPoint4);
                 UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - (num4 / 2.0)), radius, roundToWhole: false);
@@ -295,11 +295,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             };
         }
 
-        private bool Method9(LineTool lineTool_1, Arc3Tool arc3Tool_0, double double_0)
+        private bool Method9(LineTool line, Arc3Tool arc3Tool_0, double double_0)
         {
             ArcTool arc = ArcTool.GetArc(arc3Tool_0.Arc3Param.GetArcParameter());
             bool result;
-            if (result = Method10(lineTool_1, arc, double_0))
+            if (result = Method10(line, arc, double_0))
             {
                 if (arc3Tool_0.Arc3Param.Direction == CommonEnums.EArc3PDirection.kCCW)
                 {
@@ -315,9 +315,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return result;
         }
 
-        private bool Method10(LineTool lineTool_1, ArcTool arcTool_0, double double_0)
+        private bool Method10(LineTool line, ArcTool arcTool_0, double double_0)
         {
-            LineTool lineTool = Method_12(arcTool_0, lineTool_1, double_0);
+            LineTool lineTool = Method_12(arcTool_0, line, double_0);
             CurveTool curveTool = ArcHelper.ConvertArcToCurve(arcTool_0);
             curveTool.CurveParam.Radius += double_0;
             UnitPoint iP = UnitPoint.Empty;
@@ -326,7 +326,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             bool flag = false;
             if (num == 0)
             {
-                lineTool = Method_12(arcTool_0, lineTool_1, double_0, bool_3: true);
+                lineTool = Method_12(arcTool_0, line, double_0, bool_3: true);
                 curveTool.CurveParam.Radius -= double_0 * 2.0;
                 num = IntersectionHelper.CurveLineIntersection(curveTool.CurveParam, lineTool.LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
                 if (num == 0)
@@ -340,57 +340,57 @@ namespace SteelsFab.CadCam.CAD.Commands
                 iP = iP2;
             }
             UnitPoint unitPoint = iP;
-            UnitPoint unitPoint2 = Method11(arcTool_0, lineTool_1);
+            UnitPoint unitPoint2 = Method11(arcTool_0, line);
             if (ShapeHelper.IsStartPoint(arcTool_0, unitPoint2))
             {
-                UnitPoint unitPoint3 = Method13(arcTool_0, unitPoint);
-                UnitPoint unitPoint4 = Method15(lineTool_1, unitPoint, double_0);
-                ArcTool arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint3, unitPoint4, CommonEnums.EArc3PDirection.kCCW));
+                UnitPoint startPoint = Method13(arcTool_0, unitPoint);
+                UnitPoint unitPoint4 = Method15(line, unitPoint, double_0);
+                ArcTool arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, startPoint, unitPoint4, CommonEnums.EArc3PDirection.kCCW));
                 if (flag)
                 {
-                    arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint4, unitPoint3, CommonEnums.EArc3PDirection.kCCW));
+                    arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint4, startPoint, CommonEnums.EArc3PDirection.kCCW));
                 }
-                arcTool_0.ArcParam.StartPoint = unitPoint3;
-                if (ShapeHelper.IsStartPoint(lineTool_1, unitPoint2))
+                arcTool_0.ArcParam.StartPoint = startPoint;
+                if (ShapeHelper.IsStartPoint(line, unitPoint2))
                 {
-                    lineTool_1.LineParam.StartPoint = unitPoint4;
+                    line.LineParam.StartPoint = unitPoint4;
                 }
                 else
                 {
-                    lineTool_1.LineParam.EndPoint = unitPoint4;
+                    line.LineParam.EndPoint = unitPoint4;
                 }
                 CommandParam.RoundCornerArc = arc;
             }
             else
             {
-                UnitPoint unitPoint5 = Method15(lineTool_1, unitPoint, double_0);
-                UnitPoint unitPoint6 = Method13(arcTool_0, unitPoint);
-                ArcTool arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint5, unitPoint6, CommonEnums.EArc3PDirection.kCCW));
+                UnitPoint unitPoint5 = Method15(line, unitPoint, double_0);
+                UnitPoint endPoint = Method13(arcTool_0, unitPoint);
+                ArcTool arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint5, endPoint, CommonEnums.EArc3PDirection.kCCW));
                 if (flag)
                 {
-                    arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint6, unitPoint5, CommonEnums.EArc3PDirection.kCCW));
+                    arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, endPoint, unitPoint5, CommonEnums.EArc3PDirection.kCCW));
                 }
-                if (ShapeHelper.IsStartPoint(lineTool_1, unitPoint2))
+                if (ShapeHelper.IsStartPoint(line, unitPoint2))
                 {
-                    lineTool_1.LineParam.StartPoint = unitPoint5;
+                    line.LineParam.StartPoint = unitPoint5;
                 }
                 else
                 {
-                    lineTool_1.LineParam.EndPoint = unitPoint5;
+                    line.LineParam.EndPoint = unitPoint5;
                 }
-                arcTool_0.ArcParam.EndPoint = unitPoint6;
+                arcTool_0.ArcParam.EndPoint = endPoint;
                 CommandParam.RoundCornerArc = arc2;
             }
             return true;
         }
 
-        private UnitPoint Method11(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private UnitPoint Method11(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
-            UnitPoint result = ShapeHelper.GetConnectionPoint(idrawObject_0, idrawObject_1);
-            UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_0);
-            UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_0);
-            UnitPoint startPoint2 = ShapeHelper.GetStartPoint(idrawObject_1);
-            UnitPoint endPoint2 = ShapeHelper.GetEndPoint(idrawObject_1);
+            UnitPoint result = ShapeHelper.GetConnectionPoint(firstDrawObject, secondDrawObject);
+            UnitPoint startPoint = ShapeHelper.GetStartPoint(firstDrawObject);
+            UnitPoint endPoint = ShapeHelper.GetEndPoint(firstDrawObject);
+            UnitPoint startPoint2 = ShapeHelper.GetStartPoint(secondDrawObject);
+            UnitPoint endPoint2 = ShapeHelper.GetEndPoint(secondDrawObject);
             if ((startPoint.IsEqual(startPoint2) || startPoint.IsEqual(endPoint2)) && (endPoint.IsEqual(startPoint2) || endPoint.IsEqual(endPoint2)))
             {
                 UnitPoint firstLinePoint = CommandParam.FirstLinePoint;
@@ -399,11 +399,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             return result;
         }
 
-        private LineTool Method_12(ArcTool arcTool_0, LineTool lineTool_1, double double_0, bool bool_3 = false)
+        private LineTool Method_12(ArcTool arc, LineTool line, double double_0, bool bool_3 = false)
         {
-            LineTool lineTool = (LineTool)lineTool_1.Clone();
-            UnitPoint unitPoint = Method11(arcTool_0, lineTool_1);
-            bool flag = ShapeHelper.IsStartPoint(arcTool_0, unitPoint);
+            LineTool lineTool = (LineTool)line.Clone();
+            UnitPoint unitPoint = Method11(arc, line);
+            bool flag = ShapeHelper.IsStartPoint(arc, unitPoint);
             bool flag2 = ShapeHelper.IsStartPoint(lineTool, unitPoint);
             if (flag)
             {
@@ -427,23 +427,23 @@ namespace SteelsFab.CadCam.CAD.Commands
             return LineTool.GetLine(new LineParameter(p, p2));
         }
 
-        private static UnitPoint Method13(ArcTool arcTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint Method13(ArcTool arc, UnitPoint unitPoint)
         {
-            CurveTool curveTool_ = ArcHelper.ConvertArcToCurve(arcTool_0);
-            return Method14(curveTool_, unitPoint_1);
+            CurveTool curveTool_ = ArcHelper.ConvertArcToCurve(arc);
+            return Method14(curveTool_, unitPoint);
         }
 
-        private static UnitPoint Method14(CurveTool curveTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint Method14(CurveTool curve, UnitPoint unitPoint)
         {
-            double angle = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, unitPoint_1);
-            return ArcHelper.GetPointOnCurveAtAngle(curveTool_0.CurveParam, angle);
+            double angle = LineHelper.LineAngle(curve.CurveParam.CenterPoint, unitPoint);
+            return ArcHelper.GetPointOnCurveAtAngle(curve.CurveParam, angle);
         }
 
-        private static UnitPoint Method15(LineTool lineTool_1, UnitPoint unitPoint_1, double double_0)
+        private static UnitPoint Method15(LineTool lineTool_1, UnitPoint unitPoint, double double_0)
         {
             double double_1 = ConversionHelper.DegressToRadians(lineTool_1.LineParam.Angle + 90.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, double_1, double_0, roundToWhole: false);
-            LineTool line = LineTool.GetLine(new LineParameter(unitPoint_1, p));
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, double_1, double_0, roundToWhole: false);
+            LineTool line = LineTool.GetLine(new LineParameter(unitPoint, p));
             return LineHelper.FindApparentIntersectPoint(lineTool_1, line, bool0: true, bool1: true);
         }
 

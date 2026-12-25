@@ -108,10 +108,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             textPoint = mousePoint;
         }
 
-        private bool PickPoint(UnitPoint mousePoint, CommandEnums.CommandStatusExtended commandStatusExtended_1)
+        private bool PickPoint(UnitPoint mousePoint, CommandEnums.CommandStatusExtended commandStatusExtended)
         {
             DimensionSelection selection = Select(mousePoint);
-            switch (commandStatusExtended_1)
+            switch (commandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.Step1:
                     firstPick = selection;
@@ -231,14 +231,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private CommonEnums.DimensionType TypeForTextAt(CommonEnums.DimensionType current, UnitPoint mousePoint, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private CommonEnums.DimensionType TypeForTextAt(CommonEnums.DimensionType current, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             if (!isTypeAutomatic)
             {
                 return current;
             }
-            bool flag = IsBetween(mousePoint.X, unitPoint_5.X, unitPoint_6.X);
-            bool flag2 = IsBetween(mousePoint.Y, unitPoint_5.Y, unitPoint_6.Y);
+            bool flag = IsBetween(mousePoint.X, firstUnitPoint.X, secondUnitPoint.X);
+            bool flag2 = IsBetween(mousePoint.Y, firstUnitPoint.Y, secondUnitPoint.Y);
             return current == CommonEnums.DimensionType.Horizontal && flag
                 ? CommonEnums.DimensionType.Horizontal
                 : current == CommonEnums.DimensionType.Vertical && flag2
@@ -370,19 +370,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             return result;
         }
 
-        private static void RememberSteps(CompositeDimensionTool dimensionToolV7_1, UnitPoint mousePoint, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static void RememberSteps(CompositeDimensionTool dimensionToolV7_1, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter horizontalDimensionParameter)
             {
                 horizontalDimensionParameter.Step1point = mousePoint;
-                horizontalDimensionParameter.Step2point = unitPoint_5;
-                horizontalDimensionParameter.Step3point = unitPoint_6;
+                horizontalDimensionParameter.Step2point = firstUnitPoint;
+                horizontalDimensionParameter.Step3point = secondUnitPoint;
             }
             else if (dimensionToolV7_1.ShapeParam is VerticalDimensionParameter verticalDimensionParameter)
             {
                 verticalDimensionParameter.Step1point = mousePoint;
-                verticalDimensionParameter.Step2point = unitPoint_5;
-                verticalDimensionParameter.Step3point = unitPoint_6;
+                verticalDimensionParameter.Step2point = firstUnitPoint;
+                verticalDimensionParameter.Step3point = secondUnitPoint;
             }
         }
 

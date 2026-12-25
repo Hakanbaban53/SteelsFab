@@ -343,8 +343,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                         Method7([.. (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], empty);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
-                            List<IDrawObject> list_2 = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
-                            Method7(list_2, empty);
+                            List<IDrawObject> drawObjects = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
+                            Method7(drawObjects, empty);
                         }
                         if (CurrentCanvas.DataModel.SelectedCount > 0 && wPFCamCanvas.CurrentBevelCamShapeId != cAMShapeTool.UniqueID)
                         {
@@ -389,16 +389,16 @@ namespace SteelsFab.CadCam.Shared.Commands
             HitList = null;
         }
 
-        private void Method7(List<IDrawObject> list_1, RectangleF rectangleF_0)
+        private void Method7(List<IDrawObject> drawObjects, RectangleF rectangleF)
         {
-            for (int i = 0; i < list_1.Count; i++)
+            for (int i = 0; i < drawObjects.Count; i++)
             {
-                IDrawObject drawObject = list_1[i];
-                if (!Method17(drawObject) || !drawObject.GetBoundingRect().IntersectsWith(rectangleF_0))
+                IDrawObject drawObject = drawObjects[i];
+                if (!Method17(drawObject) || !drawObject.GetBoundingRect().IntersectsWith(rectangleF))
                 {
                     continue;
                 }
-                Envelope envelope = new(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Right, rectangleF_0.Bottom);
+                Envelope envelope = new(rectangleF.X, rectangleF.Y, rectangleF.Right, rectangleF.Bottom);
                 Envelope envelope2 = drawObject.GetEnvelope();
                 if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelopeForSelection(drawObject, envelope, includeInner: true) || envelope.Contains(envelope2))
                 {
@@ -415,15 +415,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method8(ref List<IDrawObject>? list_1, ref RectangleF rectangleF_0)
+        private void Method8(ref List<IDrawObject>? drawObjects, ref RectangleF rectangleF)
         {
             if (CurrentCanvas.SelectionRectangle != null)
             {
-                rectangleF_0 = CurrentCanvas.SelectionRectangle.ScreenRect();
+                rectangleF = CurrentCanvas.SelectionRectangle.ScreenRect();
                 CommonEnums.SelectionRectangleType type = CurrentCanvas.SelectionRectangle.Type;
-                list_1 = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF_0, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
-                List<CAMShapeTool> list = [.. list_1.OfType<CAMShapeTool>()];
-                list_1 = type == CommonEnums.SelectionRectangleType.LeftToRight
+                drawObjects = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
+                List<CAMShapeTool> list = [.. drawObjects.OfType<CAMShapeTool>()];
+                drawObjects = type == CommonEnums.SelectionRectangleType.LeftToRight
                     ? [.. CuttingOrderHelper.OrderCamShapesByStrategy(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()]
                     : [.. CuttingOrderHelper.OrderCamShapesByStrategy(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
             }
@@ -435,7 +435,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 List<IDrawObject>? list_ = null;
                 RectangleF rectangleF_ = RectangleF.Empty;
-                List<IDrawObject> list_2 = [];
+                List<IDrawObject> drawObjects = [];
                 if (!HitList.IsNullOrEmpty())
                 {
                     if (CurrentCanvas.SelectionRectangle == null)
@@ -455,11 +455,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                     foreach (IDrawObject item in list_)
                     {
                         CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
-                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], rectangleF_, ref list_2);
+                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. (cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects], rectangleF_, ref drawObjects);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             List<IDrawObject> list = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
-                            PartSelectionHelper.HandleRectangleSelectionWithEdges(list, rectangleF_, ref list_2);
+                            PartSelectionHelper.HandleRectangleSelectionWithEdges(list, rectangleF_, ref drawObjects);
                         }
                         if (CurrentCanvas.DataModel.SelectedCount > 0 && wPFCamCanvas.CurrentBevelCamShapeId != cAMShapeTool.UniqueID)
                         {
@@ -478,36 +478,36 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                 }
                 HitList = null;
-                return list_2;
+                return drawObjects;
             }
             return null;
         }
 
-        private void Method10(ref List<IDrawObject>? list_1, ref RectangleF rectangleF_0)
+        private void Method10(ref List<IDrawObject>? drawObjects, ref RectangleF rectangleF)
         {
             if (CurrentCanvas.SelectionRectangle != null)
             {
-                rectangleF_0 = CurrentCanvas.SelectionRectangle.ScreenRect();
+                rectangleF = CurrentCanvas.SelectionRectangle.ScreenRect();
                 _ = CurrentCanvas.SelectionRectangle.Type;
                 CurrentCanvas.SelectionRectangle = null;
-                list_1 = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF_0, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
+                drawObjects = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
             }
         }
 
-        private void Method_12(ICollection<IDrawObject> icollection_0)
+        private void Method_12(ICollection<IDrawObject> drawObjects)
         {
             bool flag = CurrentCanvas.InputModifiers == KeyModifiers.Shift;
             bool flag2 = CurrentCanvas.InputModifiers == KeyModifiers.Control;
             int num = 0;
-            if (icollection_0 != null)
+            if (drawObjects != null)
             {
-                num = icollection_0.Count;
+                num = drawObjects.Count;
             }
             bool flag3 = CurrentCanvas.DataModel.SelectedObjects.Any();
             if (flag2 && num > 0)
             {
                 DataModel? dataModel = CurrentCanvas.DataModel as DataModel;
-                foreach (IDrawObject item in icollection_0 ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject item in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
                 {
                     if ((dataModel ?? throw new UnreachableException("dataModel has no value.")).IsObjectSelected(item))
                     {
@@ -521,13 +521,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             if (flag && num > 0)
             {
-                foreach (IDrawObject item2 in icollection_0 ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject item2 in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
                 {
                     CurrentCanvas.DataModel.AddObjectToSelectedList(item2);
                 }
             }
             if (!flag && !flag2 && num == 1 && CurrentCanvas.DataModel.SelectedCount == 1 &&
-                (icollection_0 ?? throw new UnreachableException("icollection_0 has no value.")).First() == CurrentCanvas.DataModel.SelectedObjects.First())
+                (drawObjects ?? throw new UnreachableException("icollection_0 has no value.")).First() == CurrentCanvas.DataModel.SelectedObjects.First())
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 return;
@@ -535,7 +535,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (!flag && !flag2 && num > 0)
             {
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
-                foreach (IDrawObject item3 in icollection_0 ?? throw new UnreachableException("icollection_0 has no value."))
+                foreach (IDrawObject item3 in drawObjects ?? throw new UnreachableException("icollection_0 has no value."))
                 {
                     CurrentCanvas.DataModel.AddObjectToSelectedList(item3);
                 }
@@ -551,9 +551,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             return CurrentCanvas is CamCanvas wPFCamCanvas && wPFCamCanvas.IsBevelEdgeSelectionModeOn;
         }
 
-        private void Method15(CAMShapeTool? camshapeTool_0)
+        private void Method15(CAMShapeTool? camShape)
         {
-            IDrawObject? drawObject = Method16(camshapeTool_0, MousePoint);
+            IDrawObject? drawObject = Method16(camShape, MousePoint);
             if (drawObject != null)
             {
                 if (((DataModel)CurrentCanvas.DataModel).IsObjectSelected(drawObject))
@@ -568,30 +568,30 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private IDrawObject? Method16(CAMShapeTool? camshapeTool_0, UnitPoint unitPoint_1)
+        private IDrawObject? Method16(CAMShapeTool? camShape, UnitPoint unitPoint)
         {
             CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (!(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn)
             {
-                return camshapeTool_0;
+                return camShape;
             }
-            if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && CurrentCanvas.DataModel.SelectedCount > 0 && (camshapeTool_0 ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
+            if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && CurrentCanvas.DataModel.SelectedCount > 0 && (camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
             {
                 return null;
             }
-            wPFCamCanvas.CurrentBevelCamShapeId = (camshapeTool_0 ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID;
-            foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
+            wPFCamCanvas.CurrentBevelCamShapeId = (camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID;
+            foreach (IDrawObject drawingObject in camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
-                if (Method17(drawingObject) && drawingObject.PointInObject(wPFCamCanvas, unitPoint_1))
+                if (Method17(drawingObject) && drawingObject.PointInObject(wPFCamCanvas, unitPoint))
                 {
                     return drawingObject;
                 }
             }
-            foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
+            foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
                 {
-                    if (Method17(drawingObject2) && drawingObject2.PointInObject(wPFCamCanvas, unitPoint_1))
+                    if (Method17(drawingObject2) && drawingObject2.PointInObject(wPFCamCanvas, unitPoint))
                     {
                         return drawingObject2;
                     }
@@ -600,9 +600,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             return null;
         }
 
-        private static bool Method17(IDrawObject idrawObject_0)
+        private static bool Method17(IDrawObject drawObject)
         {
-            return idrawObject_0.OperationMode.Mode != CommonEnums.EOperationMode.Loop && (!LeadHelper.HasMicroJoint(idrawObject_0) || LeadHelper.IsBevelMicroJoint(idrawObject_0));
+            return drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop && (!LeadHelper.HasMicroJoint(drawObject) || LeadHelper.IsBevelMicroJoint(drawObject));
         }
 
         private void Method18()
@@ -683,14 +683,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     continue;
                 }
-                List<CAMShapeTool> list2 = [.. errorTool.ErrorParam.ShapesToDrawError.OfType<CAMShapeTool>()];
-                if (list2.IsNullOrEmpty())
+                List<CAMShapeTool> camShapes = [.. errorTool.ErrorParam.ShapesToDrawError.OfType<CAMShapeTool>()];
+                if (camShapes.IsNullOrEmpty())
                 {
                     continue;
                 }
-                for (int j = 0; j < list2.Count; j++)
+                for (int j = 0; j < camShapes.Count; j++)
                 {
-                    CAMShapeTool cAMShapeTool = list2[j];
+                    CAMShapeTool cAMShapeTool = camShapes[j];
                     if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideContour(MousePoint))
                     {
                         return cAMShapeTool;

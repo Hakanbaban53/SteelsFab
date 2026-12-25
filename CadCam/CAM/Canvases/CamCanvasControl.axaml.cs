@@ -159,9 +159,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
             UpdateViewPort();
         }
 
-        private void Method3(CanvasRenderTarget renderTargetD2D_0, DrawingCanvasSurface.Bitmaps bitmaps_0)
+        private void Method3(CanvasRenderTarget renderTargetD2D_0, DrawingCanvasSurface.Bitmaps bitmaps)
         {
-            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null || renderTargetD2D_0?.IsReady != true || bitmaps_0 == null)
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime || CurrentCanvas == null || renderTargetD2D_0?.IsReady != true || bitmaps == null)
             {
                 return;
             }
@@ -198,26 +198,26 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 }
                 if (temporaryLayer.LayerGeometry is TempCamLayerGeometry geometry && geometry.CanDraw())
                 {
-                    if (scaleChanged || _IsBitmapRefreshRequired || bitmaps_0.TemporaryLayerBitmap == null || !geometry.StopGeometryEditing)
+                    if (scaleChanged || _IsBitmapRefreshRequired || bitmaps.TemporaryLayerBitmap == null || !geometry.StopGeometryEditing)
                     {
-                        bitmaps_0.TemporaryLayerBitmap?.Dispose();
-                        bitmaps_0.TemporaryLayerBitmap = Method14();
+                        bitmaps.TemporaryLayerBitmap?.Dispose();
+                        bitmaps.TemporaryLayerBitmap = Method14();
                         TempLayerBitmapTranslation = renderTarget.Transform.Translation;
                         if (CurrentCanvas.CurrentCommand is MoveCommand or ManualNestingCommand)
                         {
-                            bitmaps_0.TemporaryLayerBitmapShadow?.Dispose();
-                            bitmaps_0.TemporaryLayerBitmapShadow = Method16();
+                            bitmaps.TemporaryLayerBitmapShadow?.Dispose();
+                            bitmaps.TemporaryLayerBitmapShadow = Method16();
                         }
                     }
                 }
                 else
                 {
-                    bitmaps_0.TemporaryLayerBitmap?.Dispose();
-                    bitmaps_0.TemporaryLayerBitmapShadow?.Dispose();
-                    bitmaps_0.TemporaryLayerBitmap = null;
-                    bitmaps_0.TemporaryLayerBitmapShadow = null;
+                    bitmaps.TemporaryLayerBitmap?.Dispose();
+                    bitmaps.TemporaryLayerBitmapShadow?.Dispose();
+                    bitmaps.TemporaryLayerBitmap = null;
+                    bitmaps.TemporaryLayerBitmapShadow = null;
                 }
-                Bitmap? bitmap = bitmaps_0.ActiveLayerBitmap;
+                Bitmap? bitmap = bitmaps.ActiveLayerBitmap;
                 if (scaleChanged || layersChanged || _IsBitmapRefreshRequired || bitmap == null)
                 {
                     Avalonia.Media.Imaging.RenderTargetBitmap snapshot = renderTarget.Capture(() =>
@@ -230,7 +230,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                         DrawLayers();
                     });
                     bitmap?.Dispose();
-                    bitmap = bitmaps_0.ActiveLayerBitmap = snapshot;
+                    bitmap = bitmaps.ActiveLayerBitmap = snapshot;
                     _IsBitmapRefreshRequired = false;
                     BitmapTranslation = renderTarget.Transform.Translation;
                     BitmapScaling = scale;
@@ -257,7 +257,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     {
                         rectangleF_0 = rectangleF_4;
                     }
-                    if (bitmaps_0.TemporaryLayerBitmap != null)
+                    if (bitmaps.TemporaryLayerBitmap != null)
                     {
                         if (currentCommand is not MoveCommand and not ManualNestingCommand)
                         {
@@ -270,7 +270,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                     {
                                         RectangleF rectangleF = rectangleF_0;
                                         rectangleF.Offset(key.X, key.Y);
-                                        Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmap, rectangleF, float_0);
+                                        Display.DrawImage(renderTargetD2D_0, bitmaps.TemporaryLayerBitmap, rectangleF, float_0);
                                     }
                                 }
                             }
@@ -293,13 +293,13 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                 Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation((float)vector.X, (float)vector.Y);
                                 Matrix3x2 transform3 = transform2 * matrix3x2 * matrix3x;
                                 renderTarget.Transform = transform3;
-                                Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmap, rectangleF_0, float_0);
+                                Display.DrawImage(renderTargetD2D_0, bitmaps.TemporaryLayerBitmap, rectangleF_0, float_0);
                                 renderTarget.Transform = transform2;
                                 (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).DrawGuideObjects();
                             }
                             else
                             {
-                                Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmap, rectangleF_0, float_0);
+                                Display.DrawImage(renderTargetD2D_0, bitmaps.TemporaryLayerBitmap, rectangleF_0, float_0);
                             }
                         }
                         else if (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry != null)
@@ -347,12 +347,12 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                 RectangleF rectangleF3 = new(vector3.X, vector3.Y, rectangleF_4.Width, rectangleF_4.Height);
                                 Matrix3x2 transform5 = transform2 * matrix3x4;
                                 renderTarget.Transform = transform5;
-                                Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmap, rectangleF3, float_0);
+                                Display.DrawImage(renderTargetD2D_0, bitmaps.TemporaryLayerBitmap, rectangleF3, float_0);
                                 renderTarget.Transform = transform4;
-                                bitmaps_0.TemporaryLayerBitmapShadow ??= Method16();
-                                if (bitmaps_0.TemporaryLayerBitmapShadow != null)
+                                bitmaps.TemporaryLayerBitmapShadow ??= Method16();
+                                if (bitmaps.TemporaryLayerBitmapShadow != null)
                                 {
-                                    Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmapShadow, rectangleF2, float_0);
+                                    Display.DrawImage(renderTargetD2D_0, bitmaps.TemporaryLayerBitmapShadow, rectangleF2, float_0);
                                 }
                             }
                             else
@@ -374,9 +374,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
                                 Matrix3x2 matrix3x8 = Matrix3x2.CreateTranslation((float)vector5.X, (float)vector5.Y);
                                 Matrix3x2 transform7 = transform2 * matrix3x8 * matrix3x7;
                                 renderTarget.Transform = transform7;
-                                Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmap, rectangleF_0, float_0);
+                                Display.DrawImage(renderTargetD2D_0, bitmaps.TemporaryLayerBitmap, rectangleF_0, float_0);
                                 renderTarget.Transform = transform6;
-                                Display.DrawImage(renderTargetD2D_0, bitmaps_0.TemporaryLayerBitmapShadow, rectangleF_0, float_0);
+                                Display.DrawImage(renderTargetD2D_0, bitmaps.TemporaryLayerBitmapShadow, rectangleF_0, float_0);
                             }
                             renderTarget.Transform = transform2;
                             (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).DrawGuideObjects();
@@ -571,16 +571,16 @@ namespace SteelsFab.CadCam.CAM.Canvases
             };
         }
 
-        private void Method18(ICanvasLayer icanvasLayer_0)
+        private void Method18(ICanvasLayer canvasLayer)
         {
-            icanvasLayer_0.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, icanvasLayer_0);
-            if (!dictionary_0.TryGetValue(icanvasLayer_0.Type, out LayerGeometryBase? value))
+            canvasLayer.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, canvasLayer);
+            if (!dictionary_0.TryGetValue(canvasLayer.Type, out LayerGeometryBase? value))
             {
-                dictionary_0.Add(icanvasLayer_0.Type, icanvasLayer_0.LayerGeometry);
+                dictionary_0.Add(canvasLayer.Type, canvasLayer.LayerGeometry);
             }
             else if (value == null)
             {
-                dictionary_0[icanvasLayer_0.Type] = icanvasLayer_0.LayerGeometry;
+                dictionary_0[canvasLayer.Type] = canvasLayer.LayerGeometry;
             }
         }
 

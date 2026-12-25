@@ -126,10 +126,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        public static List<IDrawObject> CorrectShapesForCam(IReadOnlyList<IDrawObject> list1)
+        public static List<IDrawObject> CorrectShapesForCam(IReadOnlyList<IDrawObject> drawObjects)
         {
-            ArgumentNullException.ThrowIfNull(list1);
-            return Smethod0(list1);
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            return Smethod0(drawObjects);
         }
 
         private static List<IDrawObject> Smethod0(IReadOnlyList<IDrawObject> list_1)
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return false;
                 }
-                List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Text || idrawObject_0.ObjectType == CommonEnums.EShape.Insert || idrawObject_0.ObjectType == CommonEnums.EShape.Dimension || idrawObject_0.ObjectType == CommonEnums.EShape.MText || idrawObject_0.ObjectType == CommonEnums.EShape.ErrorTool || idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking || idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
+                List<IDrawObject> list2 = [.. list.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Text || drawObject.ObjectType == CommonEnums.EShape.Insert || drawObject.ObjectType == CommonEnums.EShape.Dimension || drawObject.ObjectType == CommonEnums.EShape.MText || drawObject.ObjectType == CommonEnums.EShape.ErrorTool || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
                 List<IDrawObject> list3 = Smethod2(list, Tolerance, list_0, CorrectContourTaskContext);
                 Method_1(list3);
@@ -198,24 +198,24 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static void Smethod1(NestingTaskContext? nestingTaskContext_1, ProgressReport? class2047_0)
+        private static void Smethod1(NestingTaskContext? nestingTaskContext, ProgressReport? class2047_0)
         {
-            if (nestingTaskContext_1 != null && nestingTaskContext_1.CancellationToken.IsCancellationRequested)
+            if (nestingTaskContext != null && nestingTaskContext.CancellationToken.IsCancellationRequested)
             {
-                nestingTaskContext_1.CancellationToken.ThrowIfCancellationRequested();
+                nestingTaskContext.CancellationToken.ThrowIfCancellationRequested();
                 if (class2047_0 != null)
                 {
-                    nestingTaskContext_1.ReportProgress(class2047_0.Percent, class2047_0.Detail, class2047_0.Message);
+                    nestingTaskContext.ReportProgress(class2047_0.Percent, class2047_0.Detail, class2047_0.Message);
                 }
             }
         }
 
-        private static List<IDrawObject> Smethod2(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>>? list_2, NestingTaskContext? nestingTaskContext_1)
+        private static List<IDrawObject> Smethod2(List<IDrawObject> firstDrawObjects, double double_1, List<List<IDrawObject>>? secondDrawObjects, NestingTaskContext? nestingTaskContext)
         {
-            return Smethod3(list_1, double_1, list_2, nestingTaskContext_1);
+            return Smethod3(firstDrawObjects, double_1, secondDrawObjects, nestingTaskContext);
         }
 
-        private static List<IDrawObject> Smethod3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>>? list_2, NestingTaskContext? nestingTaskContext_1)
+        private static List<IDrawObject> Smethod3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>>? list_2, NestingTaskContext? nestingTaskContext)
         {
             list_1 = list_1.ExcludeDrawingObjects(CommonEnums.EShape.Text, CommonEnums.EShape.Insert, CommonEnums.EShape.Dimension, CommonEnums.EShape.MText, CommonEnums.EShape.ErrorTool);
             List<IDrawObject> list_3 = [];
@@ -228,14 +228,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (list_2.IsNullOrEmpty())
             {
-                list_2 = Smethod11(list_1, nestingTaskContext_1);
+                list_2 = Smethod11(list_1, nestingTaskContext);
             }
             list_2.ForEach(list =>
             {
                 list_3.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_1));
             });
-            list_3 = Smethod6(list_3, nestingTaskContext_1);
-            list_2 = Smethod4(list_3, double_2, nestingTaskContext_1);
+            list_3 = Smethod6(list_3, nestingTaskContext);
+            list_2 = Smethod4(list_3, double_2, nestingTaskContext);
             list_3.Clear();
             list_3 = [];
             list_2.ForEach(list =>
@@ -245,12 +245,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list_3;
         }
 
-        private static List<List<IDrawObject>> Smethod4(List<IDrawObject> list_1, double double_1, NestingTaskContext? nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod4(List<IDrawObject> drawObjects, double double_1, NestingTaskContext? nestingTaskContext)
         {
-            return Smethod5(list_1, double_1, nestingTaskContext_1);
+            return Smethod5(drawObjects, double_1, nestingTaskContext);
         }
 
-        private static List<List<IDrawObject>> Smethod5(List<IDrawObject> list_1, double double_1, NestingTaskContext? nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod5(List<IDrawObject> list_1, double double_1, NestingTaskContext? nestingTaskContext)
         {
             string uIMessage = CommonFunction.GetUIMessage("ContourAndNodeCount");
             string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
@@ -258,7 +258,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             int count = list_1.Count;
             while (list_1.Count > 0)
             {
-                Smethod1(nestingTaskContext_1, new ProgressReport((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
+                Smethod1(nestingTaskContext, new ProgressReport((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
                 List<IDrawObject> list2 = [];
                 IDrawObject drawObject = list_1[0];
                 UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
@@ -272,7 +272,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 for (int i = 0; i < list_1.Count; i++)
                 {
-                    Smethod1(nestingTaskContext_1, null);
+                    Smethod1(nestingTaskContext, null);
                     IDrawObject drawObject2 = list_1[i];
                     UnitPoint unitPoint3 = drawObject2.ShapeParam.Points.First();
                     UnitPoint unitPoint4 = drawObject2.ShapeParam.Points.Last();
@@ -320,45 +320,45 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod6(List<IDrawObject> list_1, NestingTaskContext? nestingTaskContext_1)
+        private static List<IDrawObject> Smethod6(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
-            return Smethod7(list_1, nestingTaskContext_1);
+            return Smethod7(drawObjects, nestingTaskContext);
         }
 
-        private static List<IDrawObject> Smethod7(List<IDrawObject> list_1, NestingTaskContext? nestingTaskContext_1)
+        private static List<IDrawObject> Smethod7(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
-            list_1 = Smethod9(list_1);
+            drawObjects = Smethod9(drawObjects);
             double double_0 = 0.1 * CommonConstants.MMScan;
-            int count = list_1.Count;
+            int count = drawObjects.Count;
             string uIMessage = CommonFunction.GetUIMessage("RemovingOverlappingObjects");
             string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
             List<List<UnitPoint>> list = [];
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in drawObjects)
             {
                 list.Add([.. item.GetPolylinePoints(isAllPoints: false)]);
             }
-            for (int i = 0; i < list_1.Count; i++)
+            for (int i = 0; i < drawObjects.Count; i++)
             {
-                Smethod1(nestingTaskContext_1, new ProgressReport((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
-                IDrawObject drawObject = list_1[i];
-                List<UnitPoint> list2 = list[i];
-                for (int j = 0; j < list2.Count; j++)
+                Smethod1(nestingTaskContext, new ProgressReport((count - drawObjects.Count) * 100 / count, uIMessage2, uIMessage));
+                IDrawObject drawObject = drawObjects[i];
+                List<UnitPoint> unitPoints = list[i];
+                for (int j = 0; j < unitPoints.Count; j++)
                 {
                     bool flag = true;
-                    UnitPoint unitPoint_ = list2[j];
-                    for (int k = 0; k < list_1.Count; k++)
+                    UnitPoint unitPoint_ = unitPoints[j];
+                    for (int k = 0; k < drawObjects.Count; k++)
                     {
                         if (i == k)
                         {
                             continue;
                         }
-                        IDrawObject idrawObject_0 = list_1[k];
-                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && list2.All(unitPoint_3 => IsPointOnContourSegment(idrawObject_0, unitPoint_3, double_0)))
+                        IDrawObject idrawObject_0 = drawObjects[k];
+                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && unitPoints.All(unitPoint_3 => IsPointOnContourSegment(idrawObject_0, unitPoint_3, double_0)))
                         {
-                            UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(list2[0], list2[1]);
+                            UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoints[0], unitPoints[1]);
                             if (IsPointOnContourSegment(idrawObject_0, unitPoint_2, double_0))
                             {
-                                list_1.RemoveAt(i);
+                                drawObjects.RemoveAt(i);
                                 list.RemoveAt(i);
                                 flag = false;
                                 i--;
@@ -370,7 +370,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
                             if (!polylinePoints.First().EqualsInPrecision(unitPoint_, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint_, 1.0))
                             {
-                                list_1.RemoveAt(i);
+                                drawObjects.RemoveAt(i);
                                 list.RemoveAt(i);
                                 flag = false;
                                 i--;
@@ -384,7 +384,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            return list_1;
+            return drawObjects;
         }
 
         private static bool IsPointOnContourSegment(IDrawObject shape, UnitPoint point, double tolerance)
@@ -393,17 +393,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ShapeHelper.IsPointOnGeometry(shape, point, tolerance);
         }
 
-        private static List<IDrawObject> Smethod9(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IDrawObject> Smethod9(IEnumerable<IDrawObject> drawObjects)
         {
-            Dictionary<IDrawObject, double> source = ienumerable_0.ToDictionary(idrawObject_0 => idrawObject_0, Smethod10);
+            Dictionary<IDrawObject, double> source = drawObjects.ToDictionary(drawObject => drawObject, Smethod10);
             return [.. from keyValuePair_0 in source
                     orderby keyValuePair_0.Value
                     select keyValuePair_0.Key];
         }
 
-        private static double Smethod10(IDrawObject idrawObject_0)
+        private static double Smethod10(IDrawObject drawObject)
         {
-            UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
+            UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: false);
             double num = 0.0;
             for (int i = 0; i < polylinePoints.Length - 1; i++)
             {
@@ -429,16 +429,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> list_1, NestingTaskContext? nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
             double double_ = 0.1 * CommonConstants.MMScan;
-            return Smethod4(list_1, double_, nestingTaskContext_1);
+            return Smethod4(drawObjects, double_, nestingTaskContext);
         }
 
-        private static int Smethod12(List<IDrawObject> list_1)
+        private static int Smethod12(List<IDrawObject> drawObjects)
         {
             int num = 0;
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in drawObjects)
             {
                 switch (item)
                 {

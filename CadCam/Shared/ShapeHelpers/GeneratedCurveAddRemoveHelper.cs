@@ -18,16 +18,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             camshapeTool0.InvalidateOverlayGeometry();
         }
 
-        public static void AddGeneratedCurves(CloseShapeTool closeShapeTool0, double double1)
+        public static void AddGeneratedCurves(CloseShapeTool closeShape, double double1)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            if (closeShapeTool0.CloseShapeParam.DrawingObjects.All(drawObject9 => drawObject9.ShapeParam.SpExtendedDistance == 0.0 && drawObject9.ShapeParam.EpExtendedDistance == 0.0))
+            ArgumentNullException.ThrowIfNull(closeShape);
+            if (closeShape.CloseShapeParam.DrawingObjects.All(drawObject => drawObject.ShapeParam.SpExtendedDistance == 0.0 && drawObject.ShapeParam.EpExtendedDistance == 0.0))
             {
                 return;
             }
-            closeShapeTool0.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool0.CloseShapeParam.DrawingObjects);
-            closeShapeTool0.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool0.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW);
-            if (OrientClockwise(closeShapeTool0.CloseShapeParam.DrawingObjects) is not var (source, direction))
+            closeShape.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShape.CloseShapeParam.DrawingObjects);
+            closeShape.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW);
+            if (OrientClockwise(closeShape.CloseShapeParam.DrawingObjects) is not var (source, direction))
             {
                 return;
             }
@@ -38,19 +38,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return;
             }
-            ReplaceWithArcs(closeShapeTool0, destination, direction);
-            CutEdgeNotCutEdgeHelper.UpdateGeneratedEdges(closeShapeTool0);
+            ReplaceWithArcs(closeShape, destination, direction);
+            CutEdgeNotCutEdgeHelper.UpdateGeneratedEdges(closeShape);
         }
 
-        public static void AddGeneratedCurvesExtended(CloseShapeTool closeShapeTool0, double double1)
+        public static void AddGeneratedCurvesExtended(CloseShapeTool closeShape, double double1)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            if (closeShapeTool0.CloseShapeParam.DrawingObjects.All(drawObject9 => drawObject9.ShapeParam.SpExtendedDistance == 0.0 && drawObject9.ShapeParam.EpExtendedDistance == 0.0))
+            ArgumentNullException.ThrowIfNull(closeShape);
+            if (closeShape.CloseShapeParam.DrawingObjects.All(drawObject => drawObject.ShapeParam.SpExtendedDistance == 0.0 && drawObject.ShapeParam.EpExtendedDistance == 0.0))
             {
                 return;
             }
-            closeShapeTool0.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool0.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
-            if (OrientClockwise(closeShapeTool0.CloseShapeParam.DrawingObjects) is not var (source, direction))
+            closeShape.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+            if (OrientClockwise(closeShape.CloseShapeParam.DrawingObjects) is not var (source, direction))
             {
                 return;
             }
@@ -62,12 +62,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             InsertGeneratedCurves(source, destination, boundary, direction, double1);
             if (destination.Count > 0)
             {
-                ReplaceWithArcs(closeShapeTool0, destination, direction);
+                ReplaceWithArcs(closeShape, destination, direction);
             }
             else
             {
-                closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(original);
+                closeShape.CloseShapeParam.DrawingObjects.Clear();
+                closeShape.CloseShapeParam.DrawingObjects.AddRange(original);
             }
         }
 
@@ -187,25 +187,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             camshapeTool0.InvalidateOverlayGeometry();
         }
 
-        public static void RemoveGeneratedCurves(CloseShapeTool? closeShapeTool0)
+        public static void RemoveGeneratedCurves(CloseShapeTool? closeShape)
         {
-            if (closeShapeTool0 != null && RemoveTransitionCurves(closeShapeTool0.CloseShapeParam.DrawingObjects))
+            if (closeShape != null && RemoveTransitionCurves(closeShape.CloseShapeParam.DrawingObjects))
             {
-                closeShapeTool0.InvalidateContourRegion();
+                closeShape.InvalidateContourRegion();
             }
         }
 
-        public static void RemoveGeneratedObjects(IList<IDrawObject> list0)
+        public static void RemoveGeneratedObjects(IList<IDrawObject> drawObjects)
         {
-            if (list0.IsNullOrEmpty())
+            if (drawObjects.IsNullOrEmpty())
             {
                 return;
             }
-            for (int i = 0; i < list0.Count; i++)
+            for (int i = 0; i < drawObjects.Count; i++)
             {
-                if (list0[i].ShapeParam.IsGeneratedObject())
+                if (drawObjects[i].ShapeParam.IsGeneratedObject())
                 {
-                    list0.RemoveAt(i);
+                    drawObjects.RemoveAt(i);
                     i--;
                 }
             }
@@ -444,35 +444,35 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        public static void RemoveReplaceGeneratedCurvesWithFunc(CloseShapeTool? closeShapeTool0, Func<IDrawObject, bool>? func2 = null, bool bool0 = false)
+        public static void RemoveReplaceGeneratedCurvesWithFunc(CloseShapeTool? closeShape, Func<IDrawObject, bool>? func2 = null, bool bool0 = false)
         {
-            if (closeShapeTool0 == null)
+            if (closeShape == null)
             {
                 return;
             }
             if (bool0)
             {
-                CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShapeTool0.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool0.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool0: true);
+                CommonEnums.EArc3PDirection eArc3PDirection_ = (!closeShape.IsOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShape.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool0: true);
                 if (list != null)
                 {
-                    closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
-                    closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(list);
+                    closeShape.CloseShapeParam.DrawingObjects.Clear();
+                    closeShape.CloseShapeParam.DrawingObjects.AddRange(list);
                 }
             }
-            if (ReplaceGeneratedTransitions(closeShapeTool0.CloseShapeParam.DrawingObjects, func2))
+            if (ReplaceGeneratedTransitions(closeShape.CloseShapeParam.DrawingObjects, func2))
             {
-                closeShapeTool0.InvalidateContourRegion();
+                closeShape.InvalidateContourRegion();
             }
             if (bool0)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool0.CloseShapeParam.DrawingObjects, bool0: true);
+                ShapeHelper.ConvertCurveToArc(closeShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
         }
 
-        public static void RemoveReplaceGeneratedCurves(CloseShapeTool? closeShapeTool0, bool bool0 = false)
+        public static void RemoveReplaceGeneratedCurves(CloseShapeTool? closeShape, bool bool0 = false)
         {
-            RemoveReplaceGeneratedCurvesWithFunc(closeShapeTool0, bool0: bool0);
+            RemoveReplaceGeneratedCurvesWithFunc(closeShape, bool0: bool0);
         }
 
         private static bool ReplaceGeneratedTransitions(List<IDrawObject> contour, Func<IDrawObject, bool>? filter = null)
@@ -505,21 +505,21 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 && (shape.ShapeParam.Bevel.TopHeight == 0.0 ? shape.ShapeParam.Bevel.BottomHeight != 0.0 : shape.ShapeParam.Bevel.BottomHeight == 0.0);
         }
 
-        public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1 = false)
+        public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShape, bool bool0, bool bool1 = false)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            if (!ShouldRemoveTransitionsForBevel(bevelCuttingType0, closeShapeTool0.IsOuterShape))
+            ArgumentNullException.ThrowIfNull(closeShape);
+            if (!ShouldRemoveTransitionsForBevel(bevelCuttingType0, closeShape.IsOuterShape))
             {
                 return;
             }
             if (!bool0)
             {
-                RemoveReplaceGeneratedCurves(closeShapeTool0, bool1);
+                RemoveReplaceGeneratedCurves(closeShape, bool1);
             }
-            else if (closeShapeTool0.CloseShapeParam.DrawingObjects.RemoveAll(shape => shape.ShapeParam.IsGeneratedObject()
+            else if (closeShape.CloseShapeParam.DrawingObjects.RemoveAll(shape => shape.ShapeParam.IsGeneratedObject()
                 && shape.ObjectType is CommonEnums.EShape.Curve or CommonEnums.EShape.Arc) > 0)
             {
-                closeShapeTool0.InvalidateContourRegion();
+                closeShape.InvalidateContourRegion();
             }
         }
 
@@ -677,9 +677,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return true;
         }
 
-        private static List<LineTool>? BuildTangentPair(CurveTool curveTool_0)
+        private static List<LineTool>? BuildTangentPair(CurveTool curve)
         {
-            List<CurveTool>? pieces = ArcHelper.BreakCurveAtBisectionalAngle(curveTool_0);
+            List<CurveTool>? pieces = ArcHelper.BreakCurveAtBisectionalAngle(curve);
             if (pieces is not { Count: > 1 })
             {
                 return null;
@@ -694,8 +694,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return null;
             }
 
-            first.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(curveTool_0.CurveParam.Bevel);
-            second.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(curveTool_0.CurveParam.Bevel);
+            first.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(curve.CurveParam.Bevel);
+            second.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(curve.CurveParam.Bevel);
             first.LineParam.IsReplacementObject = true;
             second.LineParam.IsReplacementObject = true;
             first.LineParam.EndPoint = intersection;
@@ -742,9 +742,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        private static double MeasureArcLength(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EShape eShape_0)
+        private static double MeasureArcLength(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EShape eShape)
         {
-            if (eShape_0 == CommonEnums.EShape.Curve)
+            if (eShape == CommonEnums.EShape.Curve)
             {
                 CurveTool curve = CurveTool.GetCurve(new CurveParameter(unitPoint_2, double_1, unitPoint_0, unitPoint_1, eArc3PDirection_0));
                 return ArcHelper.GetCurveLenght(curve.CurveParam);

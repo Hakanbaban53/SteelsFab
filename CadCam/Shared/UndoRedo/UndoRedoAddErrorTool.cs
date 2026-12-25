@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         }
 
         [ProtoMember(1, AsReference = true)]
-        private readonly List<string> _ErrorToolIds = [.. ienumerable0.Select(idrawObject_0 => idrawObject_0.Id)];
+        private readonly List<string> _ErrorToolIds = [.. ienumerable0.Select(drawObject => drawObject.Id)];
 
         [ProtoMember(2, AsReference = true)]
         private List<IDrawObject> _ErrorTools = [];
@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return false;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
             if (!_ErrorToolIds.IsNullOrEmpty())
             {
@@ -58,21 +58,21 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 });
                 if (_ErrorTools.Count > 0)
                 {
-                    imodel_0.DeleteObjects(_CanvasLayer, _ErrorTools);
+                    model.DeleteObjects(_CanvasLayer, _ErrorTools);
                 }
             }
             return true;
         }
 
-        private bool Method2(IModel imodel_0)
+        private bool Method2(IModel model)
         {
             if (!_ErrorTools.IsNullOrEmpty())
             {
-                _ErrorTools.ForEach(idrawObject_0 =>
+                _ErrorTools.ForEach(drawObject =>
                 {
-                    idrawObject_0.IsSelected = false;
+                    drawObject.IsSelected = false;
                 });
-                imodel_0.AddObjects(_CanvasLayer, _ErrorTools);
+                model.AddObjects(_CanvasLayer, _ErrorTools);
             }
             return true;
         }

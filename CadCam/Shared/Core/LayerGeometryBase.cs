@@ -43,9 +43,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public void SetLayerGeometryUpdateRequired(bool bool0)
+        public void SetLayerGeometryUpdateRequired(bool layerGeometryUpdateRequired)
         {
-            LayerGeometryUpdateRequired = bool0;
+            LayerGeometryUpdateRequired = layerGeometryUpdateRequired;
         }
 
         public void UpdateGeometry()

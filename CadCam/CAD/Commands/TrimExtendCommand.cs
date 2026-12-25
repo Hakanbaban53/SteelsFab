@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             HitList = null;
         }
 
-        private bool Method_1(List<LineTool> ilist_0, UnitPoint unitPoint_1)
+        private bool Method_1(List<LineTool> lines, UnitPoint unitPoint)
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.TrimExtendStarted)
             {
@@ -75,26 +75,26 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (trimOperationArgs.Data.OriginalLines.Count == 0)
             {
-                foreach (LineTool item in ilist_0)
+                foreach (LineTool item in lines)
                 {
-                    trimOperationArgs.Data.OriginalLines.Add(item, unitPoint_1);
+                    trimOperationArgs.Data.OriginalLines.Add(item, unitPoint);
                 }
                 CurrentOperationStatus = CommandEnums.CommandStatus.TrimExtendSelectTrimToLine;
                 return true;
             }
             if (CurrentCanvas.InputModifiers == KeyModifiers.Shift)
             {
-                foreach (LineTool item2 in ilist_0.Where(lineTool_0 => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
+                foreach (LineTool item2 in lines.Where(lineTool_0 => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
                 {
-                    trimOperationArgs.Data.OriginalLines.Add(item2, unitPoint_1);
+                    trimOperationArgs.Data.OriginalLines.Add(item2, unitPoint);
                 }
                 return true;
             }
             if (CurrentCanvas.InputModifiers == KeyModifiers.Control)
             {
-                foreach (LineTool item3 in ilist_0)
+                foreach (LineTool item3 in lines)
                 {
-                    if (!trimOperationArgs.Data.OriginalLines.TryAdd(item3, unitPoint_1))
+                    if (!trimOperationArgs.Data.OriginalLines.TryAdd(item3, unitPoint))
                     {
                         _ = trimOperationArgs.Data.OriginalLines.Remove(item3);
                     }
@@ -105,7 +105,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return false;
             }
-            trimOperationArgs.Data.ReferenceShape = ilist_0[0];
+            trimOperationArgs.Data.ReferenceShape = lines[0];
             List<IDrawObject> list = [];
             foreach (LineTool key in trimOperationArgs.Data.OriginalLines.Keys)
             {
@@ -143,10 +143,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 UnitPoint unitPoint2 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
                 if (unitPoint2 == UnitPoint.Empty)
                 {
-                    UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: false);
-                    if (!(unitPoint3 == UnitPoint.Empty))
+                    UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: false);
+                    if (!(apparentIntersectPoint == UnitPoint.Empty))
                     {
-                        lineParameter2.ExtendLineToPoint(unitPoint3);
+                        lineParameter2.ExtendLineToPoint(apparentIntersectPoint);
                     }
                 }
                 else

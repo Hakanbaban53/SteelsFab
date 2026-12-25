@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 return -1.0;
             }
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            int num = wpfcamCanvas0.ToolPath.Count - 1 - Enumerable.Count(wpfcamCanvas0.ToolPath, leadPoint_0 => leadPoint_0.OperationMode == CommonEnums.EOperationMode.Marking);
+            int num = wpfcamCanvas0.ToolPath.Count - 1 - Enumerable.Count(wpfcamCanvas0.ToolPath, leadPoint => leadPoint.OperationMode == CommonEnums.EOperationMode.Marking);
             ArgumentNullException.ThrowIfNull(nestingReportSheet0);
             TimeSpan timeSpan = TimeSpan.FromMinutes(nestingReportSheet0.CuttingLength / nestingReportSheet0.CuttingSpeed);
             TimeSpan timeSpan2 = timeSpan.Add(nestingReportSheet0.RapidTraversingTime);

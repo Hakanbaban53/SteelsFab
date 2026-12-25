@@ -38,27 +38,27 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return Method_1(canvas.DataModel);
         }
 
-        private bool Method0(IModel imodel_0)
+        private bool Method0(IModel model)
         {
             if (_ErrorTools.IsNullOrEmpty())
             {
                 return false;
             }
-            _ErrorTools.ForEach(idrawObject_0 =>
+            _ErrorTools.ForEach(drawObject =>
             {
-                idrawObject_0.IsSelected = false;
+                drawObject.IsSelected = false;
             });
-            imodel_0.AddObjects(_CanvasLayer, _ErrorTools);
+            model.AddObjects(_CanvasLayer, _ErrorTools);
             return true;
         }
 
-        private bool Method_1(IModel imodel_0)
+        private bool Method_1(IModel model)
         {
             if (_ErrorTools.IsNullOrEmpty())
             {
                 return false;
             }
-            imodel_0.DeleteObjects(_CanvasLayer, _ErrorTools);
+            model.DeleteObjects(_CanvasLayer, _ErrorTools);
             return true;
         }
 

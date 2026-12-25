@@ -67,9 +67,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return !unitPoint_0.IsEmpty && !rectangleF_0.IsEmpty && (rectangleF_0.Width / 2.0 >= double_0 || rectangleF_0.Height / 2.0 >= double_0);
         }
 
-        public bool CanAddDrawingObject(IDrawObject idrawObject0)
+        public bool CanAddDrawingObject(IDrawObject drawObject)
         {
-            return idrawObject0 != null && !QuadrantDrawingObjects.ContainsKey(idrawObject0);
+            return drawObject != null && !QuadrantDrawingObjects.ContainsKey(drawObject);
         }
 
         public bool HasChildQuadrants()
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public void CountDistributedDrawingObjects()
         {
             TotalDistributedDrawingObjects = ChildQuadrants.Count > 0
-                ? ChildQuadrants.Sum(quadrant_1 => quadrant_1.TotalDistributedDrawingObjects)
+                ? ChildQuadrants.Sum(quadrant => quadrant.TotalDistributedDrawingObjects)
                 : QuadrantDrawingObjects.Count;
         }
 
@@ -180,12 +180,12 @@ namespace SteelsFab.CadCam.Shared.Core
             double_0 = double1;
         }
 
-        private Quadrant Method0(CommonEnums.Quadrant quadrant_1)
+        private Quadrant Method0(CommonEnums.Quadrant quadrant)
         {
             RectangleF rectangleF_ = RectangleF.Empty;
             double num = rectangleF_0.Width / 2.0;
             double num2 = rectangleF_0.Height / 2.0;
-            switch (quadrant_1)
+            switch (quadrant)
             {
                 case CommonEnums.Quadrant.First:
                     rectangleF_ = new RectangleF(unitPoint_0.X, unitPoint_0.Y, num, num2);

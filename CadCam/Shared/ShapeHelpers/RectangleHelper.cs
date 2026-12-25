@@ -11,23 +11,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal partial class RectangleHelper
     {
-        public static RectangleLight GetBoundingRectangleLight(IReadOnlyList<IDrawObject> list0)
+        public static RectangleLight GetBoundingRectangleLight(IReadOnlyList<IDrawObject> drawObjects)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count == 0)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            if (drawObjects.Count == 0)
             {
                 return RectangleLight.Zero;
             }
-            IDrawObject drawObject = list0[0];
+            IDrawObject drawObject = drawObjects[0];
             UnitPoint unitPoint = drawObject.Minimum();
             UnitPoint unitPoint2 = drawObject.Maximum();
             double xWhole = unitPoint.XWhole;
             double yWhole = unitPoint.YWhole;
             double xWhole2 = unitPoint2.XWhole;
             double yWhole2 = unitPoint2.YWhole;
-            for (int i = 1; i < list0.Count; i++)
+            for (int i = 1; i < drawObjects.Count; i++)
             {
-                drawObject = list0[i];
+                drawObject = drawObjects[i];
                 UnitPoint unitPoint3 = drawObject.Minimum();
                 UnitPoint unitPoint4 = drawObject.Maximum();
                 if (unitPoint3.XWhole < xWhole)
@@ -50,40 +50,40 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return RectangleLight.FromLTRB(xWhole, yWhole, xWhole2, yWhole2);
         }
 
-        public static RectangleLight GetBoundingRectangleLight(CloseShapeTool closeShapeTool0)
+        public static RectangleLight GetBoundingRectangleLight(CloseShapeTool closeShape)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            return GetBoundingRectangleLight(closeShapeTool0.CloseShapeParam.DrawingObjects);
+            ArgumentNullException.ThrowIfNull(closeShape);
+            return GetBoundingRectangleLight(closeShape.CloseShapeParam.DrawingObjects);
         }
 
-        public static RectangleLight GetBoundingRectangleLight(IReadOnlyList<CAMShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLight(IReadOnlyList<CAMShapeTool> camShapes)
         {
-            List<RectangleLight> list_1 = [.. list0.Select(camshapeTool_0 => GetBoundingRectangleLight(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects))];
-            return RectangleLight.UnionAll(list_1);
+            List<RectangleLight> rectangleLights = [.. camShapes.Select(camShape => GetBoundingRectangleLight(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects))];
+            return RectangleLight.UnionAll(rectangleLights);
         }
 
-        public static RectangleLight GetBoundingRectangleLightCached(IReadOnlyList<CAMShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLightCached(IReadOnlyList<CAMShapeTool> camShapes)
         {
-            List<RectangleLight> list_1 = [.. list0.Select(camshapeTool_0 => RectangleLight.New(camshapeTool_0.CurrentLocation))];
-            return RectangleLight.UnionAll(list_1);
+            List<RectangleLight> rectangleLights = [.. camShapes.Select(camShape => RectangleLight.New(camShape.CurrentLocation))];
+            return RectangleLight.UnionAll(rectangleLights);
         }
 
-        public static RectangleLight GetBoundingRectangleLightCached(IReadOnlyList<CloseShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLightCached(IReadOnlyList<CloseShapeTool> closeShapes)
         {
-            List<RectangleLight> list_1 = [.. list0.Select(closeShapeTool_0 => RectangleLight.New(closeShapeTool_0.CurrentLocation))];
-            return RectangleLight.UnionAll(list_1);
+            List<RectangleLight> rectangleLights = [.. closeShapes.Select(closeShape => RectangleLight.New(closeShape.CurrentLocation))];
+            return RectangleLight.UnionAll(rectangleLights);
         }
 
-        public static RectangleF GetBoundingRectangle(List<IDrawObject> list0)
+        public static RectangleF GetBoundingRectangle(List<IDrawObject> drawObjects)
         {
             RectangleF rectangleF;
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count > 0)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            if (drawObjects.Count > 0)
             {
-                List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType is not CommonEnums.EShape.MText and not CommonEnums.EShape.Insert and not CommonEnums.EShape.Text and not CommonEnums.EShape.Dimension)];
+                List<IDrawObject> list = [.. drawObjects.Where(drawObject => drawObject.ObjectType is not CommonEnums.EShape.MText and not CommonEnums.EShape.Insert and not CommonEnums.EShape.Text and not CommonEnums.EShape.Dimension)];
                 if (list.Count == 0)
                 {
-                    list = list0;
+                    list = drawObjects;
                 }
                 rectangleF = list[0].GetBoundingRect();
                 for (int num = 1; num < list.Count; num++)
@@ -98,13 +98,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return rectangleF;
         }
 
-        public static RectangleF GetFullBoundingRectangle(IReadOnlyList<IDrawObject> list0)
+        public static RectangleF GetFullBoundingRectangle(IReadOnlyList<IDrawObject> drawObjects)
         {
             RectangleF rectangleF;
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count > 0)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            if (drawObjects.Count > 0)
             {
-                List<IDrawObject> list = [.. list0];
+                List<IDrawObject> list = [.. drawObjects];
                 rectangleF = list[0].GetBoundingRect();
                 for (int i = 1; i < list.Count; i++)
                 {
@@ -124,16 +124,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return GetBoundingRectangle(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
         }
 
-        public static RectangleF GetBoundingRectangle(IReadOnlyList<CAMShapeTool> list0)
+        public static RectangleF GetBoundingRectangle(IReadOnlyList<CAMShapeTool> camShapes)
         {
             RectangleF rectangleF;
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count > 0)
+            ArgumentNullException.ThrowIfNull(camShapes);
+            if (camShapes.Count > 0)
             {
-                rectangleF = list0[0].BoundingBox;
-                for (int i = 1; i < list0.Count; i++)
+                rectangleF = camShapes[0].BoundingBox;
+                for (int i = 1; i < camShapes.Count; i++)
                 {
-                    rectangleF = RectangleF.Union(rectangleF, list0[i].BoundingBox);
+                    rectangleF = RectangleF.Union(rectangleF, camShapes[i].BoundingBox);
                 }
             }
             else
@@ -143,14 +143,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return rectangleF;
         }
 
-        public static RectangleF GetBoundingRectangleCached(IReadOnlyList<CAMShapeTool> list0)
+        public static RectangleF GetBoundingRectangleCached(IReadOnlyList<CAMShapeTool> camShapes)
         {
-            if (list0 != null && list0.Count != 0)
+            if (camShapes != null && camShapes.Count != 0)
             {
-                RectangleF rectangleF = list0[0].BoundingBox;
-                for (int i = 1; i < list0.Count; i++)
+                RectangleF rectangleF = camShapes[0].BoundingBox;
+                for (int i = 1; i < camShapes.Count; i++)
                 {
-                    rectangleF = RectangleF.Union(rectangleF, list0[i].BoundingBox);
+                    rectangleF = RectangleF.Union(rectangleF, camShapes[i].BoundingBox);
                 }
                 return rectangleF;
             }
@@ -163,16 +163,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint(rectangleLight0.Left + (rectangleLight0.Width / 2.0), rectangleLight0.Top + (rectangleLight0.Height / 2.0));
         }
 
-        public static RectangleF GetBoundingRectangleCached(List<IDrawObject> list0)
+        public static RectangleF GetBoundingRectangleCached(List<IDrawObject> drawObjects)
         {
             RectangleF rectangleF;
-            ArgumentNullException.ThrowIfNull(list0);
-            if (list0.Count > 0)
+            ArgumentNullException.ThrowIfNull(drawObjects);
+            if (drawObjects.Count > 0)
             {
-                List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.ObjectType is not CommonEnums.EShape.MText and not CommonEnums.EShape.Insert and not CommonEnums.EShape.Text and not CommonEnums.EShape.Dimension)];
+                List<IDrawObject> list = [.. drawObjects.Where(drawObject => drawObject.ObjectType is not CommonEnums.EShape.MText and not CommonEnums.EShape.Insert and not CommonEnums.EShape.Text and not CommonEnums.EShape.Dimension)];
                 if (list.Count == 0)
                 {
-                    list = list0;
+                    list = drawObjects;
                 }
                 rectangleF = list[0] is CAMShapeTool
                     ? ((CAMShapeTool)list[0]).BoundingBox
@@ -208,13 +208,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num2 - num3 < -1.0;
         }
 
-        public static bool IsPointInsideRectangle(RectangleTool rectangleTool0, UnitPoint unitPoint0)
+        public static bool IsPointInsideRectangle(RectangleTool rectangleTool0, UnitPoint unitPoint)
         {
             ArgumentNullException.ThrowIfNull(rectangleTool0);
-            return IsPointInsideRectangle(rectangleTool0.GetBoundingRect(), unitPoint0);
+            return IsPointInsideRectangle(rectangleTool0.GetBoundingRect(), unitPoint);
         }
 
-        public static bool IsPointInsideRectangleQuick(RectangleTool rectangleTool0, UnitPoint unitPoint0)
+        public static bool IsPointInsideRectangleQuick(RectangleTool rectangleTool0, UnitPoint unitPoint)
         {
             ArgumentNullException.ThrowIfNull(rectangleTool0);
             RectangleParameter rectangleParam = rectangleTool0.RectangleParam;
@@ -226,22 +226,22 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 rectangleParam.FirstPoint,
             ];
             List<UnitPoint> list_ = list;
-            return ShapeHelper.IsPointInsidePolygon(unitPoint0, list_);
+            return ShapeHelper.IsPointInsidePolygon(unitPoint, list_);
         }
 
-        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint0)
+        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint)
         {
-            return unitPoint0.X >= rectangleF0.Left && unitPoint0.X <= rectangleF0.Right && unitPoint0.Y >= rectangleF0.Top && unitPoint0.Y <= rectangleF0.Bottom;
+            return unitPoint.X >= rectangleF0.Left && unitPoint.X <= rectangleF0.Right && unitPoint.Y >= rectangleF0.Top && unitPoint.Y <= rectangleF0.Bottom;
         }
 
-        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint0, double double0)
+        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double double0)
         {
-            return unitPoint0.X.GreaterOrEqualsInPrecision(rectangleF0.Left, double0) && unitPoint0.X.LessOrEqualsInPrecision(rectangleF0.Right, double0) && unitPoint0.Y.GreaterOrEqualsInPrecision(rectangleF0.Top, double0) && unitPoint0.Y.LessOrEqualsInPrecision(rectangleF0.Bottom, double0);
+            return unitPoint.X.GreaterOrEqualsInPrecision(rectangleF0.Left, double0) && unitPoint.X.LessOrEqualsInPrecision(rectangleF0.Right, double0) && unitPoint.Y.GreaterOrEqualsInPrecision(rectangleF0.Top, double0) && unitPoint.Y.LessOrEqualsInPrecision(rectangleF0.Bottom, double0);
         }
 
-        public static bool IsPointOnOrInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint0, double double0)
+        public static bool IsPointOnOrInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double double0)
         {
-            return IsPointInsideRectangle(rectangleF0, unitPoint0, double0);
+            return IsPointInsideRectangle(rectangleF0, unitPoint, double0);
         }
 
         public static IReadOnlyList<UnitPoint> GetBoundingBoxPoints(RectangleF rectangleF0)
@@ -256,13 +256,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        public static RectangleF Rotate(double double0, UnitPoint unitPoint0, RectangleF rectangleF0)
+        public static RectangleF Rotate(double double0, UnitPoint unitPoint, RectangleF rectangleF0)
         {
             List<UnitPoint> rectanglePoints = GetRectanglePoints(rectangleF0);
-            UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(rectanglePoints[0], unitPoint0, double0);
-            UnitPoint rotatedPoint2 = PointHelper.GetRotatedPoint(rectanglePoints[1], unitPoint0, double0);
-            _ = PointHelper.GetRotatedPoint(rectanglePoints[2], unitPoint0, double0);
-            UnitPoint rotatedPoint3 = PointHelper.GetRotatedPoint(rectanglePoints[3], unitPoint0, double0);
+            UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(rectanglePoints[0], unitPoint, double0);
+            UnitPoint rotatedPoint2 = PointHelper.GetRotatedPoint(rectanglePoints[1], unitPoint, double0);
+            _ = PointHelper.GetRotatedPoint(rectanglePoints[2], unitPoint, double0);
+            UnitPoint rotatedPoint3 = PointHelper.GetRotatedPoint(rectanglePoints[3], unitPoint, double0);
             return new RectangleF(rotatedPoint.X, rotatedPoint.Y, rotatedPoint2.X - rotatedPoint.X, rotatedPoint3.Y - rotatedPoint.Y);
         }
 
@@ -281,13 +281,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(rectangleF0.Location), rectangleF0.Width, rectangleF0.Height));
         }
 
-        public static RectangleF GetBoundingRectangleIncludingBevel(IReadOnlyList<CAMShapeTool> list0)
+        public static RectangleF GetBoundingRectangleIncludingBevel(IReadOnlyList<CAMShapeTool> camShapes)
         {
-            if (list0 != null && list0.Count != 0)
+            if (camShapes != null && camShapes.Count != 0)
             {
                 RectangleF rectangleF = RectangleF.Empty;
                 {
-                    foreach (CAMShapeTool item in list0)
+                    foreach (CAMShapeTool item in camShapes)
                     {
                         RectangleF boundingRectangleIncludingBevel = GetBoundingRectangleIncludingBevel(item);
                         rectangleF = (!(rectangleF == RectangleF.Empty)) ? RectangleF.Union(rectangleF, boundingRectangleIncludingBevel) : boundingRectangleIncludingBevel;
@@ -332,11 +332,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return GetBoundingRectangleLight(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
         }
 
-        public static RectangleLight GetBoundingRectangleLightCachedIncludingBevel(IReadOnlyList<CAMShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLightCachedIncludingBevel(IReadOnlyList<CAMShapeTool> camShapes)
         {
             List<RectangleLight> list = [];
-            ArgumentNullException.ThrowIfNull(list0);
-            foreach (CAMShapeTool item in list0)
+            ArgumentNullException.ThrowIfNull(camShapes);
+            foreach (CAMShapeTool item in camShapes)
             {
                 RectangleLight rectangleLight = RectangleLight.New(item.CurrentLocation);
                 if (BevelShapeHelper.HasBevelCloseShape(item.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))
@@ -352,11 +352,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return RectangleLight.UnionAll(list);
         }
 
-        public static RectangleLight GetBoundingRectangleLightCachedIncludingBevel(IReadOnlyList<CloseShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLightCachedIncludingBevel(IReadOnlyList<CloseShapeTool> closeShapes)
         {
             List<RectangleLight> list = [];
-            ArgumentNullException.ThrowIfNull(list0);
-            foreach (CloseShapeTool item in list0)
+            ArgumentNullException.ThrowIfNull(closeShapes);
+            foreach (CloseShapeTool item in closeShapes)
             {
                 RectangleLight rectangleLight = RectangleLight.New(item.CurrentLocation);
                 if (BevelShapeHelper.HasBevelCloseShape(item, BevelCuttingType.Bottom))
@@ -372,11 +372,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return RectangleLight.UnionAll(list);
         }
 
-        public static RectangleLight GetBoundingRectangleLightIncludingBevel(IReadOnlyList<CAMShapeTool> list0)
+        public static RectangleLight GetBoundingRectangleLightIncludingBevel(IReadOnlyList<CAMShapeTool> camShapes)
         {
             List<RectangleLight> list = [];
-            ArgumentNullException.ThrowIfNull(list0);
-            foreach (CAMShapeTool item in list0)
+            ArgumentNullException.ThrowIfNull(camShapes);
+            foreach (CAMShapeTool item in camShapes)
             {
                 RectangleLight rectangleLight = GetBoundingRectangleLight(item.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
                 if (BevelShapeHelper.HasBevelCloseShape(item.CAMShapeParam.ClosedShapeOuterLayer, BevelCuttingType.Bottom))

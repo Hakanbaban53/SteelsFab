@@ -119,12 +119,12 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private List<string> Method2(string string_3, string string_4)
         {
-            Configuration configuration_0 = Configuration.GetConfiguration();
+            Configuration configuration = Configuration.GetConfiguration();
             Workspace.SaveShapesToMultiSheetDirectory();
-            configuration_0.RoundESSI = false;
-            string string_5 = configuration_0.PdfExportSettings.FileNamePrefix;
-            int int_0 = configuration_0.PdfExportSettings.FileCounter;
-            string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration_0, CommonEnums.FileExtension.ESSI);
+            configuration.RoundESSI = false;
+            string fileNamePrefix = configuration.PdfExportSettings.FileNamePrefix;
+            int fileCounter = configuration.PdfExportSettings.FileCounter;
+            string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration, CommonEnums.FileExtension.ESSI);
             bool bool_0 = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(string_4.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
             string[] string_6 = new string[Workspace.MultiSheetFileNames.Count];
             SheetHelper.ExecuteOnSheetsInSquence(Workspace, (wpfcamCanvas_0, sheetInfo_0, num, flag) =>
@@ -136,8 +136,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 string text = Path.Combine(string_3, $"{string_4}.mpg");
                 if (bool_0)
                 {
-                    int_0++;
-                    text = Path.Combine(string_3, $"{string_5}{int_0}.mpg".Trim()).Trim();
+                    fileCounter++;
+                    text = Path.Combine(string_3, $"{fileNamePrefix}{fileCounter}.mpg".Trim()).Trim();
                 }
                 else if (flag)
                 {
@@ -148,7 +148,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     text = Path.Combine(string_3, $"{string_4}.mpg");
                 }
-                if (configuration_0.RoundESSI)
+                if (configuration.RoundESSI)
                 {
                     Method4(text);
                 }
@@ -167,15 +167,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 wpfcamCanvas_0.LoadRemnantFromSheetInfo(sheetInfo_0);
                 Workspace.RebuildCanvasGeometry();
             }, bool0: true);
-            if (bool_0 && configuration_0.PdfExportSettings.FileCounter == int_0)
+            if (bool_0 && configuration.PdfExportSettings.FileCounter == fileCounter)
             {
-                configuration_0.PdfExportSettings.FileCounter++;
+                configuration.PdfExportSettings.FileCounter++;
             }
             else
             {
-                configuration_0.PdfExportSettings.FileCounter = int_0;
+                configuration.PdfExportSettings.FileCounter = fileCounter;
             }
-            Configuration.Save(configuration_0);
+            Configuration.Save(configuration);
             Configuration.ReadAndUpdateLastJobConfig();
             return [.. string_6];
         }
@@ -469,10 +469,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             stream.Close();
         }
 
-        private static string Smethod0(UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref double double_0, ref double double_1)
+        private static string Smethod0(UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint, ref double double_0, ref double double_1)
         {
-            UnitPoint unitPoint = unitPoint_1 - unitPoint_2;
-            unitPoint_2 = unitPoint_1;
+            UnitPoint unitPoint = firstUnitPoint - secondUnitPoint;
+            secondUnitPoint = firstUnitPoint;
             double num = unitPoint.XWhole.Round(1);
             double num2 = unitPoint.YWhole.Round(1);
             double num3 = num * 10.0;
@@ -482,10 +482,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return ((num3 >= 0.0) ? ("+" + num3) : num3.ToString(System.Globalization.CultureInfo.CurrentCulture)) + ((num4 >= 0.0) ? ("+" + num4) : num4.ToString(System.Globalization.CultureInfo.CurrentCulture));
         }
 
-        private static string Smethod1(UnitPoint unitPoint_1, ref UnitPoint unitPoint_2)
+        private static string Smethod1(UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint)
         {
-            UnitPoint unitPoint = unitPoint_1 - unitPoint_2;
-            unitPoint_2 = Smethod2(unitPoint_1);
+            UnitPoint unitPoint = firstUnitPoint - secondUnitPoint;
+            secondUnitPoint = Smethod2(firstUnitPoint);
             double num = unitPoint.XWhole.Round(1);
             double num2 = unitPoint.YWhole.Round(1);
             double num3 = num * 10.0;
@@ -493,14 +493,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             return ((num3 >= 0.0) ? ("+" + num3) : num3.ToString(System.Globalization.CultureInfo.CurrentCulture)) + ((num4 >= 0.0) ? ("+" + num4) : num4.ToString(System.Globalization.CultureInfo.CurrentCulture));
         }
 
-        private static UnitPoint Smethod2(UnitPoint unitPoint_1)
+        private static UnitPoint Smethod2(UnitPoint unitPoint)
         {
-            return new UnitPoint(Math.Round(unitPoint_1.X, 1), Math.Round(unitPoint_1.Y, 1));
+            return new UnitPoint(Math.Round(unitPoint.X, 1), Math.Round(unitPoint.Y, 1));
         }
 
-        private static bool Smethod3(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static bool Smethod3(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            UnitPoint unitPoint = unitPoint_1 - unitPoint_2;
+            UnitPoint unitPoint = firstUnitPoint - secondUnitPoint;
             double num = Smethod4(unitPoint.X);
             double num2 = Smethod4(unitPoint.Y);
             return num == 0.0 && num2 == 0.0;
@@ -511,10 +511,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return Math.Round(double_0, 1) * 10.0;
         }
 
-        private static string Smethod5(UnitPoint unitPoint_1, ref UnitPoint unitPoint_2)
+        private static string Smethod5(UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint)
         {
-            UnitPoint unitPoint = unitPoint_1 - unitPoint_2;
-            unitPoint_2 = unitPoint_1;
+            UnitPoint unitPoint = firstUnitPoint - secondUnitPoint;
+            secondUnitPoint = firstUnitPoint;
             double x = unitPoint.X;
             double y = unitPoint.Y;
             double num = x * 10.0;
@@ -524,10 +524,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return ((num >= 0.0) ? ("+" + text) : text) + ((num2 >= 0.0) ? ("+" + text2) : text2);
         }
 
-        private static string Smethod6(UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref double double_0, ref double double_1)
+        private static string Smethod6(UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint, ref double double_0, ref double double_1)
         {
-            UnitPoint unitPoint = unitPoint_1 - unitPoint_2;
-            unitPoint_2 = unitPoint_1;
+            UnitPoint unitPoint = firstUnitPoint - secondUnitPoint;
+            secondUnitPoint = firstUnitPoint;
             double x = unitPoint.X;
             double y = unitPoint.Y;
             double num = x * 10.0;
@@ -539,16 +539,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             return ((num >= 0.0) ? ("+" + text) : text) + ((num2 >= 0.0) ? ("+" + text2) : text2);
         }
 
-        private static bool Smethod7(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static bool Smethod7(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return unitPoint_1.EqualsInPrecision(unitPoint_2, CommonConstants.EssiPrecision);
+            return firstUnitPoint.EqualsInPrecision(secondUnitPoint, CommonConstants.EssiPrecision);
         }
 
-        private static void Smethod8(ref StringBuilder stringBuilder_0, string string_3)
+        private static void Smethod8(ref StringBuilder stringBuilder, string string_3)
         {
             if (!string.IsNullOrEmpty(string_3) && !string.IsNullOrWhiteSpace(string_3))
             {
-                _ = stringBuilder_0.AppendLine(string_3);
+                _ = stringBuilder.AppendLine(string_3);
             }
         }
 
@@ -1117,9 +1117,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (bevel != null && leadPoint2.IsBevelPiercing)
                         {
                             double cAxisStartAngle2 = bevel.CAxisStartAngle;
-                            double num2 = bevel.BottomAngle;
+                            double bottomAngle = bevel.BottomAngle;
                             string text3 = (cAxisStartAngle2 >= 0.0) ? ("+" + cAxisStartAngle2) : cAxisStartAngle2.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                            string text4 = (num2 >= 0.0) ? ("+" + num2) : num2.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                            string text4 = (bottomAngle >= 0.0) ? ("+" + bottomAngle) : bottomAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
                             string value7 = "+0+0#" + text3 + text4.ToString();
                             _ = stringBuilder_2.AppendLine(value7);
                         }
@@ -2377,9 +2377,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = stringBuilder_1.Clear();
         }
 
-        private static void Method10(string string_3, StringBuilder stringBuilder_0)
+        private static void Method10(string string_3, StringBuilder stringBuilder)
         {
-            if (string.IsNullOrEmpty(string_3) || stringBuilder_0.IsNullOrEmpty())
+            if (string.IsNullOrEmpty(string_3) || stringBuilder.IsNullOrEmpty())
             {
                 return;
             }
@@ -2387,18 +2387,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (File.Exists(string_3))
             {
                 using StreamWriter streamWriter = new(stream);
-                streamWriter.Write(stringBuilder_0.ToString());
+                streamWriter.Write(stringBuilder.ToString());
                 streamWriter.Close();
             }
             stream.Close();
         }
 
-        private static void Smethod9(double double_0, double double_1, ref StringBuilder stringBuilder_0)
+        private static void Smethod9(double double_0, double double_1, ref StringBuilder stringBuilder)
         {
             if (double_1 != double_0 && !(double_1 < 1.0))
             {
-                _ = stringBuilder_0.AppendLine("39");
-                _ = stringBuilder_0.AppendLine(double_1.ToString(System.Globalization.CultureInfo.CurrentCulture));
+                _ = stringBuilder.AppendLine("39");
+                _ = stringBuilder.AppendLine(double_1.ToString(System.Globalization.CultureInfo.CurrentCulture));
             }
         }
 
@@ -2432,18 +2432,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             return EssiHelper.FormatTransition(bevel, azimuth, string_0);
         }
 
-        private static bool Smethod20(IDrawObject? idrawObject_0, List<IDrawObject>? list_0, bool bool_5)
+        private static bool Smethod20(IDrawObject? drawObject, List<IDrawObject>? drawObjects, bool bool_5)
         {
-            return bool_5 && idrawObject_0 != null && list_0 != null && list_0.Contains(idrawObject_0);
+            return bool_5 && drawObject != null && drawObjects != null && drawObjects.Contains(drawObject);
         }
 
-        private static bool Method14(IDrawObject? idrawObject_0)
+        private static bool Method14(IDrawObject? drawObject)
         {
-            if (idrawObject_0 == null)
+            if (drawObject == null)
             {
                 return false;
             }
-            double num = ShapeHelper.GetShapeLength(idrawObject_0);
+            double num = ShapeHelper.GetShapeLength(drawObject);
             return num != -1.0 && !num.EqualsInPrecision4(0.0);
         }
 

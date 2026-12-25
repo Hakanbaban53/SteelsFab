@@ -137,16 +137,16 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        protected void CreateGuideLine(UnitPoint unitPoint1)
+        protected void CreateGuideLine(UnitPoint unitPoint)
         {
-            CreateGuideLine(unitPoint1, unitPoint1);
+            CreateGuideLine(unitPoint, unitPoint);
         }
 
-        protected void CreateGuideLine(UnitPoint unitPoint1, UnitPoint unitPoint2)
+        protected void CreateGuideLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            if (!unitPoint1.IsNullOrEmpty() && !unitPoint2.IsNullOrEmpty())
+            if (!firstUnitPoint.IsNullOrEmpty() && !secondUnitPoint.IsNullOrEmpty())
             {
-                GuideLine = GuideLineTool.GetGuideLine(new LineParameter(unitPoint1, unitPoint2));
+                GuideLine = GuideLineTool.GetGuideLine(new LineParameter(firstUnitPoint, secondUnitPoint));
                 if (GuideLine != null)
                 {
                     GuideLine.IsSelected = false;
@@ -156,17 +156,17 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        protected void UpdateGuideLine(bool bool3, UnitPoint unitPoint1)
+        protected void UpdateGuideLine(bool bool3, UnitPoint unitPoint)
         {
-            if (!unitPoint1.IsNullOrEmpty() && GuideLine != null)
+            if (!unitPoint.IsNullOrEmpty() && GuideLine != null)
             {
                 if (bool3)
                 {
-                    GuideLine.LineParam.StartPoint = unitPoint1;
+                    GuideLine.LineParam.StartPoint = unitPoint;
                 }
                 else
                 {
-                    GuideLine.LineParam.EndPoint = unitPoint1;
+                    GuideLine.LineParam.EndPoint = unitPoint;
                 }
             }
         }

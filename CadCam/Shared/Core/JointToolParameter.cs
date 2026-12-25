@@ -36,9 +36,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override void AddOffset(UnitPoint offset)
         {
-            _ = Parallel.ForEach(DrawingObjects, idrawObject_0 =>
+            _ = Parallel.ForEach(DrawingObjects, drawObject =>
             {
-                idrawObject_0.ShapeParam.AddOffset(offset);
+                drawObject.ShapeParam.AddOffset(offset);
             });
             SetDirty(isDirty: true);
         }

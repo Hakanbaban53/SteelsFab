@@ -251,8 +251,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             double dimensionTailLineLength = GetDimensionTailLineLength();
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool0: false);
-            List<UnitPoint> list2 = [unitPoint2, MousePoint, unitPoint];
-            PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list2));
+            List<UnitPoint> unitPoints = [unitPoint2, MousePoint, unitPoint];
+            PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(unitPoints));
             list.Add(polyLine);
             IDrawObject arrow = GetArrow(unitPoint, MousePoint);
             list.Add(arrow);

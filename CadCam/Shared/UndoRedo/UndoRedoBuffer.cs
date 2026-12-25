@@ -176,16 +176,16 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public IList<IUndoRedoBase> GetAllMarkingCommandsFromUndoRedoBunch()
         {
             List<UndoRedoBunch> list = [.. _undoBuffer.OfType<UndoRedoBunch>()];
-            List<IUndoRedoBase> list2 = [];
+            List<IUndoRedoBase> undoRedoBases = [];
             foreach (UndoRedoBunch item in list)
             {
                 List<IUndoRedoBase> markingCommands = item.GetMarkingCommands();
                 if (markingCommands != null)
                 {
-                    list2.AddRange(markingCommands);
+                    undoRedoBases.AddRange(markingCommands);
                 }
             }
-            return list2;
+            return undoRedoBases;
         }
 
         public bool DoUndo(ICanvas icanvas0)

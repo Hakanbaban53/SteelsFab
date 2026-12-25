@@ -4,44 +4,44 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class DeleteLeadInLeadOutHelper
     {
-        public static bool DeleteLeadIn(IList<LeadPoint> list0, LeadPoint leadPoint0)
+        public static bool DeleteLeadIn(IList<LeadPoint> leadPoints, LeadPoint leadPoint)
         {
-            if (list0 != null && leadPoint0 != null)
+            if (leadPoints != null && leadPoint != null)
             {
-                _ = list0.Remove(leadPoint0);
+                _ = leadPoints.Remove(leadPoint);
                 return true;
             }
             return false;
         }
 
-        public static bool DeleteLeadIn(ToolPath toolPath0, LeadPoint? leadPoint0)
+        public static bool DeleteLeadIn(ToolPath toolPath0, LeadPoint? leadPoint)
         {
-            if (leadPoint0 == null)
+            if (leadPoint == null)
             {
                 return false;
             }
             System.ArgumentNullException.ThrowIfNull(toolPath0);
-            _ = toolPath0.Remove(leadPoint0);
+            _ = toolPath0.Remove(leadPoint);
             return true;
         }
 
-        public static bool DeleteLeadOut(LeadPoint? leadPoint0)
+        public static bool DeleteLeadOut(LeadPoint? leadPoint)
         {
-            if (leadPoint0 == null)
+            if (leadPoint == null)
             {
                 return false;
             }
-            leadPoint0.LeadOutLength = 0.0;
-            leadPoint0.LeadOutRadius = 0.0;
-            if (leadPoint0.IsLiloPointOnShapeDifferent)
+            leadPoint.LeadOutLength = 0.0;
+            leadPoint.LeadOutRadius = 0.0;
+            if (leadPoint.IsLiloPointOnShapeDifferent)
             {
-                leadPoint0.LeadOutPoint = leadPoint0.LoPointOnShape;
-                leadPoint0.LeadOutArcCenterPoint = leadPoint0.LoPointOnShape;
+                leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;
+                leadPoint.LeadOutArcCenterPoint = leadPoint.LoPointOnShape;
             }
             else
             {
-                leadPoint0.LeadOutPoint = leadPoint0.LiloPointOnShape;
-                leadPoint0.LeadOutArcCenterPoint = leadPoint0.LiloPointOnShape;
+                leadPoint.LeadOutPoint = leadPoint.LiloPointOnShape;
+                leadPoint.LeadOutArcCenterPoint = leadPoint.LiloPointOnShape;
             }
             return true;
         }

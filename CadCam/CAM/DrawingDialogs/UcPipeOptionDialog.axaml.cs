@@ -232,28 +232,28 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         private void Method0()
         {
-            Configuration configuration_0 = Configuration.Clone();
-            txtPipeSheetWidth.Text = configuration_0.SheetWidth.RoundToThreePrecision().ToString(System.Globalization.CultureInfo.CurrentCulture);
-            Diameter = configuration_0.PipeDiameter.RoundToThreePrecision();
-            PipeLength = configuration_0.SheetWidth.RoundToThreePrecision();
-            PartSpacing = configuration_0.DistanceBetweenShapes.RoundToThreePrecision();
-            EdgeMargin = configuration_0.SheetRightMargin.RoundToThreePrecision();
-            ChunkMargin = configuration_0.SheetLeftMargin.RoundToThreePrecision();
-            PipeCAxis = configuration_0.PipeCAxis.RoundToThreePrecision();
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Negetive && configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
+            Configuration configuration = Configuration.Clone();
+            txtPipeSheetWidth.Text = configuration.SheetWidth.RoundToThreePrecision().ToString(System.Globalization.CultureInfo.CurrentCulture);
+            Diameter = configuration.PipeDiameter.RoundToThreePrecision();
+            PipeLength = configuration.SheetWidth.RoundToThreePrecision();
+            PartSpacing = configuration.DistanceBetweenShapes.RoundToThreePrecision();
+            EdgeMargin = configuration.SheetRightMargin.RoundToThreePrecision();
+            ChunkMargin = configuration.SheetLeftMargin.RoundToThreePrecision();
+            PipeCAxis = configuration.PipeCAxis.RoundToThreePrecision();
+            if (configuration.XAxisDirection == CommonEnums.AxisDirection.Negetive && configuration.YAxisDirection == CommonEnums.AxisDirection.Positive)
             {
                 rbOuterXMinusYPlus.IsChecked = true;
             }
-            else if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive && configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
+            else if (configuration.XAxisDirection == CommonEnums.AxisDirection.Positive && configuration.YAxisDirection == CommonEnums.AxisDirection.Positive)
             {
                 rbOuterXPlusYPlus.IsChecked = true;
             }
-            cmbMachine.SelectedValue = configuration_0.MachineId;
-            cmbMateril.SelectedValue = configuration_0.MaterialId;
-            cmbMaterilType.SelectedValue = configuration_0.MaterialTypeId;
-            if (cmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(keyValuePair_0 => keyValuePair_0.Key == configuration_0.MaterialThicknessId))
+            cmbMachine.SelectedValue = configuration.MachineId;
+            cmbMateril.SelectedValue = configuration.MaterialId;
+            cmbMaterilType.SelectedValue = configuration.MaterialTypeId;
+            if (cmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(keyValuePair_0 => keyValuePair_0.Key == configuration.MaterialThicknessId))
             {
-                cmbThickness.SelectedValue = configuration_0.MaterialThicknessId;
+                cmbThickness.SelectedValue = configuration.MaterialThicknessId;
             }
             if (cmbMachine != null && (cmbMachine.SelectedValue == null || cmbMachine.SelectedIndex < 0) && cmbMachine.Items != null && cmbMachine.Items.Count > 0)
             {

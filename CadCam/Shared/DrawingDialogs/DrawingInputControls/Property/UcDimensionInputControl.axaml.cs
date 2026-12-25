@@ -154,13 +154,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             Method_4(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);
         }
 
-        private static void Method_4(bool visibility_0, params Control[] frameworkElement_0)
+        private static void Method_4(bool isVisible, params Control[] controls)
         {
-            if (!frameworkElement_0.IsNullOrEmpty())
+            if (!controls.IsNullOrEmpty())
             {
-                frameworkElement_0.ToList().ForEach(frameworkElement =>
+                controls.ToList().ForEach(frameworkElement =>
                 {
-                    frameworkElement.IsVisible = visibility_0;
+                    frameworkElement.IsVisible = isVisible;
                 });
             }
         }

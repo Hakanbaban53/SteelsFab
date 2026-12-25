@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
         }
 
-        private static Workbook Method0(WorkbookPart workbookPart_0)
+        private static Workbook Method0(WorkbookPart workbookPart)
         {
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -75,13 +75,13 @@ namespace SteelsFab.CadCam.CAM.Reports
             sheets.Append(sheet2);
             workbook.Append(bookViews);
             workbook.Append(sheets);
-            workbookPart_0.Workbook = workbook;
+            workbookPart.Workbook = workbook;
             return workbook;
         }
 
-        private static void AddStyles(WorkbookPart workbookPart_0)
+        private static void AddStyles(WorkbookPart workbookPart)
         {
-            WorkbookStylesPart workbookStylesPart = workbookPart_0.AddNewPart<WorkbookStylesPart>("rId3");
+            WorkbookStylesPart workbookStylesPart = workbookPart.AddNewPart<WorkbookStylesPart>("rId3");
             Stylesheet stylesheet = new()
             {
                 MCAttributes = new MarkupCompatibilityAttributes
@@ -595,7 +595,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return worksheet2;
         }
 
-        private void Method3(IReadOnlyList<StockSheetInfo> list_0, SheetData sheetData_0, IReadOnlyDictionary<string, string> dictionary_0)
+        private void Method3(IReadOnlyList<StockSheetInfo> stockSheetInfos, SheetData sheetData, IReadOnlyDictionary<string, string> dictionary_0)
         {
             _ = class2230_0.NextRow(resetColumn: true);
             _ = class2230_0.NextRow(resetColumn: true);
@@ -625,8 +625,8 @@ namespace SteelsFab.CadCam.CAM.Reports
             row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Date"]));
             row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["UserNote"]));
             row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Block"]));
-            sheetData_0.Append(row2);
-            for (int i = 0; i < list_0.Count; i++)
+            sheetData.Append(row2);
+            for (int i = 0; i < stockSheetInfos.Count; i++)
             {
                 _ = class2230_0.NextRow(resetColumn: true);
                 Row row3 = new()
@@ -642,20 +642,20 @@ namespace SteelsFab.CadCam.CAM.Reports
                 };
                 Row row4 = row3;
                 row4.Append(Method6(class2230_0.Current(), 2, CellValues.Number, (i + 1).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method5(class2230_0.NextColumn(), 2, list_0[i].Code));
-                row4.Append(Method5(class2230_0.NextColumn(), 2, list_0[i].MachineName));
-                row4.Append(Method5(class2230_0.NextColumn(), 2, list_0[i].MaterialName));
-                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, list_0[i].MaterialThickness.ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(list_0[i].Width, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(list_0[i].Height, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, list_0[i].Quantity.ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(list_0[i].Weight, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(list_0[i].Cost, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(list_0[i].TotalCost, 4).ToString(CultureInfo.InvariantCulture)));
-                row4.Append(Method5(class2230_0.NextColumn(), 2, list_0[i].Date.ToString(CultureInfo.CurrentCulture)));
-                row4.Append(Method5(class2230_0.NextColumn(), 2, list_0[i].UserData));
-                row4.Append(Method5(class2230_0.NextColumn(), 2, list_0[i].IsBlocked ? "Yes" : "No"));
-                sheetData_0.Append(row4);
+                row4.Append(Method5(class2230_0.NextColumn(), 2, stockSheetInfos[i].Code));
+                row4.Append(Method5(class2230_0.NextColumn(), 2, stockSheetInfos[i].MachineName));
+                row4.Append(Method5(class2230_0.NextColumn(), 2, stockSheetInfos[i].MaterialName));
+                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, stockSheetInfos[i].MaterialThickness.ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(stockSheetInfos[i].Width, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(stockSheetInfos[i].Height, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, stockSheetInfos[i].Quantity.ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(stockSheetInfos[i].Weight, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(stockSheetInfos[i].Cost, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method6(class2230_0.NextColumn(), 2, CellValues.Number, Math.Round(stockSheetInfos[i].TotalCost, 4).ToString(CultureInfo.InvariantCulture)));
+                row4.Append(Method5(class2230_0.NextColumn(), 2, stockSheetInfos[i].Date.ToString(CultureInfo.CurrentCulture)));
+                row4.Append(Method5(class2230_0.NextColumn(), 2, stockSheetInfos[i].UserData));
+                row4.Append(Method5(class2230_0.NextColumn(), 2, stockSheetInfos[i].IsBlocked ? "Yes" : "No"));
+                sheetData.Append(row4);
             }
         }
 
@@ -664,13 +664,13 @@ namespace SteelsFab.CadCam.CAM.Reports
             return Method6(string_0, int_0, CellValues.String, string_1);
         }
 
-        private static Cell Method6(string string_0, int int_0, CellValues cellValues_0, string? string_1)
+        private static Cell Method6(string cellReference, int int_0, CellValues dataType, string? string_1)
         {
             Cell cell = new()
             {
-                CellReference = string_0,
+                CellReference = cellReference,
                 StyleIndex = Convert.ToUInt32(int_0),
-                DataType = cellValues_0,
+                DataType = dataType,
                 CellValue = new CellValue(string_1 ?? string.Empty)
             };
             return cell;

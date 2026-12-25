@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (!isBevelEdgeSelectionModeOn || SelectedEdges.IsNullOrEmpty())
                         {
                             Method0(wPFCamCanvas);
-                            Method_1(wPFCamCanvas, bool_5: false);
+                            Method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn: false);
                             return;
                         }
                         cAMShapeTool = wPFCamCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().FirstOrDefault();
@@ -114,8 +114,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<BevelCuttingType> list = [.. closeShapeCuttingSequence.BevelCuttingSequence];
                 bevelCuttingSequence_ = new BevelCuttingSequence(new KeyValuePair<BevelCuttingType, string>(list[0], list[0].ToString()), new KeyValuePair<BevelCuttingType, string>(list[1], list[1].ToString()), new KeyValuePair<BevelCuttingType, string>(list[2], list[2].ToString()));
             }
-            List<CAMShapeTool> list2 = [cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")];
-            Dictionary<IPartInfo, int> partInfosFromCamShapes = PartPanelHelper.GetPartInfosFromCamShapes(list2, wPFCamCanvas);
+            List<CAMShapeTool> camShapes = [cAMShapeTool ?? throw new UnreachableException("cAMShapeTool has no value.")];
+            Dictionary<IPartInfo, int> partInfosFromCamShapes = PartPanelHelper.GetPartInfosFromCamShapes(camShapes, wPFCamCanvas);
             if (partInfosFromCamShapes != null && partInfosFromCamShapes.Count > 0 && partInfosFromCamShapes.Any(keyValuePair_0 => keyValuePair_0.Key is ConnectedPartInfo))
             {
                 await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("BEVEL_CAN_NOT_PERFORM_ON_CONNECTED_PARTS"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information).ConfigureAwait(true);
@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (form.ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 Method0(wPFCamCanvas);
-                Method_1(wPFCamCanvas, bool_5: false);
+                Method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn: false);
                 return;
             }
             BevelVGroove bevelVGroove = new()
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in dictionary)
                         {
                             CloseShapeTool key = item.Key;
-                            List<IDrawObject> list3 = key.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                            List<IDrawObject> drawObjects = key.CloseShapeParam.DrawingObjects.CloneWithSameId();
                             CloseShapeTool? closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(key.TopBevelCloseShape);
                             CloseShapeTool? closeShapeTool_2 = ShapeHelper.CloneCloseShapeWithSameId(key.BottomBevelCloseShape);
                             foreach (IDrawObject item2 in item.Value)
@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             Method5(ibevel_, item.Value, key.CloseShapeParam.DrawingObjects);
                             if (bool_3)
                             {
-                                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(cAMShapeTool.UniqueID, key.Id, closeShapeTool_, closeShapeTool_2, list3));
+                                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(cAMShapeTool.UniqueID, key.Id, closeShapeTool_, closeShapeTool_2, drawObjects));
                             }
                             if (int_0 is 0 or 2)
                             {
@@ -253,25 +253,25 @@ namespace SteelsFab.CadCam.CAM.Commands
             Method7(wPFCamCanvas, cAMShapeTool);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             Method0(wPFCamCanvas);
-            Method_1(wPFCamCanvas, bool_5: false);
+            Method_1(wPFCamCanvas, isBevelEdgeSelectionModeOn: false);
             cAMShapeTool.SetDirtyFlagOn();
             BevelShapeHelper.AdjustCamShapeInsideSheet(wPFCamCanvas, cAMShapeTool);
             MIsCanceled = false;
             CurrentCanvas.DoInvalidate();
         }
 
-        private void Method0(CamCanvas wpfcamCanvas_0)
+        private void Method0(CamCanvas camCanvas)
         {
-            if (wpfcamCanvas_0.CurrentCommand is PartialBevelEdgeCommand)
+            if (camCanvas.CurrentCommand is PartialBevelEdgeCommand)
             {
                 switch (int_1)
                 {
                     case 0:
                         SelectedEdges = null;
                         CurrentCanvas.CurrentBevelCamShape = null;
-                        wpfcamCanvas_0.CurrentBevelCamShapeId = string.Empty;
-                        wpfcamCanvas_0.IsBevelEdgeSelectionModeOn = false;
-                        wpfcamCanvas_0.DataModel.RemoveSelectedObjects();
+                        camCanvas.CurrentBevelCamShapeId = string.Empty;
+                        camCanvas.IsBevelEdgeSelectionModeOn = false;
+                        camCanvas.DataModel.RemoveSelectedObjects();
                         break;
                     case 1:
                         break;
@@ -281,49 +281,49 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static void Method_1(CamCanvas wpfcamCanvas_0, bool bool_5)
+        private static void Method_1(CamCanvas camCanvas, bool isBevelEdgeSelectionModeOn)
         {
-            wpfcamCanvas_0.SetCommand(new SelectCommand());
-            wpfcamCanvas_0.IsBevelEdgeSelectionModeOn = bool_5;
+            camCanvas.SetCommand(new SelectCommand());
+            camCanvas.IsBevelEdgeSelectionModeOn = isBevelEdgeSelectionModeOn;
         }
 
-        private void Method4(IDrawObject idrawObject_0, IBevel ibevel_0)
+        private void Method4(IDrawObject drawObject, IBevel bevel)
         {
-            BevelAssignment.Assign(idrawObject_0, ibevel_0, ref bool_3);
+            BevelAssignment.Assign(drawObject, bevel, ref bool_3);
         }
 
-        private void Method5(IBevel ibevel_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
+        private void Method5(IBevel bevel, List<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects)
         {
-            if (list_2.IsNullOrEmpty())
+            if (secondDrawObjects.IsNullOrEmpty())
             {
                 return;
             }
-            IEnumerable<IDrawObject> enumerable = list_2.Where(idrawObject_0 => idrawObject_0.ShapeParam.IsGeneratedObject());
+            IEnumerable<IDrawObject> enumerable = secondDrawObjects.Where(idrawObject_0 => idrawObject_0.ShapeParam.IsGeneratedObject());
             if (enumerable.IsNullOrEmpty())
             {
                 return;
             }
-            enumerable = enumerable.Where(idrawObject_0 => list_1.Any(idrawObject_1 => ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_0)));
-            if (ibevel_0.TopHeight > 0.0)
+            enumerable = enumerable.Where(idrawObject_0 => firstDrawObjects.Any(idrawObject_1 => ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_0)));
+            if (bevel.TopHeight > 0.0)
             {
-                Method6(BevelCuttingType.Top, ibevel_0, enumerable, list_2);
+                Method6(BevelCuttingType.Top, bevel, enumerable, secondDrawObjects);
             }
-            if (ibevel_0.BottomHeight > 0.0)
+            if (bevel.BottomHeight > 0.0)
             {
-                Method6(BevelCuttingType.Bottom, ibevel_0, enumerable, list_2);
+                Method6(BevelCuttingType.Bottom, bevel, enumerable, secondDrawObjects);
             }
         }
 
-        private void Method6(BevelCuttingType bevelCuttingType_0, IBevel ibevel_0, IEnumerable<IDrawObject> ienumerable_0, IEnumerable<IDrawObject> ienumerable_1)
+        private void Method6(BevelCuttingType bevelCuttingType, IBevel bevel, IEnumerable<IDrawObject> firstDrawObjects, IEnumerable<IDrawObject> secondDrawObjects)
         {
             List<IDrawObject> list = [];
-            switch (bevelCuttingType_0)
+            switch (bevelCuttingType)
             {
                 case BevelCuttingType.Top:
-                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Top, ibevel_0.TopAngle, ibevel_0.TopHeight, ienumerable_1);
+                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Top, bevel.TopAngle, bevel.TopHeight, secondDrawObjects);
                     break;
                 case BevelCuttingType.Bottom:
-                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Bottom, ibevel_0.BottomAngle, ibevel_0.BottomHeight, ienumerable_1);
+                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Bottom, bevel.BottomAngle, bevel.BottomHeight, secondDrawObjects);
                     break;
                 case BevelCuttingType.Side:
                 default:
@@ -333,7 +333,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            List<IDrawObject> edges = [.. ienumerable_0];
+            List<IDrawObject> edges = [.. firstDrawObjects];
 
             Dictionary<IDrawObject, int> dictionary = [];
             foreach (IDrawObject item in list)
@@ -342,17 +342,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                foreach (IDrawObject item2 in edges)
+                foreach (IDrawObject drawObject in edges)
                 {
-                    if (ShapeHelper.IsObjectsConnected(item, item2))
+                    if (ShapeHelper.IsObjectsConnected(item, drawObject))
                     {
-                        if (dictionary.TryGetValue(item2, out int value))
+                        if (dictionary.TryGetValue(drawObject, out int value))
                         {
-                            dictionary[item2] = value + 1;
+                            dictionary[drawObject] = value + 1;
                         }
                         else
                         {
-                            dictionary.Add(item2, 1);
+                            dictionary.Add(drawObject, 1);
                         }
                     }
                 }
@@ -365,7 +365,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (item3.Value >= 2)
                 {
-                    BevelAssignment.Assign(item3.Key, ibevel_0, ref bool_3);
+                    BevelAssignment.Assign(item3.Key, bevel, ref bool_3);
                 }
             }
         }
@@ -424,14 +424,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static void Method7(CamCanvas wpfcamCanvas_0, CAMShapeTool? camshapeTool_0)
+        private static void Method7(CamCanvas camCanvas, CAMShapeTool? camShape)
         {
-            if (camshapeTool_0 == null)
+            if (camShape == null)
             {
                 return;
             }
-            ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-            List<LeadPoint> list = [.. toolPath.Where(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.RequireCamShape().UniqueID == camshapeTool_0.UniqueID)];
+            ToolPath toolPath = camCanvas.ToolPath;
+            List<LeadPoint> list = [.. toolPath.Where(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == camShape.UniqueID)];
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -441,21 +441,21 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            List<LeadPoint>? list2 = LeadHelper.GenerateToolPathForPart(wpfcamCanvas_0, camshapeTool_0);
-            if (list2.IsNullOrEmpty())
+            List<LeadPoint>? leadPoints = LeadHelper.GenerateToolPathForPart(camCanvas, camShape);
+            if (leadPoints.IsNullOrEmpty())
             {
                 return;
             }
-            toolPath.DeleteAllLeadsOfCamShape(camshapeTool_0);
-            for (int num2 = 0; num2 < list2.Count; num2++)
+            toolPath.DeleteAllLeadsOfCamShape(camShape);
+            for (int num2 = 0; num2 < leadPoints.Count; num2++)
             {
                 if (num >= toolPath.Count)
                 {
-                    toolPath.Add(list2[num2]);
+                    toolPath.Add(leadPoints[num2]);
                 }
                 else
                 {
-                    toolPath.Insert(num, list2[num2]);
+                    toolPath.Insert(num, leadPoints[num2]);
                 }
                 num++;
             }

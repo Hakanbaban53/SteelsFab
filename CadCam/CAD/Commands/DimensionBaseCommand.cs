@@ -93,25 +93,25 @@ namespace SteelsFab.CadCam.CAD.Commands
             return null;
         }
 
-        protected static IDrawObject? GetChildDrawingObject(UnitPoint unitPoint1, IDrawObject? idrawObject0, CommonCanvas wpfcommonCanvas1)
+        protected static IDrawObject? GetChildDrawingObject(UnitPoint unitPoint, IDrawObject? drawObject, CommonCanvas wpfcommonCanvas1)
         {
-            if (idrawObject0 == null || wpfcommonCanvas1 == null)
+            if (drawObject == null || wpfcommonCanvas1 == null)
             {
                 return null;
             }
 
-            switch (idrawObject0)
+            switch (drawObject)
             {
                 case JoinTool join when join.ObjectType == CommonEnums.EShape.JoinTool:
-                    IDrawObject? joined = FindHit(unitPoint1, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
+                    IDrawObject? joined = FindHit(unitPoint, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
                     return joined?.ObjectType is CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool
-                        ? GetChildDrawingObject(unitPoint1, joined, wpfcommonCanvas1)
+                        ? GetChildDrawingObject(unitPoint, joined, wpfcommonCanvas1)
                         : joined;
                 case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.EShape.CAMShape:
                     CloseShapeTool?[] contours = [camShape.CAMShapeParam.ClosedShapeOuterLayer, .. camShape.CAMShapeParam.ClosedShapeInnerObjects];
-                    return contours.Select(contour => FindEdgeHit(unitPoint1, contour, wpfcommonCanvas1)).FirstOrDefault(hit => hit != null);
+                    return contours.Select(contour => FindEdgeHit(unitPoint, contour, wpfcommonCanvas1)).FirstOrDefault(hit => hit != null);
                 case { ObjectType: CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon }:
-                    return FindHit(unitPoint1, wpfcommonCanvas1, PolyLineTool.GetLines(idrawObject0.GetPolylinePoints(isAllPoints: true)));
+                    return FindHit(unitPoint, wpfcommonCanvas1, PolyLineTool.GetLines(drawObject.GetPolylinePoints(isAllPoints: true)));
                 default:
                     return null;
             }
@@ -351,9 +351,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return true;
         }
 
-        protected static bool IsPointChanged(UnitPoint unitPoint1, UnitPoint unitPoint2)
+        protected static bool IsPointChanged(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return !unitPoint1.EqualsInPrecision(unitPoint2, 0.1);
+            return !firstUnitPoint.EqualsInPrecision(secondUnitPoint, 0.1);
         }
 
         public void ResetData()

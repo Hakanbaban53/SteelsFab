@@ -114,7 +114,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the typed table schema to the provided set and returns its XML type.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet_0)
+            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet)
             {
                 XmlSchemaComplexType xmlSchemaComplexType = new XmlSchemaComplexType();
                 XmlSchemaSequence xmlSchemaSequence = new XmlSchemaSequence();
@@ -140,7 +140,7 @@ namespace SteelsFab.Data.Model
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
-                if (xmlSchemaSet_0.Contains(schemaSerializable.TargetNamespace))
+                if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
                     MemoryStream memoryStream2 = new MemoryStream();
@@ -148,7 +148,7 @@ namespace SteelsFab.Data.Model
                     {
                         XmlSchema? xmlSchema = null;
                         schemaSerializable.Write(memoryStream);
-                        IEnumerator enumerator = xmlSchemaSet_0.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
+                        IEnumerator enumerator = xmlSchemaSet.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
@@ -174,7 +174,7 @@ namespace SteelsFab.Data.Model
                         memoryStream2?.Close();
                     }
                 }
-                xmlSchemaSet_0.Add(schemaSerializable);
+                xmlSchemaSet.Add(schemaSerializable);
                 return xmlSchemaComplexType;
             }
         }
@@ -282,7 +282,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the typed table schema to the provided set and returns its XML type.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet_0)
+            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet)
             {
                 XmlSchemaComplexType xmlSchemaComplexType = new XmlSchemaComplexType();
                 XmlSchemaSequence xmlSchemaSequence = new XmlSchemaSequence();
@@ -308,7 +308,7 @@ namespace SteelsFab.Data.Model
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
-                if (xmlSchemaSet_0.Contains(schemaSerializable.TargetNamespace))
+                if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
                     MemoryStream memoryStream2 = new MemoryStream();
@@ -316,7 +316,7 @@ namespace SteelsFab.Data.Model
                     {
                         XmlSchema? xmlSchema = null;
                         schemaSerializable.Write(memoryStream);
-                        IEnumerator enumerator = xmlSchemaSet_0.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
+                        IEnumerator enumerator = xmlSchemaSet.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
@@ -342,7 +342,7 @@ namespace SteelsFab.Data.Model
                         memoryStream2?.Close();
                     }
                 }
-                xmlSchemaSet_0.Add(schemaSerializable);
+                xmlSchemaSet.Add(schemaSerializable);
                 return xmlSchemaComplexType;
             }
         }
@@ -471,15 +471,15 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public void AddMaterialAlternativeLeadSettingsRow(MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow_0)
+            public void AddMaterialAlternativeLeadSettingsRow(MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow)
             {
-                Rows.Add(materialAlternativeLeadSettingsRow_0);
+                Rows.Add(materialAlternativeLeadSettingsRow);
             }
 
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialAlternativeLeadSettingsRow AddMaterialAlternativeLeadSettingsRow(MaterialThicknessRow materialThicknessRow_0, bool bool_0, double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15)
+            public MaterialAlternativeLeadSettingsRow AddMaterialAlternativeLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool bool_0, double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15)
             {
                 MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow = (MaterialAlternativeLeadSettingsRow)NewRow();
                 object?[] array = new object?[19]
@@ -487,9 +487,9 @@ namespace SteelsFab.Data.Model
                     null, null, bool_0, double_0, double_1, double_2, double_3, double_4, double_5, double_6,
                     double_7, double_8, double_9, double_10, double_11, double_12, double_13, double_14, double_15
                 };
-                if (materialThicknessRow_0 != null)
+                if (materialThicknessRow != null)
                 {
-                    array[1] = materialThicknessRow_0[0];
+                    array[1] = materialThicknessRow[0];
                 }
                 materialAlternativeLeadSettingsRow.ItemArray = array;
                 Rows.Add(materialAlternativeLeadSettingsRow);
@@ -581,7 +581,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the typed table schema to the provided set and returns its XML type.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet_0)
+            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet)
             {
                 XmlSchemaComplexType xmlSchemaComplexType = new XmlSchemaComplexType();
                 XmlSchemaSequence xmlSchemaSequence = new XmlSchemaSequence();
@@ -607,7 +607,7 @@ namespace SteelsFab.Data.Model
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
-                if (xmlSchemaSet_0.Contains(schemaSerializable.TargetNamespace))
+                if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
                     MemoryStream memoryStream2 = new MemoryStream();
@@ -615,7 +615,7 @@ namespace SteelsFab.Data.Model
                     {
                         XmlSchema? xmlSchema = null;
                         schemaSerializable.Write(memoryStream);
-                        IEnumerator enumerator = xmlSchemaSet_0.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
+                        IEnumerator enumerator = xmlSchemaSet.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
@@ -641,7 +641,7 @@ namespace SteelsFab.Data.Model
                         memoryStream2?.Close();
                     }
                 }
-                xmlSchemaSet_0.Add(schemaSerializable);
+                xmlSchemaSet.Add(schemaSerializable);
                 return xmlSchemaComplexType;
             }
         }
@@ -770,15 +770,15 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public void AddMaterialLeadSettingsRow(MaterialLeadSettingsRow materialLeadSettingsRow_0)
+            public void AddMaterialLeadSettingsRow(MaterialLeadSettingsRow materialLeadSettingsRow)
             {
-                Rows.Add(materialLeadSettingsRow_0);
+                Rows.Add(materialLeadSettingsRow);
             }
 
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public MaterialLeadSettingsRow AddMaterialLeadSettingsRow(MaterialThicknessRow materialThicknessRow_0, bool bool_0, double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15)
+            public MaterialLeadSettingsRow AddMaterialLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool bool_0, double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15)
             {
                 MaterialLeadSettingsRow materialLeadSettingsRow = (MaterialLeadSettingsRow)NewRow();
                 object?[] array = new object?[19]
@@ -786,9 +786,9 @@ namespace SteelsFab.Data.Model
                     null, null, bool_0, double_0, double_1, double_2, double_3, double_4, double_5, double_6,
                     double_7, double_8, double_9, double_10, double_11, double_12, double_13, double_14, double_15
                 };
-                if (materialThicknessRow_0 != null)
+                if (materialThicknessRow != null)
                 {
-                    array[1] = materialThicknessRow_0[0];
+                    array[1] = materialThicknessRow[0];
                 }
                 materialLeadSettingsRow.ItemArray = array;
                 Rows.Add(materialLeadSettingsRow);
@@ -880,7 +880,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the typed table schema to the provided set and returns its XML type.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet_0)
+            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet)
             {
                 XmlSchemaComplexType xmlSchemaComplexType = new XmlSchemaComplexType();
                 XmlSchemaSequence xmlSchemaSequence = new XmlSchemaSequence();
@@ -906,7 +906,7 @@ namespace SteelsFab.Data.Model
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
-                if (xmlSchemaSet_0.Contains(schemaSerializable.TargetNamespace))
+                if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
                     MemoryStream memoryStream2 = new MemoryStream();
@@ -914,7 +914,7 @@ namespace SteelsFab.Data.Model
                     {
                         XmlSchema? xmlSchema = null;
                         schemaSerializable.Write(memoryStream);
-                        IEnumerator enumerator = xmlSchemaSet_0.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
+                        IEnumerator enumerator = xmlSchemaSet.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
@@ -940,7 +940,7 @@ namespace SteelsFab.Data.Model
                         memoryStream2?.Close();
                     }
                 }
-                xmlSchemaSet_0.Add(schemaSerializable);
+                xmlSchemaSet.Add(schemaSerializable);
                 return xmlSchemaComplexType;
             }
         }
@@ -1049,7 +1049,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the typed table schema to the provided set and returns its XML type.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet_0)
+            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet)
             {
                 XmlSchemaComplexType xmlSchemaComplexType = new XmlSchemaComplexType();
                 XmlSchemaSequence xmlSchemaSequence = new XmlSchemaSequence();
@@ -1075,7 +1075,7 @@ namespace SteelsFab.Data.Model
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
-                if (xmlSchemaSet_0.Contains(schemaSerializable.TargetNamespace))
+                if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
                     MemoryStream memoryStream2 = new MemoryStream();
@@ -1083,7 +1083,7 @@ namespace SteelsFab.Data.Model
                     {
                         XmlSchema? xmlSchema = null;
                         schemaSerializable.Write(memoryStream);
-                        IEnumerator enumerator = xmlSchemaSet_0.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
+                        IEnumerator enumerator = xmlSchemaSet.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
@@ -1109,7 +1109,7 @@ namespace SteelsFab.Data.Model
                         memoryStream2?.Close();
                     }
                 }
-                xmlSchemaSet_0.Add(schemaSerializable);
+                xmlSchemaSet.Add(schemaSerializable);
                 return xmlSchemaComplexType;
             }
         }
@@ -1286,7 +1286,7 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the typed table schema to the provided set and returns its XML type.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet_0)
+            public static XmlSchemaComplexType GetTypedTableSchema(XmlSchemaSet xmlSchemaSet)
             {
                 XmlSchemaComplexType xmlSchemaComplexType = new XmlSchemaComplexType();
                 XmlSchemaSequence xmlSchemaSequence = new XmlSchemaSequence();
@@ -1312,7 +1312,7 @@ namespace SteelsFab.Data.Model
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
-                if (xmlSchemaSet_0.Contains(schemaSerializable.TargetNamespace))
+                if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
                     MemoryStream memoryStream2 = new MemoryStream();
@@ -1320,7 +1320,7 @@ namespace SteelsFab.Data.Model
                     {
                         XmlSchema? xmlSchema = null;
                         schemaSerializable.Write(memoryStream);
-                        IEnumerator enumerator = xmlSchemaSet_0.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
+                        IEnumerator enumerator = xmlSchemaSet.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
@@ -1346,7 +1346,7 @@ namespace SteelsFab.Data.Model
                         memoryStream2?.Close();
                     }
                 }
-                xmlSchemaSet_0.Add(schemaSerializable);
+                xmlSchemaSet.Add(schemaSerializable);
                 return xmlSchemaComplexType;
             }
         }
@@ -3081,7 +3081,7 @@ namespace SteelsFab.Data.Model
         /// <summary>Adds the catalog schema to the provided set and returns its XML type.</summary>
         [DebuggerNonUserCode]
         [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-        public static XmlSchemaComplexType GetTypedDataSetSchema(XmlSchemaSet xmlSchemaSet_0)
+        public static XmlSchemaComplexType GetTypedDataSetSchema(XmlSchemaSet xmlSchemaSet)
         {
             MaterialDataSet materialDataSet = new MaterialDataSet();
             XmlSchemaComplexType xmlSchemaComplexType = new XmlSchemaComplexType();
@@ -3091,7 +3091,7 @@ namespace SteelsFab.Data.Model
             xmlSchemaSequence.Items.Add(xmlSchemaAny);
             xmlSchemaComplexType.Particle = xmlSchemaSequence;
             XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
-            if (xmlSchemaSet_0.Contains(schemaSerializable.TargetNamespace))
+            if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
             {
                 MemoryStream memoryStream = new MemoryStream();
                 MemoryStream memoryStream2 = new MemoryStream();
@@ -3099,7 +3099,7 @@ namespace SteelsFab.Data.Model
                 {
                     XmlSchema? xmlSchema = null;
                     schemaSerializable.Write(memoryStream);
-                    IEnumerator enumerator = xmlSchemaSet_0.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
+                    IEnumerator enumerator = xmlSchemaSet.Schemas(schemaSerializable.TargetNamespace).GetEnumerator();
                     while (enumerator.MoveNext())
                     {
                         xmlSchema = (XmlSchema?)enumerator.Current;
@@ -3125,7 +3125,7 @@ namespace SteelsFab.Data.Model
                     memoryStream2?.Close();
                 }
             }
-            xmlSchemaSet_0.Add(schemaSerializable);
+            xmlSchemaSet.Add(schemaSerializable);
             return xmlSchemaComplexType;
         }
     }

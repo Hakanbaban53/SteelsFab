@@ -223,12 +223,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private static void RememberSteps(CompositeDimensionTool dimensionToolV7_1, UnitPoint mousePoint, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static void RememberSteps(CompositeDimensionTool dimensionToolV7_1, UnitPoint mousePoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             AlignDimensionParameter alignDimensionParameter = (AlignDimensionParameter)dimensionToolV7_1.ShapeParam;
             alignDimensionParameter.Step1point = mousePoint;
-            alignDimensionParameter.Step2point = unitPoint_5;
-            alignDimensionParameter.Step3point = unitPoint_6;
+            alignDimensionParameter.Step2point = firstUnitPoint;
+            alignDimensionParameter.Step3point = secondUnitPoint;
         }
 
         protected override bool TryRefreshPicks(DimensionInputParameter input)

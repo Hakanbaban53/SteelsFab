@@ -38,15 +38,15 @@ namespace SteelsFab.CadCam.CAD.Commands
         private List<List<PointF>> Method_1(List<IDrawObject> list_0)
         {
             List<List<PointF>> list = [];
-            List<PointF> list2 = [];
-            List<IDrawObject> list3 = list_0.FindAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line);
+            List<PointF> pointFs = [];
+            List<IDrawObject> all = list_0.FindAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            CurrentCanvas.DataModel.DeleteObjects(list3);
+            CurrentCanvas.DataModel.DeleteObjects(all);
             List<IDrawObject> list4 = [];
-            IDrawObject[] array = new IDrawObject[list3.Count];
-            list3.CopyTo(array);
+            IDrawObject[] array = new IDrawObject[all.Count];
+            all.CopyTo(array);
             List<IDrawObject> list5 = [.. array];
-            if (list3.Count > 0)
+            if (all.Count > 0)
             {
                 while (list5.Count != 0)
                 {
@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     UnitPoint unitPoint = list5[0].ShapeParam.Points[0];
                     UnitPoint unitPoint2 = list5[0].ShapeParam.Points[1];
                     list5.RemoveAt(0);
-                    for (int num = 0; num <= list3.Count; num++)
+                    for (int num = 0; num <= all.Count; num++)
                     {
                         foreach (IDrawObject item in list5)
                         {
@@ -79,11 +79,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                     foreach (IDrawObject item2 in list4)
                     {
-                        list2.Add(new PointF(item2.ShapeParam.Points[0].X, item2.ShapeParam.Points[0].Y));
-                        list2.Add(new PointF(item2.ShapeParam.Points[1].X, item2.ShapeParam.Points[1].Y));
+                        pointFs.Add(new PointF(item2.ShapeParam.Points[0].X, item2.ShapeParam.Points[0].Y));
+                        pointFs.Add(new PointF(item2.ShapeParam.Points[1].X, item2.ShapeParam.Points[1].Y));
                     }
-                    list.Add([.. list2]);
-                    list2.Clear();
+                    list.Add([.. pointFs]);
+                    pointFs.Clear();
                 }
             }
             return list;
@@ -154,9 +154,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                         num5 = num8++;
                         if (num7 != 0.0)
                         {
-                            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(list3[num6].X, list3[num6].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(list3[num6 + 1].X, list3[num6 + 1].Y)));
-                            drawObject2.IsSelected = false;
-                            list5.Add(drawObject2);
+                            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(list3[num6].X, list3[num6].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(list3[num6 + 1].X, list3[num6 + 1].Y)));
+                            shape.IsSelected = false;
+                            list5.Add(shape);
                         }
                         break;
                     }
