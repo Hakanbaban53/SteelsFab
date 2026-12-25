@@ -323,7 +323,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             Configuration configuration = Configuration.GetConfiguration();
             AllowDrop = true;
             PartsCollection = [];
-            PartsCollection.CollectionChanged += Method52;
+            PartsCollection.CollectionChanged += OnPartsCollectionCollectionChanged;
             ActivePartsCollection = [];
             toolPath = new ToolPath(this);
             ToolPath = toolPath;
@@ -498,7 +498,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             FileName = GetUIMessage("DEFAULT_FILE_NAME");
         }
 
-        private void Method52(object? sender, NotifyCollectionChangedEventArgs e)
+        private void OnPartsCollectionCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             Dispatcher.EnsureUIThread(() =>
             {

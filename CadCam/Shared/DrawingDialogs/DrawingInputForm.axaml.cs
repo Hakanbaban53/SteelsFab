@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     IsExpanded = groups.Count == 0,
                     Classes = { "input-group" }
                 };
-                group.Expanded += Method7;
+                group.Expanded += OnGroupExpanded;
                 groups.Add(group);
                 pnlMain.Children.Add(group);
             }
@@ -155,7 +155,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return button;
         }
 
-        private void Method7(object? sender, RoutedEventArgs e)
+        private void OnGroupExpanded(object? sender, RoutedEventArgs e)
         {
             foreach (Expander group in groups)
             {

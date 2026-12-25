@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method0()
+        private void OnNestingTaskContextNestingCancelled()
         {
             Method17();
             Method18();
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             Method20(CommonFunction.GetUIMessage("OperationCancelled"));
         }
 
-        private void Method_1(Exception? exception)
+        private void OnNestingTaskContextNestingErrorOccured(Exception? exception)
         {
             Method17();
             Method18();
@@ -111,7 +111,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method2(double double_2, string? string_4, string? string_5)
+        private void OnNestingTaskContextNestingProgressChanged(double double_2, string? string_4, string? string_5)
         {
             busyIndicator.SetProgress((int)double_2);
             if (!string.IsNullOrEmpty(string_4))
@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method3(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument)
+        private void OnNestingTaskContextNestingCompleted(NestingTaskContext.NestingCompletedEventArgument? nestingCompletedEventArgument)
         {
             switch (CurrentCommandStatusExtended)
             {
@@ -151,10 +151,10 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             NestingTaskContext.Dispose(nestingTaskContext);
             nestingTaskContext = new NestingTaskContext();
-            nestingTaskContext.NestingProgressChanged += Method2;
-            nestingTaskContext.NestingCompleted += Method3;
-            nestingTaskContext.NestingCancelled += Method0;
-            nestingTaskContext.NestingErrorOccured += Method_1;
+            nestingTaskContext.NestingProgressChanged += OnNestingTaskContextNestingProgressChanged;
+            nestingTaskContext.NestingCompleted += OnNestingTaskContextNestingCompleted;
+            nestingTaskContext.NestingCancelled += OnNestingTaskContextNestingCancelled;
+            nestingTaskContext.NestingErrorOccured += OnNestingTaskContextNestingErrorOccured;
             busyIndicator.OnCancel -= IbusyIndicator0OnCancel;
             busyIndicator.OnCancel += IbusyIndicator0OnCancel;
         }

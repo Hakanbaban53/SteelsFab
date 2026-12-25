@@ -101,9 +101,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             if (CurrentControl is UcDimensionInputControl dimension)
             {
-                dimension.OnFirstPointButton -= Method9;
-                dimension.OnSecondPointButton -= Method10;
-                dimension.OnThirdPointButton -= Method11;
+                dimension.OnFirstPointButton -= OnFirstPointButton;
+                dimension.OnSecondPointButton -= OnSecondPointButton;
+                dimension.OnThirdPointButton -= OnThirdPointButton;
             }
         }
 
@@ -199,14 +199,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             if (ucButtonsControl0 != null)
             {
-                ucButtonsControl0.OnOkButtonClcik -= Method3;
-                ucButtonsControl0.OnCancelButtonClcik -= Method4;
-                ucButtonsControl0.OnOkButtonClcik += Method3;
-                ucButtonsControl0.OnCancelButtonClcik += Method4;
+                ucButtonsControl0.OnOkButtonClcik -= OnOkClicked;
+                ucButtonsControl0.OnCancelButtonClcik -= OnCancelClicked;
+                ucButtonsControl0.OnOkButtonClcik += OnOkClicked;
+                ucButtonsControl0.OnCancelButtonClcik += OnCancelClicked;
             }
         }
 
-        private void Method3()
+        private void OnOkClicked()
         {
             if (!IsValid())
             {
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Close();
         }
 
-        private void Method4()
+        private void OnCancelClicked()
         {
             Close();
         }
@@ -307,7 +307,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     _ = UpdateDrawingItems.Remove(allShapes);
                     if (UpdateDrawingItems.Count == 0)
                     {
-                        Method4();
+                        OnCancelClicked();
                         return;
                     }
                 }
@@ -415,9 +415,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 {
                     if (CurrentControl is UcDimensionInputControl ucDimensionInputControl)
                     {
-                        ucDimensionInputControl.OnFirstPointButton += Method9;
-                        ucDimensionInputControl.OnSecondPointButton += Method10;
-                        ucDimensionInputControl.OnThirdPointButton += Method11;
+                        ucDimensionInputControl.OnFirstPointButton += OnFirstPointButton;
+                        ucDimensionInputControl.OnSecondPointButton += OnSecondPointButton;
+                        ucDimensionInputControl.OnThirdPointButton += OnThirdPointButton;
                     }
                     gridContainer.Children.Clear();
                     gridContainer.Children.Add(CurrentControl);
@@ -474,7 +474,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method9(object object_0)
+        private void OnFirstPointButton(object object_0)
         {
             if (currentCanvas != null)
             {
@@ -484,7 +484,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method10(object object_0)
+        private void OnSecondPointButton(object object_0)
         {
             if (currentCanvas != null)
             {
@@ -494,7 +494,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void Method11(object object_0)
+        private void OnThirdPointButton(object object_0)
         {
             if (currentCanvas != null)
             {

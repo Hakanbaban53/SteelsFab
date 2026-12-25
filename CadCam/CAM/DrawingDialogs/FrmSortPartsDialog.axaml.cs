@@ -388,12 +388,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Method54(chkFillPartsWithColor.IsChecked == true);
             Method20();
         }
-        private void Method_12(object? sender, RoutedEventArgs e)
+        private void OnMoveToTopClick(object? sender, RoutedEventArgs e)
         {
             Method48(bool_4: true);
         }
 
-        private void Method13(object? sender, RoutedEventArgs e)
+        private void OnMoveToLastClick(object? sender, RoutedEventArgs e)
         {
             Method48(bool_4: false);
         }
@@ -461,7 +461,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             e.Handled = true;
         }
-        private void Method15(IPartInfo? ipartInfo_0)
+        private void OnUcPartPreviewDeletePart(IPartInfo? ipartInfo_0)
         {
             if (ipartInfo_0 == null)
             {
@@ -803,7 +803,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 PresentEmbeddedEditPart = PresentEmbeddedEditPart,
                 Margin = new Thickness(2.0)
             };
-            ucPartPreview.DeletePart += Method15;
+            ucPartPreview.DeletePart += OnUcPartPreviewDeletePart;
             if (bool_4)
             {
                 ucPartPreview.Cursor = new Cursor(StandardCursorType.Hand);
@@ -1992,9 +1992,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             ContextMenu menu = new();
             MenuItem moveToTop = new() { Header = Resources["MoveToTop"] };
-            moveToTop.Click += Method_12;
+            moveToTop.Click += OnMoveToTopClick;
             MenuItem moveToLast = new() { Header = Resources["MoveToLast"] };
-            moveToLast.Click += Method13;
+            moveToLast.Click += OnMoveToLastClick;
             ColorView colors = new()
             {
                 Palette = new FluentColorPalette(),
