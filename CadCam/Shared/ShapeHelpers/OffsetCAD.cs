@@ -419,7 +419,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             else
             {
-                UnitPoint p = GetCornerPoint(lineTool_0, lineTool_1, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool_0, lineTool_1, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
                 Bridge(list, lineTool_0, lineTool_1, new CurveParameter(lineTool_0.LineParam.EndPoint, p, lineTool_1.LineParam.StartPoint), new LineParameter(lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint));
             }
             return list;
@@ -443,7 +443,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (num == 0)
             {
                 LineTool lineTool = GetEndTangentLine(curveTool_0, bool_0: true);
-                UnitPoint p = GetCornerPoint(lineTool_0, lineTool, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool_0, lineTool, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
                 Bridge(list, lineTool_0, curveTool_0, new CurveParameter(lineTool_0.LineParam.EndPoint, p, curveTool_0.CurveParam.StartPoint), new LineParameter(lineTool_0.LineParam.EndPoint, lineTool.LineParam.StartPoint));
             }
             else
@@ -492,7 +492,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (num == 0)
             {
                 LineTool lineTool = GetEndTangentLine(curveTool_0, bool_0: false);
-                UnitPoint p = GetCornerPoint(lineTool, lineTool_0, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, lineTool_0, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
                 Bridge(list, curveTool_0, lineTool_0, new CurveParameter(curveTool_0.CurveParam.EndPoint, p, lineTool_0.LineParam.StartPoint), new LineParameter(lineTool.LineParam.EndPoint, lineTool_0.LineParam.StartPoint));
             }
             else
@@ -529,7 +529,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 LineTool lineTool = GetEndTangentLine(curveTool_0, bool_0: false);
                 LineTool lineTool2 = GetEndTangentLine(curveTool_1, bool_0: true);
-                UnitPoint p = GetCornerPoint(lineTool, lineTool2, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool, lineTool2, double_0, bool_0, unitPoint_0, eArc3PDirection_0);
                 Bridge(list, curveTool_0, curveTool_1, new CurveParameter(curveTool_0.CurveParam.EndPoint, p, curveTool_1.CurveParam.StartPoint), new LineParameter(lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint));
             }
             else
@@ -595,42 +595,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     ? (PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_0) < PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_1)) ? unitPoint_0 : unitPoint_1
                     : unitPoint_1
                 : unitPoint_0;
-        }
-
-        private static UnitPoint GetCornerPoint(LineTool lineTool_0, LineTool lineTool_1, double double_0, bool bool_0, UnitPoint unitPoint_0, CommonEnums.EArc3PDirection eArc3PDirection_0)
-        {
-            bool flag = false;
-            double num;
-            double num2;
-            if (eArc3PDirection_0 == CommonEnums.EArc3PDirection.kCW && !bool_0)
-            {
-                num = LineHelper.LineAngle(lineTool_0.LineParam.EndPoint, lineTool_0.LineParam.StartPoint);
-                num2 = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
-                flag = true;
-            }
-            else
-            {
-                num = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
-                num2 = LineHelper.LineAngle(lineTool_0.LineParam.EndPoint, lineTool_0.LineParam.StartPoint);
-            }
-            if (num2 < num)
-            {
-                num2 += 360.0;
-            }
-            double num3 = ((num2 - num) / 2.0) + num;
-            if (num == num2)
-            {
-                num3 = num + 90.0;
-            }
-            if (flag)
-            {
-                num3 += 180.0;
-            }
-            if (num3 > 360.0)
-            {
-                num3 -= 360.0;
-            }
-            return HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(num3), double_0, bool0: false);
         }
 
         private static LineTool GetEndTangentLine(CurveTool curveTool_0, bool bool_0)

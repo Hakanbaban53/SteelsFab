@@ -1108,81 +1108,36 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static bool IsRunBetweenShorterThanRest(List<IDrawObject> list_0, int int_0, int int_1)
+        /// <summary>Whether the objects strictly between the two indexes are shorter than the others.</summary>
+        internal static bool IsRunBetweenShorterThanRest(List<IDrawObject> drawObjects, int first, int last)
         {
-            if (int_0 + 1 == int_1)
+            if (first + 1 == last)
             {
                 return true;
             }
-            double num = 0.0;
-            double num2 = 0.0;
-            for (int i = int_0 + 1; i < int_1; i++)
+            double between = 0.0;
+            double rest = 0.0;
+            for (int i = 0; i < drawObjects.Count; i++)
             {
-                IDrawObject drawObject = list_0[i];
-                switch (drawObject)
+                if (i > first && i < last)
                 {
-                    case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
-                        {
-                            CurveTool curveTool = curve;
-                            num += Math.Abs(Math.PI * 2.0 * curveTool.CurveParam.Radius * curveTool.CurveParam.SweepAngle / 360.0);
-                            break;
-                        }
-                    case { ObjectType: CommonEnums.EShape.Line }:
-                        {
-                            LineTool lineTool = (LineTool)drawObject;
-                            num += PointHelper.Distance(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                            break;
-                        }
-                    default:
-                        break;
+                    between += Length(drawObjects[i]);
+                }
+                else if (i < first || i > last)
+                {
+                    rest += Length(drawObjects[i]);
                 }
             }
-            for (int j = int_1 + 1; j < list_0.Count; j++)
+            return between < rest;
+
+            static double Length(IDrawObject drawObject)
             {
-                IDrawObject drawObject = list_0[j];
-                switch (drawObject)
-                {
-                    case CurveTool curve2 when curve2.ObjectType == CommonEnums.EShape.Curve:
-                        {
-                            CurveTool curveTool2 = curve2;
-                            num2 += Math.Abs(Math.PI * 2.0 * curveTool2.CurveParam.Radius * curveTool2.CurveParam.SweepAngle / 360.0);
-                            break;
-                        }
-                    case { ObjectType: CommonEnums.EShape.Line }:
-                        {
-                            LineTool lineTool2 = (LineTool)drawObject;
-                            num2 += PointHelper.Distance(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
-                            break;
-                        }
-                    default:
-                        break;
-                }
+                return drawObject is CurveTool curve && curve.ObjectType == CommonEnums.EShape.Curve
+                    ? Math.Abs(Math.PI * 2.0 * curve.CurveParam.Radius * curve.CurveParam.SweepAngle / 360.0)
+                    : drawObject.ObjectType == CommonEnums.EShape.Line
+                        ? PointHelper.Distance(((LineTool)drawObject).LineParam.StartPoint, ((LineTool)drawObject).LineParam.EndPoint)
+                        : 0.0;
             }
-            if (int_0 > 0)
-            {
-                for (int k = 0; k < int_0; k++)
-                {
-                    IDrawObject drawObject = list_0[k];
-                    switch (drawObject)
-                    {
-                        case CurveTool curve3 when curve3.ObjectType == CommonEnums.EShape.Curve:
-                            {
-                                CurveTool curveTool3 = curve3;
-                                num2 += Math.Abs(Math.PI * 2.0 * curveTool3.CurveParam.Radius * curveTool3.CurveParam.SweepAngle / 360.0);
-                                break;
-                            }
-                        case { ObjectType: CommonEnums.EShape.Line }:
-                            {
-                                LineTool lineTool3 = (LineTool)drawObject;
-                                num2 += PointHelper.Distance(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint);
-                                break;
-                            }
-                        default:
-                            break;
-                    }
-                }
-            }
-            return num < num2;
         }
 
         public static void OffsetCloseShape(ref CloseShapeTool? closeShapeTool0, OffsetShape offsetShape0)

@@ -309,7 +309,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else
                 {
-                    UnitPoint p = FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter = new(lineTool0.LineParam.EndPoint, p, lineTool1.LineParam.StartPoint)
                     {
                         IsGenerated = true
@@ -333,7 +333,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             else
             {
-                UnitPoint p2 = FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint p2 = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter3 = new(lineTool0.LineParam.EndPoint, p2, lineTool1.LineParam.StartPoint)
                 {
                     IsGenerated = true
@@ -377,7 +377,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (num == 0)
             {
                 LineTool lineSegmentFragmentFromCurve = GetLineSegmentFragmentFromCurve(curveTool0, bool0: true);
-                UnitPoint p = FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter = new(lineTool0.LineParam.EndPoint, p, curveTool0.CurveParam.StartPoint)
                 {
                     IsGenerated = true
@@ -432,7 +432,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 else
                 {
                     LineTool lineSegmentFragmentFromCurve2 = GetLineSegmentFragmentFromCurve(curveTool0, bool0: true);
-                    UnitPoint unitPoint2 = FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint unitPoint2 = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter3 = new(lineTool0.LineParam.EndPoint, unitPoint2, curveTool0.CurveParam.StartPoint)
                     {
                         IsGenerated = true
@@ -477,7 +477,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (num == 0)
             {
                 LineTool lineSegmentFragmentFromCurve = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
-                UnitPoint p = FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter = new(curveTool0.CurveParam.EndPoint, p, lineTool0.LineParam.StartPoint)
                 {
                     IsGenerated = true
@@ -532,7 +532,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 else
                 {
                     LineTool lineSegmentFragmentFromCurve2 = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
-                    UnitPoint unitPoint2 = FindOffsetCenterPoint(lineSegmentFragmentFromCurve2, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint unitPoint2 = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve2, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter3 = new(curveTool0.CurveParam.EndPoint, unitPoint2, lineTool0.LineParam.StartPoint)
                     {
                         IsGenerated = true
@@ -577,7 +577,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 LineTool lineSegmentFragmentFromCurve = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
                 LineTool lineSegmentFragmentFromCurve2 = GetLineSegmentFragmentFromCurve(curveTool1, bool0: true);
-                UnitPoint p = FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint p = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter = new(curveTool0.CurveParam.EndPoint, p, curveTool1.CurveParam.StartPoint)
                 {
                     IsGenerated = true
@@ -623,7 +623,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     LineTool lineSegmentFragmentFromCurve3 = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
                     LineTool lineSegmentFragmentFromCurve4 = GetLineSegmentFragmentFromCurve(curveTool1, bool0: true);
-                    UnitPoint p2 = FindOffsetCenterPoint(lineSegmentFragmentFromCurve3, lineSegmentFragmentFromCurve4, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint p2 = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve3, lineSegmentFragmentFromCurve4, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter3 = new(curveTool0.CurveParam.EndPoint, p2, curveTool1.CurveParam.StartPoint)
                     {
                         IsGenerated = true
@@ -668,46 +668,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return flag3 && flag6
                 ? (PointHelper.Distance(curveTool0.CurveParam.EndPoint, unitPoint0) < PointHelper.Distance(curveTool0.CurveParam.EndPoint, unitPoint1)) ? unitPoint0 : unitPoint1
                 : flag3 ? unitPoint0 : flag6 ? unitPoint1 : !flag && !flag2 ? !flag4 && !flag5 ? unitPoint0 : unitPoint1 : unitPoint0;
-        }
-
-        public static UnitPoint FindOffsetCenterPoint(LineTool lineTool0, LineTool lineTool1, double double1, bool bool0, UnitPoint unitPoint0, CommonEnums.EArc3PDirection eArc3PDirection0)
-        {
-            bool flag = false;
-            double num;
-            double num2;
-            if (eArc3PDirection0 == CommonEnums.EArc3PDirection.kCW && !bool0)
-            {
-                ArgumentNullException.ThrowIfNull(lineTool0);
-                num = LineHelper.LineAngle(lineTool0.LineParam.EndPoint, lineTool0.LineParam.StartPoint);
-                ArgumentNullException.ThrowIfNull(lineTool1);
-                num2 = LineHelper.LineAngle(lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint);
-                flag = true;
-            }
-            else
-            {
-                ArgumentNullException.ThrowIfNull(lineTool1);
-                num = LineHelper.LineAngle(lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint);
-                ArgumentNullException.ThrowIfNull(lineTool0);
-                num2 = LineHelper.LineAngle(lineTool0.LineParam.EndPoint, lineTool0.LineParam.StartPoint);
-            }
-            if (num2 < num)
-            {
-                num2 += 360.0;
-            }
-            double num3 = ((num2 - num) / 2.0) + num;
-            if (num == num2)
-            {
-                num3 = num + 90.0;
-            }
-            if (flag)
-            {
-                num3 += 180.0;
-            }
-            if (num3 > 360.0)
-            {
-                num3 -= 360.0;
-            }
-            return HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(num3), double1, bool0: false);
         }
 
         public static LineTool GetLineSegmentFragmentFromCurve(CurveTool curveTool0, bool bool0)
@@ -5042,7 +5002,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else
                 {
-                    UnitPoint unitPoint = FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter = new(lineTool0.LineParam.EndPoint, unitPoint, lineTool1.LineParam.StartPoint)
                     {
                         IsGenerated = true
@@ -5071,7 +5031,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             else
             {
-                UnitPoint unitPoint2 = FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint unitPoint2 = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineTool1, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter3 = new(lineTool0.LineParam.EndPoint, unitPoint2, lineTool1.LineParam.StartPoint)
                 {
                     IsGenerated = true
@@ -5120,7 +5080,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (num == 0)
             {
                 LineTool lineSegmentFragmentFromCurve = GetLineSegmentFragmentFromCurve(curveTool0, bool0: true);
-                UnitPoint unitPoint = FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter = new(lineTool0.LineParam.EndPoint, unitPoint, curveTool0.CurveParam.StartPoint)
                 {
                     IsGenerated = true
@@ -5196,7 +5156,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 else
                 {
                     LineTool lineSegmentFragmentFromCurve2 = GetLineSegmentFragmentFromCurve(curveTool0, bool0: true);
-                    UnitPoint unitPoint3 = FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint unitPoint3 = ShapeOffsetHelper.FindOffsetCenterPoint(lineTool0, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter3 = new(lineTool0.LineParam.EndPoint, unitPoint3, curveTool0.CurveParam.StartPoint)
                     {
                         IsGenerated = true
@@ -5246,7 +5206,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (num == 0)
             {
                 LineTool lineSegmentFragmentFromCurve = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
-                UnitPoint unitPoint = FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter = new(curveTool0.CurveParam.EndPoint, unitPoint, lineTool0.LineParam.StartPoint)
                 {
                     IsGenerated = true
@@ -5319,7 +5279,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 else
                 {
                     LineTool lineSegmentFragmentFromCurve2 = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
-                    UnitPoint unitPoint3 = FindOffsetCenterPoint(lineSegmentFragmentFromCurve2, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint unitPoint3 = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve2, lineTool0, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter3 = new(curveTool0.CurveParam.EndPoint, unitPoint3, lineTool0.LineParam.StartPoint)
                     {
                         IsGenerated = true
@@ -5368,7 +5328,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 LineTool lineSegmentFragmentFromCurve = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
                 LineTool lineSegmentFragmentFromCurve2 = GetLineSegmentFragmentFromCurve(curveTool1, bool0: true);
-                UnitPoint unitPoint = FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
+                UnitPoint unitPoint = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve, lineSegmentFragmentFromCurve2, double1, bool0, unitPoint0, eArc3PDirection0);
                 CurveParameter curveParameter = new(curveTool0.CurveParam.EndPoint, unitPoint, curveTool1.CurveParam.StartPoint)
                 {
                     IsGenerated = true
@@ -5418,7 +5378,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     LineTool lineSegmentFragmentFromCurve3 = GetLineSegmentFragmentFromCurve(curveTool0, bool0: false);
                     LineTool lineSegmentFragmentFromCurve4 = GetLineSegmentFragmentFromCurve(curveTool1, bool0: true);
-                    UnitPoint unitPoint2 = FindOffsetCenterPoint(lineSegmentFragmentFromCurve3, lineSegmentFragmentFromCurve4, double1, bool0, unitPoint0, eArc3PDirection0);
+                    UnitPoint unitPoint2 = ShapeOffsetHelper.FindOffsetCenterPoint(lineSegmentFragmentFromCurve3, lineSegmentFragmentFromCurve4, double1, bool0, unitPoint0, eArc3PDirection0);
                     CurveParameter curveParameter3 = new(curveTool0.CurveParam.EndPoint, unitPoint2, curveTool1.CurveParam.StartPoint)
                     {
                         IsGenerated = true

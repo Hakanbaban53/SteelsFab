@@ -339,7 +339,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return UnitPoint.Empty;
             }
-            UnitPoint intersection = IntersectionHelper.ChooseLineCurveIntersection(line, curve, first, second, bool_0: curveIsNext);
+            UnitPoint intersection = IntersectionHelper.ChooseLineCurveIntersection(line, first, second, nearEnd: curveIsNext);
             return LineHelper.IsPointInLine(line.LineParam.StartPoint, line.LineParam.EndPoint, intersection, 0.0) ||
                 ArcHelper.IsPointOnCurve(curve.CurveParam, intersection, CommonConstants.LineIntersectionTolerance)
                 ? intersection
@@ -572,11 +572,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 case (CurveTool curve, LineTool line):
                     return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, bool0: false) == 0 || first.IsEmpty
                         ? null
-                        : IntersectionHelper.ChooseLineCurveIntersection(line, curve, first, second, bool_0: false);
+                        : IntersectionHelper.ChooseLineCurveIntersection(line, first, second, nearEnd: false);
                 case (LineTool line, CurveTool curve):
                     return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, bool0: true) == 0 || first.IsEmpty
                         ? null
-                        : IntersectionHelper.ChooseLineCurveIntersection(line, curve, first, second, bool_0: true);
+                        : IntersectionHelper.ChooseLineCurveIntersection(line, first, second, nearEnd: true);
                 case (CurveTool a, CurveTool b):
                     return IntersectionHelper.CurveCurveIntersectionByConsideringCircles(a, b, ref first, ref second) == 0 || first.IsEmpty
                         ? null
