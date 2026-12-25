@@ -329,7 +329,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
             List<UsedPortionTool> list = [.. from usedPortionTool_0 in camCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
                                           select (UsedPortionTool)usedPortionTool_0.Clone()];
-            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.Smethod19(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, list);
+            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.FindRemnantCandidates(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, list);
             if (remnantCandidates != null && remnantCandidates.Count != 0)
             {
                 List<IDrawObject> drawObjects = [.. camCanvas.GetCamShapes().SelectMany(camShape => camShape.GetDrawingObjects())];
@@ -339,8 +339,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 {
                     RemnantHelper.RemnantCandidate @class = remnantCandidates[num];
                     List<RemnantHelper.RemnantCandidate>? otherRemnantCandidates = Smethod8(@class, remnantCandidates);
-                    List<CloseShapeTool> closeShapes = @class.List_0;
-                    CloseShapeTool closeShapeTool_ = @class.CloseShapeTool_0;
+                    List<CloseShapeTool> closeShapes = @class.InnerContours;
+                    CloseShapeTool closeShapeTool_ = @class.Contour;
                     if (closeShapes == null || closeShapeTool_ == null)
                     {
                         continue;
@@ -492,7 +492,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     {
                         if (item != class2260_0)
                         {
-                            ContourRelation intersectionDetail = class2260_0.CloseShapeTool_0.CompareContour(item.CloseShapeTool_0, 0.0);
+                            ContourRelation intersectionDetail = class2260_0.Contour.CompareContour(item.Contour, 0.0);
                             if (intersectionDetail == ContourRelation.Overlaps)
                             {
                                 list.Add(item);

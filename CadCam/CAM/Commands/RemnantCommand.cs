@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            RemnantTool? remnantTool = RemnantHelper.Smethod34(wPFCamCanvas, unitPoint);
+            RemnantTool? remnantTool = RemnantHelper.FindRemnantAt(wPFCamCanvas, unitPoint);
             if (remnantTool != null)
             {
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -514,7 +514,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             remnantShape.OnKeyDown(camCanvas, Avalonia.Input.Key.Enter);
-            if (!RemnantHelper.Smethod38(remnantShape))
+            if (!RemnantHelper.HasOutline(remnantShape))
             {
                 camCanvas.RemnantShape = null;
                 camCanvas.DoInvalidate();

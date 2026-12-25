@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint);
                 if (@class == null)
                 {
-                    remnantTool = RemnantHelper.Smethod34(wPFCamCanvas, unitPoint);
+                    remnantTool = RemnantHelper.FindRemnantAt(wPFCamCanvas, unitPoint);
                     if (remnantTool == null)
                     {
                         return;

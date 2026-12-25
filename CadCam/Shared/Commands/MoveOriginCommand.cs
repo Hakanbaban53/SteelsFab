@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         private List<CloseShapeTool>? Method_1()
         {
             List<UsedPortionTool> list = [.. CurrentCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
-            return RemnantHelper.Smethod37(CurrentCanvas.CanvasRect, list);
+            return RemnantHelper.GetFreeStockContours(CurrentCanvas.CanvasRect, list);
         }
 
         private bool Method2()

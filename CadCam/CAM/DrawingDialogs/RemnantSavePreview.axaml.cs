@@ -185,7 +185,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 List<UsedPortionTool> usedPortionTools = StockHelper.CreateUsedPortionTools(item);
                 RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
-                CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, LoadedConfiguration.BackgroundColor);
+                CAMShapeTool? cAMShapeTool = RemnantHelper.CreateRectangularPart(remainingSheetBoundingBox, LoadedConfiguration.BackgroundColor);
                 if (cAMShapeTool == null)
                 {
                     continue;
@@ -256,12 +256,12 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 return;
             }
             StockUsedSheetInfo stockUsedSheetInfo = detail.Stock;
-            CloseShapeTool? closeShapeTool = RemnantHelper.Smethod61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
+            CloseShapeTool? closeShapeTool = RemnantHelper.FindContourSharingCorners(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
             if (closeShapeTool == null)
             {
                 return;
             }
-            CAMShapeTool? cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, LoadedConfiguration.BackgroundColor);
+            CAMShapeTool? cAMShapeTool2 = RemnantHelper.CreateRectangularPart(stockUsedSheetInfo.RemainingSheetBoundingBox, LoadedConfiguration.BackgroundColor);
             if (cAMShapeTool2 == null)
             {
                 return;
@@ -421,7 +421,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         private void OpenEditor(RemnantRegion region)
         {
             StockUsedPortionInfo? stockUsedPortionInfo = null;
-            CAMShapeTool? cAMShapeTool = RemnantHelper.Smethod36(region.Stock.RemainingSheetBoundingBox, Colors.White);
+            CAMShapeTool? cAMShapeTool = RemnantHelper.CreateRectangularPart(region.Stock.RemainingSheetBoundingBox, Colors.White);
             if (cAMShapeTool != null)
             {
                 using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));

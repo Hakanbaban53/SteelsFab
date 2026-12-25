@@ -100,13 +100,13 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
                 if (canvas.RemnantShapes != null)
                 {
-                    List<RemnantHelper.RemnantCandidate>? regions = RemnantHelper.Smethod19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
+                    List<RemnantHelper.RemnantCandidate>? regions = RemnantHelper.FindRemnantCandidates(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
                         parts, canvas.RemnantShapes, usedPortions);
                     DrawingBrush hatch = CreateReportHatch();
                     Pen hatchOutline = new(Brushes.Black, 1);
                     foreach (RemnantHelper.RemnantCandidate region in regions ?? [])
                     {
-                        using SKPath outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(region.CloseShapeTool_0));
+                        using SKPath outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(region.Contour));
                         foreach (UsedPortionTool used in usedPortions)
                         {
                             using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(used));

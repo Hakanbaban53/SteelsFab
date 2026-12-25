@@ -1138,12 +1138,12 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
             List<UsedPortionTool> list = [.. from usedPortionTool_0 in DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
                                           select (UsedPortionTool)usedPortionTool_0.Clone()];
-            List<CloseShapeTool>? stockContours = RemnantHelper.Smethod37(CanvasRect, list);
+            List<CloseShapeTool>? stockContours = RemnantHelper.GetFreeStockContours(CanvasRect, list);
             if (stockContours is not { Count: 1 })
             {
                 return;
             }
-            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.Smethod19(CanvasRect, [.. GetCamShapes()], remnantShapes, list);
+            List<RemnantHelper.RemnantCandidate>? remnantCandidates = RemnantHelper.FindRemnantCandidates(CanvasRect, [.. GetCamShapes()], remnantShapes, list);
             if (remnantCandidates == null || remnantCandidates.Count == 0)
             {
                 return;
@@ -1152,9 +1152,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
             for (int num = 0; num < remnantCandidates.Count; num++)
             {
                 RemnantHelper.RemnantCandidate @class = remnantCandidates[num];
-                if (@class != null && @class.List_0 != null)
+                if (@class != null && @class.InnerContours != null)
                 {
-                    closeShapes.Add(@class.CloseShapeTool_0);
+                    closeShapes.Add(@class.Contour);
                 }
             }
             double num2 = closeShapes.Sum(closeShape => closeShape.GetNetArea());

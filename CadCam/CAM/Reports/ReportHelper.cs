@@ -1416,7 +1416,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 return num;
             }
-            List<RemnantHelper.RemnantCandidate>? list = RemnantHelper.Smethod19(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, usedPortions);
+            List<RemnantHelper.RemnantCandidate>? list = RemnantHelper.FindRemnantCandidates(camCanvas.CanvasRect, [.. camCanvas.GetCamShapes()], camCanvas.RemnantShapes, usedPortions);
             if (list.IsNullOrEmpty())
             {
                 return num;
@@ -1424,11 +1424,11 @@ namespace SteelsFab.CadCam.CAM.Reports
             for (int i = 0; i < list.Count; i++)
             {
                 RemnantHelper.RemnantCandidate @class = list[i];
-                if (@class == null || @class.CloseShapeTool_0 == null)
+                if (@class == null || @class.Contour == null)
                 {
                     continue;
                 }
-                using SkiaSharp.SKPath geometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(@class.CloseShapeTool_0));
+                using SkiaSharp.SKPath geometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(@class.Contour));
                 for (int j = 0; j < usedPortions.Count; j++)
                 {
                     UsedPortionTool usedPortionTool = usedPortions[j];
