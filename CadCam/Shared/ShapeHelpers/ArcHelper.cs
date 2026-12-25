@@ -573,8 +573,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double double_ = Math.Abs(PointHelper.Distance(curveTool0.CurveParam.StartPoint, curveTool0.CurveParam.EndPoint)) / 2.0;
             UnitPoint arcCenter = curveTool0.CurveParam.ArcCenter;
             double curveBisectorAngle = curveTool0.CurveParam.GetCurveBisectorAngle();
-            UnitPoint p = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle + 90.0), double_, bool0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle - 90.0), double_, bool0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle + 90.0), double_, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle - 90.0), double_, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
             LineTool line2 = LineTool.GetLine(new LineParameter(curveTool0.CurveParam.StartPoint, curveTool0.CurveParam.EndPoint));
             ShapeHelper.OrderShape(line2, line);
@@ -586,8 +586,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double double_2 = double1 / 2.0;
             ArgumentNullException.ThrowIfNull(curveTool0);
             UnitPoint unitPoint_ = CircleHelper.PointOnCircle(curveTool0.CurveParam.CenterPoint, curveTool0.CurveParam.Radius, double0, bool0: true);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 + 90.0), double_2, bool0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 - 90.0), double_2, bool0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 + 90.0), double_2, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 - 90.0), double_2, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
             LineTool line2 = LineTool.GetLine(new LineParameter(curveTool0.CurveParam.StartPoint, curveTool0.CurveParam.EndPoint));
             ShapeHelper.OrderShape(line2, line);

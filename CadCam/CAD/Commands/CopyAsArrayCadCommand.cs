@@ -270,7 +270,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 double angle = dialogInputV.Angle;
                 double double_ = dialogInputV.Double_0;
                 double double_2 = ConversionHelper.DegressToRadians(angle);
-                UnitPoint mousePoint = HitUtil.LineEndpointFloating(unitPoint, double_2, double_, bool0: false);
+                UnitPoint mousePoint = HitUtil.LineEndpointFloating(unitPoint, double_2, double_, roundToWhole: false);
                 unitPoint_2 = MousePoint;
                 MousePoint = mousePoint;
                 Method2();

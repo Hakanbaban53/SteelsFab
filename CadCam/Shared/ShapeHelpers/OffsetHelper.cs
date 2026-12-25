@@ -141,8 +141,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint unitPoint_ = polygonParam.Points[1];
             double num = LineHelper.LineAngleR(unitPoint, unitPoint_, 0.0);
             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoint, unitPoint_);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_2, num + (Math.PI / 2.0), offsetBy, bool0: false);
-            UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint2, num, 1.0, bool0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_2, num + (Math.PI / 2.0), offsetBy, roundToWhole: false);
+            UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint2, num, 1.0, roundToWhole: false);
             UnitPoint unitPoint_4 = LineHelper.LinesIntersectPoint(polygonParam.CenterPoint, unitPoint, unitPoint2, unitPoint_3, bool0: true, bool1: true);
             offsetBy = PointHelper.Distance(unitPoint_4, unitPoint);
             PolygonParameter polygonParameter = new(polygonParam.Points, polygonParam.CenterPoint, polygonParam.Radius, polygonParam.Sides, polygonParam.InclinedAngle);

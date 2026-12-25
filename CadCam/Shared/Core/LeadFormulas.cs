@@ -37,17 +37,17 @@ internal class LeadFormulas
 
     internal static LeadFormulaOutput? Smethod_3(LeadFormulaInput class209_0)
     {
-        return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod8(class209_0) : Smethod11(class209_0);
+        return class209_0 == null ? null : class209_0.IsOuter ? Smethod8(class209_0) : Smethod11(class209_0);
     }
 
     internal static LeadFormulaOutput? Smethod_4(LeadFormulaInput class209_0)
     {
-        return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod9(class209_0) : Smethod12(class209_0);
+        return class209_0 == null ? null : class209_0.IsOuter ? Smethod9(class209_0) : Smethod12(class209_0);
     }
 
     internal static LeadFormulaOutput? Smethod5(LeadFormulaInput class209_0)
     {
-        return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod10(class209_0) : Smethod13(class209_0);
+        return class209_0 == null ? null : class209_0.IsOuter ? Smethod10(class209_0) : Smethod13(class209_0);
     }
 
     internal static double Smethod_6(Configuration configuration_0, bool bool_0)
@@ -59,18 +59,18 @@ internal class LeadFormulas
     {
         double num = 0.0;
         double num2 = 0.0;
-        switch (class209_0.LeadFormulaType_0)
+        switch (class209_0.FormulaType)
         {
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 2.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.Double_1;
+                num2 = 2.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
+                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyArc:
-                num2 = 3.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
+                num2 = 3.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.LineLine:
             case CommonEnums.LeadFormulaType.LineArc:
@@ -91,18 +91,18 @@ internal class LeadFormulas
     {
         double num = 0.0;
         double num2 = 0.0;
-        switch (class209_0.LeadFormulaType_0)
+        switch (class209_0.FormulaType)
         {
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 2.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 4.0) + class209_0.Double_1;
+                num2 = 2.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 4.0) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = class209_0.Double_0 + class209_0.Double_1;
+                num = class209_0.LeadSize + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.OnlyArc:
-                num2 = 3.0 * class209_0.Double_0;
-                num = (1.5 * class209_0.Double_0) + class209_0.Double_1;
+                num2 = 3.0 * class209_0.LeadSize;
+                num = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.LineLine:
             case CommonEnums.LeadFormulaType.LineArc:
@@ -112,7 +112,7 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.Boolean_1)
+        if (class209_0.IsLaser)
         {
             num2 = 0.0;
             num = 0.0;
@@ -130,39 +130,39 @@ internal class LeadFormulas
         double num2 = 0.0;
         double num3 = 0.0;
         double num4 = 0.0;
-        switch (class209_0.LeadFormulaType_0)
+        switch (class209_0.FormulaType)
         {
             case CommonEnums.LeadFormulaType.LineLine:
-                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
-                num3 = class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                num3 = class209_0.LeadSize + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.LineArc:
-                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
-                if (class209_0.IDrawObject_1 != null)
+                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                if (class209_0.SecondObject != null)
                 {
-                    num4 = Smethod14(class209_0.IDrawObject_1);
+                    num4 = Smethod14(class209_0.SecondObject);
                 }
-                num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
+                num3 = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.ArcLine:
-                if (class209_0.IDrawObject_0 != null)
+                if (class209_0.FirstObject != null)
                 {
-                    num2 = Smethod14(class209_0.IDrawObject_0);
+                    num2 = Smethod14(class209_0.FirstObject);
                 }
-                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
-                num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
+                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
+                num3 = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.ArcArc:
-                num2 = 3.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
-                num4 = 3.0 * class209_0.Double_0;
-                num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
+                num2 = 3.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
+                num4 = 3.0 * class209_0.LeadSize;
+                num3 = (1.5 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 2.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.Double_1;
-                num4 = 2.0 * class209_0.Double_0;
-                num3 = (num4 * 2.0 * 3.14 / 4.0) + class209_0.Double_1;
+                num2 = 2.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.ExtraOffset;
+                num4 = 2.0 * class209_0.LeadSize;
+                num3 = (num4 * 2.0 * 3.14 / 4.0) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.Ellipse:
             case CommonEnums.LeadFormulaType.OnlyLine:
@@ -170,7 +170,7 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.Boolean_1)
+        if (class209_0.IsLaser)
         {
             num4 = 0.0;
             num3 = 0.0;
@@ -188,22 +188,22 @@ internal class LeadFormulas
         double num = 0.0;
         double num2 = 0.0;
         double mMScan = CommonConstants.MMScan;
-        switch (class209_0.LeadFormulaType_0)
+        switch (class209_0.FormulaType)
         {
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
+                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 break;
             case CommonEnums.LeadFormulaType.Circle:
             case CommonEnums.LeadFormulaType.OnlyArc:
-                num2 = 3.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
-                if (class209_0.IDrawObject_0 == null)
+                num2 = 3.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
+                if (class209_0.FirstObject == null)
                 {
                     break;
                 }
-                if (class209_0.Boolean_1)
+                if (class209_0.IsLaser)
                 {
-                    double num3 = Smethod14(class209_0.IDrawObject_0);
+                    double num3 = Smethod14(class209_0.FirstObject);
                     double num4 = num3 * 2.0;
                     if (num4 <= 3.0 * CommonConstants.MMScan)
                     {
@@ -213,7 +213,7 @@ internal class LeadFormulas
                 }
                 else
                 {
-                    double num5 = Smethod14(class209_0.IDrawObject_0) * 2.0;
+                    double num5 = Smethod14(class209_0.FirstObject) * 2.0;
                     if (num5.LessOrEqualsInPrecision4(25.0 * mMScan))
                     {
                         num2 = num5 / 4.0;
@@ -241,7 +241,7 @@ internal class LeadFormulas
         double num = 0.0;
         double num2 = 0.0;
         double mMScan = CommonConstants.MMScan;
-        switch (class209_0.LeadFormulaType_0)
+        switch (class209_0.FormulaType)
         {
             case CommonEnums.LeadFormulaType.OnlyLine:
                 num = mMScan;
@@ -259,7 +259,7 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.Boolean_1)
+        if (class209_0.IsLaser)
         {
             num2 = 0.0;
             num = 0.0;
@@ -278,25 +278,25 @@ internal class LeadFormulas
         double num3 = 0.0;
         double num4 = 0.0;
         double mMScan = CommonConstants.MMScan;
-        switch (class209_0.LeadFormulaType_0)
+        switch (class209_0.FormulaType)
         {
             case CommonEnums.LeadFormulaType.LineLine:
-                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
+                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 num3 = mMScan;
                 break;
             case CommonEnums.LeadFormulaType.LineArc:
-                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
+                num = (2.0 * class209_0.LeadSize) + class209_0.ExtraOffset;
                 num4 = mMScan;
                 num3 = mMScan;
                 break;
             case CommonEnums.LeadFormulaType.ArcLine:
-                num2 = 3.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
-                if (class209_0.IDrawObject_0 != null)
+                num2 = 3.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
+                if (class209_0.FirstObject != null)
                 {
-                    if (class209_0.Boolean_1)
+                    if (class209_0.IsLaser)
                     {
-                        double num8 = Smethod14(class209_0.IDrawObject_0);
+                        double num8 = Smethod14(class209_0.FirstObject);
                         double num9 = num8 * 2.0;
                         if (num9 <= 3.0 * CommonConstants.MMScan)
                         {
@@ -306,7 +306,7 @@ internal class LeadFormulas
                     }
                     else
                     {
-                        double num10 = Smethod14(class209_0.IDrawObject_0) * 2.0;
+                        double num10 = Smethod14(class209_0.FirstObject) * 2.0;
                         if (num10.LessOrEqualsInPrecision4(25.0 * mMScan))
                         {
                             num2 = num10 / 4.0;
@@ -318,13 +318,13 @@ internal class LeadFormulas
                 break;
             case CommonEnums.LeadFormulaType.ArcArc:
             case CommonEnums.LeadFormulaType.Circle:
-                num2 = 3.0 * class209_0.Double_0;
-                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
-                if (class209_0.IDrawObject_0 != null)
+                num2 = 3.0 * class209_0.LeadSize;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.ExtraOffset;
+                if (class209_0.FirstObject != null)
                 {
-                    if (class209_0.Boolean_1)
+                    if (class209_0.IsLaser)
                     {
-                        double num5 = Smethod14(class209_0.IDrawObject_0);
+                        double num5 = Smethod14(class209_0.FirstObject);
                         double num6 = num5 * 2.0;
                         if (num6 <= 3.0 * CommonConstants.MMScan)
                         {
@@ -334,7 +334,7 @@ internal class LeadFormulas
                     }
                     else
                     {
-                        double num7 = Smethod14(class209_0.IDrawObject_0) * 2.0;
+                        double num7 = Smethod14(class209_0.FirstObject) * 2.0;
                         if (num7.LessOrEqualsInPrecision4(25.0 * mMScan))
                         {
                             num2 = num7 / 4.0;
@@ -351,7 +351,7 @@ internal class LeadFormulas
             default:
                 break;
         }
-        if (class209_0.Boolean_1)
+        if (class209_0.IsLaser)
         {
             num4 = 0.0;
             num3 = 0.0;

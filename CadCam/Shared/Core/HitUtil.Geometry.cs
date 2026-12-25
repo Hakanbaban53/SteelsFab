@@ -15,39 +15,39 @@ namespace SteelsFab.CadCam.Shared.Core
             Overlaps
         }
 
-        public static UnitPoint LineEndpointFloating(UnitPoint unitPoint0, double double0, double double1, bool bool0)
+        public static UnitPoint LineEndpointFloating(UnitPoint start, double angle, double length, bool roundToWhole)
         {
-            return LineEndpointFloating(unitPoint0.XWhole, unitPoint0.YWhole, double0, double1, bool0);
+            return LineEndpointFloating(start.XWhole, start.YWhole, angle, length, roundToWhole);
         }
 
-        public static UnitPoint LineEndpointFloating(double double0, double double1, double double2, double double3, bool bool0)
+        public static UnitPoint LineEndpointFloating(double x, double y, double angle, double length, bool roundToWhole)
         {
-            if (bool0)
+            if (roundToWhole)
             {
-                double num = Math.Round(Math.Cos(double2) * double3);
-                double num2 = Math.Round(Math.Sin(double2) * double3);
-                return new UnitPoint(double0 + num, double1 + num2);
+                double wholeDx = Math.Round(Math.Cos(angle) * length);
+                double wholeDy = Math.Round(Math.Sin(angle) * length);
+                return new UnitPoint(x + wholeDx, y + wholeDy);
             }
-            double num3 = Math.Round(Math.Cos(double2) * double3, 4);
-            double num4 = Math.Round(Math.Sin(double2) * double3, 4);
-            return new UnitPoint(double0 + num3, double1 + num4);
+            double dx = Math.Round(Math.Cos(angle) * length, 4);
+            double dy = Math.Round(Math.Sin(angle) * length, 4);
+            return new UnitPoint(x + dx, y + dy);
         }
 
-        public static CommonEnums.ERotationDirection GetDirection(UnitPoint[] unitPoint0)
+        public static CommonEnums.ERotationDirection GetDirection(UnitPoint[] polygon)
         {
-            double num = 0.0;
-            ArgumentNullException.ThrowIfNull(unitPoint0);
-            int num2 = unitPoint0.Length;
-            for (int i = 0; i < num2; i++)
+            double doubledArea = 0.0;
+            ArgumentNullException.ThrowIfNull(polygon);
+            int count = polygon.Length;
+            for (int i = 0; i < count; i++)
             {
-                double x = unitPoint0[i].X;
-                double y = unitPoint0[i].Y;
-                int num3 = (i + 1) % num2;
-                double x2 = unitPoint0[num3].X;
-                double y2 = unitPoint0[num3].Y;
-                num += (x * y2) - (y * x2);
+                double x = polygon[i].X;
+                double y = polygon[i].Y;
+                int next = (i + 1) % count;
+                double x2 = polygon[next].X;
+                double y2 = polygon[next].Y;
+                doubledArea += (x * y2) - (y * x2);
             }
-            return !(num < 0.0) ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
+            return !(doubledArea < 0.0) ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
         }
     }
 }

@@ -175,11 +175,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (moveStart)
             {
                 double backwards = LineHelper.LineAngle(line.EndPoint, line.StartPoint);
-                return line.StartPoint = HitUtil.LineEndpointFloating(line.EndPoint, ConversionHelper.DegressToRadians(backwards), length, bool0: false);
+                return line.StartPoint = HitUtil.LineEndpointFloating(line.EndPoint, ConversionHelper.DegressToRadians(backwards), length, roundToWhole: false);
             }
 
             double forwards = LineHelper.LineAngle(line.StartPoint, line.EndPoint);
-            return line.EndPoint = HitUtil.LineEndpointFloating(line.StartPoint, ConversionHelper.DegressToRadians(forwards), length, bool0: false);
+            return line.EndPoint = HitUtil.LineEndpointFloating(line.StartPoint, ConversionHelper.DegressToRadians(forwards), length, roundToWhole: false);
         }
 
         protected static double Length(LineParameter line)

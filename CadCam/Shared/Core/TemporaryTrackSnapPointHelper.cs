@@ -535,7 +535,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     num += 180.0;
                 }
-                UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num), double_, bool0: false);
+                UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num), double_, roundToWhole: false);
                 return TrackLineTool.GetExtensionTrackLine(new LineParameter(unitPoint, p));
             }
             ArcParameter? extension = idrawObject_0.ShapeParam switch

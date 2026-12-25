@@ -694,8 +694,8 @@ namespace SteelsFab.CadCam.CAM.Rendering
             double double_ = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
             double num2 = LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, num2 + num + Math.PI, double_, bool0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint0, num2 - num + Math.PI, double_, bool0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, num2 + num + Math.PI, double_, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint0, num2 - num + Math.PI, double_, roundToWhole: false);
             return [
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0, p)),
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint0, p2)),

@@ -4,44 +4,44 @@ using Avalonia.Media;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class SelectionRectangle(UnitPoint unitPoint2)
+    internal class SelectionRectangle(UnitPoint point)
     {
-        private UnitPoint unitPoint_0 = unitPoint2;
+        private UnitPoint startPoint = point;
 
-        private UnitPoint unitPoint_1 = unitPoint2;
+        private UnitPoint endPoint = point;
 
         public UnitPoint StartPoint
         {
-            get => unitPoint_0; set => unitPoint_0 = value;
+            get => startPoint; set => startPoint = value;
         }
 
         public UnitPoint EndPoint
         {
-            get => unitPoint_1; set => unitPoint_1 = value;
+            get => endPoint; set => endPoint = value;
         }
 
-        public CommonEnums.SelectionRectangleType Type => !unitPoint_0.IsNullOrEmpty() && !unitPoint_1.IsNullOrEmpty()
-                    ? !(unitPoint_0.XWhole > unitPoint_1.XWhole)
+        public CommonEnums.SelectionRectangleType Type => !startPoint.IsNullOrEmpty() && !endPoint.IsNullOrEmpty()
+                    ? !(startPoint.XWhole > endPoint.XWhole)
                         ? CommonEnums.SelectionRectangleType.LeftToRight
                         : CommonEnums.SelectionRectangleType.RightToLeft
                     : CommonEnums.SelectionRectangleType.LeftToRight;
 
         public void Reset()
         {
-            unitPoint_1 = UnitPoint.Empty;
+            endPoint = UnitPoint.Empty;
         }
 
-        public void SetMousePoint(UnitPoint unitPoint2)
+        public void SetMousePoint(UnitPoint point)
         {
-            unitPoint_1 = unitPoint2;
+            endPoint = point;
         }
 
         internal Avalonia.Rect DrawingBounds
         {
             get
             {
-                PointF start = unitPoint_0.Point;
-                PointF end = unitPoint_1.Point;
+                PointF start = startPoint.Point;
+                PointF end = endPoint.Point;
                 return new Avalonia.Rect(Math.Min(start.X, end.X), Math.Min(start.Y, end.Y),
                     Math.Abs(end.X - start.X), Math.Abs(end.Y - start.Y));
             }
@@ -56,13 +56,13 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public RectangleF ScreenRect()
         {
-            double double_ = Math.Min(unitPoint_0.X, unitPoint_1.X);
-            double double_2 = Math.Min(unitPoint_0.Y, unitPoint_1.Y);
-            double num = Math.Abs(unitPoint_0.X - unitPoint_1.X);
-            double num2 = Math.Abs(unitPoint_0.Y - unitPoint_1.Y);
-            return unitPoint_1 == UnitPoint.Empty
+            double left = Math.Min(startPoint.X, endPoint.X);
+            double top = Math.Min(startPoint.Y, endPoint.Y);
+            double width = Math.Abs(startPoint.X - endPoint.X);
+            double height = Math.Abs(startPoint.Y - endPoint.Y);
+            return endPoint == UnitPoint.Empty
                 ? RectangleF.Empty
-                : !(num <= 0.0) && num2 > 0.0 ? new RectangleF(double_, double_2, num, num2) : RectangleF.Empty;
+                : !(width <= 0.0) && height > 0.0 ? new RectangleF(left, top, width, height) : RectangleF.Empty;
         }
 
         public RectangleF Selection()

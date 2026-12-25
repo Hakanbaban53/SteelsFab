@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             double_ = dialogInputV.Angle;
             num = dialogInputV.Double_2;
             double num2 = ConversionHelper.DegressToRadians(double_);
-            unitPoint_9 = HitUtil.LineEndpointFloating(originPoint, num2, num, bool0: false);
+            unitPoint_9 = HitUtil.LineEndpointFloating(originPoint, num2, num, roundToWhole: false);
             RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstCopy);
             UnitPoint unitPoint_10 = unitPoint_9 - new UnitPoint(boundingRectangle2.Left, boundingRectangle2.Top);
             CurrentCanvas.MCommandHelper.LstCopy.ForEach(idrawObject_0 =>

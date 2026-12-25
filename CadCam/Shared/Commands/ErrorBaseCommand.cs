@@ -614,9 +614,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                 foreach (EdgeIntersection item2 in item.Value)
                 {
                     EdgePairKey @class = Method22(item2.QuadrantDrawingObject_0, item2.QuadrantDrawingObject_1);
-                    if (Method20(@class.String_0) && (!@class.Boolean_0 || Method20(@class.String_1)))
+                    if (Method20(@class.Key) && (!@class.HasReverse || Method20(@class.ReverseKey)))
                     {
-                        (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.String_0, new IntersectionErrorToolData(item2.QuadrantDrawingObject_0.DrawingObject, item2.QuadrantDrawingObject_1.DrawingObject, item2.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, item2.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [item2.UnitPoint_0], bool1: true));
+                        (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.Key, new IntersectionErrorToolData(item2.QuadrantDrawingObject_0.DrawingObject, item2.QuadrantDrawingObject_1.DrawingObject, item2.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, item2.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [item2.UnitPoint_0], bool1: true));
                         continue;
                     }
                     return;
@@ -805,9 +805,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             if (!list.IsNullOrEmpty())
             {
                 EdgePairKey @class = Method22(intersectionData_0.TargetQuadrantDrawingObject, intersectionData_0.IntersectingQuadrantDrawingObject);
-                if (Method20(@class.String_0) && (!@class.Boolean_0 || Method20(@class.String_1)))
+                if (Method20(@class.Key) && (!@class.HasReverse || Method20(@class.ReverseKey)))
                 {
-                    (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.String_0, new IntersectionErrorToolData(drawingObject, drawingObject2, intersectionData_0.TargetQuadrantDrawingObject.DetectErrorData.ConnectionData, intersectionData_0.IntersectingQuadrantDrawingObject.DetectErrorData.ConnectionData, list));
+                    (dictionary_1 ?? throw new UnreachableException("dictionary_1 has no value.")).Add(@class.Key, new IntersectionErrorToolData(drawingObject, drawingObject2, intersectionData_0.TargetQuadrantDrawingObject.DetectErrorData.ConnectionData, intersectionData_0.IntersectingQuadrantDrawingObject.DetectErrorData.ConnectionData, list));
                 }
             }
         }
@@ -842,15 +842,15 @@ namespace SteelsFab.CadCam.Shared.Commands
                     return false;
                 }
                 EdgePairKey @class = Method22(quadrantDrawingObject_0, quadrantDrawingObject_1);
-                if (!Method20(@class.String_0))
+                if (!Method20(@class.Key))
                 {
                     return true;
                 }
-                if (@class.Boolean_0 && !Method20(@class.String_1))
+                if (@class.HasReverse && !Method20(@class.ReverseKey))
                 {
                     return true;
                 }
-                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.String_0, new OverlapErrorToolData(bool1: true, empty, quadrantDrawingObject_1.DrawingObject, quadrantDrawingObject_0.DrawingObject));
+                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.Key, new OverlapErrorToolData(bool1: true, empty, quadrantDrawingObject_1.DrawingObject, quadrantDrawingObject_0.DrawingObject));
                 return true;
             }
             return false;
@@ -869,15 +869,15 @@ namespace SteelsFab.CadCam.Shared.Commands
                     return false;
                 }
                 EdgePairKey @class = Method22(quadrantDrawingObject_0, quadrantDrawingObject_1);
-                if (!Method20(@class.String_0))
+                if (!Method20(@class.Key))
                 {
                     return true;
                 }
-                if (@class.Boolean_0 && !Method20(@class.String_1))
+                if (@class.HasReverse && !Method20(@class.ReverseKey))
                 {
                     return true;
                 }
-                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.String_0, new OverlapErrorToolData(bool1: false, unitPoint_1, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject));
+                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(@class.Key, new OverlapErrorToolData(bool1: false, unitPoint_1, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject));
                 return true;
             }
             return false;

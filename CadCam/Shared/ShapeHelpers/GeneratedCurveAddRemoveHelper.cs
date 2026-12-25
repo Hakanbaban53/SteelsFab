@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 ? LineHelper.LineAngle(line.StartPoint, line.EndPoint)
                 : LineHelper.LineAngle(line.EndPoint, line.StartPoint);
             double distance = atStart ? line.SpExtendedDistance : line.EpExtendedDistance;
-            return HitUtil.LineEndpointFloating(endpoint, ConversionHelper.DegressToRadians(angle), distance, bool0: false);
+            return HitUtil.LineEndpointFloating(endpoint, ConversionHelper.DegressToRadians(angle), distance, roundToWhole: false);
         }
 
         public static void RemoveGeneratedCurves(CAMShapeTool camshapeTool0)

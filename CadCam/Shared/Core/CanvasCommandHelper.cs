@@ -1350,7 +1350,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 double_2 = 270.0;
             }
-            return HitUtil.LineEndpointFloating(unitPoint3, ConversionHelper.DegressToRadians(double_2), double_, bool0: false);
+            return HitUtil.LineEndpointFloating(unitPoint3, ConversionHelper.DegressToRadians(double_2), double_, roundToWhole: false);
         }
 
         public static UnitPoint GetAngleSnapPointsAtInterval(UnitPoint unitPoint3, UnitPoint unitPoint4, double double0)
@@ -1358,7 +1358,7 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = LineHelper.LineAngle(unitPoint3, unitPoint4) % 360.0;
             double double_1 = num - (num % double0);
             double double_2 = PointHelper.Distance(unitPoint3, unitPoint4);
-            return HitUtil.LineEndpointFloating(unitPoint3, ConversionHelper.DegressToRadians(double_1), double_2, bool0: true);
+            return HitUtil.LineEndpointFloating(unitPoint3, ConversionHelper.DegressToRadians(double_1), double_2, roundToWhole: true);
         }
 
         private static void Smethod4()

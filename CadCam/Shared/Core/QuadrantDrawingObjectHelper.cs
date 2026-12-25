@@ -8,16 +8,16 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class QuadrantDrawingObjectHelper
     {
-        public static List<QuadrantDrawingObject>? ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType quadrantWiseOperationType0, IReadOnlyList<IDrawObject>? list0)
+        public static List<QuadrantDrawingObject>? ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType operationType, IReadOnlyList<IDrawObject>? drawObjects)
         {
-            return list0.IsNullOrEmpty()
+            return drawObjects.IsNullOrEmpty()
                 ? null
-                : quadrantWiseOperationType0 switch
+                : operationType switch
                 {
-                    CommonEnums.QuadrantWiseOperationType.DetectError => Describe(list0, static (result, drawObject) => AddErrorData(result, drawObject)),
-                    CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => Describe(list0, static (result, drawObject) => result.CloseShapeData = Smethod12(AddErrorData(result, drawObject), drawObject)),
-                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => Describe(list0, static (result, drawObject) => result.CloseShapeData = Smethod11(drawObject)),
-                    CommonEnums.QuadrantWiseOperationType.GetContour => Describe(list0, static (result, drawObject) => result.CloseShapeData = Smethod10(drawObject)),
+                    CommonEnums.QuadrantWiseOperationType.DetectError => Describe(drawObjects, static (result, drawObject) => AddErrorData(result, drawObject)),
+                    CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => Describe(drawObjects, static (result, drawObject) => result.CloseShapeData = DescribeCloseShapeWithPerimeter(AddErrorData(result, drawObject), drawObject)),
+                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => Describe(drawObjects, static (result, drawObject) => result.CloseShapeData = DescribeCloseShape(drawObject)),
+                    CommonEnums.QuadrantWiseOperationType.GetContour => Describe(drawObjects, static (result, drawObject) => result.CloseShapeData = DescribeContour(drawObject)),
                     CommonEnums.QuadrantWiseOperationType.CreateCamShape => null,
                     _ => null,
                 };
@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.Shared.Core
             _ = Parallel.For(0, drawObjects.Count, index =>
             {
                 IDrawObject drawObject = drawObjects[index];
-                if (drawObject != null && !Smethod16(drawObject))
+                if (drawObject != null && !IsZeroLengthLine(drawObject))
                 {
                     QuadrantDrawingObject result = new()
                     {
@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.Shared.Core
         private static double AddErrorData(QuadrantDrawingObject result, IDrawObject drawObject)
         {
             List<UnitPoint> points = [.. drawObject.GetPolylinePoints(isAllPoints: false)];
-            double perimeter = Smethod14(points);
+            double perimeter = GetLength(points);
             result.PolyPoints = points;
             result.DetectErrorData = new DetectErrorData
             {
@@ -62,49 +62,49 @@ namespace SteelsFab.CadCam.Shared.Core
             return perimeter;
         }
 
-        private static CloseShapeData Smethod10(IDrawObject idrawObject_0)
+        private static CloseShapeData DescribeContour(IDrawObject drawObject)
         {
             CloseShapeData closeShapeData = new()
             {
                 IsLeftOverObject = false,
-                IsAlreadyCloseShape = idrawObject_0.IsCloseShape,
-                StartPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(idrawObject_0)
+                IsAlreadyCloseShape = drawObject.IsCloseShape,
+                StartPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(drawObject)
             };
             return closeShapeData;
         }
 
-        private static CloseShapeData Smethod11(IDrawObject idrawObject_0)
+        private static CloseShapeData DescribeCloseShape(IDrawObject drawObject)
         {
             CloseShapeData closeShapeData = new()
             {
                 IsLeftOverObject = false,
-                IsAlreadyCloseShape = idrawObject_0.IsCloseShape,
-                StartPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(idrawObject_0),
-                LightWeightShapeParameters = GetLightWeightDrawingObjectsParameters(idrawObject_0)
+                IsAlreadyCloseShape = drawObject.IsCloseShape,
+                StartPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(drawObject),
+                LightWeightShapeParameters = GetLightWeightDrawingObjectsParameters(drawObject)
             };
             return closeShapeData;
         }
 
-        private static CloseShapeData Smethod12(double double_0, IDrawObject idrawObject_0)
+        private static CloseShapeData DescribeCloseShapeWithPerimeter(double perimeter, IDrawObject drawObject)
         {
-            CloseShapeData closeShapeData = Smethod11(idrawObject_0);
-            closeShapeData.Perimeter = double_0;
+            CloseShapeData closeShapeData = DescribeCloseShape(drawObject);
+            closeShapeData.Perimeter = perimeter;
             return closeShapeData;
         }
 
-        private static double Smethod14(List<UnitPoint> list_0)
+        private static double GetLength(List<UnitPoint> points)
         {
-            double num = 0.0;
-            for (int i = 0; i < list_0.Count - 1; i++)
+            double length = 0.0;
+            for (int i = 0; i < points.Count - 1; i++)
             {
-                num += PointHelper.Distance(list_0[i], list_0[i + 1]);
+                length += PointHelper.Distance(points[i], points[i + 1]);
             }
-            return num;
+            return length;
         }
 
-        private static bool Smethod16(IDrawObject idrawObject_0)
+        private static bool IsZeroLengthLine(IDrawObject drawObject)
         {
-            return idrawObject_0.ObjectType == CommonEnums.EShape.Line && PointHelper.Distance(idrawObject_0.ShapeParam.Points[0], idrawObject_0.ShapeParam.Points[1]) == 0.0;
+            return drawObject.ObjectType == CommonEnums.EShape.Line && PointHelper.Distance(drawObject.ShapeParam.Points[0], drawObject.ShapeParam.Points[1]) == 0.0;
         }
 
         private static List<IShapeParameter> GetLightWeightDrawingObjectsParameters(IDrawObject drawingObject)

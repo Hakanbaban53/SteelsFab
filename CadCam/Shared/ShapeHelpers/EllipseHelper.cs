@@ -59,7 +59,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static LineTool? GetEllipsePolyLineAtAngle(IReadOnlyList<IDrawObject> list0, double double0, UnitPoint unitPoint0, double double1)
         {
             ArgumentNullException.ThrowIfNull(list0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double1), double0, bool0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double1), double0, roundToWhole: false);
             LineParameter radialSegment = new(unitPoint0, p);
             foreach (IDrawObject segment in list0)
             {
@@ -335,7 +335,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 double_ = line.LineParam.Angle - num;
             }
-            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double_), 1.0, bool0: false);
+            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double_), 1.0, roundToWhole: false);
             LineParameter lineParameter_ = new(unitPoint0, p3);
             List<UnitPoint> list = IntersectWithLine(ellipseTool0, lineParameter_, bool_0: true, bool_1: false);
             _ = (list?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
@@ -474,8 +474,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 num2 = ellipseParameter.XRadius;
             }
             double double_ = Math.Sqrt(Math.Pow(num, 2.0) - Math.Pow(num2, 2.0));
-            UnitPoint item = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle), double_, bool0: false);
-            UnitPoint item2 = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle + 180.0), double_, bool0: false);
+            UnitPoint item = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle), double_, roundToWhole: false);
+            UnitPoint item2 = HitUtil.LineEndpointFloating(ellipseParameter.CenterPoint, ConversionHelper.DegressToRadians(ellipseParameter.Angle + 180.0), double_, roundToWhole: false);
             List<UnitPoint> list = [item, item2];
             return list;
         }

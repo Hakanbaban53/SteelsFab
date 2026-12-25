@@ -475,7 +475,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 angle = curveParameter.StartAngle - arcSweepAngle;
                             }
                             double num = ConversionHelper.DegressToRadians(angle);
-                            result = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, num, curveParameter.Radius, bool0: false);
+                            result = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, num, curveParameter.Radius, roundToWhole: false);
                         }
                         else
                         {
@@ -486,7 +486,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 angle2 = curveParameter.EndAngle + arcSweepAngle2;
                             }
                             double num = ConversionHelper.DegressToRadians(angle2);
-                            result = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, num, curveParameter.Radius, bool0: false);
+                            result = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, num, curveParameter.Radius, roundToWhole: false);
                         }
                         break;
                     }
@@ -496,12 +496,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (Method15(lineParameter.StartPoint, unitPoint_1, currentHitWidth))
                         {
                             double num = LineHelper.LineAngleR(lineParameter.StartPoint, lineParameter.EndPoint, 0.0);
-                            result = HitUtil.LineEndpointFloating(lineParameter.StartPoint, num, double_1, bool0: false);
+                            result = HitUtil.LineEndpointFloating(lineParameter.StartPoint, num, double_1, roundToWhole: false);
                         }
                         else
                         {
                             double num = LineHelper.LineAngleR(lineParameter.EndPoint, lineParameter.StartPoint, 0.0);
-                            result = HitUtil.LineEndpointFloating(lineParameter.EndPoint, num, double_1, bool0: false);
+                            result = HitUtil.LineEndpointFloating(lineParameter.EndPoint, num, double_1, roundToWhole: false);
                         }
                         break;
                     }
@@ -512,13 +512,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             double arcSweepAngle3 = ArcHelper.GetArcSweepAngle(arcParameter.Radius, double_1);
                             double num = ConversionHelper.DegressToRadians(arcSweepAngle3 + arcParameter.StartAngle);
-                            result = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, num, arcParameter.Radius, bool0: false);
+                            result = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, num, arcParameter.Radius, roundToWhole: false);
                         }
                         else
                         {
                             double arcSweepAngle4 = ArcHelper.GetArcSweepAngle(arcParameter.Radius, double_1);
                             double num = ConversionHelper.DegressToRadians(arcParameter.EndAngle - arcSweepAngle4);
-                            result = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, num, arcParameter.Radius, bool0: false);
+                            result = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, num, arcParameter.Radius, roundToWhole: false);
                         }
                         break;
                     }
@@ -536,13 +536,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 if (Method15(unitPoint_3, unitPoint_1, currentHitWidth))
                                 {
                                     num = LineHelper.LineAngleR(unitPoint_3, unitPoint_2, 0.0);
-                                    result = HitUtil.LineEndpointFloating(unitPoint_3, num, double_1, bool0: false);
+                                    result = HitUtil.LineEndpointFloating(unitPoint_3, num, double_1, roundToWhole: false);
                                     break;
                                 }
                                 continue;
                             }
                             num = LineHelper.LineAngleR(unitPoint_2, unitPoint_3, 0.0);
-                            result = HitUtil.LineEndpointFloating(unitPoint_2, num, double_1, bool0: false);
+                            result = HitUtil.LineEndpointFloating(unitPoint_2, num, double_1, roundToWhole: false);
                             break;
                         }
                         break;
@@ -581,7 +581,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CurveParameter curveParameter = (CurveParameter)idrawObject_0.ShapeParam;
                         double angle = LineHelper.LineAngle(curveParameter.CenterPoint, unitPoint_1);
-                        unitPoint_1 = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), curveParameter.Radius, bool0: false);
+                        unitPoint_1 = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), curveParameter.Radius, roundToWhole: false);
                         if (!Method14(unitPoint_1, curveParameter.StartPoint) && !Method14(unitPoint_1, curveParameter.EndPoint))
                         {
                             drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartPoint, unitPoint_1, curveParameter.Direction)
@@ -629,7 +629,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         ArcParameter arcParameter = (ArcParameter)idrawObject_0.ShapeParam;
                         double angle = LineHelper.LineAngle(arcParameter.CenterPoint, unitPoint_1);
-                        unitPoint_1 = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), arcParameter.Radius, bool0: false);
+                        unitPoint_1 = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), arcParameter.Radius, roundToWhole: false);
                         if (!Method14(unitPoint_1, arcParameter.StartPoint) && !Method14(unitPoint_1, arcParameter.EndPoint))
                         {
                             if (ArcHelper.IsAngleOnArc(arcParameter, angle, 0.0))
@@ -731,7 +731,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CurveParameter curveParameter = (CurveParameter)idrawObject_0.ShapeParam;
                         num = LineHelper.LineAngle(curveParameter.CenterPoint, unitPoint_1);
-                        unitPoint_1 = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(num), curveParameter.Radius, bool0: false);
+                        unitPoint_1 = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(num), curveParameter.Radius, roundToWhole: false);
                         if (!ArcHelper.IsPointOnCurve(curveParameter, unitPoint_1, 0.0))
                         {
                             double double_ = Math.Abs(LineHelper.LineAngle(curveParameter.CenterPoint, curveParameter.StartPoint) - num);
@@ -754,14 +754,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CircleParameter circleParameter = (CircleParameter)idrawObject_0.ShapeParam;
                         num = LineHelper.LineAngle(circleParameter.CenterPoint, unitPoint_1);
-                        unitPoint_1 = HitUtil.LineEndpointFloating(circleParameter.CenterPoint, ConversionHelper.DegressToRadians(num), circleParameter.Radius, bool0: false);
+                        unitPoint_1 = HitUtil.LineEndpointFloating(circleParameter.CenterPoint, ConversionHelper.DegressToRadians(num), circleParameter.Radius, roundToWhole: false);
                         break;
                     }
                 case CommonEnums.EShape.Arc:
                     {
                         ArcParameter arcParameter = (ArcParameter)idrawObject_0.ShapeParam;
                         num = LineHelper.LineAngle(arcParameter.CenterPoint, unitPoint_1);
-                        unitPoint_1 = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, bool0: false);
+                        unitPoint_1 = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, roundToWhole: false);
                         if (!ArcHelper.IsPointOnArc(arcParameter, unitPoint_1, 0.0))
                         {
                             double double_3 = Math.Abs(LineHelper.LineAngle(arcParameter.CenterPoint, arcParameter.StartPoint) - num);

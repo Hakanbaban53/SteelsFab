@@ -1103,7 +1103,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             CircleTool? circleTool = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[0] as CircleTool;
             UnitPoint centerPoint = (circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint;
             double num4 = ConversionHelper.DegressToRadians(60.0);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(centerPoint, num4, circleTool.CircleParam.Radius * 2.0, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(centerPoint, num4, circleTool.CircleParam.Radius * 2.0, roundToWhole: false);
             double num5 = unitPoint.YWhole - centerPoint.YWhole;
             double num6 = unitPoint.XWhole - centerPoint.XWhole;
             CAMShapeTool item = (CAMShapeTool)camshapeTool_0.Clone();

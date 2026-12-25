@@ -307,14 +307,14 @@ namespace SteelsFab.CadCam.CAM.Commands
 
             bool reversed = angleToNext > angleToPrevious;
             double across = ConversionHelper.DegressToRadians(reversed ? 90.0 : -90.0);
-            UnitPoint far = HitUtil.LineEndpointFloating(from, 0.0, center.Length, bool0: false);
+            UnitPoint far = HitUtil.LineEndpointFloating(from, 0.0, center.Length, roundToWhole: false);
             double along = ConversionHelper.DegressToRadians(reversed ? previousAngle : nextAngle);
-            UnitPoint start = HitUtil.LineEndpointFloating(from, along, 0.0, bool0: false);
-            UnitPoint end = HitUtil.LineEndpointFloating(far, along, 0.0, bool0: false);
+            UnitPoint start = HitUtil.LineEndpointFloating(from, along, 0.0, roundToWhole: false);
+            UnitPoint end = HitUtil.LineEndpointFloating(far, along, 0.0, roundToWhole: false);
             LineTool firstLine = LineTool.GetLine(new LineParameter(start, end));
             LineTool guide = LineTool.GetLine(new LineParameter(
-                HitUtil.LineEndpointFloating(far, across, width, bool0: false),
-                HitUtil.LineEndpointFloating(from, across, width, bool0: false)));
+                HitUtil.LineEndpointFloating(far, across, width, roundToWhole: false),
+                HitUtil.LineEndpointFloating(from, across, width, roundToWhole: false)));
             firstLine.RotateShape(center.Angle, from);
             guide.RotateShape(center.Angle, from);
 

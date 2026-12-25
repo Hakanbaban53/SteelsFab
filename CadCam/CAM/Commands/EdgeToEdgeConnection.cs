@@ -188,11 +188,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             double num = LineHelper.LineAngle(unitPoint0, unitPoint1);
             double0 /= 2.0;
             double double_1 = ConversionHelper.DegressToRadians(num + 90.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, double_1, double0, bool0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint1, double_1, double0, bool0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, double_1, double0, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint1, double_1, double0, roundToWhole: false);
             double double_2 = ConversionHelper.DegressToRadians(num - 90.0);
-            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint1, double_2, double0, bool0: false);
-            UnitPoint p4 = HitUtil.LineEndpointFloating(unitPoint0, double_2, double0, bool0: false);
+            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint1, double_2, double0, roundToWhole: false);
+            UnitPoint p4 = HitUtil.LineEndpointFloating(unitPoint0, double_2, double0, roundToWhole: false);
             LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
             LineTool item2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
             List<LineTool> list = [item, item2];

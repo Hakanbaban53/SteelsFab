@@ -1605,25 +1605,25 @@ namespace SteelsFab.CadCam.CAM.Lead
                 case CommonEnums.LeadLocationStrategy.RightBottom:
                     item = 315.0;
                     unitPoint = new UnitPoint(rectangleF_0.Right, rectangleF_0.Top);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(135.0), double_, bool0: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(135.0), double_, roundToWhole: false);
                     break;
                 case CommonEnums.LeadLocationStrategy.BottomLeft:
                 case CommonEnums.LeadLocationStrategy.LeftBottom:
                     item = 225.0;
                     unitPoint = new UnitPoint(rectangleF_0.Left, rectangleF_0.Top);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(45.0), double_, bool0: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(45.0), double_, roundToWhole: false);
                     break;
                 case CommonEnums.LeadLocationStrategy.TopLeft:
                 case CommonEnums.LeadLocationStrategy.LeftTop:
                     item = 135.0;
                     unitPoint = new UnitPoint(rectangleF_0.Left, rectangleF_0.Bottom);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(315.0), double_, bool0: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(315.0), double_, roundToWhole: false);
                     break;
                 case CommonEnums.LeadLocationStrategy.TopRight:
                 case CommonEnums.LeadLocationStrategy.RightTop:
                     item = 45.0;
                     unitPoint = new UnitPoint(rectangleF_0.Right, rectangleF_0.Bottom);
-                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(225.0), double_, bool0: false);
+                    p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(225.0), double_, roundToWhole: false);
                     break;
                 default:
                     break;

@@ -825,7 +825,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             double num = ConversionHelper.DegressToRadians(lineTool_1.LineParam.Angle + 90.0);
             double double_ = 1.0;
             UnitPoint p = bool_3 ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint;
-            UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, double_, bool0: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, double_, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
             return LineHelper.FindApparentIntersectPoint(line, lineTool_2, bool0: true, bool1: false);
         }
@@ -871,8 +871,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static UnitPoint GetLinePointToConnect(LineParameter lineParam, UnitPoint referancePoint, double lineAngleR, double projectionLength)
         {
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, projectionLength, bool0: false);
-            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, -projectionLength, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, projectionLength, roundToWhole: false);
+            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, -projectionLength, roundToWhole: false);
             UnitPoint result = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, lineParam.StartPoint, lineParam.EndPoint);
             return result.IsEmpty ? LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint) : result;
         }

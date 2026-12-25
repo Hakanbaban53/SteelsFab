@@ -2565,16 +2565,16 @@ namespace SteelsFab.CadCam.CAM.Reports
             ExcelImageSize @class = new(string_4, int_4, int_5, int_6, int_7);
             int num = @class.Width;
             int num2 = @class.Height;
-            if (num2 > @class.Int32_1 || num > @class.Int32_0)
+            if (num2 > @class.MaxHeight || num > @class.MaxWidth)
             {
-                double val = num / (double)@class.Int32_0;
-                double val2 = num2 / (double)@class.Int32_1;
+                double val = num / (double)@class.MaxWidth;
+                double val2 = num2 / (double)@class.MaxHeight;
                 double num3 = Math.Max(val, val2);
                 num = (int)(num / num3);
                 num2 = (int)(num2 / num3);
             }
-            int int32_ = @class.Int32_2;
-            int int32_2 = @class.Int32_3;
+            int int32_ = @class.OffsetX;
+            int int32_2 = @class.OffsetY;
             IEnumerable<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties> source = worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>();
             uint num4 = source.Select(properties => properties.Id?.Value ?? 0).DefaultIfEmpty().Max() + 1;
             OneCellAnchor oneCellAnchor = new(new DocumentFormat.OpenXml.Drawing.Spreadsheet.FromMarker

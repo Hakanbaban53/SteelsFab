@@ -216,11 +216,11 @@ internal class ArcFitter
         UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(p1, p2);
         double num = LineHelper.LineAngle(p1, p2);
         double double_ = ConversionHelper.DegressToRadians(num - 90.0);
-        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, double_, 1.0, bool0: false);
+        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, double_, 1.0, roundToWhole: false);
         UnitPoint unitPoint = LineHelper.LineMidpointWhole(p1, p3);
         double num2 = LineHelper.LineAngle(p1, p3);
         double double_2 = ConversionHelper.DegressToRadians(num2 - 90.0);
-        UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, double_2, 1.0, bool0: false);
+        UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, double_2, 1.0, roundToWhole: false);
         UnitPoint unitPoint2 = LineHelper.FindApparentIntersectPoint(unitPoint_, unitPoint_2, unitPoint, unitPoint_3, bool0: true, bool1: true);
         ArcParameter? result = null;
         if (unitPoint2.IsNaN)

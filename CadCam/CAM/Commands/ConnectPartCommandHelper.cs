@@ -187,8 +187,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint iP = UnitPoint.Empty;
                 UnitPoint iP2 = UnitPoint.Empty;
                 double num = LineHelper.LineAngleR(lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, 0.0);
-                UnitPoint unitPoint = HitUtil.LineEndpointFloating(lineParam.StartPoint, num, 10000.0, bool0: false);
-                UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(lineParam.StartPoint, num + Math.PI, 10000.0, bool0: false);
+                UnitPoint unitPoint = HitUtil.LineEndpointFloating(lineParam.StartPoint, num, 10000.0, roundToWhole: false);
+                UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(lineParam.StartPoint, num + Math.PI, 10000.0, roundToWhole: false);
                 LightLineParameter line = new(unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole);
                 int num2 = ShapeIntersectionHelper.CurveLineIntersectionExtended(boundary, line, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
                 if (num2 > 0)
@@ -1846,10 +1846,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint unitPoint_2 = RectangleHelper.RectangleCenterPoint(item.CurrentLocation);
                 double num = LineHelper.LineAngleR(unitPoint_, unitPoint_2, 0.0);
                 double mMScan = CommonConstants.MMScan;
-                UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, num, mMScan, bool0: false);
+                UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, num, mMScan, roundToWhole: false);
                 if (!item.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_3))
                 {
-                    unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, num + Math.PI, mMScan, bool0: false);
+                    unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, num + Math.PI, mMScan, roundToWhole: false);
                 }
                 if (camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint_3))
                 {

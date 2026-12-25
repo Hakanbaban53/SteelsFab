@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.Core
             set
             {
                 mStartAngle = value;
-                mP1 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mStartAngle), Radius, bool0: false);
+                mP1 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mStartAngle), Radius, roundToWhole: false);
                 SetDirty(isDirty: true);
             }
         }
@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.Core
             set
             {
                 mEndAngle = value;
-                mP3 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mEndAngle), Radius, bool0: false);
+                mP3 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mEndAngle), Radius, roundToWhole: false);
                 SetDirty(isDirty: true);
             }
         }
@@ -137,9 +137,9 @@ namespace SteelsFab.CadCam.Shared.Core
         public Arc3Parameter(CommonEnums.EArc3Type type, UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.EArc3PDirection direction)
         {
             Arc3Type = type;
-            mP1 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle), radius, bool0: false);
-            mP3 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(endAngle), radius, bool0: false);
-            mP2 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle + (GetSweep(startAngle, endAngle, direction) / 2.0)), radius, bool0: false);
+            mP1 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle), radius, roundToWhole: false);
+            mP3 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(endAngle), radius, roundToWhole: false);
+            mP2 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle + (GetSweep(startAngle, endAngle, direction) / 2.0)), radius, roundToWhole: false);
             UpdateArcFrom3Points();
         }
 

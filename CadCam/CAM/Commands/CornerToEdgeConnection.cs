@@ -286,33 +286,33 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint p3 = UnitPoint.Empty;
             UnitPoint p4 = UnitPoint.Empty;
             double double_3 = PointHelper.Distance(unitPoint_1, unitPoint_2);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_0, 0.0, double_3, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_0, 0.0, double_3, roundToWhole: false);
             if (num > num2)
             {
                 double double_4 = ConversionHelper.DegressToRadians(double_2);
                 double double_5 = ConversionHelper.DegressToRadians(90.0);
-                p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, bool0: false);
-                p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, bool0: false);
-                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, bool0: false);
-                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, bool0: false);
+                p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, roundToWhole: false);
+                p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, roundToWhole: false);
+                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, roundToWhole: false);
+                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, roundToWhole: false);
             }
             else if (num < num2)
             {
                 double double_4 = ConversionHelper.DegressToRadians(double_1);
                 double double_5 = ConversionHelper.DegressToRadians(-90.0);
-                p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, bool0: false);
-                p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, bool0: false);
-                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, bool0: false);
-                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, bool0: false);
+                p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, roundToWhole: false);
+                p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, roundToWhole: false);
+                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, roundToWhole: false);
+                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, roundToWhole: false);
             }
             else if (num.EqualsInPrecision4(num2))
             {
                 double double_4 = ConversionHelper.DegressToRadians(double_1);
                 double double_5 = ConversionHelper.DegressToRadians(-90.0);
-                p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, bool0: false);
-                p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, bool0: false);
-                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, bool0: false);
-                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, bool0: false);
+                p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, roundToWhole: false);
+                p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, roundToWhole: false);
+                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, roundToWhole: false);
+                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, roundToWhole: false);
             }
             LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
             LineTool lineTool3 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));

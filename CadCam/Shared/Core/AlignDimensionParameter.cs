@@ -717,8 +717,8 @@ namespace SteelsFab.CadCam.Shared.Core
             double num2 = LineHelper.LineAngle(startPoint, MousePoint);
             int num3 = num.GreaterThanInP4(num2) ? (-90) : 90;
             double double_ = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - num2))) * PointHelper.Distance(startPoint, MousePoint);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), double_, bool0: false);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), double_, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), double_, roundToWhole: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), double_, roundToWhole: false);
             double num4 = LineHelper.LineAngle(unitPoint, unitPoint2);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
             string dimensionText = GetDimensionText(startPoint, endPoint);

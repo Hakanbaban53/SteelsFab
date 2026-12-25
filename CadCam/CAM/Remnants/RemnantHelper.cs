@@ -796,8 +796,8 @@ namespace SteelsFab.CadCam.CAM.Remnants
 
             UnitPoint start = trace[0];
             UnitPoint end = trace[^1];
-            trace[0] = HitUtil.LineEndpointFloating(start, LineHelper.LineAngleR(trace[1], start, 0.0), extension, bool0: false);
-            trace[^1] = HitUtil.LineEndpointFloating(end, LineHelper.LineAngleR(trace[^2], end, 0.0), extension, bool0: false);
+            trace[0] = HitUtil.LineEndpointFloating(start, LineHelper.LineAngleR(trace[1], start, 0.0), extension, roundToWhole: false);
+            trace[^1] = HitUtil.LineEndpointFloating(end, LineHelper.LineAngleR(trace[^2], end, 0.0), extension, roundToWhole: false);
             trace.Reverse();
             using SKPath path = new();
             path.AddPoly([.. trace.Select(point => new SKPoint((float)point.XWhole, (float)-point.YWhole))], close: false);
@@ -954,8 +954,8 @@ namespace SteelsFab.CadCam.CAM.Remnants
             double mMScan = CommonConstants.MMScan;
             UnitPoint unitPoint_ = closeShapeTool.CenterOfGravity();
             double mMScan2 = CommonConstants.MMScan;
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(0.0), mMScan2, bool0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(180.0), mMScan2, bool0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(0.0), mMScan2, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(180.0), mMScan2, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             drawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);

@@ -634,10 +634,10 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(lineTool_3.LineParam.StartPoint, lineTool_3.LineParam.EndPoint);
             double double_ = ConversionHelper.DegressToRadians((lineTool_3.LineParam.Angle % 180.0) + 90.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, double_, CommonConstants.MMScan, bool0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, double_, CommonConstants.MMScan, roundToWhole: false);
             UnitPoint unitPoint3 = LineHelper.LineMidpointWhole(lineTool_4.LineParam.StartPoint, lineTool_4.LineParam.EndPoint);
             double_ = ConversionHelper.DegressToRadians((lineTool_4.LineParam.Angle % 180.0) + 90.0);
-            UnitPoint unitPoint4 = HitUtil.LineEndpointFloating(unitPoint3, double_, CommonConstants.MMScan, bool0: false);
+            UnitPoint unitPoint4 = HitUtil.LineEndpointFloating(unitPoint3, double_, CommonConstants.MMScan, roundToWhole: false);
             CAMShapeTool? cAMShapeTool = list_2.FirstOrDefault(camshapeTool_0 => camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Contains(lineTool_3));
             if (cAMShapeTool == null)
             {
@@ -676,7 +676,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     UnitPoint unitPoint = lineTool_4.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_1));
                     double double_1 = LineHelper.LineAngle(unitPoint, unitPoint_1);
                     double double_2 = ConversionHelper.DegressToRadians(double_1);
-                    UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_1, double_2, (arcParameter ?? throw new UnreachableException("arcParameter has no value.")).Radius, bool0: false);
+                    UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_1, double_2, (arcParameter ?? throw new UnreachableException("arcParameter has no value.")).Radius, roundToWhole: false);
                     UnitPoint unitPoint3 = LineHelper.LinesIntersectPoint(unitPoint_1, unitPoint2, arcParameter.CenterPoint, arcParameter.ArcCenter, bool0: true, bool1: true);
                     if (((ArcTool)drawObject2).GetBoundingRect().ContainsIn4Precision(unitPoint3.XWhole, unitPoint3.YWhole))
                     {
@@ -690,7 +690,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     UnitPoint unitPoint4 = lineTool_3.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_0));
                     double double_3 = LineHelper.LineAngle(unitPoint4, unitPoint_0);
                     double double_4 = ConversionHelper.DegressToRadians(double_3);
-                    UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(unitPoint_0, double_4, (arcParameter2 ?? throw new UnreachableException("arcParameter2 has no value.")).Radius, bool0: false);
+                    UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(unitPoint_0, double_4, (arcParameter2 ?? throw new UnreachableException("arcParameter2 has no value.")).Radius, roundToWhole: false);
                     UnitPoint unitPoint6 = LineHelper.LinesIntersectPoint(unitPoint_0, unitPoint5, arcParameter2.CenterPoint, arcParameter2.ArcCenter, bool0: true, bool1: true);
                     if (((ArcTool)drawObject).GetBoundingRect().ContainsIn4Precision(unitPoint6.XWhole, unitPoint6.YWhole))
                     {
@@ -718,7 +718,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint unitPoint7 = lineTool_4.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_3));
                 double double_5 = LineHelper.LineAngle(unitPoint7, unitPoint_3);
                 double double_6 = ConversionHelper.DegressToRadians(double_5);
-                UnitPoint unitPoint8 = HitUtil.LineEndpointFloating(unitPoint_3, double_6, (arcParameter3 ?? throw new UnreachableException("arcParameter3 has no value.")).Radius, bool0: false);
+                UnitPoint unitPoint8 = HitUtil.LineEndpointFloating(unitPoint_3, double_6, (arcParameter3 ?? throw new UnreachableException("arcParameter3 has no value.")).Radius, roundToWhole: false);
                 UnitPoint unitPoint9 = LineHelper.LinesIntersectPoint(unitPoint_3, unitPoint8, arcParameter3.CenterPoint, arcParameter3.ArcCenter, bool0: true, bool1: true);
                 if (((drawObject4 is CurveTool curveTool4) ? curveTool4.GetBoundingRect() : ((ArcTool)drawObject4).GetBoundingRect()).ContainsIn4Precision(unitPoint9.XWhole, unitPoint9.YWhole))
                 {
@@ -732,7 +732,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint unitPoint10 = lineTool_3.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_2));
                 double double_7 = LineHelper.LineAngle(unitPoint10, unitPoint_2);
                 double double_8 = ConversionHelper.DegressToRadians(double_7);
-                UnitPoint unitPoint11 = HitUtil.LineEndpointFloating(unitPoint_2, double_8, (arcParameter4 ?? throw new UnreachableException("arcParameter4 has no value.")).Radius, bool0: false);
+                UnitPoint unitPoint11 = HitUtil.LineEndpointFloating(unitPoint_2, double_8, (arcParameter4 ?? throw new UnreachableException("arcParameter4 has no value.")).Radius, roundToWhole: false);
                 UnitPoint unitPoint12 = LineHelper.LinesIntersectPoint(unitPoint_2, unitPoint11, arcParameter4.CenterPoint, arcParameter4.ArcCenter, bool0: true, bool1: true);
                 if (((drawObject3 is CurveTool curveTool6) ? curveTool6.GetBoundingRect() : ((ArcTool)drawObject3).GetBoundingRect()).ContainsIn4Precision(unitPoint12.XWhole, unitPoint12.YWhole))
                 {
@@ -793,7 +793,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2);
                     UnitPoint unitPoint2 = new(boundingRectangle.Left, boundingRectangle.Top);
                     double double_ = ConversionHelper.DegressToRadians(lineTool_3.LineParam.Angle);
-                    UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(unitPoint2, double_, CommonConstants.MMScan, bool0: false);
+                    UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(unitPoint2, double_, CommonConstants.MMScan, roundToWhole: false);
                     UnitPoint unitPoint_2 = unitPoint3 - unitPoint2;
                     unitPoint += unitPoint_2;
                     list_3.ForEach(camshapeTool_0 =>

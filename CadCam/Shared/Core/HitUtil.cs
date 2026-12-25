@@ -61,7 +61,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 double_1 = num2 - num4;
             }
-            return LineEndpointFloating(unitPoint0, double_1, double0, bool0: false);
+            return LineEndpointFloating(unitPoint0, double_1, double0, roundToWhole: false);
         }
 
         public static UnitPoint LineEndpointFloatingNoRoundOff(double double0, double double1, double double2, double double3)

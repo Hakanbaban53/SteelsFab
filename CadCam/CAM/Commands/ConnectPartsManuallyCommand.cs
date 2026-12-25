@@ -349,11 +349,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             double num = LineHelper.LineAngle(unitPoint5, unitPoint6);
             double1 /= 2.0;
             double num2 = ConversionHelper.DegressToRadians(num + 90.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint5, num2, double1, bool0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint6, num2, double1, bool0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint5, num2, double1, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint6, num2, double1, roundToWhole: false);
             double num3 = ConversionHelper.DegressToRadians(num - 90.0);
-            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint6, num3, double1, bool0: false);
-            UnitPoint p4 = HitUtil.LineEndpointFloating(unitPoint5, num3, double1, bool0: false);
+            UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint6, num3, double1, roundToWhole: false);
+            UnitPoint p4 = HitUtil.LineEndpointFloating(unitPoint5, num3, double1, roundToWhole: false);
             LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
             LineTool item2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
             return [item, item2];
@@ -411,11 +411,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 
             double along = ConversionHelper.DegressToRadians(reversed ? previousAngle : nextAngle);
             double across = ConversionHelper.DegressToRadians(reversed ? 90.0 : -90.0);
-            UnitPoint far = HitUtil.LineEndpointFloating(CornerConnectingPoint, 0.0, PointHelper.Distance(from, to), bool0: false);
-            UnitPoint start = HitUtil.LineEndpointFloating(CornerConnectingPoint, along, 0.0, bool0: false);
-            UnitPoint end = HitUtil.LineEndpointFloating(far, along, 0.0, bool0: false);
-            UnitPoint offsetEnd = HitUtil.LineEndpointFloating(far, across, width, bool0: false);
-            UnitPoint offsetStart = HitUtil.LineEndpointFloating(CornerConnectingPoint, across, width, bool0: false);
+            UnitPoint far = HitUtil.LineEndpointFloating(CornerConnectingPoint, 0.0, PointHelper.Distance(from, to), roundToWhole: false);
+            UnitPoint start = HitUtil.LineEndpointFloating(CornerConnectingPoint, along, 0.0, roundToWhole: false);
+            UnitPoint end = HitUtil.LineEndpointFloating(far, along, 0.0, roundToWhole: false);
+            UnitPoint offsetEnd = HitUtil.LineEndpointFloating(far, across, width, roundToWhole: false);
+            UnitPoint offsetStart = HitUtil.LineEndpointFloating(CornerConnectingPoint, across, width, roundToWhole: false);
             LineTool first = LineTool.GetLine(new LineParameter(start, end));
             LineTool second = LineTool.GetLine(new LineParameter(offsetEnd, offsetStart));
             first.RotateShape(angle, CornerConnectingPoint);
@@ -449,8 +449,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             CornerConnectingPoint = unitPoint_5;
             double num = ConversionHelper.DegressToRadians(-90.0);
             double num2 = ConversionHelper.DegressToRadians(90.0);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_1, num, double_2, bool0: false);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_1, num2, double_2, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_1, num, double_2, roundToWhole: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_1, num2, double_2, roundToWhole: false);
             CreateProjectionLines(unitPoint, unitPoint2);
         }
 
@@ -481,11 +481,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             double num = ConversionHelper.DegressToRadians(-90.0);
             double num2 = ConversionHelper.DegressToRadians(90.0);
             double double_3 = PointHelper.Distance(unitPoint_5, unitPoint_6);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_5, 0.0, double_3, bool0: false);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_5, num, double_2, bool0: false);
-            UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(unitPoint_5, num2, double_2, bool0: false);
-            UnitPoint unitPoint4 = HitUtil.LineEndpointFloating(unitPoint, num, double_2, bool0: false);
-            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(unitPoint, num2, double_2, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_5, 0.0, double_3, roundToWhole: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_5, num, double_2, roundToWhole: false);
+            UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(unitPoint_5, num2, double_2, roundToWhole: false);
+            UnitPoint unitPoint4 = HitUtil.LineEndpointFloating(unitPoint, num, double_2, roundToWhole: false);
+            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(unitPoint, num2, double_2, roundToWhole: false);
             SetProjectionPoints(unitPoint2, unitPoint4, unitPoint5, unitPoint3);
         }
 
@@ -530,35 +530,35 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint unitPoint3 = UnitPoint.Empty;
             UnitPoint unitPoint4 = UnitPoint.Empty;
             double double_4 = PointHelper.Distance(CornerConnectingPoint, unitPoint_5);
-            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(CornerConnectingPoint, ConversionHelper.DegressToRadians(0.0), double_4, bool0: false);
+            UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(CornerConnectingPoint, ConversionHelper.DegressToRadians(0.0), double_4, roundToWhole: false);
             double num3;
             double num4;
             if (num > num2)
             {
                 num3 = ConversionHelper.DegressToRadians(double_3);
                 num4 = ConversionHelper.DegressToRadians(90.0);
-                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, bool0: false);
-                unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, double_1, bool0: false);
-                unitPoint3 = HitUtil.LineEndpointFloating(unitPoint5, num4, double_1, bool0: false);
-                unitPoint4 = HitUtil.LineEndpointFloating(unitPoint5, num3, 0.0, bool0: false);
+                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, roundToWhole: false);
+                unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, double_1, roundToWhole: false);
+                unitPoint3 = HitUtil.LineEndpointFloating(unitPoint5, num4, double_1, roundToWhole: false);
+                unitPoint4 = HitUtil.LineEndpointFloating(unitPoint5, num3, 0.0, roundToWhole: false);
             }
             else if (num < num2)
             {
                 num3 = ConversionHelper.DegressToRadians(double_2);
                 num4 = ConversionHelper.DegressToRadians(-90.0);
-                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, bool0: false);
-                unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, double_1, bool0: false);
-                unitPoint3 = HitUtil.LineEndpointFloating(unitPoint5, num4, double_1, bool0: false);
-                unitPoint4 = HitUtil.LineEndpointFloating(unitPoint5, num3, 0.0, bool0: false);
+                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, roundToWhole: false);
+                unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, double_1, roundToWhole: false);
+                unitPoint3 = HitUtil.LineEndpointFloating(unitPoint5, num4, double_1, roundToWhole: false);
+                unitPoint4 = HitUtil.LineEndpointFloating(unitPoint5, num3, 0.0, roundToWhole: false);
             }
             else if (num.EqualsInPrecision4(num2))
             {
                 num3 = ConversionHelper.DegressToRadians(double_2);
                 num4 = ConversionHelper.DegressToRadians(-90.0);
-                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, bool0: false);
-                unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, double_1, bool0: false);
-                unitPoint3 = HitUtil.LineEndpointFloating(unitPoint5, num4, double_1, bool0: false);
-                unitPoint4 = HitUtil.LineEndpointFloating(unitPoint5, num3, 0.0, bool0: false);
+                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, roundToWhole: false);
+                unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, double_1, roundToWhole: false);
+                unitPoint3 = HitUtil.LineEndpointFloating(unitPoint5, num4, double_1, roundToWhole: false);
+                unitPoint4 = HitUtil.LineEndpointFloating(unitPoint5, num3, 0.0, roundToWhole: false);
             }
             SetProjectionPoints(unitPoint, unitPoint2, unitPoint3, unitPoint4);
         }
@@ -709,8 +709,8 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             double num = ConversionHelper.DegressToRadians(-90.0);
             double num2 = ConversionHelper.DegressToRadians(90.0);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num, 0.0, bool0: false);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num2, double_1, bool0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num, 0.0, roundToWhole: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(CornerConnectingPoint, num2, double_1, roundToWhole: false);
             CreateProjectionLines(unitPoint, unitPoint2);
         }
 
@@ -1838,8 +1838,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint second = UnitPoint.Empty;
             double angle = LineHelper.LineAngleR(lineDirection.X1, lineDirection.Y1, lineDirection.X2, lineDirection.Y2, 0.0);
             double length = lineParam.Length;
-            UnitPoint ahead = HitUtil.LineEndpointFloating(lineParam.StartPoint, angle, length, bool0: false);
-            UnitPoint behind = HitUtil.LineEndpointFloating(lineParam.StartPoint, angle + Math.PI, length, bool0: false);
+            UnitPoint ahead = HitUtil.LineEndpointFloating(lineParam.StartPoint, angle, length, roundToWhole: false);
+            UnitPoint behind = HitUtil.LineEndpointFloating(lineParam.StartPoint, angle + Math.PI, length, roundToWhole: false);
             LightLineParameter line = new(ahead.XWhole, ahead.YWhole, behind.XWhole, behind.YWhole);
             if (ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, line, CommonConstants.IntersectionTestTolerance,
                 ref first, ref second) > 0)

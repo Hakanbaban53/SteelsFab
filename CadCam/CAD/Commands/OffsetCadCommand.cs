@@ -328,7 +328,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             PointTool pointTool = (PointTool)pointTool_0.Clone();
             double double_1 = LineHelper.LineAngleR(pointTool.PointParam.Point, unitPoint_1, 0.0);
-            pointTool.PointParam.Point = HitUtil.LineEndpointFloating(pointTool.PointParam.Point, double_1, double_0, bool0: false);
+            pointTool.PointParam.Point = HitUtil.LineEndpointFloating(pointTool.PointParam.Point, double_1, double_0, roundToWhole: false);
             return pointTool;
         }
 

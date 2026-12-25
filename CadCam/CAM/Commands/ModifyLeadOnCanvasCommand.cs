@@ -356,12 +356,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (leadIn)
                     {
                         line.LineParam.StartPoint = HitUtil.LineEndpointFloating(line.LineParam.EndPoint,
-                            ConversionHelper.DegressToRadians(angle + 180), editedLine.LineParam.Length, bool0: false);
+                            ConversionHelper.DegressToRadians(angle + 180), editedLine.LineParam.Length, roundToWhole: false);
                     }
                     else
                     {
                         line.LineParam.EndPoint = HitUtil.LineEndpointFloating(line.LineParam.StartPoint,
-                            ConversionHelper.DegressToRadians(angle), editedLine.LineParam.Length, bool0: false);
+                            ConversionHelper.DegressToRadians(angle), editedLine.LineParam.Length, roundToWhole: false);
                     }
                     result = line;
                     break;
@@ -1561,7 +1561,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (!leadOut)
                     {
                         lineParam.StartPoint = collapsed ? lineParam.EndPoint : HitUtil.LineEndpointFloating(
-                            lineParam.EndPoint, ConversionHelper.DegressToRadians(angle + 180.0), length, bool0: false);
+                            lineParam.EndPoint, ConversionHelper.DegressToRadians(angle + 180.0), length, roundToWhole: false);
                     }
                     geometry.ShapeParam = lineParam;
                     break;
@@ -1799,7 +1799,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (!bool_4)
                 {
-                    UnitPoint startPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(num + 180.0), double_0, bool0: false);
+                    UnitPoint startPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(num + 180.0), double_0, roundToWhole: false);
                     lineParameter.StartPoint = startPoint;
                 }
                 drawObject.ShapeParam = lineParameter;

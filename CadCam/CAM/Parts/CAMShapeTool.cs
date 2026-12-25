@@ -765,8 +765,8 @@ namespace SteelsFab.CadCam.CAM.Parts
             double double_ = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
             double num2 = LineHelper.LineAngleR(unitPoint_0, unitPoint_1, 0.0);
-            UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_0, num2 + num + Math.PI, double_, bool0: false);
-            UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_0, num2 - num + Math.PI, double_, bool0: false);
+            UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_0, num2 + num + Math.PI, double_, roundToWhole: false);
+            UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_0, num2 - num + Math.PI, double_, roundToWhole: false);
             context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint_0), CanvasContour.ToContourPoint(unitPoint_2));
             context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint_0), CanvasContour.ToContourPoint(unitPoint_3));
         }

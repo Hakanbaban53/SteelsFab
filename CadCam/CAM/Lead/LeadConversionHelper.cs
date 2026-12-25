@@ -485,7 +485,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             CurveParameter curveParam = ((CurveTool)idrawObject_1).CurveParam;
                             double num6 = LineHelper.LineAngle(curveParam.CenterPoint, leadPoint_0.LiloPointOnShape);
                             double num7 = BevelShapeHelper.Smethod11(idrawObject_1);
-                            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(curveParam.CenterPoint, ConversionHelper.DegressToRadians(num6), curveParam.Radius + num7 + CommonConstants.MMScan, bool0: false);
+                            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(curveParam.CenterPoint, ConversionHelper.DegressToRadians(num6), curveParam.Radius + num7 + CommonConstants.MMScan, roundToWhole: false);
                             if (closeShapeTool_0.IsPointInside(unitPoint_))
                             {
                                 num6 += 180.0;
@@ -531,7 +531,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         CurveParameter curveParam2 = ((CurveTool)idrawObject_1).CurveParam;
                         double num14 = LineHelper.LineAngle(curveParam2.CenterPoint, leadPoint_0.LiloPointOnShape);
                         double num15 = BevelShapeHelper.Smethod11(idrawObject_1);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(curveParam2.CenterPoint, ConversionHelper.DegressToRadians(num14), curveParam2.Radius + num15 + CommonConstants.MMScan, bool0: false);
+                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(curveParam2.CenterPoint, ConversionHelper.DegressToRadians(num14), curveParam2.Radius + num15 + CommonConstants.MMScan, roundToWhole: false);
                         if (closeShapeTool_0.IsPointInside(unitPoint_2))
                         {
                             num14 += 180.0;
@@ -873,7 +873,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         CurveParameter curveParam = ((CurveTool)idrawObject_1).CurveParam;
                         double num10 = LineHelper.LineAngle(curveParam.CenterPoint, leadPoint_0.LiPointOnShape);
                         double num11 = BevelShapeHelper.Smethod11(idrawObject_1);
-                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(curveParam.CenterPoint, ConversionHelper.DegressToRadians(num10), curveParam.Radius + num11 + CommonConstants.MMScan, bool0: false);
+                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(curveParam.CenterPoint, ConversionHelper.DegressToRadians(num10), curveParam.Radius + num11 + CommonConstants.MMScan, roundToWhole: false);
                         if (closeShapeTool_0.IsPointInside(unitPoint_))
                         {
                             num10 += 180.0;
@@ -920,7 +920,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     CurveParameter curveParam2 = ((CurveTool)idrawObject_1).CurveParam;
                     double num18 = LineHelper.LineAngle(curveParam2.CenterPoint, leadPoint_0.LoPointOnShape);
                     double num19 = BevelShapeHelper.Smethod11(idrawObject_1);
-                    UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(curveParam2.CenterPoint, ConversionHelper.DegressToRadians(num18), curveParam2.Radius + num19 + CommonConstants.MMScan, bool0: false);
+                    UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(curveParam2.CenterPoint, ConversionHelper.DegressToRadians(num18), curveParam2.Radius + num19 + CommonConstants.MMScan, roundToWhole: false);
                     if (closeShapeTool_0.IsPointInside(unitPoint_2))
                     {
                         num18 += 180.0;

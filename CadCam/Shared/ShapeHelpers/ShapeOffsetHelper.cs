@@ -949,7 +949,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 num3 -= 360.0;
             }
-            return HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(num3), double0, bool0: false);
+            return HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(num3), double0, roundToWhole: false);
         }
 
         public static LineTool GetLineSegmentFragmentFromCurve(CurveTool curveTool0, bool bool0)

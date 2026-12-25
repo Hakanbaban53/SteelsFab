@@ -323,7 +323,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 double num = LineHelper.LineAngle(Arc3Param.CenterPoint, Arc3Param.P2);
                 if (arcParameter.IsAngleOnArc(num, 0.0))
                 {
-                    UnitPoint p = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, bool0: false);
+                    UnitPoint p = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, roundToWhole: false);
                     arc3Parameter = new Arc3Parameter(Arc3Param.Arc3Type, arcParameter.StartPoint, p, arcParameter.EndPoint);
                 }
                 else
@@ -402,7 +402,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     for (num2 = 90; num < Arc3Param.EndAngle; num += num2)
                     {
                         double double_ = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_, Arc3Param.Radius, bool0: false);
+                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_, Arc3Param.Radius, roundToWhole: false);
                         QuadrantSnapPoint item4 = new(this, unitPoint_);
                         list.Add(item4);
                     }
@@ -410,7 +410,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     for (num = arcBisectorAngle - -90.0; num > Arc3Param.StartAngle; num += num2)
                     {
                         double double_2 = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_2, Arc3Param.Radius, bool0: false);
+                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_2, Arc3Param.Radius, roundToWhole: false);
                         QuadrantSnapPoint item5 = new(this, unitPoint_2);
                         list.Add(item5);
                     }

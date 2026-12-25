@@ -150,7 +150,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
                 case CommandEnums.CommandStatusExtended.Step2:
                     if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), PointHelper.Distance(ReferencePoint.Point, mousePoint), bool0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), PointHelper.Distance(ReferencePoint.Point, mousePoint), roundToWhole: false);
                     }
                     else
                     {

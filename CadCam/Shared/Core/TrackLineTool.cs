@@ -200,7 +200,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (flag)
             {
-                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(double_), num, bool0: false);
+                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(double_), num, roundToWhole: false);
             }
             LineParam.EndPoint = empty;
             SetMouseHover(isTrue: true);
@@ -371,7 +371,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     distanceValue -= remainder;
                 }
                 distance = Convert.ToDouble(distanceValue).RoundToSmallPrecision();
-                mousePoint = HitUtil.LineEndpointFloating(sourcePoint.SnapPoint, ConversionHelper.DegressToRadians(angle), distance, bool0: false);
+                mousePoint = HitUtil.LineEndpointFloating(sourcePoint.SnapPoint, ConversionHelper.DegressToRadians(angle), distance, roundToWhole: false);
             }
 
             return mousePoint;

@@ -9101,7 +9101,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                     {
                         CircleParameter circleParam = circle.CircleParam;
-                        return HitUtil.LineEndpointFloating(circleParam.CenterPoint, 0.0, circleParam.Radius, bool0: false);
+                        return HitUtil.LineEndpointFloating(circleParam.CenterPoint, 0.0, circleParam.Radius, roundToWhole: false);
                     }
                 case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                     return arc.ArcParam.ArcCenter;

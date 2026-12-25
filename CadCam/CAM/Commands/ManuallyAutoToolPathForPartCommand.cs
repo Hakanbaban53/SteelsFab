@@ -99,8 +99,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             RectangleF boundingBox = closeShapeTool_0.BoundingBox;
             double double_ = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;
             double num = LineHelper.LineAngleR(closeShapeTool_0.CenterOfGravityPoint, unitPoint_1, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, num, double_, bool0: true);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, bool0: true);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, num, double_, roundToWhole: true);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, roundToWhole: true);
             LightLineParameter lightLineParameter_ = new(p, p2);
             return Smethod1(closeShapeTool_0, lightLineParameter_)
                 .OrderBy(point => PointHelper.Distance(point, unitPoint_1)).FirstOrDefault(UnitPoint.Empty);

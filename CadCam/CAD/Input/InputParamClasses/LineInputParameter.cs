@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 _length = value;
                 if (ParameterHelper.IsValidStartPoint(Xs, Ys) && ParameterHelper.IsValidValue(_angle))
                 {
-                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(_angle), value, bool0: false);
+                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(_angle), value, roundToWhole: false);
                     Xe = unitPoint.XWhole;
                     Ye = unitPoint.YWhole;
                 }
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 _angle = value;
                 if (ParameterHelper.IsValidStartPoint(Xs, Ys) && ParameterHelper.IsValidValue(value) && ParameterHelper.IsValidValue(_length))
                 {
-                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(value), _length, bool0: false);
+                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(value), _length, roundToWhole: false);
                     Xe = unitPoint.XWhole;
                     Ye = unitPoint.YWhole;
                 }

@@ -8549,7 +8549,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (TryCopyModifiedState(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -8664,7 +8664,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, num2, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, num2, MExtraOffsetDistance, lineTool_0, curveTool_0, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -8825,7 +8825,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -8979,7 +8979,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, num3, MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, num3, MExtraOffsetDistance, curveTool_0, curveTool_1, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -9143,7 +9143,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, isOuter: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -9294,7 +9294,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, isOuter: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -12224,7 +12224,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (TryCopyModifiedState(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12333,7 +12333,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, double_, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, double_, MExtraOffsetDistance, lineTool_0, curveTool_0, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12463,7 +12463,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, num4, MExtraOffsetDistance, lineTool_0, curveTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineArc, num4, MExtraOffsetDistance, lineTool_0, curveTool_0, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12593,7 +12593,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12722,7 +12722,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (flag2)
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcLine, num4, MExtraOffsetDistance, curveTool_0, lineTool_0, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12825,7 +12825,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (TryCopyModifiedState(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -12922,7 +12922,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = unitPoint_0;
                 if (TryCopyModifiedState(leadPoint_1, MOldLeadPoint))
                 {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, bool_2: false, configuration_0.IsLaserMachine));
+                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.ArcArc, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, curveTool_0, curveTool_1, isOuter: false, configuration_0.IsLaserMachine));
                     if (leadFormulaOutput == null)
                     {
                         return false;
@@ -13042,7 +13042,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, isOuter: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -13198,7 +13198,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Circle, double_, MExtraOffsetDistance, circleTool_0, null, isOuter: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;
@@ -13329,7 +13329,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_ = LeadFormulas.Smethod1(configuration_0, bool_0: false);
             if (flag2)
             {
-                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, bool_2: false, configuration_0.IsLaserMachine));
+                LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.Ellipse, double_, MExtraOffsetDistance, ellipseTool_0, null, isOuter: false, configuration_0.IsLaserMachine));
                 if (leadFormulaOutput == null)
                 {
                     return false;

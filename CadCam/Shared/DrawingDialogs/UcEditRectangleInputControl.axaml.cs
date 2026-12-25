@@ -105,18 +105,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked && RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        UnitPoint unitPoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(mousePoint.X, StartPoint.Point.Y))), RectangleWidth.Value, bool0: false);
-                        UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(StartPoint.Point.X, mousePoint.Y))), RectangleHeight.Value, bool0: false);
+                        UnitPoint unitPoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(mousePoint.X, StartPoint.Point.Y))), RectangleWidth.Value, roundToWhole: false);
+                        UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(StartPoint.Point.X, mousePoint.Y))), RectangleHeight.Value, roundToWhole: false);
                         mousePoint = new UnitPoint(unitPoint.X, unitPoint2.Y);
                     }
                     else if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked && RectangleHeight.Status == CommandEnums.InputPropertyStatus.Unlocked)
                     {
-                        mousePoint = new UnitPoint(HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(mousePoint.X, StartPoint.Point.Y))), RectangleWidth.Value, bool0: false).X, mousePoint.Y);
+                        mousePoint = new UnitPoint(HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(mousePoint.X, StartPoint.Point.Y))), RectangleWidth.Value, roundToWhole: false).X, mousePoint.Y);
                         RectangleHeight.SetValue(Math.Abs(StartPoint.Point.Y - mousePoint.Y));
                     }
                     else if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Unlocked && RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(StartPoint.Point.X, mousePoint.Y))), RectangleHeight.Value, bool0: false);
+                        UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(StartPoint.Point, new UnitPoint(StartPoint.Point.X, mousePoint.Y))), RectangleHeight.Value, roundToWhole: false);
                         mousePoint = new UnitPoint(mousePoint.X, unitPoint3.Y);
                         RectangleWidth.SetValue(Math.Abs(StartPoint.Point.X - mousePoint.X));
                     }

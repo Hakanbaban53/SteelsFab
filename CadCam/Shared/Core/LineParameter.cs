@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocCategory("Line")]
         public double Length
         {
-            get => PointHelper.Distance(StartPoint, EndPoint, bool0: true).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, bool0: false);
+            get => PointHelper.Distance(StartPoint, EndPoint, bool0: true).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, roundToWhole: false);
         }
 
         [LocalizedDisplayName("Angle")]
@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDescription("Angle")]
         public double Angle
         {
-            get => LineHelper.LineAngle(StartPoint, EndPoint).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(value), Length, bool0: false);
+            get => LineHelper.LineAngle(StartPoint, EndPoint).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(value), Length, roundToWhole: false);
         }
 
         [LocCategory("Points")]

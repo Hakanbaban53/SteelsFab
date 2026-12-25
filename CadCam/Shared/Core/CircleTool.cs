@@ -284,7 +284,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 for (; i < 359; i += num)
                 {
                     double double_ = ConversionHelper.DegressToRadians(i);
-                    UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool0: false);
+                    UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, roundToWhole: false);
                     ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? new VertexSnapPoint(this, unitPoint_) : ((SnapPointBase)new QuadrantSnapPoint(this, unitPoint_));
                     list.Add(snapPoint);
                 }
@@ -335,7 +335,7 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int num = 90; i < 359; i += num)
             {
                 double double_ = ConversionHelper.DegressToRadians(i);
-                UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool0: false);
+                UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, roundToWhole: false);
                 ISnapPoint snapPoint = new VertexSnapPoint(this, unitPoint_);
                 list.Add(snapPoint);
             }
@@ -345,7 +345,7 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int num = 45; i < 359; i += num)
             {
                 double double_2 = ConversionHelper.DegressToRadians(i);
-                UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, bool0: false);
+                UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, roundToWhole: false);
                 ISnapPoint snapPoint2 = new VertexSnapPoint(this, unitPoint_2);
                 list.Add(snapPoint2);
             }

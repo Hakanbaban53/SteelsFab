@@ -6,78 +6,78 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class OpenShapeHelper
     {
-        public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> list0)
+        public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> shapes)
         {
-            list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
-            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list0, CommonConstants.CheckCloseShapeTolerance);
-            connectedShapes.ForEach(closeShapeTool_0 =>
+            shapes = [.. shapes.Where(drawObject => drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
+            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(shapes, CommonConstants.CheckCloseShapeTolerance);
+            connectedShapes.ForEach(shape =>
             {
-                closeShapeTool_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
+                shape.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             });
             return connectedShapes;
         }
 
-        public static List<CloseShapeTool> GetOpenCloseShapes(IReadOnlyList<IDrawObject> list0)
+        public static List<CloseShapeTool> GetOpenCloseShapes(IReadOnlyList<IDrawObject> shapes)
         {
-            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list0, CommonConstants.CheckCloseShapeTolerance);
+            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(shapes, CommonConstants.CheckCloseShapeTolerance);
             if (connectedShapes.IsNullOrEmpty())
             {
                 return [];
             }
-            connectedShapes.ForEach(closeShapeTool_0 =>
+            connectedShapes.ForEach(shape =>
             {
-                closeShapeTool_0.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
+                shape.OperationMode.Mode = CommonEnums.EOperationMode.OpenShape;
             });
             return connectedShapes;
         }
 
-        public static List<CloseShapeTool>? GetOpenShapesForPointTool(IReadOnlyList<CloseShapeTool> list0)
+        public static List<CloseShapeTool>? GetOpenShapesForPointTool(IReadOnlyList<CloseShapeTool> shapes)
         {
-            if (list0.IsNullOrEmpty())
+            if (shapes.IsNullOrEmpty())
             {
                 return null;
             }
-            List<CloseShapeTool> list = [];
-            foreach (CloseShapeTool item in list0)
+            List<CloseShapeTool> matches = [];
+            foreach (CloseShapeTool shape in shapes)
             {
-                if (item.CloseShapeParam.DrawingObjects.Count == 1)
+                if (shape.CloseShapeParam.DrawingObjects.Count == 1)
                 {
-                    IDrawObject idrawObject_ = item.CloseShapeParam.DrawingObjects[0];
-                    if (Smethod0(idrawObject_))
+                    IDrawObject drawObject = shape.CloseShapeParam.DrawingObjects[0];
+                    if (IsPointCircle(drawObject))
                     {
-                        list.Add(item);
+                        matches.Add(shape);
                     }
                 }
             }
-            return list;
+            return matches;
         }
 
-        public static List<CloseShapeTool>? GetOpenShapesWithoutPointTool(IReadOnlyList<CloseShapeTool> list0)
+        public static List<CloseShapeTool>? GetOpenShapesWithoutPointTool(IReadOnlyList<CloseShapeTool> shapes)
         {
-            if (list0.IsNullOrEmpty())
+            if (shapes.IsNullOrEmpty())
             {
                 return null;
             }
-            List<CloseShapeTool> list = [.. list0];
-            for (int i = 0; i < list.Count; i++)
+            List<CloseShapeTool> matches = [.. shapes];
+            for (int i = 0; i < matches.Count; i++)
             {
-                CloseShapeTool closeShapeTool = list[i];
+                CloseShapeTool closeShapeTool = matches[i];
                 if (closeShapeTool.CloseShapeParam.DrawingObjects.Count == 1)
                 {
-                    IDrawObject idrawObject_ = closeShapeTool.CloseShapeParam.DrawingObjects[0];
-                    if (Smethod0(idrawObject_))
+                    IDrawObject drawObject = closeShapeTool.CloseShapeParam.DrawingObjects[0];
+                    if (IsPointCircle(drawObject))
                     {
-                        list.RemoveAt(i);
+                        matches.RemoveAt(i);
                         i--;
                     }
                 }
             }
-            return list;
+            return matches;
         }
 
-        private static bool Smethod0(IDrawObject idrawObject_0)
+        private static bool IsPointCircle(IDrawObject drawObject)
         {
-            return idrawObject_0.ObjectTypePresentingFor == CommonEnums.EShape.Point && idrawObject_0.ObjectType == CommonEnums.EShape.Circle;
+            return drawObject.ObjectTypePresentingFor == CommonEnums.EShape.Point && drawObject.ObjectType == CommonEnums.EShape.Circle;
         }
 
     }

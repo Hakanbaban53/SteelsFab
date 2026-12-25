@@ -49,12 +49,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 double double_ = curveTool.CurveParam.Radius - line.LineParam.Length;
                 double angle = line.LineParam.Angle;
-                UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(angle), double_, bool0: false);
+                UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(angle), double_, roundToWhole: false);
                 lineTool = LineTool.GetLine(new LineParameter(unitPoint0, p));
             }
             else
             {
-                UnitPoint p2 = HitUtil.LineEndpointFloating(curveTool.CurveParam.CenterPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle), curveTool.CurveParam.Radius, bool0: false);
+                UnitPoint p2 = HitUtil.LineEndpointFloating(curveTool.CurveParam.CenterPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle), curveTool.CurveParam.Radius, roundToWhole: false);
                 lineTool = LineTool.GetLine(new LineParameter(unitPoint0, p2));
             }
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
