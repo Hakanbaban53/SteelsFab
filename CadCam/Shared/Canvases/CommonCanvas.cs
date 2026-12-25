@@ -3163,7 +3163,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     continue;
                 }
 
-                if (data.CanEditInCad && ShapeFinder.Smethod21(this, data, unitPoint1))
+                if (data.CanEditInCad && ShapeFinder.IsUnderPoint(this, data, unitPoint1))
                 {
                     DataModel.AddToMouseHoverList(data);
                 }

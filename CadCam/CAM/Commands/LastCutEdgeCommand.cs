@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool Method7(CamCanvas wpfcamCanvas_0, UnitPoint mousePoint)
         {
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, mousePoint);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wpfcamCanvas_0, mousePoint);
             if (@class == null)
             {
                 return false;
@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, mousePoint, wpfcamCanvas_0, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, mousePoint, wpfcamCanvas_0, null, num);
             if (class2 == null)
             {
                 return false;
@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_0, unitPoint_1);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wpfcamCanvas_0, unitPoint_1);
             if (@class == null)
             {
                 return false;
@@ -305,7 +305,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wpfcamCanvas_0, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, unitPoint_1, wpfcamCanvas_0, null, num);
             if (class2 == null)
             {
                 return false;

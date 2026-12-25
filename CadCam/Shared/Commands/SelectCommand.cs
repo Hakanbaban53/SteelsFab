@@ -363,7 +363,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
                             UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-                            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
+                            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
                             if (@class != null)
                             {
                                 wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;
@@ -385,7 +385,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 if (HitList.IsNullOrEmpty())
                 {
-                    ShapeFinder.ShapeHit? class2 = ShapeFinder.Smethod_9(CurrentCanvas as CamCanvas, MousePoint, bool_0: false);
+                    ShapeFinder.ShapeHit? class2 = ShapeFinder.FindBorderHit(CurrentCanvas as CamCanvas, MousePoint, bool_0: false);
                     if (class2 == null)
                     {
                         return;
@@ -478,7 +478,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             IDrawObject idrawObject_ = CurrentCanvas.DataModel.SelectedObjects.First();
                             UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-                            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
+                            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
                             if (@class != null)
                             {
                                 wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;

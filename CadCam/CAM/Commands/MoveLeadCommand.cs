@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint_1);
             if (@class == null)
             {
                 return;

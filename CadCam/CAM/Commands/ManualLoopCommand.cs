@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, MousePoint);
             if (@class == null || @class.Boolean_0)
             {
                 return;
@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, wPFCamCanvas, null, num);
             if (class2 == null || class2.Boolean_0)
             {
                 return;
@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag = true;
                 bool flag2 = false;
                 CloseShapeTool? closeShapeTool = null;
-                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
+                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, wPFCamCanvas, null, num);
                 if (class2 == null)
                 {
                     if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
@@ -302,7 +302,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint_0.ChildLeadPoint.DrawObjects);
             }
-            int num = ShapeFinder.Smethod8(closeShapeTool, unitPoint_1, double_0);
+            int num = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint_1, double_0);
             if (num < 0)
             {
                 return false;

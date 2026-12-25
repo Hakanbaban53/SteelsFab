@@ -1446,9 +1446,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         private List<IDrawObject>? Method66(UnitPoint unitPoint_1)
         {
-            List<CAMShapeTool>? list = ShapeFinder.Smethod12(this, unitPoint_1);
-            List<CloseShapeTool>? list2 = ShapeFinder.Smethod14(list, unitPoint_1);
-            return ShapeFinder.Smethod17(this, list2, unitPoint_1);
+            List<CAMShapeTool>? list = ShapeFinder.FindShapesAt(this, unitPoint_1);
+            List<CloseShapeTool>? list2 = ShapeFinder.FindContoursAt(list, unitPoint_1);
+            return ShapeFinder.FindContourObjectsAt(this, list2, unitPoint_1);
         }
 
         public override CommonEnums.SnapPointMode GetSnapPointMode(IDrawObject drawingObject)

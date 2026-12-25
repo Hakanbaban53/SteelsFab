@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method_1()
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            ShapeFinder.CloseShapeHit? class2134_0 = ShapeFinder.Smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
+            ShapeFinder.CloseShapeHit? class2134_0 = ShapeFinder.FindSegmentHit(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
             if (class2134_0 == null)
             {
                 return;
@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<MicroJointDeletion> list3 = [];
             foreach (CAMShapeTool item in list)
             {
-                class2134_0 = ShapeFinder.Smethod_4(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
+                class2134_0 = ShapeFinder.HitSegment(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
                 if (class2134_0 == null)
                 {
                     continue;

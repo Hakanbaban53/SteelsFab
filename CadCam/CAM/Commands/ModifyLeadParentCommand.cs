@@ -128,7 +128,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 runningEditor = pending;
                 return;
             }
-            if (ShapeFinder.Smethod1(point, canvas) != null)
+            if (ShapeFinder.FindOutlineHit(point, canvas) != null)
             {
                 LeadHelper.InitializeLeadValidationParameters(canvas);
                 canvas.SetDrawingShape(CommonEnums.EShape.LeadInLeadOut);

@@ -797,7 +797,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return connectingResult2;
                 }
-                ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, MousePoint);
+                ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, MousePoint);
                 if (@class == null || @class.Boolean_0)
                 {
                     connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(connectingResult2.OuterCloseShapeDrawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
@@ -808,7 +808,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     num = 3.0;
                 }
-                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, MousePoint, wPFCamCanvas, null, num);
+                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, wPFCamCanvas, null, num);
                 if (class2 == null || class2.Boolean_0)
                 {
                     return connectingResult2;
@@ -824,7 +824,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         list2 = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.EArc3PDirection.kCW, bool0: true);
                         closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list2);
-                        int num2 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_5, num);
+                        int num2 = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint_5, num);
                         int_ = num2;
                     }
                 }
@@ -833,7 +833,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     List<IDrawObject> list4 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list4);
-                    int num3 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_5, num);
+                    int num3 = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint_5, num);
                     int_ = num3;
                     connectingResult2.OuterCloseShapeDrawObjects = list4;
                 }

@@ -1280,7 +1280,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (num < list_0.Count)
                 {
                     UnitPoint unitPoint_1 = list_0[num];
-                    ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod1(unitPoint_1, wpfcamCanvas_1);
+                    ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(unitPoint_1, wpfcamCanvas_1);
                     if (@class != null)
                     {
                         IDrawObject iDrawObject_ = @class.IDrawObject_0;

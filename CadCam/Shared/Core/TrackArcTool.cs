@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 List<IDrawObject> list = [];
                 IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true) ?? [];
-                neighbourDrawingObjects = ShapeFinder.Smethod20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
+                neighbourDrawingObjects = ShapeFinder.FilterUnderPoint(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
                 if (!neighbourDrawingObjects.IsNullOrEmpty())
                 {
                     list.AddRange(neighbourDrawingObjects);

@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_, unitPoint_1);
+                ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wpfcamCanvas_, unitPoint_1);
                 if (@class != null && @class.BevelCuttingType_0 == BevelCuttingType.Side)
                 {
                     Method8(wpfcamCanvas_, @class, unitPoint_1);

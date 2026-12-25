@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             List<IDrawObject> list = [.. DataModel.MouseHoverObjects];
             if (list.IsNullOrEmpty())
             {
-                list = ShapeFinder.Smethod20(this, DataModel.ImageLayer.Objects, mousePoint);
+                list = ShapeFinder.FilterUnderPoint(this, DataModel.ImageLayer.Objects, mousePoint);
             }
             list ??= [];
             bool flag = Method_46();
@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
             if (CurrentCommand is DrawCommand && (snapPointSettings.TemporaryTrackSnapPointEnable || snapPointSettings.ExtensionSnapPointEnable))
             {
-                List<IDrawObject> list2 = ShapeFinder.Smethod19(this, DataModel.SnapPointLayer, mousePoint);
+                List<IDrawObject> list2 = ShapeFinder.FindLayerObjectsAt(this, DataModel.SnapPointLayer, mousePoint);
                 if (!list2.IsNullOrEmpty())
                 {
                     list.AddRange(list2);

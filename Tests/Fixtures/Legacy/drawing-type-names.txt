@@ -259,7 +259,6 @@ SteelsCAM.CadCam.RemnantTool
 SteelsCAM.CadCam.Rendering.IBusyIndicator
 SteelsCAM.CadCam.RoundCornerLinesInputValues
 SteelsCAM.CadCam.ScaleInputParam
-SteelsCAM.CadCam.ShapeHelpers.OffsetCAD+Class1296+Enum14
 SteelsCAM.CadCam.ShapeHelpers.OffsetHelper+DisconnectedPoints
 SteelsCAM.CadCam.ShapeHelpers.ShapeHelper+VertexConnection+ConnectionType
 SteelsCAM.CadCam.ShapeHelpers.ShapeHelperEnums+IntersectionStatus

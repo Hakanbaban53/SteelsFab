@@ -80,7 +80,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 List<IDrawObject> list = [];
                 IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true) ?? [];
-                neighbourDrawingObjects = ShapeFinder.Smethod20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
+                neighbourDrawingObjects = ShapeFinder.FilterUnderPoint(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
                 if (!neighbourDrawingObjects.IsNullOrEmpty())
                 {
                     list.AddRange(neighbourDrawingObjects);
@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return false;
             }
-            if (!ShapeFinder.Smethod21(wpfcadCanvas_0, this, wpfcadCanvas_0.MousePoint))
+            if (!ShapeFinder.IsUnderPoint(wpfcadCanvas_0, this, wpfcadCanvas_0.MousePoint))
             {
                 return false;
             }

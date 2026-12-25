@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
 
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint_1);
             if (@class == null)
             {
                 return false;
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = 3.0;
             }
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, num);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, unitPoint_1, wPFCamCanvas, null, num);
             if (class2 == null)
             {
                 return false;
@@ -491,7 +491,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private bool Method11(UnitPoint unitPoint_1)
         {
             CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wpfcamCanvas_, unitPoint_1);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wpfcamCanvas_, unitPoint_1);
             return @class != null && @class.BevelCuttingType_0 != BevelCuttingType.Side && @class.IDrawObject_1 is CloseShapeTool;
         }
     }

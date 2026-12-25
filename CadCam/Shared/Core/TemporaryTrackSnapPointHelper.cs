@@ -388,7 +388,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private static void Smethod12(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
         {
-            List<IDrawObject>? list = ShapeFinder.Smethod22(wpfcadCanvas_0, wpfcadCanvas_0.DataModel.ActiveDrawingObjects, isnapPoint_0.SnapPoint);
+            List<IDrawObject>? list = ShapeFinder.FilterPointInObject(wpfcadCanvas_0, wpfcadCanvas_0.DataModel.ActiveDrawingObjects, isnapPoint_0.SnapPoint);
             if (list == null || list.Count == 0)
             {
                 return;

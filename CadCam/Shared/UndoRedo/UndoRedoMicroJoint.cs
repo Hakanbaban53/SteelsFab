@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             if (icanvas_0 is CamCanvas wpfcamCanvas_)
             {
-                ShapeFinder.Smethod23(wpfcamCanvas_, _camShapeUniqeId)?.CAMShapeParam.SetDirty(isDirty: true);
+                ShapeFinder.FindShapeByUniqueId(wpfcamCanvas_, _camShapeUniqeId)?.CAMShapeParam.SetDirty(isDirty: true);
             }
         }
     }

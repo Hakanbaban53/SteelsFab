@@ -1967,7 +1967,7 @@ namespace SteelsFab.Tests
         [Fact]
         public void CamHitTestReturnsNoShapeWithoutACanvas()
         {
-            Assert.Null(ShapeFinder.Smethod_9(null, new UnitPoint(2, 3)));
+            Assert.Null(ShapeFinder.FindBorderHit(null, new UnitPoint(2, 3)));
         }
 
         [Fact]

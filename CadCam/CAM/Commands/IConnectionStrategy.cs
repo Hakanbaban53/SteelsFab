@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 CloseShapeTool closeShapeTool = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloneWithSameId();
                 List<IDrawObject> list2 = closeShapeTool.CloseShapeParam.DrawingObjects;
-                int num2 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_0, num);
+                int num2 = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint_0, num);
                 if (num2 == -1)
                 {
                     return connectingResult2;
@@ -228,7 +228,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         list2 = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.EArc3PDirection.kCW, bool0: true);
                         closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list2);
-                        int num3 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_0, num);
+                        int num3 = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint_0, num);
                         num2 = num3;
                     }
                 }
@@ -237,7 +237,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     List<IDrawObject> list4 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list4);
-                    int num4 = ShapeFinder.Smethod8(closeShapeTool, unitPoint_0, num);
+                    int num4 = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint_0, num);
                     num2 = num4;
                     connectingResult2.OuterCloseShapeDrawObjects = list4;
                 }

@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void Method0(CamCanvas wPFCamCanvas, UnitPoint unitPoint_1)
         {
             double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint_1, bool_0: false);
             if (@class?.IDrawObject_0 is not CloseShapeTool closeShapeTool)
             {
                 return;
@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
                 return;
             }
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.Smethod7(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, unitPoint_1, wPFCamCanvas, null, hitWidth, bool_0: false);
             if (class2 == null || class2.Int32_0 < 0)
             {
                 return;

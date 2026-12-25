@@ -41,7 +41,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 wPFCamCanvas.CurrentShape = CommonEnums.EShape.LeadInLeadOut;
             }
-            ShapeFinder.ShapeHit? @class = ShapeFinder.Smethod1(unitPoint1, wPFCamCanvas, (camshapeTool_0, idrawObject_0) => camshapeTool_0.CAMShapeParam.CommonCutObjects != null && camshapeTool_0.CAMShapeParam.CommonCutObjects.Count != 0);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(unitPoint1, wPFCamCanvas, (camshapeTool_0, idrawObject_0) => camshapeTool_0.CAMShapeParam.CommonCutObjects != null && camshapeTool_0.CAMShapeParam.CommonCutObjects.Count != 0);
             if (@class != null)
             {
                 IDrawObject iDrawObject_ = @class.IDrawObject_0;

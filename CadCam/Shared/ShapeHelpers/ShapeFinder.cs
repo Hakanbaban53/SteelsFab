@@ -148,21 +148,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        internal static ShapeHit? Smethod1(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
+        internal static ShapeHit? FindOutlineHit(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
         {
-            List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
-            foreach (CAMShapeTool item in currentCamShapes)
-            {
-                ShapeHit? @class = Smethod2(unitPoint_0, item, wpfcamCanvas_0, func_0);
-                if (@class != null)
-                {
-                    return @class;
-                }
-            }
-            return null;
+            return wpfcamCanvas_0.GetCurrentCamShapes()
+                .Select(shape => HitOutline(unitPoint_0, shape, wpfcamCanvas_0, func_0))
+                .FirstOrDefault(hit => hit != null);
         }
 
-        internal static ShapeHit? Smethod2(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
+        internal static ShapeHit? HitOutline(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
         {
             IDrawObject? idrawObject_ = null;
             double double_ = 0.0;
@@ -187,46 +180,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new ShapeHit(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_);
         }
 
-        internal static CloseShapeHit? Smethod_3(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
+        internal static CloseShapeHit? FindSegmentHit(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            ShapeHit? @class = Smethod1(unitPoint_0, wpfcamCanvas_0, func_0);
-            if (@class != null && @class.IDrawObject_0 is CloseShapeTool)
-            {
-                CloseShapeTool closeShapeTool = (CloseShapeTool)@class.IDrawObject_0;
-                int num = Smethod8(closeShapeTool, unitPoint_0, hitWidth, func_1);
-                return num == -1 ? null : new CloseShapeHit(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
-            }
-            return null;
+            ShapeHit? hit = FindOutlineHit(unitPoint_0, wpfcamCanvas_0, func_0);
+            return hit?.IDrawObject_0 is CloseShapeTool ? GetSegmentHit(hit, unitPoint_0, wpfcamCanvas_0, func_1) : null;
         }
 
-        internal static CloseShapeHit? Smethod_4(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
+        internal static CloseShapeHit? HitSegment(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
-            ShapeHit? @class = Smethod2(unitPoint_0, camshapeTool_0, wpfcamCanvas_0, func_0);
-            if (@class == null)
-            {
-                return null;
-            }
-            CloseShapeTool closeShapeTool = (CloseShapeTool)@class.IDrawObject_0;
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = Smethod8(closeShapeTool, unitPoint_0, hitWidth, func_1);
-            return num == -1 ? null : new CloseShapeHit(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
+            ShapeHit? hit = HitOutline(unitPoint_0, camshapeTool_0, wpfcamCanvas_0, func_0);
+            return hit == null ? null : GetSegmentHit(hit, unitPoint_0, wpfcamCanvas_0, func_1);
         }
 
-        internal static CloseShapeHit? Smethod7(ShapeHit class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool>? func_0 = null, double double_0 = -1.0, bool bool_0 = true)
+        internal static CloseShapeHit? GetSegmentHit(ShapeHit class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool>? func_0 = null, double double_0 = -1.0, bool bool_0 = true)
         {
             if (double_0 == -1.0)
             {
                 double_0 = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             }
             CloseShapeTool closeShapeTool = (CloseShapeTool)class2133_0.IDrawObject_0;
-            int num = Smethod8(closeShapeTool, unitPoint_0, double_0, func_0, bool_0);
+            int num = FindSegmentIndex(closeShapeTool, unitPoint_0, double_0, func_0, bool_0);
             return num == -1
                 ? null
                 : new CloseShapeHit(num, closeShapeTool, unitPoint_0, class2133_0.CAMShapeTool_0, class2133_0.Double_0, class2133_0.Boolean_0);
         }
 
-        internal static int Smethod8(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)
+        internal static int FindSegmentIndex(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)
         {
             IDrawObject? drawObject = null;
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
@@ -292,31 +271,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num;
         }
 
-        internal static ShapeHit? Smethod_9(CamCanvas? wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
+        internal static ShapeHit? FindBorderHit(CamCanvas? wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
         {
-            if (wpfcamCanvas_0 is null)
-            {
-                return null;
-            }
-
-            List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
-            return currentCamShapes.IsNullOrEmpty() ? null : Smethod10(wpfcamCanvas_0, currentCamShapes, unitPoint_0, bool_0, bool_1);
+            return wpfcamCanvas_0?.GetCurrentCamShapes()?
+                .Select(shape => HitBorder(wpfcamCanvas_0, shape, unitPoint_0, bool_0, bool_1))
+                .FirstOrDefault(hit => hit != null);
         }
 
-        private static ShapeHit? Smethod10(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
-        {
-            foreach (CAMShapeTool item in list_0)
-            {
-                ShapeHit? @class = Smethod11(wpfcamCanvas_0, item, unitPoint_0, bool_0, bool_1);
-                if (@class != null)
-                {
-                    return @class;
-                }
-            }
-            return null;
-        }
-
-        private static ShapeHit? Smethod11(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
+        private static ShapeHit? HitBorder(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
         {
             CAMShapeTool cAMShapeTool;
             IDrawObject? idrawObject_ = null;
@@ -335,7 +297,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new ShapeHit(idrawObject_ ?? throw new UnreachableException("A point on the border belongs to a shape."), unitPoint_0, cAMShapeTool, double_, bool_2, bevelCuttingType_, idrawObject_2);
         }
 
-        internal static List<CAMShapeTool>? Smethod12(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CAMShapeTool>? FindShapesAt(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             IEnumerable<RTreeNode> ienumerable_ = wpfcamCanvas_0.DataModel.ActiveLayer.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, wpfcamCanvas_0.CoOrdinateSys.GetHitWidth());
             List<IDrawObject> list = RTreeHelper.ExtractIDrawObjects(ienumerable_);
@@ -344,10 +306,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return null;
             }
             List<CAMShapeTool> list2 = [.. list.OfType<CAMShapeTool>()];
-            return list2.IsNullOrEmpty() ? null : Smethod13(list2, unitPoint_0, bool_0);
+            return list2.IsNullOrEmpty() ? null : FilterByBoundingBox(list2, unitPoint_0, bool_0);
         }
 
-        internal static List<CAMShapeTool>? Smethod13(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CAMShapeTool>? FilterByBoundingBox(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -382,7 +344,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool>? Smethod14(List<CAMShapeTool>? list_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CloseShapeTool>? FindContoursAt(List<CAMShapeTool>? list_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -392,7 +354,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     CAMShapeTool cAMShapeTool = list_0[i];
                     if (cAMShapeTool != null)
                     {
-                        List<CloseShapeTool>? list2 = Smethod15(cAMShapeTool, unitPoint_0, bool_0);
+                        List<CloseShapeTool>? list2 = FindContoursOfShapeAt(cAMShapeTool, unitPoint_0, bool_0);
                         if (list2 != null)
                         {
                             list.AddRange(list2);
@@ -404,32 +366,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool>? Smethod15(CAMShapeTool? camshapeTool_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CloseShapeTool>? FindContoursOfShapeAt(CAMShapeTool? camshapeTool_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
-            if (camshapeTool_0 == null)
-            {
-                return null;
-            }
-            List<CloseShapeTool> list = [];
-            List<CloseShapeTool>? list2 = Smethod16(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_0, bool_0);
-            if (list2 != null)
-            {
-                list.AddRange(list2);
-            }
-            List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
-            for (int i = 0; i < closedShapeInnerObjects.Count; i++)
-            {
-                CloseShapeTool closeShapeTool_ = closedShapeInnerObjects[i];
-                List<CloseShapeTool>? list3 = Smethod16(closeShapeTool_, unitPoint_0, bool_0);
-                if (list3 != null)
-                {
-                    list.AddRange(list3);
-                }
-            }
-            return list;
+            return camshapeTool_0 == null
+                ? null
+                : [.. new List<CloseShapeTool?> { camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer }.Concat(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects).SelectMany(contour => FindContourAndBevelsAt(contour, unitPoint_0, bool_0) ?? [])];
         }
 
-        private static List<CloseShapeTool>? Smethod16(CloseShapeTool? closeShapeTool_0, UnitPoint unitPoint_0, bool bool_0)
+        private static List<CloseShapeTool>? FindContourAndBevelsAt(CloseShapeTool? closeShapeTool_0, UnitPoint unitPoint_0, bool bool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -456,7 +400,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        internal static List<IDrawObject>? Smethod17(ICanvas icanvas_0, List<CloseShapeTool>? list_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? FindContourObjectsAt(ICanvas icanvas_0, List<CloseShapeTool>? list_0, UnitPoint unitPoint_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -466,7 +410,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     CloseShapeTool closeShapeTool = list_0[i];
                     if (closeShapeTool != null)
                     {
-                        List<IDrawObject>? list2 = Smethod18(icanvas_0, closeShapeTool, unitPoint_0);
+                        List<IDrawObject>? list2 = FindObjectsOfContourAt(icanvas_0, closeShapeTool, unitPoint_0);
                         if (list2 != null)
                         {
                             list.AddRange(list2);
@@ -478,47 +422,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static List<IDrawObject>? Smethod18(ICanvas icanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> FindObjectsOfContourAt(ICanvas icanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
         {
-            return closeShapeTool_0 == null ? null : Smethod20(icanvas_0, closeShapeTool_0.CloseShapeParam.DrawingObjects, unitPoint_0);
+            return FilterUnderPoint(icanvas_0, closeShapeTool_0.CloseShapeParam.DrawingObjects, unitPoint_0);
         }
 
-        internal static List<IDrawObject> Smethod19(ICanvas icanvas_0, ICanvasLayer icanvasLayer_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> FindLayerObjectsAt(ICanvas icanvas_0, ICanvasLayer icanvasLayer_0, UnitPoint unitPoint_0)
         {
-            List<IDrawObject> list = [];
-            IEnumerable<RTreeNode> ienumerable_ = icanvasLayer_0.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, icanvas_0.CoOrdinateSys.GetHitWidth());
-            List<IDrawObject> ienumerable_2 = RTreeHelper.ExtractIDrawObjects(ienumerable_);
-            if (ienumerable_2.IsNullOrEmpty())
-            {
-                return list;
-            }
-            List<IDrawObject> list2 = Smethod20(icanvas_0, ienumerable_2, unitPoint_0);
-            if (list2.IsNullOrEmpty())
-            {
-                return list;
-            }
-            list.AddRange(list2);
-            return list;
+            IEnumerable<RTreeNode> nodes = icanvasLayer_0.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, icanvas_0.CoOrdinateSys.GetHitWidth());
+            return FilterUnderPoint(icanvas_0, RTreeHelper.ExtractIDrawObjects(nodes), unitPoint_0);
         }
 
-        internal static List<IDrawObject> Smethod20(ICanvas icanvas_0, IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> FilterUnderPoint(ICanvas icanvas_0, IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_0)
         {
-            List<IDrawObject> list = [];
-            if (ienumerable_0.IsNullOrEmpty())
-            {
-                return list;
-            }
-            foreach (IDrawObject item in ienumerable_0)
-            {
-                if (Smethod21(icanvas_0, item, unitPoint_0))
-                {
-                    list.Add(item);
-                }
-            }
-            return list;
+            return ienumerable_0.IsNullOrEmpty() ? [] : [.. ienumerable_0.Where(item => IsUnderPoint(icanvas_0, item, unitPoint_0))];
         }
 
-        internal static bool Smethod21(ICanvas icanvas_0, IDrawObject? idrawObject_0, UnitPoint unitPoint_0)
+        internal static bool IsUnderPoint(ICanvas icanvas_0, IDrawObject? idrawObject_0, UnitPoint unitPoint_0)
         {
             if (idrawObject_0 == null)
             {
@@ -610,7 +530,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             for (int i = 0; i < (jointToolParameter ?? throw new UnreachableException("jointToolParameter has no value.")).DrawingObjects.Count; i++)
                             {
                                 IDrawObject idrawObject_1 = jointToolParameter.DrawingObjects[i];
-                                if (result = Smethod21(icanvas_0, idrawObject_1, unitPoint_0))
+                                if (result = IsUnderPoint(icanvas_0, idrawObject_1, unitPoint_0))
                                 {
                                     break;
                                 }
@@ -628,7 +548,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return result;
         }
 
-        internal static List<IDrawObject>? Smethod22(ICanvas icanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? FilterPointInObject(ICanvas icanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
         {
             if (list_0 != null && list_0.Count != 0 && !unitPoint_0.IsEmpty)
             {
@@ -646,7 +566,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static CAMShapeTool? Smethod23(CamCanvas wpfcamCanvas_0, string string_0)
+        internal static CAMShapeTool? FindShapeByUniqueId(CamCanvas wpfcamCanvas_0, string string_0)
         {
             return wpfcamCanvas_0.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }

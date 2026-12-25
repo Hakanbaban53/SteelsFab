@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else if (wpfcommonCanvas1 is CamCanvas camCanvas)
                 {
-                    return ShapeFinder.Smethod_9(camCanvas, unitPoint1)?.CAMShapeTool_0;
+                    return ShapeFinder.FindBorderHit(camCanvas, unitPoint1)?.CAMShapeTool_0;
                 }
             }
             return null;
