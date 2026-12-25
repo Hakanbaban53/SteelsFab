@@ -2491,7 +2491,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return null;
             }
             autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Clear();
-            if (!AutoOrderedCommonCutCloseShapeLeadPoint.Smethod25(camCanvas, autoOrderedCommonCutCloseShapeLeadPoint, newLeadPointInput_0, list_0, unitPoint_0))
+            if (!AutoOrderedCommonCutCloseShapeLeadPoint.TryCreateLeadOnCanvas(camCanvas, autoOrderedCommonCutCloseShapeLeadPoint, newLeadPointInput_0, list_0, unitPoint_0))
             {
                 autoOrderedCommonCutCloseShapeLeadPoint = null;
             }

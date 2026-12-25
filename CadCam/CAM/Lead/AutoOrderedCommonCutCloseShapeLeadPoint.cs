@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
             DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
-            newLeadPointInput_0.IsValid = Method7(this, newLeadPointInput_0);
+            newLeadPointInput_0.IsValid = TryCreateLead(this, newLeadPointInput_0);
             newLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointInput_0.IsValid.Value)
             {
@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalDrawObject = closeShapeTool;
             closeShapeTool.LeadPoint = this;
             DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
-            newLeadPointManuallyInput_0.IsValid = Method7(this, newLeadPointManuallyInput_0);
+            newLeadPointManuallyInput_0.IsValid = TryCreateLead(this, newLeadPointManuallyInput_0);
             newLeadPointManuallyInput_0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointManuallyInput_0.IsValid.Value)
             {
@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
             DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
-            newLeadPointInput_0.IsValid = Method8(this, newLeadPointInput_0, unitPoint_0);
+            newLeadPointInput_0.IsValid = TryMoveLead(this, newLeadPointInput_0, unitPoint_0);
             newLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointInput_0.IsValid.Value)
             {
@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CloseShapeTool> Method5(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> GroupConnectedShapes(List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommoncutIgnore or CommonEnums.EOperationMode.MicroJoint)];
             if (list.Count == 0)
@@ -188,7 +188,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return [.. list6];
         }
 
-        private static List<CloseShapeTool> Method6(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> GroupCommonCutShapes(List<IDrawObject> list_0)
         {
             if (list_0.Count == 0)
             {
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list4;
         }
 
-        private bool Method7(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0)
+        private bool TryCreateLead(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0)
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(DrawObjects, bool0: true)
                 ?? throw new InvalidOperationException("Lead-point shapes must not be empty.");
@@ -262,7 +262,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             autoOrderedCommonCutCloseShapeLeadPoint_0.DrawObjects.AddRange(list_);
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_);
-            List<CloseShapeTool> list = Method5(closeShapeTool.CloseShapeParam.DrawingObjects);
+            List<CloseShapeTool> list = GroupConnectedShapes(closeShapeTool.CloseShapeParam.DrawingObjects);
             List<CloseShapeTool> list2 = [.. from closeShapeTool_0 in list
                                           orderby closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam.Points[0].X, closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam.Points[0].Y descending
                                           select closeShapeTool_0];
@@ -280,7 +280,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
                 List<CloseShapeTool> list3 = [closeShapeTool];
                 List<CloseShapeTool> list_3 = list3;
-                List<IDrawObject>? list_4 = Smethod24(list_3);
+                List<IDrawObject>? list_4 = GetCommonCutShapes(list_3);
                 if (LeadPointFactory.CreateAutoOrderedCommonCutLead(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, this, closeShapeTool2, list_4) is AutoOrderedCommonCutLeadPoint item)
                 {
                     autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Add(item);
@@ -300,7 +300,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private bool Method8(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
+        private bool TryMoveLead(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
         {
             CamCanvas currentCanvas = CurrentCanvas
                 ?? throw new InvalidOperationException("A CAM canvas must be active to update an automatic common cut.");
@@ -465,7 +465,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 DrawObjects = list2;
-                List<CloseShapeTool> list3 = Method6(DrawObjects);
+                List<CloseShapeTool> list3 = GroupCommonCutShapes(DrawObjects);
                 int num3 = 0;
                 while (true)
                 {
@@ -617,7 +617,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list2;
         }
 
-        private static List<IDrawObject>? Smethod24(List<CloseShapeTool> list_0)
+        private static List<IDrawObject>? GetCommonCutShapes(List<CloseShapeTool> list_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -635,12 +635,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             return null;
         }
 
-        internal static bool Smethod25(CamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
+        internal static bool TryCreateLeadOnCanvas(CamCanvas wpfcamCanvas_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
         {
-            List<CloseShapeTool>? list = Smethod28(list_0);
+            List<CloseShapeTool>? list = SplitOverlappingContours(list_0);
             if (list != null && list.Count != 0)
             {
-                List<IDrawObject>? list_1 = Smethod24(list_0);
+                List<IDrawObject>? list_1 = GetCommonCutShapes(list_0);
                 CloseShapeTool closeShapeTool = list.Last();
                 List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
                 ShapeHelper.ConnectShapes(ref list_2);
@@ -840,7 +840,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private static List<CloseShapeTool> Smethod27(List<CloseShapeTool> list_0)
+        private static List<CloseShapeTool> OrderByConnection(List<CloseShapeTool> list_0)
         {
             if (list_0.Count == 0)
             {
@@ -874,7 +874,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list;
         }
 
-        private static List<CloseShapeTool>? Smethod28(List<CloseShapeTool> list_0)
+        private static List<CloseShapeTool>? SplitOverlappingContours(List<CloseShapeTool> list_0)
         {
             List<IDrawObject> list_1 = [];
             list_0.ForEach(closeShapeTool_0 =>
@@ -884,18 +884,18 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<LineTool> source = [.. list_1.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line).Cast<LineTool>()];
             List<LineTool> list_2 = [.. source.Where(lineTool_0 => lineTool_0.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider)];
             List<LineTool> list = [.. source.Where(lineTool_0 => lineTool_0.OperationMode.Mode == CommonEnums.EOperationMode.CommoncutIgnore)];
-            Smethod32(list_2, list);
+            SplitAtOverlapsByRoundedAngle(list_2, list);
             IEnumerable<LineTool> source2 = list_1.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line && idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint).Cast<LineTool>();
-            List<LineTool> source3 = [.. source2.Where(lineTool_0 => Smethod29(lineTool_0, CommonEnums.EOperationMode.CommonCutConsider))];
-            List<LineTool> list2 = [.. source2.Where(lineTool_0 => Smethod29(lineTool_0, CommonEnums.EOperationMode.CommoncutIgnore))];
+            List<LineTool> source3 = [.. source2.Where(lineTool_0 => WasChangedFrom(lineTool_0, CommonEnums.EOperationMode.CommonCutConsider))];
+            List<LineTool> list2 = [.. source2.Where(lineTool_0 => WasChangedFrom(lineTool_0, CommonEnums.EOperationMode.CommoncutIgnore))];
             List<LineTool> list_3 = [.. source3];
-            Smethod33(list_3, list2);
+            SplitAtOverlaps(list_3, list2);
             list_3.ForEach(lineTool_0 =>
             {
                 lineTool_0.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
             });
             list2.AddRange(list);
-            Smethod31(list_3, list2, CommonEnums.EOperationMode.MicroJoint);
+            AddNonOverlappingLines(list_3, list2, CommonEnums.EOperationMode.MicroJoint);
             List<LineTool> list3 = [.. list_3.Where(lineTool_0 => lineTool_0.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)];
             list3.ForEach(lineTool_0 =>
             {
@@ -904,8 +904,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<LineTool> collection = [.. list_1.Where(idrawObject_0 => idrawObject_0 is LineTool && idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint).Cast<LineTool>()];
             List<LineTool> list4 = [.. list];
             list4.AddRange(collection);
-            _ = list_1.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line && (idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider || Smethod29(idrawObject_0, CommonEnums.EOperationMode.CommonCutConsider) || idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.CommoncutIgnore || Smethod29(idrawObject_0, CommonEnums.EOperationMode.CommoncutIgnore)));
-            Smethod31(list_2, list4);
+            _ = list_1.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line && (idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider || WasChangedFrom(idrawObject_0, CommonEnums.EOperationMode.CommonCutConsider) || idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.CommoncutIgnore || WasChangedFrom(idrawObject_0, CommonEnums.EOperationMode.CommoncutIgnore)));
+            AddNonOverlappingLines(list_2, list4);
             List<LineTool> list5 = [.. list_2.Where(lineTool_0 => lineTool_0.OperationMode.Mode == CommonEnums.EOperationMode.Cutting)];
             list5.ForEach(lineTool_0 =>
             {
@@ -935,14 +935,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 List<CloseShapeTool> list_4 = [];
-                List<List<LineTool>> list6 = Smethod36(list_2);
+                List<List<LineTool>> list6 = ChainConnectedLines(list_2);
                 list6.ForEach(source4 =>
                 {
                     list_4.Add(CloseShapeTool.CreateCloseShapeFromShapes([.. source4.Cast<IDrawObject>()], bool0: true)
                         ?? throw new InvalidOperationException("A connected common-cut segment must not be empty."));
                 });
-                list_4 = Smethod27(list_4);
-                Smethod30(closedShapeOuterLayer);
+                list_4 = OrderByConnection(list_4);
+                ArrangeLoopShapes(closedShapeOuterLayer);
                 list_4.AddRange(closedShapeInnerObjects);
                 list_4.Add(closedShapeOuterLayer);
                 return list_4;
@@ -950,12 +950,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             return null;
         }
 
-        private static bool Smethod29(IDrawObject idrawObject_0, CommonEnums.EOperationMode eOperationMode_0)
+        private static bool WasChangedFrom(IDrawObject idrawObject_0, CommonEnums.EOperationMode eOperationMode_0)
         {
             return idrawObject_0.OperationMode.PreviousMode == eOperationMode_0 && idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint;
         }
 
-        private static void Smethod30(CloseShapeTool closeShapeTool_0)
+        private static void ArrangeLoopShapes(CloseShapeTool closeShapeTool_0)
         {
             if (closeShapeTool_0 == null || !LoopHelper.HasLoops(closeShapeTool_0))
             {
@@ -1013,7 +1013,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
         }
 
-        private static void Smethod31(List<LineTool> list_0, List<LineTool> list_1, CommonEnums.EOperationMode eOperationMode_0 = CommonEnums.EOperationMode.Cutting)
+        private static void AddNonOverlappingLines(List<LineTool> list_0, List<LineTool> list_1, CommonEnums.EOperationMode eOperationMode_0 = CommonEnums.EOperationMode.Cutting)
         {
             for (int i = 0; i < list_0.Count; i++)
             {
@@ -1025,7 +1025,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod32(List<LineTool> list_0, List<LineTool> list_1)
+        private static void SplitAtOverlapsByRoundedAngle(List<LineTool> list_0, List<LineTool> list_1)
         {
             for (int i = 0; i < list_0.Count; i++)
             {
@@ -1117,7 +1117,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void Smethod33(List<LineTool> list_0, List<LineTool> list_1)
+        private static void SplitAtOverlaps(List<LineTool> list_0, List<LineTool> list_1)
         {
             for (int i = 0; i < list_0.Count; i++)
             {
@@ -1150,10 +1150,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                     else
                     {
                         list2.Add(lineTool_0.LineParam.StartPoint);
-                        if (Smethod34(lineTool_0.LineParam.Angle, lineTool.LineParam.Angle))
+                        if (IsSameDirection(lineTool_0.LineParam.Angle, lineTool.LineParam.Angle))
                         {
                             double double_ = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool.LineParam.StartPoint);
-                            if (Smethod34(double_, lineTool_0.LineParam.Angle))
+                            if (IsSameDirection(double_, lineTool_0.LineParam.Angle))
                             {
                                 list2.Add(lineTool.LineParam.StartPoint);
                             }
@@ -1165,7 +1165,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         else
                         {
                             double double_2 = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                            if (Smethod34(double_2, lineTool_0.LineParam.Angle))
+                            if (IsSameDirection(double_2, lineTool_0.LineParam.Angle))
                             {
                                 list2.Add(lineTool.LineParam.EndPoint);
                             }
@@ -1209,12 +1209,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool Smethod34(double double_0, double double_1)
+        private static bool IsSameDirection(double double_0, double double_1)
         {
             return double_0.Round() % 360.0 == double_1.Round() % 360.0;
         }
 
-        private static List<List<LineTool>> Smethod36(List<LineTool> list_0)
+        private static List<List<LineTool>> ChainConnectedLines(List<LineTool> list_0)
         {
             List<List<LineTool>> list = [];
             int num;
@@ -1224,7 +1224,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<UnitPoint> list2 = [lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint];
                 List<LineTool> list3 = [lineTool_0];
                 List<LineTool> list4 = [.. from lineTool3 in list_0.Skip(1).ToList()
-                                        where Smethod37(lineTool3.LineParam.Angle, lineTool_0.LineParam.Angle)
+                                        where IsParallel(lineTool3.LineParam.Angle, lineTool_0.LineParam.Angle)
                                         select lineTool3];
                 UnitPoint unitPoint = lineTool_0.LineParam.EndPoint;
                 for (int num2 = 0; num2 < list4.Count; num2++)
@@ -1365,12 +1365,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list8;
         }
 
-        private static bool Smethod37(double double_0, double double_1)
+        private static bool IsParallel(double double_0, double double_1)
         {
-            return Smethod38(double_0).Round() % 180.0 == Smethod38(double_1).Round() % 180.0;
+            return WrapAngle(double_0).Round() % 180.0 == WrapAngle(double_1).Round() % 180.0;
         }
 
-        private static double Smethod38(double double_0)
+        private static double WrapAngle(double double_0)
         {
             return (360.0 + double_0) % 360.0;
         }
