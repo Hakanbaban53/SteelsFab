@@ -88,7 +88,6 @@ namespace SteelsFab.Tests
                 // The startup tip is modal and would hold the test.
                 typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);
                 window.Show();
-                Dispatcher.UIThread.RunJobs();
                 CamCanvas canvas = (CamCanvas)typeof(MainWorkspace).GetField("camCanvas", Hidden)!.GetValue(workspace)!;
                 MainWindowRibbon ribbon = (MainWindowRibbon)typeof(MainWorkspace).GetField("ribbonMain1", Hidden)!.GetValue(workspace)!;
                 ribbon.SelectedTabIndex = 1;
@@ -96,7 +95,6 @@ namespace SteelsFab.Tests
 
                 ribbon.SelectedTabIndex = 0;
                 ribbon.SelectedTabIndex = 1;
-                Dispatcher.UIThread.RunJobs();
 
                 Assert.Equal(500, canvas.ConfigurationSettings.SheetWidth);
                 Assert.Equal(300, canvas.ConfigurationSettings.SheetHeight);
@@ -108,7 +106,6 @@ namespace SteelsFab.Tests
                 typeof(MainWorkspace).GetField("camWorkspaceChanged", Hidden)!.SetValue(workspace, false);
                 canvas.DataModel.UndoRedoBuffer.Dirty = false;
                 window.Close();
-                Dispatcher.UIThread.RunJobs();
                 return Task.FromResult(true);
             }, TestContext.Current.CancellationToken).ConfigureAwait(true);
         }
