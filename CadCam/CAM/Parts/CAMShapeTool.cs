@@ -256,7 +256,7 @@ namespace SteelsFab.CadCam.CAM.Parts
         private CAMShapeTool(bool keepExisting, double tolerance, List<IDrawObject> drawObjects, CAMShapeToolOptions? options = null)
         {
             drawObjects.FilterShapes(out List<IDrawObject> firstShapes, out List<IDrawObject> firstDrawObjects, out List<IDrawObject> secondShapes);
-            BuildFromDrawObjects(tolerance, firstShapes, firstDrawObjects, secondShapes, null, keepExisting, options);
+            BuildFromDrawObjects(tolerance, firstShapes, firstDrawObjects, secondShapes, keepExisting, options);
         }
 
         public CAMShapeTool(List<CloseShapeTool>? closeShapes, IEnumerable<CloseShapeTool>? markingShapes, IEnumerable<CloseShapeTool>? openShapes, IEnumerable<IDrawObject>? commonCutObjects = null, bool keepExisting = false, CAMShapeToolOptions? options = null)
@@ -326,12 +326,12 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
         }
 
-        private void BuildFromDrawObjects(double tolerance, List<IDrawObject> shapes, List<IDrawObject> markingObjects, List<IDrawObject> openObjects, List<IDrawObject>? commonCutObjects = null, bool keepExisting = false, CAMShapeToolOptions? options = null)
+        private void BuildFromDrawObjects(double tolerance, List<IDrawObject> shapes, List<IDrawObject> markingObjects, List<IDrawObject> openObjects, bool keepExisting = false, CAMShapeToolOptions? options = null)
         {
             List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(markingObjects);
             List<CloseShapeTool> openCloseShapes = OpenShapeHelper.GetOpenCloseShapes(openObjects);
             List<CloseShapeTool>? closeShapes = double.IsNaN(tolerance) ? ContourChainBuilder.GetCloseShapes(shapes) : ContourChainBuilder.GetCloseShapes(tolerance, shapes);
-            BuildFromCloseShapes(closeShapes, markingCloseShapes, openCloseShapes, commonCutObjects, keepExisting, options);
+            BuildFromCloseShapes(closeShapes, markingCloseShapes, openCloseShapes, null, keepExisting, options);
         }
 
         private void BuildFromCloseShapes(List<CloseShapeTool>? closeShapes, IEnumerable<CloseShapeTool>? markingShapes, IEnumerable<CloseShapeTool>? openShapes, IEnumerable<IDrawObject>? commonCutObjects = null, bool keepExisting = false, CAMShapeToolOptions? options = null)
