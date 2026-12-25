@@ -133,33 +133,20 @@ namespace SteelsFab.CadCam.CAM.Commands
             CommonEnums.ERotationDirection manualCuttingDirection = selectedLeadPoint.OriginalLeadPoint.LeadCuttingDirection.ManualCuttingDirection;
             Configuration configurationSettings = camCanvas.ConfigurationSettings;
             ToolPath toolPath = camCanvas.ToolPath;
-            double hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
-            if (hitWidth > 3.0)
-            {
-                hitWidth = 3.0;
-            }
-            int index = -1;
             LeadPointValidityInput validity = new(bool0: true);
-            UpdateLeadPointInput updateLeadPointInput = new(drawObject, null, null, validity, LeadHelper.WarnLeadIntersectsWithNestedShapes, selectedLeadPoint.LeadPoint, unitPoint, configurationSettings)
+            UpdateLeadPointInput input = new(drawObject, null, null, validity, LeadHelper.WarnLeadIntersectsWithNestedShapes, selectedLeadPoint.LeadPoint, unitPoint, configurationSettings)
             {
                 ForceChangeCuttingDirection = true,
                 ManualCuttingDirection = manualCuttingDirection,
                 BevelType = selectedLeadPoint.Type,
                 LeadObjectCuttingDirection = selectedLeadPoint.LeadPoint.LeadCuttingDirection
             };
-            UpdateLeadPointInput input = updateLeadPointInput;
-            LeadPoint? leadPoint = null;
-            if (selectedLeadPoint.OriginalLeadPoint is RemnantLeadPoint)
-            {
-                index = selectedLeadPoint.LeadPointIndex;
-                leadPoint = RecreateRemnantLead(selectedLeadPoint, input);
-            }
-            if (leadPoint != null)
+            if (selectedLeadPoint.OriginalLeadPoint is RemnantLeadPoint && RecreateRemnantLead(selectedLeadPoint, input) is LeadPoint leadPoint)
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 if (LeadHelper.AreLeadPointsInsideSheet(leadPoint))
                 {
-                    toolPath[index] = leadPoint;
+                    toolPath[selectedLeadPoint.LeadPointIndex] = leadPoint;
                     camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
             }
@@ -207,60 +194,47 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     hitWidth = 3.0;
                 }
-                int index = -1;
                 LeadPointValidityInput validity = new(bool0: true);
                 List<CAMShapeTool> otherShapes = [.. from shape in camCanvas.GetCurrentCamShapes()
                                             where shape.UniqueID != camShape.UniqueID
                                             select shape];
-                UpdateLeadPointInput updateLeadPointInput = new(drawObject, camShape, otherShapes, validity, LeadHelper.WarnLeadIntersectsWithNestedShapes, selectedLeadPoint.LeadPoint, unitPoint, configurationSettings)
+                UpdateLeadPointInput input = new(drawObject, camShape, otherShapes, validity, LeadHelper.WarnLeadIntersectsWithNestedShapes, selectedLeadPoint.LeadPoint, unitPoint, configurationSettings)
                 {
                     ForceChangeCuttingDirection = true,
                     ManualCuttingDirection = manualCuttingDirection,
                     BevelType = selectedLeadPoint.Type,
                     LeadObjectCuttingDirection = selectedLeadPoint.LeadPoint.LeadCuttingDirection
                 };
-                UpdateLeadPointInput input = updateLeadPointInput;
                 LeadPoint? leadPoint = null;
-                if (selectedLeadPoint.OriginalLeadPoint is CloseShapeLeadPoint)
+                switch (selectedLeadPoint.OriginalLeadPoint)
                 {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    leadPoint = ReverseCloseShape(selectedLeadPoint, input, hitWidth, isInner);
-                }
-                else if (selectedLeadPoint.OriginalLeadPoint is MicroJointCloseShapeLeadPoint)
-                {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    leadPoint = ReverseMicroJoint(selectedLeadPoint, input);
-                }
-                else if (selectedLeadPoint.OriginalLeadPoint is OpenShapeLeadPoint)
-                {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    leadPoint = LeadPointFactory.ReverseOpenShapeLead(input, isInner);
-                }
-                else if (selectedLeadPoint.OriginalLeadPoint is MarkingShapeLeadPoint)
-                {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    leadPoint = LeadPointFactory.ReverseMarkingShapeLead(input, isInner);
-                }
-                else if (selectedLeadPoint.OriginalLeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-                {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    leadPoint = ReverseCutEdge(selectedLeadPoint, input);
-                }
-                else if (selectedLeadPoint.OriginalLeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
-                {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    leadPoint = ReverseCommonCut(selectedLeadPoint, input, camCanvas);
-                }
-                else if (selectedLeadPoint.OriginalLeadPoint is BevelCloseShapeLeadPoint)
-                {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    leadPoint = ReverseBevel(selectedLeadPoint, input, isInner);
-                }
-                else if (selectedLeadPoint.OriginalLeadPoint is LastCutCloseShapeLeadPoint)
-                {
-                    index = selectedLeadPoint.LeadPointIndex;
-                    input.BevelType = bevelType;
-                    leadPoint = ReverseLastCutEdge(selectedLeadPoint, input);
+                    case CloseShapeLeadPoint:
+                        leadPoint = ReverseCloseShape(selectedLeadPoint, input, hitWidth, isInner);
+                        break;
+                    case MicroJointCloseShapeLeadPoint:
+                        leadPoint = ReverseMicroJoint(selectedLeadPoint, input);
+                        break;
+                    case OpenShapeLeadPoint:
+                        leadPoint = LeadPointFactory.ReverseOpenShapeLead(input, isInner);
+                        break;
+                    case MarkingShapeLeadPoint:
+                        leadPoint = LeadPointFactory.ReverseMarkingShapeLead(input, isInner);
+                        break;
+                    case CutEdgeNotCutEdgeCloseShapeLeadPoint:
+                        leadPoint = ReverseCutEdge(selectedLeadPoint, input);
+                        break;
+                    case AutoOrderedCommonCutCloseShapeLeadPoint:
+                        leadPoint = ReverseCommonCut(selectedLeadPoint, input, camCanvas);
+                        break;
+                    case BevelCloseShapeLeadPoint:
+                        leadPoint = ReverseBevel(selectedLeadPoint, input, isInner);
+                        break;
+                    case LastCutCloseShapeLeadPoint:
+                        input.BevelType = bevelType;
+                        leadPoint = ReverseLastCutEdge(selectedLeadPoint, input);
+                        break;
+                    default:
+                        break;
                 }
                 LeadHelper.ShowLeadDistortionWarning(camCanvas);
                 if (input.IsValid != true)
@@ -284,22 +258,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
 
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                switch (ApplyOperationMode)
+                if (mode is CommonEnums.ApplyOperationMode.OnlyCurrentPart or CommonEnums.ApplyOperationMode.SamePositionParts or CommonEnums.ApplyOperationMode.AllIdenticalParts)
                 {
-                    case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                        toolPath[index] = leadPoint;
-                        break;
-                    case CommonEnums.ApplyOperationMode.SamePositionParts:
-                        toolPath[index] = leadPoint;
-                        _ = ApplyToMatchingParts(camCanvas, selectedLeadPoint, input, samePositionOnly: true);
-                        break;
-                    case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                        toolPath[index] = leadPoint;
-                        _ = ApplyToMatchingParts(camCanvas, selectedLeadPoint, input, samePositionOnly: false);
-                        break;
-                    case CommonEnums.ApplyOperationMode.Cancel:
-                    default:
-                        break;
+                    toolPath[selectedLeadPoint.LeadPointIndex] = leadPoint;
+                    if (mode != CommonEnums.ApplyOperationMode.OnlyCurrentPart)
+                    {
+                        ApplyToMatchingParts(camCanvas, selectedLeadPoint, input, samePositionOnly: mode == CommonEnums.ApplyOperationMode.SamePositionParts);
+                    }
                 }
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
@@ -323,8 +288,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             SelectedLeadPoint selection = initial;
             if (leadPoint is CloseShapeLeadPoint)
             {
-                IDrawObject targetShape = (!isInner) ? leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint.RequireOriginalDrawObject();
-                updateLeadPointInput.TargetShape = targetShape;
+                updateLeadPointInput.TargetShape = GetTargetShape(leadPoint, isInner);
                 result = ReverseCloseShape(selection, updateLeadPointInput, hitWidth, isInner);
             }
             else if (leadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
@@ -334,21 +298,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                IDrawObject targetShape = (!isInner) ? leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint.RequireOriginalDrawObject();
-                updateLeadPointInput.TargetShape = targetShape;
+                updateLeadPointInput.TargetShape = GetTargetShape(leadPoint, isInner);
                 selection.ChildLeadPoint = microJointCloseShapeLeadPoint.MicroJointLeadPoints[childLeadPointIndex].Clone() as MicroJointLeadPoint;
                 result = ReverseMicroJoint(selection, updateLeadPointInput);
             }
             else if (leadPoint is OpenShapeLeadPoint)
             {
-                IDrawObject targetShape = (!isInner) ? leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint.RequireOriginalDrawObject();
-                updateLeadPointInput.TargetShape = targetShape;
+                updateLeadPointInput.TargetShape = GetTargetShape(leadPoint, isInner);
                 result = LeadPointFactory.ReverseOpenShapeLead(updateLeadPointInput, isInner);
             }
             else if (leadPoint is MarkingShapeLeadPoint)
             {
-                IDrawObject targetShape = (!isInner) ? leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint.RequireOriginalDrawObject();
-                updateLeadPointInput.TargetShape = targetShape;
+                updateLeadPointInput.TargetShape = GetTargetShape(leadPoint, isInner);
                 result = LeadPointFactory.ReverseMarkingShapeLead(updateLeadPointInput, isInner);
             }
             else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
@@ -379,8 +340,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return null;
                 }
                 selection.ChildLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[childLeadPointIndex].Clone() as BevelLeadPoint;
-                IDrawObject targetShape = (!isInner) ? leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint.RequireOriginalDrawObject();
-                updateLeadPointInput.TargetShape = targetShape;
+                updateLeadPointInput.TargetShape = GetTargetShape(leadPoint, isInner);
                 result = ReverseBevel(selection, updateLeadPointInput, isInner);
             }
             else if (leadPoint is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
@@ -392,11 +352,24 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 selection.ChildLeadPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[childLeadPointIndex].Clone() as LastCutEdgeLeadPoint;
                 selection.OriginalChildLeadPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[childLeadPointIndex];
-                IDrawObject targetShape = (!isInner) ? leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint.RequireOriginalDrawObject();
-                updateLeadPointInput.TargetShape = targetShape;
+                updateLeadPointInput.TargetShape = GetTargetShape(leadPoint, isInner);
                 result = ReverseLastCutEdge(selection, updateLeadPointInput);
             }
             return result;
+        }
+
+        private static IDrawObject GetTargetShape(LeadPoint leadPoint, bool isInner)
+        {
+            return isInner ? leadPoint.RequireOriginalDrawObject() : leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();
+        }
+
+        // A lead point with several edge leads starts where the first does and ends where the last does.
+        private static void CopyEndPoints(LeadPoint target, LeadPoint first, LeadPoint last)
+        {
+            target.LeadInPoint = first.LeadInPoint;
+            target.LiPointOnShape = first.LiPointOnShape;
+            target.LeadOutPoint = last.LeadOutPoint;
+            target.LoPointOnShape = last.LoPointOnShape;
         }
 
         private static LeadPoint? ReverseCloseShape(SelectedLeadPoint selectedLeadPoint, UpdateLeadPointInput updateLeadPointInput, double hitWidth, bool isInner)
@@ -433,10 +406,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 microJointCloseShapeLeadPoint.MicroJointLeadPoints.RemoveAt(childLeadPointIndex);
                 microJointCloseShapeLeadPoint.MicroJointLeadPoints.Insert(childLeadPointIndex, recreated);
-                microJointCloseShapeLeadPoint.LeadInPoint = microJointCloseShapeLeadPoint.MicroJointLeadPoints.First().LeadInPoint;
-                microJointCloseShapeLeadPoint.LiPointOnShape = microJointCloseShapeLeadPoint.MicroJointLeadPoints.First().LiPointOnShape;
-                microJointCloseShapeLeadPoint.LeadOutPoint = microJointCloseShapeLeadPoint.MicroJointLeadPoints.Last().LeadOutPoint;
-                microJointCloseShapeLeadPoint.LoPointOnShape = microJointCloseShapeLeadPoint.MicroJointLeadPoints.Last().LoPointOnShape;
+                CopyEndPoints(microJointCloseShapeLeadPoint, microJointCloseShapeLeadPoint.MicroJointLeadPoints.First(), microJointCloseShapeLeadPoint.MicroJointLeadPoints.Last());
                 return microJointCloseShapeLeadPoint;
             }
             return null;
@@ -448,11 +418,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return null;
             }
-            if (selectedLeadPoint.LeadPoint is not CutEdgeNotCutEdgeCloseShapeLeadPoint)
+            if (selectedLeadPoint.LeadPoint is not CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
                 return null;
             }
-            CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = selectedLeadPoint.LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint ?? throw new LeadPointFailedException();
             int childLeadPointIndex = selectedLeadPoint.ChildLeadPointIndex;
             LeadPoint childLeadPoint = selectedLeadPoint.ChildLeadPoint ?? throw new LeadPointFailedException();
             CloseShapeTool originalSide = ShapeHelper.CloneCloseShapeWithSameId(cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape, bool0: true) ?? throw new UnreachableException("OriginalSideCloseShape has no value.");
@@ -489,10 +458,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: true);
                     }
                 }
-                cutEdgeNotCutEdgeCloseShapeLeadPoint.LeadInPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.First().LeadInPoint;
-                cutEdgeNotCutEdgeCloseShapeLeadPoint.LiPointOnShape = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.First().LiPointOnShape;
-                cutEdgeNotCutEdgeCloseShapeLeadPoint.LeadOutPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Last().LeadOutPoint;
-                cutEdgeNotCutEdgeCloseShapeLeadPoint.LoPointOnShape = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Last().LoPointOnShape;
+                CopyEndPoints(cutEdgeNotCutEdgeCloseShapeLeadPoint, cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.First(), cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Last());
                 cutEdgeNotCutEdgeCloseShapeLeadPoint.LiloPointOnShape = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Last().LiloPointOnShape;
                 return cutEdgeNotCutEdgeCloseShapeLeadPoint;
             }
@@ -526,10 +492,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 recreated.SetLeadObject();
                 autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.RemoveAt(childLeadPointIndex);
                 autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Insert(childLeadPointIndex, recreated);
-                autoOrderedCommonCutCloseShapeLeadPoint.LeadInPoint = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.First().LeadInPoint;
-                autoOrderedCommonCutCloseShapeLeadPoint.LiPointOnShape = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.First().LiPointOnShape;
-                autoOrderedCommonCutCloseShapeLeadPoint.LeadOutPoint = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Last().LeadOutPoint;
-                autoOrderedCommonCutCloseShapeLeadPoint.LoPointOnShape = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Last().LoPointOnShape;
+                CopyEndPoints(autoOrderedCommonCutCloseShapeLeadPoint, autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.First(), autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Last());
                 autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
                 return autoOrderedCommonCutCloseShapeLeadPoint;
             }
@@ -542,11 +505,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return null;
             }
-            if (selectedLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint)
+            if (selectedLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
             {
                 return null;
             }
-            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = selectedLeadPoint.LeadPoint as BevelCloseShapeLeadPoint ?? throw new LeadPointFailedException();
             int childLeadPointIndex = selectedLeadPoint.ChildLeadPointIndex;
             BevelLeadPoint bevelLeadPoint = selectedLeadPoint.ChildLeadPoint as BevelLeadPoint ?? throw new LeadPointFailedException();
             CloseShapeTool targetShape = input.RequireTargetCloseShape();
@@ -584,10 +546,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 reversed.SetLeadObject();
                 bevelCloseShapeLeadPoint.BevelLeadPoints.RemoveAt(childLeadPointIndex);
                 bevelCloseShapeLeadPoint.BevelLeadPoints.Insert(childLeadPointIndex, reversed);
-                bevelCloseShapeLeadPoint.LeadInPoint = bevelCloseShapeLeadPoint.BevelLeadPoints.First().LeadInPoint;
-                bevelCloseShapeLeadPoint.LiPointOnShape = bevelCloseShapeLeadPoint.BevelLeadPoints.First().LiPointOnShape;
-                bevelCloseShapeLeadPoint.LeadOutPoint = bevelCloseShapeLeadPoint.BevelLeadPoints.Last().LeadOutPoint;
-                bevelCloseShapeLeadPoint.LoPointOnShape = bevelCloseShapeLeadPoint.BevelLeadPoints.Last().LoPointOnShape;
+                CopyEndPoints(bevelCloseShapeLeadPoint, bevelCloseShapeLeadPoint.BevelLeadPoints.First(), bevelCloseShapeLeadPoint.BevelLeadPoints.Last());
                 bevelCloseShapeLeadPoint.LiloPointOnShape = bevelCloseShapeLeadPoint.BevelLeadPoints.Last().LiloPointOnShape;
                 bevelCloseShapeLeadPoint.SetLeadObject();
                 return bevelCloseShapeLeadPoint;
@@ -631,7 +590,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             };
             bool hasTransition = false;
             bool cutAsEdge = false;
-            _ = MicroJointHelper.HasMicroJoint(originalSideCloseShape);
             bool isBevelAppliedOnEdges;
             if (!(isBevelAppliedOnEdges = BevelShapeHelper.IsBevelAppliedOnEdges(originalSideCloseShape)))
             {
@@ -651,10 +609,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 recreated.SetLeadObject();
                 lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.RemoveAt(childLeadPointIndex);
                 lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Insert(childLeadPointIndex, recreated);
-                lastCutCloseShapeLeadPoint.LeadInPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.First().LeadInPoint;
-                lastCutCloseShapeLeadPoint.LiPointOnShape = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.First().LiPointOnShape;
-                lastCutCloseShapeLeadPoint.LeadOutPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Last().LeadOutPoint;
-                lastCutCloseShapeLeadPoint.LoPointOnShape = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Last().LoPointOnShape;
+                CopyEndPoints(lastCutCloseShapeLeadPoint, lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.First(), lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Last());
                 lastCutCloseShapeLeadPoint.LiloPointOnShape = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Last().LiloPointOnShape;
                 lastCutCloseShapeLeadPoint.SetLeadObject();
                 return lastCutCloseShapeLeadPoint;
@@ -664,107 +619,84 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public static bool ModifyInnerLeadPoints(CamCanvas camCanvas, IReadOnlyList<CloseShapeTool>? closeShapes, UpdateLeadPointInput input, SelectedLeadPoint source, bool isInner)
         {
-            int index = -1;
-            bool modified = false;
             ArgumentNullException.ThrowIfNull(camCanvas);
-            ToolPath toolPath = camCanvas.ToolPath;
             if (closeShapes == null)
             {
                 return true;
             }
             if (closeShapes.Count == 0)
             {
-                return modified;
+                return false;
             }
             ArgumentNullException.ThrowIfNull(source);
+            bool modified = false;
             foreach (CloseShapeTool contour in closeShapes)
             {
-                LeadPoint? current = contour.LeadPoint;
-                if (current == null)
+                if (contour.LeadPoint is LeadPoint current)
                 {
-                    continue;
-                }
-                index = toolPath.IndexOf(current);
-                if (!index.Equals(-1))
-                {
-                    LeadPoint copy = current.Clone() as LeadPoint ?? throw new LeadPointFailedException();
-                    if (current.OriginalDrawObject is not CloseShapeTool)
-                    {
-                        continue;
-                    }
                     ArgumentNullException.ThrowIfNull(input);
-                    input.OldLeadPoint = copy;
-                    input.TargetCamShape = current.CamShape;
-                    input.NestedShapes = [.. from shape in camCanvas.GetCurrentCamShapes()
-                                                           where shape.UniqueID != current.RequireCamShape().UniqueID
-                                                           select shape];
-                    input.TargetShape = null;
-                    input.LeadObjectCuttingDirection = copy.LeadCuttingDirection;
-                    LeadPoint? reversed = ReverseLeadPoint(camCanvas, index, copy, source, input, isInner);
-                    if (reversed == null || !LeadHelper.AreLeadPointsInsideSheet(reversed))
-                    {
-                        continue;
-                    }
-                    toolPath[index] = reversed;
+                    modified |= ReplaceWithReversed(camCanvas, current, input, source, isInner) != null;
                 }
-                modified = true;
             }
             return modified;
         }
 
-        private static bool ApplyToMatchingParts(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint, UpdateLeadPointInput updateLeadPointInput, bool samePositionOnly)
+        // Returns the copy that was reversed, or null when the lead point was left as it is.
+        private static LeadPoint? ReplaceWithReversed(CamCanvas camCanvas, LeadPoint current, UpdateLeadPointInput input, SelectedLeadPoint source, bool isInner)
         {
-            bool modified = false;
             ToolPath toolPath = camCanvas.ToolPath;
+            int index = toolPath.IndexOf(current);
+            if (index == -1)
+            {
+                return null;
+            }
+            LeadPoint copy = current.Clone() as LeadPoint ?? throw new LeadPointFailedException();
+            if (current.OriginalDrawObject is not CloseShapeTool)
+            {
+                return null;
+            }
+            input.OldLeadPoint = copy;
+            input.TargetCamShape = current.CamShape;
+            input.NestedShapes = [.. camCanvas.GetCurrentCamShapes().Where(shape => shape.UniqueID != current.RequireCamShape().UniqueID)];
+            input.TargetShape = null;
+            input.LeadObjectCuttingDirection = copy.LeadCuttingDirection;
+            LeadPoint? reversed = ReverseLeadPoint(camCanvas, index, copy, source, input, isInner);
+            if (reversed == null || !LeadHelper.AreLeadPointsInsideSheet(reversed))
+            {
+                return null;
+            }
+            toolPath[index] = reversed;
+            return copy;
+        }
+
+        private static void ApplyToMatchingParts(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint, UpdateLeadPointInput input, bool samePositionOnly)
+        {
             CAMShapeTool camShape = selectedLeadPoint.OriginalLeadPoint.RequireCamShape();
             CloseShapeTool closeShapeTool = selectedLeadPoint.OriginalLeadPoint.RequireOriginalDrawObject() as CloseShapeTool ?? throw new LeadPointFailedException();
             bool isInner = !closeShapeTool.IsOuterShape;
-            List<CloseShapeTool>? innerContours = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, selectedLeadPoint.Type);
-            modified = ModifyInnerLeadPoints(camCanvas, innerContours, updateLeadPointInput, selectedLeadPoint, isInner);
-            int index = -1;
-            index = -1;
-            _ = new Dictionary<CAMShapeTool, string>();
+            _ = ModifyInnerLeadPoints(camCanvas, ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, selectedLeadPoint.Type), input, selectedLeadPoint, isInner);
+            LeadPoint? current = null;
             try
             {
-                foreach (LeadPoint current in toolPath.ToList())
+                foreach (LeadPoint candidate in camCanvas.ToolPath.ToList())
                 {
-                    if (ReferenceEquals(current, selectedLeadPoint) || !IsMatchingLeadPoint(selectedLeadPoint, current, samePositionOnly))
+                    current = candidate;
+                    if (ReferenceEquals(candidate, selectedLeadPoint) || !IsMatchingLeadPoint(selectedLeadPoint, candidate, samePositionOnly))
                     {
                         continue;
                     }
-                    index = toolPath.IndexOf(current);
-                    if (!index.Equals(-1))
+                    if (ReplaceWithReversed(camCanvas, candidate, input, selectedLeadPoint, isInner) is LeadPoint copy)
                     {
-                        LeadPoint copy = current.Clone() as LeadPoint ?? throw new LeadPointFailedException();
-                        if (current.OriginalDrawObject is not CloseShapeTool closeShape)
-                        {
-                            continue;
-                        }
-                        updateLeadPointInput.OldLeadPoint = copy;
-                        updateLeadPointInput.TargetCamShape = copy.CamShape;
-                        updateLeadPointInput.NestedShapes = [.. from shape in camCanvas.GetCurrentCamShapes()
-                                                               where shape.UniqueID != current.RequireCamShape().UniqueID
-                                                               select shape];
-                        updateLeadPointInput.TargetShape = null;
-                        updateLeadPointInput.LeadObjectCuttingDirection = copy.LeadCuttingDirection;
-                        LeadPoint? reversed = ReverseLeadPoint(camCanvas, index, copy, selectedLeadPoint, updateLeadPointInput, isInner);
-                        if (reversed == null || !LeadHelper.AreLeadPointsInsideSheet(reversed))
-                        {
-                            continue;
-                        }
-                        toolPath[index] = reversed;
-                        List<CloseShapeTool>? otherInnerContours = ShapeHelper.GetOtherInnerContours(copy.RequireCamShape(), closeShape, selectedLeadPoint.Type);
-                        modified = ModifyInnerLeadPoints(camCanvas, otherInnerContours, updateLeadPointInput, selectedLeadPoint, isInner);
-                        ShapeHelper.ResetRotationAngles(otherInnerContours);
+                        List<CloseShapeTool>? innerContours = ShapeHelper.GetOtherInnerContours(copy.RequireCamShape(), (CloseShapeTool)candidate.RequireOriginalDrawObject(), selectedLeadPoint.Type);
+                        _ = ModifyInnerLeadPoints(camCanvas, innerContours, input, selectedLeadPoint, isInner);
+                        ShapeHelper.ResetRotationAngles(innerContours);
                     }
-                    modified = true;
                 }
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError("Error occured while modifying leadpoint index-> " + index, exception);
+                ExceptionHelper.LogError("Error occured while modifying leadpoint " + current?.OriginalDrawObject?.Id, exception);
             }
-            return modified;
         }
 
         private static bool IsMatchingLeadPoint(SelectedLeadPoint selectedLeadPoint, LeadPoint? leadPoint, bool samePositionOnly)
