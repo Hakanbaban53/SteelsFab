@@ -145,7 +145,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             RTreeNode? rTreeNode = rtreeNode_0;
             ArgumentNullException.ThrowIfNull(envelope0);
-            if (!envelope0.Method_0(rTreeNode.Envelope))
+            if (!envelope0.Intersects(rTreeNode.Envelope))
             {
                 return [];
             }
@@ -157,18 +157,18 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (!envelope0.Method_0(envelope))
+                    if (!envelope0.Intersects(envelope))
                     {
                         continue;
                     }
                     if (rTreeNode.IsLeaf)
                     {
-                        if (envelope0.Method_1(envelope))
+                        if (envelope0.Contains(envelope))
                         {
                             list.Add(rTreeNode2);
                         }
                     }
-                    else if (envelope0.Method_1(envelope))
+                    else if (envelope0.Contains(envelope))
                     {
                         Smethod0(rTreeNode2, list);
                     }
@@ -186,7 +186,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             RTreeNode? rTreeNode = rtreeNode_0;
             ArgumentNullException.ThrowIfNull(envelope0);
-            if (!envelope0.Method_0(rTreeNode.Envelope))
+            if (!envelope0.Intersects(rTreeNode.Envelope))
             {
                 return [];
             }
@@ -198,14 +198,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope0.Method_0(envelope))
+                    if (envelope0.Intersects(envelope))
                     {
                         if (rTreeNode.IsLeaf && rTreeNode2.Data is { } data &&
-                            (envelope0.Method_1(envelope) || (func0 != null && func0(data, envelope0, bool1))))
+                            (envelope0.Contains(envelope) || (func0 != null && func0(data, envelope0, bool1))))
                         {
                             list.Add(rTreeNode2);
                         }
-                        else if (envelope0.Method_1(envelope))
+                        else if (envelope0.Contains(envelope))
                         {
                             Smethod0(rTreeNode2, list);
                         }
@@ -224,7 +224,7 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             RTreeNode? rTreeNode = rtreeNode_0;
             ArgumentNullException.ThrowIfNull(envelope0);
-            if (!envelope0.Method_0(rTreeNode.Envelope))
+            if (!envelope0.Intersects(rTreeNode.Envelope))
             {
                 return [];
             }
@@ -236,13 +236,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope0.Method_0(envelope))
+                    if (envelope0.Intersects(envelope))
                     {
                         if (rTreeNode.IsLeaf)
                         {
                             list.Add(rTreeNode2);
                         }
-                        else if (envelope0.Method_1(envelope))
+                        else if (envelope0.Contains(envelope))
                         {
                             Smethod0(rTreeNode2, list);
                         }
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.Shared.Core
         public IEnumerable<RTreeNode> Search(double double0, double double1, double double2)
         {
             RTreeNode? rTreeNode = rtreeNode_0;
-            if (!rTreeNode.Envelope.Method_3(double0, double1, double2))
+            if (!rTreeNode.Envelope.ContainsPoint(double0, double1, double2))
             {
                 return [];
             }
@@ -272,7 +272,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope.Method_3(double0, double1, double2))
+                    if (envelope.ContainsPoint(double0, double1, double2))
                     {
                         if (rTreeNode.IsLeaf)
                         {

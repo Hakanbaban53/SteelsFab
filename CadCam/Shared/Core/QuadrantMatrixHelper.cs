@@ -10,141 +10,141 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class QuadrantMatrixHelper
     {
-        public static QuadrantMatrix? DistributeDrawingObjects(IReadOnlyList<QuadrantDrawingObject>? list0)
+        public static QuadrantMatrix? DistributeDrawingObjects(IReadOnlyList<QuadrantDrawingObject>? drawingObjects)
         {
-            if (list0.IsNullOrEmpty())
+            if (drawingObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            RectangleF rectangleF_ = QuadrantHelper.UnionBounds(list0, 100.0 * CommonConstants.MMScan);
-            if (rectangleF_.IsEmpty)
+            RectangleF bounds = QuadrantHelper.UnionBounds(drawingObjects, 100.0 * CommonConstants.MMScan);
+            if (bounds.IsEmpty)
             {
                 return null;
             }
-            QuadrantMatrix quadrantMatrix = Smethod0(rectangleF_);
+            QuadrantMatrix quadrantMatrix = CreateMatrix(bounds);
             if (quadrantMatrix.Quadrants.IsNullOrEmpty())
             {
                 return null;
             }
-            Smethod1(quadrantMatrix.Quadrants, list0);
+            AssignObjects(quadrantMatrix.Quadrants, drawingObjects);
             return quadrantMatrix;
         }
 
-        public static List<QuadrantDrawingObject> GetSharedQuadrantDrawingObjects(Quadrant quadrant0, QuadrantDrawingObject quadrantDrawingObject0, Dictionary<string, object> dictionary0)
+        public static List<QuadrantDrawingObject> GetSharedQuadrantDrawingObjects(Quadrant excludedQuadrant, QuadrantDrawingObject drawingObject, Dictionary<string, object> excludedObjects)
         {
-            ArgumentNullException.ThrowIfNull(quadrantDrawingObject0);
-            if (quadrantDrawingObject0.Quadrants.Count < 2)
+            ArgumentNullException.ThrowIfNull(drawingObject);
+            if (drawingObject.Quadrants.Count < 2)
             {
                 return [];
             }
-            ArgumentNullException.ThrowIfNull(dictionary0);
-            Dictionary<string, QuadrantDrawingObject> dictionary = [];
-            foreach (Quadrant quadrant in quadrantDrawingObject0.Quadrants)
+            ArgumentNullException.ThrowIfNull(excludedObjects);
+            Dictionary<string, QuadrantDrawingObject> shared = [];
+            foreach (Quadrant quadrant in drawingObject.Quadrants)
             {
-                if (quadrant.IsProcessed || quadrant.QuadrantDrawingObjects.IsNullOrEmpty() || ReferenceEquals(quadrant, quadrant0))
+                if (quadrant.IsProcessed || quadrant.QuadrantDrawingObjects.IsNullOrEmpty() || ReferenceEquals(quadrant, excludedQuadrant))
                 {
                     continue;
                 }
                 foreach (QuadrantDrawingObject value in quadrant.QuadrantDrawingObjects.Values)
                 {
-                    if (!value.CloseShapeData.IsLeftOverObject && !dictionary0.ContainsKey(value.Id) && !dictionary.ContainsKey(value.Id))
+                    if (!value.CloseShapeData.IsLeftOverObject && !excludedObjects.ContainsKey(value.Id) && !shared.ContainsKey(value.Id))
                     {
-                        dictionary.Add(value.Id, value);
+                        shared.Add(value.Id, value);
                     }
                 }
             }
-            return [.. dictionary.Values];
+            return [.. shared.Values];
         }
 
-        private static QuadrantMatrix Smethod0(RectangleF rectangleF_0)
+        private static QuadrantMatrix CreateMatrix(RectangleF bounds)
         {
-            Dictionary<string, Quadrant> dictionary = [];
-            SizeF sizeF_ = Smethod6(rectangleF_0);
-            int num = Convert.ToInt32(Math.Ceiling(rectangleF_0.Height / sizeF_.Height));
-            int num2 = Convert.ToInt32(Math.Ceiling(rectangleF_0.Width / sizeF_.Width));
-            double x = rectangleF_0.Location.X;
-            double y = rectangleF_0.Location.Y;
-            for (int i = 0; i < num; i++)
+            Dictionary<string, Quadrant> quadrants = [];
+            SizeF cellSize = GetCellSize(bounds);
+            int rowCount = Convert.ToInt32(Math.Ceiling(bounds.Height / cellSize.Height));
+            int columnCount = Convert.ToInt32(Math.Ceiling(bounds.Width / cellSize.Width));
+            double x = bounds.Location.X;
+            double y = bounds.Location.Y;
+            for (int i = 0; i < rowCount; i++)
             {
-                double double_ = y + (i * sizeF_.Height);
-                for (int j = 0; j < num2; j++)
+                double top = y + (i * cellSize.Height);
+                for (int j = 0; j < columnCount; j++)
                 {
-                    double double_2 = x + (j * sizeF_.Width);
-                    RectangleF rectangleF_1 = Smethod4(double_2, double_, sizeF_);
-                    Quadrant quadrant = new(i, j, rectangleF_1);
-                    dictionary.Add((quadrant.Location ?? throw new UnreachableException("Location has no value.")).Key, quadrant);
+                    double left = x + (j * cellSize.Width);
+                    RectangleF cell = CreateCell(left, top, cellSize);
+                    Quadrant quadrant = new(i, j, cell);
+                    quadrants.Add((quadrant.Location ?? throw new UnreachableException("Location has no value.")).Key, quadrant);
                 }
             }
-            return new QuadrantMatrix(num, num2, dictionary);
+            return new QuadrantMatrix(rowCount, columnCount, quadrants);
         }
 
-        private static void Smethod1(Dictionary<string, Quadrant> dictionary_0, IReadOnlyList<QuadrantDrawingObject> list_0)
+        private static void AssignObjects(Dictionary<string, Quadrant> quadrants, IReadOnlyList<QuadrantDrawingObject> drawingObjects)
         {
-            List<Quadrant> list_1 = [.. dictionary_0.Values];
-            foreach (QuadrantDrawingObject item in list_0)
+            List<Quadrant> quadrantList = [.. quadrants.Values];
+            foreach (QuadrantDrawingObject item in drawingObjects)
             {
-                Smethod2(item, list_1);
+                AssignObject(item, quadrantList);
             }
         }
 
-        private static void Smethod2(QuadrantDrawingObject quadrantDrawingObject_0, List<Quadrant> list_0)
+        private static void AssignObject(QuadrantDrawingObject drawingObject, List<Quadrant> quadrants)
         {
-            StartPointEndPointPair? endpoints = quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair;
-            Quadrant?[] quadrant_0 = new Quadrant?[list_0.Count];
-            _ = Parallel.For(0, list_0.Count, int_0 =>
+            StartPointEndPointPair? endpoints = drawingObject.CloseShapeData.StartPointEndPointPair;
+            Quadrant?[] matches = new Quadrant?[quadrants.Count];
+            _ = Parallel.For(0, quadrants.Count, index =>
             {
-                Quadrant quadrant2 = list_0[int_0];
-                RectangleF boundingBox = quadrant2.GetBoundingBox();
-                if (endpoints != null && (Smethod3(boundingBox, endpoints.StartPoint) || Smethod3(boundingBox, endpoints.EndPoint)))
+                Quadrant candidate = quadrants[index];
+                RectangleF boundingBox = candidate.GetBoundingBox();
+                if (endpoints != null && (ContainsPoint(boundingBox, endpoints.StartPoint) || ContainsPoint(boundingBox, endpoints.EndPoint)))
                 {
-                    quadrant_0[int_0] = quadrant2;
+                    matches[index] = candidate;
                 }
             });
-            bool flag = false;
-            foreach (Quadrant? quadrant in quadrant_0)
+            bool isAssigned = false;
+            foreach (Quadrant? quadrant in matches)
             {
                 if (quadrant != null)
                 {
-                    flag = true;
-                    quadrant.AddObject(quadrantDrawingObject_0);
-                    quadrantDrawingObject_0.Quadrants.Add(quadrant);
+                    isAssigned = true;
+                    quadrant.AddObject(drawingObject);
+                    drawingObject.Quadrants.Add(quadrant);
                 }
             }
-            if (!flag)
+            if (!isAssigned)
             {
                 throw new QuadrantDistributionException("Invalid - No quadrant is associated with this object.");
             }
         }
 
-        private static bool Smethod3(RectangleF rectangleF_0, UnitPoint unitPoint_0)
+        private static bool ContainsPoint(RectangleF cell, UnitPoint point)
         {
-            return rectangleF_0.Contains(new PointF(unitPoint_0.XWhole, unitPoint_0.YWhole));
+            return cell.Contains(new PointF(point.XWhole, point.YWhole));
         }
 
-        private static RectangleF Smethod4(double double_2, double double_3, SizeF sizeF_0)
+        private static RectangleF CreateCell(double left, double top, SizeF size)
         {
-            return new RectangleF(double_2, double_3, sizeF_0.Width, sizeF_0.Height);
+            return new RectangleF(left, top, size.Width, size.Height);
         }
 
-        private static SizeF Smethod6(RectangleF rectangleF_0)
+        private static SizeF GetCellSize(RectangleF bounds)
         {
-            if (rectangleF_0.IsEmpty)
+            if (bounds.IsEmpty)
             {
-                double num = 100.0 * CommonConstants.MMScan;
-                return new SizeF(num, num);
+                double fallback = 100.0 * CommonConstants.MMScan;
+                return new SizeF(fallback, fallback);
             }
-            double toleranceValue = Configuration.GetConfiguration().ToleranceValue;
-            double num2 = rectangleF_0.Height * 0.1;
-            if (num2 < toleranceValue)
+            double minimum = Configuration.GetConfiguration().ToleranceValue;
+            double height = bounds.Height * 0.1;
+            if (height < minimum)
             {
-                num2 = toleranceValue;
+                height = minimum;
             }
-            double num3 = rectangleF_0.Width * 0.1;
-            if (num3 < toleranceValue)
+            double width = bounds.Width * 0.1;
+            if (width < minimum)
             {
-                num3 = toleranceValue;
+                width = minimum;
             }
-            return new SizeF(num3, num2);
+            return new SizeF(width, height);
         }
     }
 }

@@ -830,13 +830,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         UnitPoint mousePoint2 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, mousePoint2);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint2);
                         ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint2, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, MousePoint);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                     }
                     goto IL_04e6;
                 case CommonEnums.EShape.RectangleUsingHeightWidth:
@@ -876,13 +876,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
                     CommonEnums.EShape.TextMark:
                 default:
-                    CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, MousePoint);
+                    CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                     goto IL_04e6;
                 case CommonEnums.EShape.Point:
                     if (ucDrawingInputControlBase_0 != null)
                     {
                         UnitPoint mousePoint4 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, mousePoint4);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint4);
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.DoInvalidate();
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
@@ -892,7 +892,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                     else
                     {
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, MousePoint);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.DoInvalidate();
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
@@ -912,13 +912,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         UnitPoint mousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, mousePoint);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint);
                         ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, MousePoint);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                     }
                     goto IL_04e6;
                 case CommonEnums.EShape.RadiusSlot:
@@ -1205,7 +1205,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         Method0(CurrentCanvas.NewDrawingObject);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, MousePoint);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                         _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
                         ucDrawingInputControlBase_0.OnCompleteAndRepeate(CurrentCommandStatusExtended);
                         ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
@@ -1217,7 +1217,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         Method0(CurrentCanvas.NewDrawingObject);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.Smethod_0(CurrentCanvas.CurrentShape, MousePoint);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, MousePoint);
                         _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
                         CurrentCanvas.ClearSnapPoint();
                         CurrentCanvas.DoInvalidate();

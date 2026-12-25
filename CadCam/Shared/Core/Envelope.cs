@@ -20,33 +20,33 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public Envelope(int int0, int int1, int int2, int int3)
+        public Envelope(int x1, int y1, int x2, int y2)
         {
-            X1 = int0;
-            Y1 = int1;
-            X2 = int2;
-            Y2 = int3;
+            X1 = x1;
+            Y1 = y1;
+            X2 = x2;
+            Y2 = y2;
         }
 
-        public Envelope(double double4, double double5, double double6, double double7)
+        public Envelope(double x1, double y1, double x2, double y2)
         {
-            X1 = double4;
-            Y1 = double5;
-            X2 = double6;
-            Y2 = double7;
+            X1 = x1;
+            Y1 = y1;
+            X2 = x2;
+            Y2 = y2;
         }
 
-        public Envelope(Envelope envelope0)
-            : this((envelope0 ?? throw new ArgumentNullException(nameof(envelope0))).X1, envelope0.Y1, envelope0.X2, envelope0.Y2)
+        public Envelope(Envelope other)
+            : this((other ?? throw new ArgumentNullException(nameof(other))).X1, other.Y1, other.X2, other.Y2)
         {
         }
 
-        internal void Extend(Envelope envelope_0)
+        internal void Extend(Envelope other)
         {
-            X1 = Math.Min(X1, envelope_0.X1);
-            Y1 = Math.Min(Y1, envelope_0.Y1);
-            X2 = Math.Max(X2, envelope_0.X2);
-            Y2 = Math.Max(Y2, envelope_0.Y2);
+            X1 = Math.Min(X1, other.X1);
+            Y1 = Math.Min(Y1, other.Y1);
+            X2 = Math.Max(X2, other.X2);
+            Y2 = Math.Max(Y2, other.Y2);
         }
 
         public override string ToString()
@@ -54,27 +54,27 @@ namespace SteelsFab.CadCam.Shared.Core
             return $"({X1},{Y1}) | ({X2},{Y2})";
         }
 
-        internal bool Method_0(Envelope envelope_0)
+        internal bool Intersects(Envelope other)
         {
-            return envelope_0.X1 <= X2 && envelope_0.Y1 <= Y2 && envelope_0.X2 >= X1 && envelope_0.Y2 >= Y1;
+            return other.X1 <= X2 && other.Y1 <= Y2 && other.X2 >= X1 && other.Y2 >= Y1;
         }
 
-        internal bool Method_1(Envelope envelope_0)
+        internal bool Contains(Envelope other)
         {
-            return X1 <= envelope_0.X1 && Y1 <= envelope_0.Y1 && envelope_0.X2 <= X2 && envelope_0.Y2 <= Y2;
+            return X1 <= other.X1 && Y1 <= other.Y1 && other.X2 <= X2 && other.Y2 <= Y2;
         }
 
-        internal bool Method_3(double double_4, double double_5, double double_6)
+        internal bool ContainsPoint(double x, double y, double tolerance)
         {
-            return double_4 >= X1 - double_6 && double_5 >= Y1 - double_6 && double_4 <= X2 + double_6 && double_5 <= Y2 + double_6;
+            return x >= X1 - tolerance && y >= Y1 - tolerance && x <= X2 + tolerance && y <= Y2 + tolerance;
         }
 
-        public void Offset(double double4, double double5)
+        public void Offset(double dx, double dy)
         {
-            X1 += double4;
-            Y1 += double5;
-            X2 += double4;
-            Y2 += double5;
+            X1 += dx;
+            Y1 += dy;
+            X2 += dx;
+            Y2 += dy;
         }
     }
 }

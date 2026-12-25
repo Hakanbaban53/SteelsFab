@@ -9,60 +9,60 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class MarkingHelper
     {
-        public static List<CloseShapeTool> GetMarkingShapes(List<IDrawObject> list0)
+        public static List<CloseShapeTool> GetMarkingShapes(List<IDrawObject> drawObjects)
         {
-            list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Marking)];
-            return GetMarkingCloseShapes(list0);
+            drawObjects = [.. drawObjects.Where(drawObject => drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking)];
+            return GetMarkingCloseShapes(drawObjects);
         }
 
-        public static List<CloseShapeTool> GetMarkingCloseShapes(IReadOnlyList<IDrawObject> list0)
+        public static List<CloseShapeTool> GetMarkingCloseShapes(IReadOnlyList<IDrawObject> drawObjects)
         {
-            List<CloseShapeTool> list = Smethod0(list0, CommonConstants.CheckCloseShapeTolerance);
-            if (!list.IsNullOrEmpty())
+            List<CloseShapeTool> shapes = BuildShapes(drawObjects, CommonConstants.CheckCloseShapeTolerance);
+            if (!shapes.IsNullOrEmpty())
             {
-                list.ForEach(closeShapeTool_0 =>
+                shapes.ForEach(shape =>
                 {
-                    closeShapeTool_0.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
+                    shape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 });
             }
-            return list;
+            return shapes;
         }
 
-        private static List<CloseShapeTool> Smethod0(IReadOnlyList<IDrawObject> list_0, double double_0)
+        private static List<CloseShapeTool> BuildShapes(IReadOnlyList<IDrawObject> drawObjects, double tolerance)
         {
-            List<CloseShapeTool> list = [];
-            List<IDrawObject> list2 = [];
-            List<IDrawObject> list3 = [];
-            if (list_0.IsNullOrEmpty())
+            List<CloseShapeTool> shapes = [];
+            List<IDrawObject> openObjects = [];
+            List<IDrawObject> segments = [];
+            if (drawObjects.IsNullOrEmpty())
             {
-                return list;
+                return shapes;
             }
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in drawObjects)
             {
                 if (item.IsCloseShape)
                 {
-                    List<IDrawObject> list4 = [item];
-                    CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list4)
+                    List<IDrawObject> single = [item];
+                    CloseShapeTool closedShape = CloseShapeTool.CreateCloseShapeFromShapes(single)
                         ?? throw new InvalidOperationException("A single drawing object must produce a close shape.");
-                    list.Add(closeShapeTool);
+                    shapes.Add(closedShape);
                 }
                 else
                 {
-                    list2.Add(item);
+                    openObjects.Add(item);
                 }
             }
-            for (int i = 0; i < list2.Count; i++)
+            for (int i = 0; i < openObjects.Count; i++)
             {
-                IDrawObject drawObject = list2[i];
+                IDrawObject drawObject = openObjects[i];
                 switch (drawObject.ObjectType)
                 {
                     case CommonEnums.EShape.Arc:
                         {
                             ArcParameter arcParameter = (ArcParameter)drawObject.ShapeParam;
-                            IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(arcParameter.CenterPoint, arcParameter.Radius, arcParameter.StartPoint, arcParameter.EndPoint, arcParameter.Direction));
-                            drawObject2.Id = drawObject.Id;
-                            drawObject2.OperationMode = drawObject.OperationMode;
-                            list3.Add(drawObject2);
+                            IDrawObject curve = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(arcParameter.CenterPoint, arcParameter.Radius, arcParameter.StartPoint, arcParameter.EndPoint, arcParameter.Direction));
+                            curve.Id = drawObject.Id;
+                            curve.OperationMode = drawObject.OperationMode;
+                            segments.Add(curve);
                             break;
                         }
                     case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or
@@ -84,7 +84,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
                         CommonEnums.EShape.TextMark:
                     default:
-                        list3.Add(drawObject);
+                        segments.Add(drawObject);
                         break;
                     case CommonEnums.EShape.Rectangle:
                     case CommonEnums.EShape.PolyLine:
@@ -92,60 +92,60 @@ namespace SteelsFab.CadCam.Shared.Core
                             UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
                             if (polylinePoints[0] == polylinePoints[^1])
                             {
-                                List<UnitPoint> list5 = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
-                                list5.Add(polylinePoints[0]);
-                                polylinePoints = [.. list5];
+                                List<UnitPoint> distinctPoints = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
+                                distinctPoints.Add(polylinePoints[0]);
+                                polylinePoints = [.. distinctPoints];
                             }
                             else
                             {
                                 polylinePoints = [.. polylinePoints.Distinct()];
                             }
-                            list3.Add(PolyLineTool.GetPolyLine(polylinePoints));
+                            segments.Add(PolyLineTool.GetPolyLine(polylinePoints));
                             break;
                         }
                 }
             }
-            double num = list_0.Min(Utils.CalculatePerimeter);
-            if (num < double_0)
+            double shortestPerimeter = drawObjects.Min(Utils.CalculatePerimeter);
+            if (shortestPerimeter < tolerance)
             {
-                double_0 = num / 2.0;
+                tolerance = shortestPerimeter / 2.0;
             }
-            IReadOnlyList<List<IDrawObject>> connectedObjectsCollection = ConnectionHelper.GetConnectedObjectsCollection(double_0, list3);
+            IReadOnlyList<List<IDrawObject>> connectedObjectsCollection = ConnectionHelper.GetConnectedObjectsCollection(tolerance, segments);
             if (connectedObjectsCollection.IsNullOrEmpty())
             {
-                return list;
+                return shapes;
             }
-            foreach (List<IDrawObject> item2 in connectedObjectsCollection)
+            foreach (List<IDrawObject> group in connectedObjectsCollection)
             {
-                for (int num2 = 0; num2 < item2.Count; num2++)
+                for (int index = 0; index < group.Count; index++)
                 {
-                    IDrawObject drawObject3 = item2[num2];
-                    if (drawObject3.ObjectType == CommonEnums.EShape.Curve)
+                    IDrawObject connected = group[index];
+                    if (connected.ObjectType == CommonEnums.EShape.Curve)
                     {
-                        CurveParameter curveParameter = (CurveParameter)drawObject3.ShapeParam;
+                        CurveParameter curveParameter = (CurveParameter)connected.ShapeParam;
                         if (curveParameter.Direction == CommonEnums.EArc3PDirection.kCW)
                         {
                             curveParameter.ChangeParameterOrder();
                         }
-                        IDrawObject drawObject4 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
-                        drawObject4.Id = drawObject3.Id;
-                        drawObject4.OperationMode = drawObject3.OperationMode;
-                        drawObject4.MarkingGroupId = drawObject3.MarkingGroupId;
-                        item2[num2] = drawObject4;
+                        IDrawObject arc = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
+                        arc.Id = connected.Id;
+                        arc.OperationMode = connected.OperationMode;
+                        arc.MarkingGroupId = connected.MarkingGroupId;
+                        group[index] = arc;
                     }
                 }
-                CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(item2)
+                CloseShapeTool groupShape = CloseShapeTool.CreateCloseShapeFromShapes(group)
                     ?? throw new InvalidOperationException("A connected marking group must not be empty.");
-                closeShapeTool2.IsOuterShape = false;
-                closeShapeTool2.MarkingGroupId = (closeShapeTool2.CloseShapeParam.DrawingObjects.FirstOrDefault() ?? throw new UnreachableException("FirstOrDefault has no value.")).MarkingGroupId;
-                list.Add(closeShapeTool2);
+                groupShape.IsOuterShape = false;
+                groupShape.MarkingGroupId = (groupShape.CloseShapeParam.DrawingObjects.FirstOrDefault() ?? throw new UnreachableException("FirstOrDefault has no value.")).MarkingGroupId;
+                shapes.Add(groupShape);
             }
-            return list;
+            return shapes;
         }
 
-        public static List<CloseShapeTool> GetConnectedShapes(IReadOnlyList<IDrawObject> list0, double double0)
+        public static List<CloseShapeTool> GetConnectedShapes(IReadOnlyList<IDrawObject> drawObjects, double tolerance)
         {
-            return Smethod0(list0, double0);
+            return BuildShapes(drawObjects, tolerance);
         }
 
     }

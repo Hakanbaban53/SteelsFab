@@ -400,7 +400,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 Envelope envelope = new(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Right, rectangleF_0.Bottom);
                 Envelope envelope2 = drawObject.GetEnvelope();
-                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelopeForSelection(drawObject, envelope, bool0: true) || envelope.Method_1(envelope2))
+                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelopeForSelection(drawObject, envelope, bool0: true) || envelope.Contains(envelope2))
                 {
                     if (!((DataModel)CurrentCanvas.DataModel).IsObjectSelected(drawObject))
                     {

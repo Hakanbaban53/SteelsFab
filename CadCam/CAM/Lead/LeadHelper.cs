@@ -2127,7 +2127,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return;
             }
             List<LeadPoint> list = [];
-            List<CloseShapeTool>? list2 = ContourHierarchy.Smethod1(list_0);
+            List<CloseShapeTool>? list2 = ContourHierarchy.GetShapes(list_0);
             if (list2 == null || list2.Count == 0)
             {
                 return;
@@ -2152,7 +2152,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 LeadPoint leadPoint2 = list[j];
                 CloseShapeTool? closeShapeTool_ = leadPoint2.OriginalDrawObject as CloseShapeTool;
-                List<ContourNode>? list3 = ContourHierarchy.Smethod2(closeShapeTool_, list_0);
+                List<ContourNode>? list3 = ContourHierarchy.GetChildren(closeShapeTool_, list_0);
                 if (list3 != null && list3.Count != 0)
                 {
                     CreateLeadPointsByContourOrder(bool_2, newLeadPointInput_0, list3, func_38, ref list_1);
@@ -2959,7 +2959,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (newLeadPointInput_0 != null && item != null)
                 {
                     List<LeadPoint> list_1 = [];
-                    List<ContourNode>? list_2 = ContourHierarchy.Smethod_0([.. item.TextMarkToolParam.TextMarkCloseShapes]);
+                    List<ContourNode>? list_2 = ContourHierarchy.BuildTree([.. item.TextMarkToolParam.TextMarkCloseShapes]);
                     CreateLeadPointsByContourOrder(bool_2: true, newLeadPointInput_0, list_2, CreateMarkingLeadPoint, ref list_1);
                     if (!list_1.IsNullOrEmpty())
                     {
@@ -4022,7 +4022,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (newLeadPointInput_0 != null && camshapeTool_0 != null)
             {
                 List<LeadPoint> list_ = [];
-                List<ContourNode>? list_2 = ContourHierarchy.Smethod_0([.. camshapeTool_0.CAMShapeParam.MarkingShapes]);
+                List<ContourNode>? list_2 = ContourHierarchy.BuildTree([.. camshapeTool_0.CAMShapeParam.MarkingShapes]);
                 CreateLeadPointsByContourOrder(bool_2: true, newLeadPointInput_0, list_2, CreateMarkingLeadPoint, ref list_);
                 return list_;
             }
@@ -4041,7 +4041,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     list_.Add(leadPoint);
                 }
                 List<CloseShapeTool> list = [.. camshapeTool_0.CAMShapeParam.MarkingShapes.ToList()];
-                List<ContourNode>? list_2 = ContourHierarchy.Smethod_0(list);
+                List<ContourNode>? list_2 = ContourHierarchy.BuildTree(list);
                 CreateLeadPointsByContourOrder(bool_2: true, newLeadPointInput_0, list_2, CreateMarkingLeadPoint, ref list_);
                 return list_;
             }
@@ -4053,7 +4053,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (newLeadPointInput_0 != null && camshapeTool_0 != null)
             {
                 List<LeadPoint> list_ = [];
-                List<ContourNode>? list_2 = ContourHierarchy.Smethod_0([.. camshapeTool_0.CAMShapeParam.OpenShapes]);
+                List<ContourNode>? list_2 = ContourHierarchy.BuildTree([.. camshapeTool_0.CAMShapeParam.OpenShapes]);
                 CreateLeadPointsByContourOrder(bool_2: true, newLeadPointInput_0, list_2, CreateOpenShapeLeadPoint, ref list_);
                 return list_;
             }
@@ -4065,7 +4065,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (newLeadPointInput_0 != null && !list_0.IsNullOrEmpty())
             {
                 List<LeadPoint> list_1 = [];
-                List<ContourNode>? list_2 = ContourHierarchy.Smethod_0([.. list_0]);
+                List<ContourNode>? list_2 = ContourHierarchy.BuildTree([.. list_0]);
                 CreateLeadPointsByContourOrder(bool_2: true, newLeadPointInput_0, list_2, CreateOpenShapeLeadPoint, ref list_1);
                 return list_1;
             }

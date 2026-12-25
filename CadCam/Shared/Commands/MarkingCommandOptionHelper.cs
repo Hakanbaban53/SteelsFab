@@ -460,11 +460,7 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             CircleParameter? circleParameter = idrawObject0.ShapeParam as CircleParameter;
-            IDrawObject drawObject = ShapeFactory.Smethod_0(CommonEnums.EShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
-            if (drawObject == null)
-            {
-                return null;
-            }
+            IDrawObject drawObject = ShapeFactory.CreateShapeAt(CommonEnums.EShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
             drawObject.SetOperationMode(eOperationMode0);
             if (!bool0)
             {

@@ -5,105 +5,105 @@ using System.Linq;
 
 internal class ContourHierarchy
 {
-    internal static List<ContourNode>? Smethod_0(List<CloseShapeTool> list_0)
+    internal static List<ContourNode>? BuildTree(List<CloseShapeTool> shapes)
     {
-        if (list_0 != null && list_0.Count != 0)
+        if (shapes != null && shapes.Count != 0)
         {
-            List<ContourNode>? list = Smethod6(list_0);
-            if (list != null && list.Count != 0)
+            List<ContourNode>? nodes = CreateNodes(shapes);
+            if (nodes != null && nodes.Count != 0)
             {
-                if (list.Count > 1)
+                if (nodes.Count > 1)
                 {
-                    list = Smethod3(list);
+                    nodes = NestContainedContours(nodes);
                 }
-                return list;
+                return nodes;
             }
             return null;
         }
         return null;
     }
 
-    internal static List<CloseShapeTool>? Smethod1(List<ContourNode> list_0)
+    internal static List<CloseShapeTool>? GetShapes(List<ContourNode> nodes)
     {
-        return list_0?.Select(class1335_0 => class1335_0.CloseShapeTool_0).ToList();
+        return nodes?.Select(node => node.Shape).ToList();
     }
 
-    internal static List<ContourNode>? Smethod2(CloseShapeTool? closeShapeTool_0, List<ContourNode> list_0)
+    internal static List<ContourNode>? GetChildren(CloseShapeTool? shape, List<ContourNode> nodes)
     {
-        return list_0.FirstOrDefault(class1335_0 => class1335_0.CloseShapeTool_0 == closeShapeTool_0)?.List_0;
+        return nodes.FirstOrDefault(node => node.Shape == shape)?.Children;
     }
 
-    private static List<ContourNode> Smethod3(List<ContourNode> list_0)
+    private static List<ContourNode> NestContainedContours(List<ContourNode> nodes)
     {
-        list_0 = [.. list_0.OrderByDescending(@class => @class.CloseShapeTool_0.BoundingBox.Area())];
-        foreach (ContourNode class1335_0 in list_0.ToList())
+        nodes = [.. nodes.OrderByDescending(candidate => candidate.Shape.BoundingBox.Area())];
+        foreach (ContourNode node in nodes.ToList())
         {
-            if (list_0.Count == 1)
+            if (nodes.Count == 1)
             {
                 break;
             }
-            List<CloseShapeTool> list = Smethod4(class1335_0.CloseShapeTool_0, [.. list_0.Select(@class => @class.CloseShapeTool_0)]);
-            if (list.Count == 0)
+            List<CloseShapeTool> contained = FindContainedShapes(node.Shape, [.. nodes.Select(candidate => candidate.Shape)]);
+            if (contained.Count == 0)
             {
                 continue;
             }
-            List<ContourNode>? list2 = Smethod6(list);
-            if (list2 != null && list2.Count != 0)
+            List<ContourNode>? children = CreateNodes(contained);
+            if (children != null && children.Count != 0)
             {
-                if (list2.Count > 1)
+                if (children.Count > 1)
                 {
-                    list2 = Smethod3(list2);
+                    children = NestContainedContours(children);
                 }
-                Smethod5(list2, list_0);
-                list2.ForEach(class1335_0.List_0.Add);
+                RemoveNested(children, nodes);
+                children.ForEach(node.Children.Add);
             }
         }
-        return list_0;
+        return nodes;
     }
 
-    private static List<CloseShapeTool> Smethod4(CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)
+    private static List<CloseShapeTool> FindContainedShapes(CloseShapeTool outer, List<CloseShapeTool> shapes)
     {
         double tolerance = 0.1;
-        List<CloseShapeTool> list = [];
-        foreach (CloseShapeTool item in list_0)
+        List<CloseShapeTool> contained = [];
+        foreach (CloseShapeTool inner in shapes)
         {
-            if (closeShapeTool_0 != item && closeShapeTool_0.GetBoundingRect().IntersectsWith(item.GetBoundingRect()))
+            if (outer != inner && outer.GetBoundingRect().IntersectsWith(inner.GetBoundingRect()))
             {
-                ContourRelation intersectionDetail = closeShapeTool_0.CompareContour(item, tolerance);
-                if (intersectionDetail == ContourRelation.Contains)
+                ContourRelation relation = outer.CompareContour(inner, tolerance);
+                if (relation == ContourRelation.Contains)
                 {
-                    list.Add(item);
+                    contained.Add(inner);
                 }
             }
         }
-        return list;
+        return contained;
     }
 
-    private static void Smethod5(List<ContourNode> list_0, List<ContourNode> list_1)
+    private static void RemoveNested(List<ContourNode> children, List<ContourNode> roots)
     {
-        foreach (ContourNode class1335_0 in list_0)
+        foreach (ContourNode child in children)
         {
-            if (class1335_0.List_0 != null && class1335_0.List_0.Count > 0)
+            if (child.Children != null && child.Children.Count > 0)
             {
-                Smethod5(class1335_0.List_0, list_1);
+                RemoveNested(child.Children, roots);
             }
-            if (list_1.FirstOrDefault(@class => @class.CloseShapeTool_0 == class1335_0.CloseShapeTool_0) is { } nested)
+            if (roots.FirstOrDefault(candidate => candidate.Shape == child.Shape) is { } nested)
             {
-                _ = list_1.Remove(nested);
+                _ = roots.Remove(nested);
             }
         }
     }
 
-    private static List<ContourNode>? Smethod6(List<CloseShapeTool> list_0)
+    private static List<ContourNode>? CreateNodes(List<CloseShapeTool> shapes)
     {
-        if (list_0 != null && list_0.Count != 0)
+        if (shapes != null && shapes.Count != 0)
         {
-            List<ContourNode> list = [];
-            for (int i = 0; i < list_0.Count; i++)
+            List<ContourNode> nodes = [];
+            for (int i = 0; i < shapes.Count; i++)
             {
-                list.Add(new ContourNode(list_0[i]));
+                nodes.Add(new ContourNode(shapes[i]));
             }
-            return list;
+            return nodes;
         }
         return null;
     }

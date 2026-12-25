@@ -88,11 +88,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                         IDrawObject? drawObject = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
                         CircleParameter? circleParameter = (drawObject ?? throw new UnreachableException("drawObject has no value.")).ShapeParam as CircleParameter;
-                        IDrawObject drawObject2 = ShapeFactory.Smethod_0(CommonEnums.EShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
-                        if (drawObject2 == null)
-                        {
-                            continue;
-                        }
+                        IDrawObject drawObject2 = ShapeFactory.CreateShapeAt(CommonEnums.EShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
                         drawObject2.SetOperationMode(CommonEnums.EOperationMode.Marking);
                         drawObject2 = ((PointTool)drawObject2).GetIDrawForCAM();
                         drawObject2.IsMarkingCommandApplied = true;

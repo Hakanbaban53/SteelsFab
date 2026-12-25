@@ -7,103 +7,103 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class LineToArcHelper
     {
-        public static Arc3Tool? LineToArc(LineParameter lineParameter0, LineParameter lineParameter1)
+        public static Arc3Tool? LineToArc(LineParameter firstLine, LineParameter secondLine)
         {
             Arc3Tool? result = null;
-            UnitPoint unitPoint_;
-            UnitPoint unitPoint_2;
-            UnitPoint unitPoint_3;
-            ArgumentNullException.ThrowIfNull(lineParameter0);
-            ArgumentNullException.ThrowIfNull(lineParameter1);
-            if (lineParameter0.StartPoint == lineParameter1.StartPoint)
+            UnitPoint start;
+            UnitPoint corner;
+            UnitPoint end;
+            ArgumentNullException.ThrowIfNull(firstLine);
+            ArgumentNullException.ThrowIfNull(secondLine);
+            if (firstLine.StartPoint == secondLine.StartPoint)
             {
-                unitPoint_ = lineParameter0.EndPoint;
-                unitPoint_2 = lineParameter0.StartPoint;
-                unitPoint_3 = lineParameter1.EndPoint;
+                start = firstLine.EndPoint;
+                corner = firstLine.StartPoint;
+                end = secondLine.EndPoint;
             }
-            else if (lineParameter0.StartPoint == lineParameter1.EndPoint)
+            else if (firstLine.StartPoint == secondLine.EndPoint)
             {
-                unitPoint_ = lineParameter0.EndPoint;
-                unitPoint_2 = lineParameter0.StartPoint;
-                unitPoint_3 = lineParameter1.StartPoint;
+                start = firstLine.EndPoint;
+                corner = firstLine.StartPoint;
+                end = secondLine.StartPoint;
             }
-            else if (lineParameter0.EndPoint == lineParameter1.StartPoint)
+            else if (firstLine.EndPoint == secondLine.StartPoint)
             {
-                unitPoint_ = lineParameter0.StartPoint;
-                unitPoint_2 = lineParameter0.EndPoint;
-                unitPoint_3 = lineParameter1.EndPoint;
+                start = firstLine.StartPoint;
+                corner = firstLine.EndPoint;
+                end = secondLine.EndPoint;
             }
             else
             {
-                if (!(lineParameter0.EndPoint == lineParameter1.EndPoint))
+                if (!(firstLine.EndPoint == secondLine.EndPoint))
                 {
-                    _ = Common.ShowMessage(lineParameter0.ToString() + "\n" + lineParameter1.ToString() + "\nLine 1 and Line 2 above are not connected lines");
+                    _ = Common.ShowMessage(firstLine.ToString() + "\n" + secondLine.ToString() + "\nLine 1 and Line 2 above are not connected lines");
                     return result;
                 }
-                unitPoint_ = lineParameter0.StartPoint;
-                unitPoint_2 = lineParameter0.EndPoint;
-                unitPoint_3 = lineParameter1.StartPoint;
+                start = firstLine.StartPoint;
+                corner = firstLine.EndPoint;
+                end = secondLine.StartPoint;
             }
-            return Smethod0(unitPoint_, unitPoint_2, unitPoint_3);
+            return CreateArc(start, corner, end);
         }
 
-        private static Arc3Tool Smethod0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static Arc3Tool CreateArc(UnitPoint start, UnitPoint middle, UnitPoint end)
         {
-            return (Arc3Tool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc3, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P123, unitPoint_0, unitPoint_1, unitPoint_2));
+            return (Arc3Tool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc3, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P123, start, middle, end));
         }
 
-        [return: NotNullIfNotNull(nameof(list0))]
-        public static IReadOnlyList<PointF>? DouglasPeuckerReduction(IReadOnlyList<PointF>? list0, double double0)
+        [return: NotNullIfNotNull(nameof(points))]
+        public static IReadOnlyList<PointF>? DouglasPeuckerReduction(IReadOnlyList<PointF>? points, double tolerance)
         {
-            if (list0 != null && list0.Count >= 3)
+            if (points != null && points.Count >= 3)
             {
-                int num = 0;
-                int num2 = list0.Count - 1;
-                List<int> list_1 = [0, num2];
-                while (list0[num].Equals(list0[num2]))
+                int first = 0;
+                int last = points.Count - 1;
+                List<int> keptIndices = [0, last];
+                while (points[first].Equals(points[last]))
                 {
-                    num2--;
+                    last--;
                 }
-                Smethod1(list0, num, num2, double0, ref list_1);
-                List<PointF> list = [];
-                list_1.Sort();
+                KeepSignificantPoints(points, first, last, tolerance, ref keptIndices);
+                List<PointF> reduced = [];
+                keptIndices.Sort();
                 {
-                    foreach (int item in list_1)
+                    foreach (int index in keptIndices)
                     {
-                        list.Add(list0[item]);
+                        reduced.Add(points[index]);
                     }
-                    return list;
+                    return reduced;
                 }
             }
-            return list0;
+            return points;
         }
 
-        private static void Smethod1(IReadOnlyList<PointF> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
+        private static void KeepSignificantPoints(IReadOnlyList<PointF> points, int first, int last, double tolerance, ref List<int> keptIndices)
         {
-            double num = 0.0;
-            int num2 = 0;
-            for (int i = int_0; i < int_1; i++)
+            double maxDistance = 0.0;
+            int farthest = 0;
+            for (int i = first; i < last; i++)
             {
-                double num3 = PerpendicularDistance(list_0[int_0], list_0[int_1], list_0[i]);
-                if (num3 > num)
+                double distance = PerpendicularDistance(points[first], points[last], points[i]);
+                if (distance > maxDistance)
                 {
-                    num = num3;
-                    num2 = i;
+                    maxDistance = distance;
+                    farthest = i;
                 }
             }
-            if (num > double_0 && num2 != 0)
+            if (maxDistance > tolerance && farthest != 0)
             {
-                list_1.Add(num2);
-                Smethod1(list_0, int_0, num2, double_0, ref list_1);
-                Smethod1(list_0, num2, int_1, double_0, ref list_1);
+                keptIndices.Add(farthest);
+                KeepSignificantPoints(points, first, farthest, tolerance, ref keptIndices);
+                KeepSignificantPoints(points, farthest, last, tolerance, ref keptIndices);
             }
         }
 
-        public static double PerpendicularDistance(PointF pointF0, PointF pointF1, PointF pointF2)
+        public static double PerpendicularDistance(PointF lineStart, PointF lineEnd, PointF point)
         {
-            double num = Math.Abs(0.5 * ((pointF0.X * pointF1.Y) + (pointF1.X * pointF2.Y) + (pointF2.X * pointF0.Y) - (pointF1.X * pointF0.Y) - (pointF2.X * pointF1.Y) - (pointF0.X * pointF2.Y)));
-            double num2 = Math.Sqrt(Math.Pow(pointF0.X - pointF1.X, 2.0) + Math.Pow(pointF0.Y - pointF1.Y, 2.0));
-            return num / num2 * 2.0;
+            double area = Math.Abs(0.5 * ((lineStart.X * lineEnd.Y) + (lineEnd.X * point.Y) + (point.X * lineStart.Y) - (lineEnd.X * lineStart.Y) - (point.X * lineEnd.Y) - (lineStart.X * point.Y)));
+            double lineLength = Math.Sqrt(Math.Pow(lineStart.X - lineEnd.X, 2.0) + Math.Pow(lineStart.Y - lineEnd.Y, 2.0));
+            return area / lineLength * 2.0;
         }
     }
 }

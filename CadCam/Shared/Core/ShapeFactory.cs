@@ -112,29 +112,29 @@ namespace SteelsFab.CadCam.Shared.Core
             return drawObject;
         }
 
-        internal static IDrawObject Smethod_0(CommonEnums.EShape eShape_0, UnitPoint unitPoint_0)
+        internal static IDrawObject CreateShapeAt(CommonEnums.EShape shape, UnitPoint point)
         {
-            return eShape_0 switch
+            return shape switch
             {
-                CommonEnums.EShape.Line => CreateShape(eShape_0, new LineParameter(unitPoint_0, default)),
-                CommonEnums.EShape.Circle => CreateShape(eShape_0, new CircleParameter(unitPoint_0, 0.0)),
-                CommonEnums.EShape.Arc => CreateShape(eShape_0, new ArcParameter(unitPoint_0, 0.0)),
-                CommonEnums.EShape.Rectangle => CreateShape(eShape_0, new RectangleParameter(unitPoint_0, UnitPoint.Empty)),
-                CommonEnums.EShape.Ellipse => CreateShape(eShape_0, new EllipseParameter(unitPoint_0)),
-                CommonEnums.EShape.PolyLine => CreateShape(eShape_0, new PolyLineParameter([unitPoint_0])),
-                CommonEnums.EShape.Polygon => CreateShape(eShape_0, new PolygonParameter(unitPoint_0, 0.0, 0)),
-                CommonEnums.EShape.Text => CreateShape(eShape_0, new TextParameter(unitPoint_0)),
-                CommonEnums.EShape.CuttingTool => CreateShape(eShape_0, new CuttingToolParameter()),
-                CommonEnums.EShape.Arc2 => CreateShape(eShape_0, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P132, unitPoint_0, unitPoint_0, unitPoint_0)),
-                CommonEnums.EShape.Arc3 => CreateShape(eShape_0, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P123, unitPoint_0, unitPoint_0, unitPoint_0)),
-                CommonEnums.EShape.BezierCurve => CreateShape(eShape_0, new BezierCurveParameter(unitPoint_0, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty)),
-                CommonEnums.EShape.PolyBezierCurve => CreateShape(eShape_0, new PolyBezierCurveParameter([unitPoint_0])),
-                CommonEnums.EShape.Remnant => CreateShape(eShape_0, new RemnantParameter([unitPoint_0])),
-                CommonEnums.EShape.Curve => CreateShape(eShape_0, new CurveParameter(unitPoint_0, 0.0)),
-                CommonEnums.EShape.Spline => CreateShape(eShape_0, new SplineParameter(unitPoint_0)),
-                CommonEnums.EShape.Point => CreateShape(eShape_0, new PointParameter(unitPoint_0)),
-                CommonEnums.EShape.Oval => CreateShape(eShape_0, new OvalParameter(unitPoint_0)),
-                CommonEnums.EShape.RadiusSlot => CreateShape(eShape_0, new RadiusSlotParameter(unitPoint_0)),
+                CommonEnums.EShape.Line => CreateShape(shape, new LineParameter(point, default)),
+                CommonEnums.EShape.Circle => CreateShape(shape, new CircleParameter(point, 0.0)),
+                CommonEnums.EShape.Arc => CreateShape(shape, new ArcParameter(point, 0.0)),
+                CommonEnums.EShape.Rectangle => CreateShape(shape, new RectangleParameter(point, UnitPoint.Empty)),
+                CommonEnums.EShape.Ellipse => CreateShape(shape, new EllipseParameter(point)),
+                CommonEnums.EShape.PolyLine => CreateShape(shape, new PolyLineParameter([point])),
+                CommonEnums.EShape.Polygon => CreateShape(shape, new PolygonParameter(point, 0.0, 0)),
+                CommonEnums.EShape.Text => CreateShape(shape, new TextParameter(point)),
+                CommonEnums.EShape.CuttingTool => CreateShape(shape, new CuttingToolParameter()),
+                CommonEnums.EShape.Arc2 => CreateShape(shape, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P132, point, point, point)),
+                CommonEnums.EShape.Arc3 => CreateShape(shape, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P123, point, point, point)),
+                CommonEnums.EShape.BezierCurve => CreateShape(shape, new BezierCurveParameter(point, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty)),
+                CommonEnums.EShape.PolyBezierCurve => CreateShape(shape, new PolyBezierCurveParameter([point])),
+                CommonEnums.EShape.Remnant => CreateShape(shape, new RemnantParameter([point])),
+                CommonEnums.EShape.Curve => CreateShape(shape, new CurveParameter(point, 0.0)),
+                CommonEnums.EShape.Spline => CreateShape(shape, new SplineParameter(point)),
+                CommonEnums.EShape.Point => CreateShape(shape, new PointParameter(point)),
+                CommonEnums.EShape.Oval => CreateShape(shape, new OvalParameter(point)),
+                CommonEnums.EShape.RadiusSlot => CreateShape(shape, new RadiusSlotParameter(point)),
                 CommonEnums.EShape.ClosedShape
                     or CommonEnums.EShape.LeadInLeadOut
                     or CommonEnums.EShape.CAMShape

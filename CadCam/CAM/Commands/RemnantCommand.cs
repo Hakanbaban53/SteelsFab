@@ -449,7 +449,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (camCanvas.RemnantShape is not { } existingRemnantShape)
             {
                 camCanvas.RemnantShapes ??= [];
-                if (ShapeFactory.Smethod_0(CommonEnums.EShape.Remnant, unitPoint_1) is not RemnantTool remnantShape)
+                if (ShapeFactory.CreateShapeAt(CommonEnums.EShape.Remnant, unitPoint_1) is not RemnantTool remnantShape)
                 {
                     return;
                 }
