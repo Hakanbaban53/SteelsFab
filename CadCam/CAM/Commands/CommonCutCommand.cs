@@ -1261,7 +1261,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     closeShapeTool_0.ClearParentObjects();
                 });
-                CAMShapeTool cAMShapeTool = new(closeShapes, otherCloseShapes, thirdCloseShapes, drawObjects, bool0: true);
+                CAMShapeTool cAMShapeTool = new(closeShapes, otherCloseShapes, thirdCloseShapes, drawObjects, keepExisting: true);
                 if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                 {
                     cAMShapeTool.DrawingFillColor = shapesMatrix.DrawingFillColor;

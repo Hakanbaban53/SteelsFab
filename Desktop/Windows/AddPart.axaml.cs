@@ -1126,7 +1126,7 @@ namespace SteelsFab.Desktop.Windows
                 num = num2;
             }
             List<IDrawObject> list = CorrectCloseShapes(camshapeTool_0.GetDrawingObjects());
-            CAMShapeTool cAMShapeTool = new(list, num, bool0: true)
+            CAMShapeTool cAMShapeTool = new(list, num, keepExisting: true)
             {
                 Data = camshapeTool_0.Data
             };
@@ -1797,7 +1797,7 @@ namespace SteelsFab.Desktop.Windows
                 double num = 0.1 * CommonConstants.MMScan;
                 if (toleranceValue > num)
                 {
-                    CAMShapeTool cAMShapeTool3 = new(cAMShapeTool2.GetDrawingObjects(), num, bool0: true)
+                    CAMShapeTool cAMShapeTool3 = new(cAMShapeTool2.GetDrawingObjects(), num, keepExisting: true)
                     {
                         Data = cAMShapeTool2.Data,
                         DrawingFillColor = cAMShapeTool2.DrawingFillColor

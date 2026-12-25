@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 double num = 0.1 * CommonConstants.MMScan;
                 if (toleranceValue > num)
                 {
-                    CAMShapeTool cAMShapeTool3 = new(cAMShapeTool.GetDrawingObjects(), num, bool0: true)
+                    CAMShapeTool cAMShapeTool3 = new(cAMShapeTool.GetDrawingObjects(), num, keepExisting: true)
                     {
                         Data = cAMShapeTool.Data,
                         DrawingFillColor = cAMShapeTool.DrawingFillColor

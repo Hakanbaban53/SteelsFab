@@ -216,7 +216,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     if (multipleParentErrorToolDatas.IsNullOrEmpty())
                     {
                         detectErrorResult.IsCloseShapeTestPassed = true;
-                        CAMShapeTool cAMShapeTool = new(closeShapeTestResult.CloseShapes, MarkingHelper.GetMarkingShapes([.. drawObjects]), OpenShapeHelper.GetOpenShapes([.. drawObjects]), null, bool0: true);
+                        CAMShapeTool cAMShapeTool = new(closeShapeTestResult.CloseShapes, MarkingHelper.GetMarkingShapes([.. drawObjects]), OpenShapeHelper.GetOpenShapes([.. drawObjects]), null, keepExisting: true);
                         if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                         {
                             detectErrorResult.IsCamShapeTestPassed = true;

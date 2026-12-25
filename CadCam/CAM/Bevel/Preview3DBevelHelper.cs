@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     (CloseShapeTool)topOuter.Clone(),
                     .. top.Inner.Select(contour => (CloseShapeTool)contour.Clone())
                 ];
-                CAMShapeTool topShape = new(topContours, null, null, null, bool0: true);
+                CAMShapeTool topShape = new(topContours, null, null, null, keepExisting: true);
                 if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
                 {
                     topShape.CAMShapeParam.ClosedShapeOuterLayer = topContours[0];

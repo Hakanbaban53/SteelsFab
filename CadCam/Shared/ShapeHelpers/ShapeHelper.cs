@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 try
                 {
-                    CAMShapeTool cAMShapeTool = new(closedShapes, MarkingHelper.GetMarkingShapes([.. cadCanvas.DataModel.SelectedObjects]), OpenShapeHelper.GetOpenShapes([.. cadCanvas.DataModel.SelectedObjects]), null, bool0: true);
+                    CAMShapeTool cAMShapeTool = new(closedShapes, MarkingHelper.GetMarkingShapes([.. cadCanvas.DataModel.SelectedObjects]), OpenShapeHelper.GetOpenShapes([.. cadCanvas.DataModel.SelectedObjects]), null, keepExisting: true);
                     if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                     {
                         _ = Common.ShowMessage(CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);

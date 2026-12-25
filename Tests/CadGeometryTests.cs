@@ -1059,7 +1059,7 @@ namespace SteelsFab.Tests
             CAMShapeTool? part = CAMShapeTool.CreateCAMShape([outer, hole], null, null);
             Assert.NotNull(part);
 
-            CAMShapeTool? offset = part.Offset(1, isInsideOffset: false, bool1: true);
+            CAMShapeTool? offset = part.Offset(1, isInsideOffset: false, cloneShapes: true);
 
             Assert.NotNull(offset);
             Assert.Empty(offset.CAMShapeParam.ClosedShapeInnerObjects);
