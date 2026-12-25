@@ -9,6 +9,14 @@ namespace SteelsFab.Pipe.Geometry
 {
     internal class PipeCalculations
     {
+        public readonly record struct Branch(double Diameter, double Length, double Angle);
+
+        // The branch next to the one being developed: its joint angle, the quarter of the circumference it touches when it is
+        // the thinner one, and whether it is in the way at all.
+        private readonly record struct Neighbour(double Diameter, double Angle, double FullAngle, double Quarter, bool Applies = true);
+
+        private const double ToRadians = 0.0174532925;
+
         protected double Circumference;
 
         protected double PipeLength;
@@ -893,676 +901,19 @@ namespace SteelsFab.Pipe.Geometry
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
-        public static void CalculateAxialConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculateAxialConnection(double mainDiameter, double mainLength, double branchPosition, Branch[] branches, ArrayList[] lines, ArrayList[] indices)
         {
-            double num = ADiamater / 2.0;
-            double num2 = (B1Diameter / 2.0) - B1Thick;
-            double num3 = B1Diameter / 2.0;
-            double num4 = (B2Diameter / 2.0) - B2Thick;
-            double num5 = B2Diameter / 2.0;
-            double num6 = (B3Diameter / 2.0) - B3Thick;
-            double num7 = B3Diameter / 2.0;
-            double num8 = ALength - k1;
-            double num9 = 90.0 - B1Aci;
-            double num10 = 90.0 - B2Aci;
-            double num11 = 90.0 - B3Aci;
-            double num12 = 0.0;
-            double num13;
-            double num15;
-            double num19 = 90.0 - (B2Aci - B1Aci);
-            double num21 = 90.0 - (B3Aci - B2Aci);
-            double num25;
-            double num27;
-            double num30;
-            double num31;
-            double startX = 0.0;
-            double startY = 0.0;
-            double num36 = 0.0174532925;
-            double num37;
-            double num38;
-            double num39;
-            double num40;
-            double num41 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
-            num37 = num * Math.Sin(0.0 / num);
-            num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-            num25 = (num * Math.Cos(0.0 / num) * Math.Tan(num9 * num36)) - (1.0 / Math.Cos(num9 * num36) * num39);
-            num40 = num41 / 360.0;
-            int ix;
-            for (num30 = -1.0 * num41; num30 <= num41; num30 += num40)
+            double radius = mainDiameter / 2.0;
+            AddMainDevelopment(radius, mainLength, branchPosition, branches, lines[0], indices[0]);
+            for (int i = 0; i < branches.Length; i++)
             {
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(num9 * num36)) + (1.0 / Math.Cos(num9 * num36) * num39);
-                if (num30 != -1.0 * num41)
-                {
-                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 2));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = num31 - k1;
-                startY = num30 + (Math.PI * 2.0 * num / 2.0);
+                (double circumference, List<(double Along, double Depth)> profile) = JointProfile(radius, branches, i);
+                double lowest = AddJoint(profile, i + 2, lines[i + 1], indices[i + 1]);
+                double far = lowest - branches[i].Length;
+                AddLine(lines[i + 1], indices[i + 1], new Line(lowest - profile[^1].Depth, circumference, far, circumference, 1));
+                AddLine(lines[i + 1], indices[i + 1], new Line(far, circumference, far, 0.0, i + 2));
+                AddLine(lines[i + 1], indices[i + 1], new Line(far, 0.0, lowest - profile[0].Depth, 0.0, 1));
             }
-            for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
-            {
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(num9 * num36)) - (1.0 / Math.Cos(num9 * num36) * num39);
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 2));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num31 - k1;
-                startY = num30 + (Math.PI * 2.0 * num / 2.0);
-            }
-            num30 = -1.0 * num41;
-            num37 = num * Math.Sin(num30 / num);
-            num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-            num31 = (num * Math.Cos(num30 / num) * Math.Tan(num9 * num36)) - (1.0 / Math.Cos(num9 * num36) * num39);
-            ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 2));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            num41 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - (num5 / num * (num5 / num))));
-            num37 = num * Math.Sin(0.0 / num);
-            num39 = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-            num27 = (num * Math.Cos(0.0 / num) * Math.Tan(num10 * num36)) - (1.0 / Math.Cos(num10 * num36) * num39);
-            num40 = num41 / 360.0;
-            for (num30 = -1.0 * num41; num30 <= num41; num30 += num40)
-            {
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(num10 * num36)) + (1.0 / Math.Cos(num10 * num36) * num39);
-                if (num30 != -1.0 * num41)
-                {
-                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 3));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = num31 - k1;
-                startY = num30 + (Math.PI * 2.0 * num / 2.0);
-            }
-            for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
-            {
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(num10 * num36)) - (1.0 / Math.Cos(num10 * num36) * num39);
-                if (num30 == 0.0)
-                {
-                    num27 = num31;
-                }
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 3));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num31 - k1;
-                startY = num30 + (Math.PI * 2.0 * num / 2.0);
-            }
-            num30 = -1.0 * num41;
-            num37 = num * Math.Sin(num30 / num);
-            num39 = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-            num31 = (num * Math.Cos(num30 / num) * Math.Tan(num10 * num36)) - (1.0 / Math.Cos(num10 * num36) * num39);
-            ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 3));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            num41 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - (num7 / num * (num7 / num))));
-            num37 = num * Math.Sin(0.0 / num);
-            _ = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-            num40 = num41 / 360.0;
-            for (num30 = -1.0 * num41; num30 <= num41; num30 += num40)
-            {
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(num11 * num36)) + (1.0 / Math.Cos(num11 * num36) * num39);
-                if (num30 != -1.0 * num41)
-                {
-                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 4));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = num31 - k1;
-                startY = num30 + (Math.PI * 2.0 * num / 2.0);
-            }
-            for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
-            {
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(num11 * num36)) - (1.0 / Math.Cos(num11 * num36) * num39);
-                if (num30 == 0.0)
-                {
-                }
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 4));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num31 - k1;
-                startY = num30 + (Math.PI * 2.0 * num / 2.0);
-            }
-            num30 = -1.0 * num41;
-            num37 = num * Math.Sin(num30 / num);
-            num39 = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-            num31 = (num * Math.Cos(num30 / num) * Math.Tan(num11 * num36)) - (1.0 / Math.Cos(num11 * num36) * num39);
-            ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0), 4));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            startY = 0.0;
-            startX = 0.0;
-            double num42 = 0.0;
-            double num45 = 0.0;
-            double num48;
-            double num51;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num4;
-            _ = Math.PI * 2.0 * num6;
-            double num70;
-            double num71 = ADiamater / 2.0;
-            double num72 = B1Diameter / 2.0;
-            double num53 = 2.0 * num72 * Math.PI;
-            double num73 = num9;
-            double num74 = B2Diameter;
-            double num75 = B1Diameter;
-            if (B1Diameter > B2Diameter)
-            {
-                num75 = B2Diameter;
-                num74 = B1Diameter;
-            }
-            num75 /= 2.0;
-            num74 /= 2.0;
-            double num76 = num19;
-            _ = 2.0 * num75 * Math.PI;
-            double num78 = B1Diameter;
-            double num79 = B3Diameter;
-            if (B3Diameter > B1Diameter)
-            {
-                num79 = B1Diameter;
-                num78 = B3Diameter;
-            }
-            num79 /= 2.0;
-            num78 /= 2.0;
-            double num80 = 90.0 - (B3Aci - B1Aci);
-            _ = 2.0 * num79 * Math.PI;
-            num40 = num53 / 720.0;
-            num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(Math.Abs(1.0 - (num75 / num74 * (num75 / num74)))));
-            double num83;
-            double num84 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(Math.Abs(1.0 - (num79 / num78 * (num79 / num78)))));
-            double num85 = num53 / 4.0 * 3.0;
-            num70 = 0.0 - num41;
-            double num87 = 0.0 - num84;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
-            {
-                num51 = num72 * Math.Cos(num30 / num72);
-                num38 = num72 * Math.Sin(num30 / num72);
-                num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
-                if (B1Diameter > B2Diameter)
-                {
-                    if (num27 <= num25 && num30 >= num85 - num41 && num30 <= num85 + num41)
-                    {
-                        num37 = num74 * Math.Sin(num70 / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        num13 = (num74 * Math.Cos(num70 / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num70 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num75 * Math.Cos(num30 / num75);
-                    num38 = num75 * Math.Sin(num30 / num75);
-                    num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                    num13 = (num38 * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
-                    if (num12 <= num13)
-                    {
-                        num12 = num13;
-                    }
-                }
-                if (B1Diameter > B3Diameter)
-                {
-                    if (num30 >= num85 - num84 && num30 <= num85 + num84)
-                    {
-                        num37 = num78 * Math.Sin(num87 / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        num13 = (num78 * Math.Cos(num87 / num78) * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num87 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num79 * Math.Cos(num30 / num79);
-                    num38 = num79 * Math.Sin(num30 / num79);
-                    num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                    num15 = (num38 * Math.Tan((0.0 - num80) * num36)) + (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
-                    if (num12 <= num15)
-                    {
-                        num12 = num15;
-                    }
-                }
-                if (num30 == 0.0)
-                {
-                    num45 = num42 = num12;
-                }
-                else if (num12 < num42)
-                {
-                    num42 = num12;
-                }
-            }
-            num48 = num12;
-            num70 = 0.0 - num41;
-            num87 = 0.0 - num84;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
-            {
-                num51 = num72 * Math.Cos(num30 / num72);
-                num38 = num72 * Math.Sin(num30 / num72);
-                num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
-                if (B1Diameter > B2Diameter)
-                {
-                    if (num27 <= num25 && num30 >= num85 - num41 && num30 <= num85 + num41)
-                    {
-                        num37 = num74 * Math.Sin(num70 / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        num13 = (num74 * Math.Cos(num70 / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num70 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num75 * Math.Cos(num30 / num75);
-                    num38 = num75 * Math.Sin(num30 / num75);
-                    num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                    num13 = (num38 * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
-                    if (num12 <= num13)
-                    {
-                        num12 = num13;
-                    }
-                }
-                if (B1Diameter > B3Diameter)
-                {
-                    if (num30 >= num85 - num84 && num30 <= num85 + num84)
-                    {
-                        num37 = num78 * Math.Sin(num87 / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        num13 = (num78 * Math.Cos(num87 / num78) * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num87 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num79 * Math.Cos(num30 / num79);
-                    num38 = num79 * Math.Sin(num30 / num79);
-                    num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                    num15 = (num38 * Math.Tan((0.0 - num80) * num36)) + (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
-                    if (num12 <= num15)
-                    {
-                        num12 = num15;
-                    }
-                }
-                if (num30 != 0.0)
-                {
-                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 2));
-                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                }
-                startX = num30;
-                startY = 0.0 - num12 + num42;
-            }
-            ix = drwList2.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B1Length + num42, num53, 1));
-            _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - B1Length + num42, num53, 0.0 - B1Length + num42, 0.0, 2));
-            _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - B1Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
-            _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            num71 = ADiamater / 2.0;
-            num72 = B2Diameter / 2.0;
-            num53 = 2.0 * num72 * Math.PI;
-            num73 = num10;
-            num74 = B2Diameter;
-            num75 = B1Diameter;
-            if (B1Diameter > B2Diameter)
-            {
-                num75 = B2Diameter;
-                num74 = B1Diameter;
-            }
-            num75 /= 2.0;
-            num74 /= 2.0;
-            num76 = num19;
-            _ = 2.0 * num75 * Math.PI;
-            num78 = B2Diameter;
-            num79 = B3Diameter;
-            if (B3Diameter > B2Diameter)
-            {
-                num79 = B2Diameter;
-                num78 = B3Diameter;
-            }
-            num79 /= 2.0;
-            num78 /= 2.0;
-            num80 = num21;
-            _ = 2.0 * num79 * Math.PI;
-            num40 = num53 / 720.0;
-            num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(Math.Abs(1.0 - (num75 / num74 * (num75 / num74)))));
-            num84 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(Math.Abs(1.0 - (num79 / num78 * (num79 / num78)))));
-            num83 = num53 / 4.0;
-            num85 = num53 / 4.0 * 3.0;
-            num70 = 0.0 - num41;
-            num87 = 0.0 - num84;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
-            {
-                num51 = num72 * Math.Cos(num30 / num72);
-                num38 = num72 * Math.Sin(num30 / num72);
-                num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
-                if (B2Diameter > B1Diameter)
-                {
-                    if (num30 >= num83 - num41 && num30 <= num83 + num41)
-                    {
-                        num37 = num74 * Math.Sin(num70 / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        num13 = (num74 * Math.Cos(num70 / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num70 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num75 * Math.Cos(num30 / num75);
-                    num38 = num75 * Math.Sin(num30 / num75);
-                    num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                    num13 = (num38 * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                    if (num12 <= num13)
-                    {
-                        num12 = num13;
-                    }
-                }
-                if (B2Diameter > B3Diameter)
-                {
-                    if (num30 >= num85 - num84 && num30 <= num85 + num84)
-                    {
-                        num37 = num78 * Math.Sin(num87 / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        num13 = (num78 * Math.Cos(num87 / num78) * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num87 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num79 * Math.Cos(num30 / num79);
-                    num38 = num79 * Math.Sin(num30 / num79);
-                    num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                    num15 = (num38 * Math.Tan((0.0 - num80) * num36)) + (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
-                    if (num12 <= num15)
-                    {
-                        num12 = num15;
-                    }
-                }
-                if (num30 == 0.0)
-                {
-                    num45 = num42 = num12;
-                }
-                else if (num12 < num42)
-                {
-                    num42 = num12;
-                }
-            }
-            num48 = num12;
-            num70 = 0.0 - num41;
-            num87 = 0.0 - num84;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
-            {
-                num51 = num72 * Math.Cos(num30 / num72);
-                num38 = num72 * Math.Sin(num30 / num72);
-                num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
-                if (B2Diameter > B1Diameter)
-                {
-                    if (num30 >= num83 - num41 && num30 <= num83 + num41)
-                    {
-                        num37 = num74 * Math.Sin(num70 / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        num13 = (num74 * Math.Cos(num70 / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num70 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num75 * Math.Cos(num30 / num75);
-                    num38 = num75 * Math.Sin(num30 / num75);
-                    num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                    num13 = (num38 * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                    if (num12 <= num13)
-                    {
-                        num12 = num13;
-                    }
-                }
-                if (B2Diameter > B3Diameter)
-                {
-                    if (num30 >= num85 - num84 && num30 <= num85 + num84)
-                    {
-                        num37 = num78 * Math.Sin(num87 / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        num13 = (num78 * Math.Cos(num87 / num78) * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num87 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num79 * Math.Cos(num30 / num79);
-                    num38 = num79 * Math.Sin(num30 / num79);
-                    num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                    num15 = (num38 * Math.Tan((0.0 - num80) * num36)) + (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
-                    if (num12 <= num15)
-                    {
-                        num12 = num15;
-                    }
-                }
-                if (num30 != 0.0)
-                {
-                    ix = drwList3.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 3));
-                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                }
-                startX = num30;
-                startY = 0.0 - num12 + num42;
-            }
-            ix = drwList3.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B2Length + num42, num53, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2Length + num42, num53, 0.0 - B2Length + num42, 0.0, 3));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            num71 = ADiamater / 2.0;
-            num72 = B3Diameter / 2.0;
-            num53 = 2.0 * num72 * Math.PI;
-            num73 = num11;
-            num74 = B3Diameter;
-            num75 = B2Diameter;
-            if (B2Diameter > B3Diameter)
-            {
-                num75 = B3Diameter;
-                num74 = B2Diameter;
-            }
-            num75 /= 2.0;
-            num74 /= 2.0;
-            num76 = num21;
-            _ = 2.0 * num75 * Math.PI;
-            num78 = B3Diameter;
-            num79 = B1Diameter;
-            if (B1Diameter > B3Diameter)
-            {
-                num79 = B3Diameter;
-                num78 = B1Diameter;
-            }
-            num79 /= 2.0;
-            num78 /= 2.0;
-            num80 = 90.0 - (B3Aci - B1Aci);
-            _ = 2.0 * num79 * Math.PI;
-            num40 = num53 / 720.0;
-            num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(Math.Abs(1.0 - (num75 / num74 * (num75 / num74)))));
-            num84 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(Math.Abs(1.0 - (num79 / num78 * (num79 / num78)))));
-            num83 = num53 / 4.0;
-            num85 = num53 / 4.0 * 3.0;
-            num70 = 0.0 - num41;
-            num87 = 0.0 - num84;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
-            {
-                num51 = num72 * Math.Cos(num30 / num72);
-                num38 = num72 * Math.Sin(num30 / num72);
-                num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
-                if (B3Diameter > B2Diameter)
-                {
-                    if (num30 >= num83 - num41 && num30 <= num83 + num41)
-                    {
-                        num37 = num74 * Math.Sin(num70 / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        num13 = (num74 * Math.Cos(num70 / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num70 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num75 * Math.Cos(num30 / num75);
-                    num38 = num75 * Math.Sin(num30 / num75);
-                    num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                    num13 = (num38 * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                    if (num12 <= num13)
-                    {
-                        num12 = num13;
-                    }
-                }
-                if (B3Diameter > B1Diameter)
-                {
-                    if (num30 >= num85 - num84 && num30 <= num85 + num84)
-                    {
-                        num37 = num78 * Math.Sin(num87 / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        num13 = (num78 * Math.Cos(num87 / num78) * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num87 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num79 * Math.Cos(num30 / num79);
-                    num38 = num79 * Math.Sin(num30 / num79);
-                    num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                    num15 = (num38 * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                    if (num12 <= num15)
-                    {
-                        num12 = num15;
-                    }
-                }
-                if (num30 == 0.0)
-                {
-                    num45 = num42 = num12;
-                }
-                else if (num12 < num42)
-                {
-                    num42 = num12;
-                }
-            }
-            num48 = num12;
-            num70 = 0.0 - num41;
-            num87 = 0.0 - num84;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
-            {
-                num51 = num72 * Math.Cos(num30 / num72);
-                num38 = num72 * Math.Sin(num30 / num72);
-                num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
-                num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
-                if (B3Diameter > B2Diameter)
-                {
-                    if (num30 >= num83 - num41 && num30 <= num83 + num41)
-                    {
-                        num37 = num74 * Math.Sin(num70 / num74);
-                        num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
-                        num13 = (num74 * Math.Cos(num70 / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num70 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num75 * Math.Cos(num30 / num75);
-                    num38 = num75 * Math.Sin(num30 / num75);
-                    num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
-                    num13 = (num38 * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
-                    if (num12 <= num13)
-                    {
-                        num12 = num13;
-                    }
-                }
-                if (B3Diameter > B1Diameter)
-                {
-                    if (num30 >= num85 - num84 && num30 <= num85 + num84)
-                    {
-                        num37 = num78 * Math.Sin(num87 / num78);
-                        num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
-                        num13 = (num78 * Math.Cos(num87 / num78) * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                        if (num12 <= num13)
-                        {
-                            num12 = num13;
-                        }
-                        num87 += num40;
-                    }
-                }
-                else
-                {
-                    num51 = num79 * Math.Cos(num30 / num79);
-                    num38 = num79 * Math.Sin(num30 / num79);
-                    num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
-                    num15 = (num38 * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
-                    if (num12 <= num15)
-                    {
-                        num12 = num15;
-                    }
-                }
-                if (num30 != 0.0)
-                {
-                    ix = drwList4.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 4));
-                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                }
-                startX = num30;
-                startY = 0.0 - num12 + num42;
-            }
-            ix = drwList4.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B3Length + num42, num53, 1));
-            _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - B3Length + num42, num53, 0.0 - B3Length + num42, 0.0, 4));
-            _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - B3Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
-            _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateExpertPipeConnection(double diameterA, double hlength, ArrayList PipesArray, ArrayList[] drwList, ArrayList[] objIdentifier)
@@ -1818,192 +1169,66 @@ namespace SteelsFab.Pipe.Geometry
             }
         }
 
-        public static void CalculateRadialConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, double StepDaire, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculateRadialConnection(double mainDiameter, double mainLength, double branchPosition, Branch[] branches, double circleSteps, ArrayList[] lines, ArrayList[] indices)
         {
-            double num = ADiamater / 2.0;
-            double num2 = (B1Diameter / 2.0) - B1Thick;
-            double num3 = B1Diameter / 2.0;
-            double num4 = (B2Diameter / 2.0) - B2Thick;
-            double num5 = B2Diameter / 2.0;
-            double num6 = (B3Diameter / 2.0) - B3Thick;
-            double num7 = B3Diameter / 2.0;
-            double num8 = ALength - k1;
-            _ = 90.0 - B1Aci;
-            _ = 90.0 - B2Aci;
-            _ = 90.0 - B3Aci;
+            double num = mainDiameter / 2.0;
+            double diameter1 = branches[0].Diameter, angle1 = branches[0].Angle, length1 = branches[0].Length;
+            double diameter2 = branches[1].Diameter, angle2 = branches[1].Angle, length2 = branches[1].Length;
+            double diameter3 = branches[2].Diameter, angle3 = branches[2].Angle, length3 = branches[2].Length;
+            for (int i = 0; i < branches.Length; i++)
+            {
+                if (branches[i].Diameter > 0.0)
+                {
+                    double shift = Math.PI * mainDiameter / 360.0 * (90.0 - branches[i].Angle);
+                    AddHole(lines[0], indices[0], num, branches[i].Diameter / 2.0, 0.0, branchPosition, shift, circleSteps / 2.0, i + 2, i == 0);
+                }
+            }
+            AddMainOutline(num, mainLength, branchPosition, lines[0], indices[0]);
+            double num3 = diameter1 / 2.0;
             double num12;
-            double num19 = 90.0 - (B2Aci - B1Aci);
-            double num20 = 90.0 - (B2Aci - B1Aci);
-            double num21 = 90.0 - (B3Aci - B2Aci);
+            double num19 = 90.0 - (angle2 - angle1);
+            double num20 = 90.0 - (angle2 - angle1);
+            double num21 = 90.0 - (angle3 - angle2);
             double num30;
             double num31;
-            double startX = 0.0;
-            double startY = 0.0;
-            double num36 = 0.0174532925;
+            double startX;
+            double startY;
+            double num36 = ToRadians;
             double num37;
             double num38;
             double num39;
             double num40;
             double num41;
             int ix;
-            if (B1Diameter > 0.0)
-            {
-                num41 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
-                num37 = num * Math.Sin(0.0 / num);
-                _ = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-                num40 = num41 / (StepDaire / 2.0);
-                for (num30 = -1.0 * num41; num30 <= num41; num30 += num40)
-                {
-                    num37 = num * Math.Sin(num30 / num);
-                    num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-                    num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
-                    if (num31 - k1 < 0.0 && num30 != -1.0 * num41 && num31 - k1 < 0.0)
-                    {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B1Aci)), 2));
-                        _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    }
-                    startX = num31 - k1;
-                    startY = num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B1Aci));
-                }
-                for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
-                {
-                    num37 = num * Math.Sin(num30 / num);
-                    num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-                    num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
-                    if (num31 - k1 < 0.0)
-                    {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B1Aci)), 2));
-                        _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    }
-                    startX = num31 - k1;
-                    startY = num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B1Aci));
-                }
-                num30 = -1.0 * num41;
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B1Aci)), 2));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-            }
-            if (B2Diameter > 0.0)
-            {
-                num41 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - (num5 / num * (num5 / num))));
-                num37 = num * Math.Sin(0.0 / num);
-                _ = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-                num40 = num41 / (StepDaire / 2.0);
-                for (num30 = -1.0 * num41; num30 <= num41; num30 += num40)
-                {
-                    num37 = num * Math.Sin(num30 / num);
-                    num39 = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-                    num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
-                    if (num30 != -1.0 * num41)
-                    {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B2Aci)), 3));
-                        _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    }
-                    startX = num31 - k1;
-                    startY = num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B2Aci));
-                }
-                for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
-                {
-                    num37 = num * Math.Sin(num30 / num);
-                    num39 = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-                    num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
-                    if (num30 == 0.0)
-                    {
-                    }
-                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B2Aci)), 3));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    startX = num31 - k1;
-                    startY = num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B2Aci));
-                }
-                num30 = -1.0 * num41;
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num5 * num5) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B2Aci)), 3));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-            }
-            if (B3Diameter > 0.0)
-            {
-                num41 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - (num7 / num * (num7 / num))));
-                num37 = num * Math.Sin(0.0 / num);
-                _ = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-                num40 = num41 / (StepDaire / 2.0);
-                for (num30 = -1.0 * num41; num30 <= num41; num30 += num40)
-                {
-                    num37 = num * Math.Sin(num30 / num);
-                    num39 = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-                    num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
-                    if (num30 != -1.0 * num41)
-                    {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B3Aci)), 4));
-                        _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    }
-                    startX = num31 - k1;
-                    startY = num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B3Aci));
-                }
-                for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
-                {
-                    num37 = num * Math.Sin(num30 / num);
-                    num39 = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-                    num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
-                    if (num30 == 0.0)
-                    {
-                    }
-                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B3Aci)), 4));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    startX = num31 - k1;
-                    startY = num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B3Aci));
-                }
-                num30 = -1.0 * num41;
-                num37 = num * Math.Sin(num30 / num);
-                num39 = Math.Sqrt(Math.Abs((num7 * num7) - (num37 * num37)));
-                num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + (Math.PI * 2.0 * num / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B3Aci)), 4));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-            }
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
             startY = 0.0;
             startX = 0.0;
             num31 = 0.0;
             double num51;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num4;
-            _ = Math.PI * 2.0 * num6;
-            double num71 = ADiamater / 2.0;
-            double num72 = B1Diameter / 2.0;
+            double num71 = mainDiameter / 2.0;
+            double num72 = diameter1 / 2.0;
             double num73 = 0.0;
             double num53 = 2.0 * num72 * Math.PI;
-            double num74 = B2Diameter;
-            double num75 = B1Diameter;
-            if (B1Diameter > B2Diameter)
+            double num74 = diameter2;
+            double num75 = diameter1;
+            if (diameter1 > diameter2)
             {
-                num75 = B2Diameter;
-                num74 = B1Diameter;
+                num75 = diameter2;
+                num74 = diameter1;
             }
             num75 /= 2.0;
             num74 /= 2.0;
             double num76 = num19;
             _ = 2.0 * num75 * Math.PI;
-            double num78 = B1Diameter;
-            double num79 = B3Diameter;
-            if (B3Diameter > B1Diameter)
+            double num78 = diameter1;
+            double num79 = diameter3;
+            if (diameter3 > diameter1)
             {
-                num79 = B1Diameter;
-                num78 = B3Diameter;
+                num79 = diameter1;
+                num78 = diameter3;
             }
             num79 /= 2.0;
             num78 /= 2.0;
-            double num80 = 90.0 - (B3Aci - B1Aci);
+            double num80 = 90.0 - (angle3 - angle1);
             _ = 2.0 * num79 * Math.PI;
             num41 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
             double[] array = new double[722];
@@ -2015,7 +1240,7 @@ namespace SteelsFab.Pipe.Geometry
             int num84 = 0;
             double num85;
             num30 = 0.0;
-            if (B1Diameter > 0.0)
+            if (diameter1 > 0.0)
             {
                 num40 = num41 / 180.0;
                 for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
@@ -2030,10 +1255,10 @@ namespace SteelsFab.Pipe.Geometry
                     {
                         num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
                     }
-                    array[num84] = num31 - k1;
+                    array[num84] = num31 - branchPosition;
                     num84++;
                     startX = num31;
-                    startY = num30 + (Math.PI * 2.0 * num74 / 2.0) + (Math.PI * ADiamater / 360.0 * (90.0 - B2Aci));
+                    startY = num30 + (Math.PI * 2.0 * num74 / 2.0) + (Math.PI * mainDiameter / 360.0 * (90.0 - angle2));
                     if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
                     {
                         num30 += num40;
@@ -2054,7 +1279,7 @@ namespace SteelsFab.Pipe.Geometry
                     array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                     num84++;
                 }
-                if (B2Diameter > 0.0)
+                if (diameter2 > 0.0)
                 {
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                     num84 = 0;
@@ -2084,7 +1309,7 @@ namespace SteelsFab.Pipe.Geometry
                         }
                     }
                 }
-                if (B3Diameter > 0.0)
+                if (diameter3 > 0.0)
                 {
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                     num40 = num41 / 180.0;
@@ -2114,9 +1339,9 @@ namespace SteelsFab.Pipe.Geometry
                         }
                     }
                 }
-                if (B2Diameter > 0.0)
+                if (diameter2 > 0.0)
                 {
-                    if (B2Diameter < B1Diameter)
+                    if (diameter2 < diameter1)
                     {
                         num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                         num84 = 0;
@@ -2138,7 +1363,7 @@ namespace SteelsFab.Pipe.Geometry
                             num84++;
                         }
                     }
-                    if (B2Diameter >= B1Diameter)
+                    if (diameter2 >= diameter1)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2170,9 +1395,9 @@ namespace SteelsFab.Pipe.Geometry
                         }
                     }
                 }
-                if (B3Diameter > 0.0)
+                if (diameter3 > 0.0)
                 {
-                    if (B3Diameter < B1Diameter)
+                    if (diameter3 < diameter1)
                     {
                         num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                         num84 = 0;
@@ -2194,7 +1419,7 @@ namespace SteelsFab.Pipe.Geometry
                             num84++;
                         }
                     }
-                    if (B3Diameter >= B1Diameter)
+                    if (diameter3 >= diameter1)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2228,47 +1453,47 @@ namespace SteelsFab.Pipe.Geometry
                     }
                     if (num30 != 0.0 && array4[num84] > -1.0)
                     {
-                        ix = drwList2.Add(new Line(startY, startX, 0.0 - array4[num84], num30, 2));
-                        _ = objIdentifier2.Add(new DrawingObject(2, ix));
+                        ix = lines[1].Add(new Line(startY, startX, 0.0 - array4[num84], num30, 2));
+                        _ = indices[1].Add(new DrawingObject(2, ix));
                     }
                     startX = num30;
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
-                ix = drwList2.Add(new Line(0.0 - array4[719], B1Diameter * Math.PI, 0.0 - B1Length, B1Diameter * Math.PI, 1));
-                _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                ix = drwList2.Add(new Line(0.0 - B1Length, B1Diameter * Math.PI, 0.0 - B1Length, 0.0, 2));
-                _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                ix = drwList2.Add(new Line(0.0 - B1Length, 0.0, 0.0 - array4[0], 0.0, 1));
-                _ = objIdentifier2.Add(new DrawingObject(2, ix));
+                ix = lines[1].Add(new Line(0.0 - array4[719], diameter1 * Math.PI, 0.0 - length1, diameter1 * Math.PI, 1));
+                _ = indices[1].Add(new DrawingObject(2, ix));
+                ix = lines[1].Add(new Line(0.0 - length1, diameter1 * Math.PI, 0.0 - length1, 0.0, 2));
+                _ = indices[1].Add(new DrawingObject(2, ix));
+                ix = lines[1].Add(new Line(0.0 - length1, 0.0, 0.0 - array4[0], 0.0, 1));
+                _ = indices[1].Add(new DrawingObject(2, ix));
             }
-            if (B3Diameter > 0.0)
+            if (diameter3 > 0.0)
             {
-                num71 = ADiamater / 2.0;
-                num72 = B3Diameter / 2.0;
+                num71 = mainDiameter / 2.0;
+                num72 = diameter3 / 2.0;
                 num73 = 0.0;
                 num53 = 2.0 * num72 * Math.PI;
-                num74 = B3Diameter;
-                num75 = B2Diameter;
-                if (B2Diameter > B3Diameter)
+                num74 = diameter3;
+                num75 = diameter2;
+                if (diameter2 > diameter3)
                 {
-                    num75 = B3Diameter;
-                    num74 = B2Diameter;
+                    num75 = diameter3;
+                    num74 = diameter2;
                 }
                 num75 /= 2.0;
                 num74 /= 2.0;
                 num76 = num21;
                 _ = 2.0 * num75 * Math.PI;
-                num78 = B3Diameter;
-                num79 = B1Diameter;
-                if (B1Diameter > B3Diameter)
+                num78 = diameter3;
+                num79 = diameter1;
+                if (diameter1 > diameter3)
                 {
-                    num79 = B3Diameter;
-                    num78 = B1Diameter;
+                    num79 = diameter3;
+                    num78 = diameter1;
                 }
                 num79 /= 2.0;
                 num78 /= 2.0;
-                num80 = 90.0 - (B3Aci - B1Aci);
+                num80 = 90.0 - (angle3 - angle1);
                 _ = 2.0 * num79 * Math.PI;
                 num84 = 0;
                 for (num30 = 0.0; num30 < array.Length; num30++)
@@ -2291,7 +1516,7 @@ namespace SteelsFab.Pipe.Geometry
                     {
                         num31 = (num71 * Math.Cos(num30 / num71) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
                     }
-                    array[num84] = num31 - k1;
+                    array[num84] = num31 - branchPosition;
                     num84++;
                     if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
                     {
@@ -2302,7 +1527,7 @@ namespace SteelsFab.Pipe.Geometry
                         num30 -= num40;
                     }
                 }
-                if (B2Diameter > 0.0)
+                if (diameter2 > 0.0)
                 {
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                     num40 = num41 / 180.0;
@@ -2332,7 +1557,7 @@ namespace SteelsFab.Pipe.Geometry
                         }
                     }
                 }
-                if (B1Diameter > 0.0)
+                if (diameter1 > 0.0)
                 {
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                     num40 = num41 / 180.0;
@@ -2373,9 +1598,9 @@ namespace SteelsFab.Pipe.Geometry
                     array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                     num84++;
                 }
-                if (B2Diameter > 0.0)
+                if (diameter2 > 0.0)
                 {
-                    if (B2Diameter < B3Diameter)
+                    if (diameter2 < diameter3)
                     {
                         num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                         num84 = 0;
@@ -2397,7 +1622,7 @@ namespace SteelsFab.Pipe.Geometry
                             num84++;
                         }
                     }
-                    if (B2Diameter >= B3Diameter)
+                    if (diameter2 >= diameter3)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2421,9 +1646,9 @@ namespace SteelsFab.Pipe.Geometry
                         }
                     }
                 }
-                if (B1Diameter > 0.0)
+                if (diameter1 > 0.0)
                 {
-                    if (B1Diameter < B3Diameter)
+                    if (diameter1 < diameter3)
                     {
                         num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                         num84 = 0;
@@ -2445,7 +1670,7 @@ namespace SteelsFab.Pipe.Geometry
                             num84++;
                         }
                     }
-                    if (B1Diameter >= B3Diameter)
+                    if (diameter1 >= diameter3)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2475,45 +1700,45 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     if (num30 != 0.0 && array4[num84] > -1.0)
                     {
-                        ix = drwList4.Add(new Line(startY, startX, 0.0 - array4[num84], num30, 4));
-                        _ = objIdentifier4.Add(new DrawingObject(2, ix));
+                        ix = lines[3].Add(new Line(startY, startX, 0.0 - array4[num84], num30, 4));
+                        _ = indices[3].Add(new DrawingObject(2, ix));
                     }
                     startX = num30;
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
-                ix = drwList4.Add(new Line(0.0 - array4[719], B3Diameter * Math.PI, 0.0 - B3Length, B3Diameter * Math.PI, 1));
-                _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                ix = drwList4.Add(new Line(0.0 - B3Length, B3Diameter * Math.PI, 0.0 - B3Length, 0.0, 4));
-                _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                ix = drwList4.Add(new Line(0.0 - B3Length, 0.0, 0.0 - array4[0], 0.0, 1));
-                _ = objIdentifier4.Add(new DrawingObject(2, ix));
+                ix = lines[3].Add(new Line(0.0 - array4[719], diameter3 * Math.PI, 0.0 - length3, diameter3 * Math.PI, 1));
+                _ = indices[3].Add(new DrawingObject(2, ix));
+                ix = lines[3].Add(new Line(0.0 - length3, diameter3 * Math.PI, 0.0 - length3, 0.0, 4));
+                _ = indices[3].Add(new DrawingObject(2, ix));
+                ix = lines[3].Add(new Line(0.0 - length3, 0.0, 0.0 - array4[0], 0.0, 1));
+                _ = indices[3].Add(new DrawingObject(2, ix));
             }
-            if (!(B2Diameter > 0.0))
+            if (!(diameter2 > 0.0))
             {
                 return;
             }
-            num71 = ADiamater / 2.0;
-            num72 = B2Diameter / 2.0;
+            num71 = mainDiameter / 2.0;
+            num72 = diameter2 / 2.0;
             num73 = 0.0;
             num53 = 2.0 * num72 * Math.PI;
-            num74 = B1Diameter;
-            num75 = B2Diameter;
-            if (B2Diameter > B1Diameter)
+            num74 = diameter1;
+            num75 = diameter2;
+            if (diameter2 > diameter1)
             {
-                num75 = B1Diameter;
-                num74 = B2Diameter;
+                num75 = diameter1;
+                num74 = diameter2;
             }
             num75 /= 2.0;
             num74 /= 2.0;
             num76 = 0.0 - num20;
             _ = 2.0 * num75 * Math.PI;
-            num78 = B2Diameter;
-            num79 = B3Diameter;
-            if (B3Diameter > B2Diameter)
+            num78 = diameter2;
+            num79 = diameter3;
+            if (diameter3 > diameter2)
             {
-                num79 = B2Diameter;
-                num78 = B3Diameter;
+                num79 = diameter2;
+                num78 = diameter3;
             }
             num79 /= 2.0;
             num78 /= 2.0;
@@ -2540,7 +1765,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num31 = (num71 * Math.Cos(num30 / num71) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
                 }
-                array[num84] = num31 - k1;
+                array[num84] = num31 - branchPosition;
                 num84++;
                 if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
                 {
@@ -2551,7 +1776,7 @@ namespace SteelsFab.Pipe.Geometry
                     num30 -= num40;
                 }
             }
-            if (B1Diameter > 0.0)
+            if (diameter1 > 0.0)
             {
                 num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                 num40 = num41 / 180.0;
@@ -2581,7 +1806,7 @@ namespace SteelsFab.Pipe.Geometry
                     }
                 }
             }
-            if (B3Diameter > 0.0)
+            if (diameter3 > 0.0)
             {
                 num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                 num40 = num41 / 180.0;
@@ -2622,9 +1847,9 @@ namespace SteelsFab.Pipe.Geometry
                 array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                 num84++;
             }
-            if (B1Diameter > 0.0)
+            if (diameter1 > 0.0)
             {
-                if (B1Diameter < B2Diameter)
+                if (diameter1 < diameter2)
                 {
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                     num84 = 0;
@@ -2646,7 +1871,7 @@ namespace SteelsFab.Pipe.Geometry
                         num84++;
                     }
                 }
-                if (B1Diameter >= B2Diameter)
+                if (diameter1 >= diameter2)
                 {
                     num84 = 0;
                     num40 = num53 / 720.0;
@@ -2670,9 +1895,9 @@ namespace SteelsFab.Pipe.Geometry
                     }
                 }
             }
-            if (B3Diameter > 0.0)
+            if (diameter3 > 0.0)
             {
-                if (B3Diameter < B2Diameter)
+                if (diameter3 < diameter2)
                 {
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                     num84 = 0;
@@ -2694,7 +1919,7 @@ namespace SteelsFab.Pipe.Geometry
                         num84++;
                     }
                 }
-                if (B3Diameter >= B2Diameter)
+                if (diameter3 >= diameter2)
                 {
                     num84 = 0;
                     num40 = num53 / 720.0;
@@ -2724,1485 +1949,225 @@ namespace SteelsFab.Pipe.Geometry
             {
                 if (num30 != 0.0 && array4[num84] > -1.0)
                 {
-                    ix = drwList3.Add(new Line(startY, startX, 0.0 - array4[num84], num30, 3));
-                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
+                    ix = lines[2].Add(new Line(startY, startX, 0.0 - array4[num84], num30, 3));
+                    _ = indices[2].Add(new DrawingObject(2, ix));
                 }
                 startX = num30;
                 startY = 0.0 - array4[num84];
                 num84++;
             }
-            ix = drwList3.Add(new Line(0.0 - array4[719], B2Diameter * Math.PI, 0.0 - B2Length, B2Diameter * Math.PI, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2Length, B2Diameter * Math.PI, 0.0 - B2Length, 0.0, 3));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2Length, 0.0, 0.0 - array4[0], 0.0, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
+            ix = lines[2].Add(new Line(0.0 - array4[719], diameter2 * Math.PI, 0.0 - length2, diameter2 * Math.PI, 1));
+            _ = indices[2].Add(new DrawingObject(2, ix));
+            ix = lines[2].Add(new Line(0.0 - length2, diameter2 * Math.PI, 0.0 - length2, 0.0, 3));
+            _ = indices[2].Add(new DrawingObject(2, ix));
+            ix = lines[2].Add(new Line(0.0 - length2, 0.0, 0.0 - array4[0], 0.0, 1));
+            _ = indices[2].Add(new DrawingObject(2, ix));
         }
 
-        public static void CalculateMultiPipeConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, double digerCap, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculateMultiPipeConnection(double mainDiameter, double mainLength, double branchPosition, Branch[] branches, double otherDiameter, double otherAngle, ArrayList[] lines, ArrayList[] indices)
         {
-            double num = ADiamater / 2.0;
-            double num2 = (B1Diameter / 2.0) - B1Thick;
-            double num3 = B1Diameter / 2.0;
-            double num4 = (B2Diameter / 2.0) - B2Thick;
-            double num5 = B2Diameter / 2.0;
-            double num6 = (B3Diameter / 2.0) - B3Thick;
-            double num7 = B3Diameter / 2.0;
-            double num8 = ALength - k1;
-            double num10 = 90.0 - B1Aci;
-            double num11 = 90.0 - B2Aci;
-            double num12 = 90.0 - B3Aci;
-            double num13 = 0.0;
-            double num14;
-            double num16;
-            double num20 = 90.0 - (B2Aci - B1Aci);
-            double num22 = 90.0 - (B3Aci - B2Aci);
-            double num26;
-            double num28;
-            double num31;
-            double num32;
-            double startX = 0.0;
-            double startY = 0.0;
-            double num37 = 0.0174532925;
-            double num38;
-            double num39;
-            double num40;
-            double num41;
-            double num42 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
-            num38 = num * Math.Sin(0.0 / num);
-            num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-            num26 = (num * Math.Cos(0.0 / num) * Math.Tan(num10 * num37)) - (1.0 / Math.Cos(num10 * num37) * num40);
-            num41 = num42 / 360.0;
-            int ix;
-            for (num31 = -1.0 * num42; num31 <= num42; num31 += num41)
+            double radius = mainDiameter / 2.0;
+            AddMainDevelopment(radius, mainLength, branchPosition, branches, lines[0], indices[0]);
+            for (int i = 0; i < branches.Length; i++)
             {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num10 * num37)) + (1.0 / Math.Cos(num10 * num37) * num40);
-                if (num31 != -1.0 * num42)
+                (double circumference, List<(double Along, double Depth)> profile) = JointProfile(radius, branches, i);
+                double lowest = AddJoint(profile, i + 2, lines[i + 1], indices[i + 1]);
+                double diameter = branches[i].Diameter;
+                double slope = (0.0 - (90.0 - (branches[i].Angle - otherAngle))) * ToRadians;
+                List<(double Along, double Depth)> end = [];
+                for (double along = 0.0; along <= circumference; along += circumference / 720.0)
                 {
-                    ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 2));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    end.Add((along, SaddleDepth(along, diameter / 2.0, otherDiameter / 2.0, slope)));
                 }
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
+                AddShapedEnd(profile, end, lowest, branches[i].Length, circumference, i + 2, lines[i + 1], indices[i + 1]);
             }
-            for (num31 = 1.0 * num42; num31 >= -1.0 * num42; num31 -= num41)
-            {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num10 * num37)) - (1.0 / Math.Cos(num10 * num37) * num40);
-                ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 2));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
-            }
-            num31 = -1.0 * num42;
-            num38 = num * Math.Sin(num31 / num);
-            num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-            num32 = (num * Math.Cos(num31 / num) * Math.Tan(num10 * num37)) - (1.0 / Math.Cos(num10 * num37) * num40);
-            ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 2));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            num42 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - (num5 / num * (num5 / num))));
-            num38 = num * Math.Sin(0.0 / num);
-            num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-            num28 = (num * Math.Cos(0.0 / num) * Math.Tan(num11 * num37)) - (1.0 / Math.Cos(num11 * num37) * num40);
-            num41 = num42 / 360.0;
-            for (num31 = -1.0 * num42; num31 <= num42; num31 += num41)
-            {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num11 * num37)) + (1.0 / Math.Cos(num11 * num37) * num40);
-                if (num31 != -1.0 * num42)
-                {
-                    ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 3));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
-            }
-            for (num31 = 1.0 * num42; num31 >= -1.0 * num42; num31 -= num41)
-            {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num11 * num37)) - (1.0 / Math.Cos(num11 * num37) * num40);
-                if (num31 == 0.0)
-                {
-                    num28 = num32;
-                }
-                ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 3));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
-            }
-            num31 = -1.0 * num42;
-            num38 = num * Math.Sin(num31 / num);
-            num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-            num32 = (num * Math.Cos(num31 / num) * Math.Tan(num11 * num37)) - (1.0 / Math.Cos(num11 * num37) * num40);
-            ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 3));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            num42 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - (num7 / num * (num7 / num))));
-            num38 = num * Math.Sin(0.0 / num);
-            _ = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-            num41 = num42 / 360.0;
-            for (num31 = -1.0 * num42; num31 <= num42; num31 += num41)
-            {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num12 * num37)) + (1.0 / Math.Cos(num12 * num37) * num40);
-                if (num31 != -1.0 * num42)
-                {
-                    ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 4));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
-            }
-            for (num31 = 1.0 * num42; num31 >= -1.0 * num42; num31 -= num41)
-            {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num12 * num37)) - (1.0 / Math.Cos(num12 * num37) * num40);
-                if (num31 == 0.0)
-                {
-                }
-                ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 4));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
-            }
-            num31 = -1.0 * num42;
-            num38 = num * Math.Sin(num31 / num);
-            num40 = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-            num32 = (num * Math.Cos(num31 / num) * Math.Tan(num12 * num37)) - (1.0 / Math.Cos(num12 * num37) * num40);
-            ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 4));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            startY = 0.0;
-            startX = 0.0;
-            double num43 = 0.0;
-            double num46 = 0.0;
-            double num49;
-            double num52;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num4;
-            _ = Math.PI * 2.0 * num6;
-            double num71;
-            double num72 = digerCap / 2.0;
-            double num73 = ADiamater / 2.0;
-            double num74 = B1Diameter / 2.0;
-            double num54 = 2.0 * num74 * Math.PI;
-            double num75 = num10;
-            double num76 = 90.0 - (B1Aci - digerAcigelen);
-            double num77 = B2Diameter;
-            double num78 = B1Diameter;
-            if (B1Diameter > B2Diameter)
-            {
-                num78 = B2Diameter;
-                num77 = B1Diameter;
-            }
-            num78 /= 2.0;
-            num77 /= 2.0;
-            double num79 = num20;
-            _ = 2.0 * num78 * Math.PI;
-            double num81 = B1Diameter;
-            double num82 = B3Diameter;
-            if (B3Diameter > B1Diameter)
-            {
-                num82 = B1Diameter;
-                num81 = B3Diameter;
-            }
-            num82 /= 2.0;
-            num81 /= 2.0;
-            double num83 = 90.0 - (B3Aci - B1Aci);
-            _ = 2.0 * num82 * Math.PI;
-            num41 = num54 / 720.0;
-            num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - (num78 / num77 * (num78 / num77)))));
-            double num86;
-            double num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - (num82 / num81 * (num82 / num81)))));
-            double num88 = num54 / 4.0 * 3.0;
-            num71 = 0.0 - num42;
-            double num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B1Diameter > B2Diameter)
-                {
-                    if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan((0.0 - num79) * num37)) + (1.0 / Math.Cos((0.0 - num79) * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B1Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 == 0.0)
-                {
-                    num46 = num43 = num13;
-                }
-                else if (num13 < num43)
-                {
-                    num43 = num13;
-                }
-            }
-            num49 = num13;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B1Diameter > B2Diameter)
-                {
-                    if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan((0.0 - num79) * num37)) + (1.0 / Math.Cos((0.0 - num79) * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B1Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 != 0.0)
-                {
-                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 2));
-                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                }
-                startX = num31;
-                startY = 0.0 - num13 + num43;
-            }
-            double num91 = 0.0;
-            double num92;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num72 * num72) - (num52 * num52));
-                num13 = (num39 * Math.Tan((0.0 - num76) * num37)) + (1.0 / Math.Cos((0.0 - num76) * num37) * num40);
-                if (num31 != 0.0)
-                {
-                    ix = drwList2.Add(new Line(startY, startX, num13 - B1Length + num43, num31, 2));
-                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                }
-                else
-                {
-                    num91 = num13;
-                }
-                startX = num31;
-                startY = num13 - B1Length + num43;
-            }
-            num92 = num13;
-            ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1Length - num43 - num92), num54, 1));
-            _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - (B1Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            num73 = ADiamater / 2.0;
-            num74 = B2Diameter / 2.0;
-            num54 = 2.0 * num74 * Math.PI;
-            num75 = num11;
-            num76 = 90.0 - (B2Aci - digerAcigelen);
-            num77 = B2Diameter;
-            num78 = B1Diameter;
-            if (B1Diameter > B2Diameter)
-            {
-                num78 = B2Diameter;
-                num77 = B1Diameter;
-            }
-            num78 /= 2.0;
-            num77 /= 2.0;
-            num79 = num20;
-            _ = 2.0 * num78 * Math.PI;
-            num81 = B2Diameter;
-            num82 = B3Diameter;
-            if (B3Diameter > B2Diameter)
-            {
-                num82 = B2Diameter;
-                num81 = B3Diameter;
-            }
-            num82 /= 2.0;
-            num81 /= 2.0;
-            num83 = num22;
-            _ = 2.0 * num82 * Math.PI;
-            num41 = num54 / 720.0;
-            num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - (num78 / num77 * (num78 / num77)))));
-            num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - (num82 / num81 * (num82 / num81)))));
-            num86 = num54 / 4.0;
-            num88 = num54 / 4.0 * 3.0;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B2Diameter > B1Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B2Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 == 0.0)
-                {
-                    num46 = num43 = num13;
-                }
-                else if (num13 < num43)
-                {
-                    num43 = num13;
-                }
-            }
-            num49 = num13;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B2Diameter > B1Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B2Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 != 0.0)
-                {
-                    ix = drwList3.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 3));
-                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                }
-                startX = num31;
-                startY = 0.0 - num13 + num43;
-            }
-            num91 = 0.0;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num72 * num72) - (num52 * num52));
-                num13 = (num39 * Math.Tan((0.0 - num76) * num37)) + (1.0 / Math.Cos((0.0 - num76) * num37) * num40);
-                if (num31 != 0.0)
-                {
-                    ix = drwList3.Add(new Line(startY, startX, num13 - B2Length + num43, num31, 3));
-                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                }
-                else
-                {
-                    num91 = num13;
-                }
-                startX = num31;
-                startY = num13 - B2Length + num43;
-            }
-            num92 = num13;
-            ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2Length - num43 - num92), num54, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - (B2Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            num73 = ADiamater / 2.0;
-            num74 = B3Diameter / 2.0;
-            num54 = 2.0 * num74 * Math.PI;
-            num75 = num12;
-            num76 = 90.0 - (B3Aci - digerAcigelen);
-            num77 = B3Diameter;
-            num78 = B2Diameter;
-            if (B2Diameter > B3Diameter)
-            {
-                num78 = B3Diameter;
-                num77 = B2Diameter;
-            }
-            num78 /= 2.0;
-            num77 /= 2.0;
-            num79 = num22;
-            _ = 2.0 * num78 * Math.PI;
-            num81 = B3Diameter;
-            num82 = B1Diameter;
-            if (B1Diameter > B3Diameter)
-            {
-                num82 = B3Diameter;
-                num81 = B1Diameter;
-            }
-            num82 /= 2.0;
-            num81 /= 2.0;
-            num83 = 90.0 - (B3Aci - B1Aci);
-            _ = 2.0 * num82 * Math.PI;
-            num41 = num54 / 720.0;
-            num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - (num78 / num77 * (num78 / num77)))));
-            num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - (num82 / num81 * (num82 / num81)))));
-            num86 = num54 / 4.0;
-            num88 = num54 / 4.0 * 3.0;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B3Diameter > B2Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B3Diameter > B1Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 == 0.0)
-                {
-                    num46 = num43 = num13;
-                }
-                else if (num13 < num43)
-                {
-                    num43 = num13;
-                }
-            }
-            num49 = num13;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B3Diameter > B2Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B3Diameter > B1Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 != 0.0)
-                {
-                    ix = drwList4.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 4));
-                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                }
-                startX = num31;
-                startY = 0.0 - num13 + num43;
-            }
-            num91 = 0.0;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num72 * num72) - (num52 * num52));
-                num13 = (num39 * Math.Tan((0.0 - num76) * num37)) + (1.0 / Math.Cos((0.0 - num76) * num37) * num40);
-                if (num31 != 0.0)
-                {
-                    ix = drwList4.Add(new Line(startY, startX, num13 - B3Length + num43, num31, 4));
-                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                }
-                else
-                {
-                    num91 = num13;
-                }
-                startX = num31;
-                startY = num13 - B3Length + num43;
-            }
-            num92 = num13;
-            ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3Length - num43 - num92), num54, 1));
-            _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - (B3Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
-        public static void CalculatePlaneConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculatePlaneConnection(double mainDiameter, double mainLength, double branchPosition, Branch[] branches, double otherAngle, ArrayList[] lines, ArrayList[] indices)
         {
-            double num = ADiamater / 2.0;
-            double num2 = (B1Diameter / 2.0) - B1Thick;
-            double num3 = B1Diameter / 2.0;
-            double num4 = (B2Diameter / 2.0) - B2Thick;
-            double num5 = B2Diameter / 2.0;
-            double num6 = (B3Diameter / 2.0) - B3Thick;
-            double num7 = B3Diameter / 2.0;
-            double num8 = ALength - k1;
-            double num10 = 90.0 - B1Aci;
-            double num11 = 90.0 - B2Aci;
-            double num12 = 90.0 - B3Aci;
-            double num13 = 0.0;
-            double num14;
-            double num16;
-            double num20 = 90.0 - (B2Aci - B1Aci);
-            double num22 = 90.0 - (B3Aci - B2Aci);
-            double num26;
-            double num28;
-            double num31;
-            double num32;
+            double radius = mainDiameter / 2.0;
+            AddMainDevelopment(radius, mainLength, branchPosition, branches, lines[0], indices[0]);
+            for (int i = 0; i < branches.Length; i++)
+            {
+                (double circumference, List<(double Along, double Depth)> profile) = JointProfile(radius, branches, i);
+                double lowest = AddJoint(profile, i + 2, lines[i + 1], indices[i + 1]);
+                double diameter = branches[i].Diameter;
+                double slope = (90.0 - (branches[i].Angle - otherAngle)) * ToRadians;
+                double perDegree = Math.PI * 2.0 * (diameter / 2.0) / 360.0;
+                List<(double Along, double Depth)> end = [];
+                for (int degrees = 0; degrees <= 360; degrees += 10)
+                {
+                    double depth = diameter / 2.0 * Math.Cos((degrees + 90.0) * ToRadians) * Math.Tan(slope);
+                    end.Add((degrees * perDegree, depth));
+                }
+                AddShapedEnd(profile, end, lowest, branches[i].Length, circumference, 2, lines[i + 1], indices[i + 1]);
+            }
+        }
+
+        private static void AddLine(ArrayList lines, ArrayList indices, Line line)
+        {
+            _ = indices.Add(new DrawingObject(2, lines.Add(line)));
+        }
+
+        // The holes of all three branches and the outline of the unrolled main pipe.
+        private static void AddMainDevelopment(double radius, double mainLength, double branchPosition, Branch[] branches, ArrayList lines, ArrayList indices)
+        {
+            for (int i = 0; i < branches.Length; i++)
+            {
+                AddHole(lines, indices, radius, branches[i].Diameter / 2.0, 90.0 - branches[i].Angle, branchPosition, 0.0, 360.0, i + 2, false);
+            }
+            AddMainOutline(radius, mainLength, branchPosition, lines, indices);
+        }
+
+        private static void AddMainOutline(double radius, double mainLength, double branchPosition, ArrayList lines, ArrayList indices)
+        {
+            double around = Math.PI * 2.0 * radius;
+            double far = 0.0 - branchPosition - (mainLength - branchPosition);
+            AddLine(lines, indices, new Line(0.0, 0.0, 0.0, around, 1));
+            AddLine(lines, indices, new Line(0.0, around, far, around, 1));
+            AddLine(lines, indices, new Line(far, around, far, 0.0, 0));
+            AddLine(lines, indices, new Line(far, 0.0, 0.0, 0.0, 1));
+        }
+
+        // The hole a branch, leaning by "lean" degrees from square, cuts into the unrolled main pipe.
+        private static void AddHole(ArrayList lines, ArrayList indices, double radius, double branchRadius, double lean, double branchPosition, double shift, double steps, int color, bool onlyBeforeAxis)
+        {
+            double half = radius * Math.Atan(branchRadius / radius / Math.Sqrt(1.0 - (branchRadius / radius * (branchRadius / radius))));
+            double step = half / steps;
+            double slope = lean * ToRadians;
             double startX = 0.0;
             double startY = 0.0;
-            double num37 = 0.0174532925;
-            double num38;
-            double num39;
-            double num40;
-            double num41;
-            double num42 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
-            num38 = num * Math.Sin(0.0 / num);
-            num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-            num26 = (num * Math.Cos(0.0 / num) * Math.Tan(num10 * num37)) - (1.0 / Math.Cos(num10 * num37) * num40);
-            num41 = num42 / 360.0;
-            int ix;
-            for (num31 = -1.0 * num42; num31 <= num42; num31 += num41)
+
+            void Next(double along, double side, bool draw)
             {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num10 * num37)) + (1.0 / Math.Cos(num10 * num37) * num40);
-                if (num31 != -1.0 * num42)
+                double across = radius * Math.Sin(along / radius);
+                double depth = Math.Sqrt(Math.Abs((branchRadius * branchRadius) - (across * across)));
+                double x = (radius * Math.Cos(along / radius) * Math.Tan(slope)) + (side * (1.0 / Math.Cos(slope) * depth)) - branchPosition;
+                double y = along + (Math.PI * 2.0 * radius / 2.0) + shift;
+                if (draw && (!onlyBeforeAxis || x < 0.0))
                 {
-                    ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 2));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
+                    AddLine(lines, indices, new Line(startX, startY, x, y, color));
                 }
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
+                startX = x;
+                startY = y;
             }
-            for (num31 = 1.0 * num42; num31 >= -1.0 * num42; num31 -= num41)
+
+            for (double along = -1.0 * half; along <= half; along += step)
             {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num10 * num37)) - (1.0 / Math.Cos(num10 * num37) * num40);
-                ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 2));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
+                Next(along, 1.0, along != -1.0 * half);
             }
-            num31 = -1.0 * num42;
-            num38 = num * Math.Sin(num31 / num);
-            num40 = Math.Sqrt(Math.Abs((num3 * num3) - (num38 * num38)));
-            num32 = (num * Math.Cos(num31 / num) * Math.Tan(num10 * num37)) - (1.0 / Math.Cos(num10 * num37) * num40);
-            ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 2));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            num42 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - (num5 / num * (num5 / num))));
-            num38 = num * Math.Sin(0.0 / num);
-            num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-            num28 = (num * Math.Cos(0.0 / num) * Math.Tan(num11 * num37)) - (1.0 / Math.Cos(num11 * num37) * num40);
-            num41 = num42 / 360.0;
-            for (num31 = -1.0 * num42; num31 <= num42; num31 += num41)
+            for (double along = half; along >= -1.0 * half; along -= step)
             {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num11 * num37)) + (1.0 / Math.Cos(num11 * num37) * num40);
-                if (num31 != -1.0 * num42)
-                {
-                    ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 3));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
+                Next(along, -1.0, true);
             }
-            for (num31 = 1.0 * num42; num31 >= -1.0 * num42; num31 -= num41)
+            // The last step rarely lands exactly on the start, so close the hole.
+            onlyBeforeAxis = false;
+            Next(-1.0 * half, -1.0, true);
+        }
+
+        // Depth at which the wall of a pipe of radius "radius", at "along" on its circumference, meets a pipe of radius "otherRadius".
+        private static double SaddleDepth(double along, double radius, double otherRadius, double slope)
+        {
+            double u = radius * Math.Cos(along / radius);
+            double v = radius * Math.Sin(along / radius);
+            return (v * Math.Tan(slope)) + (1.0 / Math.Cos(slope) * Math.Sqrt((otherRadius * otherRadius) - (u * u)));
+        }
+
+        // The end of one branch where it meets the main pipe and the two other branches.
+        private static (double Circumference, List<(double Along, double Depth)> Profile) JointProfile(double mainRadius, Branch[] branches, int index)
+        {
+            double angle12 = 90.0 - (branches[1].Angle - branches[0].Angle);
+            double angle23 = 90.0 - (branches[2].Angle - branches[1].Angle);
+            double angle13 = 90.0 - (branches[2].Angle - branches[0].Angle);
+
+            // The first branch gives way to the second only where the second one's hole does not reach past its own.
+            double InnerEdge(Branch branch)
             {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num11 * num37)) - (1.0 / Math.Cos(num11 * num37) * num40);
-                if (num31 == 0.0)
-                {
-                    num28 = num32;
-                }
-                ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 3));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
+                double slope = (90.0 - branch.Angle) * ToRadians;
+                return (mainRadius * Math.Tan(slope)) - (1.0 / Math.Cos(slope) * (branch.Diameter / 2.0));
             }
-            num31 = -1.0 * num42;
-            num38 = num * Math.Sin(num31 / num);
-            num40 = Math.Sqrt(Math.Abs((num5 * num5) - (num38 * num38)));
-            num32 = (num * Math.Cos(num31 / num) * Math.Tan(num11 * num37)) - (1.0 / Math.Cos(num11 * num37) * num40);
-            ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 3));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            num42 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - (num7 / num * (num7 / num))));
-            num38 = num * Math.Sin(0.0 / num);
-            _ = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-            num41 = num42 / 360.0;
-            for (num31 = -1.0 * num42; num31 <= num42; num31 += num41)
+
+            (Neighbour First, Neighbour Second) = index switch
             {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num12 * num37)) + (1.0 / Math.Cos(num12 * num37) * num40);
-                if (num31 != -1.0 * num42)
-                {
-                    ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 4));
-                    _ = objIdentifier.Add(new DrawingObject(2, ix));
-                }
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
-            }
-            for (num31 = 1.0 * num42; num31 >= -1.0 * num42; num31 -= num41)
+                0 => (new Neighbour(branches[1].Diameter, angle12, 0.0 - angle12, 3.0, InnerEdge(branches[1]) <= InnerEdge(branches[0])),
+                      new Neighbour(branches[2].Diameter, angle13, 0.0 - angle13, 3.0)),
+                1 => (new Neighbour(branches[0].Diameter, angle12, angle12, 1.0),
+                      new Neighbour(branches[2].Diameter, angle23, 0.0 - angle23, 3.0)),
+                _ => (new Neighbour(branches[1].Diameter, angle23, angle23, 1.0),
+                      new Neighbour(branches[0].Diameter, angle13, angle13, 3.0)),
+            };
+
+            double diameter = branches[index].Diameter;
+            double radius = diameter / 2.0;
+            double circumference = 2.0 * radius * Math.PI;
+            double slope = (90.0 - branches[index].Angle) * ToRadians;
+            Func<double, double, double> first = Meeting(First, diameter, circumference);
+            Func<double, double, double> second = Meeting(Second, diameter, circumference);
+            List<(double Along, double Depth)> profile = [];
+            for (double along = 0.0; along <= circumference; along += circumference / 720.0)
             {
-                num38 = num * Math.Sin(num31 / num);
-                num40 = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-                num32 = (num * Math.Cos(num31 / num) * Math.Tan(num12 * num37)) - (1.0 / Math.Cos(num12 * num37) * num40);
-                if (num31 == 0.0)
-                {
-                }
-                ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 4));
-                _ = objIdentifier.Add(new DrawingObject(2, ix));
-                startX = num32 - k1;
-                startY = num31 + (Math.PI * 2.0 * num / 2.0);
+                double depth = SaddleDepth(along, radius, mainRadius, slope);
+                depth = first(along, depth);
+                depth = second(along, depth);
+                profile.Add((along, depth));
             }
-            num31 = -1.0 * num42;
-            num38 = num * Math.Sin(num31 / num);
-            num40 = Math.Sqrt(Math.Abs((num7 * num7) - (num38 * num38)));
-            num32 = (num * Math.Cos(num31 / num) * Math.Tan(num12 * num37)) - (1.0 / Math.Cos(num12 * num37) * num40);
-            ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + (Math.PI * 2.0 * num / 2.0), 4));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            _ = objIdentifier.Add(new DrawingObject(2, ix));
-            startY = 0.0;
-            startX = 0.0;
-            double num43 = 0.0;
-            double num46 = 0.0;
-            double num49;
-            double num52;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num2;
-            _ = Math.PI * 2.0 * num4;
-            _ = Math.PI * 2.0 * num6;
-            double num69;
-            double num71;
-            double num73 = ADiamater / 2.0;
-            double num74 = B1Diameter / 2.0;
-            double num54 = 2.0 * num74 * Math.PI;
-            double num75 = num10;
-            double num76 = 90.0 - (B1Aci - digerAcigelen);
-            double num77 = B2Diameter;
-            double num78 = B1Diameter;
-            if (B1Diameter > B2Diameter)
+            return (circumference, profile);
+        }
+
+        // Returns a function that raises the depth at a point of the joint to where the neighbouring branch is in the way.
+        private static Func<double, double, double> Meeting(Neighbour neighbour, double diameter, double circumference)
+        {
+            double small = Math.Min(diameter, neighbour.Diameter) / 2.0;
+            double big = Math.Max(diameter, neighbour.Diameter) / 2.0;
+            double step = circumference / 720.0;
+            if (diameter > neighbour.Diameter)
             {
-                num78 = B2Diameter;
-                num77 = B1Diameter;
+                // The neighbour is thinner: it only touches a window around one side of this branch.
+                double half = big * Math.Atan(small / big / Math.Sqrt(Math.Abs(1.0 - (small / big * (small / big)))));
+                double center = circumference / 4.0 * neighbour.Quarter;
+                double slope = neighbour.Angle * ToRadians;
+                double cursor = 0.0 - half;
+                return (along, depth) =>
+                {
+                    if (!neighbour.Applies || along < center - half || along > center + half)
+                    {
+                        return depth;
+                    }
+                    double across = big * Math.Sin(cursor / big);
+                    double reach = (big * Math.Cos(cursor / big) * Math.Tan(slope)) + (1.0 / Math.Cos(slope) * Math.Sqrt(Math.Abs((small * small) - (across * across))));
+                    cursor += step;
+                    return depth <= reach ? reach : depth;
+                };
             }
-            num78 /= 2.0;
-            num77 /= 2.0;
-            double num79 = num20;
-            _ = 2.0 * num78 * Math.PI;
-            double num81 = B1Diameter;
-            double num82 = B3Diameter;
-            if (B3Diameter > B1Diameter)
+
+            double fullSlope = neighbour.FullAngle * ToRadians;
+            return (along, depth) =>
             {
-                num82 = B1Diameter;
-                num81 = B3Diameter;
-            }
-            num82 /= 2.0;
-            num81 /= 2.0;
-            double num83 = 90.0 - (B3Aci - B1Aci);
-            _ = 2.0 * num82 * Math.PI;
-            num41 = num54 / 720.0;
-            num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - (num78 / num77 * (num78 / num77)))));
-            double num86;
-            double num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - (num82 / num81 * (num82 / num81)))));
-            double num88 = num54 / 4.0 * 3.0;
-            num71 = 0.0 - num42;
-            double num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
+                double reach = SaddleDepth(along, small, big, fullSlope);
+                return depth <= reach ? reach : depth;
+            };
+        }
+
+        // Draws the joint and returns its lowest depth, the zero line of the branch development.
+        private static double AddJoint(List<(double Along, double Depth)> profile, int color, ArrayList lines, ArrayList indices)
+        {
+            double lowest = profile.Min(point => point.Depth);
+            for (int i = 1; i < profile.Count; i++)
             {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B1Diameter > B2Diameter)
-                {
-                    if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan((0.0 - num79) * num37)) + (1.0 / Math.Cos((0.0 - num79) * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B1Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 == 0.0)
-                {
-                    num46 = num43 = num13;
-                }
-                else if (num13 < num43)
-                {
-                    num43 = num13;
-                }
+                AddLine(lines, indices, new Line(lowest - profile[i - 1].Depth, profile[i - 1].Along, lowest - profile[i].Depth, profile[i].Along, color));
             }
-            num49 = num13;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
+            return lowest;
+        }
+
+        // The far end of a branch that meets another pipe instead of being cut square.
+        private static void AddShapedEnd(List<(double Along, double Depth)> joint, List<(double Along, double Depth)> end, double lowest, double length, double circumference, int color, ArrayList lines, ArrayList indices)
+        {
+            for (int i = 1; i < end.Count; i++)
             {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B1Diameter > B2Diameter)
-                {
-                    if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan((0.0 - num79) * num37)) + (1.0 / Math.Cos((0.0 - num79) * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B1Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 != 0.0)
-                {
-                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 2));
-                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                }
-                startX = num31;
-                startY = 0.0 - num13 + num43;
+                AddLine(lines, indices, new Line(end[i - 1].Depth - length + lowest, end[i - 1].Along, end[i].Depth - length + lowest, end[i].Along, color));
             }
-            double num91 = 0.0;
-            double num92;
-            double num93;
-            num86 = Math.PI * 2.0 * num74 / 360.0;
-            num69 = 0.0;
-            for (num31 = 90.0; num31 <= 450.0; num31 += 10.0)
-            {
-                num93 = num31 * 0.0174532925;
-                num13 = 1.0 * (num74 * Math.Cos(num93)) * Math.Tan(num76 * 0.0174532925);
-                if (num31 != 90.0)
-                {
-                    ix = drwList2.Add(new Line(startY, startX, num13 - B1Length + num43, num69 * num86, 2));
-                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                }
-                else
-                {
-                    num91 = num13;
-                }
-                startX = num69 * num86;
-                startY = num13 - B1Length + num43;
-                num69 += 10.0;
-            }
-            num92 = num13;
-            ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1Length - num43 - num92), num54, 1));
-            _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - (B1Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            num73 = ADiamater / 2.0;
-            num74 = B2Diameter / 2.0;
-            num54 = 2.0 * num74 * Math.PI;
-            num75 = num11;
-            num76 = 90.0 - (B2Aci - digerAcigelen);
-            num77 = B2Diameter;
-            num78 = B1Diameter;
-            if (B1Diameter > B2Diameter)
-            {
-                num78 = B2Diameter;
-                num77 = B1Diameter;
-            }
-            num78 /= 2.0;
-            num77 /= 2.0;
-            num79 = num20;
-            _ = 2.0 * num78 * Math.PI;
-            num81 = B2Diameter;
-            num82 = B3Diameter;
-            if (B3Diameter > B2Diameter)
-            {
-                num82 = B2Diameter;
-                num81 = B3Diameter;
-            }
-            num82 /= 2.0;
-            num81 /= 2.0;
-            num83 = num22;
-            _ = 2.0 * num82 * Math.PI;
-            num41 = num54 / 720.0;
-            num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - (num78 / num77 * (num78 / num77)))));
-            num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - (num82 / num81 * (num82 / num81)))));
-            num86 = num54 / 4.0;
-            num88 = num54 / 4.0 * 3.0;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B2Diameter > B1Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B2Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 == 0.0)
-                {
-                    num46 = num43 = num13;
-                }
-                else if (num13 < num43)
-                {
-                    num43 = num13;
-                }
-            }
-            num49 = num13;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B2Diameter > B1Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B2Diameter > B3Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan((0.0 - num83) * num37)) + (1.0 / Math.Cos((0.0 - num83) * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 != 0.0)
-                {
-                    ix = drwList3.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 3));
-                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                }
-                startX = num31;
-                startY = 0.0 - num13 + num43;
-            }
-            num91 = 0.0;
-            num86 = Math.PI * 2.0 * num74 / 360.0;
-            num69 = 0.0;
-            for (num31 = 90.0; num31 <= 450.0; num31 += 10.0)
-            {
-                num93 = num31 * 0.0174532925;
-                num13 = 1.0 * (num74 * Math.Cos(num93)) * Math.Tan(num76 * 0.0174532925);
-                if (num31 != 90.0)
-                {
-                    ix = drwList3.Add(new Line(startY, startX, num13 - B2Length + num43, num69 * num86, 2));
-                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                }
-                else
-                {
-                    num91 = num13;
-                }
-                startX = num69 * num86;
-                startY = num13 - B2Length + num43;
-                num69 += 10.0;
-            }
-            num92 = num13;
-            ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2Length - num43 - num92), num54, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - (B2Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            num73 = ADiamater / 2.0;
-            num74 = B3Diameter / 2.0;
-            num54 = 2.0 * num74 * Math.PI;
-            num75 = num12;
-            num76 = 90.0 - (B3Aci - digerAcigelen);
-            num77 = B3Diameter;
-            num78 = B2Diameter;
-            if (B2Diameter > B3Diameter)
-            {
-                num78 = B3Diameter;
-                num77 = B2Diameter;
-            }
-            num78 /= 2.0;
-            num77 /= 2.0;
-            num79 = num22;
-            _ = 2.0 * num78 * Math.PI;
-            num81 = B3Diameter;
-            num82 = B1Diameter;
-            if (B1Diameter > B3Diameter)
-            {
-                num82 = B3Diameter;
-                num81 = B1Diameter;
-            }
-            num82 /= 2.0;
-            num81 /= 2.0;
-            num83 = 90.0 - (B3Aci - B1Aci);
-            _ = 2.0 * num82 * Math.PI;
-            num41 = num54 / 720.0;
-            num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - (num78 / num77 * (num78 / num77)))));
-            num87 = num81 * Math.Atan(num82 / num81 / Math.Sqrt(Math.Abs(1.0 - (num82 / num81 * (num82 / num81)))));
-            num86 = num54 / 4.0;
-            num88 = num54 / 4.0 * 3.0;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B3Diameter > B2Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B3Diameter > B1Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 == 0.0)
-                {
-                    num46 = num43 = num13;
-                }
-                else if (num13 < num43)
-                {
-                    num43 = num13;
-                }
-            }
-            num49 = num13;
-            num71 = 0.0 - num42;
-            num90 = 0.0 - num87;
-            for (num31 = 0.0; num31 <= num54; num31 += num41)
-            {
-                num52 = num74 * Math.Cos(num31 / num74);
-                num39 = num74 * Math.Sin(num31 / num74);
-                num40 = Math.Sqrt((num73 * num73) - (num52 * num52));
-                num13 = (num39 * Math.Tan(num75 * num37)) + (1.0 / Math.Cos(num75 * num37) * num40);
-                if (B3Diameter > B2Diameter)
-                {
-                    if (num31 >= num86 - num42 && num31 <= num86 + num42)
-                    {
-                        num38 = num77 * Math.Sin(num71 / num77);
-                        num40 = Math.Sqrt(Math.Abs((num78 * num78) - (num38 * num38)));
-                        num14 = (num77 * Math.Cos(num71 / num77) * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num71 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num78 * Math.Cos(num31 / num78);
-                    num39 = num78 * Math.Sin(num31 / num78);
-                    num40 = Math.Sqrt((num77 * num77) - (num52 * num52));
-                    num14 = (num39 * Math.Tan(num79 * num37)) + (1.0 / Math.Cos(num79 * num37) * num40);
-                    if (num13 <= num14)
-                    {
-                        num13 = num14;
-                    }
-                }
-                if (B3Diameter > B1Diameter)
-                {
-                    if (num31 >= num88 - num87 && num31 <= num88 + num87)
-                    {
-                        num38 = num81 * Math.Sin(num90 / num81);
-                        num40 = Math.Sqrt(Math.Abs((num82 * num82) - (num38 * num38)));
-                        num14 = (num81 * Math.Cos(num90 / num81) * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                        if (num13 <= num14)
-                        {
-                            num13 = num14;
-                        }
-                        num90 += num41;
-                    }
-                }
-                else
-                {
-                    num52 = num82 * Math.Cos(num31 / num82);
-                    num39 = num82 * Math.Sin(num31 / num82);
-                    num40 = Math.Sqrt((num81 * num81) - (num52 * num52));
-                    num16 = (num39 * Math.Tan(num83 * num37)) + (1.0 / Math.Cos(num83 * num37) * num40);
-                    if (num13 <= num16)
-                    {
-                        num13 = num16;
-                    }
-                }
-                if (num31 != 0.0)
-                {
-                    ix = drwList4.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 4));
-                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                }
-                startX = num31;
-                startY = 0.0 - num13 + num43;
-            }
-            num91 = 0.0;
-            num86 = Math.PI * 2.0 * num74 / 360.0;
-            num69 = 0.0;
-            for (num31 = 90.0; num31 <= 450.0; num31 += 10.0)
-            {
-                num93 = num31 * 0.0174532925;
-                num13 = 1.0 * (num74 * Math.Cos(num93)) * Math.Tan(num76 * 0.0174532925);
-                if (num31 != 90.0)
-                {
-                    ix = drwList4.Add(new Line(startY, startX, num13 - B3Length + num43, num69 * num86, 2));
-                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                }
-                else
-                {
-                    num91 = num13;
-                }
-                startX = num69 * num86;
-                startY = num13 - B3Length + num43;
-                num69 += 10.0;
-            }
-            num92 = num13;
-            ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3Length - num43 - num92), num54, 1));
-            _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - (B3Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            _ = objIdentifier4.Add(new DrawingObject(2, ix));
+            AddLine(lines, indices, new Line(lowest - joint[^1].Depth, circumference, 0.0 - (length - lowest - end[^1].Depth), circumference, 1));
+            AddLine(lines, indices, new Line(0.0 - (length - lowest - end[0].Depth), 0.0, lowest - joint[0].Depth, 0.0, 1));
         }
 
         internal static bool IsCutLine(Line line)

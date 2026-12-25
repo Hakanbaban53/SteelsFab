@@ -136,30 +136,27 @@ namespace SteelsFab.Pipe.Geometry
                 }
             }
 
-            PipeCalculations engine = new();
             ArrayList[] lines = [.. Enumerable.Range(0, 4).Select(_ => new ArrayList())];
             ArrayList[] indices = [.. Enumerable.Range(0, 4).Select(_ => new ArrayList())];
+            PipeCalculations.Branch[] branches =
+            [
+                new(values[10], values[8], values[7]),
+                new(values[15], values[13], values[12]),
+                new(values[20], values[18], values[17]),
+            ];
             switch (template)
             {
                 case Template.Radial:
-                    PipeCalculations.CalculateRadialConnection(values[1], values[3], values[5], values[10], values[9], values[8], values[7], values[15],
-    values[14], values[13], values[12], values[20], values[19], values[18], values[17], values[6], lines[0],
-    indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
+                    PipeCalculations.CalculateRadialConnection(values[1], values[3], values[5], branches, values[6], lines, indices);
                     break;
                 case Template.Axial:
-                    PipeCalculations.CalculateAxialConnection(values[1], values[3], values[5], values[10], values[9], values[8], values[7], values[15],
-    values[14], values[13], values[12], values[20], values[19], values[18], values[17], lines[0],
-    indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
+                    PipeCalculations.CalculateAxialConnection(values[1], values[3], values[5], branches, lines, indices);
                     break;
                 case Template.Expert:
-                    PipeCalculations.CalculateMultiPipeConnection(values[1], values[3], values[5], values[10], values[9], values[8], values[7], values[15],
-    values[14], values[13], values[12], values[20], values[19], values[18], values[17], values[6],
-    values[21], lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
+                    PipeCalculations.CalculateMultiPipeConnection(values[1], values[3], values[5], branches, values[6], values[21], lines, indices);
                     break;
                 case Template.Plane:
-                    PipeCalculations.CalculatePlaneConnection(values[1], values[3], values[5], values[10], values[9], values[8], values[7], values[15],
-    values[14], values[13], values[12], values[20], values[19], values[18], values[17], values[21],
-    lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
+                    PipeCalculations.CalculatePlaneConnection(values[1], values[3], values[5], branches, values[21], lines, indices);
                     break;
                 default:
                     break;
