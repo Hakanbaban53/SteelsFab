@@ -32,18 +32,18 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return drawObjects;
         }
 
-        public static bool Open(string string3, ref CamCanvas wpfcamCanvas0, ref bool bool0)
+        public static bool Open(string fileName, ref CamCanvas wpfcamCanvas0, ref bool bool0)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             try
             {
                 List<LeadPoint> list_ = [];
                 List<LeadPoint> list = [];
-                List<LeadPoint> list2 = [];
-                List<LeadPoint> list3 = [];
-                List<LeadPoint> list4 = [];
+                List<LeadPoint> secondLeadPoints = [];
+                List<LeadPoint> thirdLeadPoints = [];
+                List<LeadPoint> fourthLeadPoints = [];
                 ToolPath toolPath = new(wpfcamCanvas0);
-                List<EssiCloseShape> contours = Method3(string3, ref list_, out EssiHeaderDetail? essiHeaderDetail);
+                List<EssiCloseShape> contours = Method3(fileName, ref list_, out EssiHeaderDetail? essiHeaderDetail);
                 List<CAMShapeTool> camShapes = [];
                 bool bool_1 = false;
                 bool grouped = contours.Count > 0 && contours[0].CamShapeId.Contains('|', StringComparison.Ordinal);
@@ -86,18 +86,18 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     }
                     else if (leadPoint is OpenShapeLeadPoint)
                     {
-                        list2.Add(leadPoint);
+                        secondLeadPoints.Add(leadPoint);
                     }
                     else if (leadPoint is InnerCloseShapeLeadPoint)
                     {
-                        list3.Add(leadPoint);
+                        thirdLeadPoints.Add(leadPoint);
                     }
                     else if (leadPoint is OuterCloseShapeLeadPoint)
                     {
-                        list4.Add(leadPoint);
+                        fourthLeadPoints.Add(leadPoint);
                     }
                 }
-                Smethod22(ref camShapes, ref wpfcamCanvas0, list, list2, list3, list4);
+                Smethod22(ref camShapes, ref wpfcamCanvas0, list, secondLeadPoints, thirdLeadPoints, fourthLeadPoints);
                 if (essiHeaderDetail != null)
                 {
                     Configuration configuration = Configuration.GetConfiguration();
@@ -250,10 +250,10 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             throw new NotImplementedException();
         }
 
-        internal static List<EssiCloseShape> OpenAllEssiShapes(string string3)
+        internal static List<EssiCloseShape> OpenAllEssiShapes(string path)
         {
             List<LeadPoint> list_ = [];
-            return Method3(string3, ref list_, out _);
+            return Method3(path, ref list_, out _);
         }
 
         internal static IReadOnlyList<string> ResolvedESSIFileDAngleData(StringBuilder stringBuilder)
@@ -372,25 +372,25 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return list;
         }
 
-        internal static List<string> SetCAngleForSideVerticalLines(IReadOnlyList<string> list0)
+        internal static List<string> SetCAngleForSideVerticalLines(IReadOnlyList<string> cAngleForSideVerticalLines)
         {
             List<string> list = [];
             Dictionary<int, string> dictionary = [];
-            ArgumentNullException.ThrowIfNull(list0);
-            for (int i = 0; i < list0.Count; i++)
+            ArgumentNullException.ThrowIfNull(cAngleForSideVerticalLines);
+            for (int i = 0; i < cAngleForSideVerticalLines.Count; i++)
             {
-                string text = list0[i];
+                string text = cAngleForSideVerticalLines[i];
                 if (text.Trim() == "3")
                 {
                     list.Add(text);
                     while (text.Trim() != "4")
                     {
                         i++;
-                        if (i >= list0.Count)
+                        if (i >= cAngleForSideVerticalLines.Count)
                         {
                             break;
                         }
-                        text = list0[i];
+                        text = cAngleForSideVerticalLines[i];
                         list.Add(text);
                     }
                     continue;
@@ -402,11 +402,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     while (text.Trim() != "6")
                     {
                         i++;
-                        if (i >= list0.Count)
+                        if (i >= cAngleForSideVerticalLines.Count)
                         {
                             break;
                         }
-                        text = list0[i];
+                        text = cAngleForSideVerticalLines[i];
                         list.Add(Smethod5(text));
                         dictionary[i] = text;
                     }
@@ -421,11 +421,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     while (text.Trim() != "8")
                     {
                         i++;
-                        if (i >= list0.Count)
+                        if (i >= cAngleForSideVerticalLines.Count)
                         {
                             break;
                         }
-                        text = list0[i];
+                        text = cAngleForSideVerticalLines[i];
                         list.Add(text);
                         dictionary2[i] = text;
                         if (!flag)
@@ -489,9 +489,9 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return result != 0.0;
         }
 
-        public static bool IsDebugFile(string string3)
+        public static bool IsDebugFile(string path)
         {
-            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string3);
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(path);
             return fileNameWithoutExtension.EndsWith("-Debug", StringComparison.OrdinalIgnoreCase);
         }
 
@@ -502,17 +502,17 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return Path.Combine(Path.GetDirectoryName(string3) ?? string.Empty, fileNameWithoutExtension);
         }
 
-        internal static List<string> ProcessXAndYInterpolation(IReadOnlyList<string> list0)
+        internal static List<string> ProcessXAndYInterpolation(IReadOnlyList<string> resolvedLines)
         {
             List<string> list = [];
             Configuration configuration = Configuration.GetConfiguration();
             double num2 = configuration.PipeSegmentLength * 10.0;
             int selectedEssiFileMethodType = configuration.SelectedEssiFileMethodType;
             double naN = double.NaN;
-            ArgumentNullException.ThrowIfNull(list0);
-            for (int i = 0; i < list0.Count; i++)
+            ArgumentNullException.ThrowIfNull(resolvedLines);
+            for (int i = 0; i < resolvedLines.Count; i++)
             {
-                string text2 = list0[i];
+                string text2 = resolvedLines[i];
                 if (text2.Trim() == "3")
                 {
                     naN = double.NaN;
@@ -520,11 +520,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     while (text2.Trim() != "4")
                     {
                         i++;
-                        if (i >= list0.Count)
+                        if (i >= resolvedLines.Count)
                         {
                             break;
                         }
-                        text2 = list0[i];
+                        text2 = resolvedLines[i];
                         list.Add(text2);
                     }
                     continue;
@@ -536,11 +536,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     while (text2.Trim() != "6")
                     {
                         i++;
-                        if (i >= list0.Count)
+                        if (i >= resolvedLines.Count)
                         {
                             break;
                         }
-                        text2 = list0[i];
+                        text2 = resolvedLines[i];
                         list.Add(Smethod5(text2));
                     }
                     continue;
@@ -607,18 +607,18 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return string.IsNullOrEmpty(string_3.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{string_3}";
         }
 
-        public static string GetFormattedStringV1(double double0, double double1, string string3)
+        public static string GetFormattedStringV1(double result, double double1, string empty)
         {
-            string arg = (double0 >= 0.0) ? ("+" + double0) : double0.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            string arg = (result >= 0.0) ? ("+" + result) : result.ToString(System.Globalization.CultureInfo.CurrentCulture);
             string arg2 = (double1 >= 0.0) ? ("+" + double1) : double1.ToString(System.Globalization.CultureInfo.CurrentCulture);
-            ArgumentNullException.ThrowIfNull(string3);
-            return string.IsNullOrEmpty(string3.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{string3}";
+            ArgumentNullException.ThrowIfNull(empty);
+            return string.IsNullOrEmpty(empty.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{empty}";
         }
 
-        private static List<string> Smethod8(double double_0, double double_1, double double_2, double double_3, string string_3, int int_0)
+        private static List<string> Smethod8(double double_0, double double_1, double double_2, double double_3, string string_3, int selectedEssiFileMethodType)
         {
             List<string> list = [];
-            if (int_0 == 1)
+            if (selectedEssiFileMethodType == 1)
             {
                 int num = (int)(double_2 / double_3);
                 int num2 = (double_2 % double_3 == 0.0) ? num : (num + 1);
@@ -647,13 +647,13 @@ namespace SteelsFab.CadCam.CAM.ImportExport
         private static List<UnitPoint> Smethod9(double double_0, double double_1, double double_2, double double_3)
         {
             UnitPoint unitPoint = new(0.0, 0.0);
-            UnitPoint unitPoint2 = new(double_0, double_1);
-            double double_4 = LineHelper.LineAngleR(unitPoint, unitPoint2, 0.0);
+            UnitPoint secondUnitPoint = new(double_0, double_1);
+            double double_4 = LineHelper.LineAngleR(unitPoint, secondUnitPoint, 0.0);
             List<UnitPoint> list = [];
             double num = double_2;
             if (double_3 >= double_2)
             {
-                List<UnitPoint> unitPoints = [unitPoint2];
+                List<UnitPoint> unitPoints = [secondUnitPoint];
                 return unitPoints;
             }
             while (num > double_3)
@@ -662,10 +662,10 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 UnitPoint item = unitPoint3 - unitPoint;
                 list.Add(item);
                 unitPoint = unitPoint3;
-                num = PointHelper.Distance(unitPoint, unitPoint2);
+                num = PointHelper.Distance(unitPoint, secondUnitPoint);
                 if (!(num - double_3 >= double_3))
                 {
-                    UnitPoint item2 = unitPoint2 - unitPoint;
+                    UnitPoint item2 = secondUnitPoint - unitPoint;
                     list.Add(item2);
                     break;
                 }
@@ -718,7 +718,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return result;
         }
 
-        private static void Smethod22(ref List<CAMShapeTool> camShapes, ref CamCanvas camCanvas, List<LeadPoint> list_1, List<LeadPoint> list_2, List<LeadPoint> list_3, List<LeadPoint> list_4)
+        private static void Smethod22(ref List<CAMShapeTool> camShapes, ref CamCanvas camCanvas, List<LeadPoint> firstLeadPoints, List<LeadPoint> secondLeadPoints, List<LeadPoint> thirdLeadPoints, List<LeadPoint> fourthLeadPoints)
         {
             camCanvas.ToolPath.Clear();
             for (int i = 0; i < camShapes.Count; i++)
@@ -730,17 +730,17 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 }
                 foreach (CloseShapeTool markingShape in cAMShapeTool.CAMShapeParam.MarkingShapes)
                 {
-                    if (list_1 == null || list_1.Count == 0)
+                    if (firstLeadPoints == null || firstLeadPoints.Count == 0)
                     {
                         break;
                     }
                     CloseShapeTool closeShapeTool = (CloseShapeTool)markingShape.Clone();
                     closeShapeTool.Id = markingShape.Id;
                     closeShapeTool.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects);
-                    if (list_1.FirstOrDefault() is { } firstLead)
+                    if (firstLeadPoints.FirstOrDefault() is { } firstLead)
                     {
                         LeadPoint? leadPoint = null;
-                        leadPoint = (!closeShapeTool.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool, list_1) : firstLead;
+                        leadPoint = (!closeShapeTool.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool, firstLeadPoints) : firstLead;
                         if (leadPoint != null)
                         {
                             MarkingShapeLeadPoint markingShapeLeadPoint = new()
@@ -760,23 +760,23 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             markingShapeLeadPoint2.LineEndPoint = leadPoint.LineEndPoint;
                             markingShapeLeadPoint2.LineStartPoint = leadPoint.LineStartPoint;
                             camCanvas.ToolPath.Add(markingShapeLeadPoint2);
-                            _ = list_1.Remove(leadPoint);
+                            _ = firstLeadPoints.Remove(leadPoint);
                         }
                     }
                 }
                 foreach (CloseShapeTool openShape in cAMShapeTool.CAMShapeParam.OpenShapes)
                 {
-                    if (list_2 == null || list_2.Count == 0)
+                    if (secondLeadPoints == null || secondLeadPoints.Count == 0)
                     {
                         break;
                     }
                     CloseShapeTool closeShapeTool2 = (CloseShapeTool)openShape.Clone();
                     closeShapeTool2.Id = openShape.Id;
                     closeShapeTool2.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool2.CloseShapeParam.DrawingObjects);
-                    if (list_2.FirstOrDefault() is { } firstLead)
+                    if (secondLeadPoints.FirstOrDefault() is { } firstLead)
                     {
                         LeadPoint? leadPoint2 = null;
-                        leadPoint2 = (!closeShapeTool2.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool2, list_2) : firstLead;
+                        leadPoint2 = (!closeShapeTool2.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool2, secondLeadPoints) : firstLead;
                         if (leadPoint2 != null)
                         {
                             OpenShapeLeadPoint openShapeLeadPoint = new()
@@ -796,23 +796,23 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             openShapeLeadPoint2.LineEndPoint = leadPoint2.LineEndPoint;
                             openShapeLeadPoint2.LineStartPoint = leadPoint2.LineStartPoint;
                             camCanvas.ToolPath.Add(openShapeLeadPoint2);
-                            _ = list_2.Remove(leadPoint2);
+                            _ = secondLeadPoints.Remove(leadPoint2);
                         }
                     }
                 }
                 foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                 {
-                    if (list_3 == null || list_3.Count == 0)
+                    if (thirdLeadPoints == null || thirdLeadPoints.Count == 0)
                     {
                         break;
                     }
                     CloseShapeTool closeShapeTool3 = (CloseShapeTool)closedShapeInnerObject.Clone();
                     closeShapeTool3.Id = closedShapeInnerObject.Id;
                     closeShapeTool3.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool3.CloseShapeParam.DrawingObjects);
-                    if (list_3.FirstOrDefault() is { } firstLead)
+                    if (thirdLeadPoints.FirstOrDefault() is { } firstLead)
                     {
                         LeadPoint? leadPoint3 = null;
-                        leadPoint3 = (!closeShapeTool3.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool3, list_3) : firstLead;
+                        leadPoint3 = (!closeShapeTool3.PointInObject(camCanvas, firstLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool3, thirdLeadPoints) : firstLead;
                         if (leadPoint3 != null)
                         {
                             InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new()
@@ -832,20 +832,20 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             innerCloseShapeLeadPoint2.LineEndPoint = leadPoint3.LineEndPoint;
                             innerCloseShapeLeadPoint2.LineStartPoint = leadPoint3.LineStartPoint;
                             camCanvas.ToolPath.Add(innerCloseShapeLeadPoint2);
-                            _ = list_3.Remove(innerCloseShapeLeadPoint2);
+                            _ = thirdLeadPoints.Remove(innerCloseShapeLeadPoint2);
                         }
                     }
                 }
-                if (list_4 == null || list_4.Count == 0)
+                if (fourthLeadPoints == null || fourthLeadPoints.Count == 0)
                 {
                     break;
                 }
                 CloseShapeTool closeShapeTool4 = (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
                 closeShapeTool4.Id = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id;
                 closeShapeTool4.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool4.CloseShapeParam.DrawingObjects);
-                if (list_4.FirstOrDefault() is { } firstOuterLead)
+                if (fourthLeadPoints.FirstOrDefault() is { } firstOuterLead)
                 {
-                    LeadPoint? leadPoint4 = (!closeShapeTool4.PointInObject(camCanvas, firstOuterLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool4, list_4) : firstOuterLead;
+                    LeadPoint? leadPoint4 = (!closeShapeTool4.PointInObject(camCanvas, firstOuterLead.LiloPointOnShape)) ? Smethod21(camCanvas, closeShapeTool4, fourthLeadPoints) : firstOuterLead;
                     if (leadPoint4 != null)
                     {
                         OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new()
@@ -865,13 +865,13 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         outerCloseShapeLeadPoint2.LineEndPoint = leadPoint4.LineEndPoint;
                         outerCloseShapeLeadPoint2.LineStartPoint = leadPoint4.LineStartPoint;
                         camCanvas.ToolPath.Add(outerCloseShapeLeadPoint2);
-                        _ = list_4.Remove(leadPoint4);
+                        _ = fourthLeadPoints.Remove(leadPoint4);
                     }
                 }
             }
         }
 
-        private static List<EssiCloseShape> Method3(string string_3, ref List<LeadPoint> leadPoints, out EssiHeaderDetail? essiHeaderDetail)
+        private static List<EssiCloseShape> Method3(string fileName, ref List<LeadPoint> leadPoints, out EssiHeaderDetail? essiHeaderDetail)
         {
             essiHeaderDetail = null;
             List<EssiCloseShape> list = [];
@@ -880,7 +880,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             leadPoints.Clear();
             try
             {
-                using StreamReader streamReader = new(string_3);
+                using StreamReader streamReader = new(fileName);
                 string? text = string.Empty;
                 UnitPoint unitPoint_ = new(0.0, 0.0);
                 UnitPoint unitPoint = new(0.0, 0.0);

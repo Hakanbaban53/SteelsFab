@@ -10,14 +10,14 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class SnapPointHelper
     {
-        internal static bool IsInsideSnapArea(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double_2 = 5.0)
+        internal static bool IsInsideSnapArea(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double currentSnapHitWidth = 5.0)
         {
-            UnitPoint browsableStartPoint = new(firstUnitPoint.X - (double_2 / 2.0), firstUnitPoint.Y - (double_2 / 2.0));
-            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(browsableStartPoint, double_2, double_2));
+            UnitPoint browsableStartPoint = new(firstUnitPoint.X - (currentSnapHitWidth / 2.0), firstUnitPoint.Y - (currentSnapHitWidth / 2.0));
+            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(browsableStartPoint, currentSnapHitWidth, currentSnapHitWidth));
             return RectangleHelper.IsPointInsideRectangle(rectangle, secondUnitPoint);
         }
 
-        internal static UnitPoint FindPerpendicularSnap(ICanvas? canvas, IDrawObject? firstDrawObject, IDrawObject secondDrawObject, UnitPoint unitPoint_0)
+        internal static UnitPoint FindPerpendicularSnap(ICanvas? canvas, IDrawObject? firstDrawObject, IDrawObject secondDrawObject, UnitPoint mousePoint)
         {
             if (canvas != null && firstDrawObject != null && firstDrawObject.ObjectType == CommonEnums.EShape.Line)
             {
@@ -37,8 +37,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (GetLineParameter(secondDrawObject) is { } line)
                 {
-                    UnitPoint unitPoint4 = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, unitPoint, bool0: false);
-                    return !secondDrawObject.PointInObject(canvas, unitPoint4) ? UnitPoint.Empty : unitPoint4;
+                    UnitPoint point = LineHelper.NearestPointOnLine(line.StartPoint, line.EndPoint, unitPoint, bool0: false);
+                    return !secondDrawObject.PointInObject(canvas, point) ? UnitPoint.Empty : point;
                 }
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
                 {
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         EllipseTool ellipseTool_ = (EllipseTool)secondDrawObject;
                         List<UnitPoint>? perpendicularPoints = EllipseHelper.GetPerpendicularPoints(ellipseTool_, unitPoint);
-                        return FindNearestPoint(perpendicularPoints, unitPoint_0);
+                        return FindNearestPoint(perpendicularPoints, mousePoint);
                     }
                     return UnitPoint.Empty;
                 }
@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return UnitPoint.Empty;
         }
 
-        internal static UnitPoint FindTangentSnap(ICanvas? canvas, IDrawObject? firstDrawObject, IDrawObject secondDrawObject, UnitPoint unitPoint_0)
+        internal static UnitPoint FindTangentSnap(ICanvas? canvas, IDrawObject? firstDrawObject, IDrawObject secondDrawObject, UnitPoint mousePoint)
         {
             if (firstDrawObject != null && firstDrawObject.ObjectType == CommonEnums.EShape.Line)
             {
@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     ArcTool arcTool = (ArcTool)secondDrawObject;
                     UnitPoint unitPoint2 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: false);
                     UnitPoint unitPoint3 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: true);
-                    return PointHelper.Distance(unitPoint_0, unitPoint2).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint3))
+                    return PointHelper.Distance(mousePoint, unitPoint2).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, unitPoint3))
                         ? unitPoint2
                         : unitPoint3;
                 }
@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         CircleTool circleTool = (CircleTool)secondDrawObject;
                         UnitPoint unitPoint4 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: false);
                         UnitPoint unitPoint5 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: true);
-                        return PointHelper.Distance(unitPoint_0, unitPoint4).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint5))
+                        return PointHelper.Distance(mousePoint, unitPoint4).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, unitPoint5))
                             ? unitPoint4
                             : unitPoint5;
                     }
@@ -129,13 +129,13 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         EllipseTool ellipseTool_ = (EllipseTool)secondDrawObject;
                         List<UnitPoint>? tangentPoints = EllipseHelper.GetTangentPoints(ellipseTool_, unitPoint);
-                        return FindNearestPoint(tangentPoints, unitPoint_0);
+                        return FindNearestPoint(tangentPoints, mousePoint);
                     }
                     return UnitPoint.Empty;
                 }
                 UnitPoint unitPoint6 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool0: false);
                 UnitPoint unitPoint7 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool0: true);
-                return PointHelper.Distance(unitPoint_0, unitPoint6).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint7))
+                return PointHelper.Distance(mousePoint, unitPoint6).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, unitPoint7))
                     ? unitPoint6
                     : unitPoint7;
             }
@@ -211,7 +211,7 @@ namespace SteelsFab.CadCam.Shared.Core
             };
         }
 
-        internal static UnitPoint FindIntersectionSnap(ICanvas canvas, IDrawObject? drawObject, IEnumerable<IDrawObject?>? drawObjects, UnitPoint unitPoint_0)
+        internal static UnitPoint FindIntersectionSnap(ICanvas canvas, IDrawObject? drawObject, IEnumerable<IDrawObject?>? drawObjects, UnitPoint mousePoint)
         {
             if (drawObject != null && !drawObjects.IsNullOrEmpty())
             {
@@ -567,7 +567,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                     }
                 }
-                return FindNearestPoint(list, unitPoint_0);
+                return FindNearestPoint(list, mousePoint);
             }
             return UnitPoint.Empty;
         }
@@ -589,10 +589,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 ISnapPoint? snapPoint2 = snapPoints[i];
                 if (snapPoint2 != null)
                 {
-                    double num2 = PointHelper.Distance(snapPoint2.SnapPoint, unitPoint);
-                    if (num2 < num)
+                    double distance = PointHelper.Distance(snapPoint2.SnapPoint, unitPoint);
+                    if (distance < num)
                     {
-                        num = num2;
+                        num = distance;
                         snapPoint = snapPoint2;
                     }
                 }
@@ -626,36 +626,36 @@ namespace SteelsFab.CadCam.Shared.Core
             return nearest;
         }
 
-        internal static UnitPoint FindNearestPoint(List<UnitPoint>? unitPoints, UnitPoint unitPoint_0)
+        internal static UnitPoint FindNearestPoint(List<UnitPoint>? unitPoints, UnitPoint mousePoint)
         {
             if (unitPoints.IsNullOrEmpty())
             {
                 return UnitPoint.Empty;
             }
             UnitPoint unitPoint = unitPoints.First();
-            double num = PointHelper.Distance(unitPoint, unitPoint_0);
+            double num = PointHelper.Distance(unitPoint, mousePoint);
             for (int i = 1; i < unitPoints.Count; i++)
             {
-                UnitPoint unitPoint2 = unitPoints[i];
-                double num2 = PointHelper.Distance(unitPoint2, unitPoint_0);
-                if (num2 < num)
+                UnitPoint firstUnitPoint = unitPoints[i];
+                double distance = PointHelper.Distance(firstUnitPoint, mousePoint);
+                if (distance < num)
                 {
-                    num = num2;
-                    unitPoint = unitPoint2;
+                    num = distance;
+                    unitPoint = firstUnitPoint;
                 }
             }
             return unitPoint;
         }
 
-        internal static UnitPoint FindNearestRadialPoint(double double_2, double double_3, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        internal static UnitPoint FindNearestRadialPoint(double double_2, double radius, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             List<UnitPoint> list = [];
-            UnitPoint unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, double_3, double_2, bool0: true);
+            UnitPoint unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, radius, double_2, bool0: true);
             if (unitPoint != UnitPoint.Empty)
             {
                 list.Add(unitPoint);
             }
-            unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, double_3, double_2 + 180.0, bool0: true);
+            unitPoint = CircleHelper.PointOnCircle(firstUnitPoint, radius, double_2 + 180.0, bool0: true);
             if (unitPoint != UnitPoint.Empty)
             {
                 list.Add(unitPoint);
@@ -667,7 +667,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 : list.Last();
         }
 
-        private static UnitPoint Smethod25(List<UnitPoint> unitPoints, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_2)
+        private static UnitPoint Smethod25(List<UnitPoint> unitPoints, UnitPoint thirdUnitPoint, UnitPoint endPoint, double pointTolerance)
         {
             if (unitPoints.IsNullOrEmpty())
             {
@@ -679,13 +679,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
                 UnitPoint unitPoint_2 = unitPoints[i];
                 UnitPoint unitPoint_3 = unitPoints[nextIndex];
-                UnitPoint unitPoint = LineHelper.NearestPointOnLine(unitPoint_2, unitPoint_3, unitPoint_0, bool0: false);
-                if (LineHelper.IsPointInLine(unitPoint_2, unitPoint_3, unitPoint, double_2))
+                UnitPoint unitPoint = LineHelper.NearestPointOnLine(unitPoint_2, unitPoint_3, thirdUnitPoint, bool0: false);
+                if (LineHelper.IsPointInLine(unitPoint_2, unitPoint_3, unitPoint, pointTolerance))
                 {
                     list.Add(unitPoint);
                 }
             }
-            return FindNearestPoint(list, unitPoint_1);
+            return FindNearestPoint(list, endPoint);
         }
 
         private static UnitPoint Smethod26(LineParameter firstLine, LineParameter secondLine)

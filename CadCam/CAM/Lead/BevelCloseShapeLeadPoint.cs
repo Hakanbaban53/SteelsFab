@@ -84,7 +84,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = !bool0;
             Type = newLeadPointInput0.BevelType;
             CamShape = targetCamShape;
-            bool bool1 = newLeadPointInput0.BevelCutProcess.IsOnePiercing();
+            bool isOnePiercing = newLeadPointInput0.BevelCutProcess.IsOnePiercing();
             bool flag;
             if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges(newLeadPointInput0.OriginalSideCloseShape)))
             {
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    List<IDrawObject>? sideEdges = bool1 && newLeadPointInput0.RequireOriginalSideCloseShape().IsOuterShape && LeadHelper.HasVaryingBevelSideHeight(newLeadPointInput0.OriginalSideCloseShape)
+                    List<IDrawObject>? sideEdges = isOnePiercing && newLeadPointInput0.RequireOriginalSideCloseShape().IsOuterShape && LeadHelper.HasVaryingBevelSideHeight(newLeadPointInput0.OriginalSideCloseShape)
                         ? (newLeadPointInput0.OriginalSideCloseShape ?? throw new UnreachableException("OriginalSideCloseShape has no value.")).CloseShapeParam.DrawingObjects.CloneWithSameId()
                         : null;
                     List<IDrawObject> bevelEdges = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
@@ -293,10 +293,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private List<IDrawObject> StartShapesAtPoint(double double_0, ref UnitPoint unitPoint_0, ref bool bool_0)
+        private List<IDrawObject> StartShapesAtPoint(double hitWidth, ref UnitPoint point, ref bool bool_0)
         {
             List<IDrawObject> list = [.. DrawObjects];
-            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list, unitPoint_0, double_0);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.FindNearestShapeSegment(list, point, hitWidth);
             if (tuple == null)
             {
                 return list;
@@ -309,16 +309,16 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             UnitPoint startPoint = ShapeHelper.GetStartPoint(drawObject);
             UnitPoint endPoint = ShapeHelper.GetEndPoint(drawObject);
-            if (unitPoint_0.IsConnected(startPoint, double_0))
+            if (point.IsConnected(startPoint, hitWidth))
             {
                 return ShapeHelper.ReOrderShapes(item, list);
             }
-            if (unitPoint_0.IsConnected(endPoint, double_0))
+            if (point.IsConnected(endPoint, hitWidth))
             {
                 item = ShapeHelper.GetNextIndex(item, list.Count);
                 return ShapeHelper.ReOrderShapes(item, list);
             }
-            UnitPoint unitPoint = ShapeHelper.ProjectPointOntoShape(drawObject, unitPoint_0);
+            UnitPoint unitPoint = ShapeHelper.ProjectPointOntoShape(drawObject, point);
             if (unitPoint.IsEmpty)
             {
                 return list;
@@ -326,7 +326,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject>? drawObjects = SplitShapeAtPoint(unitPoint, drawObject);
             if (drawObjects != null && drawObjects.Count != 0)
             {
-                unitPoint_0 = unitPoint;
+                point = unitPoint;
                 bool_0 = true;
                 if (!IsOuterLead)
                 {
@@ -374,18 +374,18 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             LineTool? idrawObject_4 = drawObject as LineTool;
                             LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
-                            LineTool? lineTool2 = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
+                            LineTool? line = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_4) as LineTool;
                             (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.EndPoint = unitPoint;
-                            (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint = unitPoint;
+                            (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint = unitPoint;
                             list.Add(lineTool);
-                            list.Add(lineTool2);
+                            list.Add(line);
                             break;
                         }
                     case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                         {
                             CircleTool circleTool = circle;
-                            double double_2 = LineHelper.LineAngle(circleTool.CircleParam.CenterPoint, unitPoint);
-                            List<IDrawObject>? list4 = CircleHelper.ConvertCircleToCurves(circleTool, IsOuterLead, 2, double_2);
+                            double lineAngle = LineHelper.LineAngle(circleTool.CircleParam.CenterPoint, unitPoint);
+                            List<IDrawObject>? list4 = CircleHelper.ConvertCircleToCurves(circleTool, IsOuterLead, 2, lineAngle);
                             if (list4 != null && list4.Count > 0)
                             {
                                 list4.Reverse();

@@ -137,9 +137,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static List<List<IDrawObject>>? Method3(CommonEnums.FlyCutAxisOption flyCutAxisOption, List<IDrawObject> list_0)
+        private static List<List<IDrawObject>>? Method3(CommonEnums.FlyCutAxisOption flyCutAxisOption, List<IDrawObject> drawingObjects)
         {
-            IEnumerable<LineTool> enumerable = list_0.Where(drawObject => !drawObject.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
+            IEnumerable<LineTool> enumerable = drawingObjects.Where(drawObject => !drawObject.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
             if (enumerable.IsNullOrEmpty())
             {
                 return null;

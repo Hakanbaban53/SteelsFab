@@ -208,8 +208,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                     continue;
                 }
                 List<IDrawObject> list4 = [];
-                UnitPoint unitPoint3 = new(unitPoint2.X, unitPoint2.Y);
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint3, unitPoint, l * num2);
+                UnitPoint firstUnitPoint = new(unitPoint2.X, unitPoint2.Y);
+                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, unitPoint, l * num2);
                 UnitPoint offSet = rotatedPoint - unitPoint2;
                 for (int m = 0; m < list_2.Count; m++)
                 {

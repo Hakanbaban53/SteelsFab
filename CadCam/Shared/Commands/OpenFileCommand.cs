@@ -427,27 +427,27 @@ namespace SteelsFab.CadCam.Shared.Commands
                     UnitPoint unitPoint = default;
                     ref UnitPoint reference = ref unitPoint;
                     reference = new UnitPoint(MousePoint.XWhole - boundingRectangle.X, MousePoint.YWhole - boundingRectangle.Y);
-                    List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
-                    List<IDrawObject> list3 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension)];
-                    list2.ForEach(idrawObject_0 =>
+                    List<IDrawObject> drawObjects = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.EShape.Dimension)];
+                    List<IDrawObject> drawobjects = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Dimension)];
+                    drawObjects.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(unitPoint);
                     });
-                    list3.ForEach(idrawObject_0 =>
+                    drawobjects.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(unitPoint);
                     });
-                    if (!list2.IsNullOrEmpty())
+                    if (!drawObjects.IsNullOrEmpty())
                     {
-                        CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list2);
+                        CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects);
                     }
-                    if (!list3.IsNullOrEmpty())
+                    if (!drawobjects.IsNullOrEmpty())
                     {
-                        CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, list3);
+                        CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, drawobjects);
                     }
-                    foreach (CompositeDimensionTool item in list3.Cast<CompositeDimensionTool>())
+                    foreach (CompositeDimensionTool item in drawobjects.Cast<CompositeDimensionTool>())
                     {
-                        item.UpdateDimensionPropertiesForOpenedDXF(list2);
+                        item.UpdateDimensionPropertiesForOpenedDXF(drawObjects);
                     }
                 }
             }

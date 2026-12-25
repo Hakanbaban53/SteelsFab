@@ -2562,7 +2562,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     _ = double.TryParse(list2[0], out double result);
                     _ = double.TryParse(list2[1], out double result2);
-                    string text2 = (array.Length > 1) ? array[1] : string.Empty;
+                    string empty = (array.Length > 1) ? array[1] : string.Empty;
                     bool flag = Math.Abs(result) > 0.0 && Math.Abs(result) < essiCodeXYTolerance;
                     bool flag2 = Math.Abs(result2) > 0.0 && Math.Abs(result2) < essiCodeXYTolerance;
                     if (!flag && !flag2)
@@ -2583,7 +2583,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         list.Add(text);
                         continue;
                     }
-                    string formattedStringV = ESSIImportExport.GetFormattedStringV1(result, result2, text2);
+                    string formattedStringV = ESSIImportExport.GetFormattedStringV1(result, result2, empty);
                     list.Add(formattedStringV);
                     continue;
                 }
@@ -2696,11 +2696,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 foreach (List<CAngleData> item in list)
                 {
-                    foreach (CAngleData item2 in item)
+                    foreach (CAngleData angle in item)
                     {
-                        if (item2.IsChanged)
+                        if (angle.IsChanged)
                         {
-                            ApplyCAngle(list2, item2);
+                            ApplyCAngle(list2, angle);
                         }
                     }
                     if (item.Count > 1 && item[0].EndAngle != item[1].StartAngle)

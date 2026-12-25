@@ -35,10 +35,10 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Finds the standard lead settings for the thickness or creates a detached row with default values.</summary>
-        public MaterialDataSet.MaterialLeadSettingsRow GetMaterialLeadSettingRow(int int1)
+        public MaterialDataSet.MaterialLeadSettingsRow GetMaterialLeadSettingRow(int materialThicknessId)
         {
-            int_0 = int1;
-            string filterExpression = $"MaterialThicknessId={int1}";
+            int_0 = materialThicknessId;
+            string filterExpression = $"MaterialThicknessId={materialThicknessId}";
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialLeadSettings.Select(filterExpression);
             if (array.Length > 0)
             {

@@ -6,7 +6,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal partial class CircleHelper
     {
-        internal static UnitPoint[] SampleCircle(UnitPoint center, double radius, int int_0)
+        internal static UnitPoint[] SampleCircle(UnitPoint center, double radius, int samplePoints)
         {
             double x = center.X;
             double y = center.Y;
@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return [center];
             }
-            int num = 360 / int_0;
+            int num = 360 / samplePoints;
             for (int i = 0; i < 360; i += num)
             {
                 double num2 = i * (Math.PI / 180.0);

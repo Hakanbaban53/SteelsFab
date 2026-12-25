@@ -117,7 +117,7 @@ internal class ShapeJoiner
         return list;
     }
 
-    private static List<List<IDrawObject>> Smethod3(double double_0, List<IDrawObject> list_0)
+    private static List<List<IDrawObject>> Smethod3(double num, List<IDrawObject> list_0)
     {
         List<List<IDrawObject>> list = [];
         for (int i = 0; i < list_0.Count; i++)
@@ -131,10 +131,10 @@ internal class ShapeJoiner
             list_0.RemoveAt(i);
             for (int j = 0; j < list_0.Count; j++)
             {
-                IDrawObject drawObject2 = list_0[j];
-                if (drawObject2 != null && ShapeHelper.IsObjectsConnected(drawObject, drawObject2, double_0))
+                IDrawObject secondDrawObject = list_0[j];
+                if (secondDrawObject != null && ShapeHelper.IsObjectsConnected(drawObject, secondDrawObject, num))
                 {
-                    list2.Add(drawObject2);
+                    list2.Add(secondDrawObject);
                     list_0.RemoveAt(j);
                     j--;
                 }
@@ -149,7 +149,7 @@ internal class ShapeJoiner
         return list;
     }
 
-    private static List<List<IDrawObject>> Smethod4(double double_0, List<List<IDrawObject>> list_0)
+    private static List<List<IDrawObject>> Smethod4(double num, List<List<IDrawObject>> list_0)
     {
         bool flag;
         for (int i = 0; i < list_0.Count; i++)
@@ -161,23 +161,23 @@ internal class ShapeJoiner
                 List<IDrawObject> list2 = list_0[nextIndex];
                 IDrawObject? idrawObject_ = list.LastOrDefault();
                 IDrawObject? drawObject = list2.FirstOrDefault();
-                if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0)))
+                if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num)))
                 {
                     idrawObject_ = list.LastOrDefault();
                     drawObject = list2.LastOrDefault();
-                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0);
+                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num);
                 }
                 if (!flag)
                 {
                     idrawObject_ = list.FirstOrDefault();
                     drawObject = list2.LastOrDefault();
-                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0);
+                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num);
                 }
                 if (!flag)
                 {
                     idrawObject_ = list.FirstOrDefault();
                     drawObject = list2.FirstOrDefault();
-                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, double_0);
+                    flag = ShapeHelper.IsObjectsConnected(idrawObject_, drawObject, num);
                 }
                 if (flag)
                 {
@@ -203,7 +203,7 @@ internal class ShapeJoiner
                 {
                     for (int l = 0; l < list4.Count; l++)
                     {
-                        if (flag = ShapeHelper.IsObjectsConnected(list3[k], list4[l], double_0))
+                        if (flag = ShapeHelper.IsObjectsConnected(list3[k], list4[l], num))
                         {
                             break;
                         }

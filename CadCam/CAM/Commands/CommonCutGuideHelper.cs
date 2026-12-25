@@ -88,19 +88,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             wpfcommonCanvas0.DoInvalidate();
         }
 
-        public static bool CheckLinesAreParallelBasedOnGapDifference(LineTool lineTool0, LineTool lineTool1)
+        public static bool CheckLinesAreParallelBasedOnGapDifference(LineTool precedingLine, LineTool lineTool1)
         {
-            ArgumentNullException.ThrowIfNull(lineTool0);
+            ArgumentNullException.ThrowIfNull(precedingLine);
             ArgumentNullException.ThrowIfNull(lineTool1);
-            if (!(lineTool0.LineParam.Angle.Round(1) % 180.0).EqualsInPrecision(lineTool1.LineParam.Angle.Round(1) % 180.0, 0.1))
+            if (!(precedingLine.LineParam.Angle.Round(1) % 180.0).EqualsInPrecision(lineTool1.LineParam.Angle.Round(1) % 180.0, 0.1))
             {
                 return false;
             }
-            if (lineTool0.LineParam.Angle % 180.0 == lineTool1.LineParam.Angle % 180.0)
+            if (precedingLine.LineParam.Angle % 180.0 == lineTool1.LineParam.Angle % 180.0)
             {
                 return true;
             }
-            LineTool lineTool = (LineTool)lineTool0.Clone();
+            LineTool lineTool = (LineTool)precedingLine.Clone();
             LineTool lineTool2 = (LineTool)lineTool1.Clone();
             if (lineTool.LineParam.Length > lineTool2.LineParam.Length)
             {
@@ -180,19 +180,19 @@ namespace SteelsFab.CadCam.CAM.Commands
         }
 
         private static bool FindDestination(CommonCanvas commonCanvas, CommonCutCombination selection,
-            CAMShapeTool camShape, LineTool lineTool_0, GuideTool guide)
+            CAMShapeTool camShape, LineTool sourceLine, GuideTool guide)
         {
             double arrowAngle = guide.GuideParam.ArrowAngle;
             double double_ = (commonCanvas.Width > commonCanvas.Height) ? commonCanvas.Width : commonCanvas.Height;
-            UnitPoint p = HitUtil.LineEndpointFloating(lineTool_0.LineParam.StartPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
-            LineTool line = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.StartPoint, p));
-            UnitPoint unitPoint_ = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
+            UnitPoint p = HitUtil.LineEndpointFloating(sourceLine.LineParam.StartPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
+            LineTool line = LineTool.GetLine(new LineParameter(sourceLine.LineParam.StartPoint, p));
+            UnitPoint unitPoint_ = LineHelper.LineMidpoint(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint);
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(arrowAngle + 180.0), CommonConstants.MMScan, roundToWhole: false);
             p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
             LineTool line2 = LineTool.GetLine(new LineParameter(p2, p));
-            p = HitUtil.LineEndpointFloating(lineTool_0.LineParam.EndPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
-            LineTool line3 = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.EndPoint, p));
-            LineTool line4 = LineTool.GetLine(new LineParameter(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint));
+            p = HitUtil.LineEndpointFloating(sourceLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(arrowAngle), double_, roundToWhole: false);
+            LineTool line3 = LineTool.GetLine(new LineParameter(sourceLine.LineParam.EndPoint, p));
+            LineTool line4 = LineTool.GetLine(new LineParameter(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint));
             LineTool line5 = LineTool.GetLine(new LineParameter(line.LineParam.EndPoint, line3.LineParam.EndPoint));
             List<IDrawObject> drawObjects = [line, line4, line3, line5];
             CloseShapeTool? searchArea = CloseShapeTool.GetClosedShape(drawObjects, 0.0, bool0: false, bool1: false).FirstOrDefault();
@@ -219,7 +219,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             GuideIntersection? nearest = FindIntersections(candidates, line2).MinBy(hit => hit.Distance);
-            if (nearest?.Edge is not LineTool destination || !CheckLinesAreParallelBasedOnGapDifference(lineTool_0, destination))
+            if (nearest?.Edge is not LineTool destination || !CheckLinesAreParallelBasedOnGapDifference(sourceLine, destination))
             {
                 return false;
             }
@@ -228,13 +228,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (camShape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId
                 && camShape.CommoncutGroupId == target.CommoncutGroupId)
             {
-                if (lineTool_0.OperationMode.Mode != CommonEnums.EOperationMode.Cutting
+                if (sourceLine.OperationMode.Mode != CommonEnums.EOperationMode.Cutting
                     && destination.OperationMode.Mode != CommonEnums.EOperationMode.Cutting)
                 {
                     return false;
                 }
 
-                LineParameter longer = lineTool_0.LineParam;
+                LineParameter longer = sourceLine.LineParam;
                 LineParameter shorter = destination.LineParam;
                 if (shorter.Length >= longer.Length)
                 {
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
 
-            if (!Smethod7(camShape, lineTool_0, target, destination))
+            if (!Smethod7(camShape, sourceLine, target, destination))
             {
                 return false;
             }

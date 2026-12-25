@@ -60,14 +60,14 @@ namespace SteelsFab.CadCam.CAM.Nesting
             PossibleQuantity = int1;
         }
 
-        public void CreatePair(double double1, RectangleF rectangleF0, CancellationToken cancellationToken0)
+        public void CreatePair(double distanceBetweenShapes, RectangleF rectangleF0, CancellationToken cancellationToken0)
         {
             if (!IsPairCreated)
             {
                 IsPairCreated = true;
                 if (PossibleQuantity > 1)
                 {
-                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], double1, rectangleF0, PossibleQuantity, cancellationToken0);
+                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], distanceBetweenShapes, rectangleF0, PossibleQuantity, cancellationToken0);
                     double_0 = Method0();
                 }
             }

@@ -281,14 +281,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (current is not CommonEnums.DimensionType.Radius and not CommonEnums.DimensionType.Diameter)
             {
                 bool flag = IsBetween(mousePoint.X, firstUnitPoint.X, secondUnitPoint.X);
-                bool flag2 = IsBetween(mousePoint.Y, firstUnitPoint.Y, secondUnitPoint.Y);
+                bool isBetween = IsBetween(mousePoint.Y, firstUnitPoint.Y, secondUnitPoint.Y);
                 return current == CommonEnums.DimensionType.Horizontal && flag
                     ? CommonEnums.DimensionType.Horizontal
-                    : current == CommonEnums.DimensionType.Vertical && flag2
+                    : current == CommonEnums.DimensionType.Vertical && isBetween
                     ? CommonEnums.DimensionType.Vertical
                     : current == CommonEnums.DimensionType.Align && IsBesideSegment(mousePoint, firstUnitPoint, secondUnitPoint)
                     ? CommonEnums.DimensionType.Align
-                    : flag ? CommonEnums.DimensionType.Horizontal : flag2 ? CommonEnums.DimensionType.Vertical : CommonEnums.DimensionType.Align;
+                    : flag ? CommonEnums.DimensionType.Horizontal : isBetween ? CommonEnums.DimensionType.Vertical : CommonEnums.DimensionType.Align;
             }
             return current;
         }

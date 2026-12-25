@@ -35,24 +35,24 @@ namespace SteelsFab.CadCam.Shared.Commands
             func_0 = func1;
         }
 
-        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string? string3, int int1, bool bool4, string string4, SheetInfo sheetInfo0)
+        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string? stem, int sheetIndex, bool bool4, string currentFileExtension, SheetInfo sheetInfo0)
         {
             string empty = string.Empty;
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)
             {
-                ArgumentNullException.ThrowIfNull(string4);
-                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", Method0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, string3, int1, bool4), string4.Trim(".".ToCharArray())));
+                ArgumentNullException.ThrowIfNull(currentFileExtension);
+                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", Method0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, bool4), currentFileExtension.Trim(".".ToCharArray())));
             }
-            else if (int1 == 0)
+            else if (sheetIndex == 0)
             {
-                ArgumentNullException.ThrowIfNull(string4);
-                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", string3, string4.Trim(".".ToCharArray())));
+                ArgumentNullException.ThrowIfNull(currentFileExtension);
+                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", stem, currentFileExtension.Trim(".".ToCharArray())));
             }
             else
             {
-                ArgumentNullException.ThrowIfNull(string4);
-                empty = (func_0 ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, Method_1(string4), sheetInfo0);
+                ArgumentNullException.ThrowIfNull(currentFileExtension);
+                empty = (func_0 ?? throw new UnreachableException("func_0 has no value."))(wpfcamCanvas0, Method_1(currentFileExtension), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;
@@ -62,14 +62,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             return empty;
         }
 
-        private string? Method0(PdfExportSettings pdfExportSettings, string? string_3, int int_1, bool bool_4)
+        private string? Method0(PdfExportSettings pdfExportSettings, string? stem, int sheetIndex, bool bool_4)
         {
             int existingCounter = ExistingCounter;
             if (existingCounter > 0)
             {
                 ExistingCounter++;
             }
-            return FormatExportStem(pdfExportSettings, string_3, int_1, bool_4, existingCounter);
+            return FormatExportStem(pdfExportSettings, stem, sheetIndex, bool_4, existingCounter);
         }
 
         internal static string? FormatExportStem(PdfExportSettings settings, string? stem, int sheetIndex, bool multipleSheets, int existingCounter = 0)
@@ -112,9 +112,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private static CommonEnums.FileExtension Method_1(string string_3)
+        private static CommonEnums.FileExtension Method_1(string currentFileExtension)
         {
-            return string_3.ToUpperInvariant() switch
+            return currentFileExtension.ToUpperInvariant() switch
             {
                 "DXF" => CommonEnums.FileExtension.DXF,
                 "GCODE" => CommonEnums.FileExtension.XyGCode,

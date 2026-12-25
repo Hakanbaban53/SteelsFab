@@ -55,9 +55,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                     int int_0 = 0;
                     List<string> list_1 = [];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer();
-                    bool flag2 = LeadHelper.HasVaryingBevelSideHeight(closedShapeOuterLayer);
-                    bool flag3 = LeadPoint.HasSideAndBevelTransition(closedShapeOuterLayer);
-                    if (flag2)
+                    bool hasVaryingBevelSideHeight = LeadHelper.HasVaryingBevelSideHeight(closedShapeOuterLayer);
+                    bool hasSideAndBevelTransition = LeadPoint.HasSideAndBevelTransition(closedShapeOuterLayer);
+                    if (hasVaryingBevelSideHeight)
                     {
                         bool flag4 = true;
                         if (closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore))
@@ -72,7 +72,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     bool flag5 = true;
                     bool flag6 = true;
-                    if (flag3 && BevelShapeHelper.IsBevelAppliedOnEdges(closedShapeOuterLayer))
+                    if (hasSideAndBevelTransition && BevelShapeHelper.IsBevelAppliedOnEdges(closedShapeOuterLayer))
                     {
                         if (closedShapeOuterLayer.TopBevelCloseShape != null)
                         {
@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
                     foreach (CloseShapeTool item in closedShapeInnerObjects)
                     {
-                        if (flag2 = LeadHelper.HasVaryingBevelSideHeight(item))
+                        if (hasVaryingBevelSideHeight = LeadHelper.HasVaryingBevelSideHeight(item))
                         {
                             int_0++;
                             list_1.Add(item.Id);

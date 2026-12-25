@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void PlaceLeadOnHitPart(UnitPoint unitPoint_1, List<IDrawObject> hits)
+        private void PlaceLeadOnHitPart(UnitPoint mousePoint, List<IDrawObject> hits)
         {
             List<CAMShapeTool> parts = [.. hits.OfType<CAMShapeTool>()];
             if (parts.Count == 0)
@@ -66,17 +66,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 foreach (CAMShapeTool item in parts)
                 {
-                    UnitPoint unitPoint = Smethod0(item.CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_1);
+                    UnitPoint unitPoint = Smethod0(item.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
                     if (!(unitPoint == UnitPoint.Empty))
                     {
-                        unitPoint_1 = unitPoint;
+                        mousePoint = unitPoint;
                         part = item;
                         break;
                     }
                 }
             }
             LeadHelper.SetLeadValidationParameters();
-            UnitPoint unitPoint2 = Smethod0(part.CAMShapeParam.RequireClosedShapeOuterLayer(), unitPoint_1);
+            UnitPoint unitPoint2 = Smethod0(part.CAMShapeParam.RequireClosedShapeOuterLayer(), mousePoint);
             if (!(unitPoint2 == UnitPoint.Empty))
             {
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 .OrderBy(point => PointHelper.Distance(point, unitPoint)).FirstOrDefault(UnitPoint.Empty);
         }
 
-        private static IEnumerable<UnitPoint> Smethod1(CloseShapeTool closeShape, LightLineParameter lightLineParameter_0)
+        private static IEnumerable<UnitPoint> Smethod1(CloseShapeTool closeShape, LightLineParameter line)
         {
             double tolerance = CommonConstants.LineIntersectionTolerance;
             List<UnitPoint> list = [];
@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint ciP = default;
                 UnitPoint ciP2 = default;
                 CircleParameter? circle = closeShape.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
-                switch (ShapeIntersectionHelper.CircleLineIntersectionExtended(circle, lightLineParameter_0, tolerance, ref iP, ref iP2, ref ciP, ref ciP2))
+                switch (ShapeIntersectionHelper.CircleLineIntersectionExtended(circle, line, tolerance, ref iP, ref iP2, ref ciP, ref ciP2))
                 {
                     case 0:
                         return [];
@@ -135,7 +135,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (item is LightCurveParameter curve)
                 {
-                    switch (ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, lightLineParameter_0, tolerance, ref iP, ref iP2))
+                    switch (ShapeIntersectionHelper.CurveLineIntersectionExtended(curve, line, tolerance, ref iP, ref iP2))
                     {
                         case 1:
                             list.Add(iP);
@@ -150,7 +150,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (item is LightLineParameter lightLineParameter)
                 {
-                    switch (ShapeIntersectionHelper.LineLineIntersectionExtended(lightLineParameter, lightLineParameter_0, tolerance, ref iP))
+                    switch (ShapeIntersectionHelper.LineLineIntersectionExtended(lightLineParameter, line, tolerance, ref iP))
                     {
                         case 1:
                             list.Add(iP);

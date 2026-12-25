@@ -240,15 +240,15 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = ShapeHelper.GetShapeRadius(targetObject);
             List<IDrawObject> list = [];
             UnitPoint unitPoint = CircleHelper.PointOnCircle(centerPoint, num, ConversionHelper.DegressToRadians(LineHelper.LineAngle(centerPoint, MousePoint)));
-            double num2 = LineHelper.LineAngle(MousePoint, unitPoint);
+            double lineAngle = LineHelper.LineAngle(MousePoint, unitPoint);
             double num3 = 0.0;
-            if (num2 is not 0.0 and not 180.0)
+            if (lineAngle is not 0.0 and not 180.0)
             {
-                if (num2 is (> 0.0 and < 90.0) or (> 270.0 and < 360.0))
+                if (lineAngle is (> 0.0 and < 90.0) or (> 270.0 and < 360.0))
                 {
                     num3 = 180.0;
                 }
-                else if (num2 is 90.0 or 270.0 or (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
+                else if (lineAngle is 90.0 or 270.0 or (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                 {
                     num3 = 0.0;
                 }
@@ -267,16 +267,16 @@ namespace SteelsFab.CadCam.Shared.Core
             if (targetObject.ObjectType != CommonEnums.EShape.Circle)
             {
                 bool flag = true;
-                double num4 = 0.0;
-                double num5 = 0.0;
+                double startAngle = 0.0;
+                double endAngle = 0.0;
                 CommonEnums.EArc3PDirection eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 switch (targetObject.ObjectType)
                 {
                     case CommonEnums.EShape.Curve:
                         {
                             CurveParameter curveParameter = (CurveParameter)targetObject.ShapeParam;
-                            num4 = curveParameter.StartAngle;
-                            num5 = curveParameter.EndAngle;
+                            startAngle = curveParameter.StartAngle;
+                            endAngle = curveParameter.EndAngle;
                             eArc3PDirection = curveParameter.Direction;
                             flag = ArcHelper.IsPointOnCurve(curveParameter, unitPoint);
                             break;
@@ -284,8 +284,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.EShape.Arc3:
                         {
                             ArcParameter arcParameter2 = ((Arc3Parameter)targetObject.ShapeParam).GetArcParameter();
-                            num4 = arcParameter2.StartAngle;
-                            num5 = arcParameter2.EndAngle;
+                            startAngle = arcParameter2.StartAngle;
+                            endAngle = arcParameter2.EndAngle;
                             eArc3PDirection = arcParameter2.Direction;
                             flag = ArcHelper.IsPointOnArc(arcParameter2, unitPoint);
                             break;
@@ -294,8 +294,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.EShape.Arc2:
                         {
                             ArcParameter arcParameter = (ArcParameter)targetObject.ShapeParam;
-                            num4 = arcParameter.StartAngle;
-                            num5 = arcParameter.EndAngle;
+                            startAngle = arcParameter.StartAngle;
+                            endAngle = arcParameter.EndAngle;
                             eArc3PDirection = arcParameter.Direction;
                             flag = ArcHelper.IsPointOnArc(arcParameter, unitPoint);
                             break;
@@ -323,10 +323,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (!flag)
                 {
-                    double num6 = Math.Abs(num4 - num5) % 360.0;
+                    double num6 = Math.Abs(startAngle - endAngle) % 360.0;
                     if (num6 != 0.0)
                     {
-                        CurveParameter curveParameter2 = new(centerPoint, num, num4, num5)
+                        CurveParameter curveParameter2 = new(centerPoint, num, startAngle, endAngle)
                         {
                             Direction = (eArc3PDirection != CommonEnums.EArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.EArc3PDirection.kCW
                         };

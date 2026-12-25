@@ -48,14 +48,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool bool_ = true;
             if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
             {
-                LineTool lineTool3 = (LineTool)idrawObject_0;
-                LineTool lineTool4 = (LineTool)idrawObject_1;
-                if (ExtendObjectForLineLine(lineTool3, lineTool4) == UnitPoint.Null)
+                LineTool firstLine = (LineTool)idrawObject_0;
+                LineTool secondLine = (LineTool)idrawObject_1;
+                if (ExtendObjectForLineLine(firstLine, secondLine) == UnitPoint.Null)
                 {
                     return null;
                 }
-                LineParameter lineParam = lineTool4.LineParam;
-                LineParameter lineParam2 = lineTool3.LineParam;
+                LineParameter lineParam = secondLine.LineParam;
+                LineParameter lineParam2 = firstLine.LineParam;
                 List<LineTool>? list = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, lineParam.StartPoint, lineParam.EndPoint, lineParam2.EndPoint, lineParam2.StartPoint, lineParam.Angle, lineParam2.Angle, effectingAndCornerShapes, out list_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (list.IsNullOrEmpty())
                 {
@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list_3.RemoveAt(index);
                 list_3.Insert(index, idrawObject_1);
                 int index2 = list_3.FindIndex(drawObject3 => drawObject3.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal));
-                IDrawObject drawObject2 = list_3[index2];
+                IDrawObject previousEdge = list_3[index2];
                 list_3.RemoveAt(index2);
                 list_3.Insert(index2, idrawObject_0);
                 UnitPoint unitPoint = LineHelper.LineMidpoint(connectionLine.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
@@ -200,7 +200,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                UpdateMeetingPoints(cornerData, meeting, drawObject2, drawObject);
+                UpdateMeetingPoints(cornerData, meeting, previousEdge, drawObject);
                 RemoveDegenerateEdges(list_3);
                 list4 = ConnectPartCommandHelper.UpdateCloseShape(connectingResult2.OuterCloseShapeDrawObjects, connectionData_0.ShapeData2.RequireEffectiveObject1(), connectionData_0.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint3, bool0: false, ref connectionData_0);
                 list_3.AddRange(list4);
@@ -273,28 +273,28 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        private List<LineTool>? BuildConnectingLines(UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6, double double_1, double double_2, IList<IDrawObject> list_0, out List<IDrawObject> list_1, List<IDrawObject> list_2, List<IDrawObject> list_3, out bool bool_0)
+        private List<LineTool>? BuildConnectingLines(UnitPoint cornerConnectingPoint, UnitPoint point, double lineOffset, UnitPoint firstStartPoint, UnitPoint firstEndPoint, UnitPoint secondEndPoint, UnitPoint secondStartPoint, double double_1, double double_2, IList<IDrawObject> effectingAndCornerShapes, out List<IDrawObject> drawObjects, List<IDrawObject> firstOuterCloseShapeDrawObjects, List<IDrawObject> secondOuterCloseShapeDrawObjects, out bool bool_0)
         {
             bool_0 = true;
-            list_1 = [];
-            double degree = LineHelper.LineAngle(unitPoint_1, unitPoint_2);
-            LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint_1, unitPoint_2));
-            double num = LineHelper.AngleBetweenTwoLines(unitPoint_3, unitPoint_4, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-            double num2 = LineHelper.AngleBetweenTwoLines(unitPoint_5, unitPoint_6, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+            drawObjects = [];
+            double degree = LineHelper.LineAngle(cornerConnectingPoint, point);
+            LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(cornerConnectingPoint, point));
+            double num = LineHelper.AngleBetweenTwoLines(firstStartPoint, firstEndPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+            double num2 = LineHelper.AngleBetweenTwoLines(secondEndPoint, secondStartPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
             UnitPoint p = UnitPoint.Empty;
             UnitPoint p2 = UnitPoint.Empty;
             UnitPoint p3 = UnitPoint.Empty;
             UnitPoint p4 = UnitPoint.Empty;
-            double double_3 = PointHelper.Distance(unitPoint_1, unitPoint_2);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_0, 0.0, double_3, roundToWhole: false);
+            double length = PointHelper.Distance(cornerConnectingPoint, point);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_0, 0.0, length, roundToWhole: false);
             if (num > num2)
             {
                 double double_4 = ConversionHelper.DegressToRadians(double_2);
                 double double_5 = ConversionHelper.DegressToRadians(90.0);
                 p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, roundToWhole: false);
                 p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, roundToWhole: false);
-                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, roundToWhole: false);
-                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, roundToWhole: false);
+                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, lineOffset, roundToWhole: false);
+                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, lineOffset, roundToWhole: false);
             }
             else if (num < num2)
             {
@@ -302,8 +302,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double double_5 = ConversionHelper.DegressToRadians(-90.0);
                 p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, roundToWhole: false);
                 p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, roundToWhole: false);
-                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, roundToWhole: false);
-                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, roundToWhole: false);
+                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, lineOffset, roundToWhole: false);
+                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, lineOffset, roundToWhole: false);
             }
             else if (num.EqualsInPrecision4(num2))
             {
@@ -311,35 +311,35 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double double_5 = ConversionHelper.DegressToRadians(-90.0);
                 p = HitUtil.LineEndpointFloating(unitPoint_0, double_4, 0.0, roundToWhole: false);
                 p2 = HitUtil.LineEndpointFloating(unitPoint, double_4, 0.0, roundToWhole: false);
-                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, double_0, roundToWhole: false);
-                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, double_0, roundToWhole: false);
+                p3 = HitUtil.LineEndpointFloating(unitPoint, double_5, lineOffset, roundToWhole: false);
+                p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_5, lineOffset, roundToWhole: false);
             }
             LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
             LineTool lineTool3 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
             lineTool2.RotateShape(degree, unitPoint_0);
             lineTool3.RotateShape(degree, unitPoint_0);
-            _ = list_0.First();
-            _ = list_0.Last();
-            PossibleConnectionObject? possibleConnectionObject = Method2(lineTool2, list_3, unitPoint_1);
+            _ = effectingAndCornerShapes.First();
+            _ = effectingAndCornerShapes.Last();
+            PossibleConnectionObject? possibleConnectionObject = Method2(lineTool2, secondOuterCloseShapeDrawObjects, cornerConnectingPoint);
             if (possibleConnectionObject == null)
             {
                 return null;
             }
             PossibleConnectionObject possibleConnectionObject2 = possibleConnectionObject;
-            LineParameter p5 = new(unitPoint_1, possibleConnectionObject2.IntersectingPoint);
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool3.LineParam.EndPoint, lineTool3.LineParam.StartPoint, list_2, list_3);
+            LineParameter p5 = new(cornerConnectingPoint, possibleConnectionObject2.IntersectingPoint);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool3.LineParam.EndPoint, lineTool3.LineParam.StartPoint, firstOuterCloseShapeDrawObjects, secondOuterCloseShapeDrawObjects);
             if (pointOnShapeV.Count != 0)
             {
                 PossibleConnectionObject possibleConnectionObject3 = pointOnShapeV[0];
                 PossibleConnectionObject possibleConnectionObject4 = pointOnShapeV[^1];
-                IDrawObject drawObject2;
+                IDrawObject secondDrawObject;
                 if (num > num2)
                 {
-                    list_1.Add(possibleConnectionObject2.DrawObject);
-                    list_1.Add(possibleConnectionObject4.DrawObject);
+                    drawObjects.Add(possibleConnectionObject2.DrawObject);
+                    drawObjects.Add(possibleConnectionObject4.DrawObject);
                     IDrawObject drawObject = possibleConnectionObject3.DrawObject;
-                    list_0[0] = drawObject;
-                    IReadOnlyList<LineTool>? list = CreateConnectionLines(lineTool3, list_1.Last(), drawObject, unitPoint_2, unitPoint_1);
+                    effectingAndCornerShapes[0] = drawObject;
+                    IReadOnlyList<LineTool>? list = CreateConnectionLines(lineTool3, drawObjects.Last(), drawObject, point, cornerConnectingPoint);
                     if (list == null)
                     {
                         return null;
@@ -349,11 +349,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (num < num2)
                 {
-                    drawObject2 = possibleConnectionObject3.DrawObject;
-                    list_1.Add(possibleConnectionObject2.DrawObject);
-                    list_1.Add(possibleConnectionObject4.DrawObject);
-                    list_0[1] = drawObject2;
-                    IReadOnlyList<LineTool>? list2 = CreateConnectionLines(lineTool3, list_1.Last(), drawObject2, unitPoint_2, unitPoint_1);
+                    secondDrawObject = possibleConnectionObject3.DrawObject;
+                    drawObjects.Add(possibleConnectionObject2.DrawObject);
+                    drawObjects.Add(possibleConnectionObject4.DrawObject);
+                    effectingAndCornerShapes[1] = secondDrawObject;
+                    IReadOnlyList<LineTool>? list2 = CreateConnectionLines(lineTool3, drawObjects.Last(), secondDrawObject, point, cornerConnectingPoint);
                     if (list2 == null)
                     {
                         return null;
@@ -363,11 +363,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (num.EqualsInPrecision4(num2))
                 {
-                    drawObject2 = possibleConnectionObject3.DrawObject;
-                    list_1.Add(possibleConnectionObject2.DrawObject);
-                    list_1.Add(possibleConnectionObject4.DrawObject);
-                    list_0[1] = drawObject2;
-                    IReadOnlyList<LineTool>? list3 = CreateConnectionLines(lineTool3, list_1.First(), drawObject2, unitPoint_2, unitPoint_1);
+                    secondDrawObject = possibleConnectionObject3.DrawObject;
+                    drawObjects.Add(possibleConnectionObject2.DrawObject);
+                    drawObjects.Add(possibleConnectionObject4.DrawObject);
+                    effectingAndCornerShapes[1] = secondDrawObject;
+                    IReadOnlyList<LineTool>? list3 = CreateConnectionLines(lineTool3, drawObjects.First(), secondDrawObject, point, cornerConnectingPoint);
                     if (list3 == null)
                     {
                         return null;
@@ -386,7 +386,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return null;
         }
 
-        private PossibleConnectionObject? Method2(LineTool line, List<IDrawObject> drawObjects, UnitPoint unitPoint_1)
+        private PossibleConnectionObject? Method2(LineTool line, List<IDrawObject> drawObjects, UnitPoint cornerConnectingPoint)
         {
             LineParameter lineParam = new(line.LineParam.StartPoint, line.LineParam.EndPoint);
             List<PossibleConnectionObject> list = [];
@@ -400,7 +400,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         .Where(point => ShapeHelper.IsPointOnGeometry(drawObject, point, GetHitWidth()))];
                     if (intersectingPoint.Count > 0)
                     {
-                        UnitPoint unitPoint = intersectingPoint.OrderBy(unitPoint2 => PointHelper.Distance(unitPoint_1.XWhole, unitPoint_1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, bool0: false)).ToList().First();
+                        UnitPoint unitPoint = intersectingPoint.OrderBy(unitPoint2 => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, bool0: false)).ToList().First();
                         possibleConnectionObjects.Add(new PossibleConnectionObject(drawObject, unitPoint));
                     }
                 }
@@ -409,7 +409,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return null;
             }
-            PossibleConnectionObject possibleConnectionObject = possibleConnectionObjects.OrderBy(possibleConnectionObject_0 => PointHelper.Distance(unitPoint_1.XWhole, unitPoint_1.YWhole, possibleConnectionObject_0.IntersectingPoint.XWhole, possibleConnectionObject_0.IntersectingPoint.YWhole, bool0: true)).ToList().First();
+            PossibleConnectionObject possibleConnectionObject = possibleConnectionObjects.OrderBy(possibleConnectionObject_0 => PointHelper.Distance(cornerConnectingPoint.XWhole, cornerConnectingPoint.YWhole, possibleConnectionObject_0.IntersectingPoint.XWhole, possibleConnectionObject_0.IntersectingPoint.YWhole, bool0: true)).ToList().First();
             list.Add(possibleConnectionObject);
             return possibleConnectionObject;
         }

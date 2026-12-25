@@ -250,26 +250,26 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> list_6)
+        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> availableEdges)
         {
             List<List<IDrawObject>> list = [];
-            List<IDrawObject> list2 = [];
-            foreach (IDrawObject item in list_6)
+            List<IDrawObject> drawObjects = [];
+            foreach (IDrawObject item in availableEdges)
             {
                 if (item.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                 {
-                    list2.Add(item);
+                    drawObjects.Add(item);
                 }
-                else if (list2.Count > 0)
+                else if (drawObjects.Count > 0)
                 {
-                    list.Add([.. list2]);
-                    list2.Clear();
+                    list.Add([.. drawObjects]);
+                    drawObjects.Clear();
                 }
             }
-            if (list2.Count > 0)
+            if (drawObjects.Count > 0)
             {
-                list.Add([.. list2]);
-                list2.Clear();
+                list.Add([.. drawObjects]);
+                drawObjects.Clear();
             }
             return list;
         }

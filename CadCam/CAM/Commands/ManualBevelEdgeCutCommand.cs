@@ -370,7 +370,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     { bevelLeadPoints.IndexOf(bevelLeadPoint_0), bevelLeadPoint_0 }
                 };
                 IDrawObject idrawObject_ = bevelLeadPoint_0.DrawObjects.First();
-                IDrawObject idrawObject_2 = bevelLeadPoint_0.DrawObjects.Last();
+                IDrawObject firstDrawObject = bevelLeadPoint_0.DrawObjects.Last();
                 for (int i = 0; i < bevelLeadPoints.Count; i++)
                 {
                     BevelLeadPoint bevelLeadPoint = bevelLeadPoints[i];
@@ -385,11 +385,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         if (!flag)
                         {
-                            flag = ShapeHelper.IsObjectsConnected(idrawObject_2, idrawObject_3, CommonConstants.MeetTolerance);
+                            flag = ShapeHelper.IsObjectsConnected(firstDrawObject, idrawObject_3, CommonConstants.MeetTolerance);
                         }
                         if (!flag)
                         {
-                            flag = ShapeHelper.IsObjectsConnected(idrawObject_2, idrawObject_4, CommonConstants.MeetTolerance);
+                            flag = ShapeHelper.IsObjectsConnected(firstDrawObject, idrawObject_4, CommonConstants.MeetTolerance);
                         }
                         if (flag)
                         {

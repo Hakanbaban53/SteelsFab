@@ -19,11 +19,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     Point point = points[num % points.Count];
                     Point point2 = Midpoint(result.X, result.Y, point.X, point.Y);
-                    double num2 = DirectionAngle(result.X, result.Y, point.X, point.Y, 0.0);
-                    Point point3 = OffsetPoint(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_);
+                    double directionAngle = DirectionAngle(result.X, result.Y, point.X, point.Y, 0.0);
+                    Point point3 = OffsetPoint(point2.X, point2.Y, directionAngle + (Math.PI / 2.0), double_);
                     if (!IsInsidePolygon(points, point3))
                     {
-                        point4 = OffsetPoint(point2.X, point2.Y, num2 - (Math.PI / 2.0), double_);
+                        point4 = OffsetPoint(point2.X, point2.Y, directionAngle - (Math.PI / 2.0), double_);
                         if (IsInsidePolygon(points, point4))
                         {
                             break;

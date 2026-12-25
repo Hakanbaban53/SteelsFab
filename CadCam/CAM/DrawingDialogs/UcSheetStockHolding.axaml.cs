@@ -506,10 +506,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             SetPreviewBitmap(null);
         }
 
-        private void Method6(string string_1, CancellationToken cancellationToken)
+        private void Method6(string staging, CancellationToken cancellationToken)
         {
             string text = ApplicationExtensions.SheetStockHoldingDirectory();
-            DirectoryInfo directoryInfo = new(string_1);
+            DirectoryInfo directoryInfo = new(staging);
             List<FileInfo> list = [.. directoryInfo.GetFiles(string.Format(System.Globalization.CultureInfo.CurrentCulture, "*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
             int num = 0;
             int count = list.Count;
@@ -525,7 +525,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 cancellationToken.ThrowIfCancellationRequested();
                 ReportProgress((num + 1) * 100.0 / count, fileName);
                 string sheetFilePath = Path.GetFileName(sheetStockDetails.RequireSheetFilePath());
-                string text4 = Path.Combine(string_1, sheetFilePath);
+                string text4 = Path.Combine(staging, sheetFilePath);
                 if (!File.Exists(text4))
                 {
                     num++;
@@ -563,9 +563,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             return text;
         }
 
-        private static string Method8(int int_0, string string_1, string string_2)
+        private static string Method8(int num, string fileNameWithoutExtension, string string_2)
         {
-            return Path.ChangeExtension(string_1 + "-" + int_0, string_2);
+            return Path.ChangeExtension(fileNameWithoutExtension + "-" + num, string_2);
         }
 
 

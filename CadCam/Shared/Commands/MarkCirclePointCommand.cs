@@ -45,34 +45,34 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private bool Method0(List<IDrawObject> list_0, double double_0, bool bool_3, out bool bool_4, bool bool_5 = false)
+        private bool Method0(List<IDrawObject> shapesToPerformMarking, double selectedMarkingValue, bool isCAD, out bool bool_4, bool isOverWrite = false)
         {
             bool_4 = false;
-            if (!bool_3)
+            if (!isCAD)
             {
-                List<CAMShapeTool> list = [.. list_0.OfType<CAMShapeTool>()];
-                List<Tuple<string, List<CloseShapeTool>>> elligibleMarkingCloseShapes = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool0: true);
+                List<CAMShapeTool> list = [.. shapesToPerformMarking.OfType<CAMShapeTool>()];
+                List<Tuple<string, List<CloseShapeTool>>> elligibleMarkingCloseShapes = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, selectedMarkingValue, isOverWrite: true);
                 if (elligibleMarkingCloseShapes.IsNullOrEmpty())
                 {
                     return false;
                 }
-                List<Tuple<string, List<IDrawObject>>> list_1 = [];
+                List<Tuple<string, List<IDrawObject>>> noHoles = [];
                 elligibleMarkingCloseShapes.ForEach(tuple_0 =>
                 {
-                    list_1.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(result => result))));
+                    noHoles.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(result => result))));
                 });
-                if (!MarkingCommandOptionHelper.FilterLeadGeneratedShapes(CurrentCanvas, list_1, out bool_4))
+                if (!MarkingCommandOptionHelper.FilterLeadGeneratedShapes(CurrentCanvas, noHoles, out bool_4))
                 {
                     return false;
                 }
-                MarkingCommandOptionHelper.IgnoreAlreadyPredefineMarkingShapes(list_1);
-                MarkingCommandOptionHelper.FindAndPeformRevertMarkingForCam(CurrentCanvas, bool_5, list_1);
-                if (!MarkingCommandOptionHelper.HasAnyHoleFound(list_1))
+                MarkingCommandOptionHelper.IgnoreAlreadyPredefineMarkingShapes(noHoles);
+                MarkingCommandOptionHelper.FindAndPeformRevertMarkingForCam(CurrentCanvas, isOverWrite, noHoles);
+                if (!MarkingCommandOptionHelper.HasAnyHoleFound(noHoles))
                 {
                     return false;
                 }
                 Dictionary<string, List<MappedData>> dictionary = [];
-                foreach (Tuple<string, List<IDrawObject>> item in list_1)
+                foreach (Tuple<string, List<IDrawObject>> item in noHoles)
                 {
                     string string_0 = item.Item1;
                     foreach (IDrawObject item2 in item.Item2)
@@ -125,12 +125,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             else
             {
-                List<IDrawObject>? elligibleMarkingCadObjects = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
+                List<IDrawObject>? elligibleMarkingCadObjects = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. shapesToPerformMarking], selectedMarkingValue);
                 if (elligibleMarkingCadObjects.IsNullOrEmpty())
                 {
                     return false;
                 }
-                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, bool_5, elligibleMarkingCadObjects, [.. list_0]);
+                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, isOverWrite, elligibleMarkingCadObjects, [.. shapesToPerformMarking]);
                 if (!MarkingCommandOptionHelper.HasAnyHoleFoundFromCad(elligibleMarkingCadObjects))
                 {
                     return false;
@@ -138,10 +138,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                 Dictionary<string, List<IDrawObject>> dictionary2 = [];
                 foreach (IDrawObject item3 in elligibleMarkingCadObjects)
                 {
-                    List<IDrawObject>? list4 = AddMark(item3);
-                    if (list4 != null)
+                    List<IDrawObject>? drawObjects = AddMark(item3);
+                    if (drawObjects != null)
                     {
-                        dictionary2.Add(item3.Id, list4);
+                        dictionary2.Add(item3.Id, drawObjects);
                     }
                 }
                 if (dictionary2.Count != 0)

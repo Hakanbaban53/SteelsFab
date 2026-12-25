@@ -397,7 +397,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
                 CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-                if (CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShape, null, bool1: false, bool2: false, bool3: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                if (CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShape, null, bool1: false, bool2: false, checkBothSideShapes: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
                     list.Add(item);
                 }

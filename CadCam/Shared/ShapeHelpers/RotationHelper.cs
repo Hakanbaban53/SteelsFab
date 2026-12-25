@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             wpfcommonCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        public static void RotateParts(CommonCanvas wpfcommonCanvas0, IReadOnlyList<CAMShapeTool> camShapes, double double0)
+        public static void RotateParts(CommonCanvas wpfcommonCanvas0, IReadOnlyList<CAMShapeTool> camShapes, double rotationAngle)
         {
             ArgumentNullException.ThrowIfNull(camShapes);
             if (camShapes.Count == 0)
@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            wpfcommonCanvas0.MCommandHelper.HandleRotate(double0, unitPoint, list);
+            wpfcommonCanvas0.MCommandHelper.HandleRotate(rotationAngle, unitPoint, list);
             boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle);
             UnitPoint unitPoint_0 = unitPoint - unitPoint2;
@@ -88,14 +88,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        public static bool RotateShapeExtended(double double0, UnitPoint unitPoint, IDrawObject drawObject)
+        public static bool RotateShapeExtended(double degree, UnitPoint unitPoint, IDrawObject drawObject)
         {
             ArgumentNullException.ThrowIfNull(drawObject);
-            drawObject.RotateShape(double0, unitPoint);
+            drawObject.RotateShape(degree, unitPoint);
             return true;
         }
 
-        public static void RotateParts(CamCanvas? wpfcamCanvas0, List<CAMShapeTool> camShapes, double double0, UnitPoint unitPoint0, bool bool0, bool bool1 = false, bool bool2 = true)
+        public static void RotateParts(CamCanvas? wpfcamCanvas0, List<CAMShapeTool> camShapes, double rotationAngle, UnitPoint unitPoint0, bool bool0, bool bool1 = false, bool bool2 = true)
         {
             if (camShapes.IsNullOrEmpty())
             {
@@ -121,35 +121,35 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         for (int j = 0; j < ienumerable_.Count; j++)
                         {
                             CompositeDimensionTool dimensionToolV = ienumerable_[j];
-                            dimensionToolV.RotateDimension(double0, unitPoint0);
+                            dimensionToolV.RotateDimension(rotationAngle, unitPoint0);
                             if (bool0)
                             {
-                                wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionSingle(dimensionToolV.Id, double0, unitPoint0));
+                                wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateDimensionSingle(dimensionToolV.Id, rotationAngle, unitPoint0));
                             }
                             list.Add(dimensionToolV);
                         }
                     }
                 }
-                _ = RotateShapeExtended(double0, unitPoint0, cAMShapeTool);
+                _ = RotateShapeExtended(rotationAngle, unitPoint0, cAMShapeTool);
                 if (cAMShapeTool.OffsettedPart != null)
                 {
                     cAMShapeTool.OffsettedPart.UpdateMeasurementsAndLocation();
-                    _ = RotateShapeExtended(double0, unitPoint0, cAMShapeTool.OffsettedPart);
+                    _ = RotateShapeExtended(rotationAngle, unitPoint0, cAMShapeTool.OffsettedPart);
                     if (cAMShapeTool.OffsettedPart.TopBevelCloseShape != null)
                     {
-                        _ = RotateShapeExtended(double0, unitPoint0, cAMShapeTool.OffsettedPart.TopBevelCloseShape);
+                        _ = RotateShapeExtended(rotationAngle, unitPoint0, cAMShapeTool.OffsettedPart.TopBevelCloseShape);
                     }
                     if (cAMShapeTool.OffsettedPart.BottomBevelCloseShape != null)
                     {
-                        _ = RotateShapeExtended(double0, unitPoint0, cAMShapeTool.OffsettedPart.BottomBevelCloseShape);
+                        _ = RotateShapeExtended(rotationAngle, unitPoint0, cAMShapeTool.OffsettedPart.BottomBevelCloseShape);
                     }
                 }
                 if (bool0)
                 {
-                    wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle(cAMShapeTool.UniqueID, double0, unitPoint0, bool0: false));
+                    wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRotateSingle(cAMShapeTool.UniqueID, rotationAngle, unitPoint0, bool0: false));
                 }
                 cAMShapeTool.UpdateMeasurementsAndLocation();
-                if (!wpfcamCanvas0.ToolPath.RotateLeadPoints(wpfcamCanvas0, cAMShapeTool, double0, unitPoint0, bool0, bool2))
+                if (!wpfcamCanvas0.ToolPath.RotateLeadPoints(wpfcamCanvas0, cAMShapeTool, rotationAngle, unitPoint0, bool0, bool2))
                 {
                     wpfcamCanvas0.ToolPath.DeleteAllLeadsOfCamShape(cAMShapeTool);
                 }
@@ -201,7 +201,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             wpfcamCanvas0.DataModel.UpdateRTree();
         }
 
-        public static void RotateParts(CamCanvas? wpfcamCanvas0, List<CAMShapeTool> camShapes, double double0, bool bool0, bool bool1 = false)
+        public static void RotateParts(CamCanvas? wpfcamCanvas0, List<CAMShapeTool> camShapes, double degree, bool bool0, bool bool1 = false)
         {
             if (!camShapes.IsNullOrEmpty())
             {
@@ -213,14 +213,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     moveCommand.RotationReferencePoint = unitPoint;
                     moveCommand.MousePointAtTypeOfRotation = wpfcamCanvas0.MousePoint;
                 }
-                RotateParts(wpfcamCanvas0, camShapes, double0, unitPoint, bool0, bool1);
+                RotateParts(wpfcamCanvas0, camShapes, degree, unitPoint, bool0, bool1);
             }
         }
 
-        public static void RotateWholeSheet(double double0, RectangleF rectangleF0, IReadOnlyList<UsedPortionTool> usedPortions, List<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0)
+        public static void RotateWholeSheet(double degree, RectangleF rectangleF0, IReadOnlyList<UsedPortionTool> usedPortions, List<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0)
         {
             UnitPoint unitPoint_0 = RectangleHelper.RectangleCenterPoint(rectangleF0);
-            RectangleF rectangleF = RectangleHelper.Rotate(double0, unitPoint_0, rectangleF0);
+            RectangleF rectangleF = RectangleHelper.Rotate(degree, unitPoint_0, rectangleF0);
             List<UnitPoint> rectanglePoints = RectangleHelper.GetRectanglePoints(rectangleF);
             UnitPoint unitPoint = (from unitPoint2 in rectanglePoints
                                    orderby unitPoint2.X, unitPoint2.Y
@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             wpfcamCanvas0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
             {
                 wpfcamCanvas0.DataModel.UndoRedoBuffer.Clear();
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(wpfcamCanvas0.OriginPoint, unitPoint_0, double0);
+                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(wpfcamCanvas0.OriginPoint, unitPoint_0, degree);
                 if (!unitPoint_1.IsEmpty)
                 {
                     rotatedPoint += unitPoint_1;
@@ -243,7 +243,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     UsedPortionTool usedPortionTool = usedPortions[i];
                     if (usedPortionTool != null)
                     {
-                        usedPortionTool.RotateShape(double0, unitPoint_0);
+                        usedPortionTool.RotateShape(degree, unitPoint_0);
                         if (!unitPoint_1.IsEmpty)
                         {
                             usedPortionTool.Move(unitPoint_1);
@@ -269,13 +269,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         CAMShapeTool cAMShapeTool = camShapes[j];
                         if (cAMShapeTool != null)
                         {
-                            cAMShapeTool.RotateShape(double0, unitPoint_0);
-                            cAMShapeTool.OffsettedPart?.RotateShape(double0, unitPoint_0);
+                            cAMShapeTool.RotateShape(degree, unitPoint_0);
+                            cAMShapeTool.OffsettedPart?.RotateShape(degree, unitPoint_0);
                             if (!unitPoint_1.IsEmpty)
                             {
                                 cAMShapeTool.Move(unitPoint_1);
                             }
-                            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints = GetRotatedLeadPoints(cAMShapeTool, camShapes, wpfcamCanvas0.ToolPath, wpfcamCanvas0.ConfigurationSettings, double0, unitPoint_0);
+                            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints = GetRotatedLeadPoints(cAMShapeTool, camShapes, wpfcamCanvas0.ToolPath, wpfcamCanvas0.ConfigurationSettings, degree, unitPoint_0);
                             if (rotatedLeadPoints.Item1)
                             {
                                 if (!rotatedLeadPoints.Item2.IsNullOrEmpty())
@@ -309,12 +309,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         RemnantTool remnantTool = list[k];
                         if (remnantTool != null)
                         {
-                            remnantTool.RotateShape(double0, unitPoint_0);
+                            remnantTool.RotateShape(degree, unitPoint_0);
                             if (!unitPoint_1.IsEmpty)
                             {
                                 remnantTool.Move(unitPoint_1);
                             }
-                            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints2 = GetRotatedLeadPoints(remnantTool, wpfcamCanvas0.ToolPath, double0, unitPoint_0);
+                            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints2 = GetRotatedLeadPoints(remnantTool, wpfcamCanvas0.ToolPath, degree, unitPoint_0);
                             if (rotatedLeadPoints2.Item1)
                             {
                                 if (!rotatedLeadPoints2.Item2.IsNullOrEmpty())
@@ -344,12 +344,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         TextMarkTool textMarkTool = textMarks[l];
                         if (textMarkTool != null)
                         {
-                            textMarkTool.RotateShape(double0, unitPoint_0);
+                            textMarkTool.RotateShape(degree, unitPoint_0);
                             if (!unitPoint_1.IsEmpty)
                             {
                                 textMarkTool.Move(unitPoint_1);
                             }
-                            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints3 = GetRotatedLeadPoints(textMarkTool, wpfcamCanvas0.ToolPath, double0, unitPoint_0);
+                            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints3 = GetRotatedLeadPoints(textMarkTool, wpfcamCanvas0.ToolPath, degree, unitPoint_0);
                             if (rotatedLeadPoints3.Item1 && !rotatedLeadPoints3.Item2.IsNullOrEmpty())
                             {
                                 if (!unitPoint_1.IsEmpty)
@@ -368,7 +368,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             wpfcamCanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoWholeSheet(fileName));
         }
 
-        public static Tuple<bool, Dictionary<int, LeadPoint>> GetRotatedLeadPoints(CAMShapeTool camshapeTool0, List<CAMShapeTool> camShapes, ToolPath toolPath0, Configuration configuration0, double double0, UnitPoint unitPoint)
+        public static Tuple<bool, Dictionary<int, LeadPoint>> GetRotatedLeadPoints(CAMShapeTool camshapeTool0, List<CAMShapeTool> camShapes, ToolPath toolPath0, Configuration configuration0, double degree, UnitPoint unitPoint)
         {
             Dictionary<int, LeadPoint> dictionary = [];
             Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());
@@ -424,7 +424,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 else
                 {
                     if (LeadHelper.CloneLeadPoint(toolPath0[num]) is not { } leadPoint5
-                        || !LeadHelper.RotateLeadPoint(leadPoint5, double0, unitPoint))
+                        || !LeadHelper.RotateLeadPoint(leadPoint5, degree, unitPoint))
                     {
                         return result;
                     }
@@ -494,7 +494,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     else
                     {
                         if (LeadHelper.CloneLeadPoint(toolPath0[num]) is not { } leadPoint11
-                            || !LeadHelper.RotateLeadPoint(leadPoint11, double0, unitPoint))
+                            || !LeadHelper.RotateLeadPoint(leadPoint11, degree, unitPoint))
                         {
                             return result;
                         }
@@ -539,7 +539,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (leadPoint14 != null)
                 {
                     if (LeadHelper.CloneLeadPoint(leadPoint14) is not { } leadPoint15
-                        || !LeadHelper.RotateLeadPoint(leadPoint15, double0, unitPoint))
+                        || !LeadHelper.RotateLeadPoint(leadPoint15, degree, unitPoint))
                     {
                         return result;
                     }
@@ -552,7 +552,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (leadPoint16 != null)
                 {
                     if (LeadHelper.CloneLeadPoint(leadPoint16) is not { } leadPoint17
-                        || !LeadHelper.RotateLeadPoint(leadPoint17, double0, unitPoint))
+                        || !LeadHelper.RotateLeadPoint(leadPoint17, degree, unitPoint))
                     {
                         return result;
                     }
@@ -565,7 +565,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (leadPoint18 != null)
                 {
                     if (LeadHelper.CloneLeadPoint(leadPoint18) is not { } leadPoint19
-                        || !LeadHelper.RotateLeadPoint(leadPoint19, double0, unitPoint))
+                        || !LeadHelper.RotateLeadPoint(leadPoint19, degree, unitPoint))
                     {
                         return result;
                     }
@@ -575,7 +575,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return Tuple.Create(item1: true, dictionary);
         }
 
-        public static Tuple<bool, Dictionary<int, LeadPoint>> GetRotatedLeadPoints(RemnantTool remnantTool0, ToolPath toolPath0, double double0, UnitPoint unitPoint)
+        public static Tuple<bool, Dictionary<int, LeadPoint>> GetRotatedLeadPoints(RemnantTool remnantTool0, ToolPath toolPath0, double degree, UnitPoint unitPoint)
         {
             Dictionary<int, LeadPoint> dictionary = [];
             Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());
@@ -589,7 +589,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return result;
             }
-            if (LeadHelper.CloneLeadPoint(leadPoint) is not { } leadPoint2 || !leadPoint2.Rotate(double0, unitPoint))
+            if (LeadHelper.CloneLeadPoint(leadPoint) is not { } leadPoint2 || !leadPoint2.Rotate(degree, unitPoint))
             {
                 return result;
             }
@@ -597,7 +597,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return Tuple.Create(item1: true, dictionary);
         }
 
-        public static Tuple<bool, Dictionary<int, LeadPoint>> GetRotatedLeadPoints(TextMarkTool textMarkTool0, ToolPath toolPath0, double double0, UnitPoint unitPoint)
+        public static Tuple<bool, Dictionary<int, LeadPoint>> GetRotatedLeadPoints(TextMarkTool textMarkTool0, ToolPath toolPath0, double degree, UnitPoint unitPoint)
         {
             Dictionary<int, LeadPoint> dictionary = [];
             Tuple<bool, Dictionary<int, LeadPoint>> result = Tuple.Create(item1: false, new Dictionary<int, LeadPoint>());
@@ -612,7 +612,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 LeadPoint? leadPoint = toolPath0.FindLeadPoint(textMarkCloseShape);
                 if (leadPoint != null)
                 {
-                    if (LeadHelper.CloneLeadPoint(leadPoint) is { } leadPoint2 && leadPoint2.Rotate(double0, unitPoint))
+                    if (LeadHelper.CloneLeadPoint(leadPoint) is { } leadPoint2 && leadPoint2.Rotate(degree, unitPoint))
                     {
                         dictionary.Add(toolPath0.IndexOf(leadPoint), leadPoint2);
                         continue;

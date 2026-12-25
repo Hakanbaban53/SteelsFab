@@ -403,7 +403,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 IEnumerable<string> source3 = leadPoints.Select(leadPoint_0 => leadPoint_0.RequireOriginalDrawObject().Id).Distinct();
                                 double num5 = CalculatePerimeter(closeShapeTool_0) * source3.Count();
                                 num += num5;
-                                CloseShapeTool? closeShapeTool = list5.Find(closeShapeTool2 => closeShapeTool2.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal));
+                                CloseShapeTool? closeShapeTool = list5.Find(closeShape => closeShape.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal));
                                 num2 += CalculateExtraPerimeter((closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects);
                             }
                         }
@@ -774,23 +774,23 @@ namespace SteelsFab.CadCam.Shared.Core
             return num;
         }
 
-        [return: NotNullIfNotNull(nameof(string0))]
-        public static string? WrapLargeWord(string? string0, int int0)
+        [return: NotNullIfNotNull(nameof(empty))]
+        public static string? WrapLargeWord(string? empty, int int0)
         {
-            if (string.IsNullOrEmpty(string0))
+            if (string.IsNullOrEmpty(empty))
             {
-                return string0;
+                return empty;
             }
             StringBuilder stringBuilder = new();
             if (int0 < 1)
             {
-                return string0;
+                return empty;
             }
             int i = 0;
-            while (i < string0.Length)
+            while (i < empty.Length)
             {
-                int num = string0.IndexOf(Environment.NewLine, i, StringComparison.Ordinal);
-                int num2 = (num != -1) ? (num + Environment.NewLine.Length) : (num = string0.Length);
+                int num = empty.IndexOf(Environment.NewLine, i, StringComparison.Ordinal);
+                int num2 = (num != -1) ? (num + Environment.NewLine.Length) : (num = empty.Length);
                 if (num > i)
                 {
                     do
@@ -798,11 +798,11 @@ namespace SteelsFab.CadCam.Shared.Core
                         int num3 = num - i;
                         if (num3 > int0)
                         {
-                            num3 = Smethod9(string0, i, int0);
+                            num3 = Smethod9(empty, i, int0);
                         }
-                        _ = stringBuilder.Append(string0, i, num3);
+                        _ = stringBuilder.Append(empty, i, num3);
                         _ = stringBuilder.Append(Environment.NewLine);
-                        for (i += num3; i < num && char.IsWhiteSpace(string0[i]); i++)
+                        for (i += num3; i < num && char.IsWhiteSpace(empty[i]); i++)
                         {
                         }
                     }
@@ -817,10 +817,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return stringBuilder.ToString();
         }
 
-        private static int Smethod9(string string_0, int int_0, int int_1)
+        private static int Smethod9(string empty, int int_0, int int_1)
         {
             int num = int_1;
-            while (num >= 0 && !char.IsWhiteSpace(string_0[int_0 + num]))
+            while (num >= 0 && !char.IsWhiteSpace(empty[int_0 + num]))
             {
                 num--;
             }
@@ -828,7 +828,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return int_1;
             }
-            while (num >= 0 && char.IsWhiteSpace(string_0[int_0 + num]))
+            while (num >= 0 && char.IsWhiteSpace(empty[int_0 + num]))
             {
                 num--;
             }

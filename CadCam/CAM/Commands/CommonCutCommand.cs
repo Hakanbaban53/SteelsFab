@@ -189,24 +189,24 @@ namespace SteelsFab.CadCam.CAM.Commands
                     LineTool refLine = (LineTool)lineTool.Clone();
                     refLine.Id = lineTool.Id;
                     GetMirroredShape(ref camShape, refLine);
-                    CloseShapeTool? closeShapeTool_0 = CloseShapeTool.GetClosedShape(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configuration.ToleranceValue, bool0: false, bool1: false).FirstOrDefault();
-                    if (closeShapeTool_0 == null)
+                    CloseShapeTool? closeShape = CloseShapeTool.GetClosedShape(camShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configuration.ToleranceValue, bool0: false, bool1: false).FirstOrDefault();
+                    if (closeShape == null)
                     {
                         continue;
                     }
-                    camShape.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool_0;
+                    camShape.CAMShapeParam.ClosedShapeOuterLayer = closeShape;
                     HashSet<string> hashSet_0 = [];
                     List<CloseShapeTool> list = [closedShapeOuterLayer];
-                    if (!Smethod18(list, closeShapeTool_0, ref hashSet_0))
+                    if (!Smethod18(list, closeShape, ref hashSet_0))
                     {
                         continue;
                     }
-                    List<string> list2 = [];
+                    List<string> sameLineIds = [];
                     if (hashSet_0.Count > 1)
                     {
-                        list2.AddRange(hashSet_0);
+                        sameLineIds.AddRange(hashSet_0);
                         int num2 = 0;
-                        foreach (IDrawObject item in list2.SelectMany(string_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal))))
+                        foreach (IDrawObject item in sameLineIds.SelectMany(string_0 => closeShape.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal))))
                         {
                             LineTool lineTool3 = (LineTool)item;
                             UnitPoint unitPoint_0 = lineTool3.LineParam.StartPoint;
@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 num2++;
                             }
                         }
-                        if (num2 < list2.Count)
+                        if (num2 < sameLineIds.Count)
                         {
                             continue;
                         }
@@ -241,10 +241,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         if (hashSet_0.Count > 0)
                         {
-                            int index = closeShapeTool_0.CloseShapeParam.DrawingObjects.FindIndex(idrawObject_0 => idrawObject_0.Id.Equals(hashSet_0.First(), StringComparison.Ordinal));
+                            int index = closeShape.CloseShapeParam.DrawingObjects.FindIndex(idrawObject_0 => idrawObject_0.Id.Equals(hashSet_0.First(), StringComparison.Ordinal));
                             if (index > -1)
                             {
-                                list2.Add(closeShapeTool_0.CloseShapeParam.DrawingObjects[index].Id);
+                                sameLineIds.Add(closeShape.CloseShapeParam.DrawingObjects[index].Id);
                             }
                         }
                         shapesMatrix.ShapesMatrixEntries.Last().AddCommonDrawObjId(lineTool.Id);
@@ -257,7 +257,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         RefLine = refLine,
                         Parent = normalCommonCut2
                     };
-                    shapesMatrix.AddShapesMatrixEntry(closeShapeTool_0.CenterOfGravityPoint, list2, closeShapeTool_0, camShape, commonCutType_, [.. hashSet_0]);
+                    shapesMatrix.AddShapesMatrixEntry(closeShape.CenterOfGravityPoint, sameLineIds, closeShape, camShape, commonCutType_, [.. hashSet_0]);
                     Smethod12(shapesMatrix);
                     if (shapesMatrix.OuterCloseshape != null)
                     {
@@ -508,7 +508,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     num = (commonCutPartInfo ?? throw new UnreachableException("commonCutPartInfo has no value.")).RequireParentParts().Values.ElementAt(0);
                     item = commonCutPartInfo.RequireParentParts().Keys.Last().Data;
                 }
-                for (int num3 = 0; num3 < num2 * num; num3++)
+                for (int index = 0; index < num2 * num; index++)
                 {
                     list.Add(item);
                 }
@@ -634,9 +634,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (int item2 in list3)
             {
                 IDrawObject drawObject = drawObjects[item2];
-                foreach (CommonCutType item3 in Method14(modifiedShape, drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.")))
+                foreach (CommonCutType commonCutType in Method14(modifiedShape, drawObject as LineTool ?? throw new UnreachableException("drawObject has no value.")))
                 {
-                    CAMShapeTool? modifiedShape2 = item3.RequireModifiedShape();
+                    CAMShapeTool? modifiedShape2 = commonCutType.RequireModifiedShape();
                     CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(modifiedShape2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects, configurationSettings.ToleranceValue, bool0: false, bool1: false).FirstOrDefault();
                     if (closeShapeTool == null)
                     {
@@ -655,14 +655,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         HashSet<string> hashSet_ = [];
                         bool bool_7 = ManualCommonCutType != CommonEnums.ManualCommonCutType.MovementFirst;
-                        HashSet<string> hashSet_2 = [];
-                        List<string> list_2 = [];
+                        HashSet<string> commonIds = [];
+                        List<string> sameLineIds = [];
                         modifiedShape2 = (CAMShapeTool)modifiedShape2.Clone();
-                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix.ShapesMatrixEntries, closeShapeTool, hashSet_, hashSet_2, out list_2, bool_7, bool_6))
+                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix.ShapesMatrixEntries, closeShapeTool, hashSet_, commonIds, out sameLineIds, bool_7, bool_6))
                         {
-                            list.Add(item3);
-                            item3.Parent = parent;
-                            shapesMatrix.AddShapesMatrixEntry(closeShapeTool.CenterOfGravityPoint, list_2, closeShapeTool, modifiedShape2, item3, [.. hashSet_.Union(hashSet_2)]);
+                            list.Add(commonCutType);
+                            commonCutType.Parent = parent;
+                            shapesMatrix.AddShapesMatrixEntry(closeShapeTool.CenterOfGravityPoint, sameLineIds, closeShapeTool, modifiedShape2, commonCutType, [.. hashSet_.Union(commonIds)]);
                             break;
                         }
                     }
@@ -752,14 +752,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         HashSet<string> hashSet_ = [];
                         bool bool_7 = ManualCommonCutType != CommonEnums.ManualCommonCutType.MovementFirst;
-                        HashSet<string> hashSet_2 = [];
-                        List<string> list_2 = [];
+                        HashSet<string> commonIds = [];
+                        List<string> sameLineIds = [];
                         modifiedShape = (CAMShapeTool)modifiedShape.Clone();
-                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix.ShapesMatrixEntries, closeShapeTool, hashSet_, hashSet_2, out list_2, bool_7, bool_6))
+                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix.ShapesMatrixEntries, closeShapeTool, hashSet_, commonIds, out sameLineIds, bool_7, bool_6))
                         {
                             list.Add(commonCutType);
                             commonCutType.Parent = parent;
-                            shapesMatrix.AddShapesMatrixEntry(closeShapeTool.CenterOfGravityPoint, list_2, closeShapeTool, modifiedShape, commonCutType, [.. hashSet_.Union(hashSet_2)]);
+                            shapesMatrix.AddShapesMatrixEntry(closeShapeTool.CenterOfGravityPoint, sameLineIds, closeShapeTool, modifiedShape, commonCutType, [.. hashSet_.Union(commonIds)]);
                             break;
                         }
                     }
@@ -940,8 +940,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             int index = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.IndexOf(lineTool);
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camShape.Clone();
             cAMShapeTool.RotateShape(180.0, camShape.CenterOfGravityPoint);
-            LineTool? lineTool2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[index] as LineTool;
-            UnitPoint offSet = lineTool.LineParam.StartPoint - (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.EndPoint;
+            LineTool? line = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[index] as LineTool;
+            UnitPoint offSet = lineTool.LineParam.StartPoint - (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.EndPoint;
             cAMShapeTool.Move(offSet);
             cAMShapeTool.UpdateMeasurementsAndLocation();
             cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.ForEach(drawObject =>
@@ -1026,22 +1026,22 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 List<Edge> list2 = [];
                 Edge? edge_0 = (from edge in list
-                                where boundaries.Any(shape => shape.IsPointOn(edge.StartPoint, bool0: true) || shape.IsPointOn(edge.EndPoint, bool0: true))
+                                where boundaries.Any(shape => shape.IsPointOn(edge.StartPoint, isAllPoints: true) || shape.IsPointOn(edge.EndPoint, isAllPoints: true))
                                 orderby edge.BoundingRectangle.Location.X, edge.BoundingRectangle.Location.Y
                                 select edge).FirstOrDefault();
                 if (edge_0 == null)
                 {
                     break;
                 }
-                if (!outerCloseshape.IsPointOn(edge_0.EndPoint, bool0: true)
-                    && !outerCloseshape.IsPointOn(edge_0.StartPoint, bool0: true)
-                    && !holes.Any(hole => hole.IsPointOn(edge_0.EndPoint, bool0: true) || hole.IsPointOn(edge_0.StartPoint, bool0: true)))
+                if (!outerCloseshape.IsPointOn(edge_0.EndPoint, isAllPoints: true)
+                    && !outerCloseshape.IsPointOn(edge_0.StartPoint, isAllPoints: true)
+                    && !holes.Any(hole => hole.IsPointOn(edge_0.EndPoint, isAllPoints: true) || hole.IsPointOn(edge_0.StartPoint, isAllPoints: true)))
                 {
                     edge_0.IsAdded = true;
                     list = [.. source.Where(edge => !edge.IsAdded)];
                     continue;
                 }
-                if (outerCloseshape.IsPointOn(edge_0.EndPoint, bool0: true) && !outerCloseshape.IsPointOn(edge_0.StartPoint, bool0: true))
+                if (outerCloseshape.IsPointOn(edge_0.EndPoint, isAllPoints: true) && !outerCloseshape.IsPointOn(edge_0.StartPoint, isAllPoints: true))
                 {
                     edge_0.DrawObject.ShapeParam.ChangeParameterOrder();
                 }
@@ -1053,7 +1053,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 bool flag = false;
                 while (true)
                 {
-                    Edge edge_1 = list2[num2];
+                    Edge firstEdge = list2[num2];
                     string string_0 = list2[num2].Id;
                     list = [.. source.Where(edge => !edge.IsAdded)];
                     List<Edge> list3 = [.. from edge in list.Select(edge =>
@@ -1062,15 +1062,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 return null;
                             }
-                            if (edge.StartPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
+                            if (edge.StartPoint.EqualsInPrecision(firstEdge.EndPoint, 0.01))
                             {
-                                edge.StartPoint = edge_1.EndPoint;
+                                edge.StartPoint = firstEdge.EndPoint;
                                 return edge;
                             }
-                            if (edge.EndPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
+                            if (edge.EndPoint.EqualsInPrecision(firstEdge.EndPoint, 0.01))
                             {
                                 edge.SwapDirection();
-                                edge.StartPoint = edge_1.EndPoint;
+                                edge.StartPoint = firstEdge.EndPoint;
                                 return edge;
                             }
                             return null;
@@ -1085,7 +1085,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         if (!flag)
                         {
-                            edge_1.SwapDirection();
+                            firstEdge.SwapDirection();
                             flag = !flag;
                             continue;
                         }
@@ -1094,9 +1094,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     Edge edge_2 = list3.Aggregate((edge, edge2) =>
                     {
-                        double num4 = Smethod29(edge_1, edge);
-                        double num5 = Smethod29(edge_1, edge2);
-                        double num6 = LineHelper.LineAngle(edge_1.StartPoint, edge_1.EndPoint);
+                        double num4 = Smethod29(firstEdge, edge);
+                        double num5 = Smethod29(firstEdge, edge2);
+                        double num6 = LineHelper.LineAngle(firstEdge.StartPoint, firstEdge.EndPoint);
                         double num7 = LineHelper.LineAngle(edge.StartPoint, edge.EndPoint);
                         double num8 = LineHelper.LineAngle(edge2.StartPoint, edge2.EndPoint);
                         return num7.EqualsInPrecision4(num6)
@@ -1123,8 +1123,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<IDrawObject> list_ = [.. list2.Select(edge => edge.DrawObject)];
                 PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. ShapeHelper.GetShapePoints(list_)]);
                 UnitPoint[] points = polyLine.PolyLineParam.Points;
-                if (points.Length > 0 && boundaries.Any(shape => shape.IsPointOn(points[0], bool0: true))
-                    && boundaries.Any(shape => shape.IsPointOn(points[^1], bool0: true)))
+                if (points.Length > 0 && boundaries.Any(shape => shape.IsPointOn(points[0], isAllPoints: true))
+                    && boundaries.Any(shape => shape.IsPointOn(points[^1], isAllPoints: true)))
                 {
                     if (shapesMatrix.CommonCutObjects.Count > 0)
                     {
@@ -1188,19 +1188,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<string> list_0 = [list[index].Id];
             while (true)
             {
-                Edge edge_1 = edges[num2];
+                Edge firstEdge = edges[num2];
                 string string_0 = edges[num2].Id;
                 Edge[] candidates = [.. list.Where(edge => !edge.Id.Equals(string_0, StringComparison.Ordinal) && !list_0.Contains(edge.Id)).Select(edge =>
                 {
-                    if (edge.StartPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
+                    if (edge.StartPoint.EqualsInPrecision(firstEdge.EndPoint, 0.01))
                     {
-                        edge.StartPoint = edge_1.EndPoint;
+                        edge.StartPoint = firstEdge.EndPoint;
                         return edge;
                     }
-                    if (edge.EndPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
+                    if (edge.EndPoint.EqualsInPrecision(firstEdge.EndPoint, 0.01))
                     {
                         edge.SwapDirection();
-                        edge.StartPoint = edge_1.EndPoint;
+                        edge.StartPoint = firstEdge.EndPoint;
                         return edge;
                     }
                     return null;
@@ -1211,8 +1211,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 Edge edge_2 = candidates.Aggregate((edge, edge2) =>
                 {
-                    double num4 = Smethod29(edge_1, edge);
-                    double num5 = Smethod29(edge_1, edge2);
+                    double num4 = Smethod29(firstEdge, edge);
+                    double num5 = Smethod29(firstEdge, edge2);
                     return (num4 <= num5) ? edge : edge2;
                 });
                 if (edge_2.Id.Equals(id, StringComparison.Ordinal))

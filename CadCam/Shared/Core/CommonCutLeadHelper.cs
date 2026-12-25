@@ -50,7 +50,7 @@ internal static class CommonCutLeadHelper
     /// </summary>
     internal static List<UnitPoint>? FindMatchingPoints(List<CommonCutType> commonCuts, UnitPoint point, double hitWidth)
     {
-        CommonCutType? hit = commonCuts.Find(commonCut => commonCut.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(point, bool0: false, hitWidth));
+        CommonCutType? hit = commonCuts.Find(commonCut => commonCut.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(point, isAllPoints: false, hitWidth));
         if (hit == null)
         {
             return null;
@@ -267,7 +267,7 @@ internal static class CommonCutLeadHelper
                     Add(LeadPointFactory.CreateOpenShapeLead(InputFor(open)));
                 }
                 input.TargetShape = entry.Contour;
-                Add(LeadPointFactory.CreateAutoOrderedCommonCutLead(bool_0: false, input, null, outlines[i]));
+                Add(LeadPointFactory.CreateAutoOrderedCommonCutLead(isSliceCut: false, input, null, outlines[i]));
             }
             return leads;
         }
@@ -520,7 +520,7 @@ internal static class CommonCutLeadHelper
     {
         CloseShapeTool outer = shape.CAMShapeParam.RequireClosedShapeOuterLayer();
         LineParameter line = mirrored.RequireRefLine().LineParam;
-        return outer.IsPointOn(line.StartPoint, bool0: false) && outer.IsPointOn(line.EndPoint, bool0: false);
+        return outer.IsPointOn(line.StartPoint, isAllPoints: false) && outer.IsPointOn(line.EndPoint, isAllPoints: false);
     }
 
     /// <summary>Brings the source shape onto the target and returns the target's contour and point for the source's ones.</summary>
@@ -564,7 +564,7 @@ internal static class CommonCutLeadHelper
     private static CloseShapeTool? FindContourAt(CloseShapeTool contour, List<CloseShapeTool> contours)
     {
         UnitPoint start = contour.PolylinePoints.First();
-        return contours.FirstOrDefault(candidate => candidate.IsPointOnOrInside(start, bool0: false, 0.001));
+        return contours.FirstOrDefault(candidate => candidate.IsPointOnOrInside(start, isAllPoints: false, 0.001));
     }
 
     private static void PlaceLead(CloseShapeTool contour, CAMShapeTool shape, UnitPoint point, CamCanvas canvas, ToolPath toolPath)

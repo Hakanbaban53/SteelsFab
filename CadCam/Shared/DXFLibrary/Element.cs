@@ -58,13 +58,13 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return !IsAccepted(dxfGroup) ? throw new DxfElementException() : GroupValues.Add(dxfGroup);
         }
 
-        internal void InsertGroup(int int_0, DxfGroup dxfGroup)
+        internal void InsertGroup(int num, DxfGroup dxfGroup)
         {
             if (!IsAccepted(dxfGroup))
             {
                 throw new DxfElementException();
             }
-            GroupValues.Insert(int_0, dxfGroup);
+            GroupValues.Insert(num, dxfGroup);
         }
 
         internal DxfGroup GetGroupAt(int int_0)
@@ -72,11 +72,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return GroupValues[int_0] is DxfGroup value ? value : throw new DxfElementException();
         }
 
-        internal int IndexOfGroup(int int_0)
+        internal int IndexOfGroup(int code)
         {
             foreach (DxfGroup datum in GroupValues)
             {
-                if (datum.Code == int_0)
+                if (datum.Code == code)
                 {
                     return GroupValues.IndexOf(datum);
                 }
@@ -120,21 +120,21 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             };
         }
 
-        public void AddReplace(int int0, object object0)
+        public void AddReplace(int code, object object0)
         {
-            int num = IndexOfGroup(int0);
+            int num = IndexOfGroup(code);
             if (num == -1)
             {
-                _ = AddGroup(new DxfGroup(int0, object0));
+                _ = AddGroup(new DxfGroup(code, object0));
                 return;
             }
             GroupValues.RemoveAt(num);
-            InsertGroup(num, new DxfGroup(int0, object0));
+            InsertGroup(num, new DxfGroup(code, object0));
         }
 
-        public void AddData(int int0, object object0)
+        public void AddData(int code, object object0)
         {
-            _ = AddGroup(new DxfGroup(int0, object0));
+            _ = AddGroup(new DxfGroup(code, object0));
         }
 
         internal ArrayList GetChildren()

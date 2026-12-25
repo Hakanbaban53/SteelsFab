@@ -119,12 +119,12 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 : Empty;
         }
 
-        public void Offset(double double0, double double1)
+        public void Offset(double double0, double yWhole)
         {
             Left += double0;
-            Top += double1;
+            Top += yWhole;
             Right += double0;
-            Bottom += double1;
+            Bottom += yWhole;
         }
 
         public void Offset(ref double double0, ref double double1)

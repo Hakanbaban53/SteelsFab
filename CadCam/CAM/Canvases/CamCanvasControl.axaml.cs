@@ -132,7 +132,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
         {
             if (CanvasD2D.IsPanning && CanvasD2D.PanImage == null)
             {
-                UpdateRuler(bool4: true);
+                UpdateRuler(isPanning: true);
                 if (CurrentCanvas.GetAllLayerObjects().Count != 0)
                 {
                     CanvasD2D.PanImage = GeneratePanningImage((CamCanvas)CurrentCanvas);
@@ -623,7 +623,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             UpdateRuler();
         }
 
-        public void UpdateRuler(bool bool4 = false)
+        public void UpdateRuler(bool isPanning = false)
         {
             ResetRuler();
             float zoom = CanvasD2D.CanvasRenderTarget.Transform.M11;
@@ -644,7 +644,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             float_1 = rulerSize / zoom;
 
             SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF viewport = canvas.ViewPort;
-            if (bool4)
+            if (isPanning)
             {
                 viewport = new SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF(viewport.Left - viewport.Width, viewport.Top - viewport.Height,
                     viewport.Width * 3, viewport.Height * 3);

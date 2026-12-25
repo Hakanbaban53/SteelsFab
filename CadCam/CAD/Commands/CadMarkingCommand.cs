@@ -109,9 +109,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return IsMatching(unitPoint_, circle.CircleParam.CenterPoint);
         }
 
-        protected static bool IsSmallerThan(double double0, double double1)
+        protected static bool IsSmallerThan(double double0, double selectedMarkingValue)
         {
-            return double0.LessThanInPrecision(double1, 2);
+            return double0.LessThanInPrecision(selectedMarkingValue, 2);
         }
 
         protected static bool IsMatching(double double0, double double1)

@@ -409,8 +409,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     num2 = -90;
                     for (num = arcBisectorAngle - -90.0; num > Arc3Param.StartAngle; num += num2)
                     {
-                        double double_2 = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_2, Arc3Param.Radius, roundToWhole: false);
+                        double angle = ConversionHelper.DegressToRadians(num);
+                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, angle, Arc3Param.Radius, roundToWhole: false);
                         QuadrantSnapPoint item5 = new(this, unitPoint_2);
                         list.Add(item5);
                     }

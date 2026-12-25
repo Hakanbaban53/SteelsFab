@@ -344,8 +344,8 @@ namespace SteelsFab.CadCam.Shared.Core
             i = 0;
             for (int num = 45; i < 359; i += num)
             {
-                double double_2 = ConversionHelper.DegressToRadians(i);
-                UnitPoint unitPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, roundToWhole: false);
+                double angle = ConversionHelper.DegressToRadians(i);
+                UnitPoint unitPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle, CircleParam.Radius, roundToWhole: false);
                 ISnapPoint snapPoint2 = new VertexSnapPoint(this, unitPoint);
                 list.Add(snapPoint2);
             }

@@ -22,9 +22,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public Collection<TemporaryTrackPointData> TemporaryTrackPointData { get; } = [];
 
-        public void AddCadImage(string string4, RectangleF rectangleF2)
+        public void AddCadImage(string filePath, RectangleF rectangleF2)
         {
-            ImageTool? pending = ImageTool.GetImageTool(new ImageParameter(string4, rectangleF2));
+            ImageTool? pending = ImageTool.GetImageTool(new ImageParameter(filePath, rectangleF2));
             try
             {
                 if (pending != null)
@@ -221,9 +221,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         continue;
                     }
                 }
-                for (int num2 = 0; num2 < snapPoints.Count; num2++)
+                for (int index = 0; index < snapPoints.Count; index++)
                 {
-                    ISnapPoint snapPoint2 = snapPoints[num2];
+                    ISnapPoint snapPoint2 = snapPoints[index];
                     if (snapPoint2 != null)
                     {
                         snapPointDatas.Add(new SnapPointData
@@ -264,12 +264,12 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 : CommonEnums.SnapPointMode.Calculative;
         }
 
-        public void ShowTrackingObjectDetails(double double0, double double1, string string4)
+        public void ShowTrackingObjectDetails(double double0, double num, string uIMessage)
         {
             string text = string.Empty;
-            if (double1.GreaterThanInP4(0.0))
+            if (num.GreaterThanInP4(0.0))
             {
-                text = $"{string4}: {double1.RoundToThreePrecision().ToString(CurrentUICulture)} {ConfigurationSettings.MeasurementUnit}";
+                text = $"{uIMessage}: {num.RoundToThreePrecision().ToString(CurrentUICulture)} {ConfigurationSettings.MeasurementUnit}";
             }
             if (!double.IsNaN(double0))
             {

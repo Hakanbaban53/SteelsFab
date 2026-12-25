@@ -319,7 +319,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Dimension Smethod1(string string_5, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType, short short_1, string string_6)
+        private static Dimension Smethod1(string blockName, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType, short color, string string_6)
         {
             bool bool_ = false;
             if (string_6 == " ")
@@ -331,7 +331,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             {
                 string_6 = Smethod2(pointF_10, pointF_11, dimensionType);
             }
-            return new Dimension(string_5, pointF_10, pointF_11, pointF_12, pointF_13, pointF_14, pointF_15, pointF_16, dimensionType, short_1, string_6, bool_);
+            return new Dimension(blockName, pointF_10, pointF_11, pointF_12, pointF_13, pointF_14, pointF_15, pointF_16, dimensionType, color, string_6, bool_);
         }
 
         private static string Smethod2(System.Drawing.PointF firstPointF, System.Drawing.PointF secondPointF, CommonEnums.DimensionType dimensionType)

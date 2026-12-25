@@ -225,7 +225,7 @@ namespace SteelsFab.Desktop.Windows
                 if (mode == StandardPartWindowMode.CAM)
                 {
                     double double_ = Configuration.GetConfiguration().CuttingOffset / 2.0;
-                    offset = shape.Offset(double_, bool0: false, bool1: true);
+                    offset = shape.Offset(double_, isInsideOffset: false, bool1: true);
                     if (offset == null)
                     {
                         await PresentMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),

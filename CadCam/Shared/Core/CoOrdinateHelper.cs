@@ -83,11 +83,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public void ZoomPercentage(int int1)
+        public void ZoomPercentage(int zoomingFactorInPercentage)
         {
             _ = GetViewRectangle();
-            _ = (100.0 / int1) - double_0;
-            double_0 = 100.0 / int1;
+            _ = (100.0 / zoomingFactorInPercentage) - double_0;
+            double_0 = 100.0 / zoomingFactorInPercentage;
             Method0();
         }
 
@@ -114,14 +114,14 @@ namespace SteelsFab.CadCam.Shared.Core
             ZoomingFactorInPercentage = 100;
         }
 
-        public double ToUnitX(double double2)
+        public double ToUnitX(double width)
         {
-            return double2 * double_0;
+            return width * double_0;
         }
 
-        public double ToUnitY(double double2)
+        public double ToUnitY(double height)
         {
-            return double2 * double_0;
+            return height * double_0;
         }
 
         public static UnitPoint ToUnit(PointF pointF2)
@@ -185,7 +185,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public void SetUnitRectangle(RectangleF rectangleF2, int int1, int int2)
+        public void SetUnitRectangle(RectangleF rectangleF2, int firstDenominator, int secondDenominator)
         {
             if (rectangleF2.IsEmpty)
             {
@@ -215,8 +215,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             rectangleF_1 = new RectangleF(pointF, sizeF_);
             UnitPerPixel = 0.0;
-            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, int2));
-            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, int1));
+            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, secondDenominator));
+            double unitPerPixel = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, firstDenominator));
             if (num > unitPerPixel)
             {
                 UnitPerPixel = num;

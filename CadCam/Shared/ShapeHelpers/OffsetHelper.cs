@@ -14,13 +14,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             E1S2
         }
 
-        public static LineParameter OffsetLine(LineParameter lineParameter, double double0, bool bool0, CloseShapeTool closeShape)
+        public static LineParameter OffsetLine(LineParameter lineParameter, double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
             ArgumentNullException.ThrowIfNull(lineParameter);
-            return OffsetLine(lineParameter.StartPoint, lineParameter.EndPoint, double0, bool0, closeShape);
+            return OffsetLine(lineParameter.StartPoint, lineParameter.EndPoint, offsetBy, isInsideOffset, closeShape);
         }
 
-        public static LineParameter OffsetLine(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, bool bool0, CloseShapeTool closeShape)
+        public static LineParameter OffsetLine(UnitPoint unitPoint0, UnitPoint unitPoint1, double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoint0, unitPoint1);
             double num = LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0);
@@ -31,58 +31,58 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint unitPoint_4 = HitUtil.LineEndpoint(unitPoint_2, double_2, CommonConstants.InsideTestDistance, bool0: false);
             UnitPoint p;
             UnitPoint p2;
-            if (bool0)
+            if (isInsideOffset)
             {
                 ArgumentNullException.ThrowIfNull(closeShape);
                 if (closeShape.IsPointInside(unitPoint_3))
                 {
-                    p = HitUtil.LineEndpoint(unitPoint0, double_1, double0, bool0: false);
-                    p2 = HitUtil.LineEndpoint(unitPoint1, double_1, double0, bool0: false);
+                    p = HitUtil.LineEndpoint(unitPoint0, double_1, offsetBy, bool0: false);
+                    p2 = HitUtil.LineEndpoint(unitPoint1, double_1, offsetBy, bool0: false);
                 }
                 else
                 {
-                    p = HitUtil.LineEndpoint(unitPoint0, double_2, double0, bool0: false);
-                    p2 = HitUtil.LineEndpoint(unitPoint1, double_2, double0, bool0: false);
+                    p = HitUtil.LineEndpoint(unitPoint0, double_2, offsetBy, bool0: false);
+                    p2 = HitUtil.LineEndpoint(unitPoint1, double_2, offsetBy, bool0: false);
                 }
             }
             else
             {
                 ArgumentNullException.ThrowIfNull(closeShape);
                 bool flag = closeShape.IsPointInside(unitPoint_3);
-                bool flag2 = closeShape.IsPointInside(unitPoint_4);
-                if (flag && flag2)
+                bool isPointInside = closeShape.IsPointInside(unitPoint_4);
+                if (flag && isPointInside)
                 {
                     unitPoint_3 = HitUtil.LineEndpoint(unitPoint_2, double_1, CommonConstants.InsideTestDistancePointFive, bool0: false);
                     _ = HitUtil.LineEndpoint(unitPoint_2, double_2, CommonConstants.InsideTestDistancePointFive, bool0: false);
                 }
                 if (!closeShape.IsPointInside(unitPoint_3))
                 {
-                    p = HitUtil.LineEndpoint(unitPoint0, double_1, double0, bool0: false);
-                    p2 = HitUtil.LineEndpoint(unitPoint1, double_1, double0, bool0: false);
+                    p = HitUtil.LineEndpoint(unitPoint0, double_1, offsetBy, bool0: false);
+                    p2 = HitUtil.LineEndpoint(unitPoint1, double_1, offsetBy, bool0: false);
                 }
                 else
                 {
-                    p = HitUtil.LineEndpoint(unitPoint0, double_2, double0, bool0: false);
-                    p2 = HitUtil.LineEndpoint(unitPoint1, double_2, double0, bool0: false);
+                    p = HitUtil.LineEndpoint(unitPoint0, double_2, offsetBy, bool0: false);
+                    p2 = HitUtil.LineEndpoint(unitPoint1, double_2, offsetBy, bool0: false);
                 }
             }
             return new LineParameter(p, p2);
         }
 
-        public static ArcParameter OffsetArc(ArcParameter arcParameter0, double double0, bool bool0, CloseShapeTool closeShape)
+        public static ArcParameter OffsetArc(ArcParameter arcParameter0, double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
             ArgumentNullException.ThrowIfNull(arcParameter0);
             ArgumentNullException.ThrowIfNull(closeShape);
             ArcParameter arcParameter = new(arcParameter0.CenterPoint, arcParameter0.Radius, arcParameter0.StartAngle, arcParameter0.EndAngle);
             ArcParameter arcParameter2 = new(arcParameter0.CenterPoint, arcParameter0.Radius, arcParameter0.StartAngle, arcParameter0.EndAngle);
-            arcParameter.Radius += double0;
-            arcParameter2.Radius -= double0;
-            return bool0
+            arcParameter.Radius += offsetBy;
+            arcParameter2.Radius -= offsetBy;
+            return isInsideOffset
                 ? closeShape.IsPointOnOrInside(arcParameter2.ArcCenter) ? arcParameter2 : arcParameter
                 : !closeShape.IsPointOnOrInside(arcParameter.ArcCenter) ? arcParameter : arcParameter2;
         }
 
-        public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CommonEnums.EArc3PDirection eArc3PDirection0)
+        public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double offsetBy, bool bool0, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
             ArgumentNullException.ThrowIfNull(curveParameter0);
             CurveParameter curveParameter = new(curveParameter0.CenterPoint, curveParameter0.Radius, curveParameter0.StartAngle, curveParameter0.EndAngle)
@@ -95,15 +95,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 Direction = curveParameter0.Direction
             };
             CurveParameter curveParameter4 = curveParameter3;
-            curveParameter2.Radius += double0;
+            curveParameter2.Radius += offsetBy;
             curveParameter2.UpdatePointFromRAndPoints();
-            curveParameter4.Radius -= double0;
+            curveParameter4.Radius -= offsetBy;
             curveParameter4.UpdatePointFromRAndPoints();
             bool flag = eArc3PDirection0 == curveParameter0.Direction;
             return bool0 ? flag ? curveParameter4 : curveParameter2 : flag ? curveParameter2 : curveParameter4;
         }
 
-        public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CloseShapeTool closeShape)
+        public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)
         {
             ArgumentNullException.ThrowIfNull(curveParameter0);
             ArgumentNullException.ThrowIfNull(closeShape);
@@ -117,11 +117,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 Direction = curveParameter0.Direction
             };
             CurveParameter curveParameter4 = curveParameter3;
-            curveParameter2.Radius += double0;
+            curveParameter2.Radius += offsetBy;
             curveParameter2.UpdatePointFromRAndPoints();
-            curveParameter4.Radius -= double0;
+            curveParameter4.Radius -= offsetBy;
             curveParameter4.UpdatePointFromRAndPoints();
-            return bool0
+            return isInsideOffset
                 ? closeShape.IsPointOnOrInside(curveParameter4.ArcCenter) ? curveParameter4 : curveParameter2
                 : !closeShape.IsPointOnOrInside(curveParameter2.ArcCenter) ? curveParameter2 : curveParameter4;
         }
@@ -140,11 +140,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint unitPoint = polygonParam.Points[0];
             UnitPoint unitPoint_ = polygonParam.Points[1];
             double num = LineHelper.LineAngleR(unitPoint, unitPoint_, 0.0);
-            UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoint, unitPoint_);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_2, num + (Math.PI / 2.0), offsetBy, roundToWhole: false);
-            UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint2, num, 1.0, roundToWhole: false);
-            UnitPoint unitPoint_4 = LineHelper.LinesIntersectPoint(polygonParam.CenterPoint, unitPoint, unitPoint2, unitPoint_3, bool0: true, bool1: true);
-            offsetBy = PointHelper.Distance(unitPoint_4, unitPoint);
+            UnitPoint start = LineHelper.LineMidpointWhole(unitPoint, unitPoint_);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(start, num + (Math.PI / 2.0), offsetBy, roundToWhole: false);
+            UnitPoint secondUnitPoint = HitUtil.LineEndpointFloating(unitPoint2, num, 1.0, roundToWhole: false);
+            UnitPoint firstUnitPoint = LineHelper.LinesIntersectPoint(polygonParam.CenterPoint, unitPoint, unitPoint2, secondUnitPoint, bool0: true, bool1: true);
+            offsetBy = PointHelper.Distance(firstUnitPoint, unitPoint);
             PolygonParameter polygonParameter = new(polygonParam.Points, polygonParam.CenterPoint, polygonParam.Radius, polygonParam.Sides, polygonParam.InclinedAngle);
             polygonParameter.Radius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
             int num2 = 360 / polygonParameter.Sides;

@@ -69,12 +69,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             camCanvas.MCommandHelper.HandleCancelMove();
             _ = Configuration.GetConfiguration();
             _ = ExportDirectory;
-            string? string_0 = ExportFileNameOnly;
+            string? stem = ExportFileNameOnly;
             SheetHelper.ExecuteOnSheets(camCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, bool_0) =>
             {
                 if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
                 {
-                    string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_0, CurrentFileExtension, sheetInfo_0);
+                    string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, stem, int_0, bool_0, CurrentFileExtension, sheetInfo_0);
                     Method3(string_1, sheetInfo_0.ToolPath);
                 }
             }, (wpfcamCanvas_0, sheetInfo_0, int_0) =>
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
                 {
                     bool bool_ = wpfcamCanvas_0.MultiSheetFileNames.Count > 1;
-                    string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_, CurrentFileExtension, sheetInfo_0);
+                    string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, stem, int_0, bool_, CurrentFileExtension, sheetInfo_0);
                     Method3(string_1, sheetInfo_0.ToolPath);
                 }
             }, bool0: true);
@@ -180,13 +180,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         continue;
                     }
                     List<IDrawObject> drawingObjects = ((CloseShapeParameter)closeShapeTool.ShapeParam).DrawingObjects;
-                    for (int num2 = 0; num2 < drawingObjects.Count; num2++)
+                    for (int index = 0; index < drawingObjects.Count; index++)
                     {
-                        if (drawingObjects[num2].ShapeParam.Bevel is { } bevel)
+                        if (drawingObjects[index].ShapeParam.Bevel is { } bevel)
                         {
                             num = bevel.CAxisEndAngle;
                         }
-                        drawingObjects[num2].GetLXDEntity(list3, unitPoint);
+                        drawingObjects[index].GetLXDEntity(list3, unitPoint);
                     }
                     text = string.Empty;
                     if (item.LeadOutObject is { } leadOutObject && leadOutObject.ShapeParam.Bevel is { } leadOutBevel)
@@ -284,13 +284,13 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             if (bevelCuttingType0 != BevelCuttingType.Side && ibevel0 != null)
             {
-                double double_1 = (bevelCuttingType0 == BevelCuttingType.Top) ? ibevel0.TopAngle : ibevel0.BottomAngle;
-                double_1 = BevelDAngleRange.ValidateDAngle(double_1);
+                double dAngle = (bevelCuttingType0 == BevelCuttingType.Top) ? ibevel0.TopAngle : ibevel0.BottomAngle;
+                dAngle = BevelDAngleRange.ValidateDAngle(dAngle);
                 string result = string.Empty;
-                if (double_1 != 0.0)
+                if (dAngle != 0.0)
                 {
                     double num = double0;
-                    double num2 = double_1;
+                    double num2 = dAngle;
                     string arg = (num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num));
                     string arg2 = (num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2));
                     result = string.Format(System.Globalization.CultureInfo.CurrentCulture, DefaultBevelFormat, arg, arg2);

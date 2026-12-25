@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return Method0(_Degree, _ReferencePoint, canvas);
         }
 
-        private bool Method0(double double_0, UnitPoint unitPoint, ICanvas canvas)
+        private bool Method0(double degree, UnitPoint unitPoint, ICanvas canvas)
         {
             if (_DrawingObjects.IsNullOrEmpty())
             {
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             foreach (IDrawObject drawingObject in _DrawingObjects)
             {
-                drawingObject.RotateShape(double_0, unitPoint);
+                drawingObject.RotateShape(degree, unitPoint);
                 drawingObject.UpdateInRTree();
             }
             canvas.DataModel.UpdateRTree();

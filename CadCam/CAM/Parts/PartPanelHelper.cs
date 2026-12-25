@@ -317,7 +317,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return commonCutPartInfo;
         }
 
-        public static int GetRemainingShapeCount(IPartInfo ipartInfo0, int int0)
+        public static int GetRemainingShapeCount(IPartInfo ipartInfo0, int currentSheetReplicateCount)
         {
             if (ipartInfo0 is SinglePartInfo)
             {
@@ -337,7 +337,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                     }
                 }
             }
-            return num / int0;
+            return num / currentSheetReplicateCount;
         }
 
         public static bool LoadPartObjectsToCanvasForManualNesting(IPartInfo ipartInfo0, CamCanvas wpfcamCanvas0)
@@ -561,11 +561,11 @@ namespace SteelsFab.CadCam.CAM.Parts
             for (int i = 0; i < partInfos.Count; i++)
             {
                 IPartInfo partInfo = partInfos[i];
-                string string_0 = partInfo.RequireData();
+                string path = partInfo.RequireData();
                 string empty = string.Empty;
                 if (partInfo is GroupedPartInfo groupedPartInfo)
                 {
-                    empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(string_0));
+                    empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(path));
                     if (partInfo.Part is CAMShapeTool)
                     {
                         ((CAMShapeTool)partInfo.Part).Data = empty;
@@ -581,19 +581,19 @@ namespace SteelsFab.CadCam.CAM.Parts
                 else if (partInfo is ConnectedPartInfo)
                 {
                     List<IDrawObject> list2 = [];
-                    empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(string_0));
+                    empty = ApplicationExtensions.GetUniqueTmpGroupPartFileName(Path.GetExtension(path));
                     if (partInfo.Part is CAMShapeTool)
                     {
                         ((CAMShapeTool)partInfo.Part).Data = empty;
                     }
                     list2.Add(partInfo.RequirePart());
-                    _ = DrawingFileFormats.ForPath(string_0).Save(list2, empty);
+                    _ = DrawingFileFormats.ForPath(path).Save(list2, empty);
                 }
                 else
                 {
                     List<IDrawObject> list3 = [];
                     CAMShapeTool cAMShapeTool = (CAMShapeTool)partInfo.RequirePart();
-                    empty = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueTmpStandardPartFileName(Path.GetExtension(string_0)));
+                    empty = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueTmpStandardPartFileName(Path.GetExtension(path)));
                     if (partInfo is SinglePartInfo { RealPart: CAMShapeTool original })
                     {
                         CAMShapeTool copy = (CAMShapeTool)original.Clone();
@@ -616,13 +616,13 @@ namespace SteelsFab.CadCam.CAM.Parts
                     {
                         list3.AddRange(cAMShapeTool.GetDrawingObjects());
                     }
-                    _ = DrawingFileFormats.ForPath(string_0).Save(list3, empty);
+                    _ = DrawingFileFormats.ForPath(path).Save(list3, empty);
                 }
                 partInfo.Data = empty;
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
                 wpfcamCanvas0.PartsCollection.Add(partInfo);
                 foreach (CAMShapeTool camShape in from camshapeTool_0 in wpfcamCanvas0.GetCamShapes()
-                                                  where camshapeTool_0.Data != null && camshapeTool_0.Data.Equals(string_0)
+                                                  where camshapeTool_0.Data != null && camshapeTool_0.Data.Equals(path)
                                                   select camshapeTool_0)
                 {
                     camShape.Data = empty;

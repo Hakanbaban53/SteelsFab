@@ -315,8 +315,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                double double_3 = ConversionHelper.DegressToRadians(arcTool2.ArcParam.EndAngle + 180.0);
-                UnitPoint c2 = HitUtil.LineEndpointFloating(leadPoint_0.LiloPointOnShape, double_3, dialogInput4.Radius, roundToWhole: false);
+                double angle = ConversionHelper.DegressToRadians(arcTool2.ArcParam.EndAngle + 180.0);
+                UnitPoint c2 = HitUtil.LineEndpointFloating(leadPoint_0.LiloPointOnShape, angle, dialogInput4.Radius, roundToWhole: false);
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dialogInput4.Radius, dialogInput4.Double_0);
                 double double_4 = (360.0 + arcTool2.ArcParam.EndAngle - arcSweepAngle2) % 360.0;
                 UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, double_4, bool0: true);

@@ -7,7 +7,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     internal partial class ArcHelper
     {
         internal static UnitPoint[] SampleCurve(UnitPoint center, double radius, UnitPoint start, UnitPoint end,
-            double num, double num2, double sweep, bool clockwise, int int_0)
+            double num, double endAngle, double sweep, bool clockwise, int samplePoints)
         {
             double xWhole = center.XWhole;
             double yWhole = center.YWhole;
@@ -15,25 +15,25 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 num += 360.0;
             }
-            if (num2 < 0.0)
+            if (endAngle < 0.0)
             {
-                num2 += 360.0;
+                endAngle += 360.0;
             }
             num %= 360.0;
-            num2 %= 360.0;
+            endAngle %= 360.0;
             List<UnitPoint> list = [];
             double num3 = Math.Abs(sweep);
-            double num4 = num3 / int_0 * (Math.PI / 180.0);
+            double num4 = num3 / samplePoints * (Math.PI / 180.0);
             if (num4 < 0.0)
             {
                 num4 = Math.PI / 180.0;
             }
-            int num5 = int_0 - 2;
+            int num5 = samplePoints - 2;
             double num6 = num * (Math.PI / 180.0);
-            double num7 = num2 * (Math.PI / 180.0);
+            double num7 = endAngle * (Math.PI / 180.0);
             if (clockwise)
             {
-                if (num < num2)
+                if (num < endAngle)
                 {
                     double num8 = num6 - num4;
                     while (num8 >= 0.0 && list.Count != num5)
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                 }
             }
-            else if (num > num2)
+            else if (num > endAngle)
             {
                 for (double num11 = num6 + num4; num11 <= Math.PI * 2.0; num11 += num4)
                 {

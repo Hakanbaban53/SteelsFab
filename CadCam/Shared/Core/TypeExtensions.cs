@@ -400,13 +400,13 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static void FilterShapes(this IReadOnlyList<IDrawObject> list0, out List<IDrawObject> list1, out List<IDrawObject> list2, out List<IDrawObject> list3)
+        public static void FilterShapes(this IReadOnlyList<IDrawObject> firstDrawObjects, out List<IDrawObject> secondDrawObjects, out List<IDrawObject> thirdDrawObjects, out List<IDrawObject> fourthDrawObjects)
         {
-            list1 = [];
-            list2 = [];
-            list3 = [];
-            ArgumentNullException.ThrowIfNull(list0);
-            foreach (IDrawObject item in list0)
+            secondDrawObjects = [];
+            thirdDrawObjects = [];
+            fourthDrawObjects = [];
+            ArgumentNullException.ThrowIfNull(firstDrawObjects);
+            foreach (IDrawObject item in firstDrawObjects)
             {
                 switch (item.OperationMode.Mode)
                 {
@@ -416,36 +416,36 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.EOperationMode.CommonCutConsider:
                     case CommonEnums.EOperationMode.CommoncutIgnore:
                     default:
-                        list1.Add(item);
+                        secondDrawObjects.Add(item);
                         break;
                     case CommonEnums.EOperationMode.Marking:
-                        list2.Add(item);
+                        thirdDrawObjects.Add(item);
                         break;
                     case CommonEnums.EOperationMode.OpenShape:
-                        list3.Add(item);
+                        fourthDrawObjects.Add(item);
                         break;
                 }
             }
         }
 
-        public static void FilterShapes(this IReadOnlyList<CloseShapeTool> list0, out List<CloseShapeTool> list1, out List<CloseShapeTool> list2, out List<CloseShapeTool> list3)
+        public static void FilterShapes(this IReadOnlyList<CloseShapeTool> firstCloseShapes, out List<CloseShapeTool> secondCloseShapes, out List<CloseShapeTool> thirdCloseShapes, out List<CloseShapeTool> fourthCloseShapes)
         {
-            list1 = [];
-            list2 = [];
-            list3 = [];
-            ArgumentNullException.ThrowIfNull(list0);
-            foreach (CloseShapeTool item in list0)
+            secondCloseShapes = [];
+            thirdCloseShapes = [];
+            fourthCloseShapes = [];
+            ArgumentNullException.ThrowIfNull(firstCloseShapes);
+            foreach (CloseShapeTool item in firstCloseShapes)
             {
                 switch (item.OperationMode.Mode)
                 {
                     case CommonEnums.EOperationMode.Cutting:
-                        list1.Add(item);
+                        secondCloseShapes.Add(item);
                         break;
                     case CommonEnums.EOperationMode.Marking:
-                        list2.Add(item);
+                        thirdCloseShapes.Add(item);
                         break;
                     case CommonEnums.EOperationMode.OpenShape:
-                        list3.Add(item);
+                        fourthCloseShapes.Add(item);
                         break;
                     case CommonEnums.EOperationMode.Loop:
                     case CommonEnums.EOperationMode.MicroJoint:

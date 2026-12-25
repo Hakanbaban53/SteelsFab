@@ -14,17 +14,17 @@ namespace SteelsFab.CadCam.CAM.Bevel
             Max = Configuration.GetConfiguration().PipeMaxDAxis;
         }
 
-        public static double ValidateDAngle(double double2)
+        public static double ValidateDAngle(double dAngle)
         {
-            if (double2 < Min)
+            if (dAngle < Min)
             {
-                double2 = Min;
+                dAngle = Min;
             }
-            else if (double2 > Max)
+            else if (dAngle > Max)
             {
-                double2 = Max;
+                dAngle = Max;
             }
-            return double2.RoundToThreePrecision();
+            return dAngle.RoundToThreePrecision();
         }
     }
 }

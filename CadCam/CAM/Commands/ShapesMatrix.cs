@@ -45,9 +45,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             TempHoles = [];
         }
 
-        public void AddShapesMatrixEntry(UnitPoint unitPoint, List<string> list4, CloseShapeTool closeShape, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? list5 = null)
+        public void AddShapesMatrixEntry(UnitPoint unitPoint, List<string> sameLineIds, CloseShapeTool closeShape, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? list5 = null)
         {
-            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint, list4, closeShape, camshapeTool0, commonCutType0, list5));
+            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint, sameLineIds, closeShape, camshapeTool0, commonCutType0, list5));
         }
 
         public bool CheckIsAllotedCenterPoint(UnitPoint unitPoint)
@@ -56,9 +56,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return num > -1;
         }
 
-        public bool CheckIsAllotedLocation(UnitPoint unitPoint0)
+        public bool CheckIsAllotedLocation(UnitPoint secondUnitPoint)
         {
-            int num = GetOriginalShapeLocations.FindIndex(unitPoint_1 => unitPoint_1.EqualsInPrecision(unitPoint0, 0.09));
+            int num = GetOriginalShapeLocations.FindIndex(unitPoint => unitPoint.EqualsInPrecision(secondUnitPoint, 0.09));
             return num > -1;
         }
 
@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public bool IsIntersectWithEntries(IEnumerable<UnitPoint> ienumerable0)
         {
-            return ShapesMatrixEntries.Select(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, bool0: false, 0.1) && closeShape.IsPointInside(unitPoint)));
+            return ShapesMatrixEntries.Select(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, isAllPoints: false, 0.1) && closeShape.IsPointInside(unitPoint)));
         }
 
     }

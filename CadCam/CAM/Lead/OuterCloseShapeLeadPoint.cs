@@ -93,13 +93,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool useManualLeadInLeadOutSettings = updateLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
             MOldLeadPoint = updateLeadPointInput0.OldLeadPoint;
             bool flag2 = false;
-            bool flag3 = false;
+            bool canUseAlternativeLeadSettings = false;
             if (useManualLeadInLeadOutSettings && !flag)
             {
                 LeadPoint leadPoint_ = this;
                 if (LeadStrategyHelper.TryCopyModifiedState(this, MOldLeadPoint))
                 {
-                    if (!flag3)
+                    if (!canUseAlternativeLeadSettings)
                     {
                         LeadHelper.ApplyLeadSettings(ref leadPoint_, updateLeadPointInput0.Configuration.DefaultLeadSettings);
                     }
@@ -112,11 +112,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     LeadHelper.CopyModifiedLeadDimensions(leadPoint_, MOldLeadPoint, DrawObjects, double0);
                 }
-                flag2 = ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, flag3, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt);
+                flag2 = ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, canUseAlternativeLeadSettings, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt);
             }
             else
             {
-                flag2 = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, flag3, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt, flag);
+                flag2 = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, canUseAlternativeLeadSettings, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt, flag);
             }
             MOldLeadPoint = null;
             updateLeadPointInput0.IsValid = flag2;
@@ -146,9 +146,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             MOldLeadPoint = oldLeadPoint;
             DrawObjects = oldLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
-            bool bool_1 = HasSideAndBevelTransition(closeShapeTool);
+            bool hasSideAndBevelTransition = HasSideAndBevelTransition(closeShapeTool);
             bool bool_2 = false;
-            bool bool_3 = false;
+            bool useAlternativeSettings = false;
             if (oldLeadPoint.IsModified)
             {
                 CopyValuesFromLeadPoint(oldLeadPoint);
@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LiloPointOnShape = oldLeadPoint.LiloPointOnShape;
             SetManualCuttingDirectionSettings(updateLeadPointInput0);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            bool outerCloseShapeLeadPointForCuttingDirection = LeadStrategyHelper.GetOuterCloseShapeLeadPointForCuttingDirection(this, updateLeadPointInput0, ref bool_2, bool_3, double0, bool_1);
+            bool outerCloseShapeLeadPointForCuttingDirection = LeadStrategyHelper.GetOuterCloseShapeLeadPointForCuttingDirection(this, updateLeadPointInput0, ref bool_2, useAlternativeSettings, double0, hasSideAndBevelTransition);
             updateLeadPointInput0.IsValid = outerCloseShapeLeadPointForCuttingDirection;
             updateLeadPointInput0.IsAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
             CuttingDrawingObjects = null;

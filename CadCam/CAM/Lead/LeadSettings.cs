@@ -89,12 +89,12 @@ namespace SteelsFab.CadCam.CAM.Lead
         [LegacyName("menmDefaultDirection")]
         public CommonEnums.ERotationDirection DefaultDirectionEnum { get; set; } = CommonEnums.ERotationDirection.CW;
 
-        public void InitializeSettingsFromDB(int int0, bool bool0, bool bool1)
+        public void InitializeSettingsFromDB(int materialThicknessId, bool bool0, bool isLaser)
         {
             if (!bool0)
             {
                 MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider = MaterialLeadSettingsDataProvider.Instance;
-                MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingRow = materialLeadSettingsDataProvider.GetMaterialLeadSettingRow(int0);
+                MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingRow = materialLeadSettingsDataProvider.GetMaterialLeadSettingRow(materialThicknessId);
                 if (materialLeadSettingRow != null)
                 {
                     if (materialLeadSettingRow.IsCalculatedUsingFormulas)
@@ -118,13 +118,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     else
                     {
-                        ApplyFormulaValues(int0, bool1);
+                        ApplyFormulaValues(materialThicknessId, isLaser);
                     }
                 }
                 return;
             }
             MaterialAlternativeLeadSettingsDataProvider materialAlternativeLeadSettingsDataProvider = MaterialAlternativeLeadSettingsDataProvider.Instance;
-            MaterialDataSet.MaterialAlternativeLeadSettingsRow materialLeadSettingRow2 = materialAlternativeLeadSettingsDataProvider.GetMaterialLeadSettingRow(int0);
+            MaterialDataSet.MaterialAlternativeLeadSettingsRow materialLeadSettingRow2 = materialAlternativeLeadSettingsDataProvider.GetMaterialLeadSettingRow(materialThicknessId);
             if (materialLeadSettingRow2 != null)
             {
                 if (materialLeadSettingRow2.IsCalculatedUsingFormulas)
@@ -148,7 +148,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    ApplyFormulaValues(int0, bool1);
+                    ApplyFormulaValues(materialThicknessId, isLaser);
                 }
             }
         }
@@ -169,9 +169,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             InnerLeadOutLength = configMeasurementUnitConverter.GetConvertedValue(InnerLeadOutLength);
         }
 
-        private void ApplyFormulaValues(int int_0, bool bool_0)
+        private void ApplyFormulaValues(int materialThicknessId, bool isLaser)
         {
-            LeadValues? leadSettingsFromFormulas = LeadSettingsHelper.GetLeadSettingsFromFormulas(int_0, bool_0);
+            LeadValues? leadSettingsFromFormulas = LeadSettingsHelper.GetLeadSettingsFromFormulas(materialThicknessId, isLaser);
             if (leadSettingsFromFormulas != null)
             {
                 OuterLeadInAngle = leadSettingsFromFormulas.OuterLeadInAngle;

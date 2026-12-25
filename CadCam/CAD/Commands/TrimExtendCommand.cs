@@ -140,8 +140,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 UnitPoint unitPoint_ = new(lineParameter2.EndPoint);
                 UnitPoint unitPoint_2 = new(lineParameter.StartPoint);
                 UnitPoint unitPoint_3 = new(lineParameter.EndPoint);
-                UnitPoint unitPoint2 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
-                if (unitPoint2 == UnitPoint.Empty)
+                UnitPoint intersectionPoint = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
+                if (intersectionPoint == UnitPoint.Empty)
                 {
                     UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: false);
                     if (!(apparentIntersectPoint == UnitPoint.Empty))
@@ -151,7 +151,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else
                 {
-                    lineParameter2.AdjustEndPointsToInsterSection(value, unitPoint2);
+                    lineParameter2.AdjustEndPointsToInsterSection(value, intersectionPoint);
                 }
             }
         }

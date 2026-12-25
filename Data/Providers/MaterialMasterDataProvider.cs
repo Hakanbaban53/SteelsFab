@@ -43,31 +43,31 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the editable material view to a machine and sets the default for new rows.</summary>
-        public DataView GetMaterialMasters(int int1)
+        public DataView GetMaterialMasters(int selectedMachineId)
         {
-            int_0 = int1;
+            int_0 = selectedMachineId;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialMaster.DefaultView;
-            defaultView.RowFilter = string.Create(CultureInfo.InvariantCulture, $"MachineId={int1}");
+            defaultView.RowFilter = string.Create(CultureInfo.InvariantCulture, $"MachineId={selectedMachineId}");
             defaultView.AllowNew = true;
             return defaultView;
         }
 
         /// <summary>Gets the density of a material in the metric catalog.</summary>
-        public static double GetMaterialDensityMm(int int1)
+        public static double GetMaterialDensityMm(int materialId)
         {
-            return MaterialDataProvider.ReadMaterialDensity(false, int1);
+            return MaterialDataProvider.ReadMaterialDensity(false, materialId);
         }
 
         /// <summary>Gets the density of a material in the inch catalog.</summary>
-        public static double GetMaterialDensityInch(int int1)
+        public static double GetMaterialDensityInch(int materialId)
         {
-            return MaterialDataProvider.ReadMaterialDensity(true, int1);
+            return MaterialDataProvider.ReadMaterialDensity(true, materialId);
         }
 
         /// <summary>Gets the name of a material in the active catalog.</summary>
-        public static string GetMaterialName(int int1)
+        public static string GetMaterialName(int materialId)
         {
-            return MaterialDataProvider.MaterialDataSet.MaterialMaster.FindByMaterialId(int1)?.Field<string>("MaterialName") ?? string.Empty;
+            return MaterialDataProvider.MaterialDataSet.MaterialMaster.FindByMaterialId(materialId)?.Field<string>("MaterialName") ?? string.Empty;
         }
 
         /// <summary>Gets the identifier of a material's machine in the current culture.</summary>
@@ -84,10 +84,10 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Gets the material identifiers and names for the specified machine.</summary>
-        public Dictionary<int, string> GetMaterialMasterByMachineId(int int1)
+        public Dictionary<int, string> GetMaterialMasterByMachineId(int selectedMachineId)
         {
             Dictionary<int, string> dictionary = [];
-            DataView materialMasters = GetMaterialMasters(int1);
+            DataView materialMasters = GetMaterialMasters(selectedMachineId);
             foreach (DataRowView item in materialMasters)
             {
                 if (item.Row is MaterialDataSet.MaterialMasterRow row)

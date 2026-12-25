@@ -67,32 +67,32 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return true;
         }
 
-        private static CAMShapeTool? Method2(IModel model, string string_0)
+        private static CAMShapeTool? Method2(IModel model, string camShapeUniqId)
         {
-            return model.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+            return model.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(camShapeUniqId, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
-        private static CloseShapeTool? Method3(IModel model, string string_0, string string_1)
+        private static CloseShapeTool? Method3(IModel model, string camShapeUniqId, string closeShapeId)
         {
-            CAMShapeTool? cAMShapeTool = Method2(model, string_0);
+            CAMShapeTool? cAMShapeTool = Method2(model, camShapeUniqId);
             if (cAMShapeTool != null)
             {
                 CloseShapeTool? result = null;
-                if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id == string_1)
+                if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Id == closeShapeId)
                 {
                     result = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                 }
-                else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(closeShapeTool_0 => closeShapeTool_0.Id == string_1))
+                else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(closeShapeTool_0 => closeShapeTool_0.Id == string_1);
+                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId);
                 }
-                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == string_1))
+                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == string_1);
+                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId);
                 }
-                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == string_1))
+                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == string_1);
+                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(closeShapeTool_0 => closeShapeTool_0.Id == closeShapeId);
                 }
                 return result;
             }

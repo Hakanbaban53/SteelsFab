@@ -316,7 +316,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = updateLeadPointInput?.Configuration
                 ?? newLeadPointManuallyInput?.Configuration
                 ?? throw new InvalidOperationException("The lead input has no configuration.");
-            double num12 = LeadFormulas.Smethod1(configuration, !bool_0);
+            double cuttingOffset = LeadFormulas.Smethod1(configuration, !bool_0);
             CommonEnums.EShape eShape_ = ShapeHelper.DetectShapeType(list_);
             _ = ShapeHelper.GetShapeReferencePoint(eShape_, list_);
             bool flag13 = false;
@@ -430,17 +430,17 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             if (drawObject5.ObjectType == CommonEnums.EShape.Circle)
                             {
-                                leadInRadius = 2.0 * num12;
+                                leadInRadius = 2.0 * cuttingOffset;
                                 double_4 = leadInRadius * 2.0 * 3.14 / 2.0;
-                                leadOutRadius = 2.0 * num12;
+                                leadOutRadius = 2.0 * cuttingOffset;
                                 double_5 = leadOutRadius * 2.0 * 3.14 / 4.0;
                             }
                             else
                             {
-                                leadInRadius = 3.0 * num12;
+                                leadInRadius = 3.0 * cuttingOffset;
                                 double_4 = leadInRadius * 2.0 * 3.14 / 5.0;
-                                leadOutRadius = 3.0 * num12;
-                                double_5 = 1.5 * num12;
+                                leadOutRadius = 3.0 * cuttingOffset;
+                                double_5 = 1.5 * cuttingOffset;
                             }
                             leadPoint_0.LeadInRadius = leadInRadius;
                             leadPoint_0.LeadOutRadius = leadOutRadius;
@@ -490,7 +490,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoint_0.IsLeadOutAsArcSelected = false;
                     if (!leadPoint_0.IsModified && !flag13)
                     {
-                        leadInRadius = 3.0 * num12;
+                        leadInRadius = 3.0 * cuttingOffset;
                         double_4 = leadInRadius * 2.0 * 3.14 / 5.0;
                         BevelCuttingType bevelCuttingType = BevelCuttingType.Side;
                         if (newLeadPointManuallyInput != null)
@@ -1401,12 +1401,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 EllipseTool? ellipseTool = ellipse;
                                 CommonEnums.EArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
-                                double num15 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
-                                num15 += CommonConstants.MMScan;
+                                double length = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
+                                length += CommonConstants.MMScan;
                                 List<IDrawObject> list2 = [];
                                 list2 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
                                 list2 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, eArc3PDirection_);
-                                LineTool? ellipsePolyLineAtAngle = EllipseHelper.GetEllipsePolyLineAtAngle(list2, num15, ellipseTool.EllipseParam.CenterPoint, num);
+                                LineTool? ellipsePolyLineAtAngle = EllipseHelper.GetEllipsePolyLineAtAngle(list2, length, ellipseTool.EllipseParam.CenterPoint, num);
                                 if (ellipsePolyLineAtAngle != null)
                                 {
                                     IDrawObject drawObject6 = ellipsePolyLineAtAngle;
@@ -1417,9 +1417,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         drawObject6 = list2[num16];
                                     }
                                     leadPoint_0.LiloPointOnShape = ellipsePolyLineAtAngle.LineParam.StartPoint;
-                                    UnitPoint unitPoint_4 = drawObject6.ShapeParam.Points[0];
-                                    UnitPoint unitPoint_5 = drawObject6.ShapeParam.Points[1];
-                                    num = LineHelper.LineAngle(unitPoint_4, unitPoint_5);
+                                    UnitPoint firstUnitPoint = drawObject6.ShapeParam.Points[0];
+                                    UnitPoint secondUnitPoint = drawObject6.ShapeParam.Points[1];
+                                    num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
                                     if (bool_0)
                                     {
                                         if (flag7)
@@ -1585,7 +1585,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint_0.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
                         if (flag16)
                         {
-                            List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_0.DrawObjects, leadPoint_0.CuttingDirection, bool2: true, bool3: false);
+                            List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_0.DrawObjects, leadPoint_0.CuttingDirection, isOuterShape: true, bool3: false);
                             if (list3 == null)
                             {
                                 flag17 = false;
@@ -1603,7 +1603,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         if (LeadHelper.HasLeadInPoint(leadPoint_0))
                         {
-                            LeadHelper.SetPiercingHoleForLead(leadPoint_0, num12, configuration.IsLaserMachine);
+                            LeadHelper.SetPiercingHoleForLead(leadPoint_0, cuttingOffset, configuration.IsLaserMachine);
                         }
                         if (leadPoint_0.IsGeneratedBasedOnNewStrategy)
                         {

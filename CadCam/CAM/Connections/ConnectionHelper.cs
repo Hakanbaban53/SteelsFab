@@ -33,37 +33,37 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
         }
 
-        public static IReadOnlyList<List<IDrawObject>> GetConnectedObjectsCollection(double double0, List<IDrawObject> list0)
+        public static IReadOnlyList<List<IDrawObject>> GetConnectedObjectsCollection(double tolerance, List<IDrawObject> segments)
         {
-            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(segments);
             IDrawObject? drawObject = null;
             StartPointEndPointPair? startPointEndPointPair = null;
             List<IDrawObject> list = [];
-            List<List<IDrawObject>> list2 = [];
-            List<StartPointEndPointPair?> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(list0);
+            List<List<IDrawObject>> drawObjects = [];
+            List<StartPointEndPointPair?> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(segments);
             List<UnitPoint> unitPoints = [];
-            while (list0.Count > 0)
+            while (segments.Count > 0)
             {
                 if (drawObject == null)
                 {
-                    drawObject = list0[0];
+                    drawObject = segments[0];
                     startPointEndPointPair = startPointEdnPointPairCollection[0];
-                    list0.RemoveAt(0);
+                    segments.RemoveAt(0);
                     startPointEdnPointPairCollection.RemoveAt(0);
                     list.Add(drawObject);
                 }
-                ConnectionCandidate? @class = Smethod0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, unitPoints);
+                ConnectionCandidate? @class = Smethod0(tolerance, startPointEndPointPair, startPointEdnPointPairCollection, segments, unitPoints);
                 if (@class == null || startPointEdnPointPairCollection[@class.Index] is not { } connectedEndpoints)
                 {
                     drawObject = null;
                     startPointEndPointPair = null;
-                    list2.Add(list);
+                    drawObjects.Add(list);
                     list = [];
                     continue;
                 }
                 drawObject = @class.IDrawObject_0;
                 startPointEndPointPair = connectedEndpoints;
-                list0.RemoveAt(@class.Index);
+                segments.RemoveAt(@class.Index);
                 startPointEdnPointPairCollection.RemoveAt(@class.Index);
                 switch (@class.Enum13_0)
                 {
@@ -90,12 +90,12 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
             if (!list.IsNullOrEmpty())
             {
-                list2.Add(list);
+                drawObjects.Add(list);
             }
-            return list2;
+            return drawObjects;
         }
 
-        private static ConnectionCandidate? Smethod0(double double_0, StartPointEndPointPair? startPointEndPointPair, List<StartPointEndPointPair?> startPointEndPointPairs, List<IDrawObject> drawObjects, List<UnitPoint> unitPoints)
+        private static ConnectionCandidate? Smethod0(double tolerance, StartPointEndPointPair? startPointEndPointPair, List<StartPointEndPointPair?> startPointEndPointPairs, List<IDrawObject> drawObjects, List<UnitPoint> unitPoints)
         {
             if (startPointEndPointPair == null || drawObjects.Count == 0)
             {
@@ -103,11 +103,11 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
             int count = drawObjects.Count;
             ConnectionCandidate?[] class1249_0 = new ConnectionCandidate?[count];
-            _ = Parallel.For(0, count, int_0 =>
+            _ = Parallel.For(0, count, index =>
             {
-                if (startPointEndPointPairs[int_0] is { } candidateEndpoints)
+                if (startPointEndPointPairs[index] is { } candidateEndpoints)
                 {
-                    class1249_0[int_0] = Smethod3(int_0, double_0, startPointEndPointPair, candidateEndpoints, drawObjects[int_0]);
+                    class1249_0[index] = Smethod3(index, tolerance, startPointEndPointPair, candidateEndpoints, drawObjects[index]);
                 }
             });
             return !Smethod2(class1249_0, unitPoints) ? null : Smethod4(class1249_0);
@@ -137,20 +137,20 @@ namespace SteelsFab.CadCam.CAM.Connections
             return false;
         }
 
-        private static ConnectionCandidate? Smethod3(int index, double double_0, StartPointEndPointPair firstStartPointEndPointPair, StartPointEndPointPair secondStartPointEndPointPair, IDrawObject drawObject)
+        private static ConnectionCandidate? Smethod3(int index, double arrangeTolerance, StartPointEndPointPair firstStartPointEndPointPair, StartPointEndPointPair secondStartPointEndPointPair, IDrawObject drawObject)
         {
             UnitPoint startPoint = firstStartPointEndPointPair.StartPoint;
             UnitPoint endPoint = firstStartPointEndPointPair.EndPoint;
             UnitPoint startPoint2 = secondStartPointEndPointPair.StartPoint;
             UnitPoint endPoint2 = secondStartPointEndPointPair.EndPoint;
             double double_1 = double.NaN;
-            bool flag = endPoint.IsConnected(startPoint2, double_0, ref double_1);
+            bool flag = endPoint.IsConnected(startPoint2, arrangeTolerance, ref double_1);
             double double_2 = double.NaN;
-            bool flag2 = endPoint.IsConnected(endPoint2, double_0, ref double_2);
+            bool flag2 = endPoint.IsConnected(endPoint2, arrangeTolerance, ref double_2);
             double double_3 = double.NaN;
-            bool flag3 = startPoint.IsConnected(endPoint2, double_0, ref double_3);
+            bool flag3 = startPoint.IsConnected(endPoint2, arrangeTolerance, ref double_3);
             double double_4 = double.NaN;
-            bool flag4 = startPoint.IsConnected(startPoint2, double_0, ref double_4);
+            bool flag4 = startPoint.IsConnected(startPoint2, arrangeTolerance, ref double_4);
             double num = double.MaxValue;
             Enum13 enum13_ = 0;
             UnitPoint unitPoint_ = UnitPoint.Null;

@@ -19,9 +19,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         }
 
 
-        public static UnitPoint GetRotatedPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double0)
+        public static UnitPoint GetRotatedPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double degree)
         {
-            double num = ConversionHelper.DegressToRadians(double0);
+            double num = ConversionHelper.DegressToRadians(degree);
             double num2 = firstUnitPoint.XWhole - secondUnitPoint.XWhole;
             double num3 = firstUnitPoint.YWhole - secondUnitPoint.YWhole;
             double double_1 = (Math.Cos(num) * num2) - (Math.Sin(num) * num3) + secondUnitPoint.XWhole;
@@ -57,26 +57,26 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 double num = Distance(unitPoint, unitPoints[0]);
                 for (int i = 1; i < unitPoints.Count; i++)
                 {
-                    double num2 = Distance(unitPoint, unitPoints[i]);
-                    if (num2 < num)
+                    double distance = Distance(unitPoint, unitPoints[i]);
+                    if (distance < num)
                     {
                         result = unitPoints[i];
-                        num = num2;
+                        num = distance;
                     }
                 }
             }
             return result;
         }
 
-        public static UnitPoint GetSkewPoint(UnitPoint unitPoint, double double0)
+        public static UnitPoint GetSkewPoint(UnitPoint unitPoint, double skewAngle)
         {
-            double num = Math.Tan(ConversionHelper.DegressToRadians(double0));
+            double num = Math.Tan(ConversionHelper.DegressToRadians(skewAngle));
             return new UnitPoint(unitPoint.XWhole + (num * unitPoint.YWhole), unitPoint.YWhole);
         }
 
-        public static CommonEnums.PointDirection GetDirection(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2)
+        public static CommonEnums.PointDirection GetDirection(UnitPoint endPoint, UnitPoint unitPoint, UnitPoint startPoint)
         {
-            double num = ((unitPoint1.Y - unitPoint0.Y) * (unitPoint2.X - unitPoint1.X)) - ((unitPoint2.Y - unitPoint1.Y) * (unitPoint1.X - unitPoint0.X));
+            double num = ((unitPoint.Y - endPoint.Y) * (startPoint.X - unitPoint.X)) - ((startPoint.Y - unitPoint.Y) * (unitPoint.X - endPoint.X));
             return num == 0.0
                 ? CommonEnums.PointDirection.Collinear
                 : num > 0.0 ? CommonEnums.PointDirection.CW : num < 0.0 ? CommonEnums.PointDirection.CCW : CommonEnums.PointDirection.Collinear;

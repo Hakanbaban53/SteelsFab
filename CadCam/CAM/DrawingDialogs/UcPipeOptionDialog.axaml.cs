@@ -266,14 +266,14 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
-        public void LoadTabs(IReadOnlyList<CommonEnums.PipeOptionDialogTabs>? list3)
+        public void LoadTabs(IReadOnlyList<CommonEnums.PipeOptionDialogTabs>? optionDialogTabs)
         {
-            if (list3 == null)
+            if (optionDialogTabs == null)
             {
                 return;
             }
             Method2(false);
-            List<CommonEnums.PipeOptionDialogTabs> collection = [.. list3.OrderBy(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0)];
+            List<CommonEnums.PipeOptionDialogTabs> collection = [.. optionDialogTabs.OrderBy(pipeOptionDialogTabs => pipeOptionDialogTabs)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.PipeOptionDialogTabs optionDialogTab in OptionDialogTabs)
             {

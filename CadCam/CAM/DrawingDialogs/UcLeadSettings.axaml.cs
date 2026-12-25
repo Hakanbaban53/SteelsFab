@@ -134,9 +134,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             UseLeadSettingFromDatabase();
         }
 
-        public void Save(bool bool2 = false)
+        public void Save(bool useManualLeadInLeadOutSettings = false)
         {
-            bool saveFormulas = bool2;
+            bool saveFormulas = useManualLeadInLeadOutSettings;
             if (DefaultLeadSettings is { } standard && AlternativeLeadSettings is { } alternative)
             {
                 LeadSettings oldStandard = standard.Clone();
@@ -173,7 +173,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 .ToDictionary(column => column.ColumnName, column => this.GetControl<TextBox>(prefix + column.ColumnName));
         }
 
-        public bool CheckLeadInLeadOutLength(double double0)
+        public bool CheckLeadInLeadOutLength(double spacing)
         {
             return ExceedsSpacing(rbtnDefaultOuterLeadInLine, txtDefaultOuterLeadInLineLength)
                 || ExceedsSpacing(rbtnDefaultOuterLeadOutLine, txtDefaultOuterLeadOutLineLength)
@@ -186,7 +186,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
             bool ExceedsSpacing(RadioButton mode, TextBox length)
             {
-                return mode.IsChecked == true && length.Text?.Trim().ConvertToDoubleSafe() > double0;
+                return mode.IsChecked == true && length.Text?.Trim().ConvertToDoubleSafe() > spacing;
             }
         }
 

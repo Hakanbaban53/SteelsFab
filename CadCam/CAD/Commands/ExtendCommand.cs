@@ -130,46 +130,46 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        private static List<IDrawObject> Method2(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IDrawObject> Method2(IEnumerable<IDrawObject> cuttingObjects)
         {
-            List<IDrawObject> list_0 = [];
-            List<IDrawObject> list = [.. ienumerable_0];
+            List<IDrawObject> drawObjects = [];
+            List<IDrawObject> list = [.. cuttingObjects];
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
                 switch (drawObject)
                 {
                     case { ObjectType: CommonEnums.EShape.Curve }:
-                        list_0.Add(drawObject);
+                        drawObjects.Add(drawObject);
                         continue;
                     case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                         {
                             CurveTool curve = CurveTool.GetCurve(arc3.Arc3Param.GetCurveParameter());
-                            list_0.Add(curve);
+                            drawObjects.Add(curve);
                             continue;
                         }
                     case { ObjectType: CommonEnums.EShape.Line }:
-                        list_0.Add(drawObject);
+                        drawObjects.Add(drawObject);
                         continue;
                     case { ObjectType: CommonEnums.EShape.Circle }:
                         {
                             CircleParameter circleParameter_ = (CircleParameter)drawObject.ShapeParam;
-                            list_0.Add(CircleTool.GetCircle(circleParameter_));
+                            drawObjects.Add(CircleTool.GetCircle(circleParameter_));
                             continue;
                         }
                     case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                         {
                             CurveTool item = ArcHelper.ConvertArcToCurve(arc);
-                            list_0.Add(item);
+                            drawObjects.Add(item);
                             continue;
                         }
                     case { ObjectType: CommonEnums.EShape.Ellipse }:
-                        list_0.Add(drawObject);
+                        drawObjects.Add(drawObject);
                         continue;
                     case { ObjectType: CommonEnums.EShape.Polygon }:
                         {
                             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(drawObject.GetPolyLine());
-                            list2.ForEach(list_0.Add);
+                            list2.ForEach(drawObjects.Add);
                             continue;
                         }
                     default:
@@ -187,14 +187,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                     unitPoints = [.. polylinePoints.Distinct()];
                 }
                 List<IDrawObject> lines = PolyLineTool.GetLines(unitPoints);
-                lines.ForEach(list_0.Add);
+                lines.ForEach(drawObjects.Add);
             }
-            return list_0;
+            return drawObjects;
         }
 
-        private void Method3(Dictionary<LineTool, UnitPoint> dictionary_0, UnitPoint unitPoint)
+        private void Method3(Dictionary<LineTool, UnitPoint> dictionary, UnitPoint unitPoint)
         {
-            LineTool key = dictionary_0.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Value.EqualsInPrecision4(unitPoint)).Key;
+            LineTool key = dictionary.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Value.EqualsInPrecision4(unitPoint)).Key;
             if (key != null && !LineHelper.IsFloatingPointInLine(key.LineParam, unitPoint, CurrentCanvas.MCoOrdinateSystem.GetHitWidth()))
             {
                 if (CurrentCanvas.DataModel.ActiveDrawingObjects.IndexOf(key) != -1)
@@ -214,10 +214,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private bool Method4(LineTool lineTool_1)
+        private bool Method4(LineTool drawObject)
         {
             List<UnitPoint> list = [];
-            LineParameter lineParam = lineTool_1.LineParam;
+            LineParameter lineParam = drawObject.LineParam;
             double intersectionTestTolerance = CommonConstants.IntersectionTestTolerance;
             Dictionary<LineTool, UnitPoint> dictionary = [];
             foreach (IDrawObject cuttingObject in CuttingObjects)
@@ -253,7 +253,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         {
                             List<UnitPoint> list_ = [];
-                            num = Method11(ellipse, lineTool_1, ref list_);
+                            num = Method11(ellipse, drawObject, ref list_);
                             if (num > 0)
                             {
                                 list.AddRange(list_);
@@ -273,40 +273,40 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 }
             }
-            _ = list.RemoveAll(unitPoint_0 => LineHelper.IsFloatingPointInLine(lineParam, unitPoint_0, intersectionTestTolerance));
+            _ = list.RemoveAll(testPoint => LineHelper.IsFloatingPointInLine(lineParam, testPoint, intersectionTestTolerance));
             if (list.Count == 0)
             {
                 return false;
             }
             if (PointHelper.Distance(lineParam.StartPoint, MousePoint) > PointHelper.Distance(MousePoint, lineParam.EndPoint))
             {
-                _ = list.RemoveAll(unitPoint_0 => LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, unitPoint_0).Round() != LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).Round());
-                list = [.. list.OrderBy(unitPoint_0 => PointHelper.Distance(lineTool_1.LineParam.EndPoint, unitPoint_0))];
+                _ = list.RemoveAll(unitPoint_0 => LineHelper.LineAngle(drawObject.LineParam.StartPoint, unitPoint_0).Round() != LineHelper.LineAngle(drawObject.LineParam.StartPoint, drawObject.LineParam.EndPoint).Round());
+                list = [.. list.OrderBy(unitPoint_0 => PointHelper.Distance(drawObject.LineParam.EndPoint, unitPoint_0))];
                 for (int num2 = 0; num2 < list.Count; num2++)
                 {
                     UnitPoint unitPoint = list[num2];
-                    if (!LineHelper.IsFloatingPointInLine(lineTool_1.LineParam, unitPoint, intersectionTestTolerance))
+                    if (!LineHelper.IsFloatingPointInLine(drawObject.LineParam, unitPoint, intersectionTestTolerance))
                     {
-                        lineTool_1.LineParam.EndPoint = unitPoint;
+                        drawObject.LineParam.EndPoint = unitPoint;
                         break;
                     }
                 }
-                Method3(dictionary, lineTool_1.LineParam.EndPoint);
+                Method3(dictionary, drawObject.LineParam.EndPoint);
             }
             else
             {
-                _ = list.RemoveAll(unitPoint_0 => LineHelper.LineAngle(lineTool_1.LineParam.EndPoint, unitPoint_0).Round() != LineHelper.LineAngle(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint).Round());
-                list = [.. list.OrderBy(unitPoint_0 => PointHelper.Distance(lineTool_1.LineParam.StartPoint, unitPoint_0))];
+                _ = list.RemoveAll(unitPoint_0 => LineHelper.LineAngle(drawObject.LineParam.EndPoint, unitPoint_0).Round() != LineHelper.LineAngle(drawObject.LineParam.EndPoint, drawObject.LineParam.StartPoint).Round());
+                list = [.. list.OrderBy(unitPoint_0 => PointHelper.Distance(drawObject.LineParam.StartPoint, unitPoint_0))];
                 for (int num3 = 0; num3 < list.Count; num3++)
                 {
                     UnitPoint startPoint = list[num3];
-                    if (!LineHelper.IsFloatingPointInLine(lineTool_1.LineParam, startPoint, intersectionTestTolerance))
+                    if (!LineHelper.IsFloatingPointInLine(drawObject.LineParam, startPoint, intersectionTestTolerance))
                     {
-                        lineTool_1.LineParam.StartPoint = startPoint;
+                        drawObject.LineParam.StartPoint = startPoint;
                         break;
                     }
                 }
-                Method3(dictionary, lineTool_1.LineParam.StartPoint);
+                Method3(dictionary, drawObject.LineParam.StartPoint);
             }
             return true;
         }
@@ -414,22 +414,22 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 }
             }
-            _ = list.RemoveAll(unitPoint_0 => ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_0));
+            _ = list.RemoveAll(unitPoint => ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint));
             if (list.Count == 0)
             {
                 return false;
             }
-            List<double> list2 = [.. list.Select(unitPoint_0 => LineHelper.LineAngle(selectedCurveParam.CenterPoint, unitPoint_0))];
+            List<double> list2 = [.. list.Select(secondUnitPoint => LineHelper.LineAngle(selectedCurveParam.CenterPoint, secondUnitPoint))];
             _ = list2.RemoveAll(angle => curveTool_0.CurveParam.IsAngleOnCurve(angle, intersectionTestTolerance));
             if (list2.Count == 0)
             {
                 return false;
             }
-            double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, MousePoint);
+            double lineAngle = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, MousePoint);
             CurveParameter curveParam = curveTool_0.CurveParam;
             double num3 = curveParam.StartAngle;
             double num4 = curveParam.EndAngle;
-            double num5 = num2;
+            double num5 = lineAngle;
             if (curveParam.Direction == CommonEnums.EArc3PDirection.kCW)
             {
                 if (num3 < num4)
@@ -508,10 +508,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (objectInLineCurveForm.LastOrDefault() is LineTool lastLine && Method4(lastLine))
             {
-                UnitPoint unitPoint3 = polyLine.PolyLineParam.Points.Last();
+                UnitPoint firstUnitPoint = polyLine.PolyLineParam.Points.Last();
                 UnitPoint startPoint = lastLine.LineParam.StartPoint;
                 UnitPoint unitPoint4 = lastLine.LineParam.EndPoint;
-                if (PointHelper.Distance(unitPoint3, startPoint) > PointHelper.Distance(unitPoint3, unitPoint4))
+                if (PointHelper.Distance(firstUnitPoint, startPoint) > PointHelper.Distance(firstUnitPoint, unitPoint4))
                 {
                     unitPoint4 = startPoint;
                 }
@@ -531,7 +531,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             foreach (IDrawObject cuttingObject in CuttingObjects)
             {
                 List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool, cuttingObject, bool0: true, bool1: true);
-                _ = intersectionPoint.RemoveAll(unitPoint_0 => EllipseHelper.IsPointOnEllipse(ellipse.EllipseParam, unitPoint_0));
+                _ = intersectionPoint.RemoveAll(point => EllipseHelper.IsPointOnEllipse(ellipse.EllipseParam, point));
                 list.AddRange(intersectionPoint);
             }
             if (list.Count == 0)
@@ -546,7 +546,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 flag = true;
             }
-            List<double> list2 = [.. list.Select(unitPoint_0 => EllipseHelper.GetAngleOnEllipse(ellipse.EllipseParam, unitPoint_0))];
+            List<double> list2 = [.. list.Select(mousePoint => EllipseHelper.GetAngleOnEllipse(ellipse.EllipseParam, mousePoint))];
             if (flag)
             {
                 for (int num = 0; num < list2.Count; num++)
@@ -563,9 +563,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else
             {
-                for (int num4 = 0; num4 < list2.Count; num4++)
+                for (int index = 0; index < list2.Count; index++)
                 {
-                    double num5 = list2[num4];
+                    double num5 = list2[index];
                     if (num5 > double_0)
                     {
                         num5 -= 360.0;
@@ -586,16 +586,16 @@ namespace SteelsFab.CadCam.CAD.Commands
         private static int WillCurveLineIntersect(CurveParameter arc, LineParameter line, double tolerance, ref UnitPoint iP1, ref UnitPoint iP2, bool isLineToExtend)
         {
             double double_ = 0.0;
-            double double_2 = 0.0;
-            double double_3 = 0.0;
-            double double_4 = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(arc.CenterPoint.XWhole, arc.CenterPoint.YWhole, arc.Radius, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
+            double firstY = 0.0;
+            double secondX = 0.0;
+            double secondY = 0.0;
+            int num = CircleHelper.FindLineCircleIntersections(arc.CenterPoint.XWhole, arc.CenterPoint.YWhole, arc.Radius, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, ref double_, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
                 return 0;
             }
-            iP1 = new UnitPoint(double_, double_2);
-            iP2 = new UnitPoint(double_3, double_4);
+            iP1 = new UnitPoint(double_, firstY);
+            iP2 = new UnitPoint(secondX, secondY);
             if (isLineToExtend)
             {
                 if (num == 1)
@@ -632,16 +632,16 @@ namespace SteelsFab.CadCam.CAD.Commands
         private static int WillCircleLineIntersect(CircleParameter circle, LineParameter line, ref UnitPoint iP1, ref UnitPoint iP2)
         {
             double double_ = 0.0;
-            double double_2 = 0.0;
-            double double_3 = 0.0;
-            double double_4 = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
+            double firstY = 0.0;
+            double secondX = 0.0;
+            double secondY = 0.0;
+            int num = CircleHelper.FindLineCircleIntersections(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, ref double_, ref firstY, ref secondX, ref secondY);
             if (num == 0)
             {
                 return num;
             }
-            iP1 = new UnitPoint(double_, double_2);
-            iP2 = new UnitPoint(double_3, double_4);
+            iP1 = new UnitPoint(double_, firstY);
+            iP2 = new UnitPoint(secondX, secondY);
             return 2;
         }
 

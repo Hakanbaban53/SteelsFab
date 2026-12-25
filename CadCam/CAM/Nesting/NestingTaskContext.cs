@@ -298,34 +298,34 @@ namespace SteelsFab.CadCam.CAM.Nesting
             ReportProgress(0.0, "", CommonFunction.GetUIMessageByCurrentSettingLanguage("NESTING_PROGRESS_PLEASE_WAIT"));
         }
 
-        public void ReportProgress(double double0, string? string0, string? string1)
+        public void ReportProgress(double percent, string? empty, string? string1)
         {
-            if (Debugger.IsAttached && double0 > 100.0)
+            if (Debugger.IsAttached && percent > 100.0)
             {
                 Debugger.Break();
             }
-            if (!(double0 > 100.0) && nestingProgressChangeHandler_0 != null)
+            if (!(percent > 100.0) && nestingProgressChangeHandler_0 != null)
             {
-                Method10(double0, string0, string1);
+                Method10(percent, empty, string1);
             }
         }
 
-        private void Method10(double double_0, string? string_0, string? string_1)
+        private void Method10(double percent, string? empty, string? string_1)
         {
-            nestingProgressChangeHandler_0?.Invoke(double_0, string_0, string_1);
+            nestingProgressChangeHandler_0?.Invoke(percent, empty, string_1);
         }
 
-        internal void ReportProgressUsingDispatcher(double double_0, string? string_0, string? string_1)
+        internal void ReportProgressUsingDispatcher(double percent, string? empty, string? string_1)
         {
-            if (Debugger.IsAttached && double_0 > 100.0)
+            if (Debugger.IsAttached && percent > 100.0)
             {
                 Debugger.Break();
             }
-            if (!(double_0 > 100.0))
+            if (!(percent > 100.0))
             {
                 Dispatcher.UIThread.EnsureUIThread(() =>
                 {
-                    Method10(double_0, string_0, string_1);
+                    Method10(percent, empty, string_1);
                 });
             }
         }

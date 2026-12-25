@@ -158,10 +158,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CanvasCommandHelper.HandleFlipForCADV2(list, unitPoint);
                     RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list_);
                     UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
-                    UnitPoint unitPoint_0 = unitPoint2 - unitPoint;
+                    UnitPoint offSet = unitPoint2 - unitPoint;
                     list.ForEach(drawObject =>
                     {
-                        drawObject.Move(unitPoint_0);
+                        drawObject.Move(offSet);
                     });
                 }
             }

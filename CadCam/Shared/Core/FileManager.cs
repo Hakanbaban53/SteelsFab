@@ -11,11 +11,11 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class FileManager
     {
-        public static void CheckDirectoryExistsOrCreate(string string0)
+        public static void CheckDirectoryExistsOrCreate(string multiSheetDirectory)
         {
-            if (!Directory.Exists(string0))
+            if (!Directory.Exists(multiSheetDirectory))
             {
-                _ = Directory.CreateDirectory(string0);
+                _ = Directory.CreateDirectory(multiSheetDirectory);
             }
         }
 
@@ -269,9 +269,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return Smethod1(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
         }
 
-        private static string Smethod1(string string_0, int int_0)
+        private static string Smethod1(string fileNamePrefix, int fileCounter)
         {
-            return $"{string_0.Trim()}{int_0 + 1}".Trim();
+            return $"{fileNamePrefix.Trim()}{fileCounter + 1}".Trim();
         }
 
     }

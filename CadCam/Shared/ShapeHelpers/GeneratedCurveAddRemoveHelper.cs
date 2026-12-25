@@ -11,14 +11,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class GeneratedCurveAddRemoveHelper
     {
-        public static void AddGeneratedCurves(CAMShapeTool camshapeTool0, double double1)
+        public static void AddGeneratedCurves(CAMShapeTool camshapeTool0, double cuttingOffset)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            AddGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), double1);
+            AddGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), cuttingOffset);
             camshapeTool0.InvalidateOverlayGeometry();
         }
 
-        public static void AddGeneratedCurves(CloseShapeTool closeShape, double double1)
+        public static void AddGeneratedCurves(CloseShapeTool closeShape, double kerf)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
             if (closeShape.CloseShapeParam.DrawingObjects.All(drawObject => drawObject.ShapeParam.SpExtendedDistance == 0.0 && drawObject.ShapeParam.EpExtendedDistance == 0.0))
@@ -33,7 +33,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             CloseShapeTool boundary = CreateBoundary(source);
             List<IDrawObject> destination = source.CloneWithSameId();
-            InsertGeneratedCurves(source, destination, boundary, direction, double1);
+            InsertGeneratedCurves(source, destination, boundary, direction, kerf);
             if (destination.Count == 0)
             {
                 return;
@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             CutEdgeNotCutEdgeHelper.UpdateGeneratedEdges(closeShape);
         }
 
-        public static void AddGeneratedCurvesExtended(CloseShapeTool closeShape, double double1)
+        public static void AddGeneratedCurvesExtended(CloseShapeTool closeShape, double cuttingOffset)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
             if (closeShape.CloseShapeParam.DrawingObjects.All(drawObject => drawObject.ShapeParam.SpExtendedDistance == 0.0 && drawObject.ShapeParam.EpExtendedDistance == 0.0))
@@ -59,7 +59,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             List<IDrawObject> original = source.CloneWithSameId();
             _ = source.RemoveAll(shape => shape.ShapeParam.IsReplacementObject);
             _ = destination.RemoveAll(shape => shape.ShapeParam.IsReplacementObject);
-            InsertGeneratedCurves(source, destination, boundary, direction, double1);
+            InsertGeneratedCurves(source, destination, boundary, direction, cuttingOffset);
             if (destination.Count > 0)
             {
                 ReplaceWithArcs(closeShape, destination, direction);
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             return segment.Clone() switch
             {
-                LineTool line => LineTool.GetLine(OffsetHelper.OffsetLine(line.LineParam, kerf / 2.0, bool0: true, boundary)),
+                LineTool line => LineTool.GetLine(OffsetHelper.OffsetLine(line.LineParam, kerf / 2.0, isInsideOffset: true, boundary)),
                 CurveTool curve => CurveTool.GetCurve(OffsetHelper.OffsetCurve(curve.CurveParam, kerf / 2.0, true, direction)),
                 _ => throw new InvalidOperationException("Only lines and curves get generated corners.")
             };
@@ -742,14 +742,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        private static double MeasureArcLength(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EShape eShape)
+        private static double MeasureArcLength(UnitPoint unitPoint_0, UnitPoint unitPoint, UnitPoint centerPoint, double radius, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EShape eShape)
         {
             if (eShape == CommonEnums.EShape.Curve)
             {
-                CurveTool curve = CurveTool.GetCurve(new CurveParameter(unitPoint_2, double_1, unitPoint_0, unitPoint_1, eArc3PDirection_0));
+                CurveTool curve = CurveTool.GetCurve(new CurveParameter(centerPoint, radius, unitPoint_0, unitPoint, eArc3PDirection_0));
                 return ArcHelper.GetCurveLenght(curve.CurveParam);
             }
-            ArcTool arc = ArcTool.GetArc(new ArcParameter(unitPoint_2, double_1, unitPoint_0, unitPoint_1, eArc3PDirection_0));
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(centerPoint, radius, unitPoint_0, unitPoint, eArc3PDirection_0));
             return ArcHelper.GetArcLenght(arc.ArcParam);
         }
 
@@ -764,9 +764,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : CircleHelper.PointOnCircle(parameter.CenterPoint, parameter.Radius, ConversionHelper.DegressToRadians(endpointAngle + sweep));
         }
 
-        private static CurveTool CreateGeneratedCurve(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1)
+        private static CurveTool CreateGeneratedCurve(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint center, UnitPoint end, UnitPoint start, double kerf)
         {
-            CurveParameter curveParameter = new(unitPoint_0, double_1 / 2.0, unitPoint_1, unitPoint_2, eArc3PDirection_0)
+            CurveParameter curveParameter = new(center, kerf / 2.0, end, start, eArc3PDirection_0)
             {
                 IsGenerated = true
             };

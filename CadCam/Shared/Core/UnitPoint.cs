@@ -337,15 +337,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true) <= double0;
         }
 
-        public readonly bool IsConnected(UnitPoint unitPoint, double double0, ref double double1)
+        public readonly bool IsConnected(UnitPoint unitPoint, double arrangeTolerance, ref double double1)
         {
             double1 = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true);
-            return double1 <= double0;
+            return double1 <= arrangeTolerance;
         }
 
-        public static bool IsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double0)
+        public static bool IsConnected(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double correctionTolerance)
         {
-            return Math.Abs(firstUnitPoint.X - secondUnitPoint.X) <= double0 && Math.Abs(firstUnitPoint.Y - secondUnitPoint.Y) <= double0;
+            return Math.Abs(firstUnitPoint.X - secondUnitPoint.X) <= correctionTolerance && Math.Abs(firstUnitPoint.Y - secondUnitPoint.Y) <= correctionTolerance;
         }
 
         public UnitPoint Add(UnitPoint unitPoint)

@@ -51,13 +51,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             return arcTool0.ArcParam.CenterPoint.IsConnected(arcTool1.ArcParam.CenterPoint, double1) && arcTool0.ArcParam.Radius.EqualsInPrecision(arcTool1.ArcParam.Radius, double1);
         }
 
-        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> drawObjects, bool bool0, int int0 = -1)
+        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> drawObjects, bool isOuterShape, int int0 = -1)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
             int int_1 = (int0 != -1) ? int0 : drawObjects.FindIndex(LeadHelper.HasMicroJoint);
             int0 = int_1;
             int int_2 = -1;
-            GetIndexies(ref int_1, ref int_2, drawObjects, bool0);
+            GetIndexies(ref int_1, ref int_2, drawObjects, isOuterShape);
             if (int_1 != -1 && int_2 != -1)
             {
                 IDrawObject drawObject = drawObjects[int_1];
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        public static void GetIndexies(ref int int0, ref int int1, IReadOnlyList<IDrawObject> drawObjects, bool bool0)
+        public static void GetIndexies(ref int int0, ref int int1, IReadOnlyList<IDrawObject> drawObjects, bool isOuterShape)
         {
             if (int0 != -1)
             {
@@ -256,7 +256,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (LeadHelper.HasMicroJoint(drawObjects[int1]) && !IsMicroJointUsedForBevel(drawObjects[int1]))
                 {
                     int0 = int1;
-                    GetIndexies(ref int0, ref int1, drawObjects, bool0);
+                    GetIndexies(ref int0, ref int1, drawObjects, isOuterShape);
                 }
             }
         }
@@ -434,30 +434,30 @@ namespace SteelsFab.CadCam.CAM.Commands
                             _ = closeShapes.Remove(item4);
                         }
                         List<IDrawObject> connectingMicroJointObjects = [];
-                        for (int num2 = 0; num2 < list_0.Count; num2++)
+                        for (int index = 0; index < list_0.Count; index++)
                         {
-                            List<IDrawObject> list6 = list_0[num2];
+                            List<IDrawObject> list6 = list_0[index];
                             if (!LeadHelper.HasMicroJoint(list6.First()))
                             {
                                 continue;
                             }
-                            int previousIndex = ShapeHelper.GetPreviousIndex(num2, list_0.Count);
+                            int previousIndex = ShapeHelper.GetPreviousIndex(index, list_0.Count);
                             List<IDrawObject> list7 = list_0[previousIndex];
-                            int nextIndex = ShapeHelper.GetNextIndex(num2, list_0.Count);
+                            int nextIndex = ShapeHelper.GetNextIndex(index, list_0.Count);
                             List<IDrawObject> list8 = list_0[nextIndex];
                             if (list7 != null && list8 != null)
                             {
                                 IDrawObject idrawObject_ = list7.Last();
                                 IDrawObject idrawObject_2 = list8.First();
                                 IDrawObject idrawObject_3 = list6.First();
-                                IDrawObject idrawObject_4 = list6.Last();
+                                IDrawObject firstDrawObject = list6.Last();
                                 IDrawObject? drawObject = Smethod10(idrawObject_, idrawObject_3);
                                 if (drawObject != null)
                                 {
                                     connectingMicroJointObjects.Add(drawObject);
                                     list6.Insert(0, drawObject);
                                 }
-                                drawObject = Smethod10(idrawObject_4, idrawObject_2);
+                                drawObject = Smethod10(firstDrawObject, idrawObject_2);
                                 if (drawObject != null)
                                 {
                                     connectingMicroJointObjects.Add(drawObject);
@@ -608,8 +608,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (list3 != null && list4 != null)
                 {
                     IDrawObject? drawObject = list3.FirstOrDefault();
-                    IDrawObject? drawObject2 = list4.LastOrDefault();
-                    if (drawObject != null && drawObject2 != null && ShapeHelper.IsObjectsConnected(drawObject, drawObject2, bool0: true, bool1: false))
+                    IDrawObject? secondDrawObject = list4.LastOrDefault();
+                    if (drawObject != null && secondDrawObject != null && ShapeHelper.IsObjectsConnected(drawObject, secondDrawObject, bool0: true, bool1: false))
                     {
                         list4.AddRange([.. list3]);
                         _ = list.Remove(list3);

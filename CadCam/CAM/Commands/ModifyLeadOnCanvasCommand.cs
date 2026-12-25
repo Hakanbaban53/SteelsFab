@@ -535,9 +535,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        internal bool ApplySliceLeadEdits(bool bool_4, int int_2, CamCanvas camCanvas, AutoOrderedCommonCutCloseShapeLeadPoint firstAutoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutCloseShapeLeadPoint secondAutoOrderedCommonCutCloseShapeLeadPoint, LeadPoint? leadPoint, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath, List<CAMShapeTool> camShapes)
+        internal bool ApplySliceLeadEdits(bool isLeadOutSelected, int int_2, CamCanvas camCanvas, AutoOrderedCommonCutCloseShapeLeadPoint firstAutoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutCloseShapeLeadPoint secondAutoOrderedCommonCutCloseShapeLeadPoint, LeadPoint? leadPoint, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath, List<CAMShapeTool> camShapes)
         {
-            if (secondAutoOrderedCommonCutCloseShapeLeadPoint != null && leadPoint != null && autoOrderedCommonCutLeadPoint_0 != null && list_0 != null)
+            if (secondAutoOrderedCommonCutCloseShapeLeadPoint != null && leadPoint != null && autoOrderedCommonCutLeadPoint != null && list_0 != null)
             {
                 bool flag = false;
                 int num = 0;
@@ -546,16 +546,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (num < list_0.Count)
                     {
                         int item = list_0[num].Item2;
-                        AutoOrderedCommonCutLeadPoint item2 = list_0[num].Item1;
-                        if (TransferLeadGeometry(!bool_4, leadPoint, autoOrderedCommonCutLeadPoint_0, item2))
+                        AutoOrderedCommonCutLeadPoint target = list_0[num].Item1;
+                        if (TransferLeadGeometry(!isLeadOutSelected, leadPoint, autoOrderedCommonCutLeadPoint, target))
                         {
-                            Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(bool_4, secondAutoOrderedCommonCutCloseShapeLeadPoint, item2, camShapes, ref flag);
+                            Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(isLeadOutSelected, secondAutoOrderedCommonCutCloseShapeLeadPoint, target, camShapes, ref flag);
                             if (!tuple.Item1 || !tuple.Item2)
                             {
                                 break;
                             }
                             secondAutoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.RemoveAt(item);
-                            secondAutoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Insert(item, item2);
+                            secondAutoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Insert(item, target);
                             num++;
                             continue;
                         }
@@ -589,9 +589,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (leadPoint != null && LeadHelper.GetLeadPointType(selectedLeadPoint.OriginalLeadPoint) == LeadHelper.GetLeadPointType(leadPoint))
                     {
                         int int_ = toolPath.IndexOf(leadPoint);
-                        if (leadPoint.Clone() is LeadPoint leadPoint2 && CopyToMatchingLead(camCanvas, selectedLeadPoint, leadPoint2))
+                        if (leadPoint.Clone() is LeadPoint target && CopyToMatchingLead(camCanvas, selectedLeadPoint, target))
                         {
-                            _ = ValidateLinkedLead(camCanvas, leadPoint, leadPoint2, int_, selectedLeadPoint);
+                            _ = ValidateLinkedLead(camCanvas, leadPoint, target, int_, selectedLeadPoint);
                             result = true;
                         }
                     }
@@ -635,8 +635,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool ValidateLinkedLead(CamCanvas camCanvas, LeadPoint leadPoint_4, LeadPoint leadPoint_5, int int_2, SelectedLeadPoint selection)
         {
-            bool bool_4 = selection.IsLeadOutSelected;
-            CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!bool_4) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
+            bool isLeadOutSelected = selection.IsLeadOutSelected;
+            CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!isLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
             if (leadPoint_4 is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
             {
                 bool flag;
@@ -653,7 +653,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     LeadPoint leadPoint_6 = bevelCloseShapeLeadPoint2.BevelLeadPoints[0];
                     bool flag3;
-                    if (flag3 = ValidateModifiedLead(leadPoint_6, flag2, bool_4))
+                    if (flag3 = ValidateModifiedLead(leadPoint_6, flag2, isLeadOutSelected))
                     {
                         flag3 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_6, checkLeadPointValidation_);
                     }
@@ -722,7 +722,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     bool flag4 = !contour.IsOuterShape;
                     closeShapeTool.IsOuterShape = contour.IsOuterShape;
                     bool flag5;
-                    if (flag5 = ValidateModifiedLead(leadPoint_7, flag4, bool_4))
+                    if (flag5 = ValidateModifiedLead(leadPoint_7, flag4, isLeadOutSelected))
                     {
                         flag5 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_7, checkLeadPointValidation_);
                     }
@@ -791,7 +791,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (leadPoint_8 != null)
                 {
                     bool flag7;
-                    if (flag7 = ValidateModifiedLead(leadPoint_8, flag6, bool_4))
+                    if (flag7 = ValidateModifiedLead(leadPoint_8, flag6, isLeadOutSelected))
                     {
                         flag7 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_8, checkLeadPointValidation_);
                     }
@@ -859,7 +859,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (leadPoint_9 != null)
                 {
                     bool flag9;
-                    if (!(flag9 = ValidateModifiedLead(leadPoint_9, flag8, bool_4)))
+                    if (!(flag9 = ValidateModifiedLead(leadPoint_9, flag8, isLeadOutSelected)))
                     {
                         LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: true);
                     }
@@ -972,7 +972,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             bool flag11 = leadPoint_5 is not OuterCloseShapeLeadPoint;
             bool flag12;
-            if (flag12 = ValidateModifiedLead(leadPoint_5, flag11, bool_4))
+            if (flag12 = ValidateModifiedLead(leadPoint_5, flag11, isLeadOutSelected))
             {
                 flag12 = LeadHelper.AreLeadPointsInsideSheet(leadPoint_5, checkLeadPointValidation_);
             }
@@ -1591,32 +1591,32 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private void Method28(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint_1, bool bool_4, double double_0)
+        private void Method28(CamCanvas camCanvas, SelectedLeadPoint selection, bool bool_4, double length)
         {
             ToolPath toolPath = camCanvas.ToolPath;
-            CAMShapeTool camShape = selectedLeadPoint_1.OriginalLeadPoint.RequireCamShape();
-            List<CloseShapeTool>? list = selectedLeadPoint_1.OriginalLeadPoint.OriginalDrawObject is CloseShapeTool contour
-                ? selectedLeadPoint_1.OriginalLeadPoint switch
+            CAMShapeTool camShape = selection.OriginalLeadPoint.RequireCamShape();
+            List<CloseShapeTool>? list = selection.OriginalLeadPoint.OriginalDrawObject is CloseShapeTool contour
+                ? selection.OriginalLeadPoint switch
                 {
-                    OpenShapeLeadPoint => ShapeHelper.GetOtherContours(selectedLeadPoint_1.Type, contour, camShape.CAMShapeParam.OpenShapes),
-                    MarkingShapeLeadPoint => ShapeHelper.GetOtherContours(selectedLeadPoint_1.Type, contour, camShape.CAMShapeParam.MarkingShapes),
-                    _ => ShapeHelper.GetOtherInnerContours(camShape, contour, selectedLeadPoint_1.Type)
+                    OpenShapeLeadPoint => ShapeHelper.GetOtherContours(selection.Type, contour, camShape.CAMShapeParam.OpenShapes),
+                    MarkingShapeLeadPoint => ShapeHelper.GetOtherContours(selection.Type, contour, camShape.CAMShapeParam.MarkingShapes),
+                    _ => ShapeHelper.GetOtherInnerContours(camShape, contour, selection.Type)
                 }
                 : null;
-            Method32(camCanvas, toolPath, list, selectedLeadPoint_1, double_0);
+            Method32(camCanvas, toolPath, list, selection, length);
             foreach (LeadPoint item in toolPath.ToList())
             {
-                if (Smethod0(selectedLeadPoint_1, item, bool_4))
+                if (Smethod0(selection, item, bool_4))
                 {
                     item.RequireCamShape().UpdateMeasurementsAndLocation();
-                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_1, item, toolPath, camCanvas);
-                    if (selectedLeadPoint != null && !selectedLeadPoint.LeadPointIndex.Equals(-1) && Method27(selectedLeadPoint, double_0))
+                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selection, item, toolPath, camCanvas);
+                    if (selectedLeadPoint != null && !selectedLeadPoint.LeadPointIndex.Equals(-1) && Method27(selectedLeadPoint, length))
                     {
                         _ = Method20(camCanvas, selectedLeadPoint);
-                        List<CloseShapeTool>? closeShapes = list == null ? null : selectedLeadPoint_1.OriginalLeadPoint is OpenShapeLeadPoint
-                            ? ShapeHelper.ApplyRotationToContours(selectedLeadPoint_1.Type, list, item.RequireCamShape().CAMShapeParam.OpenShapes)
-                            : (selectedLeadPoint_1.OriginalLeadPoint is not MarkingShapeLeadPoint) ? ShapeHelper.ApplyRotationToInnerContours(item.RequireCamShape(), list, selectedLeadPoint_1.Type) : ShapeHelper.ApplyRotationToContours(selectedLeadPoint_1.Type, list, item.RequireCamShape().CAMShapeParam.MarkingShapes);
-                        Method32(camCanvas, toolPath, closeShapes, selectedLeadPoint_1, double_0);
+                        List<CloseShapeTool>? closeShapes = list == null ? null : selection.OriginalLeadPoint is OpenShapeLeadPoint
+                            ? ShapeHelper.ApplyRotationToContours(selection.Type, list, item.RequireCamShape().CAMShapeParam.OpenShapes)
+                            : (selection.OriginalLeadPoint is not MarkingShapeLeadPoint) ? ShapeHelper.ApplyRotationToInnerContours(item.RequireCamShape(), list, selection.Type) : ShapeHelper.ApplyRotationToContours(selection.Type, list, item.RequireCamShape().CAMShapeParam.MarkingShapes);
+                        Method32(camCanvas, toolPath, closeShapes, selection, length);
                         ShapeHelper.ResetRotationAngles(closeShapes);
                     }
                 }
@@ -1624,7 +1624,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ShapeHelper.ResetRotationAngles(list);
         }
 
-        private void Method29(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint, bool bool_4, double double_0)
+        private void Method29(CamCanvas camCanvas, SelectedLeadPoint selectedLeadPoint, bool bool_4, double length)
         {
             ToolPath toolPath = camCanvas.ToolPath;
             CAMShapeTool camShape = selectedLeadPoint.OriginalLeadPoint.RequireCamShape();
@@ -1663,7 +1663,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (list2 != null && list2.Count > 0)
                 {
-                    _ = Method30(selectedLeadPoint.IsLeadOutSelected, selectedLeadPoint.LeadPointIndex, camCanvas, original, autoOrderedCommonCutCloseShapeLeadPoint, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, list2, toolPath, list_, double_0);
+                    _ = Method30(selectedLeadPoint.IsLeadOutSelected, selectedLeadPoint.LeadPointIndex, camCanvas, original, autoOrderedCommonCutCloseShapeLeadPoint, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, list2, toolPath, list_, length);
                 }
             }
             for (int num2 = 0; num2 < list.Count; num2++)
@@ -1700,14 +1700,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (list4 != null && list4.Count != 0)
                 {
-                    _ = Method30(selectedLeadPoint.IsLeadOutSelected, autoOrderedCommonCutCloseShapeLeadPoint2Index, camCanvas, autoOrderedCommonCutCloseShapeLeadPoint2, autoOrderedCommonCutCloseShapeLeadPoint3, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, list4, toolPath, list_, double_0);
+                    _ = Method30(selectedLeadPoint.IsLeadOutSelected, autoOrderedCommonCutCloseShapeLeadPoint2Index, camCanvas, autoOrderedCommonCutCloseShapeLeadPoint2, autoOrderedCommonCutCloseShapeLeadPoint3, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, list4, toolPath, list_, length);
                 }
             }
         }
 
-        private bool Method30(bool bool_4, int int_2, CamCanvas camCanvas, AutoOrderedCommonCutCloseShapeLeadPoint firstAutoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutCloseShapeLeadPoint secondAutoOrderedCommonCutCloseShapeLeadPoint, LeadPoint? leadPoint, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath, List<CAMShapeTool> camShapes, double double_0)
+        private bool Method30(bool isLeadOutSelected, int int_2, CamCanvas camCanvas, AutoOrderedCommonCutCloseShapeLeadPoint firstAutoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutCloseShapeLeadPoint secondAutoOrderedCommonCutCloseShapeLeadPoint, LeadPoint? leadPoint, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint, List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list_0, ToolPath toolPath, List<CAMShapeTool> camShapes, double length)
         {
-            if (secondAutoOrderedCommonCutCloseShapeLeadPoint != null && leadPoint != null && autoOrderedCommonCutLeadPoint_0 != null && list_0 != null)
+            if (secondAutoOrderedCommonCutCloseShapeLeadPoint != null && leadPoint != null && autoOrderedCommonCutLeadPoint != null && list_0 != null)
             {
                 bool flag = false;
                 int num = 0;
@@ -1717,9 +1717,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         int item = list_0[num].Item2;
                         AutoOrderedCommonCutLeadPoint item2 = list_0[num].Item1;
-                        if (Method31(bool_4, item2, double_0))
+                        if (Method31(isLeadOutSelected, item2, length))
                         {
-                            Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(bool_4, secondAutoOrderedCommonCutCloseShapeLeadPoint, item2, camShapes, ref flag);
+                            Tuple<bool, bool> tuple = LeadHelper.ValidateEditedCommonCutLead(isLeadOutSelected, secondAutoOrderedCommonCutCloseShapeLeadPoint, item2, camShapes, ref flag);
                             if (!tuple.Item1 || !tuple.Item2)
                             {
                                 break;
@@ -1743,9 +1743,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private bool Method31(bool bool_4, LeadPoint leadPoint, double double_0)
+        private bool Method31(bool isLeadOutSelected, LeadPoint leadPoint, double length)
         {
-            IDrawObject drawObject = bool_4 ? leadPoint.RequireLeadOutObject() : leadPoint.RequireLeadInObject();
+            IDrawObject drawObject = isLeadOutSelected ? leadPoint.RequireLeadOutObject() : leadPoint.RequireLeadInObject();
             if (drawObject is ArcTool)
             {
                 if (drawObject is not ArcTool arcTool)
@@ -1753,9 +1753,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return false;
                 }
                 ArcParameter arcParameter = (ArcParameter)arcTool.ArcParam.CloneParameter();
-                if (double_0.EqualsInPrecision4(0.0))
+                if (length.EqualsInPrecision4(0.0))
                 {
-                    if (!bool_4)
+                    if (!isLeadOutSelected)
                     {
                         ArcParameter arcParameter2 = new(arcParameter.CenterPoint, arcParameter.Radius, arcParameter.EndPoint, arcParameter.EndPoint, arcParameter.Direction)
                         {
@@ -1766,8 +1766,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    double arcSweepAngle = ArcHelper.GetArcSweepAngle(arcParameter.Radius, double_0);
-                    if (!bool_4)
+                    double arcSweepAngle = ArcHelper.GetArcSweepAngle(arcParameter.Radius, length);
+                    if (!isLeadOutSelected)
                     {
                         double double_1 = arcParameter.EndAngle - arcSweepAngle;
                         UnitPoint a = CircleHelper.PointOnCircle(arcParameter.CenterPoint, arcParameter.Radius, ConversionHelper.DegressToRadians(double_1));
@@ -1790,35 +1790,35 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double num = lineParameter.Length.GreaterThanInP4(0.0)
                     ? LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint)
                     : leadPoint.PreviousLeadInObjectAngle;
-                if (double_0.EqualsInPrecision4(0.0))
+                if (length.EqualsInPrecision4(0.0))
                 {
-                    if (!bool_4)
+                    if (!isLeadOutSelected)
                     {
                         lineParameter.StartPoint = lineParameter.EndPoint;
                     }
                 }
-                else if (!bool_4)
+                else if (!isLeadOutSelected)
                 {
-                    UnitPoint startPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(num + 180.0), double_0, roundToWhole: false);
+                    UnitPoint startPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(num + 180.0), length, roundToWhole: false);
                     lineParameter.StartPoint = startPoint;
                 }
                 drawObject.ShapeParam = lineParameter;
             }
-            if (bool_4)
+            if (isLeadOutSelected)
             {
                 leadPoint.LeadOutObject = drawObject;
-                leadPoint.LeadOutLength = double_0;
+                leadPoint.LeadOutLength = length;
             }
             else
             {
                 leadPoint.LeadInObject = drawObject;
-                leadPoint.LeadInLength = double_0;
+                leadPoint.LeadInLength = length;
                 Method33(leadPoint, CurrentCanvas.ConfigurationSettings);
             }
             return true;
         }
 
-        private void Method32(CamCanvas camCanvas, ToolPath toolPath, List<CloseShapeTool>? closeShapes, SelectedLeadPoint selectedLeadPoint_1, double double_0)
+        private void Method32(CamCanvas camCanvas, ToolPath toolPath, List<CloseShapeTool>? closeShapes, SelectedLeadPoint selection, double length)
         {
             if (closeShapes == null || closeShapes.Count == 0)
             {
@@ -1826,11 +1826,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             foreach (CloseShapeTool item in closeShapes)
             {
-                LeadPoint? leadPoint = toolPath.FindLeadPointByCloseShapeID(item.Id, selectedLeadPoint_1.Type);
+                LeadPoint? leadPoint = toolPath.FindLeadPointByCloseShapeID(item.Id, selection.Type);
                 if (leadPoint != null)
                 {
-                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selectedLeadPoint_1, leadPoint, toolPath, camCanvas);
-                    if (selectedLeadPoint != null && Method27(selectedLeadPoint, double_0))
+                    SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.ConvertLeadPointToSelectedLeadPoint(selection, leadPoint, toolPath, camCanvas);
+                    if (selectedLeadPoint != null && Method27(selectedLeadPoint, length))
                     {
                         _ = Method20(camCanvas, selectedLeadPoint);
                     }
@@ -1869,8 +1869,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (bool_4)
             {
                 double double_ = leadPoint.RequireCamShape().RotationAngle + leadPoint.RequireCamShape().RotationAngleAdjusted;
-                double double_2 = camShape.RotationAngle + camShape.RotationAngleAdjusted;
-                bool flag = double_.EqualsInPrecision4Rounded(double_2);
+                double rotation = camShape.RotationAngle + camShape.RotationAngleAdjusted;
+                bool flag = double_.EqualsInPrecision4Rounded(rotation);
                 _ = leadPoint.RequireCamShape().RotationAngle % 360.0;
                 _ = camShape.RotationAngle % 360.0;
                 if (!flag)

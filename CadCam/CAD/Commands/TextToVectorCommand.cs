@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        internal static List<IDrawObject> Smethod_0(TextTool text, double double_1 = 0.0, Size? size = null)
+        internal static List<IDrawObject> Smethod_0(TextTool text, double skewAngle = 0.0, Size? size = null)
         {
             List<IDrawObject> list = text.TextParam.lstShapePolyLines;
             float float_ = 0.01f;
@@ -69,11 +69,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                 bool flag = size.Value.Width.RoundToSmallPrecision() > 0.0;
                 RectangleF boundingRect = text.GetBoundingRect();
                 double num = flag ? GeometryMath.SafeRatio(size.Value.Width, boundingRect.Width) : 1.0;
-                double double_2 = GeometryMath.SafeRatio(size.Value.Height, boundingRect.Height);
-                list = ScaleCommand.ScaleShapes(list, new UnitPoint(boundingRect.Location), num, double_2);
+                double scaleY = GeometryMath.SafeRatio(size.Value.Height, boundingRect.Height);
+                list = ScaleCommand.ScaleShapes(list, new UnitPoint(boundingRect.Location), num, scaleY);
             }
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-            Smethod1(list, double_1);
+            Smethod1(list, skewAngle);
             UnitPoint unitPoint = new UnitPoint(boundingRectangle.Location) - new UnitPoint(RectangleHelper.GetBoundingRectangle(list).Location);
             list.ForEach(drawObject =>
             {
@@ -88,12 +88,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             return drawObjects;
         }
 
-        private static void Smethod1(List<IDrawObject> drawObjects, double double_1)
+        private static void Smethod1(List<IDrawObject> drawObjects, double skewAngle)
         {
             IEnumerable<PolyLineTool> enumerable = drawObjects.OfType<PolyLineTool>();
             foreach (PolyLineTool item in enumerable)
             {
-                item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint => PointHelper.GetSkewPoint(unitPoint, double_1))];
+                item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint => PointHelper.GetSkewPoint(unitPoint, skewAngle))];
             }
         }
 

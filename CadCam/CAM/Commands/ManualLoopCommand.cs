@@ -349,19 +349,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             return drawObject.ShapeParam.IsGeneratedObject() && (drawObject is CurveTool || drawObject is ArcTool);
         }
 
-        private static bool Smethod2(CloseShapeTool closeShape, int int_0)
+        private static bool Smethod2(CloseShapeTool closeShape, int num)
         {
-            if (closeShape != null && int_0 >= 0)
+            if (closeShape != null && num >= 0)
             {
-                IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[int_0];
+                IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[num];
                 if (!drawObject.ShapeParam.IsGenerated)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(int_0, closeShape.CloseShapeParam.DrawingObjects.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(num, closeShape.CloseShapeParam.DrawingObjects.Count);
                     if (nextIndex < 0)
                     {
                         return false;
                     }
-                    if (nextIndex == 0 && int_0 == closeShape.CloseShapeParam.DrawingObjects.Count - 1)
+                    if (nextIndex == 0 && num == closeShape.CloseShapeParam.DrawingObjects.Count - 1)
                     {
                         return false;
                     }

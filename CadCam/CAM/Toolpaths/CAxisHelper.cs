@@ -20,22 +20,22 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
 
         private static CAMShapeTool? camshapeTool_0;
 
-        public static List<IDrawObject> CalculateCAxis(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.ERotationDirection eRotationDirection0, ref bool bool3, bool bool4 = false, bool bool5 = true)
+        public static List<IDrawObject> CalculateCAxis(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool isOuterShape, CommonEnums.ERotationDirection eRotationDirection0, ref bool isReversed, bool hasPartialBevel = false, bool bool5 = true)
         {
             ArgumentNullException.ThrowIfNull(list0);
             bool flag = false;
-            if (bool2 && eRotationDirection0 == CommonEnums.ERotationDirection.CCW)
+            if (isOuterShape && eRotationDirection0 == CommonEnums.ERotationDirection.CCW)
             {
                 flag = true;
             }
-            else if (!bool2 && eRotationDirection0 == CommonEnums.ERotationDirection.CW)
+            else if (!isOuterShape && eRotationDirection0 == CommonEnums.ERotationDirection.CW)
             {
                 flag = true;
             }
-            bool2 = eRotationDirection0 == CommonEnums.ERotationDirection.CW;
-            if (bool4)
+            isOuterShape = eRotationDirection0 == CommonEnums.ERotationDirection.CW;
+            if (hasPartialBevel)
             {
-                return CalculateCAxisForEdges(list0, bevelCuttingType0, bool2, ref bool3, bool5);
+                return CalculateCAxisForEdges(list0, bevelCuttingType0, isOuterShape, ref isReversed, bool5);
             }
             double num = 0.0;
             double num2 = 0.0;
@@ -50,10 +50,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 num6 = (bevelCuttingType0 == BevelCuttingType.Top) ? 1 : 0;
             }
-            int num7 = bool2 ? 2 : 3;
+            int num7 = isOuterShape ? 2 : 3;
             num = (num7 != 2) ? 0.0 : 360.0;
             CommonEnums.EArc3PDirection eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
-            list0 = Smethod25(bool2, list0);
+            list0 = Smethod25(isOuterShape, list0);
             list0 = Smethod26(list0);
             List<IDrawObject> list = [];
             bool flag5 = true;
@@ -311,7 +311,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     {
                         (edge.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).CAxisStartAngle = num2.Round(1);
                         edge.ShapeParam.Bevel.CAxisEndAngle = num3.Round(1);
-                        bool3 = true;
+                        isReversed = true;
                         return list0;
                     }
                     if (bool5 && flag6)
@@ -322,7 +322,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         }
                         else if (list0[0] == drawObject)
                         {
-                            bool3 = true;
+                            isReversed = true;
                             return list0;
                         }
                         if (flag3)
@@ -345,10 +345,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return list0;
         }
 
-        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, ref bool bool3, bool bool4 = true, double double0 = -1.0)
+        public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool isOuterShape, ref bool isReversed, bool bool4 = true, double double0 = -1.0)
         {
             ArgumentNullException.ThrowIfNull(list0);
-            list0 = Smethod25(bool2, list0);
+            list0 = Smethod25(isOuterShape, list0);
             list0 = Smethod26(list0);
             bool flag = true;
             List<IDrawObject> list = [];
@@ -356,8 +356,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             IDrawObject drawObject = list0[0];
             bool flag2 = false;
             bool flag3 = false;
-            CommonEnums.EArc3PDirection eArc3PDirection_ = (!bool2) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-            double double_1 = bool2 ? 360.0 : 0.0;
+            CommonEnums.EArc3PDirection eArc3PDirection_ = (!isOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+            double double_1 = isOuterShape ? 360.0 : 0.0;
             List<IDrawObject> list2 = [];
             int num = 0;
             for (; num < list0.Count; num++)
@@ -374,7 +374,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             eArc3PDirection_2 = ((CurveTool)edge).CurveParam.Direction;
                             break;
                         case CommonEnums.EShape.Line:
-                            eArc3PDirection_2 = (!bool2) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+                            eArc3PDirection_2 = (!isOuterShape) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                             break;
                         case CommonEnums.EShape.Arc:
                             eArc3PDirection_2 = ((ArcTool)edge).ArcParam.Direction;
@@ -469,7 +469,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         }
                         if (!bool4 && bool_5)
                         {
-                            bool3 = true;
+                            isReversed = true;
                             return list0;
                         }
                         if (bool_5)
@@ -482,7 +482,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             {
                                 if (list0[0] == drawObject)
                                 {
-                                    bool3 = true;
+                                    isReversed = true;
                                     return list0;
                                 }
                                 if (bool_6 && !flag2)
@@ -507,7 +507,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return list0;
         }
 
-        private static bool Smethod0(IDrawObject idrawObject_0, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EArc3PDirection eArc3PDirection_1, bool bool_2, List<IDrawObject> drawObjects, ref double double_0, ref bool bool_3, ref bool bool_4, double double_1 = -1.0)
+        private static bool Smethod0(IDrawObject edge, BevelCuttingType bevelCuttingType, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EArc3PDirection eArc3PDirection_1, bool bool_2, List<IDrawObject> drawObjects, ref double double_0, ref bool bool_3, ref bool bool_4, double double_1 = -1.0)
         {
             bool_2 = true;
             double num = 0.0;
@@ -520,12 +520,12 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 double_0 = double_1;
             }
-            switch (idrawObject_0.ObjectType)
+            switch (edge.ObjectType)
             {
                 case CommonEnums.EShape.Curve:
                     {
                         flag = false;
-                        CurveTool curveTool = (CurveTool)idrawObject_0;
+                        CurveTool curveTool = (CurveTool)edge;
                         num3 = curveTool.CurveParam.StartAngle;
                         num4 = curveTool.CurveParam.EndAngle;
                         eArc3PDirection_1 = curveTool.CurveParam.Direction;
@@ -534,7 +534,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 case CommonEnums.EShape.Line:
                     {
                         flag = true;
-                        double angle = ((LineTool)idrawObject_0).LineParam.Angle;
+                        double angle = ((LineTool)edge).LineParam.Angle;
                         num3 = angle;
                         num4 = angle;
                         num3 += 180 - (num5 * 180);
@@ -549,7 +549,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 case CommonEnums.EShape.Arc:
                     {
                         flag = false;
-                        ArcTool arcTool = (ArcTool)idrawObject_0;
+                        ArcTool arcTool = (ArcTool)edge;
                         num3 = arcTool.ArcParam.StartAngle;
                         num4 = arcTool.ArcParam.EndAngle;
                         eArc3PDirection_1 = arcTool.ArcParam.Direction;
@@ -671,17 +671,17 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 bool_4 = false;
                 bool_3 = true;
-                if (!flag && !drawObjects.Exists(drawObject => drawObject == idrawObject_0))
+                if (!flag && !drawObjects.Exists(drawObject => drawObject == edge))
                 {
                     bool_4 = true;
                     bool_3 = false;
                 }
                 return false;
             }
-            if (idrawObject_0.ShapeParam.Bevel != null)
+            if (edge.ShapeParam.Bevel != null)
             {
-                idrawObject_0.ShapeParam.Bevel.CAxisStartAngle = num.Round(1);
-                idrawObject_0.ShapeParam.Bevel.CAxisEndAngle = num2.Round(1);
+                edge.ShapeParam.Bevel.CAxisStartAngle = num.Round(1);
+                edge.ShapeParam.Bevel.CAxisEndAngle = num2.Round(1);
             }
             return true;
         }
@@ -722,23 +722,23 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
         }
 
-        private static bool Smethod2(double double_0, double double_1, int int_0 = 1)
+        private static bool Smethod2(double num, double double_1, int precision = 1)
         {
             if (Configuration.GetConfiguration().IsNewTorch)
             {
                 return false;
             }
             bool result;
-            if (!(result = Smethod_3(double_0, int_0)))
+            if (!(result = Smethod_3(num, precision)))
             {
-                result = Smethod_3(double_1, int_0);
+                result = Smethod_3(double_1, precision);
             }
             return result;
         }
 
-        internal static bool Smethod_3(double double_0, int int_0 = 1)
+        internal static bool Smethod_3(double num, int precision = 1)
         {
-            return double_0.GreaterThanInPrecision(450.0, int_0) || double_0.LessThanInPrecision(-90.0, int_0);
+            return num.GreaterThanInPrecision(450.0, precision) || num.LessThanInPrecision(-90.0, precision);
         }
 
         private static List<IDrawObject> Smethod4(List<IDrawObject> drawObjects)
@@ -833,11 +833,11 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
         }
 
-        private static void Smethod5(LeadPoint leadPoint, BevelCuttingType bevelCuttingType, CommonEnums.ERotationDirection eRotationDirection, bool bool_2)
+        private static void Smethod5(LeadPoint leadPoint, BevelCuttingType bevelCuttingType, CommonEnums.ERotationDirection eRotationDirection, bool isOuterShape)
         {
             List<IDrawObject> list = leadPoint.DrawObjects.CloneWithSameId();
-            bool bool_3 = false;
-            List<IDrawObject> drawObjects = CalculateCAxis(list, bevelCuttingType, bool_2, eRotationDirection, ref bool_3, bool4: true);
+            bool isReversed = false;
+            List<IDrawObject> drawObjects = CalculateCAxis(list, bevelCuttingType, isOuterShape, eRotationDirection, ref isReversed, hasPartialBevel: true);
             if (drawObjects != null)
             {
                 leadPoint.DrawObjects = drawObjects;
@@ -884,15 +884,15 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
         }
 
-        public static bool CalculateCAxisForLeadPoint(LeadPoint leadPoint, BevelCuttingType bevelCuttingType0, bool bool2, bool bool3, bool bool4)
+        public static bool CalculateCAxisForLeadPoint(LeadPoint leadPoint, BevelCuttingType bevelCuttingType0, bool isOuterShape, bool hasPartialBevel, bool bool4)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             bool result = false;
-            bool bool_5 = false;
-            List<IDrawObject> collection = CalculateCAxis(drawObjects.CloneWithSameId(), bevelCuttingType0, bool2, leadPoint.CuttingDirection, ref bool_5, bool3, bool4);
+            bool isReversed = false;
+            List<IDrawObject> collection = CalculateCAxis(drawObjects.CloneWithSameId(), bevelCuttingType0, isOuterShape, leadPoint.CuttingDirection, ref isReversed, hasPartialBevel, bool4);
             SetCAxisStatus(bool2: false);
-            if (!bool_5)
+            if (!isReversed)
             {
                 leadPoint.DrawObjects.Clear();
                 leadPoint.DrawObjects.AddRange(collection);
@@ -904,16 +904,16 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return result;
         }
 
-        public static bool CalculateCAxisForLeadPointV2(LeadPoint leadPoint, BevelCuttingType bevelCuttingType0, bool bool2, bool bool3, bool bool4, bool bool5 = false)
+        public static bool CalculateCAxisForLeadPointV2(LeadPoint leadPoint, BevelCuttingType bevelCuttingType0, bool isOuterShape, bool hasPartialBevel, bool bool4, bool bool5 = false)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
             List<IDrawObject> list_ = leadPoint.DrawObjects.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_);
             bool result = false;
-            bool bool_6 = false;
-            List<IDrawObject> collection = CalculateCAxis(list_, bevelCuttingType0, bool2, leadPoint.LeadCuttingDirection.ManualCuttingDirection, ref bool_6, bool3, bool4);
+            bool isReversed = false;
+            List<IDrawObject> collection = CalculateCAxis(list_, bevelCuttingType0, isOuterShape, leadPoint.LeadCuttingDirection.ManualCuttingDirection, ref isReversed, hasPartialBevel, bool4);
             SetCAxisStatus(bool2: false);
-            if (!bool_6)
+            if (!isReversed)
             {
                 if (bool5)
                 {
@@ -929,42 +929,42 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return result;
         }
 
-        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? drawObjects, CommonEnums.ERotationDirection eRotationDirection0, bool bool2)
+        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? drawObjects, CommonEnums.ERotationDirection eRotationDirection0, bool isOuterShape)
         {
             if (drawObjects == null)
             {
                 return null;
             }
             bool flag = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            if (!flag && !flag2)
+            bool hasBottom = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            if (!flag && !hasBottom)
             {
                 return null;
             }
-            bool bool_3 = !flag || !flag2;
-            return ForBothSides(drawObjects, flag, flag2, side => Smethod9(side, drawObjects, eRotationDirection0, bool2, bool_3), Smethod12);
+            bool bool_3 = !flag || !hasBottom;
+            return ForBothSides(drawObjects, flag, hasBottom, side => Smethod9(side, drawObjects, eRotationDirection0, isOuterShape, bool_3), Smethod12);
         }
 
-        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? drawObjects, CommonEnums.ERotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjects(IReadOnlyList<IDrawObject>? drawObjects, CommonEnums.ERotationDirection eRotationDirection0, bool isOuterShape, bool bool3)
         {
             if (drawObjects == null)
             {
                 return null;
             }
             bool flag = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            return !flag && !flag2 ? null : ForBothSides(drawObjects, flag, flag2, side => Smethod9(side, drawObjects, eRotationDirection0, bool2, bool3), Smethod12);
+            bool hasBottom = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            return !flag && !hasBottom ? null : ForBothSides(drawObjects, flag, hasBottom, side => Smethod9(side, drawObjects, eRotationDirection0, isOuterShape, bool3), Smethod12);
         }
 
-        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjectsV2(IReadOnlyList<IDrawObject>? drawObjects, CommonEnums.ERotationDirection eRotationDirection0, bool bool2, bool bool3)
+        public static List<IDrawObject>? CalculateCAxisForTranistLeadPointObjectsV2(IReadOnlyList<IDrawObject>? drawObjects, CommonEnums.ERotationDirection eRotationDirection0, bool isOuterShape, bool bool3)
         {
             if (drawObjects == null)
             {
                 return null;
             }
             bool flag = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            return !flag && !flag2 ? null : ForBothSides(drawObjects, flag, flag2, side => Smethod10(side, drawObjects, eRotationDirection0, bool2, bool3), Smethod13);
+            bool hasBottom = drawObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            return !flag && !hasBottom ? null : ForBothSides(drawObjects, flag, hasBottom, side => Smethod10(side, drawObjects, eRotationDirection0, isOuterShape, bool3), Smethod13);
         }
 
         /// <summary>Calculates the sides that have a bevel; with both, the two are combined and either one failing fails all.</summary>
@@ -982,7 +982,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 : null;
         }
 
-        private static List<IDrawObject>? Smethod9(BevelCuttingType bevelCuttingType, IReadOnlyList<IDrawObject> drawObjects, CommonEnums.ERotationDirection eRotationDirection, bool bool_2, bool bool_3)
+        private static List<IDrawObject>? Smethod9(BevelCuttingType bevelCuttingType, IReadOnlyList<IDrawObject> drawObjects, CommonEnums.ERotationDirection eRotationDirection, bool isOuterShape, bool bool_3)
         {
             List<IDrawObject> list = drawObjects.CloneWithSameId();
             BevelVGroove bevelVGroove = new()
@@ -1019,10 +1019,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     item.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(currentBevel);
                 }
             }
-            bool bool_4 = false;
-            List<IDrawObject> result = CalculateCAxis(list, bevelCuttingType, bool_2, eRotationDirection, ref bool_4, bool4: false, bool_3);
+            bool isReversed = false;
+            List<IDrawObject> result = CalculateCAxis(list, bevelCuttingType, isOuterShape, eRotationDirection, ref isReversed, hasPartialBevel: false, bool_3);
             SetCAxisStatus(bool2: false);
-            if (bool_4)
+            if (isReversed)
             {
                 return null;
             }
@@ -1030,7 +1030,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return result;
         }
 
-        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType, IReadOnlyList<IDrawObject> list_0, CommonEnums.ERotationDirection eRotationDirection, bool bool_2, bool bool_3)
+        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType, IReadOnlyList<IDrawObject> list_0, CommonEnums.ERotationDirection eRotationDirection, bool isOuterShape, bool bool_3)
         {
             List<IDrawObject> list_1 = list_0.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_1);
@@ -1068,10 +1068,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     item.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(currentBevel);
                 }
             }
-            bool bool_4 = false;
-            List<IDrawObject> result = CalculateCAxis(list_1, bevelCuttingType, bool_2, eRotationDirection, ref bool_4, bool4: false, bool_3);
+            bool isReversed = false;
+            List<IDrawObject> result = CalculateCAxis(list_1, bevelCuttingType, isOuterShape, eRotationDirection, ref isReversed, hasPartialBevel: false, bool_3);
             SetCAxisStatus(bool2: false);
-            if (bool_4)
+            if (isReversed)
             {
                 return null;
             }
@@ -1459,8 +1459,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 return null;
             }
-            bool bool_4 = false;
-            bool bool_5 = BevelShapeHelper.IsBevelAppliedOnEdges(closeShape);
+            bool isReversed = false;
+            bool isBevelAppliedOnEdges = BevelShapeHelper.IsBevelAppliedOnEdges(closeShape);
             List<CloseShapeTool> closeShapes = Smethod23(list);
             if (closeShapes != null)
             {
@@ -1472,8 +1472,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     item.IsOuterShape = !bool2;
                     List<IDrawObject> drawingObjects = item.CloseShapeParam.DrawingObjects;
-                    List<IDrawObject> collection = CalculateCAxis(drawingObjects.CloneWithSameId(), bevelCuttingType0, !bool2, eRotationDirection0, ref bool_4, bool_5);
-                    if (!bool_4)
+                    List<IDrawObject> collection = CalculateCAxis(drawingObjects.CloneWithSameId(), bevelCuttingType0, !bool2, eRotationDirection0, ref isReversed, isBevelAppliedOnEdges);
+                    if (!isReversed)
                     {
                         item.CloseShapeParam.DrawingObjects.Clear();
                         item.CloseShapeParam.DrawingObjects.AddRange(collection);
@@ -1670,11 +1670,11 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         continue;
                     }
                     int num4 = list2.First();
-                    IDrawObject drawObject2 = list_1[num4];
-                    if (drawObject2 != null)
+                    IDrawObject firstDrawObject = list_1[num4];
+                    if (firstDrawObject != null)
                     {
                         int num5 = -1;
-                        num5 = (!ShapeHelper.IsObjectsConnected(drawObject2, item2, bool0: true)) ? ShapeHelper.GetNextIndex(num4, list_1.Count) : num4;
+                        num5 = (!ShapeHelper.IsObjectsConnected(firstDrawObject, item2, bool0: true)) ? ShapeHelper.GetNextIndex(num4, list_1.Count) : num4;
                         if (num5 >= 0)
                         {
                             list_1.Insert(num5, item2);
@@ -1912,8 +1912,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         break;
                     }
                     IDrawObject idrawObject_ = list_1[j];
-                    IDrawObject idrawObject_2 = list_1[nextIndex];
-                    if (!ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, bool0: false, bool1: true))
+                    IDrawObject secondDrawObject = list_1[nextIndex];
+                    if (!ShapeHelper.IsObjectsConnected(idrawObject_, secondDrawObject, bool0: false, bool1: true))
                     {
                         List<IDrawObject> list5 = [.. list_1.Skip(nextIndex)];
                         list5.ForEach(item3 =>
@@ -2011,16 +2011,16 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             for (int num = 0; num < list3.Count; num++)
             {
                 List<IDrawObject> list_2 = list3[num];
-                for (int num2 = 0; num2 < list_2.Count; num2++)
+                for (int index = 0; index < list_2.Count; index++)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(num2, list_2.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(index, list_2.Count);
                     if (nextIndex == 0)
                     {
                         break;
                     }
-                    IDrawObject idrawObject_1 = list_2[num2];
-                    IDrawObject idrawObject_2 = list_2[nextIndex];
-                    if (!ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_2, bool0: false, bool1: true))
+                    IDrawObject firstDrawObject = list_2[index];
+                    IDrawObject secondDrawObject = list_2[nextIndex];
+                    if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: false, bool1: true))
                     {
                         List<IDrawObject> list5 = [.. list_2.Skip(nextIndex)];
                         list5.ForEach(item3 =>
@@ -2050,7 +2050,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return closeShapes;
         }
 
-        private static List<IDrawObject> Smethod25(bool bool_2, List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod25(bool isOuterShape, List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             if (list_0.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Arc))
@@ -2063,7 +2063,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         list.Add(drawObject);
                         continue;
                     }
-                    IReadOnlyList<IDrawObject>? list2 = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, bool_2, 2);
+                    IReadOnlyList<IDrawObject>? list2 = CircleHelper.ConvertCircleToArcs(drawObject as CircleTool, isOuterShape, 2);
                     if (list2 != null && list2.Count == 2)
                     {
                         list.AddRange(list2);
@@ -2072,15 +2072,15 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             else
             {
-                for (int num2 = 0; num2 < list_0.Count; num2++)
+                for (int index = 0; index < list_0.Count; index++)
                 {
-                    IDrawObject drawObject2 = list_0[num2];
+                    IDrawObject drawObject2 = list_0[index];
                     if (drawObject2.ObjectType != CommonEnums.EShape.Circle)
                     {
                         list.Add(drawObject2);
                         continue;
                     }
-                    List<IDrawObject>? list3 = CircleHelper.ConvertCircleToCurves(drawObject2 as CircleTool, bool_2, 2);
+                    List<IDrawObject>? list3 = CircleHelper.ConvertCircleToCurves(drawObject2 as CircleTool, isOuterShape, 2);
                     if (list3 != null && list3.Count == 2)
                     {
                         list.AddRange(list3);

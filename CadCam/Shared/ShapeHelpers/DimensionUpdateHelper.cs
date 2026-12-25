@@ -163,9 +163,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     continue;
                 }
-                for (int num2 = 0; num2 < dimensions.Count; num2++)
+                for (int index = 0; index < dimensions.Count; index++)
                 {
-                    DimensionTool dimensionTool = dimensions[num2];
+                    DimensionTool dimensionTool = dimensions[index];
                     if (dimensionTool != null && dimensionTool.DimensionParam.AssociatedIDrawObjects.Exists(text => text == string_0))
                     {
                         _ = dimensionTool.DimensionParam.AssociatedIDrawObjects.Remove(string_0);

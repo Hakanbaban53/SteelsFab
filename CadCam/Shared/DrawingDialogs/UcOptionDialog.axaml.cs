@@ -2310,12 +2310,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             if (camShape == null)
             {
                 (bool widthValid, double num) = ReadSheetDimension(TxtSheetWidth);
-                (bool heightValid, double num2) = ReadSheetDimension(TxtSheetHeight);
+                (bool heightValid, double height) = ReadSheetDimension(TxtSheetHeight);
                 if (!widthValid || !heightValid)
                 {
                     return;
                 }
-                RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), num, num2));
+                RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0.0, 0.0), num, height));
                 CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
                 camShape = CAMShapeTool.CreateCAMShape(closeShapeTool_);
                 if (camShape == null)

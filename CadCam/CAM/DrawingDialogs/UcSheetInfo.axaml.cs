@@ -224,9 +224,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private void Method2(string string_1)
+        private void Method2(string path)
         {
-            if (SheetHelper.LoadSheet(string_1, out SheetInfo? sheetInfo_))
+            if (SheetHelper.LoadSheet(path, out SheetInfo? sheetInfo_))
             {
                 System.Drawing.SizeF sheetSize = sheetInfo_.SheetSize;
                 int replicationCount = sheetInfo_.ReplicationCount;
@@ -293,9 +293,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        private bool Method4(double double_0, double double_1)
+        private bool Method4(double num, double sheetHeight)
         {
-            return !SheetSize.Width.EqualsInPrecision4(double_0) || !SheetSize.Height.EqualsInPrecision4(double_1);
+            return !SheetSize.Width.EqualsInPrecision4(num) || !SheetSize.Height.EqualsInPrecision4(sheetHeight);
         }
 
         private void Method5()

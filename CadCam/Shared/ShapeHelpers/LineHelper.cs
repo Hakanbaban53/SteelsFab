@@ -9,34 +9,34 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     internal partial class LineHelper
     {
 
-        public static bool IsPointOutOfBound(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)
+        public static bool IsPointOutOfBound(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, double pointTolerance)
         {
-            return unitPoint2.X < Math.Min(unitPoint0.X, unitPoint1.X) - double0 || unitPoint2.X > Math.Max(unitPoint0.X, unitPoint1.X) + double0 || unitPoint2.Y < Math.Min(unitPoint0.Y, unitPoint1.Y) - double0 || unitPoint2.Y > Math.Max(unitPoint0.Y, unitPoint1.Y) + double0;
+            return thirdUnitPoint.X < Math.Min(firstUnitPoint.X, secondUnitPoint.X) - pointTolerance || thirdUnitPoint.X > Math.Max(firstUnitPoint.X, secondUnitPoint.X) + pointTolerance || thirdUnitPoint.Y < Math.Min(firstUnitPoint.Y, secondUnitPoint.Y) - pointTolerance || thirdUnitPoint.Y > Math.Max(firstUnitPoint.Y, secondUnitPoint.Y) + pointTolerance;
         }
 
-        public static bool IsPointInLineNew(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)
+        public static bool IsPointInLineNew(UnitPoint unitPoint, UnitPoint firstSecondUnitPoint, UnitPoint secondSecondUnitPoint, double pointTolerance)
         {
-            if (IsPointOutOfBound(unitPoint0, unitPoint1, unitPoint2, double0))
+            if (IsPointOutOfBound(unitPoint, firstSecondUnitPoint, secondSecondUnitPoint, pointTolerance))
             {
                 return false;
             }
-            if (!unitPoint2.EqualsInPrecision4(unitPoint0) && !unitPoint2.EqualsInPrecision4(unitPoint1))
+            if (!secondSecondUnitPoint.EqualsInPrecision4(unitPoint) && !secondSecondUnitPoint.EqualsInPrecision4(firstSecondUnitPoint))
             {
-                double d = (unitPoint1.Y - unitPoint0.Y) / (unitPoint1.X - unitPoint0.X);
+                double d = (firstSecondUnitPoint.Y - unitPoint.Y) / (firstSecondUnitPoint.X - unitPoint.X);
                 double num = Math.Abs(Math.Atan(d));
-                double d2 = (unitPoint2.Y - unitPoint0.Y) / (unitPoint2.X - unitPoint0.X);
+                double d2 = (secondSecondUnitPoint.Y - unitPoint.Y) / (secondSecondUnitPoint.X - unitPoint.X);
                 double num2 = Math.Abs(Math.Atan(d2));
                 double a = Math.Abs(num2 - num);
-                double num3 = PointHelper.Distance(unitPoint0, unitPoint2);
-                double double_1 = Math.Abs(num3 * Math.Sin(a));
-                return double_1.LessOrEqualsInPrecision4(double0);
+                double distance = PointHelper.Distance(unitPoint, secondSecondUnitPoint);
+                double double_1 = Math.Abs(distance * Math.Sin(a));
+                return double_1.LessOrEqualsInPrecision4(pointTolerance);
             }
             return true;
         }
 
-        public static bool IsPointInLine(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)
+        public static bool IsPointInLine(UnitPoint startPoint, UnitPoint endPoint, UnitPoint unitPoint, double pointTolerance)
         {
-            return IsPointInLineNew(unitPoint0, unitPoint1, unitPoint2, double0);
+            return IsPointInLineNew(startPoint, endPoint, unitPoint, pointTolerance);
         }
 
         public static bool IsPointInLine(LineParameter line, UnitPoint testPoint, double halfLineWidth)
@@ -51,95 +51,95 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return IsFloatingPointInLine(line.StartPoint, line.EndPoint, testPoint, halfLineWidth);
         }
 
-        public static bool IsFloatingPointInLine(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)
+        public static bool IsFloatingPointInLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, double pointTolerance)
         {
-            UnitPoint unitPoint_3 = unitPoint0;
-            UnitPoint unitPoint_4 = unitPoint1;
-            UnitPoint unitPoint_5 = unitPoint2;
-            if ((unitPoint2.XWhole == unitPoint_3.XWhole && unitPoint2.YWhole == unitPoint_3.YWhole) || (unitPoint2.XWhole == unitPoint_4.XWhole && unitPoint2.YWhole == unitPoint_4.YWhole))
+            UnitPoint unitPoint_3 = firstUnitPoint;
+            UnitPoint unitPoint_4 = secondUnitPoint;
+            UnitPoint unitPoint = thirdUnitPoint;
+            if ((thirdUnitPoint.XWhole == unitPoint_3.XWhole && thirdUnitPoint.YWhole == unitPoint_3.YWhole) || (thirdUnitPoint.XWhole == unitPoint_4.XWhole && thirdUnitPoint.YWhole == unitPoint_4.YWhole))
             {
                 return true;
             }
-            double num = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - double0;
-            double num2 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + double0;
-            if (!(unitPoint2.XWhole < num) && unitPoint2.XWhole <= num2)
+            double num = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - pointTolerance;
+            double num2 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + pointTolerance;
+            if (!(thirdUnitPoint.XWhole < num) && thirdUnitPoint.XWhole <= num2)
             {
-                double num3 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - double0;
-                double num4 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + double0;
-                if (!(unitPoint2.YWhole < num3) && unitPoint2.YWhole <= num4)
+                double num3 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - pointTolerance;
+                double num4 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + pointTolerance;
+                if (!(thirdUnitPoint.YWhole < num3) && thirdUnitPoint.YWhole <= num4)
                 {
-                    if (CircleHelper.CircleHitPointFloating(unitPoint_3, double0, unitPoint_5))
+                    if (CircleHelper.CircleHitPointFloating(unitPoint_3, pointTolerance, unitPoint))
                     {
                         return true;
                     }
-                    if (CircleHelper.CircleHitPointFloating(unitPoint_4, double0, unitPoint_5))
+                    if (CircleHelper.CircleHitPointFloating(unitPoint_4, pointTolerance, unitPoint))
                     {
                         return true;
                     }
                     if (unitPoint_3.YWhole == unitPoint_4.YWhole)
                     {
-                        double num5 = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - double0;
-                        double num6 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + double0;
-                        return unitPoint_5.XWhole >= num5 && unitPoint_5.XWhole <= num6;
+                        double num5 = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - pointTolerance;
+                        double num6 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + pointTolerance;
+                        return unitPoint.XWhole >= num5 && unitPoint.XWhole <= num6;
                     }
                     if (unitPoint_3.XWhole == unitPoint_4.XWhole)
                     {
-                        double num7 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - double0;
-                        double num8 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + double0;
-                        return unitPoint_5.YWhole >= num7 && unitPoint_5.YWhole <= num8;
+                        double num7 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - pointTolerance;
+                        double num8 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + pointTolerance;
+                        return unitPoint.YWhole >= num7 && unitPoint.YWhole <= num8;
                     }
-                    double x = Math.Abs(unitPoint_4.XWhole - unitPoint_5.XWhole);
-                    double x2 = Math.Abs(unitPoint_4.YWhole - unitPoint_5.YWhole);
+                    double x = Math.Abs(unitPoint_4.XWhole - unitPoint.XWhole);
+                    double x2 = Math.Abs(unitPoint_4.YWhole - unitPoint.YWhole);
                     double num9 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     x = Math.Abs(unitPoint_3.XWhole - unitPoint_4.XWhole);
                     x2 = Math.Abs(unitPoint_3.YWhole - unitPoint_4.YWhole);
                     double num10 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num11 = Math.Sqrt(num10);
-                    x = Math.Abs(unitPoint_3.XWhole - unitPoint_5.XWhole);
-                    x2 = Math.Abs(unitPoint_3.YWhole - unitPoint_5.YWhole);
+                    x = Math.Abs(unitPoint_3.XWhole - unitPoint.XWhole);
+                    x2 = Math.Abs(unitPoint_3.YWhole - unitPoint.YWhole);
                     double num12 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num13 = Math.Sqrt(num12);
                     double a = Math.Acos((float)((num9 - num10 - num12) / (-2.0 * num11 * num13)));
                     double num14 = Math.Sin(a) * num13;
-                    return num14 <= double0;
+                    return num14 <= pointTolerance;
                 }
                 return false;
             }
             return false;
         }
 
-        public static bool IsFloatingPointInLine(ref double double0, ref double double1, ref double double2, ref double double3, ref UnitPoint unitPoint, ref double double4)
+        public static bool IsFloatingPointInLine(ref double double0, ref double double1, ref double double2, ref double double3, ref UnitPoint unitPoint, ref double tolerance)
         {
             if ((unitPoint.XWhole == double0 && unitPoint.YWhole == double1) || (unitPoint.XWhole == double2 && unitPoint.YWhole == double3))
             {
                 return true;
             }
-            double num = Math.Min(double0, double2) - double4;
-            double num2 = Math.Max(double0, double2) + double4;
+            double num = Math.Min(double0, double2) - tolerance;
+            double num2 = Math.Max(double0, double2) + tolerance;
             if (!(unitPoint.XWhole < num) && unitPoint.XWhole <= num2)
             {
-                double num3 = Math.Min(double1, double3) - double4;
-                double num4 = Math.Max(double1, double3) + double4;
+                double num3 = Math.Min(double1, double3) - tolerance;
+                double num4 = Math.Max(double1, double3) + tolerance;
                 if (!(unitPoint.YWhole < num3) && unitPoint.YWhole <= num4)
                 {
-                    if (CircleHelper.CircleHitPointFloating(ref double0, ref double1, double4, ref unitPoint))
+                    if (CircleHelper.CircleHitPointFloating(ref double0, ref double1, tolerance, ref unitPoint))
                     {
                         return true;
                     }
-                    if (CircleHelper.CircleHitPointFloating(ref double2, ref double3, double4, ref unitPoint))
+                    if (CircleHelper.CircleHitPointFloating(ref double2, ref double3, tolerance, ref unitPoint))
                     {
                         return true;
                     }
                     if (double1 == double3)
                     {
-                        double num5 = Math.Min(double0, double2) - double4;
-                        double num6 = Math.Max(double0, double2) + double4;
+                        double num5 = Math.Min(double0, double2) - tolerance;
+                        double num6 = Math.Max(double0, double2) + tolerance;
                         return unitPoint.XWhole >= num5 && unitPoint.XWhole <= num6;
                     }
                     if (double0 == double2)
                     {
-                        double num7 = Math.Min(double1, double3) - double4;
-                        double num8 = Math.Max(double1, double3) + double4;
+                        double num7 = Math.Min(double1, double3) - tolerance;
+                        double num8 = Math.Max(double1, double3) + tolerance;
                         return unitPoint.YWhole >= num7 && unitPoint.YWhole <= num8;
                     }
                     double x = Math.Abs(double2 - unitPoint.XWhole);
@@ -155,61 +155,61 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     double num13 = Math.Sqrt(num12);
                     double a = Math.Acos((float)((num9 - num10 - num12) / (-2.0 * num11 * num13)));
                     double num14 = Math.Sin(a) * num13;
-                    return num14 <= double4;
+                    return num14 <= tolerance;
                 }
                 return false;
             }
             return false;
         }
 
-        public static bool IsFloatingPointInLine(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref double double5, ref double double6)
+        public static bool IsFloatingPointInLine(ref double lineUpperX, ref double lineUpperY, ref double lineLowerX, ref double lineLowerY, ref double double4, ref double double5, ref double tolerance)
         {
-            if ((double4 == double0 && double5 == double1) || (double4 == double2 && double5 == double3))
+            if ((double4 == lineUpperX && double5 == lineUpperY) || (double4 == lineLowerX && double5 == lineLowerY))
             {
                 return true;
             }
-            double num = Math.Min(double0, double2) - double6;
-            double num2 = Math.Max(double0, double2) + double6;
+            double num = Math.Min(lineUpperX, lineLowerX) - tolerance;
+            double num2 = Math.Max(lineUpperX, lineLowerX) + tolerance;
             if (!(double4 < num) && double4 <= num2)
             {
-                double num3 = Math.Min(double1, double3) - double6;
-                double num4 = Math.Max(double1, double3) + double6;
+                double num3 = Math.Min(lineUpperY, lineLowerY) - tolerance;
+                double num4 = Math.Max(lineUpperY, lineLowerY) + tolerance;
                 if (!(double5 < num3) && double5 <= num4)
                 {
-                    if (CircleHelper.CircleHitPointFloating(ref double0, ref double1, double6, ref double4, ref double5))
+                    if (CircleHelper.CircleHitPointFloating(ref lineUpperX, ref lineUpperY, tolerance, ref double4, ref double5))
                     {
                         return true;
                     }
-                    if (CircleHelper.CircleHitPointFloating(ref double2, ref double3, double6, ref double4, ref double5))
+                    if (CircleHelper.CircleHitPointFloating(ref lineLowerX, ref lineLowerY, tolerance, ref double4, ref double5))
                     {
                         return true;
                     }
-                    if (double1 == double3)
+                    if (lineUpperY == lineLowerY)
                     {
-                        double num5 = Math.Min(double0, double2) - double6;
-                        double num6 = Math.Max(double0, double2) + double6;
+                        double num5 = Math.Min(lineUpperX, lineLowerX) - tolerance;
+                        double num6 = Math.Max(lineUpperX, lineLowerX) + tolerance;
                         return double4 >= num5 && double4 <= num6;
                     }
-                    if (double0 == double2)
+                    if (lineUpperX == lineLowerX)
                     {
-                        double num7 = Math.Min(double1, double3) - double6;
-                        double num8 = Math.Max(double1, double3) + double6;
+                        double num7 = Math.Min(lineUpperY, lineLowerY) - tolerance;
+                        double num8 = Math.Max(lineUpperY, lineLowerY) + tolerance;
                         return double5 >= num7 && double5 <= num8;
                     }
-                    double x = Math.Abs(double2 - double4);
-                    double x2 = Math.Abs(double3 - double5);
+                    double x = Math.Abs(lineLowerX - double4);
+                    double x2 = Math.Abs(lineLowerY - double5);
                     double num9 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
-                    x = Math.Abs(double0 - double2);
-                    x2 = Math.Abs(double1 - double3);
+                    x = Math.Abs(lineUpperX - lineLowerX);
+                    x2 = Math.Abs(lineUpperY - lineLowerY);
                     double num10 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num11 = Math.Sqrt(num10);
-                    x = Math.Abs(double0 - double4);
-                    x2 = Math.Abs(double1 - double5);
+                    x = Math.Abs(lineUpperX - double4);
+                    x2 = Math.Abs(lineUpperY - double5);
                     double num12 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num13 = Math.Sqrt(num12);
                     double a = Math.Acos((float)((num9 - num10 - num12) / (-2.0 * num11 * num13)));
                     double num14 = Math.Sin(a) * num13;
-                    return num14 <= double6;
+                    return num14 <= tolerance;
                 }
                 return false;
             }
@@ -248,32 +248,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return HitUtil.ResolveIntersectionStatus.Parallel;
         }
 
-        public static UnitPoint LinesIntersectPoint(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3)
+        public static UnitPoint LinesIntersectPoint(UnitPoint startPoint, UnitPoint endPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return LinesIntersectPoint(unitPoint0, unitPoint1, unitPoint2, unitPoint3, bool0: false, bool1: false);
+            return LinesIntersectPoint(startPoint, endPoint, firstUnitPoint, secondUnitPoint, bool0: false, bool1: false);
         }
 
-        public static UnitPoint LinesIntersectPoint(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, bool bool0, bool bool1)
+        public static UnitPoint LinesIntersectPoint(UnitPoint startPoint, UnitPoint endPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, bool bool0, bool bool1)
         {
             double double_ = 0.0;
             double double_2 = 0.0;
-            return !TryIntersect(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, unitPoint3.XWhole, unitPoint3.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
+            return !TryIntersect(startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
                 ? UnitPoint.Empty
                 : new UnitPoint(double_, double_2);
         }
 
-        public static UnitPoint LinesIntersectPoint(double double0, double double1, double double2, double double3, double double4, double double5, double double6, double double7)
+        public static UnitPoint LinesIntersectPoint(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double fourthXWhole, double fourthYWhole)
         {
             double double_8 = 0.0;
             double double_9 = 0.0;
-            return !TryIntersect(double0, double1, double2, double3, double4, double5, double6, double7, ref double_8, ref double_9, bool_0: true, bool_1: false, bool_2: false)
+            return !TryIntersect(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, fourthXWhole, fourthYWhole, ref double_8, ref double_9, bool_0: true, bool_1: false, bool_2: false)
                 ? UnitPoint.Empty
                 : new UnitPoint(double_8, double_9);
         }
 
-        public static bool LinesIntersectPoint(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref double double5, ref double double6, ref double double7, ref double double8, ref double double9)
+        public static bool LinesIntersectPoint(ref double firstXWhole, ref double firstYWhole, ref double secondXWhole, ref double secondYWhole, ref double thirdXWhole, ref double thirdYWhole, ref double fourthXWhole, ref double fourthYWhole, ref double double8, ref double double9)
         {
-            return TryIntersect(double0, double1, double2, double3, double4, double5, double6, double7, ref double8, ref double9, bool_0: true, bool_1: false, bool_2: false);
+            return TryIntersect(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, fourthXWhole, fourthYWhole, ref double8, ref double9, bool_0: true, bool_1: false, bool_2: false);
         }
 
         public static UnitPoint LineMidpointWhole(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -287,77 +287,77 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double1 = (firstUnitPoint.YWhole + secondUnitPoint.YWhole) / 2.0;
         }
 
-        public static bool LinesIntersect(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, ref double double0, ref double double1, bool bool0, bool bool1, bool bool2)
+        public static bool LinesIntersect(UnitPoint firstStartPoint, UnitPoint firstEndPoint, UnitPoint secondStartPoint, UnitPoint secondEndPoint, ref double double0, ref double double1, bool bool0, bool bool1, bool bool2)
         {
-            UnitPoint unitPoint_4 = default;
-            HitUtil.ResolveIntersectionStatus resolveIntersectionStatus = LinesIntersect(unitPoint0, unitPoint1, unitPoint2, unitPoint3, ref unitPoint_4, bool0, bool1, bool2);
-            double0 = unitPoint_4.X;
-            double1 = unitPoint_4.Y;
+            UnitPoint thirdUnitPoint = default;
+            HitUtil.ResolveIntersectionStatus resolveIntersectionStatus = LinesIntersect(firstStartPoint, firstEndPoint, secondStartPoint, secondEndPoint, ref thirdUnitPoint, bool0, bool1, bool2);
+            double0 = thirdUnitPoint.X;
+            double1 = thirdUnitPoint.Y;
             return resolveIntersectionStatus == HitUtil.ResolveIntersectionStatus.IsIntersecting;
         }
 
-        public static bool LinesIntersect(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, ref UnitPoint unitPoint4, bool bool0, bool bool1)
+        public static bool LinesIntersect(UnitPoint firstStartPoint, UnitPoint firstEndPoint, UnitPoint secondStartPoint, UnitPoint secondEndPoint, ref UnitPoint unitPoint, bool bool0, bool bool1)
         {
             double double_ = 0.0;
             double double_2 = 0.0;
-            bool flag = LinesIntersect(unitPoint0, unitPoint1, unitPoint2, unitPoint3, ref double_, ref double_2, bool0: true, bool0, bool1);
-            unitPoint4 = flag ? new UnitPoint(double_, double_2) : UnitPoint.Empty;
+            bool flag = LinesIntersect(firstStartPoint, firstEndPoint, secondStartPoint, secondEndPoint, ref double_, ref double_2, bool0: true, bool0, bool1);
+            unitPoint = flag ? new UnitPoint(double_, double_2) : UnitPoint.Empty;
             return flag;
         }
 
-        public static UnitPoint NearestPointOnLine(double double0, double double1, double double2, double double3, double double4, double double5, bool bool0)
+        public static UnitPoint NearestPointOnLine(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, bool bool0)
         {
-            return double0 == double2
-                ? !bool0 && double1 < double5 && double3 < double5
-                    ? new UnitPoint(double0, Math.Max(double1, double3))
-                    : !bool0 && double1 > double5 && double3 > double5
-                    ? new UnitPoint(double0, Math.Min(double1, double3))
-                    : new UnitPoint(double0, double5)
-                : double1 == double3
-                ? !bool0 && double0 < double4 && double2 < double4
-                    ? new UnitPoint(Math.Max(double0, double2), double1)
-                    : !bool0 && double0 > double4 && double2 > double4
-                    ? new UnitPoint(Math.Min(double0, double2), double1)
-                    : new UnitPoint(double4, double1)
-                : ProjectAtAngle(double0, double1, double2, double3, double4, double5, 0.0);
+            return firstXWhole == secondXWhole
+                ? !bool0 && firstYWhole < thirdYWhole && secondYWhole < thirdYWhole
+                    ? new UnitPoint(firstXWhole, Math.Max(firstYWhole, secondYWhole))
+                    : !bool0 && firstYWhole > thirdYWhole && secondYWhole > thirdYWhole
+                    ? new UnitPoint(firstXWhole, Math.Min(firstYWhole, secondYWhole))
+                    : new UnitPoint(firstXWhole, thirdYWhole)
+                : firstYWhole == secondYWhole
+                ? !bool0 && firstXWhole < thirdXWhole && secondXWhole < thirdXWhole
+                    ? new UnitPoint(Math.Max(firstXWhole, secondXWhole), firstYWhole)
+                    : !bool0 && firstXWhole > thirdXWhole && secondXWhole > thirdXWhole
+                    ? new UnitPoint(Math.Min(firstXWhole, secondXWhole), firstYWhole)
+                    : new UnitPoint(thirdXWhole, firstYWhole)
+                : ProjectAtAngle(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, 0.0);
         }
 
-        public static UnitPoint NearestPointOnLine(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, bool bool0)
+        public static UnitPoint NearestPointOnLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, bool bool0)
         {
-            return NearestPointOnLine(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, bool0);
+            return NearestPointOnLine(firstUnitPoint.XWhole, firstUnitPoint.YWhole, secondUnitPoint.XWhole, secondUnitPoint.YWhole, thirdUnitPoint.XWhole, thirdUnitPoint.YWhole, bool0);
         }
 
-        private static UnitPoint ProjectAtAngle(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
+        private static UnitPoint ProjectAtAngle(double xWhole, double yWhole, double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double double_6)
         {
-            if (double_0 == double_4)
+            if (xWhole == secondXWhole)
             {
-                double num = double_0;
-                double num2 = double_1;
-                double_0 = double_2;
-                double_1 = double_3;
-                double_2 = num;
-                double_3 = num2;
+                double num = xWhole;
+                double num2 = yWhole;
+                xWhole = firstXWhole;
+                yWhole = firstYWhole;
+                firstXWhole = num;
+                firstYWhole = num2;
             }
-            double num3 = LineAngleR(double_0, double_1, double_4, double_5, 0.0);
-            double num4 = LineAngleR(double_0, double_1, double_2, double_3, double_6);
+            double num3 = LineAngleR(xWhole, yWhole, secondXWhole, secondYWhole, 0.0);
+            double num4 = LineAngleR(xWhole, yWhole, firstXWhole, firstYWhole, double_6);
             double d = num3 - num4;
-            double num5 = (double_0 - double_4) / Math.Cos(num3);
+            double num5 = (xWhole - secondXWhole) / Math.Cos(num3);
             double num6 = Math.Cos(d) * num5;
             double num7 = Math.Cos(num4) * num6;
             double num8 = Math.Sin(num4) * num6;
-            num7 = double_0 - num7;
-            num8 = double_1 - num8;
+            num7 = xWhole - num7;
+            num8 = yWhole - num8;
             return new UnitPoint(num7, num8);
         }
 
-        private static UnitPoint ProjectAtAngleSingle(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
+        private static UnitPoint ProjectAtAngleSingle(double double_0, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, double double_6)
         {
             float num = (float)double_0;
-            float num2 = (float)double_1;
-            float num3 = (float)double_2;
-            float num4 = (float)double_3;
-            float num5 = (float)double_4;
-            float num6 = (float)double_5;
+            float num2 = (float)firstYWhole;
+            float num3 = (float)secondXWhole;
+            float num4 = (float)secondYWhole;
+            float num5 = (float)thirdXWhole;
+            float num6 = (float)thirdYWhole;
             if (num == num5)
             {
                 float num7 = num;
@@ -379,37 +379,37 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint(num14, num15);
         }
 
-        public static UnitPoint NearestPointOnLineShortExtended(double double0, double double1, double double2, double double3, double double4, double double5, bool bool0)
+        public static UnitPoint NearestPointOnLineShortExtended(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, double thirdXWhole, double thirdYWhole, bool bool0)
         {
-            double0 = (float)double0;
-            double1 = (float)double1;
-            double2 = (float)double2;
-            double3 = (float)double3;
-            double4 = (float)double4;
-            double5 = (float)double5;
-            return double0 == double2
-                ? !bool0 && double1 < double5 && double3 < double5
-                    ? new UnitPoint(double0, Math.Max(double1, double3))
-                    : !bool0 && double1 > double5 && double3 > double5
-                    ? new UnitPoint(double0, Math.Min(double1, double3))
-                    : new UnitPoint(double0, double5)
-                : double1 == double3
-                ? !bool0 && double0 < double4 && double2 < double4
-                    ? new UnitPoint(Math.Max(double0, double2), double1)
-                    : !bool0 && double0 > double4 && double2 > double4
-                    ? new UnitPoint(Math.Min(double0, double2), double1)
-                    : new UnitPoint(double4, double1)
-                : ProjectAtAngleSingle(double0, double1, double2, double3, double4, double5, 0.0);
+            firstXWhole = (float)firstXWhole;
+            firstYWhole = (float)firstYWhole;
+            secondXWhole = (float)secondXWhole;
+            secondYWhole = (float)secondYWhole;
+            thirdXWhole = (float)thirdXWhole;
+            thirdYWhole = (float)thirdYWhole;
+            return firstXWhole == secondXWhole
+                ? !bool0 && firstYWhole < thirdYWhole && secondYWhole < thirdYWhole
+                    ? new UnitPoint(firstXWhole, Math.Max(firstYWhole, secondYWhole))
+                    : !bool0 && firstYWhole > thirdYWhole && secondYWhole > thirdYWhole
+                    ? new UnitPoint(firstXWhole, Math.Min(firstYWhole, secondYWhole))
+                    : new UnitPoint(firstXWhole, thirdYWhole)
+                : firstYWhole == secondYWhole
+                ? !bool0 && firstXWhole < thirdXWhole && secondXWhole < thirdXWhole
+                    ? new UnitPoint(Math.Max(firstXWhole, secondXWhole), firstYWhole)
+                    : !bool0 && firstXWhole > thirdXWhole && secondXWhole > thirdXWhole
+                    ? new UnitPoint(Math.Min(firstXWhole, secondXWhole), firstYWhole)
+                    : new UnitPoint(thirdXWhole, firstYWhole)
+                : ProjectAtAngleSingle(firstXWhole, firstYWhole, secondXWhole, secondYWhole, thirdXWhole, thirdYWhole, 0.0);
         }
 
-        public static UnitPoint NearestPointOnLineShortExtended(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, ref UnitPoint unitPoint2, bool bool0)
+        public static UnitPoint NearestPointOnLineShortExtended(ref UnitPoint start, ref UnitPoint end, ref UnitPoint point, bool bool0)
         {
-            float num = (float)unitPoint0.XWhole;
-            float num2 = (float)unitPoint0.YWhole;
-            float num3 = (float)unitPoint1.XWhole;
-            float num4 = (float)unitPoint1.YWhole;
-            float num5 = (float)unitPoint2.XWhole;
-            float num6 = (float)unitPoint2.YWhole;
+            float num = (float)start.XWhole;
+            float num2 = (float)start.YWhole;
+            float num3 = (float)end.XWhole;
+            float num4 = (float)end.YWhole;
+            float num5 = (float)point.XWhole;
+            float num6 = (float)point.YWhole;
             if (num == num3)
             {
                 return !bool0 && num2 < num6 && num4 < num6
@@ -423,23 +423,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     : !bool0 && num > num5 && num3 > num5 ? new UnitPoint(Math.Min(num, num3), num2) : new UnitPoint(num5, num2);
             }
             UnitPoint unitPoint = ProjectAtAngleSingle(num, num2, num3, num4, num5, num6, 0.0);
-            if (!IsFloatingPointInLine(unitPoint0, unitPoint1, unitPoint, CommonConstants.PointTolerance))
+            if (!IsFloatingPointInLine(start, end, unitPoint, CommonConstants.PointTolerance))
             {
-                double num7 = PointHelper.Distance(unitPoint, unitPoint0);
-                double num8 = PointHelper.Distance(unitPoint, unitPoint1);
-                return !(num7 < num8) ? unitPoint1 : unitPoint0;
+                double num7 = PointHelper.Distance(unitPoint, start);
+                double num8 = PointHelper.Distance(unitPoint, end);
+                return !(num7 < num8) ? end : start;
             }
             return unitPoint;
         }
 
-        public static UnitPoint NearestPointOnLineShortExtendedWithoutCastingToFloat(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, ref UnitPoint unitPoint2, bool bool0)
+        public static UnitPoint NearestPointOnLineShortExtendedWithoutCastingToFloat(ref UnitPoint firstSecondUnitPoint, ref UnitPoint secondSecondUnitPoint, ref UnitPoint meetPoint, bool bool0)
         {
-            double xWhole = unitPoint0.XWhole;
-            double yWhole = unitPoint0.YWhole;
-            double xWhole2 = unitPoint1.XWhole;
-            double yWhole2 = unitPoint1.YWhole;
-            double xWhole3 = unitPoint2.XWhole;
-            double yWhole3 = unitPoint2.YWhole;
+            double xWhole = firstSecondUnitPoint.XWhole;
+            double yWhole = firstSecondUnitPoint.YWhole;
+            double xWhole2 = secondSecondUnitPoint.XWhole;
+            double yWhole2 = secondSecondUnitPoint.YWhole;
+            double xWhole3 = meetPoint.XWhole;
+            double yWhole3 = meetPoint.YWhole;
             if (xWhole == xWhole2)
             {
                 return !bool0 && yWhole < yWhole3 && yWhole2 < yWhole3
@@ -457,61 +457,61 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     : new UnitPoint(xWhole3, yWhole);
             }
             UnitPoint unitPoint = ProjectAtAngle(xWhole, yWhole, xWhole2, yWhole2, xWhole3, yWhole3, 0.0);
-            if (!IsFloatingPointInLineWithoutCastingToFloat(unitPoint0, unitPoint1, unitPoint, CommonConstants.PointTolerance))
+            if (!IsFloatingPointInLineWithoutCastingToFloat(firstSecondUnitPoint, secondSecondUnitPoint, unitPoint, CommonConstants.PointTolerance))
             {
-                double num = PointHelper.Distance(unitPoint, unitPoint0);
-                double num2 = PointHelper.Distance(unitPoint, unitPoint1);
-                return !(num < num2) ? unitPoint1 : unitPoint0;
+                double num = PointHelper.Distance(unitPoint, firstSecondUnitPoint);
+                double distance = PointHelper.Distance(unitPoint, secondSecondUnitPoint);
+                return !(num < distance) ? secondSecondUnitPoint : firstSecondUnitPoint;
             }
             return unitPoint;
         }
 
-        public static bool IsFloatingPointInLineWithoutCastingToFloat(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)
+        public static bool IsFloatingPointInLineWithoutCastingToFloat(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, double pointTolerance)
         {
-            UnitPoint unitPoint_3 = unitPoint0;
-            UnitPoint unitPoint_4 = unitPoint1;
-            UnitPoint unitPoint_5 = unitPoint2;
-            if ((unitPoint2.XWhole == unitPoint_3.XWhole && unitPoint2.YWhole == unitPoint_3.YWhole) || (unitPoint2.XWhole == unitPoint_4.XWhole && unitPoint2.YWhole == unitPoint_4.YWhole))
+            UnitPoint unitPoint_3 = firstUnitPoint;
+            UnitPoint unitPoint_4 = secondUnitPoint;
+            UnitPoint unitPoint = thirdUnitPoint;
+            if ((thirdUnitPoint.XWhole == unitPoint_3.XWhole && thirdUnitPoint.YWhole == unitPoint_3.YWhole) || (thirdUnitPoint.XWhole == unitPoint_4.XWhole && thirdUnitPoint.YWhole == unitPoint_4.YWhole))
             {
                 return true;
             }
-            double num = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - double0;
-            double num2 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + double0;
-            if (!(unitPoint2.XWhole < num) && unitPoint2.XWhole <= num2)
+            double num = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - pointTolerance;
+            double num2 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + pointTolerance;
+            if (!(thirdUnitPoint.XWhole < num) && thirdUnitPoint.XWhole <= num2)
             {
-                double num3 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - double0;
-                double num4 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + double0;
-                if (!(unitPoint2.YWhole < num3) && unitPoint2.YWhole <= num4)
+                double num3 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - pointTolerance;
+                double num4 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + pointTolerance;
+                if (!(thirdUnitPoint.YWhole < num3) && thirdUnitPoint.YWhole <= num4)
                 {
-                    if (CircleHelper.CircleHitPointFloating(unitPoint_3, double0, unitPoint_5))
+                    if (CircleHelper.CircleHitPointFloating(unitPoint_3, pointTolerance, unitPoint))
                     {
                         return true;
                     }
-                    if (CircleHelper.CircleHitPointFloating(unitPoint_4, double0, unitPoint_5))
+                    if (CircleHelper.CircleHitPointFloating(unitPoint_4, pointTolerance, unitPoint))
                     {
                         return true;
                     }
                     if (unitPoint_3.YWhole == unitPoint_4.YWhole)
                     {
-                        double num5 = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - double0;
-                        double num6 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + double0;
-                        return unitPoint_5.XWhole >= num5 && unitPoint_5.XWhole <= num6;
+                        double num5 = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - pointTolerance;
+                        double num6 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + pointTolerance;
+                        return unitPoint.XWhole >= num5 && unitPoint.XWhole <= num6;
                     }
                     if (unitPoint_3.XWhole == unitPoint_4.XWhole)
                     {
-                        double num7 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - double0;
-                        double num8 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + double0;
-                        return unitPoint_5.YWhole >= num7 && unitPoint_5.YWhole <= num8;
+                        double num7 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - pointTolerance;
+                        double num8 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + pointTolerance;
+                        return unitPoint.YWhole >= num7 && unitPoint.YWhole <= num8;
                     }
-                    double x = Math.Abs(unitPoint_4.XWhole - unitPoint_5.XWhole);
-                    double x2 = Math.Abs(unitPoint_4.YWhole - unitPoint_5.YWhole);
+                    double x = Math.Abs(unitPoint_4.XWhole - unitPoint.XWhole);
+                    double x2 = Math.Abs(unitPoint_4.YWhole - unitPoint.YWhole);
                     double num9 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     x = Math.Abs(unitPoint_3.XWhole - unitPoint_4.XWhole);
                     x2 = Math.Abs(unitPoint_3.YWhole - unitPoint_4.YWhole);
                     double num10 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num11 = Math.Sqrt(num10);
-                    x = Math.Abs(unitPoint_3.XWhole - unitPoint_5.XWhole);
-                    x2 = Math.Abs(unitPoint_3.YWhole - unitPoint_5.YWhole);
+                    x = Math.Abs(unitPoint_3.XWhole - unitPoint.XWhole);
+                    x2 = Math.Abs(unitPoint_3.YWhole - unitPoint.YWhole);
                     double num12 = Math.Pow(x, 2.0) + Math.Pow(x2, 2.0);
                     double num13 = Math.Sqrt(num12);
                     double num14 = (float)((num9 - num10 - num12) / (-2.0 * num11 * num13));
@@ -525,16 +525,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                     double a = Math.Acos(num14);
                     double num15 = Math.Sin(a) * num13;
-                    return num15 <= double0;
+                    return num15 <= pointTolerance;
                 }
                 return false;
             }
             return false;
         }
 
-        public static UnitPoint NearestPointOnLine(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2)
+        public static UnitPoint NearestPointOnLine(UnitPoint firstUnitPoint, UnitPoint endPoint, UnitPoint secondUnitPoint)
         {
-            return NearestPointOnLine(unitPoint0, unitPoint1, unitPoint2, bool0: false);
+            return NearestPointOnLine(firstUnitPoint, endPoint, secondUnitPoint, bool0: false);
         }
 
         public static double LineSlope(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -542,9 +542,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return (secondUnitPoint.Y - firstUnitPoint.Y) / (secondUnitPoint.X - firstUnitPoint.X);
         }
 
-        public static double AngleBetweenTwoLines(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3)
+        public static double AngleBetweenTwoLines(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint startPoint, UnitPoint endPoint)
         {
-            double double_ = Math.Atan2(Math.Abs(((unitPoint1.X - unitPoint0.X) * (unitPoint3.Y - unitPoint2.Y)) - ((unitPoint3.X - unitPoint2.X) * (unitPoint1.Y - unitPoint0.Y))), ((unitPoint1.X - unitPoint0.X) * (unitPoint3.X - unitPoint2.X)) + ((unitPoint1.Y - unitPoint0.Y) * (unitPoint3.Y - unitPoint2.Y)));
+            double double_ = Math.Atan2(Math.Abs(((secondUnitPoint.X - firstUnitPoint.X) * (endPoint.Y - startPoint.Y)) - ((endPoint.X - startPoint.X) * (secondUnitPoint.Y - firstUnitPoint.Y))), ((secondUnitPoint.X - firstUnitPoint.X) * (endPoint.X - startPoint.X)) + ((secondUnitPoint.Y - firstUnitPoint.Y) * (endPoint.Y - startPoint.Y)));
             return ConversionHelper.RadiansToDegrees(double_);
         }
 
@@ -609,11 +609,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             int num2 = int0 - 2;
             for (int i = 0; i < num2; i++)
             {
-                UnitPoint unitPoint2 = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, double_);
-                if (HasLineAngle(unitPoint2, line.LineParam.EndPoint, num))
+                UnitPoint firstUnitPoint = HitUtil.LineEndpointFloatingNoRoundOff(unitPoint.XWhole, unitPoint.YWhole, num, double_);
+                if (HasLineAngle(firstUnitPoint, line.LineParam.EndPoint, num))
                 {
-                    list.Add(unitPoint2);
-                    unitPoint = unitPoint2;
+                    list.Add(firstUnitPoint);
+                    unitPoint = firstUnitPoint;
                 }
             }
             list.Add(line.LineParam.EndPoint);
@@ -628,9 +628,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return [.. list];
         }
 
-        private static bool HasLineAngle(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double_0)
+        private static bool HasLineAngle(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num)
         {
-            return LineAngleR(firstUnitPoint, secondUnitPoint, 0.0).EqualsInPrecision4(double_0);
+            return LineAngleR(firstUnitPoint, secondUnitPoint, 0.0).EqualsInPrecision4(num);
         }
 
         public static double GetAngleBetweenLines(LineTool? firstLine, LineTool? secondLine)
@@ -689,16 +689,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return -1.0;
         }
 
-        public static bool IsAngleInBetween(double double0, double double1, double double2)
+        public static bool IsAngleInBetween(double direction, double firstAlong, double secondAlong)
         {
-            double2 = (double2 - double1 < 0.0) ? (double2 - double1 + 360.0) : (double2 - double1);
-            double0 = (double0 - double1 < 0.0) ? (double0 - double1 + 360.0) : (double0 - double1);
-            return double0 < double2;
+            secondAlong = (secondAlong - firstAlong < 0.0) ? (secondAlong - firstAlong + 360.0) : (secondAlong - firstAlong);
+            direction = (direction - firstAlong < 0.0) ? (direction - firstAlong + 360.0) : (direction - firstAlong);
+            return direction < secondAlong;
         }
 
-        public static bool IsAngleInBetweenBasedOnDistance(double double0, double double1, double double2)
+        public static bool IsAngleInBetweenBasedOnDistance(double double0, double firstAngle, double secondAngle)
         {
-            return CounterClockwiseSweep(double1, double2) >= CounterClockwiseSweep(double1, double0);
+            return CounterClockwiseSweep(firstAngle, secondAngle) >= CounterClockwiseSweep(firstAngle, double0);
         }
 
         private static UnitPoint IntersectionOf(LineTool? firstLine, LineTool? secondLine)
@@ -708,17 +708,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : UnitPoint.Empty;
         }
 
-        private static bool IsNotNearerToFirst(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static bool IsNotNearerToFirst(UnitPoint unitPoint, UnitPoint startPoint, UnitPoint endPoint)
         {
-            double num = PointHelper.Distance(unitPoint_0, unitPoint_1);
-            double num2 = PointHelper.Distance(unitPoint_0, unitPoint_2);
-            return !(num < num2);
+            double num = PointHelper.Distance(unitPoint, startPoint);
+            double distance = PointHelper.Distance(unitPoint, endPoint);
+            return !(num < distance);
         }
 
-        private static double CounterClockwiseSweep(double double_0, double double_1)
+        private static double CounterClockwiseSweep(double firstAngle, double secondAngle)
         {
-            double num = double_1 - double_0;
-            if (double_0 > double_1)
+            double num = secondAngle - firstAngle;
+            if (firstAngle > secondAngle)
             {
                 num += Math.PI * 2.0;
             }

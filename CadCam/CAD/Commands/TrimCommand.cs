@@ -132,8 +132,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
             CurrentCanvas.DataModel.DeleteObject(target);
-            List<IDrawObject> list4 = [target];
-            List<IDrawObject> list5 = [];
+            List<IDrawObject> secondDrawObjects = [target];
+            List<IDrawObject> firstDrawObjects = [];
             if (list2.Count > 0)
             {
                 if (list2.Count == 1)
@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, list2[0]);
                     CurrentCanvas.DataModel.AddObject(lineTool);
                     lineTool.IsSelected = false;
-                    list5.Add(lineTool);
+                    firstDrawObjects.Add(lineTool);
                 }
                 else
                 {
@@ -149,7 +149,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
                     CurrentCanvas.DataModel.AddObject(lineTool2);
                     lineTool2.IsSelected = false;
-                    list5.Add(lineTool2);
+                    firstDrawObjects.Add(lineTool2);
                 }
             }
             if (list3.Count > 0)
@@ -159,7 +159,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     LineTool lineTool3 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, list3[0]);
                     CurrentCanvas.DataModel.AddObject(lineTool3);
                     lineTool3.IsSelected = false;
-                    list5.Add(lineTool3);
+                    firstDrawObjects.Add(lineTool3);
                 }
                 else
                 {
@@ -167,10 +167,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                     LineTool lineTool4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam2);
                     CurrentCanvas.DataModel.AddObject(lineTool4);
                     lineTool4.IsSelected = false;
-                    list5.Add(lineTool4);
+                    firstDrawObjects.Add(lineTool4);
                 }
             }
-            Method19(list5, list4);
+            Method19(firstDrawObjects, secondDrawObjects);
             CurrentCanvas.DoInvalidate();
         }
 
@@ -205,8 +205,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
             CurrentCanvas.DataModel.DeleteObject(arc3Tool);
-            List<IDrawObject> list4 = [arc3Tool];
-            List<IDrawObject> list5 = [];
+            List<IDrawObject> secondDrawObjects = [arc3Tool];
+            List<IDrawObject> firstDrawObjects = [];
             double radius = list[0].Radius;
             UnitPoint centerPoint = list[0].CenterPoint;
             if (list2.Count > 0)
@@ -216,7 +216,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     Arc3Tool arc3Tool2 = (Arc3Tool)ShapeFactory.CreateShape(objectType, list2[0]);
                     CurrentCanvas.DataModel.AddObject(arc3Tool2);
                     arc3Tool2.IsSelected = false;
-                    list5.Add(arc3Tool2);
+                    firstDrawObjects.Add(arc3Tool2);
                 }
                 else
                 {
@@ -224,7 +224,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     Arc3Tool arc3Tool3 = (Arc3Tool)ShapeFactory.CreateShape(objectType, shapeParam);
                     CurrentCanvas.DataModel.AddObject(arc3Tool3);
                     arc3Tool3.IsSelected = false;
-                    list5.Add(arc3Tool3);
+                    firstDrawObjects.Add(arc3Tool3);
                 }
             }
             if (list3.Count > 0)
@@ -234,7 +234,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     Arc3Tool arc3Tool4 = (Arc3Tool)ShapeFactory.CreateShape(objectType, list3[0]);
                     CurrentCanvas.DataModel.AddObject(arc3Tool4);
                     arc3Tool4.IsSelected = false;
-                    list5.Add(arc3Tool4);
+                    firstDrawObjects.Add(arc3Tool4);
                 }
                 else
                 {
@@ -242,10 +242,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                     Arc3Tool arc3Tool5 = (Arc3Tool)ShapeFactory.CreateShape(objectType, shapeParam2);
                     CurrentCanvas.DataModel.AddObject(arc3Tool5);
                     arc3Tool5.IsSelected = false;
-                    list5.Add(arc3Tool5);
+                    firstDrawObjects.Add(arc3Tool5);
                 }
             }
-            Method19(list5, list4);
+            Method19(firstDrawObjects, secondDrawObjects);
             CurrentCanvas.DoInvalidate();
         }
 
@@ -278,8 +278,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
             CurrentCanvas.DataModel.DeleteObject(target);
-            List<IDrawObject> list4 = [target];
-            List<IDrawObject> list5 = [];
+            List<IDrawObject> secondDrawObjects = [target];
+            List<IDrawObject> firstDrawObjects = [];
             double radius = list[0].Radius;
             UnitPoint centerPoint = list[0].CenterPoint;
             if (list2.Count > 0)
@@ -289,7 +289,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ArcTool arcTool = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, list2[0]);
                     CurrentCanvas.DataModel.AddObject(arcTool);
                     arcTool.IsSelected = false;
-                    list5.Add(arcTool);
+                    firstDrawObjects.Add(arcTool);
                 }
                 else
                 {
@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ArcTool arcTool2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, shapeParam);
                     CurrentCanvas.DataModel.AddObject(arcTool2);
                     arcTool2.IsSelected = false;
-                    list5.Add(arcTool2);
+                    firstDrawObjects.Add(arcTool2);
                 }
             }
             if (list3.Count > 0)
@@ -307,7 +307,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ArcTool arcTool3 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, list3[0]);
                     CurrentCanvas.DataModel.AddObject(arcTool3);
                     arcTool3.IsSelected = false;
-                    list5.Add(arcTool3);
+                    firstDrawObjects.Add(arcTool3);
                 }
                 else
                 {
@@ -315,10 +315,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                     ArcTool arcTool4 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, shapeParam2);
                     CurrentCanvas.DataModel.AddObject(arcTool4);
                     arcTool4.IsSelected = false;
-                    list5.Add(arcTool4);
+                    firstDrawObjects.Add(arcTool4);
                 }
             }
-            Method19(list5, list4);
+            Method19(firstDrawObjects, secondDrawObjects);
             CurrentCanvas.DoInvalidate();
         }
 
@@ -646,11 +646,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                     if (item.Count != 0)
                     {
                         double num = LineHelper.LineAngle(centerPoint, item.First());
-                        double num2 = LineHelper.LineAngle(centerPoint, item.Last());
-                        if (num.Round() != num2.Round())
+                        double lineAngle = LineHelper.LineAngle(centerPoint, item.Last());
+                        if (num.Round() != lineAngle.Round())
                         {
                             double startAngleR = (num - ellipseParameter.Angle) * (Math.PI / 180.0);
-                            double endangleR = (num2 - ellipseParameter.Angle) * (Math.PI / 180.0);
+                            double endangleR = (lineAngle - ellipseParameter.Angle) * (Math.PI / 180.0);
                             EllipseParameter shapeParam = new(centerPoint, ellipseParameter.XRadius, ellipseParameter.YRadius, ellipseParameter.Angle, startAngleR, endangleR);
                             EllipseTool ellipseTool = (EllipseTool)ShapeFactory.CreateShape(CommonEnums.EShape.Ellipse, shapeParam);
                             CurrentCanvas.DataModel.AddObject(ellipseTool);
@@ -662,11 +662,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else
             {
-                foreach (List<UnitPoint> item2 in ienumerable_0)
+                foreach (List<UnitPoint> points in ienumerable_0)
                 {
-                    if (item2.Count != 0)
+                    if (points.Count != 0)
                     {
-                        PolyLineParameter shapeParam2 = new(item2);
+                        PolyLineParameter shapeParam2 = new(points);
                         IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, shapeParam2);
                         CurrentCanvas.DataModel.AddObject(drawObject);
                         drawObject.IsSelected = false;
@@ -796,13 +796,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
             }
             List<LineParameter> lineParameters = [];
-            List<UnitPoint> unitPoints = [.. list.OrderBy(unitPoint_0 => PointHelper.Distance(line.LineParam.StartPoint, unitPoint_0))];
+            List<UnitPoint> unitPoints = [.. list.OrderBy(secondUnitPoint => PointHelper.Distance(line.LineParam.StartPoint, secondUnitPoint))];
             unitPoints.Insert(0, line.LineParam.StartPoint);
             unitPoints.Add(line.LineParam.EndPoint);
-            for (int num2 = 0; num2 < unitPoints.Count - 1; num2++)
+            for (int index = 0; index < unitPoints.Count - 1; index++)
             {
-                UnitPoint p = unitPoints[num2];
-                UnitPoint p2 = unitPoints[num2 + 1];
+                UnitPoint p = unitPoints[index];
+                UnitPoint p2 = unitPoints[index + 1];
                 lineParameters.Add(new LineParameter(p, p2));
             }
             return lineParameters;
@@ -1060,24 +1060,24 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<double> source = [.. list.Select(unitPoint => LineHelper.LineAngle(selectedCircleParam.CenterPoint, unitPoint))];
             List<double> source2 = [.. source.OrderBy(double_0 => double_0)];
             source2 = [.. source2.Distinct()];
-            double num3;
-            double num4;
-            for (int num2 = 0; num2 < source2.Count - 1; num2++)
+            double sAngle;
+            double eAngle;
+            for (int index = 0; index < source2.Count - 1; index++)
             {
-                num3 = source2[num2];
-                num4 = source2[num2 + 1];
-                if (num3 % 360.0 != num4 % 360.0)
+                sAngle = source2[index];
+                eAngle = source2[index + 1];
+                if (sAngle % 360.0 != eAngle % 360.0)
                 {
-                    arcParameters.Add(new ArcParameter(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, num3, num4));
+                    arcParameters.Add(new ArcParameter(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, sAngle, eAngle));
                 }
             }
-            num3 = source2.Last();
-            num4 = source2.First();
-            if (num3 > num4)
+            sAngle = source2.Last();
+            eAngle = source2.First();
+            if (sAngle > eAngle)
             {
-                num4 += 360.0;
+                eAngle += 360.0;
             }
-            arcParameters.Add(new ArcParameter(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, num3, num4));
+            arcParameters.Add(new ArcParameter(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, sAngle, eAngle));
             return arcParameters;
         }
 

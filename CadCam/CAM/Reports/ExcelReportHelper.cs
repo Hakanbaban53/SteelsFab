@@ -210,10 +210,10 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
         }
 
-        internal static string GetColumnName(int int2)
+        internal static string GetColumnName(int column)
         {
             string text = "";
-            uint num = Convert.ToUInt32(int2);
+            uint num = Convert.ToUInt32(column);
             while (num != 0)
             {
                 uint num2 = (num - 1) % 26;
@@ -1081,14 +1081,14 @@ namespace SteelsFab.CadCam.CAM.Reports
             return worksheet2;
         }
 
-        private static void Method3(WorksheetPart worksheetPart, string string_4)
+        private static void Method3(WorksheetPart worksheetPart, string logoPath)
         {
             VmlDrawingPart vmlDrawingPart = worksheetPart.AddNewPart<VmlDrawingPart>("rId3");
             using XmlTextWriter xmlTextWriter = new(vmlDrawingPart.GetStream(FileMode.Create), Encoding.UTF8);
             xmlTextWriter.WriteRaw("<xml xmlns:v=\"urn:schemas-microsoft-com:vml\"\r\n xmlns:o=\"urn:schemas-microsoft-com:office:office\"\r\n xmlns:x=\"urn:schemas-microsoft-com:office:excel\">\r\n <o:shapelayout v:ext=\"edit\">\r\n  <o:idmap v:ext=\"edit\" data=\"1\"/>\r\n </o:shapelayout><v:shapetype id=\"_x0000_t75\" coordsize=\"21600,21600\" o:spt=\"75\"\r\n  o:preferrelative=\"t\" path=\"m@4@5l@4@11@9@11@9@5xe\" filled=\"f\" stroked=\"f\">\r\n  <v:stroke joinstyle=\"miter\"/>\r\n  <v:formulas>\r\n   <v:f eqn=\"if lineDrawn pixelLineWidth 0\"/>\r\n   <v:f eqn=\"sum @0 1 0\"/>\r\n   <v:f eqn=\"sum 0 0 @1\"/>\r\n   <v:f eqn=\"prod @2 1 2\"/>\r\n   <v:f eqn=\"prod @3 21600 pixelWidth\"/>\r\n   <v:f eqn=\"prod @3 21600 pixelHeight\"/>\r\n   <v:f eqn=\"sum @0 0 1\"/>\r\n   <v:f eqn=\"prod @6 1 2\"/>\r\n   <v:f eqn=\"prod @7 21600 pixelWidth\"/>\r\n   <v:f eqn=\"sum @8 21600 0\"/>\r\n   <v:f eqn=\"prod @7 21600 pixelHeight\"/>\r\n   <v:f eqn=\"sum @10 21600 0\"/>\r\n  </v:formulas>\r\n  <v:path o:extrusionok=\"f\" gradientshapeok=\"t\" o:connecttype=\"rect\"/>\r\n  <o:lock v:ext=\"edit\" aspectratio=\"t\"/>\r\n </v:shapetype><v:shape id=\"LH\" o:spid=\"_x0000_s1025\" type=\"#_x0000_t75\"\r\n  style='position:absolute;margin-left:0;margin-top:0;width:93.2pt;height:40pt;\r\n  z-index:1'>\r\n  <v:imagedata o:relid=\"rId1\" o:title=\"reportlogo\"/>\r\n  <o:lock v:ext=\"edit\" rotation=\"t\"/>\r\n </v:shape></xml>");
             xmlTextWriter.Flush();
             ImagePart imagePart = vmlDrawingPart.AddImagePart(ImagePartType.Png, "rId1");
-            using FileStream sourceStream = new(string_4, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using FileStream sourceStream = new(logoPath, FileMode.Open, FileAccess.Read, FileShare.Read);
             imagePart.FeedData(sourceStream);
         }
 
@@ -1169,7 +1169,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             sheetData.Append(row6);
         }
 
-        private Row Method5(string string_4, string string_5, string string_6, string string_7, string string_8)
+        private Row Method5(string string_4, string string_5, string string_6, string string_7, string empty)
         {
             Row row = new()
             {
@@ -1192,7 +1192,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             row2.Append(Method27(class2230_0.NextColumn(), 14, string_6));
             row2.Append(Method26(class2230_0.NextColumn(), 14));
             row2.Append(Method27(class2230_0.NextColumn(), 15, string_7));
-            row2.Append(Method27(class2230_0.NextColumn(), 15, string_8));
+            row2.Append(Method27(class2230_0.NextColumn(), 15, empty));
             return row2;
         }
 
@@ -2244,9 +2244,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 int num13 = pdfExportSettings.ShowPartBarcodeCode ? 37 : pdfExportSettings.ShowTotalJobList ? 37 : 45;
                 int num14 = pdfExportSettings.ShowTotalJobList ? 7 : 11;
-                for (int num15 = 0; num15 < list.Count; num15++)
+                for (int index = 0; index < list.Count; index++)
                 {
-                    PdfHelper.PartSummary partSummary2 = list[num15];
+                    PdfHelper.PartSummary partSummary2 = list[index];
                     _ = class2230_0.NextRow(resetColumn: true);
                     Row row23 = new()
                     {
@@ -2329,8 +2329,8 @@ namespace SteelsFab.CadCam.CAM.Reports
                         sheetData.Append(row26);
                     }
                     num13 = pdfExportSettings.ShowPartBarcodeCode ? (num13 - 4) : (num13 - 1);
-                    bool flag2 = (!pdfExportSettings.ShowPartBarcodeCode || pdfExportSettings.ShowTotalJobList) ? (num15 == 2) : (num15 == 4);
-                    if (list.Count >= num14 && (pdfExportSettings.ShowPartBarcodeCode ? flag2 : (num15 == num14 - 1)))
+                    bool flag2 = (!pdfExportSettings.ShowPartBarcodeCode || pdfExportSettings.ShowTotalJobList) ? (index == 2) : (index == 4);
+                    if (list.Count >= num14 && (pdfExportSettings.ShowPartBarcodeCode ? flag2 : (index == num14 - 1)))
                     {
                         if (pdfExportSettings.ShowPartBarcodeCode)
                         {
@@ -2344,7 +2344,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     }
                     else
                     {
-                        if (list.Count >= num14 || num15 != list.Count - 1)
+                        if (list.Count >= num14 || index != list.Count - 1)
                         {
                             continue;
                         }
@@ -2477,21 +2477,21 @@ namespace SteelsFab.CadCam.CAM.Reports
             return headerFooter;
         }
 
-        private static RowBreaks Method20(List<int> list_2)
+        private static RowBreaks Method20(List<int> rememberedRows)
         {
             UInt32Value max = 16383u;
-            uint num = Convert.ToUInt32(list_2.Count);
+            uint num = Convert.ToUInt32(rememberedRows.Count);
             RowBreaks rowBreaks = new()
             {
                 Count = num,
                 ManualBreakCount = num
             };
             RowBreaks rowBreaks2 = rowBreaks;
-            for (int i = 0; i < list_2.Count; i++)
+            for (int i = 0; i < rememberedRows.Count; i++)
             {
                 rowBreaks2.Append(new DocumentFormat.OpenXml.Spreadsheet.Break
                 {
-                    Id = Convert.ToUInt32(list_2[i]),
+                    Id = Convert.ToUInt32(rememberedRows[i]),
                     Max = max,
                     ManualPageBreak = true
                 });
@@ -2527,9 +2527,9 @@ namespace SteelsFab.CadCam.CAM.Reports
             return cell;
         }
 
-        private static Cell Method27(string string_4, int int_2, string? string_5)
+        private static Cell Method27(string cellReference, int int_2, string? string_5)
         {
-            return Method28(string_4, int_2, CellValues.String, string_5);
+            return Method28(cellReference, int_2, CellValues.String, string_5);
         }
 
         private static Cell Method28(string cellReference, int int_2, CellValues dataType, string? string_5)
@@ -2544,7 +2544,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return cell;
         }
 
-        private static void Method29(WorksheetPart worksheetPart, string description, int int_2, int int_3, int int_4, int int_5, int int_6, int int_7)
+        private static void Method29(WorksheetPart worksheetPart, string description, int int_2, int int_3, int maxWidth, int maxHeight, int offsetX, int offsetY)
         {
             DrawingsPart drawingsPart = worksheetPart.DrawingsPart ?? worksheetPart.AddNewPart<DrawingsPart>();
             Worksheet worksheet = worksheetPart.Worksheet ?? throw new InvalidDataException("Missing report worksheet.");
@@ -2562,7 +2562,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 imagePart.FeedData(sourceStream);
             }
-            ExcelImageSize @class = new(description, int_4, int_5, int_6, int_7);
+            ExcelImageSize @class = new(description, maxWidth, maxHeight, offsetX, offsetY);
             int num = @class.Width;
             int cy = @class.Height;
             if (cy > @class.MaxHeight || num > @class.MaxWidth)
@@ -2614,9 +2614,9 @@ namespace SteelsFab.CadCam.CAM.Reports
             worksheetDrawing.Append(oneCellAnchor);
         }
 
-        private static PartTypeInfo Method31(string string_4)
+        private static PartTypeInfo Method31(string description)
         {
-            return System.IO.Path.GetExtension(string_4).ToUpperInvariant() switch
+            return System.IO.Path.GetExtension(description).ToUpperInvariant() switch
             {
                 ".BMP" => ImagePartType.Bmp,
                 ".GIF" => ImagePartType.Gif,

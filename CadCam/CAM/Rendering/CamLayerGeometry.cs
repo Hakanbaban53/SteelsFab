@@ -82,38 +82,38 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
         }
 
-        private void Method4(CanvasRenderTarget renderTargetD2D_0, float float_0)
+        private void Method4(CanvasRenderTarget renderTargetD2D_0, float strokeWidth)
         {
             if (layerToDraw.IsDirty)
             {
                 Method2(layerToDraw);
             }
-            Method5(renderTargetD2D_0, float_0);
+            Method5(renderTargetD2D_0, strokeWidth);
             layerToDraw.IsSelectionDirty = false;
             DrawGuideObjects();
         }
 
-        private void Method5(CanvasRenderTarget renderTargetD2D_0, float float_0)
+        private void Method5(CanvasRenderTarget renderTargetD2D_0, float strokeWidth)
         {
             DisplayColors colors = renderTargetD2D_0.DisplayBrush.DisplayColor;
             CamCanvas canvas = (CamCanvas)DrawingCanvas;
-            CamGeometry.DrawLayer(renderTargetD2D_0, GetGeometrySnapshot(), float_0,
-                (context, shapes) => DrawParts(context, shapes, canvas.ConfigurationSettings, colors, float_0));
+            CamGeometry.DrawLayer(renderTargetD2D_0, GetGeometrySnapshot(), strokeWidth,
+                (context, shapes) => DrawParts(context, shapes, canvas.ConfigurationSettings, colors, strokeWidth));
             if (hashSet_0.Count != 0)
             {
-                renderTargetD2D_0.DrawAvaloniaLayer(CanvasObjectDrawing.Record(hashSet_0, colors.GetBrush(colors.DrawingColor), float_0), float_0);
+                renderTargetD2D_0.DrawAvaloniaLayer(CanvasObjectDrawing.Record(hashSet_0, colors.GetBrush(colors.DrawingColor), strokeWidth), strokeWidth);
             }
 
-            canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(renderTargetD2D_0, colors, float_0,
+            canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(renderTargetD2D_0, colors, strokeWidth,
                 Configuration.GetConfiguration().LeadInOutThickness);
 
             DrawingGroup annotations = new();
             using (DrawingContext context = annotations.Open())
             {
-                DrawAnnotations(context, canvas, colors, float_0, renderTargetD2D_0.Transform.M11);
+                DrawAnnotations(context, canvas, colors, strokeWidth, renderTargetD2D_0.Transform.M11);
             }
 
-            renderTargetD2D_0.DrawAvaloniaLayer(annotations, float_0);
+            renderTargetD2D_0.DrawAvaloniaLayer(annotations, strokeWidth);
         }
 
         internal static void DrawParts(DrawingContext context, IReadOnlyList<CamGeometry> shapes, Configuration settings,

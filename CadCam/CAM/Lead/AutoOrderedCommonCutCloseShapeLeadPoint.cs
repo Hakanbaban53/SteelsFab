@@ -118,17 +118,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static List<CloseShapeTool> GroupConnectedShapes(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> GroupConnectedShapes(List<IDrawObject> drawingObjects)
         {
-            List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommoncutIgnore or CommonEnums.EOperationMode.MicroJoint)];
+            List<IDrawObject> list = [.. drawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommoncutIgnore or CommonEnums.EOperationMode.MicroJoint)];
             if (list.Count == 0)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool0: true)
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. drawingObjects], bool0: true)
                     ?? throw new InvalidOperationException("A non-empty common-cut shape list must produce a close shape.");
                 List<CloseShapeTool> list2 = [item];
                 return list2;
             }
-            List<IDrawObject> list3 = [.. list_0];
+            List<IDrawObject> list3 = [.. drawingObjects];
             for (int num = 0; num < list.Count; num++)
             {
                 int num2 = list3.IndexOf(list[num]);
@@ -136,14 +136,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                 list4.AddRange([.. list3.Take(num2)]);
                 list3 = list4;
             }
-            list_0 = list3;
-            if (list_0.Count == 0)
+            drawingObjects = list3;
+            if (drawingObjects.Count == 0)
             {
                 return [];
             }
-            if (list_0.Count == 1)
+            if (drawingObjects.Count == 1)
             {
-                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool0: true)
+                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. drawingObjects], bool0: true)
                     ?? throw new InvalidOperationException("A non-empty common-cut shape list must produce a close shape.");
                 List<CloseShapeTool> list5 = [item2];
                 return list5;
@@ -151,10 +151,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<CloseShapeTool> list6 = [];
             List<IDrawObject> list7 = [];
             double meetTolerance = CommonConstants.MeetTolerance;
-            for (int num3 = 0; num3 < list_0.Count - 1; num3++)
+            for (int index = 0; index < drawingObjects.Count - 1; index++)
             {
-                IDrawObject drawObject = list_0[num3];
-                IDrawObject drawObject2 = list_0[num3 + 1];
+                IDrawObject drawObject = drawingObjects[index];
+                IDrawObject drawObject2 = drawingObjects[index + 1];
                 list7.Add(drawObject);
                 List<UnitPoint> source = [.. drawObject.ShapeParam.Points];
                 List<UnitPoint> source2 = [.. drawObject2.ShapeParam.Points];
@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         ?? throw new InvalidOperationException("A common-cut segment must not be empty.");
                     list6.Add(item3);
                     list7.Clear();
-                    if (num3 + 1 == list_0.Count - 1)
+                    if (index + 1 == drawingObjects.Count - 1)
                     {
                         list7.Add(drawObject2);
                         CloseShapeTool item4 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool0: true)
@@ -174,7 +174,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         break;
                     }
                 }
-                else if (num3 + 1 == list_0.Count - 1)
+                else if (index + 1 == drawingObjects.Count - 1)
                 {
                     list7.Add(drawObject2);
                     CloseShapeTool item5 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool0: true)
@@ -300,7 +300,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private bool TryMoveLead(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
+        private bool TryMoveLead(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, NewLeadPointInput newLeadPointInput_0, UnitPoint point)
         {
             CamCanvas currentCanvas = CurrentCanvas
                 ?? throw new InvalidOperationException("A CAM canvas must be active to update an automatic common cut.");
@@ -316,10 +316,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref list_);
             }
-            CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
-            closeShapeTool2.Id = id;
-            closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list_);
+            CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
+            closeShape.Id = id;
+            closeShape.CloseShapeParam.DrawingObjects.Clear();
+            closeShape.CloseShapeParam.DrawingObjects.AddRange(list_);
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_);
             IDrawObject? drawObject = null;
@@ -335,22 +335,22 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (drawObject2)
                 {
                     case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
-                        if (curve.PointInObject(currentCanvas, unitPoint_0))
+                        if (curve.PointInObject(currentCanvas, point))
                         {
                             drawObject = drawObject2;
                             _ = drawObject2.ShapeParam.Points[0];
                             _ = drawObject2.ShapeParam.Points[1];
                             CurveTool? curveTool = curve;
-                            unitPoint = CircleHelper.NearestPointOnCircle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, unitPoint_0, 0.0001);
+                            unitPoint = CircleHelper.NearestPointOnCircle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, point, 0.0001);
                         }
                         break;
-                    case LineTool lineTool when lineTool.PointInObject(currentCanvas, unitPoint_0):
-                        if (lineTool.PointInObject(currentCanvas, unitPoint_0))
+                    case LineTool lineTool when lineTool.PointInObject(currentCanvas, point):
+                        if (lineTool.PointInObject(currentCanvas, point))
                         {
                             drawObject = drawObject2;
-                            UnitPoint unitPoint_1 = drawObject2.ShapeParam.Points[0];
-                            UnitPoint unitPoint_2 = drawObject2.ShapeParam.Points[1];
-                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_1, ref unitPoint_2, ref unitPoint_0, bool0: false);
+                            UnitPoint start = drawObject2.ShapeParam.Points[0];
+                            UnitPoint end = drawObject2.ShapeParam.Points[1];
+                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref point, bool0: false);
                         }
                         break;
                     default:
@@ -366,14 +366,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<LoopDetails> list_2 = [];
                 if (flag)
                 {
-                    list_2 = LeadHelper.GetLoopDetails(closeShapeTool2);
-                    LeadHelper.RemoveLoops(list_2, closeShapeTool2.CloseShapeParam.DrawingObjects);
+                    list_2 = LeadHelper.GetLoopDetails(closeShape);
+                    LeadHelper.RemoveLoops(list_2, closeShape.CloseShapeParam.DrawingObjects);
                     LeadHelper.RemoveLoops(list_2, closeShapeTool.CloseShapeParam.DrawingObjects);
                     LeadHelper.RemoveLoops(list_2, list_);
                 }
                 LoopDetails? loopDetails = null;
-                loopDetails = (drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop) ? LeadHelper.FindLoopBasedOnPoint(unitPoint_0, list_2, currentCanvas.CoOrdinateSys.GetHitWidth()) : LeadHelper.FindLoopBasedOnLoopObject(drawObject, list_2);
-                LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool2.CloseShapeParam.DrawingObjects);
+                loopDetails = (drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop) ? LeadHelper.FindLoopBasedOnPoint(point, list_2, currentCanvas.CoOrdinateSys.GetHitWidth()) : LeadHelper.FindLoopBasedOnLoopObject(drawObject, list_2);
+                LeadHelper.AddLoops(list_2, loopDetails, closeShape.CloseShapeParam.DrawingObjects);
                 LeadHelper.AddLoops(list_2, loopDetails, closeShapeTool.CloseShapeParam.DrawingObjects);
                 LeadHelper.AddLoops(list_2, loopDetails, list_);
                 if (loopDetails != null && list_.Count > loopDetails.Index)
@@ -691,9 +691,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             {
                                                 break;
                                             }
-                                            UnitPoint unitPoint_2 = lineParameter.StartPoint;
-                                            UnitPoint unitPoint_3 = lineParameter.EndPoint;
-                                            unitPoint_1 = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_2, ref unitPoint_3, ref unitPoint_1, bool0: false);
+                                            UnitPoint start = lineParameter.StartPoint;
+                                            UnitPoint end = lineParameter.EndPoint;
+                                            unitPoint_1 = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref unitPoint_1, bool0: false);
                                             break;
                                         }
                                     case CommonEnums.EShape.Circle:
@@ -1072,8 +1072,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         else
                         {
-                            double double_2 = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                            if (double_2.Round() == lineTool_0.LineParam.Angle.Round())
+                            double lineAngle = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+                            if (lineAngle.Round() == lineTool_0.LineParam.Angle.Round())
                             {
                                 unitPoints.Add(lineTool.LineParam.EndPoint);
                             }
@@ -1089,10 +1089,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                     for (num2 = 0; num2 < unitPoints.Count - 1; num2++)
                     {
                         int num3 = num2 + 1;
-                        for (int num4 = num3; num4 < unitPoints.Count; num4++)
+                        for (int index = num3; index < unitPoints.Count; index++)
                         {
-                            num3 = num4;
-                            LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoints[num2], unitPoints[num4]));
+                            num3 = index;
+                            LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoints[num2], unitPoints[index]));
                             if (shape.LineParam.Length != 0.0)
                             {
                                 shape.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
@@ -1164,8 +1164,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         else
                         {
-                            double double_2 = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                            if (IsSameDirection(double_2, lineTool_0.LineParam.Angle))
+                            double lineAngle = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+                            if (IsSameDirection(lineAngle, lineTool_0.LineParam.Angle))
                             {
                                 unitPoints.Add(lineTool.LineParam.EndPoint);
                             }
@@ -1181,10 +1181,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                     for (num2 = 0; num2 < unitPoints.Count - 1; num2++)
                     {
                         int num3 = num2 + 1;
-                        for (int num4 = num3; num4 < unitPoints.Count; num4++)
+                        for (int index = num3; index < unitPoints.Count; index++)
                         {
-                            num3 = num4;
-                            LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoints[num2], unitPoints[num4]));
+                            num3 = index;
+                            LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoints[num2], unitPoints[index]));
                             if (shape.LineParam.Length != 0.0)
                             {
                                 shape.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
@@ -1209,9 +1209,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool IsSameDirection(double double_0, double double_1)
+        private static bool IsSameDirection(double double_0, double angle)
         {
-            return double_0.Round() % 360.0 == double_1.Round() % 360.0;
+            return double_0.Round() % 360.0 == angle.Round() % 360.0;
         }
 
         private static List<List<LineTool>> ChainConnectedLines(List<LineTool> list_0)
@@ -1339,11 +1339,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             for (int count = list.Count; count > 0; count = list.Count)
             {
                 List<LineTool> source = list8.Last();
-                UnitPoint unitPoint_0 = source.Last().LineParam.EndPoint;
-                List<LineTool> list9 = list.OrderBy(list12 => PointHelper.Distance(list12[0].LineParam.StartPoint, unitPoint_0)).First();
-                List<LineTool> list10 = list.OrderBy(source2 => PointHelper.Distance(source2.Last().LineParam.EndPoint, unitPoint_0)).Last();
-                double num6 = PointHelper.Distance(list9.First().LineParam.StartPoint, unitPoint_0).RoundToThreePrecision();
-                double num7 = PointHelper.Distance(list10.Last().LineParam.EndPoint, unitPoint_0).RoundToThreePrecision();
+                UnitPoint secondUnitPoint = source.Last().LineParam.EndPoint;
+                List<LineTool> list9 = list.OrderBy(list12 => PointHelper.Distance(list12[0].LineParam.StartPoint, secondUnitPoint)).First();
+                List<LineTool> list10 = list.OrderBy(source2 => PointHelper.Distance(source2.Last().LineParam.EndPoint, secondUnitPoint)).Last();
+                double num6 = PointHelper.Distance(list9.First().LineParam.StartPoint, secondUnitPoint).RoundToThreePrecision();
+                double num7 = PointHelper.Distance(list10.Last().LineParam.EndPoint, secondUnitPoint).RoundToThreePrecision();
                 if (num7 > num6)
                 {
                     List<LineTool> item = list9;
@@ -1365,9 +1365,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list8;
         }
 
-        private static bool IsParallel(double double_0, double double_1)
+        private static bool IsParallel(double firstAngle, double secondAngle)
         {
-            return WrapAngle(double_0).Round() % 180.0 == WrapAngle(double_1).Round() % 180.0;
+            return WrapAngle(firstAngle).Round() % 180.0 == WrapAngle(secondAngle).Round() % 180.0;
         }
 
         private static double WrapAngle(double double_0)

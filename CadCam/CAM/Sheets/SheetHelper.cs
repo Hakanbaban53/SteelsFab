@@ -147,14 +147,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
             SetCanvasSize(wpfcamCanvas0, sheetInfo0.SheetSize.Width, sheetInfo0.SheetSize.Height);
         }
 
-        public static void SetCanvasSize(CamCanvas wpfcamCanvas0, double double0, double double1)
+        public static void SetCanvasSize(CamCanvas wpfcamCanvas0, double width, double height)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            wpfcamCanvas0.ConfigurationSettings.SheetWidth = double0;
-            wpfcamCanvas0.ConfigurationSettings.SheetHeight = double1;
-            wpfcamCanvas0.Width = double0;
-            wpfcamCanvas0.Height = double1;
-            wpfcamCanvas0.MCanvasSize = new SteelsFab.CadCam.Shared.Graphics.Geometry.SizeF(double0, double1);
+            wpfcamCanvas0.ConfigurationSettings.SheetWidth = width;
+            wpfcamCanvas0.ConfigurationSettings.SheetHeight = height;
+            wpfcamCanvas0.Width = width;
+            wpfcamCanvas0.Height = height;
+            wpfcamCanvas0.MCanvasSize = new SteelsFab.CadCam.Shared.Graphics.Geometry.SizeF(width, height);
         }
 
         public static bool SaveSheet(SheetInfo sheetInfo0)
@@ -177,18 +177,18 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
         }
 
-        public static bool LoadSheet(string? string0, [NotNullWhen(true)] out SheetInfo? sheetInfo0)
+        public static bool LoadSheet(string? path, [NotNullWhen(true)] out SheetInfo? sheetInfo0)
         {
             sheetInfo0 = null;
-            if (!File.Exists(string0))
+            if (!File.Exists(path))
             {
                 return false;
             }
-            if (CamSheetDocument.IsSheetPath(string0) || string.Equals(Path.GetExtension(string0), ".cca", StringComparison.OrdinalIgnoreCase))
+            if (CamSheetDocument.IsSheetPath(path) || string.Equals(Path.GetExtension(path), ".cca", StringComparison.OrdinalIgnoreCase))
             {
                 try
                 {
-                    using FileStream input = File.OpenRead(string0);
+                    using FileStream input = File.OpenRead(path);
                     sheetInfo0 = NativeDrawingFile.ReadSheet(input, CancellationToken.None);
                     return true;
                 }
@@ -202,7 +202,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     return false;
                 }
             }
-            SheetInfo? sheetInfo = SerializationHelper.ProtoDeserialize<SheetInfo>(string0);
+            SheetInfo? sheetInfo = SerializationHelper.ProtoDeserialize<SheetInfo>(path);
             if (sheetInfo != null)
             {
                 sheetInfo0 = sheetInfo;
@@ -211,15 +211,15 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return false;
         }
 
-        public static SheetInfo? LoadSheet(string string0)
+        public static SheetInfo? LoadSheet(string path)
         {
-            _ = LoadSheet(string0, out SheetInfo? sheet);
+            _ = LoadSheet(path, out SheetInfo? sheet);
             return sheet;
         }
 
-        public static bool LoadSheetToCanvas(string string0, CamCanvas wpfcamCanvas0)
+        public static bool LoadSheetToCanvas(string currentSheetName, CamCanvas wpfcamCanvas0)
         {
-            if (!LoadSheet(string0, out SheetInfo? sheetInfo_))
+            if (!LoadSheet(currentSheetName, out SheetInfo? sheetInfo_))
             {
                 return false;
             }
@@ -443,14 +443,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
             _ = SaveSheet(sheetInfo_);
         }
 
-        public static double CalculateWeight(double double0, double double1, double double2, double double3, CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double double0, double double1, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
-            return CalculateWeight(double0 * double1, double2, double3, eMeasurementUnit0);
+            return CalculateWeight(double0 * double1, materialThickness, materialDensity, eMeasurementUnit0);
         }
 
-        public static double CalculateWeight(double double0, double double1, double double2, CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double area, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
-            double num = double0 * double1 * double2;
+            double num = area * materialThickness * materialDensity;
             return eMeasurementUnit0 == CommonEnums.EMeasurementUnit.MM ? num / 1000.0 / 1000.0 : num;
         }
 

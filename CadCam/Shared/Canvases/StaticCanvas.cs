@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.Shared.Canvases
 {
     internal static class StaticCanvas
     {
-        public static List<IDrawObject> OpenFile(string string0)
+        public static List<IDrawObject> OpenFile(string data)
         {
-            return DrawingFileFormats.ForPath(string0).Open(string0);
+            return DrawingFileFormats.ForPath(data).Open(data);
         }
 
         public static List<IDrawObject> OpenFile(string string0, CancellationToken cancellationToken1)
@@ -36,13 +36,13 @@ namespace SteelsFab.CadCam.Shared.Canvases
             return DrawingFileFormats.ForCancellableUse(string0, cancellationToken1).Open(string0);
         }
 
-        public static CAMShapeTool GetCamShapeFromFile(string string0)
+        public static CAMShapeTool GetCamShapeFromFile(string data)
         {
-            List<IDrawObject> list_ = OpenFile(string0);
+            List<IDrawObject> list_ = OpenFile(data);
             list_ = [.. list_.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool))];
             list_ = ShapeHelper.ConvertSplinesToPolylines(list_);
-            if (Path.GetExtension(string0).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
+            if (Path.GetExtension(data).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
             {
                 list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_);
             }

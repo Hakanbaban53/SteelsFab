@@ -262,15 +262,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        protected netDxf.Blocks.Block? GetDimensionBlock(string string0)
+        protected netDxf.Blocks.Block? GetDimensionBlock(string blockName)
         {
             if (DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
                 return null;
             }
 
-            ArgumentNullException.ThrowIfNull(string0);
-            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string0);
+            ArgumentNullException.ThrowIfNull(blockName);
+            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(blockName);
             foreach (IDrawObject shape in DimensionParameter.DimensionObjects)
             {
                 if (shape is CloseShapeTool contour)

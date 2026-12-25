@@ -70,45 +70,45 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(0.0, 0.0, 0.0, 0.0);
         }
 
-        public static RectangleF GetRect(UnitPoint unitPoint, double double0)
+        public static RectangleF GetRect(UnitPoint unitPoint, double radius)
         {
-            return GetRect(unitPoint, double0, double0);
+            return GetRect(unitPoint, radius, radius);
         }
 
-        public static RectangleF GetRect(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, double double1, UnitPoint unitPoint2, double double2)
+        public static RectangleF GetRect(UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, UnitPoint centerPoint, double radius)
         {
-            if (double1 > 360.0)
+            if (endAngle > 360.0)
             {
-                double1 -= 360.0;
+                endAngle -= 360.0;
             }
             bool flag;
             bool flag2;
             bool flag3;
             bool flag4;
-            if (double0 < double1)
+            if (startAngle < endAngle)
             {
-                flag = double0 <= 90.0 && double1 >= 90.0;
-                flag2 = double0 <= 180.0 && double1 >= 180.0;
-                flag3 = double0 <= 270.0 && double1 >= 270.0;
-                flag4 = double0 == 0.0 || double1 == 0.0;
+                flag = startAngle <= 90.0 && endAngle >= 90.0;
+                flag2 = startAngle <= 180.0 && endAngle >= 180.0;
+                flag3 = startAngle <= 270.0 && endAngle >= 270.0;
+                flag4 = startAngle == 0.0 || endAngle == 0.0;
             }
             else
             {
-                flag = !(90.0 >= double1) || !(90.0 <= double0);
-                flag2 = !(180.0 >= double1) || !(180.0 <= double0);
-                flag3 = !(270.0 >= double1) || !(270.0 <= double0);
-                flag4 = !(360.0 >= double1) || !(360.0 <= double0);
+                flag = !(90.0 >= endAngle) || !(90.0 <= startAngle);
+                flag2 = !(180.0 >= endAngle) || !(180.0 <= startAngle);
+                flag3 = !(270.0 >= endAngle) || !(270.0 <= startAngle);
+                flag4 = !(360.0 >= endAngle) || !(360.0 <= startAngle);
             }
-            double num = flag4 ? (unitPoint2.XWhole + double2) : Math.Max(unitPoint0.XWhole, unitPoint1.XWhole);
-            double num2 = flag ? (unitPoint2.YWhole + double2) : Math.Max(unitPoint0.YWhole, unitPoint1.YWhole);
-            double num3 = flag2 ? (unitPoint2.XWhole - double2) : Math.Min(unitPoint0.XWhole, unitPoint1.XWhole);
-            double num4 = flag3 ? (unitPoint2.YWhole - double2) : Math.Min(unitPoint0.YWhole, unitPoint1.YWhole);
+            double num = flag4 ? (centerPoint.XWhole + radius) : Math.Max(startPoint.XWhole, endPoint.XWhole);
+            double num2 = flag ? (centerPoint.YWhole + radius) : Math.Max(startPoint.YWhole, endPoint.YWhole);
+            double num3 = flag2 ? (centerPoint.XWhole - radius) : Math.Min(startPoint.XWhole, endPoint.XWhole);
+            double num4 = flag3 ? (centerPoint.YWhole - radius) : Math.Min(startPoint.YWhole, endPoint.YWhole);
             return new RectangleF(num3, num4, num - num3, num2 - num4);
         }
 
-        public static RectangleF GetRect(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double2, CommonEnums.EArc3PDirection eArc3PDirection0)
+        public static RectangleF GetRect(UnitPoint startPoint, UnitPoint endPoint, UnitPoint centerPoint, double radius, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
-            CurveParameter curveParam = new(unitPoint2, double2, unitPoint0, unitPoint1, eArc3PDirection0);
+            CurveParameter curveParam = new(centerPoint, radius, startPoint, endPoint, eArc3PDirection0);
             return GetRect(curveParam);
         }
 
@@ -159,12 +159,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(num, num3, num2 - num, num4 - num3);
         }
 
-        public static RectangleF GetRect(UnitPoint unitPoint, double double0, double double1)
+        public static RectangleF GetRect(UnitPoint unitPoint, double firstRadius, double secondRadius)
         {
-            double double_2 = unitPoint.XWhole - double0;
-            double double_3 = unitPoint.YWhole - double1;
-            double double_4 = double0 * 2.0;
-            double double_5 = double1 * 2.0;
+            double double_2 = unitPoint.XWhole - firstRadius;
+            double double_3 = unitPoint.YWhole - secondRadius;
+            double double_4 = firstRadius * 2.0;
+            double double_5 = secondRadius * 2.0;
             return GetRect(double_2, double_3, double_4, double_5);
         }
 
@@ -219,29 +219,29 @@ namespace SteelsFab.CadCam.Shared.Core
             return GetEnvelope(double_2, double_3, double_4, double_5);
         }
 
-        internal static Envelope Smethod2(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, UnitPoint unitPoint_2, double double_2)
+        internal static Envelope Smethod2(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, UnitPoint centerPoint, double radius)
         {
-            if (double_1 > 360.0)
+            if (endAngle > 360.0)
             {
-                double_1 -= 360.0;
+                endAngle -= 360.0;
             }
             bool flag;
             bool flag2;
             bool flag3;
             bool flag4;
-            if (double_0 < double_1)
+            if (startAngle < endAngle)
             {
-                flag = double_0 <= 90.0 && double_1 >= 90.0;
-                flag2 = double_0 <= 180.0 && double_1 >= 180.0;
-                flag3 = double_0 <= 270.0 && double_1 >= 270.0;
-                flag4 = double_0 == 0.0 || double_1 == 0.0;
+                flag = startAngle <= 90.0 && endAngle >= 90.0;
+                flag2 = startAngle <= 180.0 && endAngle >= 180.0;
+                flag3 = startAngle <= 270.0 && endAngle >= 270.0;
+                flag4 = startAngle == 0.0 || endAngle == 0.0;
             }
             else
             {
-                flag = !(90.0 >= double_1) || !(90.0 <= double_0);
-                flag2 = !(180.0 >= double_1) || !(180.0 <= double_0);
-                flag3 = !(270.0 >= double_1) || !(270.0 <= double_0);
-                flag4 = !(360.0 >= double_1) || !(360.0 <= double_0);
+                flag = !(90.0 >= endAngle) || !(90.0 <= startAngle);
+                flag2 = !(180.0 >= endAngle) || !(180.0 <= startAngle);
+                flag3 = !(270.0 >= endAngle) || !(270.0 <= startAngle);
+                flag4 = !(360.0 >= endAngle) || !(360.0 <= startAngle);
             }
             if (eArc3PDirection_0 == CommonEnums.EArc3PDirection.kCW)
             {
@@ -250,10 +250,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 flag3 = !flag3;
                 flag4 = !flag4;
             }
-            double double_3 = flag4 ? (unitPoint_2.XWhole + double_2) : Math.Max(unitPoint_0.XWhole, unitPoint_1.XWhole);
-            double double_4 = flag ? (unitPoint_2.YWhole + double_2) : Math.Max(unitPoint_0.YWhole, unitPoint_1.YWhole);
-            double double_5 = flag2 ? (unitPoint_2.XWhole - double_2) : Math.Min(unitPoint_0.XWhole, unitPoint_1.XWhole);
-            double double_6 = flag3 ? (unitPoint_2.YWhole - double_2) : Math.Min(unitPoint_0.YWhole, unitPoint_1.YWhole);
+            double double_3 = flag4 ? (centerPoint.XWhole + radius) : Math.Max(startPoint.XWhole, endPoint.XWhole);
+            double double_4 = flag ? (centerPoint.YWhole + radius) : Math.Max(startPoint.YWhole, endPoint.YWhole);
+            double double_5 = flag2 ? (centerPoint.XWhole - radius) : Math.Min(startPoint.XWhole, endPoint.XWhole);
+            double double_6 = flag3 ? (centerPoint.YWhole - radius) : Math.Min(startPoint.YWhole, endPoint.YWhole);
             return GetEnvelope(double_5, double_6, double_3, double_4);
         }
 

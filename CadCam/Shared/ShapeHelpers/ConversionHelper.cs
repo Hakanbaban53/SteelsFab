@@ -20,9 +20,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return eMeasurementUnit0 == CommonEnums.EMeasurementUnit.MM ? 0.03937 : 25.4;
         }
 
-        public static double CalculateBulge(bool bool0, double double0, double double1)
+        public static double CalculateBulge(bool bool0, double startAngle, double endAngle)
         {
-            double double_2 = bool0 ? (double0 - double1) : (double1 - double0);
+            double double_2 = bool0 ? (startAngle - endAngle) : (endAngle - startAngle);
             double_2 = DegressToRadians(double_2);
             if (double_2 < 0.0)
             {

@@ -8,22 +8,22 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class VerticalDimensionHelper
     {
-        public static List<IDrawObject> GetDimensionObjects(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, CommonEnums.DimensionType dimensionType0)
+        public static List<IDrawObject> GetDimensionObjects(UnitPoint dimensionReferencePoint, UnitPoint secondUnitPoint, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType0)
         {
             double dimensionArrowLength = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double connectingLineMinLength = CommonDimensionHelper.GetConnectingLineMinLength();
             double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
             List<IDrawObject> list = [];
-            CommonDimensionHelper.DecideLineStartPointEndPoint(ref unitPoint0, ref unitPoint1);
-            UnitPoint p = unitPoint0;
-            UnitPoint p2 = new(unitPoint0.X, unitPoint1.Y);
+            CommonDimensionHelper.DecideLineStartPointEndPoint(ref dimensionReferencePoint, ref secondUnitPoint);
+            UnitPoint p = dimensionReferencePoint;
+            UnitPoint p2 = new(dimensionReferencePoint.X, secondUnitPoint.Y);
             LineTool lineTool = LineTool.GetLine(new LineParameter(p, p2));
-            double double_ = Math.Abs(unitPoint2.X - unitPoint2.X);
-            double double_2 = CommonDimensionHelper.GetMousePointDirection((LineTool)lineTool.Clone(), unitPoint2) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + 90.0);
+            double double_ = Math.Abs(dimensionLocationPoint.X - dimensionLocationPoint.X);
+            double double_2 = CommonDimensionHelper.GetMousePointDirection((LineTool)lineTool.Clone(), dimensionLocationPoint) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + 90.0);
             double double_3 = ConversionHelper.DegressToRadians(double_2);
-            LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(unitPoint0, unitPoint2, double_3, double_, dimensionType0);
-            LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(unitPoint1, unitPoint2, double_3, double_, dimensionType0);
+            LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(dimensionReferencePoint, dimensionLocationPoint, double_3, double_, dimensionType0);
+            LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(secondUnitPoint, dimensionLocationPoint, double_3, double_, dimensionType0);
             ConnectingLineDetails connectingLine = CommonDimensionHelper.GetConnectingLine(dimensionLine.LineParam.EndPoint, dimensionLine2.LineParam.EndPoint);
             double double_4 = (lineTool.LineParam.Angle + 180.0) % 360.0;
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(dimensionLine.LineParam.EndPoint, double_4, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double angle = lineTool.LineParam.Angle;
             LineTool arrowLine3 = CommonDimensionHelper.GetArrowLine(dimensionLine2.LineParam.EndPoint, angle, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
             LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(dimensionLine2.LineParam.EndPoint, angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
-            string dimensionValue = CommonDimensionHelper.GetDimensionValue(unitPoint0, unitPoint1, dimensionType0);
+            string dimensionValue = CommonDimensionHelper.GetDimensionValue(dimensionReferencePoint, secondUnitPoint, dimensionType0);
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(dimensionValue, dimensionTextSize);
             UnitPoint unitPoint = new(connectingLine.MidPoint.X - (textBoundingBox.Width / 2.0), connectingLine.MidPoint.Y + (textBoundingBox.Height / 2.0));
             TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint, dimensionValue, dimensionTextSize);

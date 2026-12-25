@@ -124,14 +124,14 @@ namespace SteelsFab.CadCam.CAM.Parts
             for (int num3 = 0; num3 < ClosedShapeInnerObjects.Count; num3++)
             {
                 CloseShapeTool closeShapeTool3 = ClosedShapeInnerObjects[num3];
-                CloseShapeTool closeShapeTool_1 = cloneParameter.ClosedShapeInnerObjects[num3];
+                CloseShapeTool firstCloseShape = cloneParameter.ClosedShapeInnerObjects[num3];
                 if (closeShapeTool3.TopBevelCloseShape != null)
                 {
-                    Method0(BevelCuttingType.Top, closeShapeTool_1, closeShapeTool3.TopBevelCloseShape);
+                    Method0(BevelCuttingType.Top, firstCloseShape, closeShapeTool3.TopBevelCloseShape);
                 }
                 if (closeShapeTool3.BottomBevelCloseShape != null)
                 {
-                    Method0(BevelCuttingType.Bottom, closeShapeTool_1, closeShapeTool3.BottomBevelCloseShape);
+                    Method0(BevelCuttingType.Bottom, firstCloseShape, closeShapeTool3.BottomBevelCloseShape);
                 }
             }
             return cloneParameter;

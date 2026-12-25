@@ -389,12 +389,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private bool Method5(RectangleLight rectangleLight_0, CAMShapeTool camShape, out MarkingFailType markingFailType)
+        private bool Method5(RectangleLight boundingRectangleLightCached, CAMShapeTool camShape, out MarkingFailType markingFailType)
         {
             markingFailType = MarkingFailType.None;
             CamCanvas sheetRectange = (CamCanvas)CurrentCanvas;
-            RectangleLight rectangleLight_1 = CanvasCommandHelper.SetSheetRectange(sheetRectange);
-            return Smethod0(camShape, rectangleLight_0, rectangleLight_1, out markingFailType);
+            RectangleLight secondRectangleLight = CanvasCommandHelper.SetSheetRectange(sheetRectange);
+            return Smethod0(camShape, boundingRectangleLightCached, secondRectangleLight, out markingFailType);
         }
 
         private bool Method7(CAMShapeTool camShape, UnitPoint unitPoint, out MarkingFailType markingFailType, out List<CloseShapeTool>? list_0)
@@ -516,8 +516,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint unitPoint = new(firstCamShape.BoundingBox.Left, firstCamShape.BoundingBox.Top);
                 UnitPoint unitPoint2 = rotatedPoint - unitPoint;
                 firstCamShape.RotateShape(num, firstCamShape.CenterOfGravityPoint);
-                double num2 = secondCamShape.RotationAngle + secondCamShape.RotationAngleAdjusted;
-                secondCamShape.RotateShape(0.0 - num2, secondCamShape.CenterOfGravityPoint);
+                double degree = secondCamShape.RotationAngle + secondCamShape.RotationAngleAdjusted;
+                secondCamShape.RotateShape(0.0 - degree, secondCamShape.CenterOfGravityPoint);
                 UnitPoint unitPoint3 = new(secondCamShape.BoundingBox.Left, secondCamShape.BoundingBox.Top);
                 UnitPoint unitPoint_2 = unitPoint3 + unitPoint2;
                 List<CloseShapeTool>? list = Method_12(unitPoint_2);
@@ -530,7 +530,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     secondCamShape.CAMShapeParam.MarkingShapes.Add(closeShape);
                     closeShapes.Add(closeShape);
                 });
-                secondCamShape.RotateShape(num2, secondCamShape.CenterOfGravityPoint);
+                secondCamShape.RotateShape(degree, secondCamShape.CenterOfGravityPoint);
                 secondCamShape.SetDirtyFlagOn();
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
@@ -579,9 +579,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private static void Method14(object object_1)
+        private static void Method14(object inputParam)
         {
-            if (object_1 != null && object_1 is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
+            if (inputParam != null && inputParam is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
             {
                 CadFont font = new(textToolInputData.FontFamily, 10f);
                 textToolInputData.Font = font;

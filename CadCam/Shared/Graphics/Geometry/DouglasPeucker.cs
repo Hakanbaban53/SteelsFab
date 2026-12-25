@@ -80,27 +80,27 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             }
         }
 
-        private static double Smethod1(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static double Smethod1(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint)
         {
-            return Smethod2(unitPoint_2, unitPoint_0, unitPoint_1);
+            return Smethod2(thirdUnitPoint, firstUnitPoint, secondUnitPoint);
         }
 
-        private static double Smethod2(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static double Smethod2(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint)
         {
-            double num = unitPoint_2.X - unitPoint_1.X;
-            double num2 = unitPoint_2.Y - unitPoint_1.Y;
+            double num = thirdUnitPoint.X - secondUnitPoint.X;
+            double num2 = thirdUnitPoint.Y - secondUnitPoint.Y;
             if (num == 0.0 && num2 == 0.0)
             {
-                num = unitPoint_0.X - unitPoint_1.X;
-                num2 = unitPoint_0.Y - unitPoint_1.Y;
+                num = firstUnitPoint.X - secondUnitPoint.X;
+                num2 = firstUnitPoint.Y - secondUnitPoint.Y;
                 return Math.Sqrt((num * num) + (num2 * num2));
             }
-            double num3 = (((unitPoint_0.X - unitPoint_1.X) * num) + ((unitPoint_0.Y - unitPoint_1.Y) * num2)) / ((num * num) + (num2 * num2));
+            double num3 = (((firstUnitPoint.X - secondUnitPoint.X) * num) + ((firstUnitPoint.Y - secondUnitPoint.Y) * num2)) / ((num * num) + (num2 * num2));
             UnitPoint empty = num3 < 0.0
-                ? new UnitPoint(unitPoint_1.X, unitPoint_1.Y)
-                : (!(num3 > 1.0)) ? new UnitPoint(unitPoint_1.X + (num3 * num), unitPoint_1.Y + (num3 * num2)) : new UnitPoint(unitPoint_2.X, unitPoint_2.Y);
-            num = unitPoint_0.X - empty.X;
-            num2 = unitPoint_0.Y - empty.Y;
+                ? new UnitPoint(secondUnitPoint.X, secondUnitPoint.Y)
+                : (!(num3 > 1.0)) ? new UnitPoint(secondUnitPoint.X + (num3 * num), secondUnitPoint.Y + (num3 * num2)) : new UnitPoint(thirdUnitPoint.X, thirdUnitPoint.Y);
+            num = firstUnitPoint.X - empty.X;
+            num2 = firstUnitPoint.Y - empty.Y;
             return Math.Sqrt((num * num) + (num2 * num2));
         }
     }

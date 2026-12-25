@@ -32,19 +32,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 CloseShapeTool associatedCloseShape2 = shapesMatrixEntry.AssociatedCloseShape;
                 List<string> list_3 = [];
-                Dictionary<string, List<string>> dictionary_2 = [];
-                ManualNestingCollisionResult manualNestingCollisionResult2 = Collide(associatedCloseShape2, shape, list_3, dictionary_2);
+                Dictionary<string, List<string>> overlapIds = [];
+                ManualNestingCollisionResult manualNestingCollisionResult2 = Collide(associatedCloseShape2, shape, list_3, overlapIds);
                 if (manualNestingCollisionResult2.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
                     continue;
                 }
-                if (!keepEdges && dictionary_2.Count > 0)
+                if (!keepEdges && overlapIds.Count > 0)
                 {
                     List<CommonCutLine> list = [];
                     List<CommonCutLine> commonCutLines = [];
-                    List<string> list_4 = [.. dictionary_2.Keys.Distinct()];
+                    List<string> list_4 = [.. overlapIds.Keys.Distinct()];
                     List<IDrawObject> source = [.. associatedCloseShape2.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => list_4.Contains(idrawObject_0.Id))];
-                    List<string> list_5 = [.. dictionary_2.Values.SelectMany(result => result).Distinct()];
+                    List<string> list_5 = [.. overlapIds.Values.SelectMany(result => result).Distinct()];
                     List<IDrawObject> source2 = [.. shape.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => list_5.Contains(idrawObject_0.Id))];
                     List<UnitPoint> list3 =
                     [
@@ -213,15 +213,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     continue;
                 }
-                if (item is not LightCurveParameter lightCurveParameter_2)
+                if (item is not LightCurveParameter lightCurveParameter)
                 {
                     continue;
                 }
                 foreach (IShapeParameter item3 in shapeParameters)
                 {
-                    if (item3 is LightLineParameter lightLineParameter_3)
+                    if (item3 is LightLineParameter line)
                     {
-                        CollisionStatus collisionStatus2 = CurveLine(lightCurveParameter_2, lightLineParameter_3, first);
+                        CollisionStatus collisionStatus2 = CurveLine(lightCurveParameter, line, first);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
                             return CommonCutGeometry.ToNestingResult(collisionStatus2);
@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     else if (item3 is LightCurveParameter lightCurveParameter_3)
                     {
-                        CollisionStatus collisionStatus3 = CurveCurve(lightCurveParameter_2, lightCurveParameter_3);
+                        CollisionStatus collisionStatus3 = CurveCurve(lightCurveParameter, lightCurveParameter_3);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
                             return CommonCutGeometry.ToNestingResult(collisionStatus3);
@@ -311,7 +311,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static bool IsStrictlyInside(CloseShapeTool shape, UnitPoint point)
         {
-            return shape.IsPointInside(point) && !shape.IsPointOn(point, bool0: true);
+            return shape.IsPointInside(point) && !shape.IsPointOn(point, isAllPoints: true);
         }
 
         private static bool HasEnds(Edge edge, UnitPoint start, UnitPoint end)

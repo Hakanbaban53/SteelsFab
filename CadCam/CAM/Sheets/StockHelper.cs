@@ -246,9 +246,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 : current.StockSheetInfos.Max(stockSheetInfo => stockSheetInfo.StockSheetInfoId) + 1;
         }
 
-        public static StockSheetInfo? FindStockSheetInfo(int int0)
+        public static StockSheetInfo? FindStockSheetInfo(int stockSheetId)
         {
-            return int0 <= 0 ? null : StockManager.Current.FindStockSheetInfo(int0);
+            return stockSheetId <= 0 ? null : StockManager.Current.FindStockSheetInfo(stockSheetId);
         }
 
         public static void UpdateSheetStock(CamCanvas wpfcamCanvas0, bool bool0)

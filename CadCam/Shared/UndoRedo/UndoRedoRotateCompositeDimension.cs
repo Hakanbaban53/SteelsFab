@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             return Method0(_Degree, _ReferencePoint, canvas);
         }
 
-        private bool Method0(double double_0, UnitPoint unitPoint, ICanvas canvas)
+        private bool Method0(double degree, UnitPoint unitPoint, ICanvas canvas)
         {
             if (_Dimensions.IsNullOrEmpty())
             {
@@ -65,15 +65,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             foreach (KeyValuePair<CompositeDimensionTool, List<DimensionOwnerDetail>> dimension in _Dimensions)
             {
-                Method_1(double_0, unitPoint, dimension.Value);
-                dimension.Key.RotateDimension(double_0, unitPoint, dimension.Value);
+                Method_1(degree, unitPoint, dimension.Value);
+                dimension.Key.RotateDimension(degree, unitPoint, dimension.Value);
                 dimension.Key.UpdateInRTree();
             }
             canvas.DataModel.UpdateRTree();
             return true;
         }
 
-        private static void Method_1(double double_0, UnitPoint unitPoint, List<DimensionOwnerDetail> dimensionOwnerDetails)
+        private static void Method_1(double degree, UnitPoint unitPoint, List<DimensionOwnerDetail> dimensionOwnerDetails)
         {
             if (dimensionOwnerDetails.IsNullOrEmpty())
             {
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             {
                 if (item != null && item.OwnerObject != null)
                 {
-                    item.OwnerObject.RotateShape(double_0, unitPoint);
+                    item.OwnerObject.RotateShape(degree, unitPoint);
                 }
             }
         }

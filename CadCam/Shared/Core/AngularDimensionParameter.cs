@@ -718,12 +718,12 @@ namespace SteelsFab.CadCam.Shared.Core
             CurveParameter curveParameter2 = curveParameter;
             AngularArcCenterPoint = curveParameter2.ArcCenter;
             bool flag = IsDimensionLineRequired(tuple.Item1.Number, curveParameter2.StartPoint, startPoint1, endPoint1, startPoint2, endPoint2);
-            bool flag2 = IsDimensionLineRequired(tuple.Item2.Number, curveParameter2.EndPoint, startPoint1, endPoint1, startPoint2, endPoint2);
+            bool isDimensionLineRequired = IsDimensionLineRequired(tuple.Item2.Number, curveParameter2.EndPoint, startPoint1, endPoint1, startPoint2, endPoint2);
             if (flag)
             {
                 list.Add(GetDimensionLine(tuple.Item1.IsOppositeLine, tuple.Item1.Number, dimensionCurveRadius, curveParameter2.StartPoint, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2));
             }
-            if (flag2)
+            if (isDimensionLineRequired)
             {
                 list.Add(GetDimensionLine(tuple.Item2.IsOppositeLine, tuple.Item2.Number, dimensionCurveRadius, curveParameter2.EndPoint, intersectionPoint, startPoint1, endPoint1, startPoint2, endPoint2));
             }
@@ -791,14 +791,14 @@ namespace SteelsFab.CadCam.Shared.Core
             else
             {
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dimensionCurveRadius, dimensionTextBoundingBox.Width + (4.0 * CommonConstants.MMScan));
-                double num2 = LineHelper.LineAngle(intersectionPoint, curveParameter2.ArcCenter);
-                double endAngle2 = num2 - (arcSweepAngle2 / 2.0);
+                double lineAngle = LineHelper.LineAngle(intersectionPoint, curveParameter2.ArcCenter);
+                double endAngle2 = lineAngle - (arcSweepAngle2 / 2.0);
                 CurveParameter curveParameter5 = new(curveParameter2.CenterPoint, curveParameter2.Radius, curveParameter2.StartAngle, endAngle2)
                 {
                     Direction = curveParameter2.Direction
                 };
                 CurveTool curve3 = CurveTool.GetCurve(curveParameter5);
-                double startAngle2 = num2 + (arcSweepAngle2 / 2.0);
+                double startAngle2 = lineAngle + (arcSweepAngle2 / 2.0);
                 CurveParameter curveParameter6 = new(curveParameter2.CenterPoint, curveParameter2.Radius, startAngle2, curveParameter2.EndAngle)
                 {
                     Direction = curveParameter2.Direction

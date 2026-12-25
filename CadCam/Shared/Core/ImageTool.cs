@@ -124,14 +124,14 @@ namespace SteelsFab.CadCam.Shared.Core
             ImageParameter.Rotate(degree, referencePoint);
         }
 
-        public void Scale(double double0, double double1)
+        public void Scale(double xFactor, double yFactor)
         {
-            ImageParameter.Scale(double0, double1);
+            ImageParameter.Scale(xFactor, yFactor);
         }
 
-        public void Scale(UnitPoint unitPoint, double double0, double double1)
+        public void Scale(UnitPoint unitPoint, double xFactor, double yFactor)
         {
-            ImageParameter.Scale(unitPoint, double0, double1);
+            ImageParameter.Scale(unitPoint, xFactor, yFactor);
         }
 
         internal override Entity? GetDXFEntity()
@@ -214,9 +214,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ImageParameter.ResetOpacity();
         }
 
-        public void UpdateOpacity(double double0)
+        public void UpdateOpacity(double opacity)
         {
-            ImageParameter.UpdateOpacity(double0);
+            ImageParameter.UpdateOpacity(opacity);
         }
 
         public void CommitOpacity()
@@ -280,7 +280,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return (bounds, rotation, fill);
         }
 
-        private void Method0(CanvasRenderTarget target, ICanvas canvas, float float_0)
+        private void Method0(CanvasRenderTarget target, ICanvas canvas, float strokeWidth)
         {
             if (ImageParameter?.CanvasImage == null)
             {
@@ -288,14 +288,14 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             SetMouseHover(isTrue: false);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
-            Pen? outline = IsSelected || IsMouseHover ? new Pen(colors.GetBrush(colors.SelectedObjectColor), float_0) : null;
+            Pen? outline = IsSelected || IsMouseHover ? new Pen(colors.GetBrush(colors.SelectedObjectColor), strokeWidth) : null;
             DrawingGroup drawing = new();
             using (DrawingContext context = drawing.Open())
             {
                 DrawRaster(context, outline);
             }
 
-            target.DrawAvaloniaLayer(drawing, float_0);
+            target.DrawAvaloniaLayer(drawing, strokeWidth);
             if (outline != null)
             {
                 Method_1(target, canvas);

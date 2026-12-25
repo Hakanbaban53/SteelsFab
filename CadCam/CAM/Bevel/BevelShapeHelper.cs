@@ -34,8 +34,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 return false;
             }
             bool flag = HasBevelCloseShape(closeShape, BevelCuttingType.Top);
-            bool flag2 = HasBevelCloseShape(closeShape, BevelCuttingType.Bottom);
-            return flag || flag2;
+            bool hasBevelCloseShape = HasBevelCloseShape(closeShape, BevelCuttingType.Bottom);
+            return flag || hasBevelCloseShape;
         }
 
         public static bool HasAnyBevelCloseShape(CAMShapeTool? camshapeTool0)
@@ -619,7 +619,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return null;
         }
 
-        internal static void Smethod8(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        internal static void Smethod8(CloseShapeTool cuttingContour, CloseShapeTool closeShapeTool_1)
         {
             if (closeShapeTool_1.TopBevelCloseShape == null && closeShapeTool_1.BottomBevelCloseShape == null)
             {
@@ -627,18 +627,18 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             if (closeShapeTool_1.TopBevelCloseShape != null)
             {
-                CloseShapeTool? closeShapeTool = Smethod9(closeShapeTool_0, closeShapeTool_1.TopBevelCloseShape);
+                CloseShapeTool? closeShapeTool = Smethod9(cuttingContour, closeShapeTool_1.TopBevelCloseShape);
                 if (closeShapeTool != null)
                 {
-                    closeShapeTool_0.SetTopBevelCloseShape(closeShapeTool);
+                    cuttingContour.SetTopBevelCloseShape(closeShapeTool);
                 }
             }
             if (closeShapeTool_1.BottomBevelCloseShape != null)
             {
-                CloseShapeTool? closeShapeTool2 = Smethod9(closeShapeTool_0, closeShapeTool_1.BottomBevelCloseShape);
-                if (closeShapeTool2 != null)
+                CloseShapeTool? closeShape = Smethod9(cuttingContour, closeShapeTool_1.BottomBevelCloseShape);
+                if (closeShape != null)
                 {
-                    closeShapeTool_0.SetBottomBevelCloseShape(closeShapeTool2);
+                    cuttingContour.SetBottomBevelCloseShape(closeShape);
                 }
             }
         }
@@ -868,14 +868,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 EnableSideCutting(closeShape);
                 return;
             }
-            bool bool_0 = closeShape.IsOuterShape;
+            bool isOuterShape = closeShape.IsOuterShape;
             closeShape.CloseShapeParam.DrawingObjects.ForEach(drawObject =>
             {
-                DisableSideCutting(drawObject, bool_0);
+                DisableSideCutting(drawObject, isOuterShape);
             });
         }
 
-        public static void DisableSideCutting(IDrawObject drawObject, bool bool1)
+        public static void DisableSideCutting(IDrawObject drawObject, bool isOuterShape)
         {
             if (drawObject == null || !drawObject.ShapeParam.HasBevel())
             {
@@ -897,7 +897,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             else if (drawObject.OperationMode.Mode == eOperationMode)
             {
-                EnableSideCutting(drawObject, bool1);
+                EnableSideCutting(drawObject, isOuterShape);
             }
         }
 
@@ -914,15 +914,15 @@ namespace SteelsFab.CadCam.CAM.Bevel
         {
             if (closeShape != null)
             {
-                bool bool_0 = closeShape.IsOuterShape;
+                bool isOuterShape = closeShape.IsOuterShape;
                 closeShape.CloseShapeParam.DrawingObjects.ForEach(drawObject =>
                 {
-                    EnableSideCutting(drawObject, bool_0);
+                    EnableSideCutting(drawObject, isOuterShape);
                 });
             }
         }
 
-        public static void EnableSideCutting(IDrawObject drawObject, bool bool1)
+        public static void EnableSideCutting(IDrawObject drawObject, bool isOuterShape)
         {
             if (drawObject == null || !drawObject.ShapeParam.HasBevel())
             {
@@ -932,7 +932,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             IBevel bevel = drawObject.ShapeParam.Bevel;
             if (bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomHeight > 0.0)
             {
-                DisableSideCutting(drawObject, bool1);
+                DisableSideCutting(drawObject, isOuterShape);
             }
             else if (bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0))
             {
@@ -947,13 +947,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
         }
 
-        internal static List<CloseShapeTool> Smethod14(List<IDrawObject> list_0)
+        internal static List<CloseShapeTool> Smethod14(List<IDrawObject> drawingObjects)
         {
-            if (list_0 != null && list_0.Count != 0)
+            if (drawingObjects != null && drawingObjects.Count != 0)
             {
-                if (list_0.Count == 1)
+                if (drawingObjects.Count == 1)
                 {
-                    CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0])
+                    CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. drawingObjects])
                         ?? throw new InvalidOperationException("A non-empty shape list must produce a close shape.");
                     List<CloseShapeTool> list = [item];
                     return list;
@@ -961,16 +961,16 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 List<CloseShapeTool> closeShapes = [];
                 List<List<IDrawObject>> list3 = [];
                 List<IDrawObject> list4 = [];
-                for (int i = 0; i < list_0.Count - 1; i++)
+                for (int i = 0; i < drawingObjects.Count - 1; i++)
                 {
-                    IDrawObject idrawObject_0 = list_0[i];
-                    if (!list4.Exists(drawObject3 => drawObject3 == idrawObject_0))
+                    IDrawObject firstDrawObject = drawingObjects[i];
+                    if (!list4.Exists(drawObject3 => drawObject3 == firstDrawObject))
                     {
-                        list4.Add(idrawObject_0);
+                        list4.Add(firstDrawObject);
                     }
-                    int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
-                    IDrawObject idrawObject_1 = list_0[nextIndex];
-                    if (!ShapeHelper.IsObjectsConnected(idrawObject_0, idrawObject_1, CommonConstants.MeetTolerance))
+                    int nextIndex = ShapeHelper.GetNextIndex(i, drawingObjects.Count);
+                    IDrawObject idrawObject_1 = drawingObjects[nextIndex];
+                    if (!ShapeHelper.IsObjectsConnected(firstDrawObject, idrawObject_1, CommonConstants.MeetTolerance))
                     {
                         list3.Add([.. list4]);
                         list4.Clear();
@@ -983,13 +983,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         list4.Add(idrawObject_1);
                     }
-                    if (nextIndex == list_0.Count - 1)
+                    if (nextIndex == drawingObjects.Count - 1)
                     {
                         list3.Add([.. list4]);
                     }
                 }
                 int num = list3.Count - 1;
-                for (int num2 = 0; num2 < list3.Count; num2++)
+                for (int index = 0; index < list3.Count; index++)
                 {
                     int nextIndex2 = ShapeHelper.GetNextIndex(num, list3.Count);
                     if (num != nextIndex2)
@@ -1002,7 +1002,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             list5.AddRange(list6);
                             _ = list3.Remove(list6);
-                            num2 = -1;
+                            index = -1;
                             num = list3.Count - 1;
                         }
                         else
@@ -1064,25 +1064,25 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return GetBevelCloseShape(closeShape, bevelCuttingType)?.CloseShapeParam.DrawingObjects.ToList();
         }
 
-        internal static List<IDrawObject> Smethod17(BevelCuttingType bevelCuttingType, double double_0, double double_1, IEnumerable<IDrawObject> ienumerable_0)
+        internal static List<IDrawObject> Smethod17(BevelCuttingType bevelCuttingType, double double_0, double double_1, IEnumerable<IDrawObject> secondDrawObjects)
         {
             List<IDrawObject> result = [];
-            if (ienumerable_0.IsNullOrEmpty())
+            if (secondDrawObjects.IsNullOrEmpty())
             {
                 return result;
             }
-            IEnumerable<IDrawObject> ienumerable_1 = ienumerable_0.Where(drawObject => drawObject.ShapeParam.HasBevel());
-            if (ienumerable_1.IsNullOrEmpty())
+            IEnumerable<IDrawObject> drawObjects = secondDrawObjects.Where(drawObject => drawObject.ShapeParam.HasBevel());
+            if (drawObjects.IsNullOrEmpty())
             {
                 return result;
             }
             switch (bevelCuttingType)
             {
                 case BevelCuttingType.Top:
-                    result = Smethod18(double_0, double_1, ienumerable_1);
+                    result = Smethod18(double_0, double_1, drawObjects);
                     break;
                 case BevelCuttingType.Bottom:
-                    result = Smethod19(double_0, double_1, ienumerable_1);
+                    result = Smethod19(double_0, double_1, drawObjects);
                     break;
                 case BevelCuttingType.Side:
                 default:
@@ -1370,8 +1370,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
             if (bool1)
             {
                 double double_ = camshapeTool0.RotationAngle + camshapeTool0.RotationAngleAdjusted;
-                double double_2 = camshapeTool1.RotationAngle + camshapeTool1.RotationAngleAdjusted;
-                bool result = double_.EqualsInPrecision4Rounded(double_2);
+                double rotation = camshapeTool1.RotationAngle + camshapeTool1.RotationAngleAdjusted;
+                bool result = double_.EqualsInPrecision4Rounded(rotation);
                 _ = camshapeTool0.RotationAngle % 360.0;
                 _ = camshapeTool1.RotationAngle % 360.0;
                 return result;

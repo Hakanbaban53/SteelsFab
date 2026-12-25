@@ -8,23 +8,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class PolarDimensionHelper
     {
-        public static List<IDrawObject> GetDimensionObjects(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, CommonEnums.DimensionType dimensionType0)
+        public static List<IDrawObject> GetDimensionObjects(UnitPoint dimensionReferencePoint, UnitPoint unitPoint1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType0)
         {
             double dimensionArrowLength = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double connectingLineMinLength = CommonDimensionHelper.GetConnectingLineMinLength();
             double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
             List<IDrawObject> list = [];
-            CommonDimensionHelper.DecideLineStartPointEndPoint(ref unitPoint0, ref unitPoint1);
-            LineTool line = LineTool.GetLine(new LineParameter(unitPoint0, unitPoint1));
-            double num = PointHelper.Distance(unitPoint2, unitPoint0, bool0: false);
-            double num2 = PointHelper.Distance(unitPoint2, unitPoint1, bool0: false);
-            UnitPoint unitPoint_3 = (num < num2) ? unitPoint0 : unitPoint1;
-            double double_ = DistanceAcrossAngle(unitPoint2, unitPoint_3, line.LineParam.Angle);
-            double double_2 = CommonDimensionHelper.GetMousePointDirection((LineTool)line.Clone(), unitPoint2) ? (line.LineParam.Angle - 90.0) : (line.LineParam.Angle + 90.0);
+            CommonDimensionHelper.DecideLineStartPointEndPoint(ref dimensionReferencePoint, ref unitPoint1);
+            LineTool line = LineTool.GetLine(new LineParameter(dimensionReferencePoint, unitPoint1));
+            double num = PointHelper.Distance(dimensionLocationPoint, dimensionReferencePoint, bool0: false);
+            double distance = PointHelper.Distance(dimensionLocationPoint, unitPoint1, bool0: false);
+            UnitPoint secondUnitPoint = (num < distance) ? dimensionReferencePoint : unitPoint1;
+            double double_ = DistanceAcrossAngle(dimensionLocationPoint, secondUnitPoint, line.LineParam.Angle);
+            double double_2 = CommonDimensionHelper.GetMousePointDirection((LineTool)line.Clone(), dimensionLocationPoint) ? (line.LineParam.Angle - 90.0) : (line.LineParam.Angle + 90.0);
             double double_3 = ConversionHelper.DegressToRadians(double_2);
-            LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(unitPoint0, unitPoint2, double_3, double_, dimensionType0);
-            LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(unitPoint1, unitPoint2, double_3, double_, dimensionType0);
+            LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(dimensionReferencePoint, dimensionLocationPoint, double_3, double_, dimensionType0);
+            LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(unitPoint1, dimensionLocationPoint, double_3, double_, dimensionType0);
             ConnectingLineDetails connectingLine = CommonDimensionHelper.GetConnectingLine(dimensionLine.LineParam.EndPoint, dimensionLine2.LineParam.EndPoint);
             double double_4 = (line.LineParam.Angle + 180.0) % 360.0;
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(dimensionLine.LineParam.EndPoint, double_4, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double angle = line.LineParam.Angle;
             LineTool arrowLine3 = CommonDimensionHelper.GetArrowLine(dimensionLine2.LineParam.EndPoint, angle, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
             LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(dimensionLine2.LineParam.EndPoint, angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
-            string dimensionValue = CommonDimensionHelper.GetDimensionValue(unitPoint0, unitPoint1, dimensionType0);
+            string dimensionValue = CommonDimensionHelper.GetDimensionValue(dimensionReferencePoint, unitPoint1, dimensionType0);
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(dimensionValue, dimensionTextSize);
             UnitPoint unitPoint = new(connectingLine.MidPoint.X - (textBoundingBox.Width / 2.0), connectingLine.MidPoint.Y + (textBoundingBox.Height / 2.0));
             TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint, dimensionValue, dimensionTextSize);
@@ -101,10 +101,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        private static double DistanceAcrossAngle(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double_0)
+        private static double DistanceAcrossAngle(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double angle)
         {
             LineTool line = LineTool.GetLine(new LineParameter(secondUnitPoint, firstUnitPoint));
-            double double_1 = double_0 - line.LineParam.Angle;
+            double double_1 = angle - line.LineParam.Angle;
             double value = line.LineParam.Length * Math.Sin(ConversionHelper.DegressToRadians(double_1));
             return Math.Abs(value);
         }

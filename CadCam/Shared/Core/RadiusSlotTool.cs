@@ -145,11 +145,11 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint result = points[1];
             for (int i = 2; i < points.Length; i++)
             {
-                double num2 = PointHelper.Distance(referencePoint, points[i]);
-                if (num2 < num)
+                double distance = PointHelper.Distance(referencePoint, points[i]);
+                if (distance < num)
                 {
                     result = points[i];
-                    num = num2;
+                    num = distance;
                 }
             }
             return result;

@@ -120,9 +120,9 @@ namespace SteelsFab.CadCam.CAM.Reports
             return num;
         }
 
-        public static double GetScrapMetalCost(double double0)
+        public static double GetScrapMetalCost(double totalWasteWeight)
         {
-            return double0.Round(2) * GetConsumableCostInfo().MetalPerKGPrice;
+            return totalWasteWeight.Round(2) * GetConsumableCostInfo().MetalPerKGPrice;
         }
 
         public static string GetCurrencyCulture()

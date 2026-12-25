@@ -8,7 +8,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class DiameterDimensionHelper
     {
-        public static List<IDrawObject> GetDimensionObjects(IDrawObject? drawObject, UnitPoint unitPoint0, CommonEnums.DimensionType dimensionType0)
+        public static List<IDrawObject> GetDimensionObjects(IDrawObject? drawObject, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType0)
         {
             double dimensionArrowLength = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
@@ -42,29 +42,29 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
 
             CircleTool circle = CircleTool.GetCircle(new CircleParameter((curveTool ?? throw new UnreachableException("curveTool has no value.")).CurveParam.CenterPoint, curveTool.CurveParam.Radius));
-            bool flag = CircleHelper.IsPointInsideCircle(circle.CircleParam, unitPoint0);
-            LineTool line = LineTool.GetLine(new LineParameter(curveTool.CurveParam.CenterPoint, unitPoint0));
+            bool flag = CircleHelper.IsPointInsideCircle(circle.CircleParam, dimensionLocationPoint);
+            LineTool line = LineTool.GetLine(new LineParameter(curveTool.CurveParam.CenterPoint, dimensionLocationPoint));
             LineTool lineTool;
             if (flag)
             {
                 double double_ = curveTool.CurveParam.Radius - line.LineParam.Length;
                 double angle = line.LineParam.Angle;
-                UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(angle), double_, roundToWhole: false);
-                lineTool = LineTool.GetLine(new LineParameter(unitPoint0, p));
+                UnitPoint p = HitUtil.LineEndpointFloating(dimensionLocationPoint, ConversionHelper.DegressToRadians(angle), double_, roundToWhole: false);
+                lineTool = LineTool.GetLine(new LineParameter(dimensionLocationPoint, p));
             }
             else
             {
                 UnitPoint p2 = HitUtil.LineEndpointFloating(curveTool.CurveParam.CenterPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle), curveTool.CurveParam.Radius, roundToWhole: false);
-                lineTool = LineTool.GetLine(new LineParameter(unitPoint0, p2));
+                lineTool = LineTool.GetLine(new LineParameter(dimensionLocationPoint, p2));
             }
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
             LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
-            bool flag2 = ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool.LineParam.EndPoint);
+            bool isPointOnCurve = ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool.LineParam.EndPoint);
             if (lineTool.LineParam.Length == 0.0)
             {
-                flag2 = true;
+                isPointOnCurve = true;
             }
-            if (!flag2)
+            if (!isPointOnCurve)
             {
                 double num = Math.Abs(curveTool.CurveParam.StartAngle - curveTool.CurveParam.EndAngle) % 360.0;
                 if (num != 0.0)

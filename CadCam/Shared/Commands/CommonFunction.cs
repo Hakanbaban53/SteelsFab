@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string string0, ref string string1, ref string? string2)
+        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string exportDirectoryPath, ref string string1, ref string? outputFilePrefix)
         {
             CommonEnums.FileExtension extension = outputFileType0 switch
             {
@@ -118,27 +118,27 @@ namespace SteelsFab.CadCam.Shared.Commands
                 CommandEnums.OutputFileType.GCode => CommonEnums.FileExtension.GCODE,
                 _ => throw new ArgumentOutOfRangeException(nameof(outputFileType0))
             };
-            string? fileName = FileManager.SelectSaveFile(string0, string.Empty, extension);
+            string? fileName = FileManager.SelectSaveFile(exportDirectoryPath, string.Empty, extension);
             if (fileName == null)
             {
                 return false;
             }
 
             string1 = Path.GetDirectoryName(fileName) ?? throw new UnreachableException("A saved file has no directory.");
-            string2 += Path.GetFileNameWithoutExtension(fileName);
+            outputFilePrefix += Path.GetFileNameWithoutExtension(fileName);
             return true;
         }
 
-        public static string GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string string0)
+        public static string GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string empty)
         {
             string text = string.Empty;
             try
             {
                 text = outputFileType0 switch
                 {
-                    CommandEnums.OutputFileType.DXF => string.IsNullOrEmpty(string0) ? DefaultDXFOutputDirectory : string0,
-                    CommandEnums.OutputFileType.ESSI => string.IsNullOrEmpty(string0) ? DefaultESSIOutputDirectory : string0,
-                    CommandEnums.OutputFileType.GCode => string.IsNullOrEmpty(string0) ? DefaultGCodeOutputDirectory : string0,
+                    CommandEnums.OutputFileType.DXF => string.IsNullOrEmpty(empty) ? DefaultDXFOutputDirectory : empty,
+                    CommandEnums.OutputFileType.ESSI => string.IsNullOrEmpty(empty) ? DefaultESSIOutputDirectory : empty,
+                    CommandEnums.OutputFileType.GCode => string.IsNullOrEmpty(empty) ? DefaultGCodeOutputDirectory : empty,
                     _ => string.Empty,
                 };
                 if (!Directory.Exists(text))

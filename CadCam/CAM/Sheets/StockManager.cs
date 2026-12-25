@@ -43,9 +43,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             StockSheetInfos.Add(stockSheetInfo1);
         }
 
-        public StockSheetInfo? FindStockSheetInfo(int int0)
+        public StockSheetInfo? FindStockSheetInfo(int stockSheetId)
         {
-            return StockSheetInfos.FirstOrDefault(stockSheetInfo => stockSheetInfo.StockSheetInfoId == int0);
+            return StockSheetInfos.FirstOrDefault(stockSheetInfo => stockSheetInfo.StockSheetInfoId == stockSheetId);
         }
 
         public void Save()

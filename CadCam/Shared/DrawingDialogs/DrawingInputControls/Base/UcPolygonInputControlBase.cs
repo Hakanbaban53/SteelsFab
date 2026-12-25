@@ -128,9 +128,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
-        protected bool IsValidSides(int int0)
+        protected bool IsValidSides(int num)
         {
-            return int0 >= MinSides && int0 <= MaxSides;
+            return num >= MinSides && num <= MaxSides;
         }
     }
 }

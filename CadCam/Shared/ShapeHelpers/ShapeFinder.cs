@@ -495,9 +495,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        internal static CAMShapeTool? FindShapeByUniqueId(CamCanvas camCanvas, string string_0)
+        internal static CAMShapeTool? FindShapeByUniqueId(CamCanvas camCanvas, string camShapeUniqeId)
         {
-            return camCanvas.DataModel.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
+            return camCanvas.DataModel.DrawingObjects.Find(drawObject => drawObject is CAMShapeTool camShapeTool && camShapeTool.UniqueID.Equals(camShapeUniqeId, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
     }
 }

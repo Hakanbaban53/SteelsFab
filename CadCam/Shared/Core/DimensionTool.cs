@@ -266,10 +266,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        public EntityObject? GetNetDxfDimension(string string0)
+        public EntityObject? GetNetDxfDimension(string name)
         {
-            ArgumentNullException.ThrowIfNull(string0);
-            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string0);
+            ArgumentNullException.ThrowIfNull(name);
+            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(name);
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects ?? [])
             {
                 DxfExportCompatibility.AddDimensionGeometry(block, dimensionObject);

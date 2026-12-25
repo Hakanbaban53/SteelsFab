@@ -40,9 +40,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public CancellationToken CancellationToken { get; set; }
 
-        public static bool SaveOld(IReadOnlyList<IDrawObject>? drawObjects, string? string0)
+        public static bool SaveOld(IReadOnlyList<IDrawObject>? drawObjects, string? legacy)
         {
-            if (drawObjects == null || string0 == null)
+            if (drawObjects == null || legacy == null)
             {
                 return false;
             }
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     return false;
                 }
 
-                string path = string0.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? string0[..^3] + "DXF" : string0 + ".DXF";
+                string path = legacy.EndsWith(".dxf", StringComparison.OrdinalIgnoreCase) ? legacy[..^3] + "DXF" : legacy + ".DXF";
                 Document document = Writer.CreateR12Document();
                 foreach (IDrawObject item in drawObjects)
                 {
@@ -136,9 +136,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 insert.InsertParam.InsertObjects.Any(child => child is InsertTool || RequiresModernDxf(child))));
         }
 
-        public static bool SaveInOldFormat(IReadOnlyList<IDrawObject>? drawObjects, string? string0)
+        public static bool SaveInOldFormat(IReadOnlyList<IDrawObject>? drawObjects, string? path)
         {
-            if (drawObjects == null || string0 == null)
+            if (drawObjects == null || path == null)
             {
                 return false;
             }
@@ -180,8 +180,8 @@ namespace SteelsFab.CadCam.Shared.Core
                         document.Add(((InsertTool)item).GetDXFBlock());
                     }
                 }
-                EnsureOutputDirectory(string0);
-                DxfExportCompatibility.SaveR12(document, string0);
+                EnsureOutputDirectory(path);
+                DxfExportCompatibility.SaveR12(document, path);
             }
             catch (Exception exception_2) when (ErrorPolicy.IsRecoverable(exception_2))
             {
@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return true;
         }
 
-        private bool SaveModernDxf(List<IDrawObject> drawObjects, string string_0, bool unicodeText)
+        private bool SaveModernDxf(List<IDrawObject> drawObjects, string path, bool unicodeText)
         {
             try
             {
@@ -237,8 +237,8 @@ namespace SteelsFab.CadCam.Shared.Core
                         dxfDocument.AddEntity(GetNetDxfEntityWithDisplay(item));
                     }
                 }
-                EnsureOutputDirectory(string_0);
-                return DxfExportCompatibility.Save(dxfDocument, string_0);
+                EnsureOutputDirectory(path);
+                return DxfExportCompatibility.Save(dxfDocument, path);
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
             {
@@ -961,15 +961,15 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             List<IDrawObject> list = [];
             UnitPoint unitPoint_ = dimension.DefinitionPoint;
-            UnitPoint unitPoint_2 = dimension.FirstReferencePoint;
-            UnitPoint unitPoint_3 = dimension.SecondReferencePoint;
+            UnitPoint first = dimension.FirstReferencePoint;
+            UnitPoint second = dimension.SecondReferencePoint;
             CommonEnums.DimensionType dimensionType = dimension.DimensionType;
-            UnitPoint unitPoint_4 = new(dimension.Step1Point.X, dimension.Step1Point.Y);
-            UnitPoint unitPoint_5 = new(dimension.Step2Point.X, dimension.Step2Point.Y);
-            UnitPoint unitPoint_6 = UnitPoint.Empty;
+            UnitPoint pointOnTarget = new(dimension.Step1Point.X, dimension.Step1Point.Y);
+            UnitPoint firstUnitPoint = new(dimension.Step2Point.X, dimension.Step2Point.Y);
+            UnitPoint secondUnitPoint = UnitPoint.Empty;
             if (!dimension.Step3Point.IsEmpty)
             {
-                unitPoint_6 = new UnitPoint(dimension.Step3Point.X, dimension.Step3Point.Y);
+                secondUnitPoint = new UnitPoint(dimension.Step3Point.X, dimension.Step3Point.Y);
             }
             if (!string.IsNullOrEmpty(dimension.BlockName))
             {
@@ -1041,7 +1041,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 unitPoint_ = new UnitPoint(0.0, 0.0);
             }
-            IDrawObject? drawing = CreateImportedDimension(dimensionType, unitPoint_2, unitPoint_3, unitPoint_, list, unitPoint_4, unitPoint_5, unitPoint_6);
+            IDrawObject? drawing = CreateImportedDimension(dimensionType, first, second, unitPoint_, list, pointOnTarget, firstUnitPoint, secondUnitPoint);
             if (drawing != null && !dimension.UsesAutomaticText)
             {
                 drawing.DxfDimensionTextOverride = Common.DecodeEncodedNonAsciiCharacters(dimension.UserText);
@@ -1050,27 +1050,27 @@ namespace SteelsFab.CadCam.Shared.Core
             return drawing;
         }
 
-        private static CompositeDimensionTool? CreateImportedDimension(CommonEnums.DimensionType dimensionType, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> drawObjects, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
+        private static CompositeDimensionTool? CreateImportedDimension(CommonEnums.DimensionType dimensionType, UnitPoint first, UnitPoint second, UnitPoint mousePoint, List<IDrawObject> drawObjects, UnitPoint pointOnTarget, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             switch (dimensionType)
             {
                 case CommonEnums.DimensionType.Horizontal:
                     {
-                        HorizontalDimensionParameter horizontalDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
+                        HorizontalDimensionParameter horizontalDimensionParameter = new(mousePoint, first, second, drawObjects)
                         {
-                            Step1point = unitPoint_3,
-                            Step2point = unitPoint_4,
-                            Step3point = unitPoint_5
+                            Step1point = pointOnTarget,
+                            Step2point = firstUnitPoint,
+                            Step3point = secondUnitPoint
                         };
                         return HorizontalDimensionTool.GetDimesion(horizontalDimensionParameter);
                     }
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        VerticalDimensionParameter verticalDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
+                        VerticalDimensionParameter verticalDimensionParameter = new(mousePoint, first, second, drawObjects)
                         {
-                            Step1point = unitPoint_3,
-                            Step2point = unitPoint_4,
-                            Step3point = unitPoint_5
+                            Step1point = pointOnTarget,
+                            Step2point = firstUnitPoint,
+                            Step3point = secondUnitPoint
                         };
                         return VerticalDimensionTool.GetDimesion(verticalDimensionParameter);
                     }
@@ -1079,37 +1079,37 @@ namespace SteelsFab.CadCam.Shared.Core
                     return null;
                 case CommonEnums.DimensionType.Align:
                     {
-                        AlignDimensionParameter alignDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
+                        AlignDimensionParameter alignDimensionParameter = new(mousePoint, first, second, drawObjects)
                         {
-                            Step1point = unitPoint_3,
-                            Step2point = unitPoint_4,
-                            Step3point = unitPoint_5
+                            Step1point = pointOnTarget,
+                            Step2point = firstUnitPoint,
+                            Step3point = secondUnitPoint
                         };
                         return AlignDimensionTool.GetDimesion(alignDimensionParameter);
                     }
                 case CommonEnums.DimensionType.Angular:
                     {
-                        AngularDimensionParameter angularDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects)
+                        AngularDimensionParameter angularDimensionParameter = new(mousePoint, first, second, drawObjects)
                         {
-                            Step1point = unitPoint_3,
-                            Step2point = unitPoint_4,
-                            Step3point = unitPoint_5
+                            Step1point = pointOnTarget,
+                            Step2point = firstUnitPoint,
+                            Step3point = secondUnitPoint
                         };
                         return AngularDimensionTool.GetDimesion(angularDimensionParameter);
                     }
                 case CommonEnums.DimensionType.Diameter:
                     {
-                        DiameterDimensionParameter diameterDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects);
-                        diameterDimensionParameter.SetPointOntarget(unitPoint_3);
-                        diameterDimensionParameter.Step3point = unitPoint_5;
+                        DiameterDimensionParameter diameterDimensionParameter = new(mousePoint, first, second, drawObjects);
+                        diameterDimensionParameter.SetPointOntarget(pointOnTarget);
+                        diameterDimensionParameter.Step3point = secondUnitPoint;
                         return DiameterDimensionTool.GetDimesion(diameterDimensionParameter);
                     }
                 case CommonEnums.DimensionType.Radius:
                     {
-                        RadiusDimensionParameter radiusDimensionParameter = new(unitPoint_2, unitPoint_0, unitPoint_1, drawObjects);
-                        radiusDimensionParameter.SetPointOntarget(unitPoint_3);
-                        radiusDimensionParameter.Step1point = unitPoint_3;
-                        radiusDimensionParameter.Step3point = unitPoint_5;
+                        RadiusDimensionParameter radiusDimensionParameter = new(mousePoint, first, second, drawObjects);
+                        radiusDimensionParameter.SetPointOntarget(pointOnTarget);
+                        radiusDimensionParameter.Step1point = pointOnTarget;
+                        radiusDimensionParameter.Step3point = secondUnitPoint;
                         return RadiusDimensionTool.GetDimesion(radiusDimensionParameter);
                     }
             }
@@ -1421,9 +1421,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return ShapeFactory.CreateShape(CommonEnums.EShape.Spline, parameter, spline.Color);
         }
 
-        public IReadOnlyList<CAMShapeTool> OpenCamShapes(string string0)
+        public IReadOnlyList<CAMShapeTool> OpenCamShapes(string path)
         {
-            IReadOnlyList<CloseShapeTool> contours = GetConnectedShapes(Open(string0),
+            IReadOnlyList<CloseShapeTool> contours = GetConnectedShapes(Open(path),
                 Configuration.GetConfiguration().ToleranceValue);
             List<CAMShapeTool> parts = [];
             List<CloseShapeTool> cuts = [];
@@ -1483,7 +1483,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return points.Length != 0 && contour.IsPointInside(points[0]) && contour.IsPointInside(points[^1]);
         }
 
-        public static IReadOnlyList<CloseShapeTool> GetConnectedShapes(IReadOnlyList<IDrawObject> drawObjects, double double0)
+        public static IReadOnlyList<CloseShapeTool> GetConnectedShapes(IReadOnlyList<IDrawObject> drawObjects, double toleranceValue)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
             List<(IDrawObject Edge, UnitPoint Start, UnitPoint End)> remaining = [];
@@ -1507,23 +1507,23 @@ namespace SteelsFab.CadCam.Shared.Core
                 for (int index = 0; index < remaining.Count; index++)
                 {
                     (IDrawObject edge, UnitPoint edgeStart, UnitPoint edgeEnd) = remaining[index];
-                    if (end.IsConnected(edgeStart, double0))
+                    if (end.IsConnected(edgeStart, toleranceValue))
                     {
                         chain.Add(edge);
                         end = edgeEnd;
                     }
-                    else if (end.IsConnected(edgeEnd, double0))
+                    else if (end.IsConnected(edgeEnd, toleranceValue))
                     {
                         edge.ShapeParam.ChangeParameterOrder();
                         chain.Add(edge);
                         end = edgeStart;
                     }
-                    else if (start.IsConnected(edgeEnd, double0))
+                    else if (start.IsConnected(edgeEnd, toleranceValue))
                     {
                         chain.Insert(0, edge);
                         start = edgeStart;
                     }
-                    else if (start.IsConnected(edgeStart, double0))
+                    else if (start.IsConnected(edgeStart, toleranceValue))
                     {
                         edge.ShapeParam.ChangeParameterOrder();
                         chain.Insert(0, edge);
@@ -1583,13 +1583,13 @@ namespace SteelsFab.CadCam.Shared.Core
             document.SetTables(tables);
         }
 
-        private static string Smethod12(Tables tables, string string_0)
+        private static string Smethod12(Tables tables, string styleName)
         {
             foreach (Table item in tables.GetChildren())
             {
                 foreach (TableEntry tableEntry in item.GetChildren())
                 {
-                    if (!(tableEntry.Name == string_0))
+                    if (!(tableEntry.Name == styleName))
                     {
                         continue;
                     }

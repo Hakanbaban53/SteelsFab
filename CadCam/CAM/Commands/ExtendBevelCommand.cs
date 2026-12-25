@@ -170,25 +170,25 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static void Method5(IDrawObject drawObject, UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref UnitPoint unitPoint_3, ref bool bool_3)
+        private static void Method5(IDrawObject drawObject, UnitPoint unitPoint, ref UnitPoint fixedPoint, ref UnitPoint movingPoint, ref bool bool_3)
         {
             switch (drawObject)
             {
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     {
                         CurveTool curveTool = curve;
-                        double num = PointHelper.Distance(curveTool.CurveParam.StartPoint, unitPoint_1);
-                        double num2 = PointHelper.Distance(curveTool.CurveParam.EndPoint, unitPoint_1);
+                        double num = PointHelper.Distance(curveTool.CurveParam.StartPoint, unitPoint);
+                        double num2 = PointHelper.Distance(curveTool.CurveParam.EndPoint, unitPoint);
                         if (num < num2)
                         {
-                            unitPoint_2 = curveTool.CurveParam.EndPoint;
-                            unitPoint_3 = curveTool.CurveParam.StartPoint;
+                            fixedPoint = curveTool.CurveParam.EndPoint;
+                            movingPoint = curveTool.CurveParam.StartPoint;
                             bool_3 = true;
                         }
                         else
                         {
-                            unitPoint_2 = curveTool.CurveParam.StartPoint;
-                            unitPoint_3 = curveTool.CurveParam.EndPoint;
+                            fixedPoint = curveTool.CurveParam.StartPoint;
+                            movingPoint = curveTool.CurveParam.EndPoint;
                             bool_3 = false;
                         }
                         break;
@@ -196,18 +196,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case { ObjectType: CommonEnums.EShape.Line }:
                     {
                         LineTool lineTool = (LineTool)drawObject;
-                        double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint_1);
-                        double num2 = PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint_1);
+                        double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint);
+                        double num2 = PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint);
                         if (num < num2)
                         {
-                            unitPoint_2 = lineTool.LineParam.EndPoint;
-                            unitPoint_3 = lineTool.LineParam.StartPoint;
+                            fixedPoint = lineTool.LineParam.EndPoint;
+                            movingPoint = lineTool.LineParam.StartPoint;
                             bool_3 = true;
                         }
                         else
                         {
-                            unitPoint_2 = lineTool.LineParam.StartPoint;
-                            unitPoint_3 = lineTool.LineParam.EndPoint;
+                            fixedPoint = lineTool.LineParam.StartPoint;
+                            movingPoint = lineTool.LineParam.EndPoint;
                             bool_3 = false;
                         }
                         break;
@@ -215,18 +215,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                     {
                         ArcTool arcTool = arc;
-                        double num = PointHelper.Distance(arcTool.ArcParam.StartPoint, unitPoint_1);
-                        double num2 = PointHelper.Distance(arcTool.ArcParam.EndPoint, unitPoint_1);
+                        double num = PointHelper.Distance(arcTool.ArcParam.StartPoint, unitPoint);
+                        double num2 = PointHelper.Distance(arcTool.ArcParam.EndPoint, unitPoint);
                         if (num < num2)
                         {
-                            unitPoint_2 = arcTool.ArcParam.EndPoint;
-                            unitPoint_3 = arcTool.ArcParam.StartPoint;
+                            fixedPoint = arcTool.ArcParam.EndPoint;
+                            movingPoint = arcTool.ArcParam.StartPoint;
                             bool_3 = true;
                         }
                         else
                         {
-                            unitPoint_2 = arcTool.ArcParam.StartPoint;
-                            unitPoint_3 = arcTool.ArcParam.EndPoint;
+                            fixedPoint = arcTool.ArcParam.StartPoint;
+                            movingPoint = arcTool.ArcParam.EndPoint;
                             bool_3 = false;
                         }
                         break;

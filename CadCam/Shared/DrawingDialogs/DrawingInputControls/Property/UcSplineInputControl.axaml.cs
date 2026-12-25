@@ -48,9 +48,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
             FocusControl(cbControlPointIndex, DispatcherPriority.Render);
         }
 
-        private void Method3(int int_2)
+        private void Method3(int checkPoint)
         {
-            if (int_2.Equals(-1) && !HasControlPointMatched)
+            if (checkPoint.Equals(-1) && !HasControlPointMatched)
             {
                 IsEnableControl = false;
                 cbControlPointIndex.ItemsSource = new List<string> { "*VARIES*" };
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
                 return;
             }
             List<int> list = [];
-            for (int i = 0; i < int_2; i++)
+            for (int i = 0; i < checkPoint; i++)
             {
                 list.Add(i + 1);
             }

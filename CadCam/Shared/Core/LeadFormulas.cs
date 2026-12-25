@@ -15,24 +15,24 @@ internal class LeadFormulas
 
     internal static double Smethod_0(Configuration configuration)
     {
-        double num = Smethod1(configuration, bool_0: false);
+        double num = Smethod1(configuration, isOuterLead: false);
         double piercingHoleRadius = LeadHelper.GetPiercingHoleRadius(num);
         return piercingHoleRadius * 2.0 * 2.0;
     }
 
-    internal static double Smethod1(Configuration configuration, bool bool_0)
+    internal static double Smethod1(Configuration configuration, bool isOuterLead)
     {
         double result = configuration.LeadCuttingOffset;
         if (configuration.IsLaserMachine)
         {
-            result = Smethod2(bool_0);
+            result = Smethod2(isOuterLead);
         }
         return result;
     }
 
-    internal static double Smethod2(bool bool_0)
+    internal static double Smethod2(bool isOuterLead)
     {
-        return bool_0 ? 0.3 * CommonConstants.MMScan : 0.1 * CommonConstants.MMScan;
+        return isOuterLead ? 0.3 * CommonConstants.MMScan : 0.1 * CommonConstants.MMScan;
     }
 
     internal static LeadFormulaOutput? Smethod_3(LeadFormulaInput class209_0)
@@ -50,9 +50,9 @@ internal class LeadFormulas
         return class209_0 == null ? null : class209_0.IsOuter ? Smethod10(class209_0) : Smethod13(class209_0);
     }
 
-    internal static double Smethod_6(Configuration configuration, bool bool_0)
+    internal static double Smethod_6(Configuration configuration, bool isOuterLead)
     {
-        return Smethod1(configuration, bool_0) * 1.5 / 2.0;
+        return Smethod1(configuration, isOuterLead) * 1.5 / 2.0;
     }
 
     private static LeadFormulaOutput Smethod8(LeadFormulaInput class209_0)

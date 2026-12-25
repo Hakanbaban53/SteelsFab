@@ -95,9 +95,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 return null;
             }
             List<LineTool> lines = [];
-            for (int num2 = 0; num2 < list.Count; num2 += 2)
+            for (int index = 0; index < list.Count; index += 2)
             {
-                lines.Add(LineTool.GetLine(new LineParameter(list[num2], list[num2 + 1])));
+                lines.Add(LineTool.GetLine(new LineParameter(list[index], list[index + 1])));
             }
             return lines.OrderByDescending(line => line.LineParam.Length).FirstOrDefault();
         }

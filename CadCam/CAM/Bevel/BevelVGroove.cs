@@ -127,17 +127,17 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return result;
         }
 
-        private static double Method0(double double_0, double double_1, double double_2)
+        private static double Method0(double double_0, double cuttingAmperage, double mMScan)
         {
             double result = 0.0;
             double num = ConversionHelper.DegressToRadians(double_0);
-            if (double_1 is 200.0 or 260.0)
+            if (cuttingAmperage is 200.0 or 260.0)
             {
-                result = (!(double_0 < 48.0)) ? ((Math.Cos(num) * (17.72 * double_2)) - (Math.Sin(num) * (14.46 * double_2))) : ((Math.Cos(num) * (5.5 * double_2)) - (Math.Sin(num) * (3.5 * double_2)));
+                result = (!(double_0 < 48.0)) ? ((Math.Cos(num) * (17.72 * mMScan)) - (Math.Sin(num) * (14.46 * mMScan))) : ((Math.Cos(num) * (5.5 * mMScan)) - (Math.Sin(num) * (3.5 * mMScan)));
             }
-            else if (double_1 == 130.0)
+            else if (cuttingAmperage == 130.0)
             {
-                result = (!(double_0 < 41.5)) ? ((Math.Cos(num) * (17.15 * double_2)) - (Math.Sin(num) * (14.1 * double_2))) : ((Math.Cos(num) * (10.0 * double_2)) - (Math.Sin(num) * (6.0 * double_2)));
+                result = (!(double_0 < 41.5)) ? ((Math.Cos(num) * (17.15 * mMScan)) - (Math.Sin(num) * (14.1 * mMScan))) : ((Math.Cos(num) * (10.0 * mMScan)) - (Math.Sin(num) * (6.0 * mMScan)));
             }
             return result;
         }

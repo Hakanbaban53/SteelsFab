@@ -150,14 +150,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
-        public readonly bool FullyContains(RectangleF rectangleF0, double double0 = 0.001)
+        public readonly bool FullyContains(RectangleF rectangleF0, double tolerance = 0.001)
         {
-            return !rectangleF0.Left.LessOrEqualsInPrecision(Left, double0) && !rectangleF0.Right.GreaterOrEqualsInPrecision(Right, double0) && !rectangleF0.Top.LessOrEqualsInPrecision(Top, double0) && !rectangleF0.Bottom.GreaterOrEqualsInPrecision(Bottom, double0);
+            return !rectangleF0.Left.LessOrEqualsInPrecision(Left, tolerance) && !rectangleF0.Right.GreaterOrEqualsInPrecision(Right, tolerance) && !rectangleF0.Top.LessOrEqualsInPrecision(Top, tolerance) && !rectangleF0.Bottom.GreaterOrEqualsInPrecision(Bottom, tolerance);
         }
 
-        public readonly bool IsOverlapppingAtAnySide(RectangleF rectangleF0, double double0 = 0.01)
+        public readonly bool IsOverlapppingAtAnySide(RectangleF rectangleF0, double num = 0.01)
         {
-            return rectangleF0.Left.EqualsInPrecision(Left, double0) || rectangleF0.Left.EqualsInPrecision(Right, double0) || rectangleF0.Right.EqualsInPrecision(Left, double0) || rectangleF0.Right.EqualsInPrecision(Right, double0) || rectangleF0.Top.EqualsInPrecision(Top, double0) || rectangleF0.Top.EqualsInPrecision(Bottom, double0) || rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0);
+            return rectangleF0.Left.EqualsInPrecision(Left, num) || rectangleF0.Left.EqualsInPrecision(Right, num) || rectangleF0.Right.EqualsInPrecision(Left, num) || rectangleF0.Right.EqualsInPrecision(Right, num) || rectangleF0.Top.EqualsInPrecision(Top, num) || rectangleF0.Top.EqualsInPrecision(Bottom, num) || rectangleF0.Bottom.EqualsInPrecision(Top, num) || rectangleF0.Bottom.EqualsInPrecision(Bottom, num);
         }
 
         public static bool operator ==(RectangleF rectangleF_0, RectangleF rectangleF_1)
@@ -202,18 +202,18 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 : Empty;
         }
 
-        public void Inflate(double double0, double double1)
+        public void Inflate(double firstDigitOneTolerance, double secondDigitOneTolerance)
         {
-            pt.X = Left - (double0 / 2.0);
-            pt.Y = Top - (double1 / 2.0);
-            Height += double1;
-            Width += double0;
+            pt.X = Left - (firstDigitOneTolerance / 2.0);
+            pt.Y = Top - (secondDigitOneTolerance / 2.0);
+            Height += secondDigitOneTolerance;
+            Width += firstDigitOneTolerance;
         }
 
-        public void Offset(double double0, double double1)
+        public void Offset(double xWhole, double yWhole)
         {
-            pt.X += double0;
-            pt.Y += double1;
+            pt.X += xWhole;
+            pt.Y += yWhole;
         }
 
         public static explicit operator System.Drawing.RectangleF(RectangleF rectangleF_0)

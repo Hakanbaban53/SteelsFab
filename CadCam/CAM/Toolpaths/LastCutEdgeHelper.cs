@@ -134,8 +134,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         {
                             flag4 = BevelShapeHelper.IsBevelExistOnEdgesOnly(closeShape, BevelCuttingType.Bottom);
                         }
-                        bool flag5 = MicroJointHelper.HasMicroJoint(closeShape);
-                        if (flag4 && flag5)
+                        bool hasMicroJoint = MicroJointHelper.HasMicroJoint(closeShape);
+                        if (flag4 && hasMicroJoint)
                         {
                             _ = Smethod2(BevelCuttingType.Side, drawObject, closeShape, [], multipleLastCutEdgeClickOrder0);
                         }
@@ -187,39 +187,39 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return drawObjects != null && drawObjects.Count != 0 && drawObjects.Any(drawObject => drawObject.ShapeParam.IsLastCut);
         }
 
-        public static List<IDrawObject>? ArrangeShapesAsPerLastCut(IList<IDrawObject> list0, bool bool0 = true)
+        public static List<IDrawObject>? ArrangeShapesAsPerLastCut(IList<IDrawObject> drawingObjects, bool bool0 = true)
         {
-            System.ArgumentNullException.ThrowIfNull(list0);
-            IDrawObject? lastCut = list0.FirstOrDefault(drawObject => drawObject.ShapeParam.IsLastCut);
-            int num = lastCut == null ? -1 : list0.IndexOf(lastCut);
+            System.ArgumentNullException.ThrowIfNull(drawingObjects);
+            IDrawObject? lastCut = drawingObjects.FirstOrDefault(drawObject => drawObject.ShapeParam.IsLastCut);
+            int num = lastCut == null ? -1 : drawingObjects.IndexOf(lastCut);
             if (num < 0)
             {
                 return null;
             }
-            int nextIndex = ShapeHelper.GetNextIndex(num, list0.Count);
+            int nextIndex = ShapeHelper.GetNextIndex(num, drawingObjects.Count);
             if (bool0)
             {
                 List<IDrawObject> list = [];
-                while (list0[nextIndex].OperationMode.Mode != CommonEnums.EOperationMode.Cutting)
+                while (drawingObjects[nextIndex].OperationMode.Mode != CommonEnums.EOperationMode.Cutting)
                 {
-                    CommonEnums.EOperationMode mode = list0[nextIndex].OperationMode.Mode;
+                    CommonEnums.EOperationMode mode = drawingObjects[nextIndex].OperationMode.Mode;
                     if (mode == CommonEnums.EOperationMode.Loop)
                     {
-                        list.Add(list0[nextIndex]);
+                        list.Add(drawingObjects[nextIndex]);
                     }
-                    nextIndex = ShapeHelper.GetNextIndex(nextIndex, list0.Count);
+                    nextIndex = ShapeHelper.GetNextIndex(nextIndex, drawingObjects.Count);
                 }
                 if (list != null && list.Count > 3)
                 {
-                    nextIndex = ShapeHelper.GetPreviousIndex(nextIndex, list0.Count);
+                    nextIndex = ShapeHelper.GetPreviousIndex(nextIndex, drawingObjects.Count);
                 }
             }
-            List<IDrawObject> list2 = [.. list0.Skip(nextIndex)];
-            list2.AddRange(list0.Take(nextIndex));
-            return list2;
+            List<IDrawObject> drawObjects = [.. drawingObjects.Skip(nextIndex)];
+            drawObjects.AddRange(drawingObjects.Take(nextIndex));
+            return drawObjects;
         }
 
-        public static IReadOnlyList<List<List<IDrawObject>>>? ArrangeShapesAsPerMultipleLastCut(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject>? list1)
+        public static IReadOnlyList<List<List<IDrawObject>>>? ArrangeShapesAsPerMultipleLastCut(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject>? multipleLastCutEdgeClickOrder)
         {
             if (list0 != null && list0.Count != 0)
             {
@@ -267,13 +267,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     list2.AddRange([.. list3]);
                     list3.Clear();
                 }
-                if (list1 != null && list1.Count != 0)
+                if (multipleLastCutEdgeClickOrder != null && multipleLastCutEdgeClickOrder.Count != 0)
                 {
                     List<IDrawObject> list_3 = [];
                     List<List<IDrawObject>> list4 = [];
-                    for (int j = 0; j < list1.Count; j++)
+                    for (int j = 0; j < multipleLastCutEdgeClickOrder.Count; j++)
                     {
-                        IDrawObject idrawObject_0 = list1[j];
+                        IDrawObject idrawObject_0 = multipleLastCutEdgeClickOrder[j];
                         if (idrawObject_0 != null)
                         {
                             IDrawObject? idrawObject_1 = list2.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId);

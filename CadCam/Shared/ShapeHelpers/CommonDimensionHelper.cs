@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return unitPoint.XWhole > startPoint.XWhole;
         }
 
-        public static UnitPoint GetDimensionLineEP(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double4, double double5, CommonEnums.DimensionType dimensionType0)
+        public static UnitPoint GetDimensionLineEP(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num, double double5, CommonEnums.DimensionType dimensionType0)
         {
             UnitPoint result = UnitPoint.Null;
             switch (dimensionType0)
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     result = new UnitPoint(secondUnitPoint.X, firstUnitPoint.Y);
                     break;
                 case CommonEnums.DimensionType.Align:
-                    result = HitUtil.LineEndpoint(firstUnitPoint, double4, double5, bool0: false);
+                    result = HitUtil.LineEndpoint(firstUnitPoint, num, double5, bool0: false);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                 case CommonEnums.DimensionType.Angular:
@@ -96,16 +96,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return textParameter;
         }
 
-        public static LineTool GetArrowLine(UnitPoint unitPoint, double double4, double double5, double double6)
+        public static LineTool GetArrowLine(UnitPoint unitPoint, double angle, double arrowAngle, double num)
         {
-            UnitPoint p = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(double4 + double5), double6, bool0: false);
+            UnitPoint p = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(angle + arrowAngle), num, bool0: false);
             LineParameter lineParameter_ = new(unitPoint, p);
             return LineTool.GetLine(lineParameter_);
         }
 
-        public static LineTool GetDimensionLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double4, double double5, CommonEnums.DimensionType dimensionType0)
+        public static LineTool GetDimensionLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num, double double5, CommonEnums.DimensionType dimensionType0)
         {
-            UnitPoint dimensionLineEP = GetDimensionLineEP(firstUnitPoint, secondUnitPoint, double4, double5, dimensionType0);
+            UnitPoint dimensionLineEP = GetDimensionLineEP(firstUnitPoint, secondUnitPoint, num, double5, dimensionType0);
             LineParameter lineParameter_ = new(firstUnitPoint, dimensionLineEP);
             return LineTool.GetLine(lineParameter_);
         }

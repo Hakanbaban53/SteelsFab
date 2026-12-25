@@ -139,13 +139,13 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
         }
 
-        private void Method5(CanvasRenderTarget renderTargetD2D_0, float float_0)
+        private void Method5(CanvasRenderTarget renderTargetD2D_0, float strokeWidth)
         {
             if (layerToDraw.IsDirty && !StopGeometryEditing)
             {
                 Method3(layerToDraw);
             }
-            Method6(renderTargetD2D_0, float_0);
+            Method6(renderTargetD2D_0, strokeWidth);
             layerToDraw.IsSelectionDirty = false;
             DrawGuideObjects();
         }

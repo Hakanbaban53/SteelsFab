@@ -585,21 +585,21 @@ namespace SteelsFab.CadCam.Shared.Core
             return paths.Count == 0 ? null : new Hatch(HatchPattern.Solid, paths, associative: false);
         }
 
-        private Polyline2D? Method6(List<IDrawObject> list_0)
+        private Polyline2D? Method6(List<IDrawObject> drawingObjects)
         {
             string markgroupIdInCommentFormat = GetMarkgroupIdInCommentFormat(MarkingGroupId);
-            List<IDrawObject> list_1 = Method7(list_0).CloneWithSameId();
-            if (list_1.Count == 0)
+            List<IDrawObject> drawObjects = Method7(drawingObjects).CloneWithSameId();
+            if (drawObjects.Count == 0)
             {
                 return null;
             }
 
-            ShapeHelper.ArrangeShapesInStartEndFormat(ref list_1);
-            bool closed = ShapeHelper.GetStartPoint(list_1[0]).IsConnected(ShapeHelper.GetEndPoint(list_1[^1]), 1e-9);
-            List<Polyline2DVertex> list = [.. list_1.Select(drawObject => Method8(drawObject, bool_0: true))];
+            ShapeHelper.ArrangeShapesInStartEndFormat(ref drawObjects);
+            bool closed = ShapeHelper.GetStartPoint(drawObjects[0]).IsConnected(ShapeHelper.GetEndPoint(drawObjects[^1]), 1e-9);
+            List<Polyline2DVertex> list = [.. drawObjects.Select(drawObject => Method8(drawObject, bool_0: true))];
             if (!closed)
             {
-                list.Add(Method8(list_1[^1], bool_0: false));
+                list.Add(Method8(drawObjects[^1], bool_0: false));
             }
 
             Polyline2D lwPolyline = new(list, closed)

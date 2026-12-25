@@ -168,10 +168,10 @@ namespace SteelsFab.CadCam.CAM.Rendering
             }
             if (list.Count != 0)
             {
-                List<IDrawObject>? list5 = Method24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
-                if (list5 != null && list5.Count != 0)
+                List<IDrawObject>? drawObjects = Method24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
+                if (drawObjects != null && drawObjects.Count != 0)
                 {
-                    list4.AddRange(list5);
+                    list4.AddRange(drawObjects);
                 }
                 if (camShape.CAMShapeParam.ClosedShapeInnerObjects.Count > 0)
                 {
@@ -506,71 +506,71 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 Preview3DBevelHelper.PointsData pointsData2 = secondPointsDatas[num];
                 int num2 = num + 1;
                 int num3 = num - 1;
-                List<Point>? list2 = null;
+                List<Point>? vertices = null;
                 if (pointsData.ObjectType == CommonEnums.EShape.Circle)
                 {
                     int num4 = 1;
                     int num5 = pointsData.Points.Count / 1;
-                    for (int num6 = 0; num6 < num4; num6++)
+                    for (int index = 0; index < num4; index++)
                     {
-                        list2 = [];
-                        int count = (num5 * num6) - 1;
+                        vertices = [];
+                        int count = (num5 * index) - 1;
                         int count2 = num5 + 1;
-                        list2.AddRange(from unitPoint_0 in pointsData.Points.Skip(count).Take(count2)
-                                       select ToContourPoint(unitPoint_0));
-                        if (num6 == num4 - 1)
+                        vertices.AddRange(from unitPoint_0 in pointsData.Points.Skip(count).Take(count2)
+                                          select ToContourPoint(unitPoint_0));
+                        if (index == num4 - 1)
                         {
-                            list2.Add(ToContourPoint(pointsData.Points[0]));
-                            list2.Add(ToContourPoint(pointsData2.Points[0]));
+                            vertices.Add(ToContourPoint(pointsData.Points[0]));
+                            vertices.Add(ToContourPoint(pointsData2.Points[0]));
                         }
                         List<Point> list3 = [.. from unitPoint_0 in pointsData2.Points.Skip(count).Take(count2)
                                              select ToContourPoint(unitPoint_0)];
                         list3.Reverse();
-                        list2.AddRange(list3);
-                        list2.Add(list2[0]);
-                        Geometry item = CreateFace(list2);
+                        vertices.AddRange(list3);
+                        vertices.Add(vertices[0]);
+                        Geometry item = CreateFace(vertices);
                         list.Add(item);
                     }
                     continue;
                 }
                 bool flag = num3 > -1 && secondPointsDatas[num3].ObjectType == CommonEnums.EShape.Point;
-                list2 = [.. pointsData.Points.Select(ToContourPoint)];
+                vertices = [.. pointsData.Points.Select(ToContourPoint)];
                 if (num2 < firstPointsDatas.Count)
                 {
                     if (secondPointsDatas[num2].ObjectType == CommonEnums.EShape.Point)
                     {
-                        list2.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
-                        list2.Add(ToContourPoint(secondPointsDatas[num2].Points[0]));
+                        vertices.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
+                        vertices.Add(ToContourPoint(secondPointsDatas[num2].Points[0]));
                         num++;
                     }
                     else if (secondPointsDatas[num2].ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
                     {
-                        list2.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
+                        vertices.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
                         List<Point> list4 = [.. secondPointsDatas[num2].Points.Select(ToContourPoint)];
                         list4.Reverse();
-                        list2.AddRange(list4);
+                        vertices.AddRange(list4);
                         num++;
                     }
                 }
                 List<UnitPoint> unitPoints = [.. pointsData2.Points];
                 unitPoints.Reverse();
-                list2.AddRange([.. unitPoints.Select(ToContourPoint)]);
+                vertices.AddRange([.. unitPoints.Select(ToContourPoint)]);
                 if (flag)
                 {
-                    if (list2.First() == list2.Last())
+                    if (vertices.First() == vertices.Last())
                     {
-                        list2.Add(ToContourPoint(secondPointsDatas[num3].Points[0]));
+                        vertices.Add(ToContourPoint(secondPointsDatas[num3].Points[0]));
                     }
                     else
                     {
                         List<Point> list6 = [.. secondPointsDatas[num3].Points.Select(ToContourPoint)];
                         list6.Reverse();
-                        list2.AddRange(list6);
+                        vertices.AddRange(list6);
                     }
                 }
-                list2.Add(list2[0]);
-                Geometry item2 = CreateFace(list2);
-                list.Add(item2);
+                vertices.Add(vertices[0]);
+                Geometry geometry = CreateFace(vertices);
+                list.Add(geometry);
             }
             return [.. list.OrderByDescending(face => face.Bounds.Width)];
         }

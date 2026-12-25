@@ -310,7 +310,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static LeadPoint? Method3(CamCanvas camCanvas, int leadPointIndex, LeadPoint leadPoint, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput, bool bool_3, double double_0 = 3.0)
+        private static LeadPoint? Method3(CamCanvas camCanvas, int leadPointIndex, LeadPoint leadPoint, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput, bool bool_3, double num = 3.0)
         {
             LeadPoint? result = null;
             SelectedLeadPoint selectedLeadPoint = new()
@@ -325,7 +325,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 IDrawObject targetShape = (!bool_3) ? leadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer() : leadPoint.RequireOriginalDrawObject();
                 updateLeadPointInput.TargetShape = targetShape;
-                result = Method4(selectedLeadPoint2, updateLeadPointInput, double_0, bool_3);
+                result = Method4(selectedLeadPoint2, updateLeadPointInput, num, bool_3);
             }
             else if (leadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
             {
@@ -399,13 +399,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             return result;
         }
 
-        private static LeadPoint? Method4(SelectedLeadPoint selectedLeadPoint, UpdateLeadPointInput updateLeadPointInput, double double_0, bool bool_3)
+        private static LeadPoint? Method4(SelectedLeadPoint selectedLeadPoint, UpdateLeadPointInput updateLeadPointInput, double num, bool bool_3)
         {
             return selectedLeadPoint == null
                 ? null
                 : selectedLeadPoint.LeadPoint is not CloseShapeLeadPoint
                 ? null
-                : LeadPointFactory.ReverseCloseShapeLead(updateLeadPointInput, double_0, bool_3);
+                : LeadPointFactory.ReverseCloseShapeLead(updateLeadPointInput, num, bool_3);
         }
 
         private static MicroJointCloseShapeLeadPoint? Method5(SelectedLeadPoint? selectedLeadPoint, UpdateLeadPointInput updateLeadPointInput)
@@ -457,9 +457,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             LeadPoint childLeadPoint = selectedLeadPoint.ChildLeadPoint ?? throw new LeadPointFailedException();
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape, bool0: true) ?? throw new UnreachableException("OriginalSideCloseShape has no value.");
             bool flag = MicroJointHelper.HasMicroJoint(closeShapeTool);
-            bool flag2 = CommonCutHelper.HasCommonCut(closeShapeTool);
+            bool hasCommonCut = CommonCutHelper.HasCommonCut(closeShapeTool);
             List<IDrawObject> list = [];
-            list = (!flag2) ? childLeadPoint.DrawObjects.CloneWithSameId() : childLeadPoint.OriginalDrawObject is CloseShapeTool originalCloseShape
+            list = (!hasCommonCut) ? childLeadPoint.DrawObjects.CloneWithSameId() : childLeadPoint.OriginalDrawObject is CloseShapeTool originalCloseShape
                 ? originalCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId()
                 : throw new LeadPointFailedException();
             if (childLeadPoint.DrawObjects.Any(drawObject => drawObject.ObjectType == CommonEnums.EShape.Arc))
@@ -476,12 +476,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 OriginalSideCloseShape = cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalSideCloseShape
             };
             NewLeadPointInput newLeadPointInput_ = newLeadPointInput;
-            if (LeadPointFactory.CreateCutEdgeNotCutEdgeLeadFrom(newLeadPointInput_, childLeadPoint, flag, flag2) is CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint)
+            if (LeadPointFactory.CreateCutEdgeNotCutEdgeLeadFrom(newLeadPointInput_, childLeadPoint, flag, hasCommonCut) is CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint)
             {
                 cutEdgeNotCutEdgeLeadPoint.SetLeadObject();
                 cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.RemoveAt(childLeadPointIndex);
                 cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Insert(childLeadPointIndex, cutEdgeNotCutEdgeLeadPoint);
-                if (!flag2)
+                if (!hasCommonCut)
                 {
                     LeadPoint leadPoint_ = cutEdgeNotCutEdgeLeadPoint;
                     if (!CutEdgeNotCutEdgeCloseShapeLeadPoint.IsValidLeadPoints(cutEdgeNotCutEdgeLeadPoint.OriginalSideCloseShape, ref leadPoint_, leadPoint_.IsOuterLead ? (!leadPoint_.IsOuterLead) : leadPoint_.IsOuterLead))

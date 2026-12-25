@@ -153,8 +153,8 @@ namespace SteelsFab.CadCam.Shared.Core
         public void AdjustEndPointsToInsterSection(UnitPoint lineHitPoint, UnitPoint intersectionPoint)
         {
             double num = PointHelper.Distance(lineHitPoint, StartPoint);
-            double num2 = PointHelper.Distance(intersectionPoint, StartPoint);
-            if (num <= num2)
+            double distance = PointHelper.Distance(intersectionPoint, StartPoint);
+            if (num <= distance)
             {
                 EndPoint = intersectionPoint;
             }

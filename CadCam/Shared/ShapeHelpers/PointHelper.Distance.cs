@@ -5,14 +5,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static partial class PointHelper
     {
-        public static double Distance(double double0, double double1, double double2, double double3)
+        public static double Distance(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole)
         {
-            return Distance(double0, double1, double2, double3, bool0: true);
+            return Distance(firstXWhole, firstYWhole, secondXWhole, secondYWhole, bool0: true);
         }
 
-        public static double Distance(ref double double0, ref double double1, ref UnitPoint unitPoint)
+        public static double Distance(ref double firstXWhole, ref double firstYWhole, ref UnitPoint unitPoint)
         {
-            return Distance(double0, double1, unitPoint.XWhole, unitPoint.YWhole, bool0: true);
+            return Distance(firstXWhole, firstYWhole, unitPoint.XWhole, unitPoint.YWhole, bool0: true);
         }
 
         public static double Distance(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -20,10 +20,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return Distance(firstUnitPoint, secondUnitPoint, bool0: true);
         }
 
-        public static double Distance(double double0, double double1, double double2, double double3, bool bool0)
+        public static double Distance(double firstXWhole, double firstYWhole, double secondXWhole, double secondYWhole, bool bool0)
         {
-            double num = double0 - double2;
-            double num2 = double1 - double3;
+            double num = firstXWhole - secondXWhole;
+            double num2 = firstYWhole - secondYWhole;
             if (bool0)
             {
                 num = Math.Abs(num);

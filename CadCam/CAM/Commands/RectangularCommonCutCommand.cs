@@ -995,12 +995,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 list2.AddRange(Enumerable.Range(0, list.Count));
             }
-            List<IDrawObject> list_4 = [];
+            List<IDrawObject> outline = [];
             list_3.ForEach(camshapeTool_0 =>
             {
-                list_4.AddRange([.. camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is not CommonEnums.EOperationMode.CommoncutIgnore and not CommonEnums.EOperationMode.CommonCutConsider)]);
+                outline.AddRange([.. camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is not CommonEnums.EOperationMode.CommoncutIgnore and not CommonEnums.EOperationMode.CommonCutConsider)]);
             });
-            List<IDrawObject> list_5 = CommonCutGeometry.StartAtLeftmostLine(list_4);
+            List<IDrawObject> drawObjects = CommonCutGeometry.StartAtLeftmostLine(outline);
             bool flag = false;
             bool flag2 = false;
             RectangleF rectangleF = Method23(int_8);
@@ -1144,14 +1144,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         HashSet<string> hashSet_ = [];
                         bool bool_8 = ManualCommonCutType != CommonEnums.ManualCommonCutType.MovementFirst;
-                        HashSet<string> hashSet_2 = [];
-                        List<string> list_2 = [];
+                        HashSet<string> commonIds = [];
+                        List<string> sameLineIds = [];
                         modifiedShape = (CAMShapeTool)modifiedShape.Clone();
-                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix.ShapesMatrixEntries, closeShapeTool, hashSet_, hashSet_2, out list_2, bool_8, bool_7))
+                        if (CommonCutCollision.TrySplitSharedEdges(shapesMatrix.ShapesMatrixEntries, closeShapeTool, hashSet_, commonIds, out sameLineIds, bool_8, bool_7))
                         {
                             list.Add(commonCutType);
                             commonCutType.Parent = parent;
-                            shapesMatrix.AddShapesMatrixEntry(closeShapeTool.CenterOfGravityPoint, list_2, closeShapeTool, modifiedShape, commonCutType, [.. hashSet_.Union(hashSet_2)]);
+                            shapesMatrix.AddShapesMatrixEntry(closeShapeTool.CenterOfGravityPoint, sameLineIds, closeShapeTool, modifiedShape, commonCutType, [.. hashSet_.Union(commonIds)]);
                             break;
                         }
                     }
@@ -1402,9 +1402,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return result;
         }
 
-        private static List<CAMShapeTool>? Smethod6(List<CAMShapeTool> list_3, LineTool? lineTool_1)
+        private static List<CAMShapeTool>? Smethod6(List<CAMShapeTool> list_3, LineTool? lineTool)
         {
-            if (lineTool_1 == null)
+            if (lineTool == null)
             {
                 return null;
             }
@@ -1415,7 +1415,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list.Add((CAMShapeTool)item.Clone());
                 list2.Add((CAMShapeTool)item.Clone());
             }
-            LineTool line = LineTool.GetLine(new LineParameter(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint));
+            LineTool line = LineTool.GetLine(new LineParameter(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint));
             for (int i = 0; i < list2.Count; i++)
             {
                 CAMShapeTool camshapeTool_ = list2[i];
@@ -1587,7 +1587,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : new RectangleF(rectangleF_0.Left, boundingRectangle.Top - (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height);
         }
 
-        private static void Smethod29(double double_6, IEnumerable<IDrawObject> drawObjects, CommonEnums.EFlipType eFlipType)
+        private static void Smethod29(double xWhole, IEnumerable<IDrawObject> drawObjects, CommonEnums.EFlipType eFlipType)
         {
             foreach (IDrawObject item in drawObjects)
             {
@@ -1597,7 +1597,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     UnitPoint[] array = new UnitPoint[points.Length];
                     for (int i = 0; i < points.Length; i++)
                     {
-                        UnitPoint unitPoint = (eFlipType != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[i].X, double_6) : new UnitPoint(double_6, points[i].Y);
+                        UnitPoint unitPoint = (eFlipType != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points[i].X, xWhole) : new UnitPoint(xWhole, points[i].Y);
                         ref UnitPoint reference = ref array[points.Length - i - 1];
                         reference = PointHelper.GetRotatedPoint(points[i], unitPoint, 180.0);
                     }
@@ -1606,14 +1606,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 else
                 {
                     UnitPoint[] points2 = item.ShapeParam.Points;
-                    UnitPoint[] array2 = new UnitPoint[points2.Length];
+                    UnitPoint[] unitPoints = new UnitPoint[points2.Length];
                     for (int j = 0; j < points2.Length; j++)
                     {
-                        UnitPoint unitPoint2 = (eFlipType != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points2[j].X, double_6) : new UnitPoint(double_6, points2[j].Y);
-                        ref UnitPoint reference2 = ref array2[j];
-                        reference2 = PointHelper.GetRotatedPoint(points2[j], unitPoint2, 180.0);
+                        UnitPoint secondUnitPoint = (eFlipType != CommonEnums.EFlipType.XFlip) ? new UnitPoint(points2[j].X, xWhole) : new UnitPoint(xWhole, points2[j].Y);
+                        ref UnitPoint reference2 = ref unitPoints[j];
+                        reference2 = PointHelper.GetRotatedPoint(points2[j], secondUnitPoint, 180.0);
                     }
-                    item.ShapeParam.Points = array2;
+                    item.ShapeParam.Points = unitPoints;
                 }
             }
         }
@@ -1633,18 +1633,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                 Smethod29(xWhole, drawObjects, CommonEnums.EFlipType.YFlip);
                 return;
             }
-            double double_0 = LineHelper.LineAngle(line.LineParam.StartPoint, line.LineParam.EndPoint);
+            double degree = LineHelper.LineAngle(line.LineParam.StartPoint, line.LineParam.EndPoint);
             UnitPoint unitPoint = line.LineParam.StartPoint;
-            line.RotateShape(0.0 - double_0, unitPoint);
+            line.RotateShape(0.0 - degree, unitPoint);
             drawObjects.ForEach(idrawObject_0 =>
             {
-                idrawObject_0.RotateShape(0.0 - double_0, unitPoint);
+                idrawObject_0.RotateShape(0.0 - degree, unitPoint);
             });
             xWhole = LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint).YWhole;
             Smethod29(xWhole, drawObjects, CommonEnums.EFlipType.YFlip);
             drawObjects.ForEach(idrawObject_0 =>
             {
-                idrawObject_0.RotateShape(double_0, unitPoint);
+                idrawObject_0.RotateShape(degree, unitPoint);
             });
         }
 
@@ -1748,7 +1748,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public bool IsIntersectWithOthers(IEnumerable<UnitPoint> ienumerable0)
         {
-            return list_1.Select(camShape => camShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, bool0: false, 0.1) && closeShape.IsPointInside(unitPoint)));
+            return list_1.Select(camShape => camShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, isAllPoints: false, 0.1) && closeShape.IsPointInside(unitPoint)));
         }
 
         public bool IsIntersectWithOthersForMultiSelect(IEnumerable<UnitPoint> ienumerable0)
@@ -1757,7 +1757,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (enumerator.MoveNext())
             {
                 List<CAMShapeTool> current = enumerator.Current;
-                return current.Select(camShape => camShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, bool0: false, 0.1) && closeShape.IsPointInside(unitPoint)));
+                return current.Select(camShape => camShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, isAllPoints: false, 0.1) && closeShape.IsPointInside(unitPoint)));
             }
             return false;
         }
@@ -1771,9 +1771,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (CAMShapeTool item in enumerable)
             {
                 CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.RequireClosedShapeOuterLayer();
-                List<string> list_4 = [];
+                List<string> sameSegmentIds = [];
                 Dictionary<string, List<string>> dictionary_ = [];
-                ManualNestingCollisionResult manualNestingCollisionResult = CommonCutCollision.Collide(closedShapeOuterLayer, closeShape, list_4, dictionary_);
+                ManualNestingCollisionResult manualNestingCollisionResult = CommonCutCollision.Collide(closedShapeOuterLayer, closeShape, sameSegmentIds, dictionary_);
                 if (manualNestingCollisionResult.IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
                     return false;
@@ -1810,8 +1810,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     CloseShapeTool closedShapeOuterLayer3 = item4.CAMShapeParam.RequireClosedShapeOuterLayer();
                     List<string> list_6 = [];
-                    Dictionary<string, List<string>> dictionary_2 = [];
-                    _ = CommonCutCollision.Collide(closedShapeOuterLayer3, closedShapeOuterLayer, list_6, dictionary_2);
+                    Dictionary<string, List<string>> overlapIds = [];
+                    _ = CommonCutCollision.Collide(closedShapeOuterLayer3, closedShapeOuterLayer, list_6, overlapIds);
                 }
             }
             return true;

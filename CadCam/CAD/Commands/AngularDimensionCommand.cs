@@ -307,13 +307,13 @@ namespace SteelsFab.CadCam.CAD.Commands
             return RefreshPicks(input) && PickedLinesAreMeasurable();
         }
 
-        private static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint unitPoint4, UnitPoint unitPoint5, UnitPoint unitPoint6)
+        private static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint step1Point, UnitPoint step2Point, UnitPoint step3Point)
         {
             ArgumentNullException.ThrowIfNull(dimensionToolV71);
             AngularDimensionParameter angularDimensionParameter = (AngularDimensionParameter)dimensionToolV71.ShapeParam;
-            angularDimensionParameter.Step1point = unitPoint4;
-            angularDimensionParameter.Step2point = unitPoint5;
-            angularDimensionParameter.Step3point = unitPoint6;
+            angularDimensionParameter.Step1point = step1Point;
+            angularDimensionParameter.Step2point = step2Point;
+            angularDimensionParameter.Step3point = step3Point;
         }
 
         public void UpdateDimensionToolAndParameter()

@@ -53,7 +53,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        internal static List<IDrawObject> GetVectorTextDrawObjs(UnitPoint unitPoint2, VectorTextParam vectorTextParam1)
+        internal static List<IDrawObject> GetVectorTextDrawObjs(UnitPoint referencePoint, VectorTextParam vectorTextParam1)
         {
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(vectorTextParam1);
@@ -74,10 +74,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                     });
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2);
                     ref UnitPoint reference = ref unitPoint_3;
-                    reference = new UnitPoint(0.0, unitPoint2.YWhole);
+                    reference = new UnitPoint(0.0, referencePoint.YWhole);
                     if (num3 == 0)
                     {
-                        unitPoint_3 = unitPoint2;
+                        unitPoint_3 = referencePoint;
                     }
                     else
                     {
@@ -103,8 +103,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(polyLines.Cast<IDrawObject>().ToList());
                 double double_ = (vectorTextParam1.TextWidth.RoundToSmallPrecision() > 0.0) ? GeometryMath.SafeRatio(vectorTextParam1.TextWidth, boundingRectangle2.Width) : 1.0;
-                double double_2 = GeometryMath.SafeRatio(vectorTextParam1.FontHeight, boundingRectangle2.Height);
-                polyLines = [.. ScaleCommand.ScaleShapes(polyLines, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>()];
+                double scaleY = GeometryMath.SafeRatio(vectorTextParam1.FontHeight, boundingRectangle2.Height);
+                polyLines = [.. ScaleCommand.ScaleShapes(polyLines, new UnitPoint(boundingRectangle2.Location), double_, scaleY).Cast<PolyLineTool>()];
                 list = [.. polyLines.Cast<IDrawObject>()];
                 UnitPoint unitPoint_4 = unitPoint - new UnitPoint(boundingRectangle2.Location);
                 list.ForEach(idrawObject_0 =>
@@ -116,7 +116,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 list.ForEach(idrawObject_0 =>
                 {
-                    idrawObject_0.RotateShape(vectorTextParam1.FontAngle, unitPoint2);
+                    idrawObject_0.RotateShape(vectorTextParam1.FontAngle, referencePoint);
                 });
             }
             List<IDrawObject> list4 = ArcFitter.Smethod_0(list);
@@ -137,25 +137,25 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private static List<IDrawObject> Smethod0(char char_0, double double_0)
+        private static List<IDrawObject> Smethod0(char char_0, double fontHeight)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject drawObject in Smethod3(char_0))
             {
                 if (drawObject is LineTool lineTool)
                 {
-                    UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, double_0);
-                    UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, double_0);
+                    UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, fontHeight);
+                    UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, fontHeight);
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
                 else if (drawObject is ArcTool arc)
                 {
                     ArcParameter arcParam = arc.ArcParam;
-                    UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
-                    UnitPoint a2 = Smethod4(arcParam.EndPoint, double_0);
-                    UnitPoint c = Smethod4(arcParam.CenterPoint, double_0);
-                    double r = arcParam.Radius * double_0;
+                    UnitPoint a = Smethod4(arcParam.StartPoint, fontHeight);
+                    UnitPoint a2 = Smethod4(arcParam.EndPoint, fontHeight);
+                    UnitPoint c = Smethod4(arcParam.CenterPoint, fontHeight);
+                    double r = arcParam.Radius * fontHeight;
                     ArcTool shape = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
                     list.Add(shape);
                 }
@@ -163,35 +163,35 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static List<IDrawObject> Smethod1(char char_0, double double_0)
+        private static List<IDrawObject> Smethod1(char char_0, double fontHeight)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject drawObject in Smethod2(char_0))
             {
                 if (drawObject is LineTool lineTool)
                 {
-                    UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, double_0);
-                    UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, double_0);
+                    UnitPoint p = Smethod4(lineTool.LineParam.StartPoint, fontHeight);
+                    UnitPoint p2 = Smethod4(lineTool.LineParam.EndPoint, fontHeight);
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
                 else if (drawObject is ArcTool arc2)
                 {
                     ArcParameter arcParam = arc2.ArcParam;
-                    UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
-                    UnitPoint a2 = Smethod4(arcParam.EndPoint, double_0);
-                    UnitPoint c = Smethod4(arcParam.CenterPoint, double_0);
-                    double r = arcParam.Radius * double_0;
+                    UnitPoint a = Smethod4(arcParam.StartPoint, fontHeight);
+                    UnitPoint a2 = Smethod4(arcParam.EndPoint, fontHeight);
+                    UnitPoint c = Smethod4(arcParam.CenterPoint, fontHeight);
+                    double r = arcParam.Radius * fontHeight;
                     ArcTool item2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
                     list.Add(item2);
                 }
                 else if (drawObject is CurveTool curve)
                 {
                     CurveParameter curveParam = curve.CurveParam;
-                    UnitPoint startPoint = Smethod4(curveParam.StartPoint, double_0);
-                    UnitPoint endPoint = Smethod4(curveParam.EndPoint, double_0);
-                    UnitPoint centerPoint = Smethod4(curveParam.CenterPoint, double_0);
-                    double radius = curveParam.Radius * double_0;
+                    UnitPoint startPoint = Smethod4(curveParam.StartPoint, fontHeight);
+                    UnitPoint endPoint = Smethod4(curveParam.EndPoint, fontHeight);
+                    UnitPoint centerPoint = Smethod4(curveParam.CenterPoint, fontHeight);
+                    double radius = curveParam.Radius * fontHeight;
                     IDrawObject item3 = ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(centerPoint, radius, startPoint, endPoint, curveParam.Direction));
                     list.Add(item3);
                 }
@@ -1779,9 +1779,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private static UnitPoint Smethod4(UnitPoint unitPoint, double double_0)
+        private static UnitPoint Smethod4(UnitPoint unitPoint, double fontHeight)
         {
-            return new UnitPoint(unitPoint.XWhole * double_0, unitPoint.YWhole * double_0);
+            return new UnitPoint(unitPoint.XWhole * fontHeight, unitPoint.YWhole * fontHeight);
         }
 
         private void Method0(UnitPoint unitPoint)

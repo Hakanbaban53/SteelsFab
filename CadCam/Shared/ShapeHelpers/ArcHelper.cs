@@ -8,29 +8,29 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal partial class ArcHelper
     {
-        public static bool IsPointInArc(UnitPoint firstUnitPoint, double double0, double double1, double double2, UnitPoint secondUnitPoint, double double3)
+        public static bool IsPointInArc(UnitPoint firstUnitPoint, double radius, double startAngle, double endAngle, UnitPoint secondUnitPoint, double hitWidth)
         {
-            if (CircleHelper.IsPointInCircle(firstUnitPoint, double0, secondUnitPoint, double3))
+            if (CircleHelper.IsPointInCircle(firstUnitPoint, radius, secondUnitPoint, hitWidth))
             {
                 bool result = false;
-                if (double1 >= 360.0)
+                if (startAngle >= 360.0)
                 {
-                    double1 -= 360.0;
+                    startAngle -= 360.0;
                 }
-                if (double2 >= 360.0)
+                if (endAngle >= 360.0)
                 {
-                    double2 -= 360.0;
+                    endAngle -= 360.0;
                 }
                 double double_4 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0));
                 double_4 = double_4.RoundToThreePrecision();
-                if (double1 > double2)
+                if (startAngle > endAngle)
                 {
-                    if ((double_4 + 0.009 >= double1 && double_4 - 0.009 <= 360.0) || (double_4 + 0.009 >= 0.0 && double_4 - 0.009 <= double2))
+                    if ((double_4 + 0.009 >= startAngle && double_4 - 0.009 <= 360.0) || (double_4 + 0.009 >= 0.0 && double_4 - 0.009 <= endAngle))
                     {
                         result = true;
                     }
                 }
-                else if (double_4 + 0.009 >= double1 && double_4 - 0.009 <= double2)
+                else if (double_4 + 0.009 >= startAngle && double_4 - 0.009 <= endAngle)
                 {
                     result = true;
                 }
@@ -39,29 +39,29 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInsideArcSegment(UnitPoint firstUnitPoint, double double0, double double1, double double2, UnitPoint secondUnitPoint)
+        public static bool IsPointInsideArcSegment(UnitPoint firstUnitPoint, double radius, double startAngle, double endAngle, UnitPoint secondUnitPoint)
         {
-            if (CircleHelper.IsPointInsideCircle(firstUnitPoint, double0, secondUnitPoint))
+            if (CircleHelper.IsPointInsideCircle(firstUnitPoint, radius, secondUnitPoint))
             {
                 bool result = false;
-                if (double1 >= 360.0)
+                if (startAngle >= 360.0)
                 {
-                    double1 -= 360.0;
+                    startAngle -= 360.0;
                 }
-                if (double2 >= 360.0)
+                if (endAngle >= 360.0)
                 {
-                    double2 -= 360.0;
+                    endAngle -= 360.0;
                 }
                 double double_3 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0));
                 double_3 = double_3.RoundToThreePrecision();
-                if (double1 > double2)
+                if (startAngle > endAngle)
                 {
-                    if ((double_3 + 0.009 >= double1 && double_3 - 0.009 <= 360.0) || (double_3 + 0.009 >= 0.0 && double_3 - 0.009 <= double2))
+                    if ((double_3 + 0.009 >= startAngle && double_3 - 0.009 <= 360.0) || (double_3 + 0.009 >= 0.0 && double_3 - 0.009 <= endAngle))
                     {
                         result = true;
                     }
                 }
-                else if (double_3 + 0.009 >= double1 && double_3 - 0.009 <= double2)
+                else if (double_3 + 0.009 >= startAngle && double_3 - 0.009 <= endAngle)
                 {
                     result = true;
                 }
@@ -70,32 +70,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInCurve(UnitPoint firstUnitPoint, double double0, double double1, double double2, UnitPoint secondUnitPoint, double double3, CommonEnums.EArc3PDirection eArc3PDirection0)
+        public static bool IsPointInCurve(UnitPoint firstUnitPoint, double radius, double startAngle, double endAngle, UnitPoint secondUnitPoint, double arrangeTolerance, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
-            if (CircleHelper.IsPointInCircle(firstUnitPoint, double0, secondUnitPoint, double3))
+            if (CircleHelper.IsPointInCircle(firstUnitPoint, radius, secondUnitPoint, arrangeTolerance))
             {
                 bool result = false;
-                if (double1 >= 360.0)
+                if (startAngle >= 360.0)
                 {
-                    double1 -= 360.0;
+                    startAngle -= 360.0;
                 }
-                if (double2 >= 360.0)
+                if (endAngle >= 360.0)
                 {
-                    double2 -= 360.0;
+                    endAngle -= 360.0;
                 }
                 double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0));
-                if (double1 > double2)
+                if (startAngle > endAngle)
                 {
                     switch (eArc3PDirection0)
                     {
                         case CommonEnums.EArc3PDirection.kCW:
-                            if (num <= double1 && num >= double2)
+                            if (num <= startAngle && num >= endAngle)
                             {
                                 result = true;
                             }
                             break;
                         case CommonEnums.EArc3PDirection.kCCW:
-                            if ((num >= double1 && num <= 360.0) || (num >= 0.0 && num <= double2))
+                            if ((num >= startAngle && num <= 360.0) || (num >= 0.0 && num <= endAngle))
                             {
                                 result = true;
                             }
@@ -109,13 +109,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     switch (eArc3PDirection0)
                     {
                         case CommonEnums.EArc3PDirection.kCW:
-                            if ((num >= double2 && num <= 360.0) || (num >= 0.0 && num <= double1))
+                            if ((num >= endAngle && num <= 360.0) || (num >= 0.0 && num <= startAngle))
                             {
                                 result = true;
                             }
                             break;
                         case CommonEnums.EArc3PDirection.kCCW:
-                            if (num >= double1 && num <= double2)
+                            if (num >= startAngle && num <= endAngle)
                             {
                                 result = true;
                             }
@@ -129,34 +129,34 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsPointInCurve(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref UnitPoint unitPoint, double double5, CommonEnums.EArc3PDirection eArc3PDirection0)
+        public static bool IsPointInCurve(ref double firstXWhole, ref double firstYWhole, ref double radius, ref double startAngle, ref double endAngle, ref UnitPoint unitPoint, double double5, CommonEnums.EArc3PDirection eArc3PDirection0)
         {
-            if (CircleHelper.IsPointInCircle(ref double0, ref double1, ref double2, ref unitPoint, double5))
+            if (CircleHelper.IsPointInCircle(ref firstXWhole, ref firstYWhole, ref radius, ref unitPoint, double5))
             {
                 bool result = false;
-                if (double3 >= 360.0)
+                if (startAngle >= 360.0)
                 {
-                    double3 -= 360.0;
+                    startAngle -= 360.0;
                 }
-                if (double4 >= 360.0)
+                if (endAngle >= 360.0)
                 {
-                    double4 -= 360.0;
+                    endAngle -= 360.0;
                 }
                 double xWhole = unitPoint.XWhole;
                 double yWhole = unitPoint.YWhole;
-                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(double0, double1, xWhole, yWhole, 0.0));
-                if (double3 > double4)
+                double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(firstXWhole, firstYWhole, xWhole, yWhole, 0.0));
+                if (startAngle > endAngle)
                 {
                     switch (eArc3PDirection0)
                     {
                         case CommonEnums.EArc3PDirection.kCW:
-                            if (num <= double3 && num >= double4)
+                            if (num <= startAngle && num >= endAngle)
                             {
                                 result = true;
                             }
                             break;
                         case CommonEnums.EArc3PDirection.kCCW:
-                            if ((num >= double3 && num <= 360.0) || (num >= 0.0 && num <= double4))
+                            if ((num >= startAngle && num <= 360.0) || (num >= 0.0 && num <= endAngle))
                             {
                                 result = true;
                             }
@@ -170,13 +170,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     switch (eArc3PDirection0)
                     {
                         case CommonEnums.EArc3PDirection.kCW:
-                            if ((num >= double4 && num <= 360.0) || (num >= 0.0 && num <= double3))
+                            if ((num >= endAngle && num <= 360.0) || (num >= 0.0 && num <= startAngle))
                             {
                                 result = true;
                             }
                             break;
                         case CommonEnums.EArc3PDirection.kCCW:
-                            if (num >= double3 && num <= double4)
+                            if (num >= startAngle && num <= endAngle)
                             {
                                 result = true;
                             }
@@ -214,11 +214,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : angle.GreaterOrEqualsInPrecision(num, tolerance) && angle.LessOrEqualsInPrecision(num2, tolerance);
         }
 
-        public static bool IsAngleOnCurve(CurveTool curve, double double0, double double1)
+        public static bool IsAngleOnCurve(CurveTool curve, double angle, double tolerance)
         {
             ArgumentNullException.ThrowIfNull(curve);
             ArcTool arcTool = ConvertCurveToArc((CurveTool)curve.Clone());
-            return IsAngleOnArc(arcTool.ArcParam, double0, double1);
+            return IsAngleOnArc(arcTool.ArcParam, angle, tolerance);
         }
 
         public static bool IsPointOnArc(ArcParameter? first, UnitPoint iP1)
@@ -310,14 +310,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return Math.PI * 2.0 * curveParameter.Radius * Math.Abs(curveParameter.SweepAngle) / 360.0;
         }
 
-        public static double GetCurveLenght(double double0, double double1)
+        public static double GetCurveLenght(double radius, double double1)
         {
-            return Math.PI * 2.0 * double0 * double1 / 360.0;
+            return Math.PI * 2.0 * radius * double1 / 360.0;
         }
 
-        public static double GetArcSweepAngle(double double0, double double1)
+        public static double GetArcSweepAngle(double radius, double double1)
         {
-            return double1 * 360.0 / (Math.PI * 2.0 * double0);
+            return double1 * 360.0 / (Math.PI * 2.0 * radius);
         }
 
         public static void ConnectCurvesToIntersectPoint(CurveParameter curvePara1, CurveParameter curvePara2, UnitPoint ip)
@@ -353,9 +353,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new ArcParameter(center, radius, sAngle, eAngle);
         }
 
-        public static ArcTool GetArc(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, UnitPoint unitPoint2)
+        public static ArcTool GetArc(UnitPoint center, double radius, UnitPoint startPoint, UnitPoint endPoint)
         {
-            return ArcTool.GetArc(GetArcParameter(unitPoint0, double0, unitPoint1, unitPoint2));
+            return ArcTool.GetArc(GetArcParameter(center, radius, startPoint, endPoint));
         }
 
         public static CurveTool ConvertArcToCurve(ArcTool? arcTool0)
@@ -488,12 +488,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static UnitPoint[] GetPolylinePoints(CurveTool curveTool0, int int0)
+        public static UnitPoint[] GetPolylinePoints(CurveTool curveTool0, int samplePoints)
         {
             ArgumentNullException.ThrowIfNull(curveTool0);
             CurveParameter curve = curveTool0.CurveParam;
             return SampleCurve(curve.CenterPoint, curve.Radius, curve.StartPoint, curve.EndPoint,
-                curve.StartAngle, curve.EndAngle, curve.SweepAngle, curve.Direction == CommonEnums.EArc3PDirection.kCW, int0);
+                curve.StartAngle, curve.EndAngle, curve.SweepAngle, curve.Direction == CommonEnums.EArc3PDirection.kCW, samplePoints);
         }
 
         [return: NotNullIfNotNull(nameof(arcTool0))]
@@ -583,11 +583,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static LineTool GetTangentLineAtGivenAngle(CurveTool curve, double double0, double double1)
         {
-            double double_2 = double1 / 2.0;
+            double length = double1 / 2.0;
             ArgumentNullException.ThrowIfNull(curve);
             UnitPoint unitPoint_ = CircleHelper.PointOnCircle(curve.CurveParam.CenterPoint, curve.CurveParam.Radius, double0, bool0: true);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 + 90.0), double_2, roundToWhole: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 - 90.0), double_2, roundToWhole: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 + 90.0), length, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(double0 - 90.0), length, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
             LineTool line2 = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint));
             ShapeHelper.OrderShape(line2, line);

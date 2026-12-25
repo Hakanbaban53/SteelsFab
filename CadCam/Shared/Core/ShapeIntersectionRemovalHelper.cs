@@ -372,7 +372,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static bool IsShapeIntersection(IReadOnlyList<CloseShapeTool> firstCloseShapes, IReadOnlyList<CloseShapeTool> secondCloseShapes)
         {
-            return secondCloseShapes.Any(closeShapeTool_0 => firstCloseShapes.Any(closeShapeTool_1 => ManualNestingCloseShapeIntersectsForCopyAsArray(closeShapeTool_1, closeShapeTool_0).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection));
+            return secondCloseShapes.Any(secondCloseShape => firstCloseShapes.Any(firstCloseShape => ManualNestingCloseShapeIntersectsForCopyAsArray(firstCloseShape, secondCloseShape).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection));
         }
 
         private static ManualNestingCollisionResult ToNestingResult(CollisionStatus collisionStatus)
@@ -424,29 +424,29 @@ namespace SteelsFab.CadCam.Shared.Core
             return moving != null && FindBoundaryCollision(shapeParameters, [moving], BoundaryCheck.IntersectionOnly) != null;
         }
 
-        public static ManualNestingCollisionResult ManualNestingCloseShapeIntersectsIncludingBevel(CloseShapeTool? closeShapeTool0, CloseShapeTool? closeShapeTool1, bool bool0, bool bool1)
+        public static ManualNestingCollisionResult ManualNestingCloseShapeIntersectsIncludingBevel(CloseShapeTool? offsettedPart, CloseShapeTool? closeShapeTool1, bool checkFixedOuter, bool checkMovingOuter)
         {
-            ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            RectangleF currentLocation = closeShapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(offsettedPart);
+            RectangleF currentLocation = offsettedPart.CurrentLocation;
             ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF currentLocation2 = closeShapeTool1.CurrentLocation;
             if (!currentLocation.IntersectsWith(currentLocation2))
             {
                 return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
             }
-            closeShapeTool0.UpdateLightLineCurveObjects();
+            offsettedPart.UpdateLightLineCurveObjects();
             closeShapeTool1.UpdateLightLineCurveObjects();
-            CloseShapeTool closeShapeTool = closeShapeTool0;
-            CloseShapeTool closeShapeTool2 = closeShapeTool1;
-            if (LoopHelper.HasLoops(closeShapeTool0))
+            CloseShapeTool closeShapeTool = offsettedPart;
+            CloseShapeTool boundary = closeShapeTool1;
+            if (LoopHelper.HasLoops(offsettedPart))
             {
-                List<IDrawObject> list = [.. closeShapeTool0.CloseShapeParam.DrawingObjects];
+                List<IDrawObject> list = [.. offsettedPart.CloseShapeParam.DrawingObjects];
                 _ = list.RemoveAll(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
                 if (list != null && list.Count > 0)
                 {
                     CloseShapeTool closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list)
                         ?? throw new InvalidOperationException("The intersected shape list must not be empty.");
-                    closeShapeTool3.IsOuterShape = closeShapeTool0.IsOuterShape;
+                    closeShapeTool3.IsOuterShape = offsettedPart.IsOuterShape;
                     closeShapeTool = closeShapeTool3;
                     closeShapeTool.InvalidateContourRegion();
                 }
@@ -459,13 +459,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     CloseShapeTool closeShapeTool4 = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects)
                         ?? throw new InvalidOperationException("The intersected shape list must not be empty.");
-                    closeShapeTool4.IsOuterShape = closeShapeTool0.IsOuterShape;
-                    closeShapeTool2 = closeShapeTool4;
-                    closeShapeTool2.InvalidateContourRegion();
+                    closeShapeTool4.IsOuterShape = offsettedPart.IsOuterShape;
+                    boundary = closeShapeTool4;
+                    boundary.InvalidateContourRegion();
                 }
             }
             RectangleF overlap = GetInflatedOverlap(currentLocation, currentLocation2);
-            CircleParameter? fixedCircle = GetLightCircle(closeShapeTool0);
+            CircleParameter? fixedCircle = GetLightCircle(offsettedPart);
             CircleParameter? movingCircle = GetLightCircle(closeShapeTool1);
             if (fixedCircle != null && movingCircle != null)
             {
@@ -479,11 +479,11 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return ToNestingResult(collision);
                 }
-                if (IsFirstShapePointInside(closeShapeTool, closeShapeTool1, fixedCircle) && !bool0 && !bool1)
+                if (IsFirstShapePointInside(closeShapeTool, closeShapeTool1, fixedCircle) && !checkFixedOuter && !checkMovingOuter)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool1)
+                if (checkMovingOuter)
                 {
                     bool flag = false;
                     bool flag2 = false;
@@ -519,23 +519,23 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (movingCircle != null)
             {
-                IReadOnlyList<IShapeParameter> fixedBoundary = GetBoundaryCandidates(overlap, closeShapeTool0, fixedCircle);
+                IReadOnlyList<IShapeParameter> fixedBoundary = GetBoundaryCandidates(overlap, offsettedPart, fixedCircle);
                 if (FindBoundaryCollision(fixedBoundary, [movingCircle], BoundaryCheck.IntersectionOnly) is { } collision)
                 {
                     return ToNestingResult(collision);
                 }
-                if (!bool0 && !bool1 && (IsFirstShapePointInside(closeShapeTool, closeShapeTool1, testedCircle: movingCircle) ||
-                    IsFirstShapePointInside(closeShapeTool2, closeShapeTool0, movingCircle)))
+                if (!checkFixedOuter && !checkMovingOuter && (IsFirstShapePointInside(closeShapeTool, closeShapeTool1, testedCircle: movingCircle) ||
+                    IsFirstShapePointInside(boundary, offsettedPart, movingCircle)))
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool0)
+                if (checkFixedOuter)
                 {
                     bool flag3 = false;
                     bool flag4 = false;
-                    foreach (IDrawObject drawingObject2 in closeShapeTool0.CloseShapeParam.DrawingObjects)
+                    foreach (IDrawObject drawingObject2 in offsettedPart.CloseShapeParam.DrawingObjects)
                     {
-                        if (!IsPointInside(closeShapeTool2, drawingObject2.ShapeParam.Points[0], movingCircle))
+                        if (!IsPointInside(boundary, drawingObject2.ShapeParam.Points[0], movingCircle))
                         {
                             flag4 = true;
                         }
@@ -563,17 +563,17 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
             }
-            IReadOnlyList<IShapeParameter> fixedCandidates = GetBoundaryCandidates(overlap, closeShapeTool0, null);
+            IReadOnlyList<IShapeParameter> fixedCandidates = GetBoundaryCandidates(overlap, offsettedPart, null);
             IReadOnlyList<IShapeParameter> movingCandidates = GetBoundaryCandidates(overlap, closeShapeTool1, null);
             if (FindBoundaryCollision(fixedCandidates, movingCandidates, BoundaryCheck.IntersectionOnly) is { } hit)
             {
                 return ToNestingResult(hit);
             }
-            if (!bool0 && !bool1 && (closeShapeTool.IsPointInside(closeShapeTool1.FirstShapePoint) || closeShapeTool2.IsPointInside(closeShapeTool0.FirstShapePoint)))
+            if (!checkFixedOuter && !checkMovingOuter && (closeShapeTool.IsPointInside(closeShapeTool1.FirstShapePoint) || boundary.IsPointInside(offsettedPart.FirstShapePoint)))
             {
                 return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
             }
-            if (bool1)
+            if (checkMovingOuter)
             {
                 bool flag5 = true;
                 bool flag6 = false;
@@ -596,22 +596,22 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool0 && bool1)
+                if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(closeShapeTool0, closeShapeTool1, bool0, bool1);
+                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(offsettedPart, closeShapeTool1, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                     }
                 }
             }
-            else if (bool0)
+            else if (checkFixedOuter)
             {
                 bool flag7 = true;
                 bool flag8 = false;
-                foreach (IDrawObject drawingObject4 in closeShapeTool0.CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject drawingObject4 in offsettedPart.CloseShapeParam.DrawingObjects)
                 {
-                    if (!closeShapeTool2.IsPointInside(drawingObject4.ShapeParam.Points[0]))
+                    if (!boundary.IsPointInside(drawingObject4.ShapeParam.Points[0]))
                     {
                         flag7 = false;
                     }
@@ -628,9 +628,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool0 && bool1)
+                if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(closeShapeTool0, closeShapeTool1, bool0, bool1);
+                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(offsettedPart, closeShapeTool1, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus2 == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
@@ -640,9 +640,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
         }
 
-        private static CollisionStatus.IntersectionStatus Smethod4(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, bool bool_0, bool bool_1)
+        private static CollisionStatus.IntersectionStatus Smethod4(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, bool checkFixedOuter, bool checkMovingOuter)
         {
-            if (bool_0 && bool_1)
+            if (checkFixedOuter && checkMovingOuter)
             {
                 CollisionStatus.IntersectionStatus intersectionStatus = Smethod1(firstCloseShape, secondCloseShape);
                 CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod1(secondCloseShape, firstCloseShape);
@@ -693,7 +693,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 != IntersectionDetectionHelper.IntersectionResult.NoIntersection;
         }
 
-        private static ManualNestingCollisionResult CheckCopyContainment(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, bool bool_0, bool bool_1)
+        private static ManualNestingCollisionResult CheckCopyContainment(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, bool checkFixedOuter, bool checkMovingOuter)
         {
             RectangleF currentLocation = firstCloseShape.CurrentLocation;
             RectangleF currentLocation2 = secondCloseShape.CurrentLocation;
@@ -716,11 +716,11 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return ToNestingResult(collision);
                 }
-                if (IsFirstShapePointInside(firstCloseShape, secondCloseShape, fixedCircle) && !bool_0 && !bool_1)
+                if (IsFirstShapePointInside(firstCloseShape, secondCloseShape, fixedCircle) && !checkFixedOuter && !checkMovingOuter)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool_1)
+                if (checkMovingOuter)
                 {
                     bool flag = false;
                     bool flag2 = false;
@@ -761,11 +761,11 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return ToNestingResult(collision);
                 }
-                if (IsFirstShapePointInside(firstCloseShape, secondCloseShape, testedCircle: movingCircle) && !bool_0 && !bool_1)
+                if (IsFirstShapePointInside(firstCloseShape, secondCloseShape, testedCircle: movingCircle) && !checkFixedOuter && !checkMovingOuter)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool_0)
+                if (checkFixedOuter)
                 {
                     bool flag3 = false;
                     bool flag4 = false;
@@ -805,11 +805,11 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return ToNestingResult(hit);
             }
-            if (!bool_0 && !bool_1 && (firstCloseShape.IsPointInside(secondCloseShape.FirstShapePoint) || secondCloseShape.IsPointInside(firstCloseShape.FirstShapePoint)))
+            if (!checkFixedOuter && !checkMovingOuter && (firstCloseShape.IsPointInside(secondCloseShape.FirstShapePoint) || secondCloseShape.IsPointInside(firstCloseShape.FirstShapePoint)))
             {
                 return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
             }
-            if (bool_1)
+            if (checkMovingOuter)
             {
                 bool flag5 = true;
                 bool flag6 = false;
@@ -832,16 +832,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool_0 && bool_1)
+                if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(firstCloseShape, secondCloseShape, bool_0, bool_1);
+                    CollisionStatus.IntersectionStatus intersectionStatus = Smethod4(firstCloseShape, secondCloseShape, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                     }
                 }
             }
-            else if (bool_0)
+            else if (checkFixedOuter)
             {
                 bool flag7 = true;
                 bool flag8 = false;
@@ -864,9 +864,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
-                if (bool_0 && bool_1)
+                if (checkFixedOuter && checkMovingOuter)
                 {
-                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(firstCloseShape, secondCloseShape, bool_0, bool_1);
+                    CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod4(firstCloseShape, secondCloseShape, checkFixedOuter, checkMovingOuter);
                     if (intersectionStatus2 == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);

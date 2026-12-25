@@ -718,11 +718,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
             DoInvalidate();
         }
 
-        public void UpdateSheetName(string string5, string string6)
+        public void UpdateSheetName(string currentSheetName, string string6)
         {
-            if (!string.IsNullOrEmpty(string5) && !string.IsNullOrEmpty(string6))
+            if (!string.IsNullOrEmpty(currentSheetName) && !string.IsNullOrEmpty(string6))
             {
-                int num = MultiSheetFileNames.FindIndex(text => text.Equals(string5, StringComparison.OrdinalIgnoreCase));
+                int num = MultiSheetFileNames.FindIndex(text => text.Equals(currentSheetName, StringComparison.OrdinalIgnoreCase));
                 if (num >= 0)
                 {
                     MultiSheetFileNames[num] = string6;
@@ -738,9 +738,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
             });
         }
 
-        private bool Method55(int int_6)
+        private bool Method55(int currentSheetIndex)
         {
-            return !MultiSheetFileNames.IsNullOrEmpty() && int_6 <= MultiSheetFileNames.Count - 1;
+            return !MultiSheetFileNames.IsNullOrEmpty() && currentSheetIndex <= MultiSheetFileNames.Count - 1;
         }
 
         public void UpdateShapesToMultiSheetDirectory()
@@ -794,7 +794,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             DoInvalidate();
         }
 
-        private void Method56(double double_7)
+        private void Method56(double rotationAngle)
         {
             List<IDrawObject> list = [];
             if (ManualNesting.CurrentShape is { } currentShape
@@ -807,11 +807,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 currentShapeOffsetted.UpdateMeasurementsAndLocation();
                 currentShapeShadow.UpdateMeasurementsAndLocation();
                 UnitPoint boundingBoxCenter = currentShapeShadow.BoundingBoxCenter;
-                MCommandHelper.HandleRotate(double_7, boundingBoxCenter, list);
+                MCommandHelper.HandleRotate(rotationAngle, boundingBoxCenter, list);
                 list.Clear();
                 list.Add(currentShape);
                 boundingBoxCenter = currentShape.BoundingBoxCenter;
-                MCommandHelper.HandleRotate(double_7, boundingBoxCenter, list);
+                MCommandHelper.HandleRotate(rotationAngle, boundingBoxCenter, list);
                 UnitPoint shapeLastPosition = new(currentShapeShadow.CurrentLocation.Location);
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
                 eventHandler_3?.Invoke(null, EventArgs.Empty);
@@ -821,44 +821,44 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 CommonEnums.ECommandType command = moveCommand.ParentCommandType;
                 if (command == CommonEnums.ECommandType.Copy)
                 {
-                    Method57(double_7);
+                    Method57(rotationAngle);
                 }
                 else if (command is CommonEnums.ECommandType.Move or CommonEnums.ECommandType.GroupObjects or CommonEnums.ECommandType.ConnectObjects)
                 {
-                    Method58(double_7);
+                    Method58(rotationAngle);
                 }
                 else
                 {
-                    Method59(double_7);
+                    Method59(rotationAngle);
                 }
             }
             else if (DataModel.SelectedObjects.Any())
             {
-                Method59(double_7);
+                Method59(rotationAngle);
             }
         }
 
-        private void Method57(double double_7)
+        private void Method57(double rotationAngle)
         {
-            Method60([.. MCommandHelper.CopyOfCAMShapes], double_7);
-            Method60([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7);
+            Method60([.. MCommandHelper.CopyOfCAMShapes], rotationAngle);
+            Method60([.. MCommandHelper.ShadowCopyOfCAMShapes], rotationAngle);
         }
 
-        private void Method58(double double_7)
+        private void Method58(double rotationAngle)
         {
-            Method60([.. MCommandHelper.CopyOfCAMShapes], double_7);
-            Method60([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7);
-            Method59(double_7);
+            Method60([.. MCommandHelper.CopyOfCAMShapes], rotationAngle);
+            Method60([.. MCommandHelper.ShadowCopyOfCAMShapes], rotationAngle);
+            Method59(rotationAngle);
         }
 
-        private void Method59(double double_7)
+        private void Method59(double rotationAngle)
         {
-            RotationHelper.RotateSelectedOnly(this, double_7);
+            RotationHelper.RotateSelectedOnly(this, rotationAngle);
         }
 
-        private void Method60(List<CAMShapeTool> camShapes, double double_7)
+        private void Method60(List<CAMShapeTool> camShapes, double rotationAngle)
         {
-            RotationHelper.RotateParts(this, camShapes, double_7);
+            RotationHelper.RotateParts(this, camShapes, rotationAngle);
         }
 
         public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0, bool bool12)
@@ -1006,31 +1006,31 @@ namespace SteelsFab.CadCam.CAM.Canvases
             DoInvalidate();
         }
 
-        private void Method61(double double_7)
+        private void Method61(double num)
         {
             List<CAMShapeTool> list = [.. DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             if (list != null && list.Count != 0)
             {
-                Method64(list, double_7, bool_12: true, bool_13: true);
+                Method64(list, num, bool_12: true, bool_13: true);
             }
         }
 
-        private void Method62(double double_7)
+        private void Method62(double num)
         {
-            Method64([.. MCommandHelper.CopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
-            Method64([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
+            Method64([.. MCommandHelper.CopyOfCAMShapes], num, bool_12: false, bool_13: true);
+            Method64([.. MCommandHelper.ShadowCopyOfCAMShapes], num, bool_12: false, bool_13: true);
         }
 
-        private void Method63(double double_7)
+        private void Method63(double num)
         {
-            Method64([.. MCommandHelper.CopyOfCAMShapes], double_7, bool_12: false, bool_13: true);
-            Method64([.. MCommandHelper.ShadowCopyOfCAMShapes], double_7, bool_12: false);
-            Method61(double_7);
+            Method64([.. MCommandHelper.CopyOfCAMShapes], num, bool_12: false, bool_13: true);
+            Method64([.. MCommandHelper.ShadowCopyOfCAMShapes], num, bool_12: false);
+            Method61(num);
         }
 
-        private void Method64(List<CAMShapeTool> camShapes, double double_7, bool bool_12, bool bool_13 = false)
+        private void Method64(List<CAMShapeTool> camShapes, double num, bool bool_12, bool bool_13 = false)
         {
-            RotationHelper.RotateParts(this, camShapes, double_7, bool_12, bool_13);
+            RotationHelper.RotateParts(this, camShapes, num, bool_12, bool_13);
         }
 
         private void Method65()
@@ -1312,10 +1312,10 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 List<ISnapPoint>? snapPoints = null;
                 if (CurrentCommand is RemnantCommand && RemnantShape != null)
                 {
-                    IDrawObject? drawObject2 = PolyLineTool.GetLines(RemnantShape.ShapeParam.Points).LastOrDefault();
-                    if (drawObject2 != null)
+                    IDrawObject? newDrawingObject = PolyLineTool.GetLines(RemnantShape.ShapeParam.Points).LastOrDefault();
+                    if (newDrawingObject != null)
                     {
-                        snapPoints = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, drawObject2);
+                        snapPoints = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, newDrawingObject);
                         if (snapPoints?.Any(isnapPoint_2 => isnapPoint_2 is PerpendicularSnapPoint) == true)
                         {
                             _ = snapPoints.RemoveAll(isnapPoint_2 => isnapPoint_2 is not PerpendicularSnapPoint);

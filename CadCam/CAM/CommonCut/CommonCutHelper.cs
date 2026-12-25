@@ -75,14 +75,14 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                                     _ = drawObjects.Remove(lineTool);
                                     break;
                                 }
-                                double double_1 = LineHelper.LineAngleR(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);
+                                double angle = LineHelper.LineAngleR(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);
                                 if (bool0)
                                 {
-                                    lineTool.LineParam.StartPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, double_1, double0, roundToWhole: false);
+                                    lineTool.LineParam.StartPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, double0, roundToWhole: false);
                                 }
                                 else
                                 {
-                                    lineTool.LineParam.EndPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, double_1, num2, roundToWhole: false);
+                                    lineTool.LineParam.EndPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, num2, roundToWhole: false);
                                 }
                                 double0 = 0.0;
                                 break;

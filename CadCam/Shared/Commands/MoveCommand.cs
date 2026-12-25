@@ -584,8 +584,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.MCommandHelper.OriginPoint = originPoint;
             double_ = dialogInputV.Angle;
             num = dialogInputV.Double_2;
-            double num2 = ConversionHelper.DegressToRadians(double_);
-            mousePoint = HitUtil.LineEndpointFloating(originPoint, num2, num, roundToWhole: false);
+            double angle = ConversionHelper.DegressToRadians(double_);
+            mousePoint = HitUtil.LineEndpointFloating(originPoint, angle, num, roundToWhole: false);
             RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstCopy);
             UnitPoint unitPoint = mousePoint - new UnitPoint(boundingRectangle2.Left, boundingRectangle2.Top);
             CurrentCanvas.MCommandHelper.LstCopy.ForEach(idrawObject_0 =>
@@ -756,11 +756,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void Method8(double double_3, UnitPoint unitPoint)
+        private void Method8(double distanceBetweenShapes, UnitPoint unitPoint)
         {
             if (!bool_3)
             {
-                _ = CurrentCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(double_3, ref unitPoint);
+                _ = CurrentCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(distanceBetweenShapes, ref unitPoint);
             }
             else
             {

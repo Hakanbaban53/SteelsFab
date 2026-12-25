@@ -238,10 +238,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return current;
             }
             bool flag = IsBetween(mousePoint.X, firstUnitPoint.X, secondUnitPoint.X);
-            bool flag2 = IsBetween(mousePoint.Y, firstUnitPoint.Y, secondUnitPoint.Y);
+            bool isBetween = IsBetween(mousePoint.Y, firstUnitPoint.Y, secondUnitPoint.Y);
             return current == CommonEnums.DimensionType.Horizontal && flag
                 ? CommonEnums.DimensionType.Horizontal
-                : current == CommonEnums.DimensionType.Vertical && flag2
+                : current == CommonEnums.DimensionType.Vertical && isBetween
                 ? CommonEnums.DimensionType.Vertical
                 : flag ? CommonEnums.DimensionType.Horizontal : CommonEnums.DimensionType.Vertical;
         }

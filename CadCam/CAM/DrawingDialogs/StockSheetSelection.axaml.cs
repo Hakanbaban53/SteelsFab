@@ -512,7 +512,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             btnSave.IsEnabled = true;
         }
 
-        private void Method7(List<RemnantTextMarkInfo>? remnantTextMarkInfos, double double_0, UnitPoint unitPoint)
+        private void Method7(List<RemnantTextMarkInfo>? remnantTextMarkInfos, double angle, UnitPoint unitPoint)
         {
             if (remnantTextMarkInfos.IsNullOrEmpty())
             {
@@ -525,7 +525,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
             foreach (TextMarkTool item in list)
             {
-                item.RotateShape(double_0, new UnitPoint(0.0, 0.0));
+                item.RotateShape(angle, new UnitPoint(0.0, 0.0));
                 if (!unitPoint.IsEmpty)
                 {
                     item.Move(unitPoint);
@@ -592,19 +592,19 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             stockUsedPortionInfo.UsedSheetPoints = [.. stockUsedPortionInfo.UsedSheetPoints.Select(unitPoints => MirrorHelper.MirrorPoints(unitPoints, eFlipType, rectangleF))];
         }
 
-        private static void Method10(StockUsedPortionInfo stockUsedPortionInfo, double double_0, UnitPoint unitPoint_0)
+        private static void Method10(StockUsedPortionInfo stockUsedPortionInfo, double angle, UnitPoint offset)
         {
             List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo.UsedSheetPoints;
-            usedSheetPoints = [.. usedSheetPoints.Select(unitPoints => unitPoints.Select(unitPoint_1 =>
+            usedSheetPoints = [.. usedSheetPoints.Select(unitPoints => unitPoints.Select(firstUnitPoint =>
             {
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, new UnitPoint(0.0, 0.0), double_0);
-                return unitPoint_0 + rotatedPoint;
+                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, new UnitPoint(0.0, 0.0), angle);
+                return offset + rotatedPoint;
             }).ToList())];
             stockUsedPortionInfo.UsedSheetPoints = usedSheetPoints;
             stockUsedPortionInfo.GetUsedSheetDrawObjs().ForEach(drawObject =>
             {
-                drawObject.RotateShape(double_0, new UnitPoint(0.0, 0.0));
-                drawObject.Move(unitPoint_0);
+                drawObject.RotateShape(angle, new UnitPoint(0.0, 0.0));
+                drawObject.Move(offset);
             });
         }
 

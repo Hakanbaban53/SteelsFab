@@ -217,10 +217,10 @@ namespace SteelsFab.Simulator.Core
         private bool IsSceneVisible => !sceneClosed && workspace.IsEffectivelyVisible
             && TopLevel.GetTopLevel(workspace) is { } topLevel && topLevel is not Window { WindowState: WindowState.Minimized };
 
-        private void CreateTorchRig(double double_31, double double_32, EssiHeaderDetail? essiHeaderDetail_1)
+        private void CreateTorchRig(double width, double height, EssiHeaderDetail? essiHeaderDetail_1)
         {
             double_12 = essiHeaderDetail_1?.MaterialThickness ?? (10.0 * UnitScale);
-            torchRig = new TorchRig(viewPort, double_31, double_32, double_12, unitPoint_0, configuration_0);
+            torchRig = new TorchRig(viewPort, width, height, double_12, unitPoint_0, configuration_0);
         }
 
         private readonly SceneSurface viewPort = new();
@@ -427,34 +427,34 @@ namespace SteelsFab.Simulator.Core
             InitializeWorkspace();
         }
 
-        private void InitializeKerfOptions(Configuration configuration_1)
+        private void InitializeKerfOptions(Configuration configuration)
         {
             List<string> options = [workspace.Resources["Real"]!.ToString()!];
-            CommonEnums.EMeasurementUnit measurementUnit = configuration_1.SimulationMeasurementUnit;
+            CommonEnums.EMeasurementUnit measurementUnit = configuration.SimulationMeasurementUnit;
             for (int i = 1; i < 6; i++)
             {
                 options.Add(ShapeHelper.GetConvertedSimulationKerf(i, measurementUnit).ToString(CultureInfo.CurrentCulture));
             }
             Inspector.cmbSimulationKurf.ItemsSource = options;
             Inspector.cmbSimulationKurf.SelectedIndex = 0;
-            SelectKerfOption(configuration_1);
+            SelectKerfOption(configuration);
         }
 
-        private void SelectKerfOption(Configuration configuration_1)
+        private void SelectKerfOption(Configuration configuration)
         {
             ComboBox cmbSimulationKurf = Inspector.cmbSimulationKurf;
-            if (configuration_1.SimulationKerf < 0.0)
+            if (configuration.SimulationKerf < 0.0)
             {
-                cmbSimulationKurf.SelectedIndex = configuration_1.IsLaserMachine ? 3 : 0;
+                cmbSimulationKurf.SelectedIndex = configuration.IsLaserMachine ? 3 : 0;
             }
-            if (configuration_1.SimulationKerfIsReal)
+            if (configuration.SimulationKerfIsReal)
             {
                 cmbSimulationKurf.SelectedIndex = 0;
                 return;
             }
             foreach (string item in cmbSimulationKurf.Items.Cast<string>())
             {
-                if (item == configuration_1.SimulationKerf.ToString(CultureInfo.CurrentCulture))
+                if (item == configuration.SimulationKerf.ToString(CultureInfo.CurrentCulture))
                 {
                     cmbSimulationKurf.SelectedItem = item;
                     break;
@@ -470,15 +470,15 @@ namespace SteelsFab.Simulator.Core
             }
         }
 
-        private static void UpdateDefaultKerf(Configuration configuration_1)
+        private static void UpdateDefaultKerf(Configuration configuration)
         {
-            if (configuration_1.IsLaserMachine && configuration_1.SimulationKerf < 0.0)
+            if (configuration.IsLaserMachine && configuration.SimulationKerf < 0.0)
             {
                 double_26 = 3.0 * UnitScale;
             }
-            else if (configuration_1.SimulationKerf > 0.0)
+            else if (configuration.SimulationKerf > 0.0)
             {
-                double_26 = configuration_1.SimulationKerf;
+                double_26 = configuration.SimulationKerf;
             }
         }
 

@@ -128,7 +128,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        protected Bitmap? GeneratePanningImage(IList<IDrawObject> drawObjects, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary1)
+        protected Bitmap? GeneratePanningImage(IList<IDrawObject> drawObjects, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers)
         {
             try
             {
@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     ArgumentNullException.ThrowIfNull(drawObjects);
                     drawObjects.Clear();
                 }
-                return CanvasImageEncoder.CreatePanBitmap(CanvasD2D.CanvasRenderTarget, dictionary1, drawObjects, CurrentCanvas.DataModel.ImageLayer, rectangleF);
+                return CanvasImageEncoder.CreatePanBitmap(CanvasD2D.CanvasRenderTarget, layers, drawObjects, CurrentCanvas.DataModel.ImageLayer, rectangleF);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {

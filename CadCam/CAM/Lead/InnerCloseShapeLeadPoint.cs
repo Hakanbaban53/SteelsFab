@@ -57,7 +57,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag = false;
             if (!bool0)
             {
-                flag = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, nestedShapes, updateLeadPointInput0.Configuration, updateLeadPointInput0.WarnIntersectionAction, isAllowedToValidate, bool1: false) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, bool1: false, updateLeadPointInput0.WarnIntersectionAction);
+                flag = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, nestedShapes, updateLeadPointInput0.Configuration, updateLeadPointInput0.WarnIntersectionAction, isAllowedToValidate, canUseAlternativeLeadSettings: false) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, canUseAlternativeLeadSettings: false, updateLeadPointInput0.WarnIntersectionAction);
             }
             else
             {

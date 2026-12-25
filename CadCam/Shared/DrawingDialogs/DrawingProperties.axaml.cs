@@ -362,16 +362,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        public static string FormatTextAsPerCulture(string? string0, int int0)
+        public static string FormatTextAsPerCulture(string? shapeTypeAsPerCulture, int int0)
         {
             string arg = $"({int0})";
             CommonEnums.ELanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
             if (currentLanguage == CommonEnums.ELanguare.Arabic)
             {
                 string arg2 = '\u200f'.ToString(CultureInfo.InvariantCulture);
-                return $"{string0} {arg}{arg2}";
+                return $"{shapeTypeAsPerCulture} {arg}{arg2}";
             }
-            return $"{string0} {arg}";
+            return $"{shapeTypeAsPerCulture} {arg}";
         }
 
         private void Method7(KeyValuePair<string, DrawingItem> keyValuePair_0)
@@ -800,30 +800,30 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (existinglineInputParam == null)
             {
-                LineParameter lineParameter2 = new(UnitPoint.Null, UnitPoint.Null);
+                LineParameter lineParam = new(UnitPoint.Null, UnitPoint.Null);
                 LineParameter firstLineParam = lineParameter;
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     bool flag = selectedObjectShapeParamList.All(x => x.Angle.EqualsInPrecision4(firstLineParam.Angle));
-                    lineParameter2.Angle = flag ? firstLineParam.Angle : double.PositiveInfinity;
+                    lineParam.Angle = flag ? firstLineParam.Angle : double.PositiveInfinity;
                     if (selectedObjectShapeParamList.All(x => x.StartPoint.EqualsInPrecision4(firstLineParam.StartPoint)))
                     {
-                        lineParameter2.StartPoint = firstLineParam.StartPoint;
+                        lineParam.StartPoint = firstLineParam.StartPoint;
                     }
                     if (selectedObjectShapeParamList.All(x => x.EndPoint.EqualsInPrecision4(firstLineParam.EndPoint)))
                     {
-                        lineParameter2.EndPoint = firstLineParam.EndPoint;
+                        lineParam.EndPoint = firstLineParam.EndPoint;
                     }
                     if (selectedObjectShapeParamList.All(x => x.Length.EqualsInPrecision4(firstLineParam.Length)))
                     {
-                        lineParameter2.Length = firstLineParam.Length;
+                        lineParam.Length = firstLineParam.Length;
                     }
                 }
                 else
                 {
-                    lineParameter2 = firstLineParam;
+                    lineParam = firstLineParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Line, new LineInputParameter(lineParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Line, new LineInputParameter(lineParam));
             }
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Line, existinglineInputParam);
         }

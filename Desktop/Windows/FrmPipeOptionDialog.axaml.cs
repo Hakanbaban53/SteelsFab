@@ -75,9 +75,9 @@ namespace SteelsFab.Desktop.Windows
         public void RemoveEventHandlers()
         {
             int num = list_0.Count - 1;
-            for (int num2 = num; num2 >= 0; num2--)
+            for (int index = num; index >= 0; index--)
             {
-                EventHandler value = list_0[num2];
+                EventHandler value = list_0[index];
                 SettingsChanged -= value;
             }
         }

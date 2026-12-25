@@ -371,11 +371,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             return File.Exists(bevelSummary) ? bevelSummary : null;
         }
 
-        private bool Method2(SaveFileDialogWithPreview saveFileDialogWithPreview, int int_1, string string_1, string string_2)
+        private bool Method2(SaveFileDialogWithPreview saveFileDialogWithPreview, int int_1, string filePath, string symbolBetweenFileNameAndNumber)
         {
-            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
-            string extension = Path.GetExtension(string_1);
-            string? directoryName = Path.GetDirectoryName(string_1);
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(filePath);
+            string extension = Path.GetExtension(filePath);
+            string? directoryName = Path.GetDirectoryName(filePath);
             if (string.IsNullOrEmpty(directoryName))
             {
                 directoryName = Directory.GetCurrentDirectory();
@@ -389,10 +389,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 path = !flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting
                     ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}")
-                    : (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal)) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
+                    : (!Path.GetFileNameWithoutExtension(filePath).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal)) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{symbolBetweenFileNameAndNumber}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
                 if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
                 {
-                    path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
+                    path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{symbolBetweenFileNameAndNumber}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
                 }
                 if (File.Exists(path))
                 {
@@ -418,7 +418,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return false;
             }
-            int_0 = FindExistingFileCounter(string_1, string_2);
+            int_0 = FindExistingFileCounter(filePath, symbolBetweenFileNameAndNumber);
             return true;
         }
 
@@ -437,17 +437,17 @@ namespace SteelsFab.CadCam.Shared.Commands
                         == MessageBoxResult.Yes;
         }
 
-        private static int FindExistingFileCounter(string string_1, string string_2)
+        private static int FindExistingFileCounter(string filePath, string symbolBetweenFileNameAndNumber)
         {
-            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
-            string extension = Path.GetExtension(string_1);
-            string? directoryName = Path.GetDirectoryName(string_1);
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(filePath);
+            string extension = Path.GetExtension(filePath);
+            string? directoryName = Path.GetDirectoryName(filePath);
             if (string.IsNullOrEmpty(directoryName))
             {
                 directoryName = Directory.GetCurrentDirectory();
             }
             bool flag = LeadingDigits().IsMatch(fileNameWithoutExtension);
-            string text = flag ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*";
+            string text = flag ? $"{symbolBetweenFileNameAndNumber}*" : $"{fileNameWithoutExtension}{symbolBetweenFileNameAndNumber}*";
             DirectoryInfo directoryInfo = new(directoryName);
             IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending(fileInfo_0 => fileInfo_0.Name);
             if (flag)
@@ -462,15 +462,15 @@ namespace SteelsFab.CadCam.Shared.Commands
             int int_0 = numberedNames[0].Length;
             IEnumerable<string> source4 = numberedNames.Where(text2 => text2.Length == int_0);
             string string_3 = source4.OrderBy(result => result).Last();
-            return Method4(string_3, string_2);
+            return Method4(string_3, symbolBetweenFileNameAndNumber);
         }
 
-        private static int Method4(string string_1, string string_2)
+        private static int Method4(string string_1, string symbolBetweenFileNameAndNumber)
         {
             int result;
-            if (!string.IsNullOrEmpty(string_2))
+            if (!string.IsNullOrEmpty(symbolBetweenFileNameAndNumber))
             {
-                string s = string_1.Split([.. string_2]).Last();
+                string s = string_1.Split([.. symbolBetweenFileNameAndNumber]).Last();
                 _ = int.TryParse(s, out result);
                 return result;
             }

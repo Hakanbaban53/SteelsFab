@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method2(CamCanvas camCanvas, bool bool_4 = false)
+        private void Method2(CamCanvas camCanvas, bool isQuickExport = false)
         {
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
@@ -36,7 +36,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             Configuration configuration = Configuration.GetConfiguration();
             string? outputFilePrefix = configuration.OutputFilePrefix;
             string string_2;
-            if (!bool_4)
+            if (!isQuickExport)
             {
                 string_2 = CommonFunction.GetOutputDirectory(CommandEnums.OutputFileType.DXF, string.Empty);
                 if (!CommonFunction.GetOutputDirectory(CommandEnums.OutputFileType.DXF, configuration.ExportDirectoryPath, ref string_2, ref outputFilePrefix))
@@ -71,9 +71,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private void Method3(CamCanvas camCanvas, string string_3)
+        private void Method3(CamCanvas camCanvas, string filePath)
         {
-            if (camCanvas.CurrentSheetReplicateCount == 0 || string.IsNullOrEmpty(string_3))
+            if (camCanvas.CurrentSheetReplicateCount == 0 || string.IsNullOrEmpty(filePath))
             {
                 return;
             }
@@ -94,11 +94,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                     drawObjects.AddRange([.. camCanvas.DataModel.DimensionLayer.Objects]);
                 }
                 camCanvas.RemnantShapes?.ForEach(drawObjects.Add);
-                if (File.Exists(string_3))
+                if (File.Exists(filePath))
                 {
-                    File.Delete(string_3);
+                    File.Delete(filePath);
                 }
-                camCanvas.DataModel.Save(string_3, drawObjects);
+                camCanvas.DataModel.Save(filePath, drawObjects);
             }
         }
 

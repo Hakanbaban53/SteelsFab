@@ -51,9 +51,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             InsertChild(GetChildCount() - 1, vertex0);
         }
 
-        public void AddVertex(double double3, double double4)
+        public void AddVertex(double xWhole, double yWhole)
         {
-            AddVertex(new Vertex(double3, double4, DrawingLayerName));
+            AddVertex(new Vertex(xWhole, yWhole, DrawingLayerName));
         }
 
         internal const int ClosedFlag = 1;

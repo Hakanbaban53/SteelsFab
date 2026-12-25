@@ -1059,7 +1059,7 @@ namespace SteelsFab.Tests
             CAMShapeTool? part = CAMShapeTool.CreateCAMShape([outer, hole], null, null);
             Assert.NotNull(part);
 
-            CAMShapeTool? offset = part.Offset(1, bool0: false, bool1: true);
+            CAMShapeTool? offset = part.Offset(1, isInsideOffset: false, bool1: true);
 
             Assert.NotNull(offset);
             Assert.Empty(offset.CAMShapeParam.ClosedShapeInnerObjects);
@@ -1959,9 +1959,9 @@ namespace SteelsFab.Tests
             CloseShapeTool second = CollisionRectangle(25, 0, 10, 10);
 
             Assert.Equal(IntersectionDetectionHelper.IntersectionResult.NoIntersection,
-                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: false, bool3: false, bool4: false));
+                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: false, checkBothSideShapes: false, bool4: false));
             _ = Assert.Throws<ArgumentNullException>(() =>
-                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: true, bool3: false, bool4: false));
+                CanvasCommandHelper.CheckIntersection(first, null, second, null, bool1: false, bool2: true, checkBothSideShapes: false, bool4: false));
         }
 
         [Fact]

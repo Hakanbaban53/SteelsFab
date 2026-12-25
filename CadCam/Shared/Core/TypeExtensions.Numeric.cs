@@ -11,9 +11,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return double.IsPositiveInfinity(double1);
         }
 
-        public static bool EqualsInPrecision4Rounded(this double double1, double double2)
+        public static bool EqualsInPrecision4Rounded(this double double1, double rotation)
         {
-            return Math.Round(double1).AngleEqualsInPrecision4(Math.Round(double2));
+            return Math.Round(double1).AngleEqualsInPrecision4(Math.Round(rotation));
         }
 
         public static bool EqualsInPrecision4(this double double1, double double2)
@@ -36,19 +36,19 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Abs(double1 - double2) <= double3;
         }
 
-        public static bool GreaterOrEqualsInPrecision(this double double1, double double2, double double3)
+        public static bool GreaterOrEqualsInPrecision(this double double1, double num, double tolerance)
         {
-            return double1 > double2 || double1.EqualsInPrecision(double2, double3);
+            return double1 > num || double1.EqualsInPrecision(num, tolerance);
         }
 
-        public static bool LessOrEqualsInPrecision(this double double1, double double2, double double3)
+        public static bool LessOrEqualsInPrecision(this double double1, double double2, double tolerance)
         {
-            return double1 < double2 || double1.EqualsInPrecision(double2, double3);
+            return double1 < double2 || double1.EqualsInPrecision(double2, tolerance);
         }
 
-        public static bool GreaterOrEqualsInPrecision4(this double double1, double double2)
+        public static bool GreaterOrEqualsInPrecision4(this double double1, double num)
         {
-            return double1 > double2 || double1.EqualsInPrecision4(double2);
+            return double1 > num || double1.EqualsInPrecision4(num);
         }
 
         public static bool GreaterThanInP4(this double double1, double double2)
@@ -61,14 +61,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Round(double1, 4) < Math.Round(double2, 4);
         }
 
-        public static bool GreaterThanInPrecision(this double double1, double double2, int int0)
+        public static bool GreaterThanInPrecision(this double double1, double double2, int precision)
         {
-            return Math.Round(double1, int0) > Math.Round(double2, int0);
+            return Math.Round(double1, precision) > Math.Round(double2, precision);
         }
 
-        public static bool LessThanInPrecision(this double double1, double double2, int int0)
+        public static bool LessThanInPrecision(this double double1, double double2, int precision)
         {
-            return Math.Round(double1, int0) < Math.Round(double2, int0);
+            return Math.Round(double1, precision) < Math.Round(double2, precision);
         }
 
         public static bool LessOrEqualsInPrecision4(this double double1, double double2)
@@ -76,9 +76,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return double1 < double2 || double1.EqualsInPrecision4(double2);
         }
 
-        public static bool AbsoluteEqualsInPrecision(this double double1, double double2, double double3)
+        public static bool AbsoluteEqualsInPrecision(this double double1, double double2, double intersectionTestTolerance)
         {
-            return Math.Abs(double1 - double2) <= double3;
+            return Math.Abs(double1 - double2) <= intersectionTestTolerance;
         }
 
         public static bool AngleEqualsInPrecision4(this double double1, double double2)
@@ -227,9 +227,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Round(double1);
         }
 
-        public static double Round(this double double1, int int0)
+        public static double Round(this double double1, int num)
         {
-            return Math.Round(double1, int0);
+            return Math.Round(double1, num);
         }
 
         public static bool GreaterThanInPrecision(this float float0, float float1, float float2)

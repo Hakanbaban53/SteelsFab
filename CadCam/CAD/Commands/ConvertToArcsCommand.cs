@@ -576,10 +576,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             return dictionary;
         }
 
-        private static List<IDrawObject> Method13(List<IDrawObject> list_1)
+        private static List<IDrawObject> Method13(List<IDrawObject> drawingObjects)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject idrawObject_0 in list_1)
+            foreach (IDrawObject idrawObject_0 in drawingObjects)
             {
                 switch (idrawObject_0.ObjectType)
                 {
@@ -598,10 +598,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     case CommonEnums.EShape.JoinTool:
                         {
-                            List<IDrawObject> list2 = Method13(((JointToolParameter)idrawObject_0.ShapeParam).DrawingObjects);
-                            if (!list2.IsNullOrEmpty())
+                            List<IDrawObject> drawObjects = Method13(((JointToolParameter)idrawObject_0.ShapeParam).DrawingObjects);
+                            if (!drawObjects.IsNullOrEmpty())
                             {
-                                list.AddRange(list2);
+                                list.AddRange(drawObjects);
                             }
                             continue;
                         }
@@ -700,22 +700,22 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        private List<IDrawObject> Method15(IEnumerable<IDrawObject> ienumerable_0)
+        private List<IDrawObject> Method15(IEnumerable<IDrawObject> selectedObjects)
         {
             List<IDrawObject> list = [];
-            List<IDrawObject> list2 = [];
-            foreach (IDrawObject item in ienumerable_0)
+            List<IDrawObject> drawObjects = [];
+            foreach (IDrawObject item in selectedObjects)
             {
                 if (!Method16(item))
                 {
-                    list2.Add(item);
+                    drawObjects.Add(item);
                 }
                 else
                 {
                     list.Add(item);
                 }
             }
-            foreach (IDrawObject drawObject in list2)
+            foreach (IDrawObject drawObject in drawObjects)
             {
                 CurrentCanvas.DataModel.RemoveFromSelectedObjectList(drawObject);
             }
@@ -792,9 +792,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private static bool Method21(DateTime dateTime_0, int int_8)
+        private static bool Method21(DateTime now, int int_8)
         {
-            return (DateTime.Now - dateTime_0).TotalMilliseconds > int_8;
+            return (DateTime.Now - now).TotalMilliseconds > int_8;
         }
 
         private void Method22(List<IDrawObject> drawObjects)

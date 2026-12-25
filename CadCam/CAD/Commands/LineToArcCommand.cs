@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        public void DrawArcFromLines(double double0)
+        public void DrawArcFromLines(double accuracy)
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];
             IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine);
@@ -104,18 +104,18 @@ namespace SteelsFab.CadCam.CAD.Commands
             IEnumerable<List<PointF>> enumerable = Method_1(list);
             foreach (List<PointF> item2 in enumerable)
             {
-                List<PointF> list2 = item2;
-                IReadOnlyList<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(list2, double0);
-                List<IDrawObject> list4 = [];
+                List<PointF> points = item2;
+                IReadOnlyList<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(points, accuracy);
+                List<IDrawObject> drawObjects = [];
                 int num = list3.Count - 1;
                 for (int num2 = 0; num2 < num; num2++)
                 {
                     UnitPoint p = new(list3[num2].X, list3[num2].Y);
                     UnitPoint p2 = new(list3[num2 + 1].X, list3[num2 + 1].Y);
                     short num3 = 0;
-                    for (int num4 = 0; num4 < list2.Count; num4++)
+                    for (int num4 = 0; num4 < points.Count; num4++)
                     {
-                        PointF pointF = list2[num4];
+                        PointF pointF = points[num4];
                         if (p.X == pointF.X && p.Y == pointF.Y)
                         {
                             num3 = 0;
@@ -130,24 +130,24 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
                         drawObject.IsSelected = false;
-                        list4.Add(drawObject);
+                        drawObjects.Add(drawObject);
                     }
                 }
                 int num5 = 0;
                 PointF pointF2 = default;
-                List<IDrawObject> list5 = [];
+                List<IDrawObject> drawobjects = [];
                 for (int num6 = 0; num6 < num; num6++)
                 {
                     double num7 = 0.0;
-                    for (int num8 = num5; num8 < list2.Count; num8++)
+                    for (int num8 = num5; num8 < points.Count; num8++)
                     {
-                        if (!list3[num6 + 1].Equals(list2[num8]))
+                        if (!list3[num6 + 1].Equals(points[num8]))
                         {
-                            double num9 = LineToArcHelper.PerpendicularDistance(list3[num6], list3[num6 + 1], list2[num8]);
-                            if (num9 > num7)
+                            double perpendicularDistance = LineToArcHelper.PerpendicularDistance(list3[num6], list3[num6 + 1], points[num8]);
+                            if (perpendicularDistance > num7)
                             {
-                                num7 = num9;
-                                pointF2 = list2[num8];
+                                num7 = perpendicularDistance;
+                                pointF2 = points[num8];
                             }
                             continue;
                         }
@@ -156,14 +156,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                         {
                             IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(list3[num6].X, list3[num6].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(list3[num6 + 1].X, list3[num6 + 1].Y)));
                             shape.IsSelected = false;
-                            list5.Add(shape);
+                            drawobjects.Add(shape);
                         }
                         break;
                     }
                 }
-                list5.AddRange(list4);
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list5);
-                list5.ForEach(CurrentCanvas.DataModel.AddObjectToSelectedList);
+                drawobjects.AddRange(drawObjects);
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawobjects);
+                drawobjects.ForEach(CurrentCanvas.DataModel.AddObjectToSelectedList);
                 CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
         }

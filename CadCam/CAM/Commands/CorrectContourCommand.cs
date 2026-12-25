@@ -139,8 +139,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (idrawObject_0.ObjectType == CommonEnums.EShape.PolyLine)
                 {
-                    List<IDrawObject> list2 = [idrawObject_0];
-                    List<IDrawObject> list3 = Smethod2(list2, CommonConstants.CamCorrectCountourTolerance, null, null);
+                    List<IDrawObject> firstDrawObjects = [idrawObject_0];
+                    List<IDrawObject> list3 = Smethod2(firstDrawObjects, CommonConstants.CamCorrectCountourTolerance, null, null);
                     if (list3.IsNullOrEmpty())
                     {
                         list.Add(idrawObject_0);
@@ -171,13 +171,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return false;
                 }
-                List<IDrawObject> list2 = [.. list.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Text || drawObject.ObjectType == CommonEnums.EShape.Insert || drawObject.ObjectType == CommonEnums.EShape.Dimension || drawObject.ObjectType == CommonEnums.EShape.MText || drawObject.ObjectType == CommonEnums.EShape.ErrorTool || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
-                list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
-                List<IDrawObject> list3 = Smethod2(list, Tolerance, list_0, CorrectContourTaskContext);
-                Method_1(list3);
+                List<IDrawObject> drawObjects = [.. list.Where(drawObject => drawObject.ObjectType == CommonEnums.EShape.Text || drawObject.ObjectType == CommonEnums.EShape.Insert || drawObject.ObjectType == CommonEnums.EShape.Dimension || drawObject.ObjectType == CommonEnums.EShape.MText || drawObject.ObjectType == CommonEnums.EShape.ErrorTool || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking || drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
+                drawObjects.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
+                List<IDrawObject> drawobjects = Smethod2(list, Tolerance, list_0, CorrectContourTaskContext);
+                Method_1(drawobjects);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 list.ForEach(CurrentCanvas.DataModel.DeleteObject);
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list3);
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawobjects);
                 CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
             catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
@@ -215,10 +215,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             return Smethod3(firstDrawObjects, double_1, secondDrawObjects, nestingTaskContext);
         }
 
-        private static List<IDrawObject> Smethod3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>>? list_2, NestingTaskContext? nestingTaskContext)
+        private static List<IDrawObject> Smethod3(List<IDrawObject> firstDrawObjects, double double_1, List<List<IDrawObject>>? secondDrawObjects, NestingTaskContext? nestingTaskContext)
         {
-            list_1 = list_1.ExcludeDrawingObjects(CommonEnums.EShape.Text, CommonEnums.EShape.Insert, CommonEnums.EShape.Dimension, CommonEnums.EShape.MText, CommonEnums.EShape.ErrorTool);
-            List<IDrawObject> list_3 = [];
+            firstDrawObjects = firstDrawObjects.ExcludeDrawingObjects(CommonEnums.EShape.Text, CommonEnums.EShape.Insert, CommonEnums.EShape.Dimension, CommonEnums.EShape.MText, CommonEnums.EShape.ErrorTool);
+            List<IDrawObject> drawObjects = [];
             float float_0 = (float)double_1;
             double double_2 = 0.1 * CommonConstants.MMScan;
             float float_1 = Convert.ToSingle(0.1 * CommonConstants.MMScan);
@@ -226,23 +226,23 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 float_1 = float_0;
             }
-            if (list_2.IsNullOrEmpty())
+            if (secondDrawObjects.IsNullOrEmpty())
             {
-                list_2 = Smethod11(list_1, nestingTaskContext);
+                secondDrawObjects = Smethod11(firstDrawObjects, nestingTaskContext);
             }
-            list_2.ForEach(list =>
+            secondDrawObjects.ForEach(list =>
             {
-                list_3.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_1));
+                drawObjects.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_1));
             });
-            list_3 = Smethod6(list_3, nestingTaskContext);
-            list_2 = Smethod4(list_3, double_2, nestingTaskContext);
-            list_3.Clear();
-            list_3 = [];
-            list_2.ForEach(list =>
+            drawObjects = Smethod6(drawObjects, nestingTaskContext);
+            secondDrawObjects = Smethod4(drawObjects, double_2, nestingTaskContext);
+            drawObjects.Clear();
+            drawObjects = [];
+            secondDrawObjects.ForEach(list =>
             {
-                list_3.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_0));
+                drawObjects.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_0));
             });
-            return list_3;
+            return drawObjects;
         }
 
         private static List<List<IDrawObject>> Smethod4(List<IDrawObject> drawObjects, double double_1, NestingTaskContext? nestingTaskContext)
@@ -328,7 +328,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private static List<IDrawObject> Smethod7(List<IDrawObject> drawObjects, NestingTaskContext? nestingTaskContext)
         {
             drawObjects = Smethod9(drawObjects);
-            double double_0 = 0.1 * CommonConstants.MMScan;
+            double tolerance = 0.1 * CommonConstants.MMScan;
             int count = drawObjects.Count;
             string uIMessage = CommonFunction.GetUIMessage("RemovingOverlappingObjects");
             string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
@@ -352,11 +352,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        IDrawObject idrawObject_0 = drawObjects[k];
-                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && unitPoints.All(unitPoint_3 => IsPointOnContourSegment(idrawObject_0, unitPoint_3, double_0)))
+                        IDrawObject shape = drawObjects[k];
+                        if (j == 0 && drawObject.ObjectType == shape.ObjectType && unitPoints.All(unitPoint_3 => IsPointOnContourSegment(shape, unitPoint_3, tolerance)))
                         {
                             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoints[0], unitPoints[1]);
-                            if (IsPointOnContourSegment(idrawObject_0, unitPoint_2, double_0))
+                            if (IsPointOnContourSegment(shape, unitPoint_2, tolerance))
                             {
                                 drawObjects.RemoveAt(i);
                                 list.RemoveAt(i);
@@ -365,9 +365,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 break;
                             }
                         }
-                        if (IsPointOnContourSegment(idrawObject_0, unitPoint_, double_0))
+                        if (IsPointOnContourSegment(shape, unitPoint_, tolerance))
                         {
-                            UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
+                            UnitPoint[] polylinePoints = shape.GetPolylinePoints(isAllPoints: false);
                             if (!polylinePoints.First().EqualsInPrecision(unitPoint_, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint_, 1.0))
                             {
                                 drawObjects.RemoveAt(i);
@@ -412,9 +412,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             return num;
         }
 
-        private void Method_1(List<IDrawObject>? list_1 = null)
+        private void Method_1(List<IDrawObject>? drawobjects = null)
         {
-            List<IDrawObject> list = list_1 ?? [.. CurrentCanvas.DataModel.DrawingObjects];
+            List<IDrawObject> list = drawobjects ?? [.. CurrentCanvas.DataModel.DrawingObjects];
             if (list.Count != 0)
             {
                 List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension or CommonEnums.EShape.ErrorTool or CommonEnums.EShape.MText)];

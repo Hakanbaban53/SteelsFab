@@ -105,14 +105,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                     num--;
                 }
             }
-            for (int num2 = 0; num2 < list.Count; num2++)
+            for (int index = 0; index < list.Count; index++)
             {
-                IDrawObject drawObject = list[num2];
+                IDrawObject drawObject = list[index];
                 if (drawObject is CompositeDimensionTool)
                 {
                     CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.DimensionLayer, drawObject);
-                    list.RemoveAt(num2);
-                    num2--;
+                    list.RemoveAt(index);
+                    index--;
                 }
                 else
                 {
@@ -151,9 +151,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 CurrentCanvas.DataModel.DeleteObject(CurrentCanvas.DataModel.DimensionLayer, compositeDimensions[num]);
             }
-            for (int num2 = 0; num2 < list.Count; num2++)
+            for (int index = 0; index < list.Count; index++)
             {
-                Method4(DimensionHelper.FindAssociatedDimensions(CurrentCanvas, list[num2]));
+                Method4(DimensionHelper.FindAssociatedDimensions(CurrentCanvas, list[index]));
             }
             CurrentCanvas.DataModel.DeleteSelectedObjects();
             if (CurrentCanvas.DataModel.ActiveDrawingObjects.IsNullOrEmpty())

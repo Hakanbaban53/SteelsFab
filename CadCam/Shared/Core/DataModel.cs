@@ -954,9 +954,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<IDrawObject> Method3(UnitPoint unitPoint, ICanvasLayer canvasLayer, double double_0 = 0.0)
+        private static List<IDrawObject> Method3(UnitPoint unitPoint, ICanvasLayer canvasLayer, double tolerance = 0.0)
         {
-            IEnumerable<RTreeNode> ienumerable_ = canvasLayer.RTree.Search(unitPoint.XWhole, unitPoint.YWhole, double_0);
+            IEnumerable<RTreeNode> ienumerable_ = canvasLayer.RTree.Search(unitPoint.XWhole, unitPoint.YWhole, tolerance);
             return RTreeHelper.ExtractIDrawObjects(ienumerable_);
         }
 
@@ -1045,12 +1045,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return Method5(selection, selectionRectangleType, isSearchInnerEdgeInRange);
         }
 
-        private List<IDrawObject> Method5(RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType = CommonEnums.SelectionRectangleType.LeftToRight, bool bool_0 = false)
+        private List<IDrawObject> Method5(RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType = CommonEnums.SelectionRectangleType.LeftToRight, bool isSearchInnerEdgeInRange = false)
         {
             List<IDrawObject> list = [];
             foreach (ICanvasLayer hitObjectLayer in HitObjectLayers)
             {
-                List<IDrawObject> drawObjects = Method6(hitObjectLayer, rectangleF, selectionRectangleType, bool_0);
+                List<IDrawObject> drawObjects = Method6(hitObjectLayer, rectangleF, selectionRectangleType, isSearchInnerEdgeInRange);
                 if (!drawObjects.IsNullOrEmpty())
                 {
                     list.AddRange(drawObjects);
@@ -1059,11 +1059,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<IDrawObject> Method6(ICanvasLayer canvasLayer, RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType, bool bool_0)
+        private static List<IDrawObject> Method6(ICanvasLayer canvasLayer, RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType, bool isSearchInnerEdgeInRange)
         {
             List<IDrawObject> list = [];
             Envelope envelope_ = new(rectangleF.X, rectangleF.Y, rectangleF.Right, rectangleF.Bottom);
-            IEnumerable<RTreeNode> enumerable = (selectionRectangleType == CommonEnums.SelectionRectangleType.RightToLeft) ? canvasLayer.RTree.SearchIntersectingOrContaining(envelope_, RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope, bool_0) : canvasLayer.RTree.SearchContaining(envelope_);
+            IEnumerable<RTreeNode> enumerable = (selectionRectangleType == CommonEnums.SelectionRectangleType.RightToLeft) ? canvasLayer.RTree.SearchIntersectingOrContaining(envelope_, RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope, isSearchInnerEdgeInRange) : canvasLayer.RTree.SearchContaining(envelope_);
             if (!enumerable.IsNullOrEmpty())
             {
                 foreach (RTreeNode item in enumerable)
@@ -1242,16 +1242,16 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private bool Method8(ICanvasLayer icanvasLayer_9)
+        private bool Method8(ICanvasLayer layer)
         {
-            return CanvasLayers.Exists(canvasLayer => canvasLayer.Id == icanvasLayer_9.Id);
+            return CanvasLayers.Exists(canvasLayer => canvasLayer.Id == layer.Id);
         }
 
-        private int Method9(ICanvasLayer icanvasLayer_9)
+        private int Method9(ICanvasLayer layer)
         {
-            return icanvasLayer_9 == null
+            return layer == null
                 ? -1
-                : CanvasLayers.FindIndex(canvasLayer => canvasLayer.Id == icanvasLayer_9.Id);
+                : CanvasLayers.FindIndex(canvasLayer => canvasLayer.Id == layer.Id);
         }
 
         public override void ClearAllRTree()

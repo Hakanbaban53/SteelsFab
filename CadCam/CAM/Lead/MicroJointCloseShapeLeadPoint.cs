@@ -238,17 +238,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        private static bool TryBuildNew(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint, List<List<IDrawObject>> drawObjects, NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShape, bool bool_1)
+        private static bool TryBuildNew(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint, List<List<IDrawObject>> drawObjects, NewLeadPointInput newLeadPointInput, CloseShapeTool closeShape, bool bool_1)
         {
             foreach (List<IDrawObject> item in drawObjects)
             {
                 if (!item.IsNullOrEmpty())
                 {
-                    CloseShapeTool closeShapeTool = newLeadPointInput_0.RequireTargetCloseShape();
+                    CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
                     CloseShapeTool cuttingContour = CreateCuttingContour(item, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
                     cuttingContour.IsOuterShape = closeShapeTool.IsOuterShape;
-                    NewLeadPointInput newLeadPointInput_1 = new(cuttingContour, newLeadPointInput_0.TargetCamShape, newLeadPointInput_0.NestedShapesOrEmpty, newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
-                    if (LeadPointFactory.CreateMicroJointLead(newLeadPointInput_1, closeShape, bool_1) is not MicroJointLeadPoint microJointLeadPoint)
+                    NewLeadPointInput newLeadPointManuallyInput = new(cuttingContour, newLeadPointInput.TargetCamShape, newLeadPointInput.NestedShapesOrEmpty, newLeadPointInput.Validity, newLeadPointInput.WarnIntersectionAction, newLeadPointInput.Configuration);
+                    if (LeadPointFactory.CreateMicroJointLead(newLeadPointManuallyInput, closeShape, bool_1) is not MicroJointLeadPoint microJointLeadPoint)
                     {
                         return false;
                     }
@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static void StartAtPoint(List<IDrawObject> drawObjects, UnitPoint unitPoint, double double_0)
+        private static void StartAtPoint(List<IDrawObject> drawObjects, UnitPoint unitPoint, double pointTolerance)
         {
             IDrawObject? drawObject = null;
             for (int i = 0; i < drawObjects.Count; i++)
@@ -309,7 +309,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 UnitPoint[] polylinePoints = drawObject2.GetPolylinePoints(isAllPoints: true);
                 for (int j = 0; j < polylinePoints.Length - 1; j++)
                 {
-                    if (LineHelper.IsFloatingPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, double_0))
+                    if (LineHelper.IsFloatingPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, pointTolerance))
                     {
                         drawObject = drawObject2;
                         flag = true;

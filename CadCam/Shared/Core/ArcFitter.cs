@@ -216,12 +216,12 @@ internal class ArcFitter
         UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(p1, p2);
         double num = LineHelper.LineAngle(p1, p2);
         double double_ = ConversionHelper.DegressToRadians(num - 90.0);
-        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, double_, 1.0, roundToWhole: false);
+        UnitPoint secondUnitPoint = HitUtil.LineEndpointFloating(unitPoint_, double_, 1.0, roundToWhole: false);
         UnitPoint unitPoint = LineHelper.LineMidpointWhole(p1, p3);
-        double num2 = LineHelper.LineAngle(p1, p3);
-        double double_2 = ConversionHelper.DegressToRadians(num2 - 90.0);
-        UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, double_2, 1.0, roundToWhole: false);
-        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint_, unitPoint_2, unitPoint, unitPoint_3, bool0: true, bool1: true);
+        double lineAngle = LineHelper.LineAngle(p1, p3);
+        double angle = ConversionHelper.DegressToRadians(lineAngle - 90.0);
+        UnitPoint endPoint = HitUtil.LineEndpointFloating(unitPoint, angle, 1.0, roundToWhole: false);
+        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint_, secondUnitPoint, unitPoint, endPoint, bool0: true, bool1: true);
         ArcParameter? result = null;
         if (apparentIntersectPoint.IsNaN)
         {
@@ -251,8 +251,8 @@ internal class ArcFitter
     private static ArcParameter? GetValidArcParamFromThreePoints(UnitPoint p1, UnitPoint p2, UnitPoint p3, bool checkStraightLine)
     {
         double num = PointHelper.Distance(p1, p2);
-        double num2 = PointHelper.Distance(p3, p2);
-        if (Math.Abs(num - num2) > Math.Min(num, num2))
+        double distance = PointHelper.Distance(p3, p2);
+        if (Math.Abs(num - distance) > Math.Min(num, distance))
         {
             return null;
         }

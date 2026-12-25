@@ -350,9 +350,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method16(bool bool_4)
+        private void Method16(bool isRotateWithMouse)
         {
-            if (bool_4)
+            if (isRotateWithMouse)
             {
                 List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
                 if (list != null && list.Count != 0)

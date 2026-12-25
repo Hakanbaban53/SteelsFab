@@ -182,7 +182,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public IEnumerable<RTreeNode> SearchIntersectingOrContaining(Envelope envelope0, Func<IDrawObject, Envelope, bool, bool> func0, bool bool1)
+        public IEnumerable<RTreeNode> SearchIntersectingOrContaining(Envelope envelope0, Func<IDrawObject, Envelope, bool, bool> func0, bool isSearchInnerEdgeInRange)
         {
             RTreeNode? rTreeNode = rtreeNode_0;
             ArgumentNullException.ThrowIfNull(envelope0);
@@ -201,7 +201,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (envelope0.Intersects(envelope))
                     {
                         if (rTreeNode.IsLeaf && rTreeNode2.Data is { } data &&
-                            (envelope0.Contains(envelope) || (func0 != null && func0(data, envelope0, bool1))))
+                            (envelope0.Contains(envelope) || (func0 != null && func0(data, envelope0, isSearchInnerEdgeInRange))))
                         {
                             list.Add(rTreeNode2);
                         }
@@ -257,10 +257,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public IEnumerable<RTreeNode> Search(double double0, double double1, double double2)
+        public IEnumerable<RTreeNode> Search(double xWhole, double yWhole, double tolerance)
         {
             RTreeNode? rTreeNode = rtreeNode_0;
-            if (!rTreeNode.Envelope.ContainsPoint(double0, double1, double2))
+            if (!rTreeNode.Envelope.ContainsPoint(xWhole, yWhole, tolerance))
             {
                 return [];
             }
@@ -272,7 +272,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope.ContainsPoint(double0, double1, double2))
+                    if (envelope.ContainsPoint(xWhole, yWhole, tolerance))
                     {
                         if (rTreeNode.IsLeaf)
                         {
@@ -495,15 +495,15 @@ namespace SteelsFab.CadCam.Shared.Core
             Smethod4(rtreeNode_0);
         }
 
-        private static int Method5(RTreeNode rTreeNode, int int_2, int int_3)
+        private static int Method5(RTreeNode rTreeNode, int int_2, int count)
         {
             double num = double.MaxValue;
             double maxValue = double.MaxValue;
             int result = 0;
-            for (int i = int_2; i <= int_3 - int_2; i++)
+            for (int i = int_2; i <= count - int_2; i++)
             {
                 Envelope envelope = Smethod6(rTreeNode, 0, i);
-                Envelope envelope2 = Smethod6(rTreeNode, i, int_3);
+                Envelope envelope2 = Smethod6(rTreeNode, i, count);
                 double num3 = Smethod3(envelope, envelope2);
                 double num4 = envelope.Area + envelope2.Area;
                 if (num3 < num)
@@ -554,10 +554,10 @@ namespace SteelsFab.CadCam.Shared.Core
             rTreeNode.Envelope = Smethod6(rTreeNode, 0, rTreeNode.Children.Count);
         }
 
-        private static Envelope Smethod6(RTreeNode rTreeNode, int int_2, int int_3)
+        private static Envelope Smethod6(RTreeNode rTreeNode, int int_2, int count)
         {
             Envelope envelope = new(rTreeNode.Children[int_2].Envelope);
-            for (int i = int_2 + 1; i < int_3; i++)
+            for (int i = int_2 + 1; i < count; i++)
             {
                 envelope.Extend(rTreeNode.Children[i].Envelope);
             }
@@ -572,9 +572,9 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static void Smethod8(RTreeNode rTreeNode, int int_2, int int_3)
+        private static void Smethod8(RTreeNode rTreeNode, int int_2, int count)
         {
-            _ = Smethod11(rTreeNode, int_2, int_3, Smethod10);
+            _ = Smethod11(rTreeNode, int_2, count, Smethod10);
         }
 
         private static int Smethod9(double double_0, double double_1)
@@ -587,21 +587,21 @@ namespace SteelsFab.CadCam.Shared.Core
             return Smethod9(firstRTreeNode.Envelope.X1, secondRTreeNode.Envelope.X1);
         }
 
-        private static double Smethod11(RTreeNode rtreeNode_1, int int_2, int int_3, Comparison<RTreeNode> comparison_0)
+        private static double Smethod11(RTreeNode rtreeNode_1, int int_2, int count, Comparison<RTreeNode> comparison_0)
         {
             rtreeNode_1.Children.Sort(comparison_0);
             Envelope envelope = Smethod6(rtreeNode_1, 0, int_2);
-            Envelope envelope2 = Smethod6(rtreeNode_1, int_3 - int_2, int_3);
+            Envelope envelope2 = Smethod6(rtreeNode_1, count - int_2, count);
             double num = envelope.Margin + envelope2.Margin;
-            for (int i = int_2; i < int_3 - int_2; i++)
+            for (int i = int_2; i < count - int_2; i++)
             {
                 RTreeNode rTreeNode = rtreeNode_1.Children[i];
                 envelope.Extend(rTreeNode.Envelope);
                 num += envelope.Margin;
             }
-            for (int num2 = int_3 - int_2 - 1; num2 >= int_2; num2--)
+            for (int index = count - int_2 - 1; index >= int_2; index--)
             {
-                RTreeNode rTreeNode2 = rtreeNode_1.Children[num2];
+                RTreeNode rTreeNode2 = rtreeNode_1.Children[index];
                 envelope2.Extend(rTreeNode2.Envelope);
                 num += envelope2.Margin;
             }

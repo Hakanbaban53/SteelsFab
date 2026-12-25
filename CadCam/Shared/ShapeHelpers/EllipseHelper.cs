@@ -56,10 +56,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        public static LineTool? GetEllipsePolyLineAtAngle(IReadOnlyList<IDrawObject> drawObjects, double double0, UnitPoint unitPoint, double double1)
+        public static LineTool? GetEllipsePolyLineAtAngle(IReadOnlyList<IDrawObject> drawObjects, double length, UnitPoint unitPoint, double double1)
         {
             ArgumentNullException.ThrowIfNull(drawObjects);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(double1), double0, roundToWhole: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(double1), length, roundToWhole: false);
             LineParameter radialSegment = new(unitPoint, p);
             foreach (IDrawObject segment in drawObjects)
             {
@@ -142,9 +142,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return 1 / double.Hypot(cos / xRadius, sin / yRadius);
         }
 
-        public static UnitPoint GetPointOnEllipse(EllipseTool ellipse, double double0)
+        public static UnitPoint GetPointOnEllipse(EllipseTool ellipse, double num)
         {
-            double angleR = ConversionHelper.DegressToRadians(double0 % 360.0);
+            double angleR = ConversionHelper.DegressToRadians(num % 360.0);
             ArgumentNullException.ThrowIfNull(ellipse);
             return GetPointOnEllipseUsingLinearEqn(ellipse.EllipseParam, angleR);
         }
@@ -245,12 +245,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             ArgumentNullException.ThrowIfNull(ellipseParam);
             double num = LineHelper.LineAngle(ellipseParam.CenterPoint, point);
-            double num2 = num - ellipseParam.Angle;
-            double angleR = num2 * (Math.PI / 180.0);
+            double angleDegree = num - ellipseParam.Angle;
+            double angleR = angleDegree * (Math.PI / 180.0);
             UnitPoint pointOnEllipse = GetPointOnEllipse(ellipseParam, angleR);
             return ellipseParam.IsFullEllipse
                 ? PointHelper.Distance(pointOnEllipse, point).LessOrEqualsInPrecision4(tolerance)
-                : IsAngleOnEllipse(ellipseParam, num2) && PointHelper.Distance(pointOnEllipse, point).LessOrEqualsInPrecision4(tolerance);
+                : IsAngleOnEllipse(ellipseParam, angleDegree) && PointHelper.Distance(pointOnEllipse, point).LessOrEqualsInPrecision4(tolerance);
         }
 
         public static bool IsAngleOnEllipse(EllipseParameter ellipseParam, double angleDegree)
@@ -290,11 +290,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(ellipse);
             EllipseParameter ellipseParam = ellipse.EllipseParam;
             List<UnitPoint> focusPoints = GetFocusPoints(ellipseParam);
-            UnitPoint unitPoint_1 = focusPoints.First();
+            UnitPoint secondUnitPoint = focusPoints.First();
             UnitPoint p = focusPoints.Last();
             double num = ellipseParam.XRadius.GreaterThanInP4(ellipseParam.YRadius) ? ellipseParam.XRadius : ellipseParam.YRadius;
             double r = 2.0 * num;
-            CircleParameter fixedCircle = new(unitPoint0, PointHelper.Distance(unitPoint0, unitPoint_1));
+            CircleParameter fixedCircle = new(unitPoint0, PointHelper.Distance(unitPoint0, secondUnitPoint));
             CircleParameter movingCircle = new(p, r);
             UnitPoint p2 = UnitPoint.Empty;
             UnitPoint p3 = UnitPoint.Empty;
@@ -304,8 +304,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             LineParameter lineParameter_ = new(p, p2);
             LineParameter lineParameter = new(p, p3);
-            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter_, bool_0: true, bool_1: true);
-            List<UnitPoint> list2 = IntersectWithLine(ellipse, lineParameter, bool_0: true, bool_1: true);
+            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter_, bool_0: true, isCloseShape: true);
+            List<UnitPoint> list2 = IntersectWithLine(ellipse, lineParameter, bool_0: true, isCloseShape: true);
             List<UnitPoint> list3 = [];
             if (list != null)
             {
@@ -337,12 +337,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double_), 1.0, roundToWhole: false);
             LineParameter lineParameter_ = new(unitPoint0, p3);
-            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter_, bool_0: true, bool_1: false);
+            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter_, bool_0: true, isCloseShape: false);
             _ = (list?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
             return list;
         }
 
-        private static List<UnitPoint> IntersectWithLine(EllipseTool ellipse, LineParameter lineParameter, bool bool_0, bool bool_1)
+        private static List<UnitPoint> IntersectWithLine(EllipseTool ellipse, LineParameter lineParameter, bool bool_0, bool isCloseShape)
         {
             EllipseTool ellipseTool = (EllipseTool)ellipse.Clone();
             ellipseTool.RotateShape(0.0 - ellipseTool.EllipseParam.Angle, ellipseTool.EllipseParam.CenterPoint);
@@ -352,11 +352,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint unitPoint = ellipseTool.EllipseParam.CenterPoint - new UnitPoint(ellipseTool.EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
             RectangleF rectangleF_ = new(sizeF0: new SizeF(ellipseTool.EllipseParam.XRadius * 2.0, ellipseTool.EllipseParam.YRadius * 2.0), pointF0: new PointF(unitPoint.XWhole, unitPoint.YWhole));
             List<UnitPoint> list = IntersectRectangleEllipseWithLine(rectangleF_, lineParameter.StartPoint, lineParameter.EndPoint, bool_0: false);
-            if (bool_0 || bool_1)
+            if (bool_0 || isCloseShape)
             {
                 for (int i = 0; i < list.Count; i++)
                 {
-                    if ((bool_0 && !IsPointOnEllipse(ellipseTool.EllipseParam, list[i])) || (bool_1 && !LineHelper.IsPointInLine(lineParameter, list[i], CommonConstants.IntersectionTestTolerance)))
+                    if ((bool_0 && !IsPointOnEllipse(ellipseTool.EllipseParam, list[i])) || (isCloseShape && !LineHelper.IsPointInLine(lineParameter, list[i], CommonConstants.IntersectionTestTolerance)))
                     {
                         list.RemoveAt(i);
                         i--;
@@ -365,7 +365,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             if (list.Count > 0)
             {
-                IEnumerable<UnitPoint> source = list.Select(unitPoint_0 => PointHelper.GetRotatedPoint(unitPoint_0, ellipse.EllipseParam.CenterPoint, ellipse.EllipseParam.Angle));
+                IEnumerable<UnitPoint> source = list.Select(firstUnitPoint => PointHelper.GetRotatedPoint(firstUnitPoint, ellipse.EllipseParam.CenterPoint, ellipse.EllipseParam.Angle));
                 return [.. source];
             }
             return [];

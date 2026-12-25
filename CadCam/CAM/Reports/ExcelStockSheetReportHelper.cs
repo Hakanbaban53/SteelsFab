@@ -595,7 +595,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return worksheet2;
         }
 
-        private void Method3(IReadOnlyList<StockSheetInfo> stockSheetInfos, SheetData sheetData, IReadOnlyDictionary<string, string> dictionary_0)
+        private void Method3(IReadOnlyList<StockSheetInfo> stockSheetInfos, SheetData sheetData, IReadOnlyDictionary<string, string> headers)
         {
             _ = class2230_0.NextRow(resetColumn: true);
             _ = class2230_0.NextRow(resetColumn: true);
@@ -612,19 +612,19 @@ namespace SteelsFab.CadCam.CAM.Reports
             };
             Row row2 = row;
             row2.Append(Method5(class2230_0.Current(), 1, "#"));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Code"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Machine"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Material"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Thickness"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Length"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Width"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Quantity"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["TotalWeight"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["UnitPrice"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["TotalPrice"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Date"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["UserNote"]));
-            row2.Append(Method5(class2230_0.NextColumn(), 1, dictionary_0["Block"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Code"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Machine"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Material"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Thickness"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Length"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Width"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Quantity"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["TotalWeight"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["UnitPrice"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["TotalPrice"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Date"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["UserNote"]));
+            row2.Append(Method5(class2230_0.NextColumn(), 1, headers["Block"]));
             sheetData.Append(row2);
             for (int i = 0; i < stockSheetInfos.Count; i++)
             {
@@ -659,9 +659,9 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
         }
 
-        private static Cell Method5(string string_0, int int_0, string? string_1)
+        private static Cell Method5(string cellReference, int int_0, string? string_1)
         {
-            return Method6(string_0, int_0, CellValues.String, string_1);
+            return Method6(cellReference, int_0, CellValues.String, string_1);
         }
 
         private static Cell Method6(string cellReference, int int_0, CellValues dataType, string? string_1)

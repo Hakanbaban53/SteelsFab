@@ -35,9 +35,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 (CommandEnums.CommandStatusExtended.Step1, "CLICK_ON_CONNECTION_TO_DELETE"));
         }
 
-        private static void DeleteLegacyConnectionAt(CamCanvas canvas, UnitPoint unitPoint_1)
+        private static void DeleteLegacyConnectionAt(CamCanvas canvas, UnitPoint mousePoint)
         {
-            CAMShapeTool? cAMShapeTool = FindPartAt(canvas, unitPoint_1);
+            CAMShapeTool? cAMShapeTool = FindPartAt(canvas, mousePoint);
             if (cAMShapeTool == null)
             {
                 return;
@@ -55,24 +55,24 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list_0.Add((CAMShapeTool)camshapeTool_0.Clone());
             });
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
-            UnitPoint unitPoint_2 = default;
-            ref UnitPoint reference = ref unitPoint_2;
+            UnitPoint referencePoint = default;
+            ref UnitPoint reference = ref referencePoint;
             reference = new UnitPoint(boundingRectangle.Left + (boundingRectangle.Width / 2.0), boundingRectangle.Top + (boundingRectangle.Height / 2.0));
             list_0.ForEach(camshapeTool_0 =>
             {
-                camshapeTool_0.RotateShape(rotationAngle, unitPoint_2);
+                camshapeTool_0.RotateShape(rotationAngle, referencePoint);
             });
             list_0.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.UpdateMeasurementsAndLocation();
             });
             boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
-            UnitPoint unitPoint_3 = default;
-            ref UnitPoint reference2 = ref unitPoint_3;
+            UnitPoint unitPoint = default;
+            ref UnitPoint reference2 = ref unitPoint;
             reference2 = new UnitPoint(cAMShapeTool.BoundingBox.Left - boundingRectangle.Left, cAMShapeTool.BoundingBox.Top - boundingRectangle.Top);
             list_0.ForEach(camshapeTool_0 =>
             {
-                camshapeTool_0.MoveShape(unitPoint_3);
+                camshapeTool_0.MoveShape(unitPoint);
             });
             list_0.ForEach(camshapeTool_0 =>
             {
@@ -86,13 +86,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             });
             list_1.ForEach(lineTool_0 =>
             {
-                lineTool_0.RotateShape(rotationAngle, unitPoint_2);
+                lineTool_0.RotateShape(rotationAngle, referencePoint);
             });
             list_1.ForEach(lineTool_0 =>
             {
-                lineTool_0.Move(unitPoint_3);
+                lineTool_0.Move(unitPoint);
             });
-            LineTool? lineTool = list_1.FirstOrDefault(lineTool_0 => lineTool_0.PointInObject(canvas, unitPoint_1));
+            LineTool? lineTool = list_1.FirstOrDefault(lineTool_0 => lineTool_0.PointInObject(canvas, mousePoint));
             if (lineTool == null)
             {
                 return;
@@ -115,9 +115,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CAMShapeTool> list2 = RejoinRemainingConnections(canvas, list, list_1);
             if (list2.Count > 0)
             {
-                for (int num2 = 0; num2 < list2.Count; num2++)
+                for (int index = 0; index < list2.Count; index++)
                 {
-                    CutEdgeNotCutEdgeHelper.RemoveAll(list2[num2]);
+                    CutEdgeNotCutEdgeHelper.RemoveAll(list2[index]);
                 }
             }
             ToolPath toolPath = canvas.ToolPath;
@@ -197,14 +197,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     for (num = 0; num < list_0.Count; num++)
                     {
                         CAMShapeTool cAMShapeTool = list_0[num];
-                        bool flag2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(line.LineParam.StartPoint);
+                        bool isPointOnOrInside = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(line.LineParam.StartPoint);
                         UnitPoint unitPoint = line.LineParam.StartPoint;
-                        if (!flag2)
+                        if (!isPointOnOrInside)
                         {
-                            flag2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(line.LineParam.EndPoint);
+                            isPointOnOrInside = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOnOrInside(line.LineParam.EndPoint);
                             unitPoint = line.LineParam.EndPoint;
                         }
-                        if (flag2)
+                        if (isPointOnOrInside)
                         {
                             if (!camShape.PointInObject(camCanvas, lineTool.LineParam.StartPoint))
                             {

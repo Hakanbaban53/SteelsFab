@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private static void ToggleTrackingPoint(CadCanvas cadCanvas, ISnapPoint isnapPoint_0)
+        private static void ToggleTrackingPoint(CadCanvas cadCanvas, ISnapPoint snap)
         {
             if (cadCanvas.CurrentCommand is not DrawCommand || cadCanvas.DataModel.SnapPointLayer is null)
             {
@@ -266,7 +266,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     for (int j = 0; j < temporaryTrackPointData.TemporaryTrackPoints.Count; j++)
                     {
                         ISnapPoint snapPoint = temporaryTrackPointData.TemporaryTrackPoints[j];
-                        if (snapPoint != null && isnapPoint_0.SnapPoint.EqualsInPrecision4(snapPoint.SnapPoint))
+                        if (snapPoint != null && snap.SnapPoint.EqualsInPrecision4(snapPoint.SnapPoint))
                         {
                             flag = true;
                             temporaryTrackPointData.TemporaryTrackPoints.RemoveAt(j);
@@ -289,11 +289,11 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 if (cadCanvas.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable)
                 {
-                    Smethod11(cadCanvas, isnapPoint_0);
+                    Smethod11(cadCanvas, snap);
                 }
-                if (cadCanvas.ConfigurationSettings.SnapPointSettings.ExtensionSnapPointEnable && isnapPoint_0.Type == CommonEnums.SnapPointType.VertexSnapPoint)
+                if (cadCanvas.ConfigurationSettings.SnapPointSettings.ExtensionSnapPointEnable && snap.Type == CommonEnums.SnapPointType.VertexSnapPoint)
                 {
-                    Smethod12(cadCanvas, isnapPoint_0);
+                    Smethod12(cadCanvas, snap);
                 }
             }
         }
@@ -485,11 +485,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        private static List<IDrawObject>? Smethod14(RectangleF rectangleF_0, List<double> list_0, UnitPoint unitPoint, bool bool_0)
+        private static List<IDrawObject>? Smethod14(RectangleF viewPort, List<double> list_0, UnitPoint unitPoint, bool bool_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
-                RectangleF rectangleF = rectangleF_0;
+                RectangleF rectangleF = viewPort;
                 if (rectangleF == RectangleF.Empty)
                 {
                     return null;
@@ -515,7 +515,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        private static IDrawObject? Smethod15(RectangleF rectangleF_0, IDrawObject? drawObject, bool bool_0)
+        private static IDrawObject? Smethod15(RectangleF viewPort, IDrawObject? drawObject, bool bool_0)
         {
             if (drawObject == null)
             {
@@ -523,7 +523,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (SnapPointHelper.GetLineParameter(drawObject) is { } lineParameter)
             {
-                RectangleF rectangleF = rectangleF_0;
+                RectangleF rectangleF = viewPort;
                 if (rectangleF == RectangleF.Empty)
                 {
                     return null;
@@ -555,19 +555,19 @@ namespace SteelsFab.CadCam.Shared.Core
             return extensionTrackArc;
         }
 
-        private static List<UnitPoint> Smethod16(double double_0, double double_1, UnitPoint unitPoint, bool bool_0)
+        private static List<UnitPoint> Smethod16(double angle, double double_1, UnitPoint unitPoint, bool bool_0)
         {
             UnitPoint empty;
             UnitPoint empty2;
             if (bool_0)
             {
-                empty = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(double_0));
-                empty2 = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(double_0 + 180.0));
+                empty = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(angle));
+                empty2 = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(angle + 180.0));
             }
             else
             {
                 empty = unitPoint;
-                empty2 = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(double_0));
+                empty2 = CircleHelper.PointOnCircle(unitPoint, double_1, ConversionHelper.DegressToRadians(angle));
             }
             List<UnitPoint> list = [empty, empty2];
             return list;

@@ -47,7 +47,7 @@ namespace SteelsFab.Pipe.Geometry
             double num = Diameter / 2.0;
             double angleRadians = Angle * ToRadian;
             double num2;
-            double num3 = 0.0;
+            double startY = 0.0;
             double num4 = 0.0;
             double num5;
             double num6;
@@ -66,13 +66,13 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 if (num2 != 0.0)
                 {
-                    ix = drwList.Add(new Line(num4 - num, num3 + num10, num6 - num, num5 + num10, 0));
+                    ix = drwList.Add(new Line(num4 - num, startY + num10, num6 - num, num5 + num10, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 num4 = num6;
-                num3 = num5;
+                startY = num5;
             }
-            num3 = 0.0;
+            startY = 0.0;
             ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - clength + num9, 0.0, 1));
@@ -88,11 +88,11 @@ namespace SteelsFab.Pipe.Geometry
             {
                 num7 = 2.0 * Math.PI * sample / sampleCount;
                 num5 = -num * Math.Cos(num7) * Math.Tan(angleRadians);
-                ix = drwList2.Add(new Line(0.0 - num4 - (clength - (num9 / 2.0)), num3,
+                ix = drwList2.Add(new Line(0.0 - num4 - (clength - (num9 / 2.0)), startY,
                     0.0 - num5 - (clength - (num9 / 2.0)), num7 * num, 0));
                 _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 num4 = num5;
-                num3 = num7 * num;
+                startY = num7 * num;
             }
             ix = drwList2.Add(new Line(0.0 - clength + num9, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
@@ -135,7 +135,7 @@ namespace SteelsFab.Pipe.Geometry
         {
             double num = Diameter / 2.0;
             double num2;
-            double num3;
+            double startY;
             double num4;
             double num5;
             double num6;
@@ -144,7 +144,7 @@ namespace SteelsFab.Pipe.Geometry
             PipeLength = alength;
             Angle = 90.0 - (Angle / 2.0);
             double num8 = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
-            num3 = 0.0;
+            startY = 0.0;
             num4 = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -160,13 +160,13 @@ namespace SteelsFab.Pipe.Geometry
                 num5 = -1.0 * (num * Math.Cos(num6)) * Math.Tan(Angle * 0.0174532925);
                 if (num2 != 0.0)
                 {
-                    ix = drwList.Add(new Line(0.0 - num4 - (alength - (num8 / 2.0)), num3, 0.0 - num5 - (alength - (num8 / 2.0)), num2 * num7, 0));
+                    ix = drwList.Add(new Line(0.0 - num4 - (alength - (num8 / 2.0)), startY, 0.0 - num5 - (alength - (num8 / 2.0)), num2 * num7, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = drwList2.Add(new Line(0.0 - num4 - (blength - (num8 / 2.0)), num3, 0.0 - num5 - (blength - (num8 / 2.0)), num2 * num7, 0));
+                    ix = drwList2.Add(new Line(0.0 - num4 - (blength - (num8 / 2.0)), startY, 0.0 - num5 - (blength - (num8 / 2.0)), num2 * num7, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 num4 = num5;
-                num3 = num2 * num7;
+                startY = num2 * num7;
             }
             ix = drwList.Add(new Line(0.0 - alength + num8, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -178,7 +178,7 @@ namespace SteelsFab.Pipe.Geometry
         {
             double num = Diameter / 2.0;
             double num2;
-            double num3;
+            double startY;
             double num4;
             double num5;
             double num6;
@@ -188,7 +188,7 @@ namespace SteelsFab.Pipe.Geometry
             double num9 = elength;
             rlength = (rlength + num) * Math.Sin(Angle * 0.0174532925);
             double num10 = Diameter / Math.Tan((90.0 - Angle) * 0.0174532925);
-            num3 = 0.0;
+            startY = 0.0;
             num4 = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -204,15 +204,15 @@ namespace SteelsFab.Pipe.Geometry
                 num5 = num * Math.Cos(num6) * Math.Tan(Angle * 0.0174532925);
                 if (num2 != 0.0)
                 {
-                    ix = drwList2.Add(new Line(0.0 - num4 - (num10 / 2.0), num3, 0.0 - num5 - (num10 / 2.0), num2 * num7, 0));
+                    ix = drwList2.Add(new Line(0.0 - num4 - (num10 / 2.0), startY, 0.0 - num5 - (num10 / 2.0), num2 * num7, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 num4 = num5;
-                num3 = num2 * num7;
+                startY = num2 * num7;
             }
             ix = drwList2.Add(new Line(0.0 - num10, Math.PI * 2.0 * num, ((0.0 - rlength) * 2.0) + num10, Math.PI * 2.0 * num, 0));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            num3 = 0.0;
+            startY = 0.0;
             num4 = 0.0;
             for (num2 = 0.0; num2 <= 360.0; num2++)
             {
@@ -220,15 +220,15 @@ namespace SteelsFab.Pipe.Geometry
                 num5 = -1.0 * (num * Math.Cos(num6)) * Math.Tan(Angle * 0.0174532925);
                 if (num2 != 0.0)
                 {
-                    ix = drwList.Add(new Line(0.0 - num4 - (num8 - (num10 / 2.0)), num3, 0.0 - num5 - (num8 - (num10 / 2.0)), num2 * num7, 0));
+                    ix = drwList.Add(new Line(0.0 - num4 - (num8 - (num10 / 2.0)), startY, 0.0 - num5 - (num8 - (num10 / 2.0)), num2 * num7, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = drwList2.Add(new Line(0.0 - num4 - ((rlength * 2.0) - (num10 / 2.0)), num3, 0.0 - num5 - ((rlength * 2.0) - (num10 / 2.0)), num2 * num7, 0));
+                    ix = drwList2.Add(new Line(0.0 - num4 - ((rlength * 2.0) - (num10 / 2.0)), startY, 0.0 - num5 - ((rlength * 2.0) - (num10 / 2.0)), num2 * num7, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(0.0 - num4 - (num9 - (num10 / 2.0)), num3, 0.0 - num5 - (num9 - (num10 / 2.0)), num2 * num7, 0));
+                    ix = drwList3.Add(new Line(0.0 - num4 - (num9 - (num10 / 2.0)), startY, 0.0 - num5 - (num9 - (num10 / 2.0)), num2 * num7, 0));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 num4 = num5;
-                num3 = num2 * num7;
+                startY = num2 * num7;
             }
             ix = drwList.Add(new Line(0.0 - num8 + num10, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -242,7 +242,7 @@ namespace SteelsFab.Pipe.Geometry
         {
             double num = Diameter / 2.0;
             double num2;
-            double num3;
+            double startY;
             double num4;
             double num5 = 0.0;
             double num6 = 0.0;
@@ -260,7 +260,7 @@ namespace SteelsFab.Pipe.Geometry
             double num15 = Diameter / Math.Tan((90.0 - num12) * 0.0174532925);
             double num16 = Diameter / Math.Tan((90.0 - num13) * 0.0174532925);
             double num17 = Diameter / Math.Tan((90.0 - num14) * 0.0174532925);
-            num3 = 0.0;
+            startY = 0.0;
             num4 = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -284,11 +284,11 @@ namespace SteelsFab.Pipe.Geometry
                     num9 = -1.0 * (num * Math.Cos(num10)) * Math.Tan(num14 * 0.0174532925);
                     if (num2 != 0.0)
                     {
-                        ix = drwList.Add(new Line(0.0 - num4 - Blength, num3, 0.0 - num7 - Blength, num2 * num11, 0));
+                        ix = drwList.Add(new Line(0.0 - num4 - Blength, startY, 0.0 - num7 - Blength, num2 * num11, 0));
                         _ = objIdentifier.Add(new DrawingObject(2, ix));
-                        ix = drwList2.Add(new Line(0.0 - num6 - Dlength, num3, 0.0 - num9 - Dlength, num2 * num11, 0));
+                        ix = drwList2.Add(new Line(0.0 - num6 - Dlength, startY, 0.0 - num9 - Dlength, num2 * num11, 0));
                         _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                        ix = drwList3.Add(new Line(0.0 - num5 - Clength, num3, 0.0 - num8 - Clength, num2 * num11, 0));
+                        ix = drwList3.Add(new Line(0.0 - num5 - Clength, startY, 0.0 - num8 - Clength, num2 * num11, 0));
                         _ = objIdentifier3.Add(new DrawingObject(2, ix));
                     }
                 }
@@ -297,15 +297,15 @@ namespace SteelsFab.Pipe.Geometry
                     num7 = num * Math.Cos(num10) * Math.Tan(num13 * 0.0174532925);
                     num8 = num * Math.Cos(num10) * Math.Tan(num12 * 0.0174532925);
                     num9 = num * Math.Cos(num10) * Math.Tan(num14 * 0.0174532925);
-                    ix = drwList.Add(new Line(0.0 - num4 - Blength, num3, 0.0 - num7 - Blength, num2 * num11, 0));
+                    ix = drwList.Add(new Line(0.0 - num4 - Blength, startY, 0.0 - num7 - Blength, num2 * num11, 0));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
-                    ix = drwList2.Add(new Line(0.0 - num5 - Dlength, num3, 0.0 - num8 - Dlength, num2 * num11, 0));
+                    ix = drwList2.Add(new Line(0.0 - num5 - Dlength, startY, 0.0 - num8 - Dlength, num2 * num11, 0));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(0.0 - num6 - Clength, num3, 0.0 - num9 - Clength, num2 * num11, 0));
+                    ix = drwList3.Add(new Line(0.0 - num6 - Clength, startY, 0.0 - num9 - Clength, num2 * num11, 0));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 num4 = num7;
-                num3 = num2 * num11;
+                startY = num2 * num11;
                 num5 = num8;
                 num6 = num9;
             }
@@ -592,7 +592,7 @@ namespace SteelsFab.Pipe.Geometry
             double num14 = 90.0 - (w2 - w1);
             double num16 = 90.0 - (w3 - w2);
             double num19;
-            double num20;
+            double endY;
             double circumference;
             double startX = 0.0;
             double startY = 0.0;
@@ -605,92 +605,92 @@ namespace SteelsFab.Pipe.Geometry
             double num30 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - (num3 / num * (num3 / num))));
             num19 = (!(num2 < 100.0)) ? 1.0 : (num30 / 360.0);
             int ix;
-            for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
+            for (endY = -1.0 * num30; endY <= num30; endY += num19)
             {
-                num27 = num * Math.Sin(num20 / num);
+                num27 = num * Math.Sin(endY / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
-                if (num20 != -1.0 * num30)
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
+                if (endY != -1.0 * num30)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = circumference - k1;
-                startY = num20 + num30;
+                startY = endY + num30;
             }
-            for (num20 = 1.0 * num30; num20 >= -1.0 * num30; num20 -= num19)
+            for (endY = 1.0 * num30; endY >= -1.0 * num30; endY -= num19)
             {
-                num27 = num * Math.Sin(num20 / num);
+                num27 = num * Math.Sin(endY / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = circumference - k1;
-                startY = num20 + num30;
+                startY = endY + num30;
             }
-            num20 = -1.0 * num30;
-            num27 = num * Math.Sin(num20 / num);
+            endY = -1.0 * num30;
+            num27 = num * Math.Sin(endY / num);
             num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            circumference = (num * Math.Cos(num20 / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30));
+            circumference = (num * Math.Cos(endY / num) * Math.Tan(num4 * num26)) - (1.0 / Math.Cos(num4 * num26) * num29);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
+            for (endY = -1.0 * num30; endY <= num30; endY += num19)
             {
-                num27 = num * Math.Sin(num20 / num);
+                num27 = num * Math.Sin(endY / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
-                if (num20 != -1.0 * num30)
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
+                if (endY != -1.0 * num30)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 2));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 2));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = circumference - k1;
-                startY = num20 + num30;
+                startY = endY + num30;
             }
-            for (num20 = 1.0 * num30; num20 >= -1.0 * num30; num20 -= num19)
+            for (endY = 1.0 * num30; endY >= -1.0 * num30; endY -= num19)
             {
-                num27 = num * Math.Sin(num20 / num);
+                num27 = num * Math.Sin(endY / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 2));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 2));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = circumference - k1;
-                startY = num20 + num30;
+                startY = endY + num30;
             }
-            num20 = -1.0 * num30;
-            num27 = num * Math.Sin(num20 / num);
+            endY = -1.0 * num30;
+            num27 = num * Math.Sin(endY / num);
             num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            circumference = (num * Math.Cos(num20 / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 2));
+            circumference = (num * Math.Cos(endY / num) * Math.Tan(num5 * num26)) - (1.0 / Math.Cos(num5 * num26) * num29);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 2));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
-            for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
+            for (endY = -1.0 * num30; endY <= num30; endY += num19)
             {
-                num27 = num * Math.Sin(num20 / num);
+                num27 = num * Math.Sin(endY / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                if (num20 != -1.0 * num30)
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
+                if (endY != -1.0 * num30)
                 {
-                    ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 3));
+                    ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 3));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = circumference - k1;
-                startY = num20 + num30;
+                startY = endY + num30;
             }
-            for (num20 = 1.0 * num30; num20 >= -1.0 * num30; num20 -= num19)
+            for (endY = 1.0 * num30; endY >= -1.0 * num30; endY -= num19)
             {
-                num27 = num * Math.Sin(num20 / num);
+                num27 = num * Math.Sin(endY / num);
                 num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-                circumference = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
-                ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 3));
+                circumference = (num * Math.Cos(endY / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
+                ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 3));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = circumference - k1;
-                startY = num20 + num30;
+                startY = endY + num30;
             }
-            num20 = -1.0 * num30;
-            num27 = num * Math.Sin(num20 / num);
+            endY = -1.0 * num30;
+            num27 = num * Math.Sin(endY / num);
             num29 = Math.Sqrt(Math.Abs((num3 * num3) - (num27 * num27)));
-            circumference = (num * Math.Cos(num20 / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
-            ix = drwList.Add(new Line(startX, startY, circumference - k1, num20 + num30, 3));
+            circumference = (num * Math.Cos(endY / num) * Math.Tan(num6 * num26)) - (1.0 / Math.Cos(num6 * num26) * num29);
+            ix = drwList.Add(new Line(startX, startY, circumference - k1, endY + num30, 3));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -719,16 +719,16 @@ namespace SteelsFab.Pipe.Geometry
             double num42;
             double num43;
             num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
-            for (num20 = 0.0; num20 <= num40 / 2.0; num20 += num19)
+            for (endY = 0.0; endY <= num40 / 2.0; endY += num19)
             {
-                num42 = num2 * Math.Cos(num20 / num2);
-                num28 = num2 * Math.Sin(num20 / num2);
+                num42 = num2 * Math.Cos(endY / num2);
+                num28 = num2 * Math.Sin(endY / num2);
                 num29 = Math.Sqrt((num * num) - (num42 * num42));
                 num7 = (num28 * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
                 num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
                 num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num2 * Math.Sin((num20 + (Math.PI / 2.0)) / num2) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((num20 + (Math.PI / 2.0)) / num2) * (num2 * Math.Cos((num20 + (Math.PI / 2.0)) / num2)))));
-                num10 = (num2 * Math.Sin((num20 + (Math.PI / 2.0)) / num2) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((num20 + (Math.PI / 2.0)) / num2) * (num2 * Math.Cos((num20 + (Math.PI / 2.0)) / num2)))));
+                num8 = (num2 * Math.Sin((endY + (Math.PI / 2.0)) / num2) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2) * (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2)))));
+                num10 = (num2 * Math.Sin((endY + (Math.PI / 2.0)) / num2) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2) * (num2 * Math.Cos((endY + (Math.PI / 2.0)) / num2)))));
                 num43 = num9 - num8;
                 if (num43 <= 0.0)
                 {
@@ -739,7 +739,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num11 -= num43;
                 }
-                if (num20 == 0.0)
+                if (endY == 0.0)
                 {
                     num34 = num31 = num7;
                     num35 = num32 = num9;
@@ -759,16 +759,16 @@ namespace SteelsFab.Pipe.Geometry
                     num33 = num11;
                 }
             }
-            for (num20 = num40 / 2.0; num20 <= num40; num20 += num19)
+            for (endY = num40 / 2.0; endY <= num40; endY += num19)
             {
-                num42 = num2 * Math.Cos(num20 / num2);
-                num28 = num2 * Math.Sin(num20 / num2);
+                num42 = num2 * Math.Cos(endY / num2);
+                num28 = num2 * Math.Sin(endY / num2);
                 num29 = Math.Sqrt((num * num) - (num42 * num42));
                 num7 = (num28 * Math.Tan(num13 * num26)) + (1.0 / Math.Cos(num13 * num26) * num29);
                 num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
                 num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num2 * Math.Sin((num20 - (num40 / 2.0)) / num2) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((num20 - (num40 / 2.0)) / num2) * (num2 * Math.Cos((num20 - (num40 / 2.0)) / num2)))));
-                num10 = (num2 * Math.Sin((num20 - (num40 / 2.0)) / num2) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((num20 - (num40 / 2.0)) / num2) * (num2 * Math.Cos((num20 - (num40 / 2.0)) / num2)))));
+                num8 = (num2 * Math.Sin((endY - (num40 / 2.0)) / num2) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY - (num40 / 2.0)) / num2) * (num2 * Math.Cos((endY - (num40 / 2.0)) / num2)))));
+                num10 = (num2 * Math.Sin((endY - (num40 / 2.0)) / num2) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num2 * num2) - (num2 * Math.Cos((endY - (num40 / 2.0)) / num2) * (num2 * Math.Cos((endY - (num40 / 2.0)) / num2)))));
                 num43 = num7 - num8;
                 if (num43 <= 0.0)
                 {
@@ -779,7 +779,7 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num9 -= num43;
                 }
-                if (num20 == 0.0)
+                if (endY == 0.0)
                 {
                     num34 = num31 = num7;
                     num35 = num32 = num9;
@@ -805,16 +805,16 @@ namespace SteelsFab.Pipe.Geometry
             double num44 = Math.PI * 2.0 * num3 / num40;
             double num46 = Math.PI * 2.0 * num3;
             num19 = (!(num2 < 100.0)) ? 1.0 : (num40 / 360.0);
-            for (num20 = 0.0; num20 <= num40 / 2.0; num20 += num19)
+            for (endY = 0.0; endY <= num40 / 2.0; endY += num19)
             {
-                num42 = num2 * Math.Cos(num20 / num2);
-                num28 = num2 * Math.Sin(num20 / num2);
+                num42 = num2 * Math.Cos(endY / num2);
+                num28 = num2 * Math.Sin(endY / num2);
                 num29 = Math.Sqrt((num * num) - (num42 * num42));
                 num7 = (num28 * Math.Tan(num4 * num26)) + (1.0 / Math.Cos(num4 * num26) * num29);
                 num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
                 num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num3 * Math.Sin(num20 * num44 / num3) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(num20 * num44 / num3) * (num3 * Math.Cos(num20 * num44 / num3)))));
-                num10 = (num3 * Math.Sin(num20 * num44 / num3) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(num20 * num44 / num3) * (num3 * Math.Cos(num20 * num44 / num3)))));
+                num8 = (num3 * Math.Sin(endY * num44 / num3) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(endY * num44 / num3) * (num3 * Math.Cos(endY * num44 / num3)))));
+                num10 = (num3 * Math.Sin(endY * num44 / num3) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(endY * num44 / num3) * (num3 * Math.Cos(endY * num44 / num3)))));
                 num43 = num9 - num8;
                 if (num43 <= 0.0)
                 {
@@ -825,34 +825,34 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num11 -= num43;
                 }
-                if (num20 == num41 / 4 * 3)
+                if (endY == num41 / 4 * 3)
                 {
                     Circumference = circumference;
                 }
-                if (num20 != 0.0)
+                if (endY != 0.0)
                 {
-                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, num20, 2));
+                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, endY, 2));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, num20, 3));
+                    ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, endY, 3));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                    ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, num20, 4));
+                    ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, endY, 4));
                     _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
-                startX = num20;
+                startX = endY;
                 startY = 0.0 - num7 + num31;
                 num24 = 0.0 - num9 + num32;
                 num25 = 0.0 - num11 + num33;
             }
-            for (num20 = num40 / 2.0; num20 <= num40; num20 += num19)
+            for (endY = num40 / 2.0; endY <= num40; endY += num19)
             {
-                num42 = num2 * Math.Cos(num20 / num2);
-                num28 = num2 * Math.Sin(num20 / num2);
+                num42 = num2 * Math.Cos(endY / num2);
+                num28 = num2 * Math.Sin(endY / num2);
                 num29 = Math.Sqrt((num * num) - (num42 * num42));
                 num7 = (num28 * Math.Tan(num13 * num26)) + (1.0 / Math.Cos(num13 * num26) * num29);
                 num9 = (num28 * Math.Tan(num5 * num26)) + (1.0 / Math.Cos(num5 * num26) * num29);
                 num11 = (num28 * Math.Tan(num6 * num26)) + (1.0 / Math.Cos(num6 * num26) * num29);
-                num8 = (num3 * Math.Sin(((num20 * num44) - (num46 / 2.0)) / num3) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(((num20 * num44) - (num46 / 2.0)) / num3) * (num3 * Math.Cos(((num20 * num44) - (num46 / 2.0)) / num3)))));
-                num10 = (num3 * Math.Sin(((num20 * num44) - (num46 / 2.0)) / num3) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(((num20 * num44) - (num46 / 2.0)) / num3) * (num3 * Math.Cos(((num20 * num44) - (num46 / 2.0)) / num3)))));
+                num8 = (num3 * Math.Sin(((endY * num44) - (num46 / 2.0)) / num3) * Math.Tan(num14 * num26)) + (1.0 / Math.Cos(num14 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3) * (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3)))));
+                num10 = (num3 * Math.Sin(((endY * num44) - (num46 / 2.0)) / num3) * Math.Tan(num16 * num26)) + (1.0 / Math.Cos(num16 * num26) * Math.Sqrt((num3 * num3) - (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3) * (num3 * Math.Cos(((endY * num44) - (num46 / 2.0)) / num3)))));
                 num43 = num7 - num8;
                 if (num43 <= 0.0)
                 {
@@ -863,20 +863,20 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num9 -= num43;
                 }
-                if (num20 == num41 / 4 * 3)
+                if (endY == num41 / 4 * 3)
                 {
                     Circumference = circumference;
                 }
-                if (num20 != 0.0)
+                if (endY != 0.0)
                 {
-                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, num20, 2));
+                    ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, endY, 2));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                    ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, num20, 3));
+                    ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, endY, 3));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
-                    ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, num20, 4));
+                    ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, endY, 4));
                     _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
-                startX = num20;
+                startX = endY;
                 startY = 0.0 - num7 + num31;
                 num24 = 0.0 - num9 + num32;
                 num25 = 0.0 - num11 + num33;
@@ -1189,7 +1189,7 @@ namespace SteelsFab.Pipe.Geometry
             double num19 = 90.0 - (angle2 - angle1);
             double num20 = 90.0 - (angle2 - angle1);
             double num21 = 90.0 - (angle3 - angle2);
-            double num30;
+            double endY;
             double num31;
             double startX;
             double startY;
@@ -1239,41 +1239,41 @@ namespace SteelsFab.Pipe.Geometry
             _ = new double[722];
             int num84 = 0;
             double num85;
-            num30 = 0.0;
+            endY = 0.0;
             if (diameter1 > 0.0)
             {
                 num40 = num41 / 180.0;
                 for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                 {
-                    num37 = num * Math.Sin(num30 / num);
+                    num37 = num * Math.Sin(endY / num);
                     num39 = Math.Sqrt(Math.Abs((num3 * num3) - (num37 * num37)));
                     if (num85 <= num41 || num85 > num41 * 3.0)
                     {
-                        num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
+                        num31 = (num * Math.Cos(endY / num) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
                     }
                     else if (num85 > num41 && num85 <= num41 * 3.0)
                     {
-                        num31 = (num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
+                        num31 = (num * Math.Cos(endY / num) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
                     }
                     array[num84] = num31 - branchPosition;
                     num84++;
                     startX = num31;
-                    startY = num30 + (Math.PI * 2.0 * num74 / 2.0) + (Math.PI * mainDiameter / 360.0 * (90.0 - angle2));
+                    startY = endY + (Math.PI * 2.0 * num74 / 2.0) + (Math.PI * mainDiameter / 360.0 * (90.0 - angle2));
                     if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
                     {
-                        num30 += num40;
+                        endY += num40;
                     }
                     else if (num85 + num40 > num41 && num85 + num40 <= num41 * 3.0)
                     {
-                        num30 -= num40;
+                        endY -= num40;
                     }
                 }
                 num84 = 0;
                 num40 = num53 / 720.0;
-                for (num30 = 0.0; num30 <= num53; num30 += num40)
+                for (endY = 0.0; endY <= num53; endY += num40)
                 {
-                    num51 = num72 * Math.Cos((num30 + (num53 / 4.0)) / num72);
-                    num38 = num72 * Math.Sin((num30 + (num53 / 4.0)) / num72);
+                    num51 = num72 * Math.Cos((endY + (num53 / 4.0)) / num72);
+                    num38 = num72 * Math.Sin((endY + (num53 / 4.0)) / num72);
                     num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
                     num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
                     array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
@@ -1284,28 +1284,28 @@ namespace SteelsFab.Pipe.Geometry
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                     num84 = 0;
                     num40 = num41 / 180.0;
-                    num30 = 0.0 - num41;
+                    endY = 0.0 - num41;
                     for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                     {
-                        num37 = num74 * Math.Sin(num30 / num74);
+                        num37 = num74 * Math.Sin(endY / num74);
                         num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
                         if (num85 <= num41 * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(num30 / num74) * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
+                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
                         }
                         else if (num85 > num41 * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(num30 / num74) * Math.Tan((0.0 - num76) * num36)) - (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
+                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * num36)) - (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
                         }
                         array2[num84] = num31;
                         num84++;
                         if (num85 + num40 < num41 * 2.0)
                         {
-                            num30 += num40;
+                            endY += num40;
                         }
                         else if (num85 + num40 > num41 * 2.0)
                         {
-                            num30 -= num40;
+                            endY -= num40;
                         }
                     }
                 }
@@ -1313,29 +1313,29 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                     num40 = num41 / 180.0;
-                    num30 = 0.0 - num41;
+                    endY = 0.0 - num41;
                     num84 = 0;
                     for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                     {
-                        num37 = num78 * Math.Sin(num30 / num78);
+                        num37 = num78 * Math.Sin(endY / num78);
                         num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
                         if (num85 <= num41 * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(num30 / num78) * Math.Tan((0.0 - num80) * num36)) + (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
+                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan((0.0 - num80) * num36)) + (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
                         }
                         else if (num85 > num41 * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(num30 / num78) * Math.Tan((0.0 - num80) * num36)) - (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
+                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan((0.0 - num80) * num36)) - (1.0 / Math.Cos((0.0 - num80) * num36) * num39);
                         }
                         array3[num84] = num31;
                         num84++;
                         if (num85 + num40 < num41 * 2.0)
                         {
-                            num30 += num40;
+                            endY += num40;
                         }
                         else if (num85 + num40 > num41 * 2.0)
                         {
-                            num30 -= num40;
+                            endY -= num40;
                         }
                     }
                 }
@@ -1347,9 +1347,9 @@ namespace SteelsFab.Pipe.Geometry
                         num84 = 0;
                         num85 = 0.0 - num41;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            if (num30 >= (num53 / 4.0 * 3.0) - num41 && num30 <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
                             {
                                 num37 = num74 * Math.Sin(num85 / num74);
                                 num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
@@ -1367,10 +1367,10 @@ namespace SteelsFab.Pipe.Geometry
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            num51 = num75 * Math.Cos(num30 / num75);
-                            num38 = num75 * Math.Sin(num30 / num75);
+                            num51 = num75 * Math.Cos(endY / num75);
+                            num38 = num75 * Math.Sin(endY / num75);
                             num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
                             num12 = (num38 * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
                             if (array2[num84] <= 0.0)
@@ -1385,7 +1385,7 @@ namespace SteelsFab.Pipe.Geometry
                             num84++;
                         }
                         num84 = 0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
                             if (array5[num84] > array4[num84])
                             {
@@ -1403,9 +1403,9 @@ namespace SteelsFab.Pipe.Geometry
                         num84 = 0;
                         num85 = 0.0 - num41;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            if (num30 >= (num53 / 4.0 * 3.0) - num41 && num30 <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
                             {
                                 num37 = num78 * Math.Sin(num85 / num78);
                                 num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
@@ -1423,17 +1423,17 @@ namespace SteelsFab.Pipe.Geometry
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            num51 = num79 * Math.Cos(num30 / num79);
-                            num38 = num79 * Math.Sin(num30 / num79);
+                            num51 = num79 * Math.Cos(endY / num79);
+                            num38 = num79 * Math.Sin(endY / num79);
                             num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
                             num12 = (num38 * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
                             array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
                             num84++;
                         }
                         num84 = 0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
                             if (array5[num84] > array4[num84])
                             {
@@ -1445,18 +1445,18 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 num84 = 0;
                 num40 = num53 / 720.0;
-                for (num30 = 0.0; num30 <= num53; num30 += num40)
+                for (endY = 0.0; endY <= num53; endY += num40)
                 {
                     if (array5[num84] > array4[num84])
                     {
                         array4[num84] = array5[num84];
                     }
-                    if (num30 != 0.0 && array4[num84] > -1.0)
+                    if (endY != 0.0 && array4[num84] > -1.0)
                     {
-                        ix = lines[1].Add(new Line(startY, startX, 0.0 - array4[num84], num30, 2));
+                        ix = lines[1].Add(new Line(startY, startX, 0.0 - array4[num84], endY, 2));
                         _ = indices[1].Add(new DrawingObject(2, ix));
                     }
-                    startX = num30;
+                    startX = endY;
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
@@ -1496,7 +1496,7 @@ namespace SteelsFab.Pipe.Geometry
                 num80 = 90.0 - (angle3 - angle1);
                 _ = 2.0 * num79 * Math.PI;
                 num84 = 0;
-                for (num30 = 0.0; num30 < array.Length; num30++)
+                for (endY = 0.0; endY < array.Length; endY++)
                 {
                     array[num84] = array2[num84] = array3[num84] = 0.0;
                     num84++;
@@ -1506,25 +1506,25 @@ namespace SteelsFab.Pipe.Geometry
                 num84 = 0;
                 for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                 {
-                    num37 = num71 * Math.Sin(num30 / num71);
+                    num37 = num71 * Math.Sin(endY / num71);
                     num39 = Math.Sqrt(Math.Abs((num72 * num72) - (num37 * num37)));
                     if (num85 <= num41 || num85 > num41 * 3.0)
                     {
-                        num31 = (num71 * Math.Cos(num30 / num71) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
+                        num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
                     }
                     else if (num85 > num41 && num85 <= num41 * 3.0)
                     {
-                        num31 = (num71 * Math.Cos(num30 / num71) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
+                        num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
                     }
                     array[num84] = num31 - branchPosition;
                     num84++;
                     if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
                     {
-                        num30 += num40;
+                        endY += num40;
                     }
                     else if (num85 + num40 > num41 && num85 + num40 <= num41 * 3.0)
                     {
-                        num30 -= num40;
+                        endY -= num40;
                     }
                 }
                 if (diameter2 > 0.0)
@@ -1532,28 +1532,28 @@ namespace SteelsFab.Pipe.Geometry
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                     num40 = num41 / 180.0;
                     num84 = 0;
-                    num30 = 0.0 - num41;
+                    endY = 0.0 - num41;
                     for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                     {
-                        num37 = num74 * Math.Sin(num30 / num74);
+                        num37 = num74 * Math.Sin(endY / num74);
                         num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
                         if (num85 <= num41 * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(num30 / num74) * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
+                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
                         }
                         else if (num85 > num41 * 2.0)
                         {
-                            num31 = (num74 * Math.Cos(num30 / num74) * Math.Tan((0.0 - num76) * num36)) - (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
+                            num31 = (num74 * Math.Cos(endY / num74) * Math.Tan((0.0 - num76) * num36)) - (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
                         }
                         array2[num84] = num31;
                         num84++;
                         if (num85 + num40 < num41 * 2.0)
                         {
-                            num30 += num40;
+                            endY += num40;
                         }
                         else if (num85 + num40 > num41 * 2.0)
                         {
-                            num30 -= num40;
+                            endY -= num40;
                         }
                     }
                 }
@@ -1562,37 +1562,37 @@ namespace SteelsFab.Pipe.Geometry
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                     num40 = num41 / 180.0;
                     num84 = 0;
-                    num30 = 0.0 - num41;
+                    endY = 0.0 - num41;
                     for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                     {
-                        num37 = num78 * Math.Sin(num30 / num78);
+                        num37 = num78 * Math.Sin(endY / num78);
                         num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
                         if (num85 <= num41 * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(num30 / num78) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
+                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
                         }
                         else if (num85 > num41 * 2.0)
                         {
-                            num31 = (num78 * Math.Cos(num30 / num78) * Math.Tan(num76 * num36)) - (1.0 / Math.Cos(num76 * num36) * num39);
+                            num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * num36)) - (1.0 / Math.Cos(num76 * num36) * num39);
                         }
                         array3[num84] = num31;
                         num84++;
                         if (num85 + num40 < num41 * 2.0)
                         {
-                            num30 += num40;
+                            endY += num40;
                         }
                         else if (num85 + num40 > num41 * 2.0)
                         {
-                            num30 -= num40;
+                            endY -= num40;
                         }
                     }
                 }
                 num84 = 0;
                 num40 = num53 / 720.0;
-                for (num30 = 0.0; num30 <= num53; num30 += num40)
+                for (endY = 0.0; endY <= num53; endY += num40)
                 {
-                    num51 = num72 * Math.Cos((num30 + (num53 / 4.0)) / num72);
-                    num38 = num72 * Math.Sin((num30 + (num53 / 4.0)) / num72);
+                    num51 = num72 * Math.Cos((endY + (num53 / 4.0)) / num72);
+                    num38 = num72 * Math.Sin((endY + (num53 / 4.0)) / num72);
                     num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
                     num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
                     array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
@@ -1606,9 +1606,9 @@ namespace SteelsFab.Pipe.Geometry
                         num84 = 0;
                         num85 = 0.0 - num41;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            if (num30 >= (num53 / 4.0 * 3.0) - num41 && num30 <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
                             {
                                 num37 = num74 * Math.Sin(num85 / num74);
                                 num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
@@ -1626,17 +1626,17 @@ namespace SteelsFab.Pipe.Geometry
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            num51 = num75 * Math.Cos(num30 / num75);
-                            num38 = num75 * Math.Sin(num30 / num75);
+                            num51 = num75 * Math.Cos(endY / num75);
+                            num38 = num75 * Math.Sin(endY / num75);
                             num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
                             num12 = (num38 * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
                             array5[num84] = array2[num84] <= 0.0 ? num12 : -1.0;
                             num84++;
                         }
                         num84 = 0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
                             if (array5[num84] > array4[num84])
                             {
@@ -1654,9 +1654,9 @@ namespace SteelsFab.Pipe.Geometry
                         num84 = 0;
                         num85 = 0.0 - num41;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            if (num30 >= (num53 / 4.0 * 3.0) - num41 && num30 <= (num53 / 4.0 * 3.0) + num41)
+                            if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
                             {
                                 num37 = num78 * Math.Sin(num85 / num78);
                                 num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
@@ -1674,17 +1674,17 @@ namespace SteelsFab.Pipe.Geometry
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
-                            num51 = num79 * Math.Cos(num30 / num79);
-                            num38 = num79 * Math.Sin(num30 / num79);
+                            num51 = num79 * Math.Cos(endY / num79);
+                            num38 = num79 * Math.Sin(endY / num79);
                             num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
                             num12 = (num38 * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
                             array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
                             num84++;
                         }
                         num84 = 0;
-                        for (num30 = 0.0; num30 <= num53; num30 += num40)
+                        for (endY = 0.0; endY <= num53; endY += num40)
                         {
                             if (array5[num84] > array4[num84])
                             {
@@ -1696,14 +1696,14 @@ namespace SteelsFab.Pipe.Geometry
                 }
                 num84 = 0;
                 num40 = num53 / 720.0;
-                for (num30 = 0.0; num30 <= num53; num30 += num40)
+                for (endY = 0.0; endY <= num53; endY += num40)
                 {
-                    if (num30 != 0.0 && array4[num84] > -1.0)
+                    if (endY != 0.0 && array4[num84] > -1.0)
                     {
-                        ix = lines[3].Add(new Line(startY, startX, 0.0 - array4[num84], num30, 4));
+                        ix = lines[3].Add(new Line(startY, startX, 0.0 - array4[num84], endY, 4));
                         _ = indices[3].Add(new DrawingObject(2, ix));
                     }
-                    startX = num30;
+                    startX = endY;
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
@@ -1745,7 +1745,7 @@ namespace SteelsFab.Pipe.Geometry
             num80 = 0.0 - num21;
             _ = 2.0 * num79 * Math.PI;
             num84 = 0;
-            for (num30 = 0.0; num30 < array.Length; num30++)
+            for (endY = 0.0; endY < array.Length; endY++)
             {
                 array[num84] = array2[num84] = array3[num84] = 0.0;
                 num84++;
@@ -1755,25 +1755,25 @@ namespace SteelsFab.Pipe.Geometry
             num84 = 0;
             for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
             {
-                num37 = num71 * Math.Sin(num30 / num71);
+                num37 = num71 * Math.Sin(endY / num71);
                 num39 = Math.Sqrt(Math.Abs((num72 * num72) - (num37 * num37)));
                 if (num85 <= num41 || num85 > num41 * 3.0)
                 {
-                    num31 = (num71 * Math.Cos(num30 / num71) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
+                    num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * num36)) + (1.0 / Math.Cos(0.0 * num36) * num39);
                 }
                 else if (num85 > num41 && num85 <= num41 * 3.0)
                 {
-                    num31 = (num71 * Math.Cos(num30 / num71) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
+                    num31 = (num71 * Math.Cos(endY / num71) * Math.Tan(0.0 * num36)) - (1.0 / Math.Cos(0.0 * num36) * num39);
                 }
                 array[num84] = num31 - branchPosition;
                 num84++;
                 if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
                 {
-                    num30 += num40;
+                    endY += num40;
                 }
                 else if (num85 + num40 > num41 && num85 + num40 <= num41 * 3.0)
                 {
-                    num30 -= num40;
+                    endY -= num40;
                 }
             }
             if (diameter1 > 0.0)
@@ -1781,28 +1781,28 @@ namespace SteelsFab.Pipe.Geometry
                 num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - (num75 / num74 * (num75 / num74))));
                 num40 = num41 / 180.0;
                 num84 = 0;
-                num30 = 0.0 - num41;
+                endY = 0.0 - num41;
                 for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                 {
-                    num37 = num74 * Math.Sin(num30 / num74);
+                    num37 = num74 * Math.Sin(endY / num74);
                     num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
                     if (num85 <= num41 * 2.0)
                     {
-                        num31 = (num74 * Math.Cos(num30 / num74) * Math.Tan(num76 * num36)) - (1.0 / Math.Cos(num76 * num36) * num39);
+                        num31 = (num74 * Math.Cos(endY / num74) * Math.Tan(num76 * num36)) - (1.0 / Math.Cos(num76 * num36) * num39);
                     }
                     else if (num85 > num41 * 2.0)
                     {
-                        num31 = (num74 * Math.Cos(num30 / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
+                        num31 = (num74 * Math.Cos(endY / num74) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
                     }
                     array2[num84] = num31;
                     num84++;
                     if (num85 + num40 < num41 * 2.0)
                     {
-                        num30 += num40;
+                        endY += num40;
                     }
                     else if (num85 + num40 > num41 * 2.0)
                     {
-                        num30 -= num40;
+                        endY -= num40;
                     }
                 }
             }
@@ -1811,37 +1811,37 @@ namespace SteelsFab.Pipe.Geometry
                 num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - (num79 / num78 * (num79 / num78))));
                 num40 = num41 / 180.0;
                 num84 = 0;
-                num30 = 0.0 - num41;
+                endY = 0.0 - num41;
                 for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
                 {
-                    num37 = num78 * Math.Sin(num30 / num78);
+                    num37 = num78 * Math.Sin(endY / num78);
                     num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
                     if (num85 <= num41 * 2.0)
                     {
-                        num31 = (num78 * Math.Cos(num30 / num78) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
+                        num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * num36)) + (1.0 / Math.Cos(num76 * num36) * num39);
                     }
                     else if (num85 > num41 * 2.0)
                     {
-                        num31 = (num78 * Math.Cos(num30 / num78) * Math.Tan(num76 * num36)) - (1.0 / Math.Cos(num76 * num36) * num39);
+                        num31 = (num78 * Math.Cos(endY / num78) * Math.Tan(num76 * num36)) - (1.0 / Math.Cos(num76 * num36) * num39);
                     }
                     array3[num84] = num31;
                     num84++;
                     if (num85 + num40 < num41 * 2.0)
                     {
-                        num30 += num40;
+                        endY += num40;
                     }
                     else if (num85 + num40 > num41 * 2.0)
                     {
-                        num30 -= num40;
+                        endY -= num40;
                     }
                 }
             }
             num84 = 0;
             num40 = num53 / 720.0;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
+            for (endY = 0.0; endY <= num53; endY += num40)
             {
-                num51 = num72 * Math.Cos((num30 + (num53 / 4.0)) / num72);
-                num38 = num72 * Math.Sin((num30 + (num53 / 4.0)) / num72);
+                num51 = num72 * Math.Cos((endY + (num53 / 4.0)) / num72);
+                num38 = num72 * Math.Sin((endY + (num53 / 4.0)) / num72);
                 num39 = Math.Sqrt((num71 * num71) - (num51 * num51));
                 num12 = (num38 * Math.Tan(num73 * num36)) + (1.0 / Math.Cos(num73 * num36) * num39);
                 array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
@@ -1855,9 +1855,9 @@ namespace SteelsFab.Pipe.Geometry
                     num84 = 0;
                     num85 = 0.0 - num41;
                     num40 = num53 / 720.0;
-                    for (num30 = 0.0; num30 <= num53; num30 += num40)
+                    for (endY = 0.0; endY <= num53; endY += num40)
                     {
-                        if (num30 >= (num53 / 4.0) - num41 && num30 <= (num53 / 4.0) + num41)
+                        if (endY >= (num53 / 4.0) - num41 && endY <= (num53 / 4.0) + num41)
                         {
                             num37 = num74 * Math.Sin(num85 / num74);
                             num39 = Math.Sqrt(Math.Abs((num75 * num75) - (num37 * num37)));
@@ -1875,17 +1875,17 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num84 = 0;
                     num40 = num53 / 720.0;
-                    for (num30 = 0.0; num30 <= num53; num30 += num40)
+                    for (endY = 0.0; endY <= num53; endY += num40)
                     {
-                        num51 = num75 * Math.Cos(num30 / num75);
-                        num38 = num75 * Math.Sin(num30 / num75);
+                        num51 = num75 * Math.Cos(endY / num75);
+                        num38 = num75 * Math.Sin(endY / num75);
                         num39 = Math.Sqrt((num74 * num74) - (num51 * num51));
                         num12 = (num38 * Math.Tan((0.0 - num76) * num36)) + (1.0 / Math.Cos((0.0 - num76) * num36) * num39);
                         array5[num84] = array2[num84] <= 0.0 ? num12 : -1.0;
                         num84++;
                     }
                     num84 = 0;
-                    for (num30 = 0.0; num30 <= num53; num30 += num40)
+                    for (endY = 0.0; endY <= num53; endY += num40)
                     {
                         if (array5[num84] > array4[num84])
                         {
@@ -1903,9 +1903,9 @@ namespace SteelsFab.Pipe.Geometry
                     num84 = 0;
                     num85 = 0.0 - num41;
                     num40 = num53 / 720.0;
-                    for (num30 = 0.0; num30 <= num53; num30 += num40)
+                    for (endY = 0.0; endY <= num53; endY += num40)
                     {
-                        if (num30 >= (num53 / 4.0 * 3.0) - num41 && num30 <= (num53 / 4.0 * 3.0) + num41)
+                        if (endY >= (num53 / 4.0 * 3.0) - num41 && endY <= (num53 / 4.0 * 3.0) + num41)
                         {
                             num37 = num78 * Math.Sin(num85 / num78);
                             num39 = Math.Sqrt(Math.Abs((num79 * num79) - (num37 * num37)));
@@ -1923,17 +1923,17 @@ namespace SteelsFab.Pipe.Geometry
                 {
                     num84 = 0;
                     num40 = num53 / 720.0;
-                    for (num30 = 0.0; num30 <= num53; num30 += num40)
+                    for (endY = 0.0; endY <= num53; endY += num40)
                     {
-                        num51 = num79 * Math.Cos(num30 / num79);
-                        num38 = num79 * Math.Sin(num30 / num79);
+                        num51 = num79 * Math.Cos(endY / num79);
+                        num38 = num79 * Math.Sin(endY / num79);
                         num39 = Math.Sqrt((num78 * num78) - (num51 * num51));
                         num12 = (num38 * Math.Tan(num80 * num36)) + (1.0 / Math.Cos(num80 * num36) * num39);
                         array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
                         num84++;
                     }
                     num84 = 0;
-                    for (num30 = 0.0; num30 <= num53; num30 += num40)
+                    for (endY = 0.0; endY <= num53; endY += num40)
                     {
                         if (array5[num84] > array4[num84])
                         {
@@ -1945,14 +1945,14 @@ namespace SteelsFab.Pipe.Geometry
             }
             num84 = 0;
             num40 = num53 / 720.0;
-            for (num30 = 0.0; num30 <= num53; num30 += num40)
+            for (endY = 0.0; endY <= num53; endY += num40)
             {
-                if (num30 != 0.0 && array4[num84] > -1.0)
+                if (endY != 0.0 && array4[num84] > -1.0)
                 {
-                    ix = lines[2].Add(new Line(startY, startX, 0.0 - array4[num84], num30, 3));
+                    ix = lines[2].Add(new Line(startY, startX, 0.0 - array4[num84], endY, 3));
                     _ = indices[2].Add(new DrawingObject(2, ix));
                 }
-                startX = num30;
+                startX = endY;
                 startY = 0.0 - array4[num84];
                 num84++;
             }

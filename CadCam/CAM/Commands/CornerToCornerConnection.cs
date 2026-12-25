@@ -159,10 +159,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             list_3.RemoveAt(index2);
             list_3.Insert(index2, idrawObject_2);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
-            UnitPoint unitPoint_2 = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
+            UnitPoint secondUnitPoint = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
             UnitPoint unitPoint_3 = UnitPoint.Null;
             UnitPoint unitPoint_4 = UnitPoint.Null;
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint_, unitPoint_2, cornerToCornerConnectionStrategyInput.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput.ConnectingResult2.OuterCloseShapeDrawObjects);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint_, secondUnitPoint, cornerToCornerConnectionStrategyInput.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput.ConnectingResult2.OuterCloseShapeDrawObjects);
             if (!pointOnShapeV.IsNullOrEmpty())
             {
                 unitPoint_3 = pointOnShapeV[0].IntersectingPoint;
@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             int index3 = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(idrawObject_1.Id, StringComparison.Ordinal));
-            IDrawObject drawObject3 = list_4[index3];
+            IDrawObject nextEdge = list_4[index3];
             list_4.RemoveAt(index3);
             list_4.Insert(index3, idrawObject_1);
             int index4 = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(idrawObject_0.Id, StringComparison.Ordinal));
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return null;
             }
-            UpdateMeetingPoints(connectionData_0.ShapeData2, meeting2, drawObject4, drawObject3);
+            UpdateMeetingPoints(connectionData_0.ShapeData2, meeting2, drawObject4, nextEdge);
             RemoveDegenerateEdges(list_4);
             list_3.AddRange(list_4);
             list_3.Add(connectionLine);

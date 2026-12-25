@@ -421,17 +421,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return FuncCustomConfirmSave != null && FuncCustomConfirmSave(this);
         }
 
-        private bool Method4(string string_6)
+        private bool Method4(string mFilePath)
         {
             try
             {
-                using StreamWriter streamWriter = new(new FileStream(string_6, FileMode.Create, FileAccess.Write));
+                using StreamWriter streamWriter = new(new FileStream(mFilePath, FileMode.Create, FileAccess.Write));
                 streamWriter.Close();
                 return true;
             }
             catch (UnauthorizedAccessException)
             {
-                _ = DialogHelper.ShowMessage(this, string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+                _ = DialogHelper.ShowMessage(this, string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", mFilePath, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {

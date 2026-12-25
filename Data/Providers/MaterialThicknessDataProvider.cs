@@ -71,23 +71,23 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the thickness view to the specified thickness identifier.</summary>
-        public DataView? GetMaterialThickness(int int2)
+        public DataView? GetMaterialThickness(int materialThicknessId)
         {
-            if (int2 < 0)
+            if (materialThicknessId < 0)
             {
                 return null;
             }
             int_0 = -1;
             int_1 = -1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
-            defaultView.RowFilter = FormattableString.Invariant($"MaterialThicknessId={int2}");
+            defaultView.RowFilter = FormattableString.Invariant($"MaterialThicknessId={materialThicknessId}");
             return defaultView;
         }
 
         /// <summary>Gets the thickness values for the specified material and type.</summary>
-        public Dictionary<int, double> GetMaterialThicknessValues(int int2, int int3)
+        public Dictionary<int, double> GetMaterialThicknessValues(int currentMaterialId, int currentMaterialTypeId)
         {
-            return ReadThicknesses(GetMaterialThicknesses(int2, int3), uniqueValues: false);
+            return ReadThicknesses(GetMaterialThicknesses(currentMaterialId, currentMaterialTypeId), uniqueValues: false);
         }
 
         /// <summary>Gets the distinct thickness values for the specified material.</summary>
@@ -97,9 +97,9 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Gets the value of the selected thickness, if it exists.</summary>
-        public Dictionary<int, double> GetMaterialThicknessValue(int int2)
+        public Dictionary<int, double> GetMaterialThicknessValue(int materialThicknessId)
         {
-            return ReadThicknesses(GetMaterialThickness(int2), uniqueValues: false);
+            return ReadThicknesses(GetMaterialThickness(materialThicknessId), uniqueValues: false);
         }
 
         private static Dictionary<int, double> ReadThicknesses(DataView? rows, bool uniqueValues)
@@ -122,37 +122,37 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Gets the arc voltage configured for the specified thickness.</summary>
-        public static int GetMaterialArcVoltage(int int2)
+        public static int GetMaterialArcVoltage(int materialThicknessId)
         {
-            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(int2);
+            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(materialThicknessId);
             return materialThicknessRow != null && !materialThicknessRow.IsArcVoltageNull() ? (int)materialThicknessRow.ArcVoltage : 0;
         }
 
         /// <summary>Gets the gas flow configured for the specified thickness.</summary>
-        public static double GetMaterialGasFlow(int int2)
+        public static double GetMaterialGasFlow(int materialThicknessId)
         {
-            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(int2);
+            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(materialThicknessId);
             return materialThicknessRow != null && !materialThicknessRow.IsGasFlowNull() ? materialThicknessRow.GasFlow : 0.0;
         }
 
         /// <summary>Gets the oxygen pressure configured for the specified thickness.</summary>
-        public static double GetOxygen(int int2)
+        public static double GetOxygen(int materialThicknessId)
         {
-            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(int2);
+            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(materialThicknessId);
             return materialThicknessRow != null && !materialThicknessRow.IsOxygenNull() ? materialThicknessRow.Oxygen : 0.0;
         }
 
         /// <summary>Gets the propane pressure configured for the specified thickness.</summary>
-        public static double GetPropane(int int2)
+        public static double GetPropane(int materialThicknessId)
         {
-            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(int2);
+            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(materialThicknessId);
             return materialThicknessRow != null && !materialThicknessRow.IsPropaneNull() ? materialThicknessRow.Propane : 0.0;
         }
 
         /// <summary>Gets the cutting speed configured for the specified thickness.</summary>
-        public static double GetCuttingSpeed(int int2)
+        public static double GetCuttingSpeed(int materialThicknessId)
         {
-            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(int2);
+            MaterialDataSet.MaterialThicknessRow? materialThicknessRow = FindThickness(materialThicknessId);
             return materialThicknessRow != null && !materialThicknessRow.IsCuttingSpeedNull() ? materialThicknessRow.CuttingSpeed : 0.0;
         }
 

@@ -42,48 +42,48 @@ namespace SteelsFab.CadCam.Shared.Core
             return num3;
         }
 
-        public static UnitPoint TangentPointOnCircle(UnitPoint firstUnitPoint, double double0, UnitPoint secondUnitPoint, bool bool0)
+        public static UnitPoint TangentPointOnCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, bool bool0)
         {
             double deltaX = firstUnitPoint.X - secondUnitPoint.X;
             double deltaY = firstUnitPoint.Y - secondUnitPoint.Y;
             double num = Math.Sqrt((deltaX * deltaX) + (deltaY * deltaY));
-            if (!double.IsFinite(num) || !double.IsFinite(double0) || num <= double.Epsilon || double0 < 0.0 || double0 > num)
+            if (!double.IsFinite(num) || !double.IsFinite(radius) || num <= double.Epsilon || radius < 0.0 || radius > num)
             {
                 return UnitPoint.Empty;
             }
 
             double num2 = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
-            double ratio = Math.Clamp(double0 / num, -1.0, 1.0);
+            double ratio = Math.Clamp(radius / num, -1.0, 1.0);
             double num3 = Math.Asin(ratio);
             double num4 = Math.Acos(ratio);
-            double double_1 = (Math.PI / 2.0) + (num2 - num3);
+            double angle = (Math.PI / 2.0) + (num2 - num3);
             if (bool0)
             {
-                double_1 = num2 - num4;
+                angle = num2 - num4;
             }
-            return LineEndpointFloating(firstUnitPoint, double_1, double0, roundToWhole: false);
+            return LineEndpointFloating(firstUnitPoint, angle, radius, roundToWhole: false);
         }
 
-        public static UnitPoint LineEndpointFloatingNoRoundOff(double double0, double double1, double double2, double double3)
+        public static UnitPoint LineEndpointFloatingNoRoundOff(double xWhole, double yWhole, double double2, double double3)
         {
             double num = Math.Cos(double2) * double3;
             double num2 = Math.Sin(double2) * double3;
-            return new UnitPoint(double0 + num, double1 + num2);
+            return new UnitPoint(xWhole + num, yWhole + num2);
         }
 
-        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double double0, double double1)
+        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double double0, double offsetBy)
         {
-            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, double0, double1);
+            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, double0, offsetBy);
         }
 
-        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double double0, double double1, bool bool0)
+        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double num, double offsetBy, bool bool0)
         {
-            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, double0, double1, bool0);
+            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num, offsetBy, bool0);
         }
 
-        public static UnitPoint LineEndpoint(double double0, double double1, double double2, double double3)
+        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double double2, double offsetBy)
         {
-            return LineEndpoint(double0, double1, double2, double3, bool0: true);
+            return LineEndpoint(xWhole, yWhole, double2, offsetBy, bool0: true);
         }
 
         public static void LineEndpoint(ref double double0, ref double double1, double double2, double double3, bool bool0, ref double double4, ref double double5)
@@ -104,30 +104,30 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static UnitPoint LineEndpoint(double double0, double double1, double double2, double double3, bool bool0)
+        public static UnitPoint LineEndpoint(double xWhole, double yWhole, double double2, double offsetBy, bool bool0)
         {
             double2 %= Math.PI * 2.0;
             if (bool0)
             {
-                double num = Math.Round(Math.Cos(double2) * double3);
-                double num2 = Math.Round(Math.Sin(double2) * double3);
-                return new UnitPoint(double0 + num, double1 + num2);
+                double num = Math.Round(Math.Cos(double2) * offsetBy);
+                double num2 = Math.Round(Math.Sin(double2) * offsetBy);
+                return new UnitPoint(xWhole + num, yWhole + num2);
             }
-            double num3 = Math.Round(Math.Cos(double2) * double3, 6);
-            double num4 = Math.Round(Math.Sin(double2) * double3, 6);
-            return new UnitPoint(double0 + num3, double1 + num4);
+            double num3 = Math.Round(Math.Cos(double2) * offsetBy, 6);
+            double num4 = Math.Round(Math.Sin(double2) * offsetBy, 6);
+            return new UnitPoint(xWhole + num3, yWhole + num4);
         }
 
-        public static bool IsPointOnBezierCurve(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, UnitPoint unitPoint4, double double0)
+        public static bool IsPointOnBezierCurve(UnitPoint startPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint endPoint, UnitPoint point, double double0)
         {
-            double x = unitPoint0.X;
-            double y = unitPoint0.Y;
-            double x2 = unitPoint1.X;
-            double y2 = unitPoint1.Y;
-            double x3 = unitPoint2.X;
-            double num = 0.0 - unitPoint2.Y;
-            double x4 = unitPoint3.X;
-            double y3 = unitPoint3.Y;
+            double x = startPoint.X;
+            double y = startPoint.Y;
+            double x2 = firstUnitPoint.X;
+            double y2 = firstUnitPoint.Y;
+            double x3 = secondUnitPoint.X;
+            double num = 0.0 - secondUnitPoint.Y;
+            double x4 = endPoint.X;
+            double y3 = endPoint.Y;
             double num2 = 1.0;
             double num3 = 0.0;
             double num4 = 0.0;
@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     double double_1 = (x * num2 * num2 * num2) + (x2 * 3.0 * num2 * num2 * num3) + (x3 * 3.0 * num2 * num3 * num3) + (x4 * num3 * num3 * num3);
                     double double_2 = (y * num2 * num2 * num2) + (y2 * 3.0 * num2 * num2 * num3) + (num * 3.0 * num2 * num3 * num3) + (y3 * num3 * num3 * num3);
-                    if (CircleHelper.PointInPoint(new UnitPoint(double_1, double_2), unitPoint4, double0))
+                    if (CircleHelper.PointInPoint(new UnitPoint(double_1, double_2), point, double0))
                     {
                         break;
                     }
@@ -152,7 +152,7 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
 
-        public static bool IsShapeSelfIntersectsForAll(IReadOnlyList<IDrawObject> firstDrawObjects, double double0, ref List<IDrawObject> secondDrawObjects)
+        public static bool IsShapeSelfIntersectsForAll(IReadOnlyList<IDrawObject> firstDrawObjects, double tolerance, ref List<IDrawObject> secondDrawObjects)
         {
             ArgumentNullException.ThrowIfNull(firstDrawObjects);
             ArgumentNullException.ThrowIfNull(secondDrawObjects);
@@ -166,7 +166,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
-                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
+                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject.ShapeParam, ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), tolerance))
                             {
                                 if (!secondDrawObjects.Contains(drawObject2))
                                 {
@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)drawObject2.ShapeParam, double0))
+                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineLineIntersection((LineParameter)drawObject.ShapeParam, (LineParameter)drawObject2.ShapeParam, tolerance))
                         {
                             if (!secondDrawObjects.Contains(drawObject2))
                             {
@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                         if (drawObject2.ObjectType == CommonEnums.EShape.Arc)
                         {
-                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersection(((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), double0))
+                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersection(((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), ((ArcParameter)drawObject2.ShapeParam).GetCurveParameter(), tolerance))
                             {
                                 if (!secondDrawObjects.Contains(drawObject2))
                                 {
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject2.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), double0))
+                        else if (drawObject2.ObjectType == CommonEnums.EShape.Line && !ShapeIntersectionHelper.IsValidLineCurveIntersetion((LineParameter)drawObject2.ShapeParam, ((ArcParameter)drawObject.ShapeParam).GetCurveParameter(), tolerance))
                         {
                             if (!secondDrawObjects.Contains(drawObject2))
                             {
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return secondDrawObjects.Count > 0;
         }
 
-        public static bool IsShapeSelfIntersectsForAllExtended(IReadOnlyList<IShapeParameter> firstShapeParameters, ref List<IShapeParameter> secondShapeParameters, double double0)
+        public static bool IsShapeSelfIntersectsForAllExtended(IReadOnlyList<IShapeParameter> firstShapeParameters, ref List<IShapeParameter> secondShapeParameters, double tolerance)
         {
             ArgumentNullException.ThrowIfNull(firstShapeParameters);
             ArgumentNullException.ThrowIfNull(secondShapeParameters);
@@ -241,7 +241,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         if (shapeParameter2 is LightCurveParameter)
                         {
-                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
+                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)shapeParameter2, tolerance))
                             {
                                 if (!secondShapeParameters.Contains(shapeParameter2))
                                 {
@@ -253,7 +253,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended((LightLineParameter)shapeParameter, (LightLineParameter)shapeParameter2, double0))
+                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended((LightLineParameter)shapeParameter, (LightLineParameter)shapeParameter2, tolerance))
                         {
                             if (!secondShapeParameters.Contains(shapeParameter2))
                             {
@@ -273,7 +273,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                         if (shapeParameter2 is LightCurveParameter)
                         {
-                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended((LightCurveParameter)shapeParameter, (LightCurveParameter)shapeParameter2, double0))
+                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended((LightCurveParameter)shapeParameter, (LightCurveParameter)shapeParameter2, tolerance))
                             {
                                 if (!secondShapeParameters.Contains(shapeParameter2))
                                 {
@@ -285,7 +285,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter2, (LightCurveParameter)shapeParameter, double0))
+                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter2, (LightCurveParameter)shapeParameter, tolerance))
                         {
                             if (!secondShapeParameters.Contains(shapeParameter2))
                             {
@@ -316,7 +316,7 @@ namespace SteelsFab.CadCam.Shared.Core
             };
         }
 
-        public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool? line, IDrawObject drawObject, ref UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint, double double0)
+        public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool? line, IDrawObject drawObject, ref UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint, double resolveTolerance)
         {
             ArgumentNullException.ThrowIfNull(drawObject);
             if (drawObject.ObjectType == CommonEnums.EShape.Arc)
@@ -328,17 +328,17 @@ namespace SteelsFab.CadCam.Shared.Core
                     case 0:
                         return ResolveIntersectionStatus.NonIntersecting;
                     case 1:
-                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, double0) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!arcParameter.StartPoint.IsEqual(firstUnitPoint) && !arcParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !arcParameter.EndPoint.IsEqual(firstUnitPoint) && !arcParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!arcParameter.StartPoint.IsEqual(firstUnitPoint) && !arcParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !arcParameter.EndPoint.IsEqual(firstUnitPoint) && !arcParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
                         return ResolveIntersectionStatus.NonIntersecting;
                     default:
-                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, double0) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!arcParameter.StartPoint.IsEqual(firstUnitPoint) && !arcParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !arcParameter.EndPoint.IsEqual(firstUnitPoint) && !arcParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!arcParameter.StartPoint.IsEqual(firstUnitPoint) && !arcParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !arcParameter.EndPoint.IsEqual(firstUnitPoint) && !arcParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
-                        if ((!line.LineParam.StartPoint.IsEqual(secondUnitPoint) && !line.LineParam.StartPoint.IsConnected(secondUnitPoint, double0) && !line.LineParam.EndPoint.IsEqual(secondUnitPoint) && !line.LineParam.EndPoint.IsConnected(secondUnitPoint, double0)) || (!arcParameter.StartPoint.IsEqual(secondUnitPoint) && !arcParameter.StartPoint.IsConnected(secondUnitPoint, double0) && !arcParameter.EndPoint.IsEqual(secondUnitPoint) && !arcParameter.EndPoint.IsConnected(secondUnitPoint, double0)))
+                        if ((!line.LineParam.StartPoint.IsEqual(secondUnitPoint) && !line.LineParam.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !line.LineParam.EndPoint.IsEqual(secondUnitPoint) && !line.LineParam.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)) || (!arcParameter.StartPoint.IsEqual(secondUnitPoint) && !arcParameter.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !arcParameter.EndPoint.IsEqual(secondUnitPoint) && !arcParameter.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
@@ -353,13 +353,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 switch (resolveIntersectionStatus)
                 {
                     case ResolveIntersectionStatus.IsIntersecting:
-                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, double0) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!lineParameter.StartPoint.IsEqual(firstUnitPoint) && !lineParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !lineParameter.EndPoint.IsEqual(firstUnitPoint) && !lineParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!lineParameter.StartPoint.IsEqual(firstUnitPoint) && !lineParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !lineParameter.EndPoint.IsEqual(firstUnitPoint) && !lineParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
                         return ResolveIntersectionStatus.NonIntersecting;
                     case ResolveIntersectionStatus.Parallel:
-                        resolveIntersectionStatus = LineHelper.GetParallelLinesIntersectionType(line.LineParam, lineParameter, double0, ref firstUnitPoint);
+                        resolveIntersectionStatus = LineHelper.GetParallelLinesIntersectionType(line.LineParam, lineParameter, resolveTolerance, ref firstUnitPoint);
                         break;
                     case ResolveIntersectionStatus.NonIntersecting:
                     case ResolveIntersectionStatus.Shape1InsideShape2:
@@ -375,22 +375,22 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 CurveParameter curveParameter = (CurveParameter)drawObject.ShapeParam;
                 ArgumentNullException.ThrowIfNull(line);
-                switch (IntersectionHelper.CurveLineIntersection(curveParameter, line.LineParam, double0, ref firstUnitPoint, ref secondUnitPoint))
+                switch (IntersectionHelper.CurveLineIntersection(curveParameter, line.LineParam, resolveTolerance, ref firstUnitPoint, ref secondUnitPoint))
                 {
                     case 0:
                         return ResolveIntersectionStatus.NonIntersecting;
                     case 1:
-                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, double0) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
                         return ResolveIntersectionStatus.NonIntersecting;
                     default:
-                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, double0) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                        if ((!line.LineParam.StartPoint.IsEqual(firstUnitPoint) && !line.LineParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !line.LineParam.EndPoint.IsEqual(firstUnitPoint) && !line.LineParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
-                        if ((!line.LineParam.StartPoint.IsEqual(secondUnitPoint) && !line.LineParam.StartPoint.IsConnected(secondUnitPoint, double0) && !line.LineParam.EndPoint.IsEqual(secondUnitPoint) && !line.LineParam.EndPoint.IsConnected(secondUnitPoint, double0)) || (!curveParameter.StartPoint.IsEqual(secondUnitPoint) && !curveParameter.StartPoint.IsConnected(secondUnitPoint, double0) && !curveParameter.EndPoint.IsEqual(secondUnitPoint) && !curveParameter.EndPoint.IsConnected(secondUnitPoint, double0)))
+                        if ((!line.LineParam.StartPoint.IsEqual(secondUnitPoint) && !line.LineParam.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !line.LineParam.EndPoint.IsEqual(secondUnitPoint) && !line.LineParam.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)) || (!curveParameter.StartPoint.IsEqual(secondUnitPoint) && !curveParameter.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !curveParameter.EndPoint.IsEqual(secondUnitPoint) && !curveParameter.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)))
                         {
                             firstUnitPoint = secondUnitPoint;
                             return ResolveIntersectionStatus.IsIntersecting;
@@ -401,29 +401,29 @@ namespace SteelsFab.CadCam.Shared.Core
             return ResolveIntersectionStatus.NonIntersecting;
         }
 
-        public static ResolveIntersectionStatus IsIntersectsWithCurve(CurveTool? curve, IDrawObject drawObject, ref UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint, double double0)
+        public static ResolveIntersectionStatus IsIntersectsWithCurve(CurveTool? curve, IDrawObject drawObject, ref UnitPoint firstUnitPoint, ref UnitPoint secondUnitPoint, double resolveTolerance)
         {
             ArgumentNullException.ThrowIfNull(drawObject);
             if (drawObject.ObjectType == CommonEnums.EShape.Curve)
             {
                 CurveParameter curveParameter = (CurveParameter)drawObject.ShapeParam;
                 ArgumentNullException.ThrowIfNull(curve);
-                switch (IntersectionHelper.CurveCurveIntersection(curve.CurveParam, curveParameter, double0, ref firstUnitPoint, ref secondUnitPoint))
+                switch (IntersectionHelper.CurveCurveIntersection(curve.CurveParam, curveParameter, resolveTolerance, ref firstUnitPoint, ref secondUnitPoint))
                 {
                     case 0:
                         return ResolveIntersectionStatus.NonIntersecting;
                     case 1:
-                        if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, double0) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                        if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
                         return ResolveIntersectionStatus.NonIntersecting;
                     default:
-                        if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, double0) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                        if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!curveParameter.StartPoint.IsEqual(firstUnitPoint) && !curveParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curveParameter.EndPoint.IsEqual(firstUnitPoint) && !curveParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                         {
                             return ResolveIntersectionStatus.IsIntersecting;
                         }
-                        if ((!curve.CurveParam.StartPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(secondUnitPoint, double0) && !curve.CurveParam.EndPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(secondUnitPoint, double0)) || (!curveParameter.StartPoint.IsEqual(secondUnitPoint) && !curveParameter.StartPoint.IsConnected(secondUnitPoint, double0) && !curveParameter.EndPoint.IsEqual(secondUnitPoint) && !curveParameter.EndPoint.IsConnected(secondUnitPoint, double0)))
+                        if ((!curve.CurveParam.StartPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !curve.CurveParam.EndPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)) || (!curveParameter.StartPoint.IsEqual(secondUnitPoint) && !curveParameter.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !curveParameter.EndPoint.IsEqual(secondUnitPoint) && !curveParameter.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)))
                         {
                             firstUnitPoint = secondUnitPoint;
                             return ResolveIntersectionStatus.IsIntersecting;
@@ -433,22 +433,22 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             LineParameter lineParameter = (LineParameter)drawObject.ShapeParam;
             ArgumentNullException.ThrowIfNull(curve);
-            switch (IntersectionHelper.CurveLineIntersection(curve.CurveParam, lineParameter, double0, ref firstUnitPoint, ref secondUnitPoint))
+            switch (IntersectionHelper.CurveLineIntersection(curve.CurveParam, lineParameter, resolveTolerance, ref firstUnitPoint, ref secondUnitPoint))
             {
                 case 0:
                     return ResolveIntersectionStatus.NonIntersecting;
                 case 1:
-                    if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, double0) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!lineParameter.StartPoint.IsEqual(firstUnitPoint) && !lineParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !lineParameter.EndPoint.IsEqual(firstUnitPoint) && !lineParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                    if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!lineParameter.StartPoint.IsEqual(firstUnitPoint) && !lineParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !lineParameter.EndPoint.IsEqual(firstUnitPoint) && !lineParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                     {
                         return ResolveIntersectionStatus.IsIntersecting;
                     }
                     return ResolveIntersectionStatus.NonIntersecting;
                 default:
-                    if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, double0) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, double0)) || (!lineParameter.StartPoint.IsEqual(firstUnitPoint) && !lineParameter.StartPoint.IsConnected(firstUnitPoint, double0) && !lineParameter.EndPoint.IsEqual(firstUnitPoint) && !lineParameter.EndPoint.IsConnected(firstUnitPoint, double0)))
+                    if ((!curve.CurveParam.StartPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !curve.CurveParam.EndPoint.IsEqual(firstUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)) || (!lineParameter.StartPoint.IsEqual(firstUnitPoint) && !lineParameter.StartPoint.IsConnected(firstUnitPoint, resolveTolerance) && !lineParameter.EndPoint.IsEqual(firstUnitPoint) && !lineParameter.EndPoint.IsConnected(firstUnitPoint, resolveTolerance)))
                     {
                         return ResolveIntersectionStatus.IsIntersecting;
                     }
-                    if ((!curve.CurveParam.StartPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(secondUnitPoint, double0) && !curve.CurveParam.EndPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(secondUnitPoint, double0)) || (!lineParameter.StartPoint.IsEqual(secondUnitPoint) && !lineParameter.StartPoint.IsConnected(secondUnitPoint, double0) && !lineParameter.EndPoint.IsEqual(secondUnitPoint) && !lineParameter.EndPoint.IsConnected(secondUnitPoint, double0)))
+                    if ((!curve.CurveParam.StartPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !curve.CurveParam.EndPoint.IsEqual(secondUnitPoint) && !curve.CurveParam.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)) || (!lineParameter.StartPoint.IsEqual(secondUnitPoint) && !lineParameter.StartPoint.IsConnected(secondUnitPoint, resolveTolerance) && !lineParameter.EndPoint.IsEqual(secondUnitPoint) && !lineParameter.EndPoint.IsConnected(secondUnitPoint, resolveTolerance)))
                     {
                         return ResolveIntersectionStatus.IsIntersecting;
                     }

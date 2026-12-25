@@ -24,14 +24,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return list;
         }
 
-        public static IEnumerable<UnitPoint> Simplify(List<UnitPoint> unitPoints, float float0)
+        public static IEnumerable<UnitPoint> Simplify(List<UnitPoint> unitPoints, float simplifyTolerance)
         {
             System.ArgumentNullException.ThrowIfNull(unitPoints);
             Vertices vertices =
             [
                 .. unitPoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
             ];
-            Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float0);
+            Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, simplifyTolerance);
             return vertices2.ConvertAll(vector2_0 => new UnitPoint(vector2_0.X, vector2_0.Y));
         }
 

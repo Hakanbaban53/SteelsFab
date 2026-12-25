@@ -119,8 +119,8 @@ namespace SteelsFab.CadCam.Shared.Core
             ArcTool arc2 = ArcTool.GetArc(new ArcParameter(CenterPoint, InnerRadius, sAngle, eAngle));
             UnitPoint unitPoint = LineHelper.LineMidpoint(arc.ArcParam.StartPoint, arc2.ArcParam.StartPoint);
             ArcTool arc3 = ArcTool.GetArc(new ArcParameter(unitPoint, num, LineHelper.LineAngle(unitPoint, arc2.ArcParam.StartPoint), LineHelper.LineAngle(unitPoint, arc.ArcParam.StartPoint)));
-            UnitPoint unitPoint2 = LineHelper.LineMidpoint(arc.ArcParam.EndPoint, arc2.ArcParam.EndPoint);
-            ArcTool arc4 = ArcTool.GetArc(new ArcParameter(unitPoint2, num, LineHelper.LineAngle(unitPoint2, arc.ArcParam.EndPoint), LineHelper.LineAngle(unitPoint2, arc2.ArcParam.EndPoint)));
+            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(arc.ArcParam.EndPoint, arc2.ArcParam.EndPoint);
+            ArcTool arc4 = ArcTool.GetArc(new ArcParameter(firstUnitPoint, num, LineHelper.LineAngle(firstUnitPoint, arc.ArcParam.EndPoint), LineHelper.LineAngle(firstUnitPoint, arc2.ArcParam.EndPoint)));
             mDrawingObjects.Clear();
             mDrawingObjects.Add(arc);
             mDrawingObjects.Add(arc2);

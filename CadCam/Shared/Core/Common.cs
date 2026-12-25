@@ -829,24 +829,24 @@ namespace SteelsFab.CadCam.Shared.Core
             return DialogHelper.ShowMessage(null, text, title, buttons, icon);
         }
 
-        public static string DecodeEncodedNonAsciiCharacters(string string1)
+        public static string DecodeEncodedNonAsciiCharacters(string textString)
         {
-            if (string.IsNullOrEmpty(string1))
+            if (string.IsNullOrEmpty(textString))
             {
-                return string1;
+                return textString;
             }
-            if (dictionary_0.TryGetValue(string1, out string? value))
+            if (dictionary_0.TryGetValue(textString, out string? value))
             {
                 return value;
             }
-            int length = string1.Length;
+            int length = textString.Length;
             StringBuilder stringBuilder = new();
             for (int i = 0; i < length; i++)
             {
-                char c = string1[i];
-                if (c == '\\' && i + 6 < length && (string1[i + 1] == 'U' || string1[i + 1] == 'u') && string1[i + 2] == '+')
+                char c = textString[i];
+                if (c == '\\' && i + 6 < length && (textString[i + 1] == 'U' || textString[i + 1] == 'u') && textString[i + 2] == '+')
                 {
-                    string s = string1.Substring(i + 3, 4);
+                    string s = textString.Substring(i + 3, 4);
                     if (int.TryParse(s, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int result))
                     {
                         c = (char)result;
@@ -858,7 +858,7 @@ namespace SteelsFab.CadCam.Shared.Core
             value = stringBuilder.ToString()
                 .Replace("%%d", '°'.ToString(), StringComparison.Ordinal)
                 .Replace("%%c", 'Ø'.ToString(), StringComparison.Ordinal);
-            dictionary_0.Add(string1, value);
+            dictionary_0.Add(textString, value);
             return value;
         }
     }

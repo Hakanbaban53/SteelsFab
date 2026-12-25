@@ -306,14 +306,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 num += (PolyLineParam.PolylinePoints[i].X + PolyLineParam.PolylinePoints[index].X) * num3;
                 num2 += (PolyLineParam.PolylinePoints[i].Y + PolyLineParam.PolylinePoints[index].Y) * num3;
             }
-            double num4 = Area();
-            if (!double.IsFinite(num4) || num4 <= double.Epsilon)
+            double area = Area();
+            if (!double.IsFinite(area) || area <= double.Epsilon)
             {
                 return Center;
             }
 
-            num4 *= 6.0;
-            num3 = 1.0 / num4;
+            area *= 6.0;
+            num3 = 1.0 / area;
             num *= num3;
             num2 *= num3;
             num = Math.Abs(num);

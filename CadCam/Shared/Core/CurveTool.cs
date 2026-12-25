@@ -128,10 +128,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             ShapeParam.Points = array;
             UnitPoint unitPoint_ = array[0];
-            UnitPoint unitPoint_2 = array[1];
-            UnitPoint unitPoint_3 = array[2];
-            CurveParam.StartAngle = LineHelper.LineAngle(unitPoint_2, unitPoint_);
-            CurveParam.EndAngle = LineHelper.LineAngle(unitPoint_2, unitPoint_3);
+            UnitPoint firstUnitPoint = array[1];
+            UnitPoint secondUnitPoint = array[2];
+            CurveParam.StartAngle = LineHelper.LineAngle(firstUnitPoint, unitPoint_);
+            CurveParam.EndAngle = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)
@@ -270,8 +270,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 return [.. list];
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
-            double num16 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
-            double num17 = (CurveParam.Radius * CurveParam.Radius / num16) - CurveParam.Radius;
+            double distance = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
+            double num17 = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
             List<UnitPoint> unitPoints = [];
             int num18 = list.Count - 1;
             for (int i = 1; i < num18; i++)
@@ -401,8 +401,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 return [.. list];
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
-            double num14 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
-            double num15 = (CurveParam.Radius * CurveParam.Radius / num14) - CurveParam.Radius;
+            double distance = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
+            double num15 = (CurveParam.Radius * CurveParam.Radius / distance) - CurveParam.Radius;
             List<UnitPoint> unitPoints = [];
             int num16 = list.Count - 1;
             for (int i = 1; i < num16; i++)

@@ -58,26 +58,26 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             UnitPoint unitPoint = camShape.BoundingBoxCenter;
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camShape.Clone();
-            int int_0 = 0;
+            int angle = 0;
             int num = 0;
-            int num2 = 5;
-            while (num2 < 360)
+            int degree = 5;
+            while (degree < 360)
             {
-                CAMShapeTool cAMShapeTool2 = CAMShapeTool.NewRotation(camShape, num2, unitPoint, num);
+                CAMShapeTool cAMShapeTool2 = CAMShapeTool.NewRotation(camShape, degree, unitPoint, num);
                 if (cAMShapeTool.CurrentLocation.Width.Round(3) > cAMShapeTool2.CurrentLocation.Width.Round(3))
                 {
-                    int_0 = num2;
+                    angle = degree;
                     cAMShapeTool = cAMShapeTool2;
                     cAMShapeTool.Rotation = 1;
                     cAMShapeTool.RotationAngle = 0.0;
                     cAMShapeTool.UpdateMeasurements();
                 }
-                num2 += 5;
+                degree += 5;
                 num++;
             }
             commonCutTypes.ForEach(commonCutType =>
             {
-                commonCutType.Rotate(unitPoint, int_0);
+                commonCutType.Rotate(unitPoint, angle);
             });
             return new Tuple<CAMShapeTool, List<CommonCutType>>(cAMShapeTool, commonCutTypes);
         }

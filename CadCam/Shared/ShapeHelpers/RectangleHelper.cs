@@ -234,14 +234,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return unitPoint.X >= rectangleF0.Left && unitPoint.X <= rectangleF0.Right && unitPoint.Y >= rectangleF0.Top && unitPoint.Y <= rectangleF0.Bottom;
         }
 
-        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double double0)
+        public static bool IsPointInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double num)
         {
-            return unitPoint.X.GreaterOrEqualsInPrecision(rectangleF0.Left, double0) && unitPoint.X.LessOrEqualsInPrecision(rectangleF0.Right, double0) && unitPoint.Y.GreaterOrEqualsInPrecision(rectangleF0.Top, double0) && unitPoint.Y.LessOrEqualsInPrecision(rectangleF0.Bottom, double0);
+            return unitPoint.X.GreaterOrEqualsInPrecision(rectangleF0.Left, num) && unitPoint.X.LessOrEqualsInPrecision(rectangleF0.Right, num) && unitPoint.Y.GreaterOrEqualsInPrecision(rectangleF0.Top, num) && unitPoint.Y.LessOrEqualsInPrecision(rectangleF0.Bottom, num);
         }
 
-        public static bool IsPointOnOrInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double double0)
+        public static bool IsPointOnOrInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double num)
         {
-            return IsPointInsideRectangle(rectangleF0, unitPoint, double0);
+            return IsPointInsideRectangle(rectangleF0, unitPoint, num);
         }
 
         public static IReadOnlyList<UnitPoint> GetBoundingBoxPoints(RectangleF rectangleF0)
@@ -256,13 +256,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        public static RectangleF Rotate(double double0, UnitPoint unitPoint, RectangleF rectangleF0)
+        public static RectangleF Rotate(double degree, UnitPoint unitPoint, RectangleF rectangleF0)
         {
             List<UnitPoint> rectanglePoints = GetRectanglePoints(rectangleF0);
-            UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(rectanglePoints[0], unitPoint, double0);
-            UnitPoint rotatedPoint2 = PointHelper.GetRotatedPoint(rectanglePoints[1], unitPoint, double0);
-            _ = PointHelper.GetRotatedPoint(rectanglePoints[2], unitPoint, double0);
-            UnitPoint rotatedPoint3 = PointHelper.GetRotatedPoint(rectanglePoints[3], unitPoint, double0);
+            UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(rectanglePoints[0], unitPoint, degree);
+            UnitPoint rotatedPoint2 = PointHelper.GetRotatedPoint(rectanglePoints[1], unitPoint, degree);
+            _ = PointHelper.GetRotatedPoint(rectanglePoints[2], unitPoint, degree);
+            UnitPoint rotatedPoint3 = PointHelper.GetRotatedPoint(rectanglePoints[3], unitPoint, degree);
             return new RectangleF(rotatedPoint.X, rotatedPoint.Y, rotatedPoint2.X - rotatedPoint.X, rotatedPoint3.Y - rotatedPoint.Y);
         }
 

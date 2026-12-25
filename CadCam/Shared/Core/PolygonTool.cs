@@ -322,8 +322,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
                     UnitPoint unitPoint_ = unitPoints[i];
-                    UnitPoint unitPoint_2 = unitPoints[nextIndex];
-                    UnitPoint unitPoint_3 = LineHelper.LineMidpoint(unitPoint_, unitPoint_2);
+                    UnitPoint secondUnitPoint = unitPoints[nextIndex];
+                    UnitPoint unitPoint_3 = LineHelper.LineMidpoint(unitPoint_, secondUnitPoint);
                     if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
                     {
                         list.Add(new MidPointSnapPoint(this, unitPoint_3));
@@ -380,8 +380,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 int nextIndex = ShapeHelper.GetNextIndex(i, unitPoints.Count);
                 UnitPoint unitPoint_ = unitPoints[i];
-                UnitPoint unitPoint_2 = unitPoints[nextIndex];
-                UnitPoint unitPoint_3 = LineHelper.LineMidpoint(unitPoint_, unitPoint_2);
+                UnitPoint secondUnitPoint = unitPoints[nextIndex];
+                UnitPoint unitPoint_3 = LineHelper.LineMidpoint(unitPoint_, secondUnitPoint);
                 list.Add(new VertexSnapPoint(this, unitPoint_3));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);

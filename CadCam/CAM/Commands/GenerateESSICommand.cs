@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private List<string> Method2(string string_3, string string_4)
+        private List<string> Method2(string exportDirectory, string exportFileNameOnly)
         {
             Configuration configuration = Configuration.GetConfiguration();
             Workspace.SaveShapesToMultiSheetDirectory();
@@ -125,7 +125,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             string fileNamePrefix = configuration.PdfExportSettings.FileNamePrefix;
             int fileCounter = configuration.PdfExportSettings.FileCounter;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration, CommonEnums.FileExtension.ESSI);
-            bool bool_0 = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(string_4.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
+            bool bool_0 = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(exportFileNameOnly.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
             string[] string_6 = new string[Workspace.MultiSheetFileNames.Count];
             SheetHelper.ExecuteOnSheetsInSquence(Workspace, (wpfcamCanvas_0, sheetInfo_0, num, flag) =>
             {
@@ -133,20 +133,20 @@ namespace SteelsFab.CadCam.CAM.Commands
                 wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
                 wpfcamCanvas_0.LoadRemnantFromSheetInfo(sheetInfo_0);
                 Workspace.RebuildCanvasGeometry();
-                string text = Path.Combine(string_3, $"{string_4}.mpg");
+                string text = Path.Combine(exportDirectory, $"{exportFileNameOnly}.mpg");
                 if (bool_0)
                 {
                     fileCounter++;
-                    text = Path.Combine(string_3, $"{fileNamePrefix}{fileCounter}.mpg".Trim()).Trim();
+                    text = Path.Combine(exportDirectory, $"{fileNamePrefix}{fileCounter}.mpg".Trim()).Trim();
                 }
                 else if (flag)
                 {
                     string arg = (num + 1).ToString(System.Globalization.CultureInfo.CurrentCulture);
-                    text = Path.Combine(string_3, $"{string_4}-{arg}.mpg");
+                    text = Path.Combine(exportDirectory, $"{exportFileNameOnly}-{arg}.mpg");
                 }
                 else
                 {
-                    text = Path.Combine(string_3, $"{string_4}.mpg");
+                    text = Path.Combine(exportDirectory, $"{exportFileNameOnly}.mpg");
                 }
                 if (configuration.RoundESSI)
                 {
@@ -198,25 +198,25 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
-        private void Method4(string string_3)
+        private void Method4(string fileName)
         {
             GenerateESSICommand generateESSICommand = new()
             {
                 CurrentCanvas = Workspace
             };
-            generateESSICommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(string_3);
+            generateESSICommand.GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(fileName);
         }
 
-        private void Method5(string string_3)
+        private void Method5(string fileName)
         {
             GenerateESSICommand generateESSICommand = new()
             {
                 CurrentCanvas = Workspace
             };
-            generateESSICommand.GenerateEssiCodeAsPerV6OrV7(string_3);
+            generateESSICommand.GenerateEssiCodeAsPerV6OrV7(fileName);
         }
 
-        public void GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(string string3)
+        public void GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(string fileName)
         {
             if (Workspace.ToolPath.Count <= 0 || Workspace.CurrentSheetReplicateCount == 0)
             {
@@ -459,8 +459,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 _ = stringBuilder.AppendLine("8");
             }
-            using Stream stream = new FileStream(string3, FileMode.Create);
-            if (File.Exists(string3))
+            using Stream stream = new FileStream(fileName, FileMode.Create);
+            if (File.Exists(fileName))
             {
                 using StreamWriter streamWriter = new(stream);
                 streamWriter.Write(stringBuilder.ToString());
@@ -552,19 +552,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        public void GenerateEssiCodeAsPerV6OrV7(string string3)
+        public void GenerateEssiCodeAsPerV6OrV7(string fileName)
         {
             if (Method15())
             {
-                Method6(string3);
+                Method6(fileName);
             }
             else
             {
-                Method7(string3);
+                Method7(fileName);
             }
         }
 
-        private void Method6(string string_3)
+        private void Method6(string fileName)
         {
             if (Workspace.ToolPath.Count <= 0 || Workspace.CurrentSheetReplicateCount == 0)
             {
@@ -574,7 +574,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             StringBuilder stringBuilder_ = new();
             StringBuilder stringBuilder = new();
             StringBuilder stringBuilder_2 = new();
-            StringBuilder stringBuilder2 = new();
+            StringBuilder thirdStringBuilder = new();
             string value = string.Empty;
             string value2 = string.Empty;
             string value3 = string.Empty;
@@ -660,8 +660,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         unitPoint = new UnitPoint(double_, double_2);
                         _ = stringBuilder.AppendLine("5");
                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint3.LeadInPoint, ref unitPoint, ref double_, ref double_2));
-                        _ = stringBuilder2.AppendLine("6");
-                        Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                        _ = thirdStringBuilder.AppendLine("6");
+                        Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                         _ = stringBuilder.AppendLine("7");
                         UnitPoint[] polylinePoints = remnantTool.GetPolylinePoints(isAllPoints: true);
                         for (int j = 0; j < polylinePoints.Length; j++)
@@ -675,8 +675,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             _ = stringBuilder_2.AppendLine(Smethod6(leadPoint3.LeadOutPoint, ref unitPoint, ref double_, ref double_2));
                         }
-                        _ = stringBuilder2.AppendLine("8");
-                        Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                        _ = thirdStringBuilder.AppendLine("8");
+                        Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                         continue;
                     }
                     bool flag2 = false;
@@ -699,8 +699,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                             _ = stringBuilder.AppendLine("78");
                         }
                         _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2));
-                        _ = stringBuilder2.AppendLine("6");
-                        Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                        _ = thirdStringBuilder.AppendLine("6");
+                        Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                         _ = leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
                         if (configuration.BevelSetting.HeightControl)
                         {
@@ -743,7 +743,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         double double_6 = 0.0;
                         IDrawObject? leadInObject = leadPoint2.LeadInObject;
                         IDrawObject? drawObject2 = null;
-                        BevelCuttingType bevelCuttingType_2 = BevelCuttingType.Side;
+                        BevelCuttingType cut = BevelCuttingType.Side;
                         double double_7 = 0.0;
                         if (leadPoint2.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                         {
@@ -801,7 +801,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (k > 0)
                             {
                                 drawObject2 = list_[k - 1];
-                                bevelCuttingType_2 = BevelCuttingType.Side;
+                                cut = BevelCuttingType.Side;
                                 double_7 = 0.0;
                                 if (flag && drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                 {
@@ -868,7 +868,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                         CurveTool curveTool = curve;
                                         if (!Smethod7(curveTool.CurveParam.StartPoint, unitPoint))
                                         {
-                                            empty2 = FormatEdgeBevel(drawObject2, double_7, bevelCuttingType_2);
+                                            empty2 = FormatEdgeBevel(drawObject2, double_7, cut);
                                             _ = stringBuilder_2.AppendLine(Smethod6(curveTool.CurveParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                                             if (flag4)
                                             {
@@ -930,7 +930,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                         ArcTool arcTool = arc;
                                         if (!Smethod7(arcTool.ArcParam.StartPoint, unitPoint))
                                         {
-                                            empty2 = FormatEdgeBevel(drawObject2, double_7, bevelCuttingType_2);
+                                            empty2 = FormatEdgeBevel(drawObject2, double_7, cut);
                                             _ = stringBuilder_2.AppendLine(Smethod6(arcTool.ArcParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                                             if (flag4)
                                             {
@@ -979,7 +979,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     continue;
                                 }
                                 empty2 = l == 0 && drawObject2 != null
-                                    ? FormatBevelAxes(drawObject2.ShapeParam.Bevel, double_7, bevelCuttingType_2)
+                                    ? FormatBevelAxes(drawObject2.ShapeParam.Bevel, double_7, cut)
                                     : (l <= 0) ? string_0 : FormatBevelAxes(drawObject3.ShapeParam.Bevel, double_5, bevelCuttingType);
                                 _ = stringBuilder_2.AppendLine(Smethod6(polylinePoints2[l], ref unitPoint, ref double_, ref double_2) + empty2);
                                 if (!flag4)
@@ -1024,7 +1024,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         if (leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking)
                         {
-                            _ = stringBuilder2.AppendLine("10");
+                            _ = thirdStringBuilder.AppendLine("10");
                         }
                         else
                         {
@@ -1081,9 +1081,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                                 }
                             }
-                            _ = stringBuilder2.AppendLine("8");
+                            _ = thirdStringBuilder.AppendLine("8");
                         }
-                        Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                        Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                     }
                     else
                     {
@@ -1123,8 +1123,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                             string value7 = "+0+0#" + text3 + text4.ToString();
                             _ = stringBuilder_2.AppendLine(value7);
                         }
-                        _ = stringBuilder2.AppendLine("6");
-                        Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                        _ = thirdStringBuilder.AppendLine("6");
+                        Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                         _ = leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
                         if (configuration.BevelSetting.HeightControl)
                         {
@@ -1603,7 +1603,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         if (leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking)
                         {
-                            _ = stringBuilder2.AppendLine("10");
+                            _ = thirdStringBuilder.AppendLine("10");
                         }
                         else
                         {
@@ -1668,9 +1668,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 Smethod8(ref stringBuilder_2, empty3);
                                 _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                             }
-                            _ = stringBuilder2.AppendLine("8");
+                            _ = thirdStringBuilder.AppendLine("8");
                         }
-                        Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                        Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                     }
                 }
                 else
@@ -1699,8 +1699,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         string value9 = "+0+0#" + text5 + text6.ToString();
                         _ = stringBuilder_2.AppendLine(value9);
                     }
-                    _ = stringBuilder2.AppendLine("6");
-                    Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                    _ = thirdStringBuilder.AppendLine("6");
+                    Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                     _ = leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking ? stringBuilder.AppendLine("9") : stringBuilder.AppendLine("7");
                     if (configuration.BevelSetting.HeightControl)
                     {
@@ -2009,7 +2009,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (leadPoint2.OperationMode == CommonEnums.EOperationMode.Marking)
                     {
-                        _ = stringBuilder2.AppendLine("10");
+                        _ = thirdStringBuilder.AppendLine("10");
                     }
                     else
                     {
@@ -2074,16 +2074,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                             Smethod8(ref stringBuilder_2, empty4);
                             _ = stringBuilder_2.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                         }
-                        _ = stringBuilder2.AppendLine("8");
+                        _ = thirdStringBuilder.AppendLine("8");
                     }
-                    Method9(stringBuilder, stringBuilder_2, stringBuilder2, stringBuilder_);
+                    Method9(stringBuilder, stringBuilder_2, thirdStringBuilder, stringBuilder_);
                 }
                 leadPoint = leadPoint2;
             }
-            Method10(string_3, stringBuilder_);
+            Method10(fileName, stringBuilder_);
         }
 
-        private void Method7(string string_3)
+        private void Method7(string fileName)
         {
             if (Workspace.ToolPath.Count <= 0 || Workspace.CurrentSheetReplicateCount == 0)
             {
@@ -2091,9 +2091,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             Configuration configuration = Configuration.GetConfiguration();
             StringBuilder stringBuilder = new();
-            StringBuilder stringBuilder2 = new();
-            StringBuilder stringBuilder3 = new();
-            StringBuilder stringBuilder4 = new();
+            StringBuilder firstStringBuilder = new();
+            StringBuilder secondStringBuilder = new();
+            StringBuilder thirdStringBuilder = new();
             string value = string.Empty;
             string value2 = string.Empty;
             string value3 = string.Empty;
@@ -2155,36 +2155,36 @@ namespace SteelsFab.CadCam.CAM.Commands
                     LeadPoint leadPoint2 = leadPoint;
                     RemnantTool remnantTool = (RemnantTool)leadPoint2.DrawObjects.First();
                     unitPoint = new UnitPoint(double_, double_2);
-                    _ = stringBuilder2.AppendLine("5");
-                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2));
-                    _ = stringBuilder4.AppendLine("6");
-                    Method9(stringBuilder2, stringBuilder3, stringBuilder4, stringBuilder);
-                    _ = stringBuilder2.AppendLine("7");
+                    _ = firstStringBuilder.AppendLine("5");
+                    _ = secondStringBuilder.AppendLine(Smethod6(leadPoint2.LeadInPoint, ref unitPoint, ref double_, ref double_2));
+                    _ = thirdStringBuilder.AppendLine("6");
+                    Method9(firstStringBuilder, secondStringBuilder, thirdStringBuilder, stringBuilder);
+                    _ = firstStringBuilder.AppendLine("7");
                     UnitPoint[] polylinePoints = remnantTool.GetPolylinePoints(isAllPoints: true);
                     for (int j = 0; j < polylinePoints.Length; j++)
                     {
                         if (!Smethod3(polylinePoints[j], unitPoint))
                         {
-                            _ = stringBuilder3.AppendLine(Smethod6(polylinePoints[j], ref unitPoint, ref double_, ref double_2));
+                            _ = secondStringBuilder.AppendLine(Smethod6(polylinePoints[j], ref unitPoint, ref double_, ref double_2));
                         }
                     }
                     if (!Smethod7(leadPoint2.LeadOutPoint, unitPoint))
                     {
-                        _ = stringBuilder3.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2));
+                        _ = secondStringBuilder.AppendLine(Smethod6(leadPoint2.LeadOutPoint, ref unitPoint, ref double_, ref double_2));
                     }
-                    _ = stringBuilder4.AppendLine("8");
-                    Method9(stringBuilder2, stringBuilder3, stringBuilder4, stringBuilder);
+                    _ = thirdStringBuilder.AppendLine("8");
+                    Method9(firstStringBuilder, secondStringBuilder, thirdStringBuilder, stringBuilder);
                     continue;
                 }
                 _ = leadPoint.OriginalDrawObject;
                 unitPoint = new UnitPoint(double_, double_2);
-                _ = stringBuilder2.AppendLine("5");
-                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2));
-                _ = stringBuilder4.AppendLine("6");
-                Method9(stringBuilder2, stringBuilder3, stringBuilder4, stringBuilder);
+                _ = firstStringBuilder.AppendLine("5");
+                _ = secondStringBuilder.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2));
+                _ = thirdStringBuilder.AppendLine("6");
+                Method9(firstStringBuilder, secondStringBuilder, thirdStringBuilder, stringBuilder);
                 _ = leadPoint.OperationMode == CommonEnums.EOperationMode.Marking
-                    ? stringBuilder2.AppendLine("9")
-                    : stringBuilder2.AppendLine("7");
+                    ? firstStringBuilder.AppendLine("9")
+                    : firstStringBuilder.AppendLine("7");
                 UnitPoint unitPoint_2 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
                 if (leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
@@ -2197,12 +2197,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 X = unitPoint.XWhole,
                                 Y = unitPoint.YWhole
                             };
-                            _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + "+" + empty2);
+                            _ = secondStringBuilder.AppendLine(Smethod6(unitPoint_2, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_3) + "+" + empty2);
                         }
                     }
                     else if (!leadPoint.LeadInPoint.EqualsInPrecision4(unitPoint))
                     {
-                        _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
+                        _ = secondStringBuilder.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                     }
                 }
                 else if (leadPoint.IsLeadInAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
@@ -2214,12 +2214,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                             X = unitPoint.XWhole,
                             Y = unitPoint.YWhole
                         };
-                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_2, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + "+" + empty2);
+                        _ = secondStringBuilder.AppendLine(Smethod6(unitPoint_2, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadInArcCenterPoint, ref unitPoint_4) + "+" + empty2);
                     }
                 }
                 else if (!leadPoint.LeadInPoint.EqualsInPrecision4(unitPoint))
                 {
-                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
+                    _ = secondStringBuilder.AppendLine(Smethod6(leadPoint.LeadInPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                 }
                 List<IDrawObject> list_ = leadPoint.DrawObjects;
                 ShapeHelper.ArrangeShapesInStartEndFormat(ref list_);
@@ -2237,14 +2237,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 CurveTool curveTool = curve;
                                 if (!Smethod7(curveTool.CurveParam.StartPoint, unitPoint))
                                 {
-                                    _ = stringBuilder3.AppendLine(Smethod6(curveTool.CurveParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
+                                    _ = secondStringBuilder.AppendLine(Smethod6(curveTool.CurveParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                                 }
                                 UnitPoint unitPoint_7 = new()
                                 {
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool.CurveParam.CenterPoint, ref unitPoint_7) + ((curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = secondStringBuilder.AppendLine(Smethod6(curveTool.CurveParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(curveTool.CurveParam.CenterPoint, ref unitPoint_7) + ((curveTool.CurveParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 continue;
                             }
                         case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
@@ -2253,14 +2253,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 UnitPoint unitPoint_6 = leadPoint.IsLiloPointOnShapeDifferent ? leadPoint.LiPointOnShape : leadPoint.LiloPointOnShape;
                                 if (!Smethod7(unitPoint_6, unitPoint))
                                 {
-                                    _ = stringBuilder3.AppendLine(Smethod6(unitPoint_6, ref unitPoint, ref double_, ref double_2) + empty2);
+                                    _ = secondStringBuilder.AppendLine(Smethod6(unitPoint_6, ref unitPoint, ref double_, ref double_2) + empty2);
                                 }
                                 UnitPoint unitPoint2 = new()
                                 {
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + empty2);
+                                _ = secondStringBuilder.AppendLine(Smethod5(unitPoint_, ref unitPoint_) + Smethod5(circleTool.CircleParam.CenterPoint, ref unitPoint) + ((leadPoint.CuttingDirection == CommonEnums.ERotationDirection.CW) ? "-" : "+") + empty2);
                                 unitPoint = unitPoint2;
                                 continue;
                             }
@@ -2269,14 +2269,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 ArcTool arcTool = arc;
                                 if (!Smethod7(arcTool.ArcParam.StartPoint, unitPoint))
                                 {
-                                    _ = stringBuilder3.AppendLine(Smethod6(arcTool.ArcParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
+                                    _ = secondStringBuilder.AppendLine(Smethod6(arcTool.ArcParam.StartPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                                 }
                                 UnitPoint unitPoint_5 = new()
                                 {
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
+                                _ = secondStringBuilder.AppendLine(Smethod6(arcTool.ArcParam.EndPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(arcTool.ArcParam.CenterPoint, ref unitPoint_5) + ((arcTool.ArcParam.Direction == CommonEnums.EArc3PDirection.kCW) ? "-" : "+") + empty2);
                                 continue;
                             }
                         default:
@@ -2287,17 +2287,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         if (!Smethod7(polylinePoints2[l], unitPoint))
                         {
-                            _ = stringBuilder3.AppendLine(Smethod6(polylinePoints2[l], ref unitPoint, ref double_, ref double_2) + empty2);
+                            _ = secondStringBuilder.AppendLine(Smethod6(polylinePoints2[l], ref unitPoint, ref double_, ref double_2) + empty2);
                         }
                     }
                     if (k == list_.Count - 1 && !Smethod7(polylinePoints2[^1], unitPoint))
                     {
-                        _ = stringBuilder3.AppendLine(Smethod6(polylinePoints2[^1], ref unitPoint, ref double_, ref double_2) + empty2);
+                        _ = secondStringBuilder.AppendLine(Smethod6(polylinePoints2[^1], ref unitPoint, ref double_, ref double_2) + empty2);
                     }
                 }
                 if (leadPoint.OperationMode == CommonEnums.EOperationMode.Marking)
                 {
-                    _ = stringBuilder4.AppendLine("10");
+                    _ = thirdStringBuilder.AppendLine("10");
                 }
                 else
                 {
@@ -2312,19 +2312,19 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 {
                                     if (!Smethod7(unitPoint_8, unitPoint))
                                     {
-                                        _ = stringBuilder3.AppendLine(Smethod6(unitPoint_8, ref unitPoint, ref double_, ref double_2) + empty2);
+                                        _ = secondStringBuilder.AppendLine(Smethod6(unitPoint_8, ref unitPoint, ref double_, ref double_2) + empty2);
                                     }
                                     UnitPoint unitPoint_9 = new()
                                     {
                                         X = unitPoint.XWhole,
                                         Y = unitPoint.YWhole
                                     };
-                                    _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + "+" + empty2);
+                                    _ = secondStringBuilder.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_9) + "+" + empty2);
                                 }
                             }
                             else if (leadPoint.LeadOutLength > 0.0)
                             {
-                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
+                                _ = secondStringBuilder.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                             }
                         }
                         else if (leadPoint.IsLeadOutAsArcSelected && leadPoint.OperationMode != CommonEnums.EOperationMode.Marking)
@@ -2333,58 +2333,58 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 if (!Smethod7(unitPoint_8, unitPoint))
                                 {
-                                    _ = stringBuilder3.AppendLine(Smethod6(unitPoint_8, ref unitPoint, ref double_, ref double_2) + empty2);
+                                    _ = secondStringBuilder.AppendLine(Smethod6(unitPoint_8, ref unitPoint, ref double_, ref double_2) + empty2);
                                 }
                                 UnitPoint unitPoint_10 = new()
                                 {
                                     X = unitPoint.XWhole,
                                     Y = unitPoint.YWhole
                                 };
-                                _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + "+" + empty2);
+                                _ = secondStringBuilder.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + Smethod5(leadPoint.LeadOutArcCenterPoint, ref unitPoint_10) + "+" + empty2);
                             }
                         }
                         else if (leadPoint.LeadOutLength > 0.0)
                         {
-                            _ = stringBuilder3.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
+                            _ = secondStringBuilder.AppendLine(Smethod6(leadPoint.LeadOutPoint, ref unitPoint, ref double_, ref double_2) + empty2);
                         }
                     }
-                    _ = stringBuilder4.AppendLine("8");
+                    _ = thirdStringBuilder.AppendLine("8");
                 }
-                Method9(stringBuilder2, stringBuilder3, stringBuilder4, stringBuilder);
+                Method9(firstStringBuilder, secondStringBuilder, thirdStringBuilder, stringBuilder);
             }
-            Method10(string_3, stringBuilder);
+            Method10(fileName, stringBuilder);
         }
 
-        private static void Method9(StringBuilder stringBuilder_0, StringBuilder stringBuilder_1, StringBuilder stringBuilder_2, StringBuilder stringBuilder_3)
+        private static void Method9(StringBuilder firstStringBuilder, StringBuilder secondStringBuilder, StringBuilder thirdStringBuilder, StringBuilder fourthStringBuilder)
         {
-            if (stringBuilder_1.IsNullOrEmpty())
+            if (secondStringBuilder.IsNullOrEmpty())
             {
-                _ = stringBuilder_0.Clear();
-                _ = stringBuilder_2.Clear();
+                _ = firstStringBuilder.Clear();
+                _ = thirdStringBuilder.Clear();
                 return;
             }
-            if (!stringBuilder_0.IsNullOrEmpty())
+            if (!firstStringBuilder.IsNullOrEmpty())
             {
-                _ = stringBuilder_3.AppendLine(stringBuilder_0.ToString().Trim());
-                _ = stringBuilder_0.Clear();
+                _ = fourthStringBuilder.AppendLine(firstStringBuilder.ToString().Trim());
+                _ = firstStringBuilder.Clear();
             }
-            _ = stringBuilder_3.AppendLine(stringBuilder_1.ToString().Trim());
-            if (!stringBuilder_2.IsNullOrEmpty())
+            _ = fourthStringBuilder.AppendLine(secondStringBuilder.ToString().Trim());
+            if (!thirdStringBuilder.IsNullOrEmpty())
             {
-                _ = stringBuilder_3.AppendLine(stringBuilder_2.ToString().Trim());
-                _ = stringBuilder_2.Clear();
+                _ = fourthStringBuilder.AppendLine(thirdStringBuilder.ToString().Trim());
+                _ = thirdStringBuilder.Clear();
             }
-            _ = stringBuilder_1.Clear();
+            _ = secondStringBuilder.Clear();
         }
 
-        private static void Method10(string string_3, StringBuilder stringBuilder)
+        private static void Method10(string fileName, StringBuilder stringBuilder)
         {
-            if (string.IsNullOrEmpty(string_3) || stringBuilder.IsNullOrEmpty())
+            if (string.IsNullOrEmpty(fileName) || stringBuilder.IsNullOrEmpty())
             {
                 return;
             }
-            using Stream stream = new FileStream(string_3, FileMode.Create);
-            if (File.Exists(string_3))
+            using Stream stream = new FileStream(fileName, FileMode.Create);
+            if (File.Exists(fileName))
             {
                 using StreamWriter streamWriter = new(stream);
                 streamWriter.Write(stringBuilder.ToString());
