@@ -326,8 +326,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     return detectErrorResult;
                 }
-                ContourChainBuilder closeShapeHelperV = new();
-                CloseShapeTestResult closeShapeTestResult = closeShapeHelperV.IsCloseShape(toleranceValue, quadrantMatrix);
+                CloseShapeTestResult closeShapeTestResult = ContourChainBuilder.IsCloseShape(toleranceValue, quadrantMatrix);
                 if (closeShapeTestResult.IsPassed)
                 {
                     List<MultipleParentErrorToolData>? list3 = Method11(closeShapeTestResult.CloseShapes);

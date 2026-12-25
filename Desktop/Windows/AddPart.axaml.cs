@@ -975,8 +975,7 @@ namespace SteelsFab.Desktop.Windows
         {
             list_3 = [];
             list_2.FilterShapes(out List<IDrawObject> list, out List<IDrawObject> list_4, out List<IDrawObject> list_5);
-            ContourChainBuilder closeShapeHelperV = new();
-            List<CloseShapeTool>? closeShapes = closeShapeHelperV.GetCloseShapes(CurrentConfiguration.ToleranceValue, bool0: false, bool1: false, list);
+            List<CloseShapeTool>? closeShapes = ContourChainBuilder.GetCloseShapes(CurrentConfiguration.ToleranceValue, includeMarking: false, includeOpenShapes: false, list);
             if (closeShapes.IsNullOrEmpty())
             {
                 return [];

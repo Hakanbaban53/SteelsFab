@@ -1501,7 +1501,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return OffsetContourKeepingLoops(offsetShape_0, closeShapeTool_0);
             }
             List<IDrawObject> list_ = SplitIntoOpenSegments(drawingObjects);
-            List<CloseShapeTool>? closeShapes = new ContourChainBuilder().GetCloseShapes(list_);
+            List<CloseShapeTool>? closeShapes = ContourChainBuilder.GetCloseShapes(list_);
             if (closeShapes.IsNullOrEmpty())
             {
                 return null;

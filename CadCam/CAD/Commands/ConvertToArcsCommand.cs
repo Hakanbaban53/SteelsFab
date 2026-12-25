@@ -294,7 +294,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         return;
                     }
 
-                    List<List<IDrawObject>>? contours = new ContourChainBuilder().GetContours(bool0: true, double_1, quadrantMatrix_, nestingTaskContext_0.CancellationToken);
+                    List<List<IDrawObject>>? contours = ContourChainBuilder.GetContours(keepOpenChains: true, double_1, quadrantMatrix_, nestingTaskContext_0.CancellationToken);
                     switch (keyValuePair_0.Key)
                     {
                         case CommonEnums.EOperationMode.Cutting:

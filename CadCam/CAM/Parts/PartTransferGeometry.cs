@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.Parts
 
             List<IDrawObject> source = geometry.CloneWithSameId();
             List<IDrawObject> cutting = geometry.Where(shape => shape.OperationMode.Mode == Operation.Cutting).ToList().CloneWithSameId();
-            List<CloseShapeTool>? contours = new ContourChainBuilder().GetCloseShapes(tolerance, cutting);
+            List<CloseShapeTool>? contours = ContourChainBuilder.GetCloseShapes(tolerance, cutting);
             return contours is { Count: > 0 } ? new PartTransferGeometry(source, contours.Count, tolerance) : null;
         }
 

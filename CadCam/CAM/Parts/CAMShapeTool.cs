@@ -328,10 +328,9 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         private void Method0(double double_0, List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2, List<IDrawObject>? list_3 = null, bool bool_0 = false, CAMShapeToolOptions? camshapeToolOptions_0 = null)
         {
-            ContourChainBuilder closeShapeHelperV = new();
             List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(list_1);
             List<CloseShapeTool> openCloseShapes = OpenShapeHelper.GetOpenCloseShapes(list_2);
-            List<CloseShapeTool>? list_4 = double.IsNaN(double_0) ? closeShapeHelperV.GetCloseShapes(list_0) : closeShapeHelperV.GetCloseShapes(double_0, list_0);
+            List<CloseShapeTool>? list_4 = double.IsNaN(double_0) ? ContourChainBuilder.GetCloseShapes(list_0) : ContourChainBuilder.GetCloseShapes(double_0, list_0);
             Method_1(list_4, markingCloseShapes, openCloseShapes, list_3, bool_0, camshapeToolOptions_0);
         }
 

@@ -162,8 +162,6 @@ SteelsCAM.CadCam.ConfigMeasurementUnitConverter
 SteelsCAM.CadCam.Configuration
 SteelsCAM.CadCam.Configuration+ConfigurationType
 SteelsCAM.CadCam.ConnectionHelper+Enum13
-SteelsCAM.CadCam.ContourChainBuilder+Enum11
-SteelsCAM.CadCam.ContourChainBuilder+Enum12
 SteelsCAM.CadCam.Controls.NumericTextBox.NumericTextBoxType
 SteelsCAM.CadCam.Controls.RulerControl.RulerAlignment
 SteelsCAM.CadCam.Controls.RulerControl.RulerOrientation

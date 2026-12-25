@@ -1,993 +1,455 @@
 using SteelsFab.CadCam.Shared.ShapeHelpers;
-using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class ContourChainBuilder
+    /// <summary>
+    /// Joins loose segments into chains, first inside each quadrant and then chain to chain, and reads closed contours from them.
+    /// </summary>
+    internal static class ContourChainBuilder
     {
-        private enum Enum11
+        /// <summary>How another chain attaches to the chain being built.</summary>
+        private enum Join
         {
-
+            None,
+            PrependReversed,
+            Prepend,
+            Append,
+            AppendReversed
         }
 
-        private enum Enum12
-        {
+        private readonly record struct ChainMatch(Join Join, int Index, double Gap);
 
+        private readonly record struct SegmentMatch(QuadrantDrawingObject Segment, int Index, double Gap);
+
+        public static CloseShapeTestResult IsCloseShape(double tolerance, QuadrantMatrix quadrantMatrix)
+        {
+            System.ArgumentNullException.ThrowIfNull(quadrantMatrix);
+            return quadrantMatrix.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : Test(tolerance, quadrantMatrix);
         }
 
-        private class ContourGap
+        /// <summary>The segments of each contour, followed by the shapes that are closed on their own.</summary>
+        public static List<List<IDrawObject>>? GetContours(bool keepOpenChains, double tolerance, QuadrantMatrix quadrantMatrix, CancellationToken cancellationToken)
         {
-            [field: CompilerGenerated]
-            public Enum12 Enum12_0
+            System.ArgumentNullException.ThrowIfNull(quadrantMatrix);
+            Dictionary<string, IDrawObject> closedShapes = [];
+            if (ChainQuadrants(tolerance, quadrantMatrix, closedShapes, cancellationToken) is not { } pieces
+                || !MergeChains(keepOpenChains, tolerance, pieces, out List<List<QuadrantDrawingObject>> contours, cancellationToken)
+                || contours.Count == 0)
             {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
+                return null;
             }
-
-            [field: CompilerGenerated]
-            public int Index
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public required QuadrantDrawingObject QuadrantDrawingObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
+            List<List<IDrawObject>> result = [.. contours.Select(Shapes)];
+            result.AddRange(closedShapes.Values.Select(shape => new List<IDrawObject> { shape }));
+            return result;
         }
 
-        private class ContourLink
+        public static List<CloseShapeTool>? GetCloseShapes(IReadOnlyList<IDrawObject> shapes)
         {
-            [field: CompilerGenerated]
-            public int Index
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public double Double_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public Enum11 Enum11_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public List<QuadrantDrawingObject> List_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            } = [];
+            return GetCloseShapes(Configuration.GetConfiguration().ToleranceValue, shapes);
         }
 
-        private Dictionary<string, IDrawObject>? dictionary_0;
-
-        private List<List<QuadrantDrawingObject>>? list_0;
-
-        public CloseShapeTestResult IsCloseShape(double double1, QuadrantMatrix quadrantMatrix0)
+        public static List<CloseShapeTool>? GetCloseShapes(double tolerance, IReadOnlyList<IDrawObject> shapes)
         {
-            System.ArgumentNullException.ThrowIfNull(quadrantMatrix0);
-            return quadrantMatrix0.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : Method_1(double1, quadrantMatrix0);
+            return GetCloseShapes(tolerance, includeMarking: false, includeOpenShapes: false, shapes);
         }
 
-        public List<List<IDrawObject>>? GetContours(bool bool0, double double1, QuadrantMatrix quadrantMatrix0, CancellationToken cancellationToken0)
+        public static List<CloseShapeTool>? GetCloseShapes(double tolerance, bool includeMarking, bool includeOpenShapes, IReadOnlyList<IDrawObject> shapes)
         {
-            dictionary_0 = [];
-            list_0 = [];
-            List<List<QuadrantDrawingObject>> list_ = [];
-            System.ArgumentNullException.ThrowIfNull(quadrantMatrix0);
-            foreach (KeyValuePair<string, Quadrant> quadrant in quadrantMatrix0.Quadrants)
+            List<IDrawObject> selected = (includeMarking, includeOpenShapes) switch
             {
-                quadrant.Value.IsProcessed = true;
-                if (!quadrant.Value.QuadrantDrawingObjects.IsNullOrEmpty())
+                (false, false) => shapes.ExcludeDrawingObjects(CommonEnums.EOperationMode.Marking, CommonEnums.EOperationMode.OpenShape),
+                (false, true) => shapes.ExcludeDrawingObjects(CommonEnums.EOperationMode.Marking),
+                (true, false) => shapes.ExcludeDrawingObjects(CommonEnums.EOperationMode.OpenShape),
+                _ => shapes.ExcludeDrawingObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Insert, CommonEnums.EShape.MText)
+            };
+            if (selected.IsNullOrEmpty())
+            {
+                return null;
+            }
+            List<QuadrantDrawingObject>? segments = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.CreateCloseShape, selected);
+            if (segments.IsNullOrEmpty() || QuadrantMatrixHelper.DistributeDrawingObjects(segments) is not { } matrix)
+            {
+                return null;
+            }
+            CloseShapeTestResult result = Test(tolerance, matrix);
+            return result.IsPassed ? result.CloseShapes : null;
+        }
+
+        /// <summary>Passes when every segment belongs to a closed contour that does not cross itself.</summary>
+        private static CloseShapeTestResult Test(double tolerance, QuadrantMatrix quadrantMatrix)
+        {
+            CloseShapeTestResult result = new();
+            Dictionary<string, IDrawObject> closedShapes = [];
+            List<List<QuadrantDrawingObject>> pieces = ChainQuadrants(tolerance, quadrantMatrix, closedShapes, CancellationToken.None)!;
+            if (!MergeChains(keepOpenChains: false, tolerance, pieces, out List<List<QuadrantDrawingObject>> contours, CancellationToken.None)
+                || pieces.Count > 0)
+            {
+                return result;
+            }
+            result.SelftIntersectingObjects = [.. contours
+                .Select(contour => FindSelfIntersections(tolerance, contour))
+                .Where(found => found.Count > 0)];
+            result.IsPassed = result.SelftIntersectingObjects.Count == 0;
+            if (result.IsPassed)
+            {
+                result.CloseShapes = CreateContours(contours);
+                result.CloseShapes.AddRange(CreateContours([.. closedShapes.Values]));
+            }
+            return result;
+        }
+
+        /// <summary>The chains found inside the quadrants, or null when cancelled.</summary>
+        private static List<List<QuadrantDrawingObject>>? ChainQuadrants(double tolerance, QuadrantMatrix quadrantMatrix,
+            Dictionary<string, IDrawObject> closedShapes, CancellationToken cancellationToken)
+        {
+            List<List<QuadrantDrawingObject>> chains = [];
+            foreach (Quadrant quadrant in quadrantMatrix.Quadrants.Values)
+            {
+                quadrant.IsProcessed = true;
+                if (!quadrant.QuadrantDrawingObjects.IsNullOrEmpty())
                 {
-                    if (Smethod0(cancellationToken0))
+                    if (cancellationToken.IsCancelled())
                     {
                         return null;
                     }
-                    Method3(double1, quadrant.Value, list_, cancellationToken0);
+                    ChainQuadrant(tolerance, quadrant, closedShapes, chains, cancellationToken);
                 }
             }
-
-            if (!Method5(bool0, double1, list_, cancellationToken0))
-            {
-                dictionary_0 = null;
-                list_0 = null;
-                return null;
-            }
-            List<List<IDrawObject>> list = Method27(list_0);
-            if (list.IsNullOrEmpty())
-            {
-                dictionary_0 = null;
-                list_0 = null;
-                return null;
-            }
-            foreach (IDrawObject value in dictionary_0.Values)
-            {
-                list.Add([value]);
-            }
-            dictionary_0 = null;
-            list_0 = null;
-            return list;
+            return chains;
         }
 
-        public List<CloseShapeTool>? GetCloseShapes(IReadOnlyList<IDrawObject> list1)
+        private static void ChainQuadrant(double tolerance, Quadrant quadrant, Dictionary<string, IDrawObject> closedShapes,
+            List<List<QuadrantDrawingObject>> chains, CancellationToken cancellationToken)
         {
-            return GetCloseShapes(Configuration.GetConfiguration().ToleranceValue, list1);
-        }
+            List<QuadrantDrawingObject> waiting = [.. quadrant.QuadrantDrawingObjects.Values];
+            Dictionary<string, object> ownIds = waiting.ToDictionary(segment => segment.Id, segment => (object)segment);
+            List<QuadrantDrawingObject> chain = [];
+            QuadrantDrawingObject? tip = null;
 
-        public List<CloseShapeTool>? GetCloseShapes(double double1, IReadOnlyList<IDrawObject> list1)
-        {
-            return GetCloseShapes(double1, bool0: false, bool1: false, list1);
-        }
-
-        public List<CloseShapeTool>? GetCloseShapes(double double1, bool bool0, bool bool1, IReadOnlyList<IDrawObject> list1)
-        {
-            List<IDrawObject> ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.EShape.Dimension, CommonEnums.EShape.Insert, CommonEnums.EShape.MText);
-            if (!bool0)
+            void EndChain()
             {
-                ienumerable_ = bool1 ? list1.ExcludeDrawingObjects(CommonEnums.EOperationMode.Marking) : list1.ExcludeDrawingObjects(CommonEnums.EOperationMode.Marking, CommonEnums.EOperationMode.OpenShape);
-            }
-            else if (!bool1)
-            {
-                ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.EOperationMode.OpenShape);
-            }
-            if (ienumerable_.IsNullOrEmpty())
-            {
-                return null;
-            }
-            List<QuadrantDrawingObject>? ienumerable_2 = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.CreateCloseShape, ienumerable_);
-            if (ienumerable_2.IsNullOrEmpty())
-            {
-                return null;
-            }
-            QuadrantMatrix? quadrantMatrix = QuadrantMatrixHelper.DistributeDrawingObjects(ienumerable_2);
-            return quadrantMatrix == null ? null : Method0(double1, quadrantMatrix);
-        }
-
-        private List<CloseShapeTool>? Method0(double double_1, QuadrantMatrix quadrantMatrix_0)
-        {
-            CloseShapeTestResult closeShapeTestResult = Method_1(double_1, quadrantMatrix_0);
-            return closeShapeTestResult.IsPassed ? closeShapeTestResult.CloseShapes : null;
-        }
-
-        private CloseShapeTestResult Method_1(double double_1, QuadrantMatrix quadrantMatrix_0)
-        {
-            CloseShapeTestResult closeShapeTestResult = new();
-            dictionary_0 = [];
-            list_0 = [];
-            List<List<QuadrantDrawingObject>> list = [];
-            foreach (KeyValuePair<string, Quadrant> quadrant in quadrantMatrix_0.Quadrants)
-            {
-                quadrant.Value.IsProcessed = true;
-                if (!quadrant.Value.QuadrantDrawingObjects.IsNullOrEmpty())
+                if (chain.Count > 0)
                 {
-                    Method2(double_1, quadrant.Value, list);
+                    chains.Add([.. chain]);
                 }
+                chain.Clear();
+                tip = null;
             }
 
-            bool flag = Method4(double_1, list);
-            closeShapeTestResult.IsPassed = flag && list.IsNullOrEmpty();
-            if (closeShapeTestResult.IsPassed)
+            while (waiting.Count > 0)
             {
-                closeShapeTestResult.SelftIntersectingObjects = Method25(double_1, list_0);
-                closeShapeTestResult.IsPassed = closeShapeTestResult.SelftIntersectingObjects.IsNullOrEmpty();
-            }
-            if (closeShapeTestResult.IsPassed)
-            {
-                closeShapeTestResult.CloseShapes = Method29(list_0);
-                closeShapeTestResult.CloseShapes.AddRange(Method31([.. dictionary_0.Values]));
-            }
-            dictionary_0 = null;
-            list_0 = null;
-            return closeShapeTestResult;
-        }
-
-        private void Method2(double double_1, Quadrant quadrant_0, List<List<QuadrantDrawingObject>> list_1)
-        {
-            Method3(double_1, quadrant_0, list_1, CancellationToken.None);
-        }
-
-        private void Method3(double double_1, Quadrant quadrant_0, List<List<QuadrantDrawingObject>> list_1, CancellationToken cancellationToken_0)
-        {
-            Dictionary<string, object> dictionary = [];
-            List<QuadrantDrawingObject> list = [.. quadrant_0.QuadrantDrawingObjects.Values];
-            foreach (QuadrantDrawingObject item in list)
-            {
-                dictionary.Add(item.Id, item);
-            }
-            List<QuadrantDrawingObject> list2 = [];
-            QuadrantDrawingObject? quadrantDrawingObject = null;
-            while (true)
-            {
-                if (list.Count > 0)
+                if (cancellationToken.IsCancelled())
                 {
-                    if (Smethod0(cancellationToken_0))
+                    return;
+                }
+                if (tip == null)
+                {
+                    QuadrantDrawingObject start = waiting[0];
+                    waiting.RemoveAt(0);
+                    if (start.CloseShapeData.IsAlreadyCloseShape)
                     {
-                        break;
+                        _ = closedShapes.TryAdd(start.Id, start.DrawingObject);
+                        continue;
                     }
-                    if (quadrantDrawingObject == null)
+                    if (start.CloseShapeData.IsLeftOverObject)
                     {
-                        quadrantDrawingObject = list[0];
-                        list.RemoveAt(0);
-                        if (quadrantDrawingObject.CloseShapeData.IsAlreadyCloseShape)
-                        {
-                            Method22(quadrantDrawingObject);
-                            quadrantDrawingObject = null;
-                            continue;
-                        }
-                        if (quadrantDrawingObject.CloseShapeData.IsLeftOverObject)
-                        {
-                            quadrantDrawingObject = null;
-                            continue;
-                        }
-                        quadrantDrawingObject.CloseShapeData.IsLeftOverObject = true;
-                        list2.Add(quadrantDrawingObject);
+                        continue;
                     }
-                    List<QuadrantDrawingObject> sharedQuadrantDrawingObjects = QuadrantMatrixHelper.GetSharedQuadrantDrawingObjects(quadrant_0, quadrantDrawingObject, dictionary);
-                    ContourGap? @class = Method7(double_1, quadrantDrawingObject, list, sharedQuadrantDrawingObjects);
-                    if (@class != null)
-                    {
-                        @class.QuadrantDrawingObject_0.CloseShapeData.IsLeftOverObject = true;
-                        list2.Add(@class.QuadrantDrawingObject_0);
-                        switch (@class.Enum12_0)
-                        {
-                            case 0:
-                                list.RemoveAt(@class.Index);
-                                quadrantDrawingObject = @class.QuadrantDrawingObject_0;
-                                break;
-                            case (Enum12)2:
-                                Method23(list2, list_1);
-                                quadrantDrawingObject = null;
-                                list2.Clear();
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                    else
-                    {
-                        Method23(list2, list_1);
-                        quadrantDrawingObject = null;
-                        list2.Clear();
-                    }
+                    start.CloseShapeData.IsLeftOverObject = true;
+                    chain.Add(start);
+                    tip = start;
+                }
+
+                // A segment from a neighboring quadrant closes this chain; the chains are merged later.
+                List<QuadrantDrawingObject> neighbors = QuadrantMatrixHelper.GetSharedQuadrantDrawingObjects(quadrant, tip, ownIds);
+                if (FindNextSegment(tolerance, tip, waiting, neighbors) is not var (next, fromThisQuadrant))
+                {
+                    EndChain();
                     continue;
                 }
-                Method23(list2, list_1);
-                break;
-            }
-        }
-
-        private bool Method4(double double_1, List<List<QuadrantDrawingObject>> list_1)
-        {
-            List<QuadrantDrawingObject>? list = null;
-            while (list_1.Count > 0)
-            {
-                if (list == null)
+                next.Segment.CloseShapeData.IsLeftOverObject = true;
+                chain.Add(next.Segment);
+                if (fromThisQuadrant)
                 {
-                    list = list_1.First();
-                    list_1.RemoveAt(0);
-                }
-                ContourLink @class = Method6(double_1, list, list_1);
-                switch (@class.Enum11_0)
-                {
-                    case 0:
-                        if (Method13(double_1, list))
-                        {
-                            Method24(list);
-                            list = null;
-                            continue;
-                        }
-                        return false;
-                    case (Enum11)1:
-                        {
-                            for (int i = 0; i < @class.List_0.Count; i++)
-                            {
-                                list.Insert(0, @class.List_0[i]);
-                            }
-                            break;
-                        }
-                    case (Enum11)2:
-                        list.InsertRange(0, @class.List_0);
-                        break;
-                    case (Enum11)3:
-                        list.AddRange(@class.List_0);
-                        break;
-                    case (Enum11)4:
-                        {
-                            for (int num = @class.List_0.Count - 1; num >= 0; num--)
-                            {
-                                list.Add(@class.List_0[num]);
-                            }
-                            break;
-                        }
-                    default:
-                        break;
-                }
-                list_1.RemoveAt(@class.Index);
-            }
-            if (!list.IsNullOrEmpty())
-            {
-                if (Method13(double_1, list))
-                {
-                    Method24(list);
+                    waiting.RemoveAt(next.Index);
+                    tip = next.Segment;
                 }
                 else
                 {
-                    list_1.Add([.. list]);
+                    EndChain();
                 }
-                list.Clear();
+            }
+            EndChain();
+        }
+
+        /// <summary>A segment that touches exactly wins, then the nearest one; this quadrant wins ties.</summary>
+        private static (SegmentMatch Match, bool FromThisQuadrant)? FindNextSegment(double tolerance, QuadrantDrawingObject tip,
+            List<QuadrantDrawingObject> waiting, List<QuadrantDrawingObject> neighbors)
+        {
+            if (FindTouching(tip, waiting) is { } touching)
+            {
+                return (touching, true);
+            }
+            if (FindTouching(tip, neighbors) is { } touchingNeighbor)
+            {
+                return (touchingNeighbor, false);
+            }
+            SegmentMatch? nearest = FindNearest(tolerance, tip, waiting);
+            SegmentMatch? nearestNeighbor = FindNearest(tolerance, tip, neighbors);
+            return nearest is { } own && !(nearestNeighbor?.Gap < own.Gap)
+                ? (own, true)
+                : nearestNeighbor is { } other ? (other, false) : null;
+        }
+
+        private static bool CanJoinChain(QuadrantDrawingObject segment)
+        {
+            return !segment.CloseShapeData.IsLeftOverObject && !segment.CloseShapeData.IsAlreadyCloseShape;
+        }
+
+        private static SegmentMatch? FindTouching(QuadrantDrawingObject tip, List<QuadrantDrawingObject> candidates)
+        {
+            ParallelLoopResult search = Parallel.For(0, candidates.Count, (index, loop) =>
+            {
+                if (CanJoinChain(candidates[index]) && Touch(tip, candidates[index]))
+                {
+                    loop.Break();
+                }
+            });
+            return search.LowestBreakIteration is long first ? new SegmentMatch(candidates[(int)first], (int)first, 0.0) : null;
+        }
+
+        private static SegmentMatch? FindNearest(double tolerance, QuadrantDrawingObject tip, List<QuadrantDrawingObject> candidates)
+        {
+            SegmentMatch?[] matches = new SegmentMatch?[candidates.Count];
+            _ = Parallel.For(0, candidates.Count, index =>
+            {
+                if (CanJoinChain(candidates[index]) && FindGap(tolerance, tip, candidates[index]) is { } gap)
+                {
+                    matches[index] = new SegmentMatch(candidates[index], index, gap);
+                }
+            });
+            return matches.Where(match => match != null).MinBy(match => match!.Value.Gap);
+        }
+
+        /// <summary>
+        /// Merges the pieces into contours, removing them from <paramref name="pieces"/>. An open chain stays in
+        /// <paramref name="pieces"/>; unless open chains are kept, one that stops in the middle of the work fails the merge.
+        /// </summary>
+        private static bool MergeChains(bool keepOpenChains, double tolerance, List<List<QuadrantDrawingObject>> pieces,
+            out List<List<QuadrantDrawingObject>> contours, CancellationToken cancellationToken)
+        {
+            contours = [];
+            List<QuadrantDrawingObject>? chain = null;
+            while (pieces.Count > 0)
+            {
+                if (cancellationToken.IsCancelled())
+                {
+                    return false;
+                }
+                if (chain == null)
+                {
+                    chain = pieces[0];
+                    pieces.RemoveAt(0);
+                }
+                ChainMatch match = FindNextChain(tolerance, chain, pieces);
+                if (cancellationToken.IsCancelled())
+                {
+                    return false;
+                }
+                if (match.Join == Join.None)
+                {
+                    if (!keepOpenChains && !IsClosed(tolerance, chain))
+                    {
+                        return false;
+                    }
+                    if (chain.Count > 0)
+                    {
+                        contours.Add([.. chain]);
+                    }
+                    chain = null;
+                    continue;
+                }
+                Attach(chain, pieces[match.Index], match.Join);
+                pieces.RemoveAt(match.Index);
+            }
+            if (chain is { Count: > 0 })
+            {
+                (keepOpenChains || IsClosed(tolerance, chain) ? contours : pieces).Add([.. chain]);
             }
             return true;
         }
 
-        private bool Method5(bool bool_0, double double_1, List<List<QuadrantDrawingObject>> list_1, CancellationToken cancellationToken_0)
+        private static void Attach(List<QuadrantDrawingObject> chain, List<QuadrantDrawingObject> other, Join join)
         {
-            List<QuadrantDrawingObject>? list = null;
-            while (true)
-            {
-                if (list_1.Count > 0)
-                {
-                    if (!Smethod0(cancellationToken_0))
-                    {
-                        if (list == null)
-                        {
-                            list = list_1.First();
-                            list_1.RemoveAt(0);
-                        }
-                        ContourLink @class = Method6(double_1, list, list_1);
-                        if (Smethod0(cancellationToken_0))
-                        {
-                            break;
-                        }
-                        switch (@class.Enum11_0)
-                        {
-                            case 0:
-                                if (bool_0 || Method13(double_1, list))
-                                {
-                                    Method24(list);
-                                    list = null;
-                                    continue;
-                                }
-                                return false;
-                            case (Enum11)1:
-                                {
-                                    for (int i = 0; i < @class.List_0.Count; i++)
-                                    {
-                                        list.Insert(0, @class.List_0[i]);
-                                    }
-                                    break;
-                                }
-                            case (Enum11)2:
-                                list.InsertRange(0, @class.List_0);
-                                break;
-                            case (Enum11)3:
-                                list.AddRange(@class.List_0);
-                                break;
-                            case (Enum11)4:
-                                {
-                                    for (int num = @class.List_0.Count - 1; num >= 0; num--)
-                                    {
-                                        list.Add(@class.List_0[num]);
-                                    }
-                                    break;
-                                }
-                            default:
-                                break;
-                        }
-                        list_1.RemoveAt(@class.Index);
-                        continue;
-                    }
-                    return false;
-                }
-                if (!list.IsNullOrEmpty())
-                {
-                    if (!bool_0 && !Method13(double_1, list))
-                    {
-                        list_1.Add([.. list]);
-                    }
-                    else
-                    {
-                        Method24(list);
-                    }
-                    list.Clear();
-                }
-                return true;
-            }
-            return false;
+            IEnumerable<QuadrantDrawingObject> ordered = join is Join.PrependReversed or Join.AppendReversed
+                ? Enumerable.Reverse(other)
+                : other;
+            chain.InsertRange(join is Join.PrependReversed or Join.Prepend ? 0 : chain.Count, ordered);
         }
 
-        private static ContourLink Method6(double tolerance, List<QuadrantDrawingObject> chain, List<List<QuadrantDrawingObject>> candidates)
+        /// <summary>The first chain that touches exactly, else the one with the smallest gap.</summary>
+        private static ChainMatch FindNextChain(double tolerance, List<QuadrantDrawingObject> chain, List<List<QuadrantDrawingObject>> candidates)
         {
-            QuadrantDrawingObject first = chain[0];
-            QuadrantDrawingObject last = chain[^1];
-            ContourLink?[] matches = new ContourLink?[candidates.Count];
+            ChainMatch[] matches = new ChainMatch[candidates.Count];
             ParallelLoopResult search = Parallel.For(0, candidates.Count, (index, loop) =>
             {
-                List<QuadrantDrawingObject> candidate = candidates[index];
-                QuadrantDrawingObject candidateFirst = candidate[0];
-                QuadrantDrawingObject candidateLast = candidate[^1];
-                bool single = ReferenceEquals(candidateFirst, candidateLast);
-                Enum11 exact = single
-                    ? Method17(first, last, candidateFirst)
-                    : Method18(first, last, candidateFirst, candidateLast);
-                if (exact != 0)
+                // In the order of the Join values.
+                (QuadrantDrawingObject Mine, QuadrantDrawingObject Theirs)[] ends =
+                [
+                    (chain[0], candidates[index][0]),
+                    (chain[0], candidates[index][^1]),
+                    (chain[^1], candidates[index][0]),
+                    (chain[^1], candidates[index][^1])
+                ];
+                for (int i = 0; i < ends.Length; i++)
                 {
-                    matches[index] = new ContourLink { Index = index, Enum11_0 = exact, List_0 = candidate };
-                    loop.Break();
-                    return;
+                    if (Touch(ends[i].Mine, ends[i].Theirs))
+                    {
+                        matches[index] = new ChainMatch((Join)(i + 1), index, 0.0);
+                        loop.Break();
+                        return;
+                    }
                 }
-
-                matches[index] = single
-                    ? Method19(index, tolerance, first, last, candidateFirst, candidate)
-                    : Method20(index, tolerance, first, last, candidateFirst, candidateLast, candidate);
-            });
-            return search.LowestBreakIteration is long exactIndex && matches[exactIndex] is { } exactMatch
-                ? exactMatch : Method11(matches) ?? new ContourLink();
-        }
-
-        private static ContourGap? Method7(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> withinQuadrant, List<QuadrantDrawingObject> adjacentQuadrants)
-        {
-            ContourGap? exact = Method8(0, edge, withinQuadrant)
-                ?? Method8((Enum12)2, edge, adjacentQuadrants);
-            if (exact != null)
-            {
-                return exact;
-            }
-
-            ContourGap? local = Method10(0, Method9(tolerance, edge, withinQuadrant));
-            ContourGap? adjacent = Method10((Enum12)2, Method9(tolerance, edge, adjacentQuadrants));
-            return local == null || (adjacent != null && adjacent.Double_0 < local.Double_0)
-                ? adjacent : local;
-        }
-
-        private static ContourGap? Method8(Enum12 source, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
-        {
-            ParallelLoopResult search = Parallel.For(0, candidates.Count, (index, loop) =>
-            {
-                QuadrantDrawingObject candidate = candidates[index];
-                if (CanJoinChain(candidate) && Method15(edge.CloseShapeData.StartPointEndPointPair, candidate.CloseShapeData.StartPointEndPointPair))
+                for (int i = 0; i < ends.Length; i++)
                 {
-                    loop.Break();
+                    // On equal gaps the later pair wins.
+                    if (FindGap(tolerance, ends[i].Mine, ends[i].Theirs) is { } gap
+                        && (matches[index].Join == Join.None || gap <= matches[index].Gap))
+                    {
+                        matches[index] = new ChainMatch((Join)(i + 1), index, gap);
+                    }
                 }
             });
-            return search.LowestBreakIteration is long firstMatch
-                ? new ContourGap { Index = (int)firstMatch, Enum12_0 = source, QuadrantDrawingObject_0 = candidates[(int)firstMatch] }
-                : null;
+            return search.LowestBreakIteration is long exact
+                ? matches[exact]
+                : matches.Where(match => match.Join != Join.None).OrderBy(match => match.Gap).FirstOrDefault();
         }
 
-        private static ContourGap?[] Method9(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
+        private static bool IsClosed(double tolerance, List<QuadrantDrawingObject> chain)
         {
-            ContourGap?[] matches = new ContourGap?[candidates.Count];
-            _ = Parallel.For(0, candidates.Count, index =>
-            {
-                QuadrantDrawingObject candidate = candidates[index];
-                if (CanJoinChain(candidate))
-                {
-                    matches[index] = Method16(index, tolerance, edge.CloseShapeData.StartPointEndPointPair, candidate);
-                }
-            });
-            return matches;
-        }
-
-        private static ContourGap? Method10(Enum12 enum12_0, ContourGap?[] class1239_0)
-        {
-            ContourGap? @class = null;
-            foreach (ContourGap? class2 in class1239_0)
-            {
-                if (class2 != null)
-                {
-                    if (@class == null)
-                    {
-                        @class = class2;
-                    }
-                    else if (@class.Double_0 > class2.Double_0)
-                    {
-                        @class = class2;
-                    }
-                }
-            }
-            if (@class != null)
-            {
-                @class.Enum12_0 = enum12_0;
-            }
-            return @class;
-        }
-
-        private static ContourLink? Method11(ContourLink?[] class1240_0)
-        {
-            ContourLink? @class = null;
-            foreach (ContourLink? class2 in class1240_0)
-            {
-                if (class2 != null && class2.Enum11_0 != 0)
-                {
-                    if (@class == null)
-                    {
-                        @class = class2;
-                    }
-                    else if (@class.Double_0 > class2.Double_0)
-                    {
-                        @class = class2;
-                    }
-                }
-            }
-            return @class;
-        }
-
-        private static bool CanJoinChain(QuadrantDrawingObject quadrantDrawingObject_0)
-        {
-            return !quadrantDrawingObject_0.CloseShapeData.IsLeftOverObject && !quadrantDrawingObject_0.CloseShapeData.IsAlreadyCloseShape;
-        }
-
-        private static bool Method13(double double_1, List<QuadrantDrawingObject> list_1)
-        {
-            if (list_1.IsNullOrEmpty())
+            if (chain.Count == 0 || (chain.Count == 1 && !ShapeHelper.CanArcOrCurveMakeCircle(tolerance, chain[0].DrawingObject)))
             {
                 return false;
             }
-            if (list_1.Count < 2)
-            {
-                if (list_1.Count != 1)
-                {
-                    return false;
-                }
-                if (!ShapeHelper.CanArcOrCurveMakeCircle(double_1, list_1.First().DrawingObject))
-                {
-                    return false;
-                }
-            }
-            QuadrantDrawingObject quadrantDrawingObject = list_1.First();
-            StartPointEndPointPair? startPointEndPointPair = quadrantDrawingObject.CloseShapeData.StartPointEndPointPair;
-            QuadrantDrawingObject quadrantDrawingObject2 = list_1.Last();
-            StartPointEndPointPair? startPointEndPointPair2 = quadrantDrawingObject2.CloseShapeData.StartPointEndPointPair;
-            if (startPointEndPointPair == null || startPointEndPointPair2 == null)
+            if (chain[0].CloseShapeData.StartPointEndPointPair is not { } first
+                || chain[^1].CloseShapeData.StartPointEndPointPair is not { } last)
             {
                 return false;
             }
-            UnitPoint startPoint = startPointEndPointPair.StartPoint;
-            UnitPoint endPoint = startPointEndPointPair.EndPoint;
-            UnitPoint startPoint2 = startPointEndPointPair2.StartPoint;
-            UnitPoint endPoint2 = startPointEndPointPair2.EndPoint;
-            if (list_1.Count == 2)
+            UnitPoint start = first.StartPoint;
+            UnitPoint end = first.EndPoint;
+            if (chain.Count == 2)
             {
-                int num = 0;
-                if (startPoint.IsConnected(endPoint2) || startPoint.IsConnected(startPoint2))
-                {
-                    num++;
-                    if (endPoint.IsConnected(startPoint2) || endPoint.IsConnected(endPoint2))
-                    {
-                        num++;
-                    }
-                    if (num >= 2)
-                    {
-                        return true;
-                    }
-                }
-                num = 0;
-                if (startPoint.IsConnected(endPoint2, double_1) || startPoint.IsConnected(startPoint2, double_1))
-                {
-                    num++;
-                    if (endPoint.IsConnected(startPoint2, double_1) || endPoint.IsConnected(endPoint2, double_1))
-                    {
-                        num++;
-                    }
-                    if (num >= 2)
-                    {
-                        return true;
-                    }
-                }
-                return false;
+                // With two segments both ends have to meet.
+                return ((start.IsConnected(last.EndPoint) || start.IsConnected(last.StartPoint))
+                        && (end.IsConnected(last.StartPoint) || end.IsConnected(last.EndPoint)))
+                    || ((start.IsConnected(last.EndPoint, tolerance) || start.IsConnected(last.StartPoint, tolerance))
+                        && (end.IsConnected(last.StartPoint, tolerance) || end.IsConnected(last.EndPoint, tolerance)));
             }
-            if (startPoint.IsConnected(endPoint2) || startPoint.IsConnected(startPoint2))
+            if (start.IsConnected(last.EndPoint) || start.IsConnected(last.StartPoint)
+                || end.IsConnected(last.StartPoint) || end.IsConnected(last.EndPoint))
             {
                 return true;
             }
-            if (endPoint.IsConnected(startPoint2) || endPoint.IsConnected(endPoint2))
-            {
-                return true;
-            }
-            QuadrantDrawingObject quadrantDrawingObject3 = list_1[1];
-            QuadrantDrawingObject quadrantDrawingObject4 = list_1[^2];
-            if (quadrantDrawingObject3.CloseShapeData.StartPointEndPointPair is not { } secondEndpoints ||
-                quadrantDrawingObject4.CloseShapeData.StartPointEndPointPair is not { } penultimateEndpoints)
+            if (chain[1].CloseShapeData.StartPointEndPointPair is not { } second
+                || chain[^2].CloseShapeData.StartPointEndPointPair is not { } penultimate)
             {
                 return false;
             }
-            bool flag = Method14(double_1, startPointEndPointPair, secondEndpoints);
-            bool flag2 = Method14(double_1, startPointEndPointPair2, penultimateEndpoints);
-            UnitPoint unitPoint = flag ? endPoint : startPoint;
-            UnitPoint unitPoint_ = flag2 ? endPoint2 : startPoint2;
-            return unitPoint.IsConnected(unitPoint_, double_1);
+            // The free end of an end segment is the one that does not touch its neighbor in the chain.
+            UnitPoint freeStart = StartTouches(tolerance, first, second) ? end : start;
+            UnitPoint freeEnd = StartTouches(tolerance, last, penultimate) ? last.EndPoint : last.StartPoint;
+            return freeStart.IsConnected(freeEnd, tolerance);
         }
 
-        private static bool Method14(double double_1, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1)
+        private static bool StartTouches(double tolerance, StartPointEndPointPair segment, StartPointEndPointPair neighbor)
         {
-            UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
-            UnitPoint startPoint2 = startPointEndPointPair_1.StartPoint;
-            UnitPoint endPoint = startPointEndPointPair_1.EndPoint;
-            return startPoint.IsConnected(endPoint) || startPoint.IsConnected(startPoint2) || startPoint.IsConnected(endPoint, double_1) || startPoint.IsConnected(startPoint2, double_1);
+            UnitPoint start = segment.StartPoint;
+            return start.IsConnected(neighbor.EndPoint) || start.IsConnected(neighbor.StartPoint)
+                || start.IsConnected(neighbor.EndPoint, tolerance) || start.IsConnected(neighbor.StartPoint, tolerance);
         }
 
-        private static bool Method15(StartPointEndPointPair? startPointEndPointPair_0, StartPointEndPointPair? startPointEndPointPair_1)
+        private static bool Touch(QuadrantDrawingObject first, QuadrantDrawingObject second)
         {
-            if (startPointEndPointPair_0 == null || startPointEndPointPair_1 == null)
-            {
-                return false;
-            }
-            UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
-            UnitPoint endPoint = startPointEndPointPair_0.EndPoint;
-            UnitPoint startPoint2 = startPointEndPointPair_1.StartPoint;
-            UnitPoint endPoint2 = startPointEndPointPair_1.EndPoint;
-            return endPoint.IsConnected(startPoint2) || endPoint.IsConnected(endPoint2) || startPoint.IsConnected(endPoint2) || startPoint.IsConnected(startPoint2);
+            return first.CloseShapeData.StartPointEndPointPair is { } a && second.CloseShapeData.StartPointEndPointPair is { } b
+                && (a.EndPoint.IsConnected(b.StartPoint) || a.EndPoint.IsConnected(b.EndPoint)
+                    || a.StartPoint.IsConnected(b.EndPoint) || a.StartPoint.IsConnected(b.StartPoint));
         }
 
-        private static ContourGap? Method16(int int_0, double double_1, StartPointEndPointPair? startPointEndPointPair_0, QuadrantDrawingObject quadrantDrawingObject_0)
+        /// <summary>The smallest distance between two ends that is within the tolerance.</summary>
+        private static double? FindGap(double tolerance, QuadrantDrawingObject first, QuadrantDrawingObject second)
         {
-            StartPointEndPointPair? startPointEndPointPair = quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair;
-            if (startPointEndPointPair_0 == null || startPointEndPointPair == null)
+            if (first.CloseShapeData.StartPointEndPointPair is not { } a || second.CloseShapeData.StartPointEndPointPair is not { } b)
             {
                 return null;
             }
-            UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
-            UnitPoint endPoint = startPointEndPointPair_0.EndPoint;
-            UnitPoint startPoint2 = startPointEndPointPair.StartPoint;
-            UnitPoint endPoint2 = startPointEndPointPair.EndPoint;
-            double double_2 = double.NaN;
-            bool flag = endPoint.IsConnected(startPoint2, double_1, ref double_2);
-            double double_3 = double.NaN;
-            bool flag2 = endPoint.IsConnected(endPoint2, double_1, ref double_3);
-            double double_4 = double.NaN;
-            bool flag3 = startPoint.IsConnected(endPoint2, double_1, ref double_4);
-            double double_5 = double.NaN;
-            bool flag4 = startPoint.IsConnected(startPoint2, double_1, ref double_5);
-            double num = double.MaxValue;
-            if (flag)
+            double? smallest = null;
+            foreach ((UnitPoint from, UnitPoint to) in new[]
             {
-                num = double_2;
+                (a.EndPoint, b.StartPoint),
+                (a.EndPoint, b.EndPoint),
+                (a.StartPoint, b.EndPoint),
+                (a.StartPoint, b.StartPoint)
+            })
+            {
+                double distance = double.NaN;
+                if (from.IsConnected(to, tolerance, ref distance) && !(distance >= smallest))
+                {
+                    smallest = distance;
+                }
             }
-            if (flag2 && num > double_3)
+            return smallest;
+        }
+
+        /// <summary>The segments of a contour that cross a later segment, and the ones they cross.</summary>
+        private static List<IShapeParameter> FindSelfIntersections(double tolerance, List<QuadrantDrawingObject> contour)
+        {
+            IShapeParameter[] parameters = [.. contour.SelectMany(segment => segment.CloseShapeData.LightWeightShapeParameters)];
+            HashSet<IShapeParameter> found = [];
+            for (int i = 0; i < parameters.Length; i++)
             {
-                num = double_3;
+                IShapeParameter target = parameters[i];
+                IShapeParameter[] crossing = [.. parameters.Skip(i + 1).AsParallel().AsOrdered().Where(other => Cross(tolerance, target, other))];
+                if (crossing.Length > 0)
+                {
+                    _ = found.Add(target);
+                    found.UnionWith(crossing);
+                }
             }
-            if (flag3 && num > double_4)
+            return [.. found];
+        }
+
+        private static bool Cross(double tolerance, IShapeParameter first, IShapeParameter second)
+        {
+            return (first, second) switch
             {
-                num = double_4;
-            }
-            if (flag4 && num > double_5)
-            {
-                num = double_5;
-            }
-            if (num == double.MaxValue)
-            {
-                return null;
-            }
-            ContourGap @class = new()
-            {
-                Index = int_0,
-                Double_0 = num,
-                QuadrantDrawingObject_0 = quadrantDrawingObject_0
+                (LightLineParameter a, LightLineParameter b) => !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended(a, b, tolerance),
+                (LightLineParameter line, LightCurveParameter curve) => !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
+                (LightCurveParameter curve, LightLineParameter line) => !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
+                (LightCurveParameter a, LightCurveParameter b) => !ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended(a, b, tolerance),
+                _ => false
             };
-            return @class;
         }
 
-        private static Enum11 Method17(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2)
+        private static List<IDrawObject> Shapes(List<QuadrantDrawingObject> contour)
         {
-            return Method15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair)
-                ? (Enum11)1
-                : Method15(quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair)
-                ? (Enum11)3
-                : 0;
+            return [.. contour.Select(segment => segment.DrawingObject)];
         }
 
-        private static Enum11 Method18(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3)
+        private static List<CloseShapeTool> CreateContours(List<List<QuadrantDrawingObject>> contours)
         {
-            return Method15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair)
-                ? (Enum11)1
-                : Method15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3.CloseShapeData.StartPointEndPointPair)
-                ? (Enum11)2
-                : Method15(quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair)
-                ? (Enum11)3
-                : Method15(quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3.CloseShapeData.StartPointEndPointPair)
-                ? (Enum11)4
-                : 0;
+            return [.. contours.AsParallel().AsOrdered()
+                .Select(contour => CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, Shapes(contour)))
+                .OfType<CloseShapeTool>()];
         }
 
-        private static ContourLink Method19(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, List<QuadrantDrawingObject> list_1)
+        private static List<CloseShapeTool> CreateContours(List<IDrawObject> closedShapes)
         {
-            ContourLink @class = new()
-            {
-                Index = int_0,
-                List_0 = list_1
-            };
-            ContourLink class2 = @class;
-            ContourGap? class3 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
-            ContourGap? class4 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
-            if (class3 != null)
-            {
-                if (class4 != null)
-                {
-                    if (class3.Double_0 < class4.Double_0)
-                    {
-                        class2.Double_0 = class3.Double_0;
-                        class2.Enum11_0 = (Enum11)1;
-                    }
-                    else
-                    {
-                        class2.Double_0 = class4.Double_0;
-                        class2.Enum11_0 = (Enum11)3;
-                    }
-                }
-                else
-                {
-                    class2.Double_0 = class3.Double_0;
-                    class2.Enum11_0 = (Enum11)1;
-                }
-            }
-            else if (class4 != null)
-            {
-                class2.Double_0 = class4.Double_0;
-                class2.Enum11_0 = (Enum11)3;
-            }
-            return class2;
+            return [.. closedShapes.AsParallel().AsOrdered().Select(CloseShapeTool.CreateCloseShapeFromDrawObject)];
         }
-
-        private static ContourLink Method20(int int_0, double double_1, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, List<QuadrantDrawingObject> list_1)
-        {
-            ContourLink @class = new()
-            {
-                Index = int_0,
-                List_0 = list_1
-            };
-            ContourLink class2 = @class;
-            ContourGap? class3 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
-            ContourGap? class4 = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3);
-            ContourGap? class5 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2);
-            ContourGap? class6 = Method16(int_0, double_1, quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3);
-            double num = double.NaN;
-            Enum11 enum11_ = 0;
-            if (class3 != null && class4 != null)
-            {
-                if (class3.Double_0 < class4.Double_0)
-                {
-                    num = class3.Double_0;
-                    enum11_ = (Enum11)1;
-                }
-                else
-                {
-                    num = class4.Double_0;
-                    enum11_ = (Enum11)2;
-                }
-            }
-            else if (class3 != null)
-            {
-                num = class3.Double_0;
-                enum11_ = (Enum11)1;
-            }
-            else if (class4 != null)
-            {
-                num = class4.Double_0;
-                enum11_ = (Enum11)2;
-            }
-            double num2 = double.NaN;
-            Enum11 enum11_2 = 0;
-            if (class5 != null && class6 != null)
-            {
-                if (class5.Double_0 < class6.Double_0)
-                {
-                    num2 = class5.Double_0;
-                    enum11_2 = (Enum11)3;
-                }
-                else
-                {
-                    num2 = class6.Double_0;
-                    enum11_2 = (Enum11)4;
-                }
-            }
-            else if (class5 != null)
-            {
-                num2 = class5.Double_0;
-                enum11_2 = (Enum11)3;
-            }
-            else if (class6 != null)
-            {
-                num2 = class6.Double_0;
-                enum11_2 = (Enum11)4;
-            }
-            if (double.IsNaN(num))
-            {
-                if (!double.IsNaN(num2))
-                {
-                    class2.Double_0 = num2;
-                    class2.Enum11_0 = enum11_2;
-                }
-            }
-            else if (double.IsNaN(num2))
-            {
-                class2.Double_0 = num;
-                class2.Enum11_0 = enum11_;
-            }
-            else if (num < num2)
-            {
-                class2.Double_0 = num;
-                class2.Enum11_0 = enum11_;
-            }
-            else
-            {
-                class2.Double_0 = num2;
-                class2.Enum11_0 = enum11_2;
-            }
-            return class2;
-        }
-
-        private void Method22(QuadrantDrawingObject quadrantDrawingObject_0)
-        {
-            if (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(quadrantDrawingObject_0.Id))
-            {
-                (dictionary_0 ?? throw new UnreachableException("dictionary_0 has no value.")).Add(quadrantDrawingObject_0.Id, quadrantDrawingObject_0.DrawingObject);
-            }
-        }
-
-        private static void Method23(List<QuadrantDrawingObject> list_1, List<List<QuadrantDrawingObject>> list_2)
-        {
-            if (!list_1.IsNullOrEmpty())
-            {
-                list_2.Add([.. list_1]);
-            }
-        }
-
-        private void Method24(List<QuadrantDrawingObject> list_1)
-        {
-            if (!list_1.IsNullOrEmpty())
-            {
-                (list_0 ?? throw new UnreachableException("list_0 has no value.")).Add([.. list_1]);
-            }
-        }
-
-        private static List<List<IShapeParameter>> Method25(double double_1, List<List<QuadrantDrawingObject>> list_1)
-        {
-            List<List<IShapeParameter>> list = [];
-            foreach (List<QuadrantDrawingObject> item in list_1)
-            {
-                List<IShapeParameter> list2 = Method26(double_1, item);
-                if (!list2.IsNullOrEmpty())
-                {
-                    list.Add(list2);
-                }
-            }
-            return list;
-        }
-
-        private static List<IShapeParameter> Method26(double double_1, List<QuadrantDrawingObject> list_1)
-        {
-            HashSet<IShapeParameter> dictionary = [];
-            List<IShapeParameter> lightWeightDrawingObjectParameters = [];
-            list_1.ForEach(quadrantDrawingObject_0 =>
-            {
-                lightWeightDrawingObjectParameters.AddRange(quadrantDrawingObject_0.CloseShapeData.LightWeightShapeParameters);
-            });
-            int num;
-            for (num = 0; num < lightWeightDrawingObjectParameters.Count; num++)
-            {
-                IShapeParameter shapeParameter = lightWeightDrawingObjectParameters[num];
-                lightWeightDrawingObjectParameters.RemoveAt(num);
-                List<IShapeParameter> list = CheckSelfIntersection(double_1, shapeParameter, lightWeightDrawingObjectParameters);
-                if (!list.IsNullOrEmpty())
-                {
-                    _ = dictionary.Add(shapeParameter);
-                    foreach (IShapeParameter item in list)
-                    {
-                        _ = dictionary.Add(item);
-                    }
-                }
-                num--;
-            }
-            return [.. dictionary];
-        }
-
-        private static List<IShapeParameter> CheckSelfIntersection(double tolerance, IShapeParameter targetLightWeightParameter, List<IShapeParameter> lightWeightDrawingObjectParameters)
-        {
-            IShapeParameter?[] intersections = new IShapeParameter?[lightWeightDrawingObjectParameters.Count];
-            _ = Parallel.For(0, lightWeightDrawingObjectParameters.Count, index =>
-            {
-                IShapeParameter candidate = lightWeightDrawingObjectParameters[index];
-                bool hasIntersection = (targetLightWeightParameter, candidate) switch
-                {
-                    (LightLineParameter first, LightLineParameter second) => !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended(first, second, tolerance),
-                    (LightLineParameter line, LightCurveParameter curve) => !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
-                    (LightCurveParameter curve, LightLineParameter line) => !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended(line, curve, tolerance),
-                    (LightCurveParameter first, LightCurveParameter second) => !ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended(first, second, tolerance),
-                    _ => false
-                };
-                if (hasIntersection)
-                {
-                    intersections[index] = candidate;
-                }
-            });
-            return [.. intersections.OfType<IShapeParameter>()];
-        }
-
-        private static List<List<IDrawObject>> Method27(List<List<QuadrantDrawingObject>> list_1)
-        {
-            if (list_1.IsNullOrEmpty())
-            {
-                return [];
-            }
-            List<IDrawObject>[] list_2 = new List<IDrawObject>[list_1.Count];
-            _ = Parallel.For(0, list_1.Count, int_0 =>
-            {
-                list_2[int_0] = Method28(list_1[int_0]);
-            });
-            return [.. list_2];
-        }
-
-        private static List<IDrawObject> Method28(List<QuadrantDrawingObject> list_1)
-        {
-            return [.. list_1.Select(quadrantDrawingObject_0 => quadrantDrawingObject_0.DrawingObject)];
-        }
-
-        private static List<CloseShapeTool> Method29(List<List<QuadrantDrawingObject>> list_1)
-        {
-            if (list_1.IsNullOrEmpty())
-            {
-                return [];
-            }
-            CloseShapeTool?[] closeShapeTool_0 = new CloseShapeTool?[list_1.Count];
-            _ = Parallel.For(0, list_1.Count, int_0 =>
-            {
-                closeShapeTool_0[int_0] = Method30(list_1[int_0]);
-            });
-            return [.. closeShapeTool_0.OfType<CloseShapeTool>()];
-        }
-
-        private static CloseShapeTool? Method30(List<QuadrantDrawingObject> list_1)
-        {
-            return CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, [.. list_1.Select(quadrantDrawingObject_0 => quadrantDrawingObject_0.DrawingObject)]);
-        }
-
-        private static List<CloseShapeTool> Method31(List<IDrawObject> list_1)
-        {
-            CloseShapeTool[] closeShapeTool_0 = new CloseShapeTool[list_1.Count];
-            _ = Parallel.For(0, list_1.Count, int_0 =>
-            {
-                closeShapeTool_0[int_0] = CloseShapeTool.CreateCloseShapeFromDrawObject(list_1[int_0]);
-            });
-            return [.. closeShapeTool_0];
-        }
-
-        private static bool Smethod0(CancellationToken cancellationToken_0)
-        {
-            return CancellationToken.None != cancellationToken_0 && cancellationToken_0.IsCancelled();
-        }
-
     }
 }
