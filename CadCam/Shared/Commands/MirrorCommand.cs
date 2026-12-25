@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return false;
             }
-            return !CommonCutLeadPatternSelectionHelper.IsPatternExist();
+            return true;
         }
 
         private void Method0(CommonEnums.EFlipType eFlipType)

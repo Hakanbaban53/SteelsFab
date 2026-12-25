@@ -199,11 +199,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        public static bool IsPatternExist()
-        {
-            return false;
-        }
-
         public static bool IsPatternExist(IReadOnlyList<CAMShapeTool> camShapes)
         {
             ArgumentNullException.ThrowIfNull(camShapes);
@@ -357,45 +352,24 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return null;
             }
-            if (paths.Any(path => path.Edges.Any(pathEdge => pathEdge.Geometry.OperationMode.Mode == CommonEnums.EOperationMode.Loop)))
+
+            foreach (PatternPath path in paths)
             {
-                foreach (PatternPath path in paths)
+                foreach (PatternEdge loopEdge in path.Edges)
                 {
-                    foreach (PatternEdge loopEdge in path.Edges)
+                    if (loopEdge.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                     {
-                        if (loopEdge.Geometry.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
-                        {
-                            continue;
-                        }
-                        List<IDrawObject>? loop = FindLoop(loopEdge.Geometry, loopEdge.Direction);
-                        if (loop == null || loop.Count == 0)
-                        {
-                            continue;
-                        }
-                        List<PatternEdge> walked = [];
-                        PatternEdge? connection = null;
-                        UnitPoint from = LeavingPoint(edge, direction);
-                        foreach (IDrawObject member in loop)
-                        {
-                            if (!(member.Id == loopEdge.Geometry.Id))
-                            {
-                                connection = ConnectAt(from, member);
-                                if (connection != null)
-                                {
-                                    walked.Add(connection);
-                                    from = LeavingPoint(connection.Geometry, connection.Direction);
-                                }
-                            }
-                        }
-                        foreach (PatternEdge step in walked)
-                        {
-                            if (!IsUsedByAnyPath(step, paths) && !IsInActivePattern(step.Geometry) && !path.Edges.Any(pathEdge => pathEdge.Geometry.Id == step.Geometry.Id))
-                            {
-                                path.Edges.Add(step);
-                            }
-                        }
-                        return path;
+                        continue;
                     }
+
+                    List<IDrawObject>? loop = FindLoop(loopEdge.Geometry, loopEdge.Direction);
+                    if (loop == null || loop.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    AppendWalkedLoop(path, LeavingPoint(edge, direction), loopEdge.Geometry.Id, loop, paths);
+                    return path;
                 }
             }
             return null;
@@ -607,35 +581,39 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
+
                 List<IDrawObject>? loop = FindLoop(loopEdge.Geometry, loopEdge.Direction);
                 if (loop == null || loop.Count == 0)
                 {
                     continue;
                 }
-                List<PatternEdge> walked = [];
-                PatternEdge? connection = null;
-                foreach (IDrawObject member in loop)
-                {
-                    if (!(member.Id == tail.Geometry.Id))
-                    {
-                        connection = ConnectAt(from, member);
-                        if (connection != null)
-                        {
-                            walked.Add(connection);
-                            from = LeavingPoint(connection.Geometry, connection.Direction);
-                        }
-                    }
-                }
-                foreach (PatternEdge step in walked)
-                {
-                    if (!IsUsedByAnyPath(step, paths) && !IsInActivePattern(step.Geometry) && !path.Edges.Any(pathEdge => pathEdge.Geometry.Id == step.Geometry.Id))
-                    {
-                        path.Edges.Add(step);
-                    }
-                }
+
+                AppendWalkedLoop(path, from, tail.Geometry.Id, loop, paths);
                 return true;
             }
             return false;
+        }
+
+        // Follows the loop's edges from a point and appends the ones the pattern does not have yet.
+        private static void AppendWalkedLoop(PatternPath path, UnitPoint from, string skippedEdgeId, List<IDrawObject> loop, List<PatternPath> paths)
+        {
+            List<PatternEdge> walked = [];
+            foreach (IDrawObject member in loop)
+            {
+                if (member.Id != skippedEdgeId && ConnectAt(from, member) is { } step)
+                {
+                    walked.Add(step);
+                    from = LeavingPoint(step.Geometry, step.Direction);
+                }
+            }
+
+            foreach (PatternEdge step in walked)
+            {
+                if (!IsUsedByAnyPath(step, paths) && !IsInActivePattern(step.Geometry) && !path.Edges.Any(pathEdge => pathEdge.Geometry.Id == step.Geometry.Id))
+                {
+                    path.Edges.Add(step);
+                }
+            }
         }
 
         private static List<IDrawObject>? FindLoop(IDrawObject edge, CommonCutLeadGuideArrowDirections direction)
