@@ -1475,7 +1475,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                         list.RemoveAt(num);
                                         num = -1;
                                         flag3 = true;
-                                        goto default;
+                                        break;
                                     case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
                                     case IntersectionDetectionHelper.IntersectionResult.Parallel:
                                     default:

@@ -3260,7 +3260,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         LineParameter lineParameter = (LineParameter)idrawObject0.ShapeParam;
                         num = LineHelper.LineAngleR(lineParameter.StartPoint, lineParameter.EndPoint, 0.0);
-                        goto case CommonEnums.EShape.Circle;
+                        return ConversionHelper.RadiansToDegrees(num);
                     }
                 case CommonEnums.EShape.Circle:
                     return ConversionHelper.RadiansToDegrees(num);
@@ -4119,811 +4119,804 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             bool flag3 = false;
             int num2 = 0;
             List<IDrawObject> list_3;
-            while (true)
+            for (; num2 < list_2.Count; num2++)
             {
-                if (num2 < list_2.Count)
+                if (list_2[num2].ShapeParam.IsGeneratedOrReplacementObjectOrConvertedToNormal())
                 {
-                    if (list_2[num2].ShapeParam.IsGeneratedOrReplacementObjectOrConvertedToNormal())
+                    list7.Add(num2);
+                }
+                double num3 = 0.0;
+                IBevel? bevel = list_2[num2].ShapeParam.Bevel;
+                if (bevel != null)
+                {
+                    switch (bevelCuttingType_0)
                     {
-                        list7.Add(num2);
-                    }
-                    double num3 = 0.0;
-                    IBevel? bevel = list_2[num2].ShapeParam.Bevel;
-                    if (bevel != null)
-                    {
-                        switch (bevelCuttingType_0)
-                        {
-                            case BevelCuttingType.Top:
-                                if (!bevel.OffsetTopBevel)
-                                {
-                                    if (list_2[num2].BevelObjects.TopBevelObject is { } bevelSegment)
-                                    {
-                                        IDrawObject drawObject6 = OrientExistingBevelSegment(bevelSegment, list_2[num2], list6, num2);
-                                        drawObject6.ShapeParam.IsConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
-                                        drawObject6.ShapeParam.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
-                                        drawObject6.ShapeParam.IsLastCut = list_2[num2].ShapeParam.IsLastCut;
-                                        AssignExistingObjectId(list_2[num2], drawObject6);
-                                        list_2[num2] = drawObject6;
-                                        list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
-                                    }
-                                    goto IL_0d63;
-                                }
-                                if (bevel.TopAngle == 0.0 || bevel.TopHeight == 0.0)
-                                {
-                                    list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
-                                    if (list_2[num2].BevelObjects != null && list_2[num2].BevelObjects.TopBevelObject != null)
-                                    {
-                                        list_2[num2].BevelObjects.TopBevelObject = null;
-                                        list_2[num2].BevelObjects.TopBevelAttachedObjects = [];
-                                        flag = true;
-                                    }
-                                    goto IL_0d63;
-                                }
-                                break;
-                            case BevelCuttingType.Bottom:
-                                if (!bevel.OffsetBottomBevel)
-                                {
-                                    if (list_2[num2].BevelObjects.BottomBevelObject is { } bevelSegment)
-                                    {
-                                        IDrawObject drawObject5 = OrientExistingBevelSegment(bevelSegment, list_2[num2], list6, num2);
-                                        drawObject5.ShapeParam.IsConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
-                                        drawObject5.ShapeParam.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
-                                        drawObject5.ShapeParam.IsLastCut = list_2[num2].ShapeParam.IsLastCut;
-                                        drawObject5.ShapeParam.CutEdgeNotCutEdgeInfo = list_2[num2].ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
-                                        AssignExistingObjectId(list_2[num2], drawObject5);
-                                        list_2[num2] = drawObject5;
-                                        list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
-                                    }
-                                    goto IL_0d63;
-                                }
-                                if (bevel.BottomAngle == 0.0 || bevel.BottomHeight == 0.0)
-                                {
-                                    list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
-                                    if (list_2[num2].BevelObjects != null && list_2[num2].BevelObjects.BottomBevelObject != null)
-                                    {
-                                        list_2[num2].BevelObjects.BottomBevelObject = null;
-                                        list_2[num2].BevelObjects.BottomBevelAttachedObjects = [];
-                                        flag = true;
-                                    }
-                                    goto IL_0d63;
-                                }
-                                break;
-                            case BevelCuttingType.Side:
-                            default:
-                                break;
-                        }
-                        num3 = bevel.GetKerf(bevelCuttingType_0, configuration.CuttingOffset, cuttingAmperage, workDistance, configuration, out cuttingSpeed, out double calculatedOffset);
-                        bevel.FeedRate = cuttingSpeed;
-                        switch (bevelCuttingType_0)
-                        {
-                            case BevelCuttingType.Top:
-                                bevel.TopOffsetValue = num3;
-                                break;
-                            case BevelCuttingType.Bottom:
-                                bevel.BottomOffsetValue = num3;
-                                break;
-                            case BevelCuttingType.Side:
-                            default:
-                                break;
-                        }
-                        if (!(calculatedOffset > 0.0))
-                        {
-                            break;
-                        }
-                        flag = true;
-                        bool isConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
-                        bool isReplacementObject = list_2[num2].ShapeParam.IsReplacementObject;
-                        bool isLastCut = list_2[num2].ShapeParam.IsLastCut;
-                        bool offsetInside = offsetShape_0.OffsetInside;
-                        if (num3 < 0.0)
-                        {
-                            num3 = 0.0 - num3;
-                            if (!flag3)
+                        case BevelCuttingType.Top:
+                            if (!bevel.OffsetTopBevel)
                             {
-                                flag3 = true;
-                                offsetShape_0.OffsetInside = !offsetInside;
-                            }
-                        }
-                        switch (list_2[num2].ObjectType)
-                        {
-                            case CommonEnums.EShape.Curve:
+                                if (list_2[num2].BevelObjects.TopBevelObject is { } bevelSegment)
                                 {
-                                    CurveParameter curveParameter_ = (CurveParameter)list_2[num2].ShapeParam;
-                                    curveParameter_ = OffsetHelper.OffsetCurve(curveParameter_, num3, offsetShape_0.OffsetInside, direction);
-                                    curveParameter_.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
-                                    if (curveParameter_.Radius > 0.0)
-                                    {
-                                        list_2[num2].ShapeParam = curveParameter_;
-                                        list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
-                                        list_2[num2].ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
-                                        list_2[num2].ShapeParam.IsConvertedToNormal = isConvertedToNormal;
-                                        list_2[num2].ShapeParam.IsReplacementObject = isReplacementObject;
-                                        list_2[num2].ShapeParam.IsLastCut = isLastCut;
-                                        break;
-                                    }
-                                    _ = list6[num2].ShapeParam;
-                                    LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list6[num2]);
-                                    tangentLineAtBisectorAngle.FamilyId = list6[num2].FamilyId;
-                                    AssignExistingObjectId(list6[num2], tangentLineAtBisectorAngle);
-                                    list_2[num2] = tangentLineAtBisectorAngle;
-                                    IDrawObject drawObject7 = tangentLineAtBisectorAngle.Clone();
-                                    AssignExistingObjectId(tangentLineAtBisectorAngle, drawObject7);
-                                    list6[num2] = drawObject7;
-                                    list_2[num2].ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
+                                    IDrawObject drawObject6 = OrientExistingBevelSegment(bevelSegment, list_2[num2], list6, num2);
+                                    drawObject6.ShapeParam.IsConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
+                                    drawObject6.ShapeParam.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
+                                    drawObject6.ShapeParam.IsLastCut = list_2[num2].ShapeParam.IsLastCut;
+                                    AssignExistingObjectId(list_2[num2], drawObject6);
+                                    list_2[num2] = drawObject6;
                                     list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
-                                    list_2[num2].ShapeParam.IsConvertedToNormal = isConvertedToNormal;
-                                    list_2[num2].ShapeParam.IsReplacementObject = isReplacementObject;
-                                    list_2[num2].ShapeParam.IsLastCut = isLastCut;
-                                    if (list7.Contains(num2))
-                                    {
-                                        _ = list7.Remove(num2);
-                                    }
-                                    num2--;
-                                    break;
                                 }
-                            case CommonEnums.EShape.Line:
-                                list_2[num2].ShapeParam = OffsetHelper.OffsetLine((LineParameter)list_2[num2].ShapeParam, num3, offsetShape_0.OffsetInside, closeShapeTool);
-                                list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
-                                list_2[num2].ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
-                                list_2[num2].ShapeParam.IsConvertedToNormal = isConvertedToNormal;
-                                list_2[num2].ShapeParam.IsReplacementObject = isReplacementObject;
-                                list_2[num2].ShapeParam.IsLastCut = isLastCut;
-                                list_2[num2] = OneBlastingHelper.Smethod15(list_2[num2], list6);
-                                break;
-                            case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or
-                                CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
-                                CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
-                                CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
-                                CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
-                                CommonEnums.EShape.CuttingTool or CommonEnums.EShape.Arc2 or
-                                CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
-                                CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
-                                CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                                CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                                CommonEnums.EShape.RectangleUsingHeightWidth or
-                                CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                                CommonEnums.EShape.LineUsingInputDialog or
-                                CommonEnums.EShape.CircleUsingInputDialog or
-                                CommonEnums.EShape.PolygonUsingInputDialog or
-                                CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                                CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
-                                CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                                CommonEnums.EShape.CommonCutLeadGuide or
-                                CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
-                                CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
-                                CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
-                                CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
-                            default:
-                                break;
-                        }
+                                continue;
+                            }
+                            if (bevel.TopAngle == 0.0 || bevel.TopHeight == 0.0)
+                            {
+                                list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
+                                if (list_2[num2].BevelObjects != null && list_2[num2].BevelObjects.TopBevelObject != null)
+                                {
+                                    list_2[num2].BevelObjects.TopBevelObject = null;
+                                    list_2[num2].BevelObjects.TopBevelAttachedObjects = [];
+                                    flag = true;
+                                }
+                                continue;
+                            }
+                            break;
+                        case BevelCuttingType.Bottom:
+                            if (!bevel.OffsetBottomBevel)
+                            {
+                                if (list_2[num2].BevelObjects.BottomBevelObject is { } bevelSegment)
+                                {
+                                    IDrawObject drawObject5 = OrientExistingBevelSegment(bevelSegment, list_2[num2], list6, num2);
+                                    drawObject5.ShapeParam.IsConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
+                                    drawObject5.ShapeParam.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
+                                    drawObject5.ShapeParam.IsLastCut = list_2[num2].ShapeParam.IsLastCut;
+                                    drawObject5.ShapeParam.CutEdgeNotCutEdgeInfo = list_2[num2].ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
+                                    AssignExistingObjectId(list_2[num2], drawObject5);
+                                    list_2[num2] = drawObject5;
+                                    list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
+                                }
+                                continue;
+                            }
+                            if (bevel.BottomAngle == 0.0 || bevel.BottomHeight == 0.0)
+                            {
+                                list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
+                                if (list_2[num2].BevelObjects != null && list_2[num2].BevelObjects.BottomBevelObject != null)
+                                {
+                                    list_2[num2].BevelObjects.BottomBevelObject = null;
+                                    list_2[num2].BevelObjects.BottomBevelAttachedObjects = [];
+                                    flag = true;
+                                }
+                                continue;
+                            }
+                            break;
+                        case BevelCuttingType.Side:
+                        default:
+                            break;
                     }
-                    goto IL_0d63;
-                }
-                if ((bevelCuttingType_0 == BevelCuttingType.Top && closeShapeTool_0.IsOuterShape) || (bevelCuttingType_0 == BevelCuttingType.Bottom && !closeShapeTool_0.IsOuterShape))
-                {
-                    list7.Reverse();
-                    foreach (int item in list7)
+                    num3 = bevel.GetKerf(bevelCuttingType_0, configuration.CuttingOffset, cuttingAmperage, workDistance, configuration, out cuttingSpeed, out double calculatedOffset);
+                    bevel.FeedRate = cuttingSpeed;
+                    switch (bevelCuttingType_0)
                     {
-                        list_2.RemoveAt(item);
-                        list6.RemoveAt(item);
+                        case BevelCuttingType.Top:
+                            bevel.TopOffsetValue = num3;
+                            break;
+                        case BevelCuttingType.Bottom:
+                            bevel.BottomOffsetValue = num3;
+                            break;
+                        case BevelCuttingType.Side:
+                        default:
+                            break;
                     }
-                }
-                if (list_2.Count < 2)
-                {
-                    return null;
-                }
-                if (list_2.Count == 2)
-                {
-                    IDrawObject drawObject8 = list_2[0];
-                    IDrawObject drawObject9 = list_2[1];
-                    if (drawObject8.ObjectType == CommonEnums.EShape.Line && drawObject9.ObjectType == CommonEnums.EShape.Line)
+                    if (!(calculatedOffset > 0.0))
                     {
                         return null;
                     }
-                }
-                _ = list_2.RemoveAll(drawObject26 => drawObject26 == null);
-                list_3 = [];
-                if (list_2.Count == 1)
-                {
-                    list_3.AddRange(list_2);
-                    if (list_3 != null && list_3.Count != 0)
+                    flag = true;
+                    bool isConvertedToNormal = list_2[num2].ShapeParam.IsConvertedToNormal;
+                    bool isReplacementObject = list_2[num2].ShapeParam.IsReplacementObject;
+                    bool isLastCut = list_2[num2].ShapeParam.IsLastCut;
+                    bool offsetInside = offsetShape_0.OffsetInside;
+                    if (num3 < 0.0)
                     {
-                        IDrawObject? drawObject10 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject26 => drawObject26.Id == list_3.First().Id);
-                        if (drawObject10 != null)
+                        num3 = 0.0 - num3;
+                        if (!flag3)
                         {
-                            OrderShape(drawObject10, list_3.First());
+                            flag3 = true;
+                            offsetShape_0.OffsetInside = !offsetInside;
                         }
-                        for (int num4 = 0; num4 < list_3.Count; num4++)
-                        {
-                            IDrawObject drawObject11 = list_3[num4];
-                            if (drawObject11.ObjectType == CommonEnums.EShape.Curve)
+                    }
+                    switch (list_2[num2].ObjectType)
+                    {
+                        case CommonEnums.EShape.Curve:
                             {
-                                CurveParameter curveParameter = (CurveParameter)drawObject11.ShapeParam;
-                                if (curveParameter.Direction == CommonEnums.EArc3PDirection.kCW)
+                                CurveParameter curveParameter_ = (CurveParameter)list_2[num2].ShapeParam;
+                                curveParameter_ = OffsetHelper.OffsetCurve(curveParameter_, num3, offsetShape_0.OffsetInside, direction);
+                                curveParameter_.IsGenerated = list_2[num2].ShapeParam.IsGenerated;
+                                if (curveParameter_.Radius > 0.0)
                                 {
-                                    curveParameter.ChangeParameterOrder();
+                                    list_2[num2].ShapeParam = curveParameter_;
+                                    list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
+                                    list_2[num2].ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
+                                    list_2[num2].ShapeParam.IsConvertedToNormal = isConvertedToNormal;
+                                    list_2[num2].ShapeParam.IsReplacementObject = isReplacementObject;
+                                    list_2[num2].ShapeParam.IsLastCut = isLastCut;
+                                    break;
                                 }
-                                ArcTool arcTool2 = ArcHelper.ConvertCurveToArc((CurveTool)drawObject11);
-                                AssignExistingObjectId(drawObject11, arcTool2);
-                                list_3[num4] = arcTool2;
+                                _ = list6[num2].ShapeParam;
+                                LineTool tangentLineAtBisectorAngle = ArcHelper.GetTangentLineAtBisectorAngle((CurveTool)list6[num2]);
+                                tangentLineAtBisectorAngle.FamilyId = list6[num2].FamilyId;
+                                AssignExistingObjectId(list6[num2], tangentLineAtBisectorAngle);
+                                list_2[num2] = tangentLineAtBisectorAngle;
+                                IDrawObject drawObject7 = tangentLineAtBisectorAngle.Clone();
+                                AssignExistingObjectId(tangentLineAtBisectorAngle, drawObject7);
+                                list6[num2] = drawObject7;
+                                list_2[num2].ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
+                                list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
+                                list_2[num2].ShapeParam.IsConvertedToNormal = isConvertedToNormal;
+                                list_2[num2].ShapeParam.IsReplacementObject = isReplacementObject;
+                                list_2[num2].ShapeParam.IsLastCut = isLastCut;
+                                if (list7.Contains(num2))
+                                {
+                                    _ = list7.Remove(num2);
+                                }
+                                num2--;
+                                break;
                             }
-                        }
-                        if (flag)
+                        case CommonEnums.EShape.Line:
+                            list_2[num2].ShapeParam = OffsetHelper.OffsetLine((LineParameter)list_2[num2].ShapeParam, num3, offsetShape_0.OffsetInside, closeShapeTool);
+                            list_2[num2].BevelOperationMode = CommonEnums.BevelOperationMode.Bevel;
+                            list_2[num2].ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel);
+                            list_2[num2].ShapeParam.IsConvertedToNormal = isConvertedToNormal;
+                            list_2[num2].ShapeParam.IsReplacementObject = isReplacementObject;
+                            list_2[num2].ShapeParam.IsLastCut = isLastCut;
+                            list_2[num2] = OneBlastingHelper.Smethod15(list_2[num2], list6);
+                            break;
+                        case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or
+                            CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
+                            CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or
+                            CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
+                            CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
+                            CommonEnums.EShape.CuttingTool or CommonEnums.EShape.Arc2 or
+                            CommonEnums.EShape.Arc3 or CommonEnums.EShape.BezierCurve or
+                            CommonEnums.EShape.PolyBezierCurve or CommonEnums.EShape.Remnant or
+                            CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
+                            CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                            CommonEnums.EShape.RectangleUsingHeightWidth or
+                            CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                            CommonEnums.EShape.LineUsingInputDialog or
+                            CommonEnums.EShape.CircleUsingInputDialog or
+                            CommonEnums.EShape.PolygonUsingInputDialog or
+                            CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                            CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                            CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                            CommonEnums.EShape.CommonCutLeadGuide or
+                            CommonEnums.EShape.CommonCutLeadDirectionGuide or CommonEnums.EShape.JoinTool or
+                            CommonEnums.EShape.Square or CommonEnums.EShape.EquilateralTriangle or
+                            CommonEnums.EShape.Triangle or CommonEnums.EShape.IrregularShape or
+                            CommonEnums.EShape.Image or CommonEnums.EShape.TextMark:
+                        default:
+                            break;
+                    }
+                }
+            }
+            if ((bevelCuttingType_0 == BevelCuttingType.Top && closeShapeTool_0.IsOuterShape) || (bevelCuttingType_0 == BevelCuttingType.Bottom && !closeShapeTool_0.IsOuterShape))
+            {
+                list7.Reverse();
+                foreach (int item in list7)
+                {
+                    list_2.RemoveAt(item);
+                    list6.RemoveAt(item);
+                }
+            }
+            if (list_2.Count < 2)
+            {
+                return null;
+            }
+            if (list_2.Count == 2)
+            {
+                IDrawObject drawObject8 = list_2[0];
+                IDrawObject drawObject9 = list_2[1];
+                if (drawObject8.ObjectType == CommonEnums.EShape.Line && drawObject9.ObjectType == CommonEnums.EShape.Line)
+                {
+                    return null;
+                }
+            }
+            _ = list_2.RemoveAll(drawObject26 => drawObject26 == null);
+            list_3 = [];
+            if (list_2.Count == 1)
+            {
+                list_3.AddRange(list_2);
+                if (list_3 != null && list_3.Count != 0)
+                {
+                    IDrawObject? drawObject10 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject26 => drawObject26.Id == list_3.First().Id);
+                    if (drawObject10 != null)
+                    {
+                        OrderShape(drawObject10, list_3.First());
+                    }
+                    for (int num4 = 0; num4 < list_3.Count; num4++)
+                    {
+                        IDrawObject drawObject11 = list_3[num4];
+                        if (drawObject11.ObjectType == CommonEnums.EShape.Curve)
                         {
+                            CurveParameter curveParameter = (CurveParameter)drawObject11.ShapeParam;
+                            if (curveParameter.Direction == CommonEnums.EArc3PDirection.kCW)
+                            {
+                                curveParameter.ChangeParameterOrder();
+                            }
+                            ArcTool arcTool2 = ArcHelper.ConvertCurveToArc((CurveTool)drawObject11);
+                            AssignExistingObjectId(drawObject11, arcTool2);
+                            list_3[num4] = arcTool2;
+                        }
+                    }
+                    if (flag)
+                    {
+                        switch (bevelCuttingType_0)
+                        {
+                            case BevelCuttingType.Top:
+                                closeShapeTool_0.IsTopBevelDirty = true;
+                                bool_1 = true;
+                                break;
+                            case BevelCuttingType.Bottom:
+                                closeShapeTool_0.IsBottomBevelDirty = true;
+                                bool_2 = true;
+                                break;
+                            case BevelCuttingType.Side:
+                            default:
+                                break;
+                        }
+                    }
+                    using (List<IDrawObject>.Enumerator enumerator2 = list_3.GetEnumerator())
+                    {
+                        while (enumerator2.MoveNext())
+                        {
+                            Func<KeyValuePair<string, string>, bool>? func = null;
+                            IDrawObject idrawObject_0 = enumerator2.Current;
+                            func = keyValuePair => keyValuePair.Value == idrawObject_0.Id;
+                            KeyValuePair<string, string> keyValuePair_0 = dictionary.FirstOrDefault(func);
+                            if (keyValuePair_0.Key == null)
+                            {
+                                continue;
+                            }
+                            IDrawObject? drawObject12 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject26 => drawObject26.Id == keyValuePair_0.Key);
+                            if (drawObject12 == null)
+                            {
+                                continue;
+                            }
                             switch (bevelCuttingType_0)
                             {
                                 case BevelCuttingType.Top:
-                                    closeShapeTool_0.IsTopBevelDirty = true;
-                                    bool_1 = true;
+                                    if (flag && drawObject12.ShapeParam.Bevel != null)
+                                    {
+                                        drawObject12.ShapeParam.Bevel.OffsetTopBevel = false;
+                                    }
+                                    drawObject12.BevelObjects.TopBevelObject = idrawObject_0;
                                     break;
                                 case BevelCuttingType.Bottom:
-                                    closeShapeTool_0.IsBottomBevelDirty = true;
-                                    bool_2 = true;
+                                    if (flag && drawObject12.ShapeParam.Bevel != null)
+                                    {
+                                        drawObject12.ShapeParam.Bevel.OffsetBottomBevel = false;
+                                    }
+                                    drawObject12.BevelObjects.BottomBevelObject = idrawObject_0;
                                     break;
                                 case BevelCuttingType.Side:
                                 default:
                                     break;
                             }
                         }
-                        using (List<IDrawObject>.Enumerator enumerator2 = list_3.GetEnumerator())
+                    }
+                    return closeShapeTool_0.CloseShapeParam.DrawingObjects;
+                }
+                return null;
+            }
+            if (bool_0 && flag)
+            {
+                IDrawObject? drawObject13 = null;
+                List<IDrawObject>? list8 = null;
+                bool bool_4 = !closeShapeTool_0.IsOuterShape;
+                IDrawObject? drawObject14 = list6.FirstOrDefault(drawObject26 => drawObject26.ShapeParam.Bevel != null);
+                if (drawObject14 == null)
+                {
+                    return null;
+                }
+                IBevel? bevel2 = drawObject14.ShapeParam.Bevel
+                    ?? throw new InvalidOperationException("A bevel shape must keep its bevel parameters.");
+                double kerf = bevel2.GetKerf(bevelCuttingType_0, configuration.CuttingOffset, cuttingAmperage, workDistance, configuration, out cuttingSpeed, out double calculatedOffset2);
+                for (int num5 = 0; num5 < list_2.Count; num5++)
+                {
+                    int num6 = (num5 + 1) % list_2.Count;
+                    IDrawObject drawObject15 = list_2[num5];
+                    IDrawObject drawObject16 = list_2[num6];
+                    if (calculatedOffset2 <= 0.0)
+                    {
+                        continue;
+                    }
+                    if (drawObject15.ObjectType == CommonEnums.EShape.Line && drawObject16.ObjectType == CommonEnums.EShape.Line)
+                    {
+                        LineTool lineTool5 = drawObject15.Clone() as LineTool
+                            ?? throw new InvalidOperationException("A line object must clone as a line.");
+                        AssignExistingObjectId(drawObject15, lineTool5);
+                        LineTool lineTool6 = drawObject16.Clone() as LineTool
+                            ?? throw new InvalidOperationException("A line object must clone as a line.");
+                        AssignExistingObjectId(drawObject16, lineTool6);
+                        LineParameter lineParameter = (LineParameter)list6[num5].ShapeParam;
+                        list8 = MeetBevelLines(lineTool5, lineTool6, kerf, bool_4, lineParameter.EndPoint, direction);
+                    }
+                    else if (drawObject15.ObjectType == CommonEnums.EShape.Line && drawObject16.ObjectType == CommonEnums.EShape.Curve)
+                    {
+                        LineTool lineTool7 = drawObject15.Clone() as LineTool
+                            ?? throw new InvalidOperationException("A line object must clone as a line.");
+                        AssignExistingObjectId(drawObject15, lineTool7);
+                        CurveTool curveTool10 = drawObject16.Clone() as CurveTool
+                            ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                        AssignExistingObjectId(drawObject16, curveTool10);
+                        LineParameter lineParameter2 = (LineParameter)list6[num5].ShapeParam;
+                        list8 = MeetBevelLineCurve(lineTool7, curveTool10, kerf, bool_4, lineParameter2.EndPoint, direction);
+                    }
+                    else if (drawObject15.ObjectType == CommonEnums.EShape.Curve && drawObject16.ObjectType == CommonEnums.EShape.Line)
+                    {
+                        CurveTool curveTool11 = drawObject15.Clone() as CurveTool
+                            ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                        AssignExistingObjectId(drawObject15, curveTool11);
+                        LineTool lineTool8 = drawObject16.Clone() as LineTool
+                            ?? throw new InvalidOperationException("A line object must clone as a line.");
+                        AssignExistingObjectId(drawObject16, lineTool8);
+                        CurveParameter curveParameter2 = (CurveParameter)list6[num5].ShapeParam;
+                        list8 = MeetBevelCurveLine(drawObject13 as CurveTool ?? curveTool11, lineTool8, kerf, bool_4, curveParameter2.EndPoint, direction);
+                    }
+                    else if (drawObject15.ObjectType == CommonEnums.EShape.Curve && drawObject16.ObjectType == CommonEnums.EShape.Curve)
+                    {
+                        CurveTool curveTool12 = drawObject15.Clone() as CurveTool
+                            ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                        AssignExistingObjectId(drawObject15, curveTool12);
+                        CurveTool curveTool13 = drawObject16.Clone() as CurveTool
+                            ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                        AssignExistingObjectId(drawObject16, curveTool13);
+                        CurveParameter curveParameter3 = (CurveParameter)list6[num5].ShapeParam;
+                        list8 = MeetBevelCurveCurve(curveTool12, curveTool13, kerf, bool_4, curveParameter3.EndPoint, direction);
+                    }
+                    else if (drawObject15.ObjectType == CommonEnums.EShape.Circle && drawObject16.ObjectType == CommonEnums.EShape.Circle)
+                    {
+                        list8 ??= [];
+                        list8.Add(drawObject15);
+                        list8.Add(drawObject16);
+                    }
+                    if (!list8.IsNullOrEmpty())
+                    {
+                        for (int num7 = 0; num7 < list8.Count; num7++)
                         {
-                            while (enumerator2.MoveNext())
+                            IDrawObject drawObject17 = list8[num7];
+                            if (drawObject17.ShapeParam.Bevel == null)
                             {
-                                Func<KeyValuePair<string, string>, bool>? func = null;
-                                IDrawObject idrawObject_0 = enumerator2.Current;
-                                func = keyValuePair => keyValuePair.Value == idrawObject_0.Id;
-                                KeyValuePair<string, string> keyValuePair_0 = dictionary.FirstOrDefault(func);
-                                if (keyValuePair_0.Key == null)
-                                {
-                                    continue;
-                                }
-                                IDrawObject? drawObject12 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject26 => drawObject26.Id == keyValuePair_0.Key);
-                                if (drawObject12 == null)
-                                {
-                                    continue;
-                                }
-                                switch (bevelCuttingType_0)
-                                {
-                                    case BevelCuttingType.Top:
-                                        if (flag && drawObject12.ShapeParam.Bevel != null)
-                                        {
-                                            drawObject12.ShapeParam.Bevel.OffsetTopBevel = false;
-                                        }
-                                        drawObject12.BevelObjects.TopBevelObject = idrawObject_0;
-                                        break;
-                                    case BevelCuttingType.Bottom:
-                                        if (flag && drawObject12.ShapeParam.Bevel != null)
-                                        {
-                                            drawObject12.ShapeParam.Bevel.OffsetBottomBevel = false;
-                                        }
-                                        drawObject12.BevelObjects.BottomBevelObject = idrawObject_0;
-                                        break;
-                                    case BevelCuttingType.Side:
-                                    default:
-                                        break;
-                                }
+                                drawObject17.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel2);
                             }
                         }
-                        return closeShapeTool_0.CloseShapeParam.DrawingObjects;
+                        if (num5 > 0)
+                        {
+                            IDrawObject previousDrawObject = drawObject13
+                                ?? throw new InvalidOperationException("The previous offset segment must exist.");
+                            UnitPoint[] array = list8[0].ShapeParam.Points;
+                            if (drawObject15 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
+                            {
+                                array =
+                                [
+                                    previousDrawObject.ShapeParam.Points[2],
+                                    array[1],
+                                    array[0]
+                                ];
+                            }
+                            else
+                            {
+                                ref UnitPoint reference = ref array[0];
+                                reference = previousDrawObject.ShapeParam.Points[0];
+                            }
+                            list8[0].ShapeParam.Points = array;
+                        }
+                        if (list8.Count == 2)
+                        {
+                            list_3.Add(list8[0]);
+                        }
+                        else if (list8.Count > 2)
+                        {
+                            for (int num8 = 0; num8 < list8.Count - 1; num8++)
+                            {
+                                list_3.Add(list8[num8]);
+                            }
+                        }
+                        drawObject13 = list8.Last();
+                        if (num6 == 0)
+                        {
+                            IDrawObject drawObject18 = list_3.First();
+                            UnitPoint[] array2 = drawObject18.ShapeParam.Points;
+                            if (drawObject18 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
+                            {
+                                array2 =
+                                [
+                                    drawObject13.ShapeParam.Points[2],
+                                    array2[1],
+                                    array2[0]
+                                ];
+                            }
+                            else
+                            {
+                                ref UnitPoint reference2 = ref array2[0];
+                                reference2 = drawObject13.ShapeParam.Points[0];
+                            }
+                            drawObject18.ShapeParam.Points = array2;
+                        }
+                        continue;
                     }
                     return null;
                 }
-                if (bool_0 && flag)
+                ResolveLoops(ref list_3);
+                if (list_3 != null && list_3.Count > 0)
                 {
-                    IDrawObject? drawObject13 = null;
-                    List<IDrawObject>? list8 = null;
-                    bool bool_4 = !closeShapeTool_0.IsOuterShape;
-                    IDrawObject? drawObject14 = list6.FirstOrDefault(drawObject26 => drawObject26.ShapeParam.Bevel != null);
-                    if (drawObject14 == null)
+                    bevel2 = null;
+                    drawObject14 = list_3.FirstOrDefault(drawObject26 => drawObject26.ShapeParam.Bevel != null);
+                    if (drawObject14 != null)
                     {
-                        return null;
+                        bevel2 = drawObject14.ShapeParam.Bevel;
                     }
-                    IBevel? bevel2 = drawObject14.ShapeParam.Bevel
-                        ?? throw new InvalidOperationException("A bevel shape must keep its bevel parameters.");
-                    double kerf = bevel2.GetKerf(bevelCuttingType_0, configuration.CuttingOffset, cuttingAmperage, workDistance, configuration, out cuttingSpeed, out double calculatedOffset2);
-                    for (int num5 = 0; num5 < list_2.Count; num5++)
+                    foreach (IDrawObject item2 in list_3)
                     {
-                        int num6 = (num5 + 1) % list_2.Count;
-                        IDrawObject drawObject15 = list_2[num5];
-                        IDrawObject drawObject16 = list_2[num6];
-                        if (calculatedOffset2 <= 0.0)
+                        if (item2.ShapeParam.Bevel == null)
                         {
-                            continue;
+                            item2.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel2);
                         }
-                        if (drawObject15.ObjectType == CommonEnums.EShape.Line && drawObject16.ObjectType == CommonEnums.EShape.Line)
+                    }
+                }
+            }
+            else
+            {
+                bool flag4 = false;
+                if (bool_3)
+                {
+                    IDrawObject? drawObject19 = null;
+                    List<IDrawObject>? list9 = null;
+                    bool bool_5 = !closeShapeTool_0.IsOuterShape;
+                    for (int num9 = 0; num9 < list_2.Count; num9++)
+                    {
+                        int num10 = (num9 + 1) % list_2.Count;
+                        IDrawObject drawObject20 = list_2[num9];
+                        IDrawObject drawObject21 = list_2[num10];
+                        if (drawObject20.ShapeParam.HasBevel(bevelCuttingType_0) && drawObject21.ShapeParam.HasBevel(bevelCuttingType_0))
                         {
-                            LineTool lineTool5 = drawObject15.Clone() as LineTool
-                                ?? throw new InvalidOperationException("A line object must clone as a line.");
-                            AssignExistingObjectId(drawObject15, lineTool5);
-                            LineTool lineTool6 = drawObject16.Clone() as LineTool
-                                ?? throw new InvalidOperationException("A line object must clone as a line.");
-                            AssignExistingObjectId(drawObject16, lineTool6);
-                            LineParameter lineParameter = (LineParameter)list6[num5].ShapeParam;
-                            list8 = MeetBevelLines(lineTool5, lineTool6, kerf, bool_4, lineParameter.EndPoint, direction);
-                        }
-                        else if (drawObject15.ObjectType == CommonEnums.EShape.Line && drawObject16.ObjectType == CommonEnums.EShape.Curve)
-                        {
-                            LineTool lineTool7 = drawObject15.Clone() as LineTool
-                                ?? throw new InvalidOperationException("A line object must clone as a line.");
-                            AssignExistingObjectId(drawObject15, lineTool7);
-                            CurveTool curveTool10 = drawObject16.Clone() as CurveTool
-                                ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                            AssignExistingObjectId(drawObject16, curveTool10);
-                            LineParameter lineParameter2 = (LineParameter)list6[num5].ShapeParam;
-                            list8 = MeetBevelLineCurve(lineTool7, curveTool10, kerf, bool_4, lineParameter2.EndPoint, direction);
-                        }
-                        else if (drawObject15.ObjectType == CommonEnums.EShape.Curve && drawObject16.ObjectType == CommonEnums.EShape.Line)
-                        {
-                            CurveTool curveTool11 = drawObject15.Clone() as CurveTool
-                                ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                            AssignExistingObjectId(drawObject15, curveTool11);
-                            LineTool lineTool8 = drawObject16.Clone() as LineTool
-                                ?? throw new InvalidOperationException("A line object must clone as a line.");
-                            AssignExistingObjectId(drawObject16, lineTool8);
-                            CurveParameter curveParameter2 = (CurveParameter)list6[num5].ShapeParam;
-                            list8 = MeetBevelCurveLine(drawObject13 as CurveTool ?? curveTool11, lineTool8, kerf, bool_4, curveParameter2.EndPoint, direction);
-                        }
-                        else if (drawObject15.ObjectType == CommonEnums.EShape.Curve && drawObject16.ObjectType == CommonEnums.EShape.Curve)
-                        {
-                            CurveTool curveTool12 = drawObject15.Clone() as CurveTool
-                                ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                            AssignExistingObjectId(drawObject15, curveTool12);
-                            CurveTool curveTool13 = drawObject16.Clone() as CurveTool
-                                ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                            AssignExistingObjectId(drawObject16, curveTool13);
-                            CurveParameter curveParameter3 = (CurveParameter)list6[num5].ShapeParam;
-                            list8 = MeetBevelCurveCurve(curveTool12, curveTool13, kerf, bool_4, curveParameter3.EndPoint, direction);
-                        }
-                        else if (drawObject15.ObjectType == CommonEnums.EShape.Circle && drawObject16.ObjectType == CommonEnums.EShape.Circle)
-                        {
-                            list8 ??= [];
-                            list8.Add(drawObject15);
-                            list8.Add(drawObject16);
-                        }
-                        if (!list8.IsNullOrEmpty())
-                        {
-                            for (int num7 = 0; num7 < list8.Count; num7++)
+                            if (!BevelShapeHelper.Smethod12(bevelCuttingType_0, drawObject20, drawObject21))
                             {
-                                IDrawObject drawObject17 = list8[num7];
-                                if (drawObject17.ShapeParam.Bevel == null)
+                                drawObject19 = null;
+                                list_3.Add(drawObject20);
+                                continue;
+                            }
+                            IBevel bevel3 = drawObject20.ShapeParam.Bevel;
+                            double kerf2 = bevel3.GetKerf(bevelCuttingType_0, configuration.CuttingOffset, cuttingAmperage, workDistance, configuration, out cuttingSpeed, out double calculatedOffset3);
+                            if (calculatedOffset3 <= 0.0)
+                            {
+                                drawObject19 = null;
+                                list_3.Add(drawObject20);
+                                continue;
+                            }
+                            if (drawObject20.ObjectType == CommonEnums.EShape.Line && drawObject21.ObjectType == CommonEnums.EShape.Line)
+                            {
+                                LineTool lineTool9 = drawObject20.Clone() as LineTool
+                                    ?? throw new InvalidOperationException("A line object must clone as a line.");
+                                AssignExistingObjectId(drawObject20, lineTool9);
+                                LineTool lineTool10 = drawObject21.Clone() as LineTool
+                                    ?? throw new InvalidOperationException("A line object must clone as a line.");
+                                AssignExistingObjectId(drawObject21, lineTool10);
+                                LineParameter lineParameter3 = (LineParameter)list6[num9].ShapeParam;
+                                list9 = MeetBevelLines(lineTool9, lineTool10, kerf2, bool_5, lineParameter3.EndPoint, direction);
+                            }
+                            else if (drawObject20.ObjectType == CommonEnums.EShape.Line && drawObject21.ObjectType == CommonEnums.EShape.Curve)
+                            {
+                                LineTool lineTool11 = drawObject20.Clone() as LineTool
+                                    ?? throw new InvalidOperationException("A line object must clone as a line.");
+                                AssignExistingObjectId(drawObject20, lineTool11);
+                                CurveTool curveTool14 = drawObject21.Clone() as CurveTool
+                                    ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                                AssignExistingObjectId(drawObject21, curveTool14);
+                                LineParameter lineParameter4 = (LineParameter)list6[num9].ShapeParam;
+                                list9 = MeetBevelLineCurve(lineTool11, curveTool14, kerf2, bool_5, lineParameter4.EndPoint, direction);
+                            }
+                            else if (drawObject20.ObjectType == CommonEnums.EShape.Curve && drawObject21.ObjectType == CommonEnums.EShape.Line)
+                            {
+                                CurveTool curveTool15 = drawObject20.Clone() as CurveTool
+                                    ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                                AssignExistingObjectId(drawObject20, curveTool15);
+                                LineTool lineTool12 = drawObject21.Clone() as LineTool
+                                    ?? throw new InvalidOperationException("A line object must clone as a line.");
+                                AssignExistingObjectId(drawObject21, lineTool12);
+                                CurveParameter curveParameter4 = (CurveParameter)list6[num9].ShapeParam;
+                                list9 = MeetBevelCurveLine(drawObject19 as CurveTool ?? curveTool15, lineTool12, kerf2, bool_5, curveParameter4.EndPoint, direction);
+                            }
+                            else if (drawObject20.ObjectType == CommonEnums.EShape.Curve && drawObject21.ObjectType == CommonEnums.EShape.Curve)
+                            {
+                                CurveTool curveTool16 = drawObject20.Clone() as CurveTool
+                                    ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                                AssignExistingObjectId(drawObject20, curveTool16);
+                                CurveTool curveTool17 = drawObject21.Clone() as CurveTool
+                                    ?? throw new InvalidOperationException("A curve object must clone as a curve.");
+                                AssignExistingObjectId(drawObject21, curveTool17);
+                                CurveParameter curveParameter5 = (CurveParameter)list6[num9].ShapeParam;
+                                list9 = MeetBevelCurveCurve(curveTool16, curveTool17, kerf2, bool_5, curveParameter5.EndPoint, direction);
+                            }
+                            else if (drawObject20.ObjectType == CommonEnums.EShape.Circle && drawObject21.ObjectType == CommonEnums.EShape.Circle)
+                            {
+                                list9 ??= [];
+                                list9.Add(drawObject20);
+                                list9.Add(drawObject21);
+                            }
+                            if (list9.IsNullOrEmpty())
+                            {
+                                drawObject19 = null;
+                                list_3.Add(drawObject20);
+                                continue;
+                            }
+                            flag4 = true;
+                            _ = list_3.Remove(drawObject20);
+                            for (int num11 = 0; num11 < list9.Count; num11++)
+                            {
+                                IDrawObject drawObject22 = list9[num11];
+                                if (drawObject22.ShapeParam.Bevel == null)
                                 {
-                                    drawObject17.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel2);
+                                    drawObject22.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel3);
                                 }
                             }
-                            if (num5 > 0)
+                            if (num9 > 0 && drawObject19 != null)
                             {
-                                IDrawObject previousDrawObject = drawObject13
-                                    ?? throw new InvalidOperationException("The previous offset segment must exist.");
-                                UnitPoint[] array = list8[0].ShapeParam.Points;
-                                if (drawObject15 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
+                                UnitPoint[] array3 = list9[0].ShapeParam.Points;
+                                if (drawObject20 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
                                 {
-                                    array =
+                                    array3 =
                                     [
-                                        previousDrawObject.ShapeParam.Points[2],
-                                        array[1],
-                                        array[0]
+                                        drawObject19.ShapeParam.Points[2],
+                                        array3[1],
+                                        array3[0]
                                     ];
                                 }
                                 else
                                 {
-                                    ref UnitPoint reference = ref array[0];
-                                    reference = previousDrawObject.ShapeParam.Points[0];
+                                    ref UnitPoint reference3 = ref array3[0];
+                                    reference3 = drawObject19.ShapeParam.Points[0];
                                 }
-                                list8[0].ShapeParam.Points = array;
+                                list9[0].ShapeParam.Points = array3;
                             }
-                            if (list8.Count == 2)
+                            if (list9.Count == 2)
                             {
-                                list_3.Add(list8[0]);
+                                list_3.Add(list9[0]);
                             }
-                            else if (list8.Count > 2)
+                            else if (list9.Count > 2)
                             {
-                                for (int num8 = 0; num8 < list8.Count - 1; num8++)
+                                for (int num12 = 0; num12 < list9.Count - 1; num12++)
                                 {
-                                    list_3.Add(list8[num8]);
+                                    list_3.Add(list9[num12]);
                                 }
                             }
-                            drawObject13 = list8.Last();
-                            if (num6 == 0)
+                            drawObject19 = list9.Last();
+                            if (num10 == 0)
                             {
-                                IDrawObject drawObject18 = list_3.First();
-                                UnitPoint[] array2 = drawObject18.ShapeParam.Points;
-                                if (drawObject18 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
+                                IDrawObject drawObject23 = list_3.First();
+                                UnitPoint[] array4 = drawObject23.ShapeParam.Points;
+                                if (drawObject23 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
                                 {
-                                    array2 =
+                                    array4 =
                                     [
-                                        drawObject13.ShapeParam.Points[2],
-                                        array2[1],
-                                        array2[0]
+                                        drawObject19.ShapeParam.Points[2],
+                                        array4[1],
+                                        array4[0]
                                     ];
                                 }
                                 else
                                 {
-                                    ref UnitPoint reference2 = ref array2[0];
-                                    reference2 = drawObject13.ShapeParam.Points[0];
+                                    ref UnitPoint reference4 = ref array4[0];
+                                    reference4 = drawObject19.ShapeParam.Points[0];
                                 }
-                                drawObject18.ShapeParam.Points = array2;
+                                drawObject23.ShapeParam.Points = array4;
                             }
-                            continue;
                         }
-                        return null;
-                    }
-                    ResolveLoops(ref list_3);
-                    if (list_3 != null && list_3.Count > 0)
-                    {
-                        bevel2 = null;
-                        drawObject14 = list_3.FirstOrDefault(drawObject26 => drawObject26.ShapeParam.Bevel != null);
-                        if (drawObject14 != null)
+                        else
                         {
-                            bevel2 = drawObject14.ShapeParam.Bevel;
-                        }
-                        foreach (IDrawObject item2 in list_3)
-                        {
-                            if (item2.ShapeParam.Bevel == null)
-                            {
-                                item2.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel2);
-                            }
+                            drawObject19 = null;
+                            list_3.Add(drawObject20);
                         }
                     }
                 }
                 else
                 {
-                    bool flag4 = false;
-                    if (bool_3)
-                    {
-                        IDrawObject? drawObject19 = null;
-                        List<IDrawObject>? list9 = null;
-                        bool bool_5 = !closeShapeTool_0.IsOuterShape;
-                        for (int num9 = 0; num9 < list_2.Count; num9++)
-                        {
-                            int num10 = (num9 + 1) % list_2.Count;
-                            IDrawObject drawObject20 = list_2[num9];
-                            IDrawObject drawObject21 = list_2[num10];
-                            if (drawObject20.ShapeParam.HasBevel(bevelCuttingType_0) && drawObject21.ShapeParam.HasBevel(bevelCuttingType_0))
-                            {
-                                if (!BevelShapeHelper.Smethod12(bevelCuttingType_0, drawObject20, drawObject21))
-                                {
-                                    drawObject19 = null;
-                                    list_3.Add(drawObject20);
-                                    continue;
-                                }
-                                IBevel bevel3 = drawObject20.ShapeParam.Bevel;
-                                double kerf2 = bevel3.GetKerf(bevelCuttingType_0, configuration.CuttingOffset, cuttingAmperage, workDistance, configuration, out cuttingSpeed, out double calculatedOffset3);
-                                if (calculatedOffset3 <= 0.0)
-                                {
-                                    drawObject19 = null;
-                                    list_3.Add(drawObject20);
-                                    continue;
-                                }
-                                if (drawObject20.ObjectType == CommonEnums.EShape.Line && drawObject21.ObjectType == CommonEnums.EShape.Line)
-                                {
-                                    LineTool lineTool9 = drawObject20.Clone() as LineTool
-                                        ?? throw new InvalidOperationException("A line object must clone as a line.");
-                                    AssignExistingObjectId(drawObject20, lineTool9);
-                                    LineTool lineTool10 = drawObject21.Clone() as LineTool
-                                        ?? throw new InvalidOperationException("A line object must clone as a line.");
-                                    AssignExistingObjectId(drawObject21, lineTool10);
-                                    LineParameter lineParameter3 = (LineParameter)list6[num9].ShapeParam;
-                                    list9 = MeetBevelLines(lineTool9, lineTool10, kerf2, bool_5, lineParameter3.EndPoint, direction);
-                                }
-                                else if (drawObject20.ObjectType == CommonEnums.EShape.Line && drawObject21.ObjectType == CommonEnums.EShape.Curve)
-                                {
-                                    LineTool lineTool11 = drawObject20.Clone() as LineTool
-                                        ?? throw new InvalidOperationException("A line object must clone as a line.");
-                                    AssignExistingObjectId(drawObject20, lineTool11);
-                                    CurveTool curveTool14 = drawObject21.Clone() as CurveTool
-                                        ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                                    AssignExistingObjectId(drawObject21, curveTool14);
-                                    LineParameter lineParameter4 = (LineParameter)list6[num9].ShapeParam;
-                                    list9 = MeetBevelLineCurve(lineTool11, curveTool14, kerf2, bool_5, lineParameter4.EndPoint, direction);
-                                }
-                                else if (drawObject20.ObjectType == CommonEnums.EShape.Curve && drawObject21.ObjectType == CommonEnums.EShape.Line)
-                                {
-                                    CurveTool curveTool15 = drawObject20.Clone() as CurveTool
-                                        ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                                    AssignExistingObjectId(drawObject20, curveTool15);
-                                    LineTool lineTool12 = drawObject21.Clone() as LineTool
-                                        ?? throw new InvalidOperationException("A line object must clone as a line.");
-                                    AssignExistingObjectId(drawObject21, lineTool12);
-                                    CurveParameter curveParameter4 = (CurveParameter)list6[num9].ShapeParam;
-                                    list9 = MeetBevelCurveLine(drawObject19 as CurveTool ?? curveTool15, lineTool12, kerf2, bool_5, curveParameter4.EndPoint, direction);
-                                }
-                                else if (drawObject20.ObjectType == CommonEnums.EShape.Curve && drawObject21.ObjectType == CommonEnums.EShape.Curve)
-                                {
-                                    CurveTool curveTool16 = drawObject20.Clone() as CurveTool
-                                        ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                                    AssignExistingObjectId(drawObject20, curveTool16);
-                                    CurveTool curveTool17 = drawObject21.Clone() as CurveTool
-                                        ?? throw new InvalidOperationException("A curve object must clone as a curve.");
-                                    AssignExistingObjectId(drawObject21, curveTool17);
-                                    CurveParameter curveParameter5 = (CurveParameter)list6[num9].ShapeParam;
-                                    list9 = MeetBevelCurveCurve(curveTool16, curveTool17, kerf2, bool_5, curveParameter5.EndPoint, direction);
-                                }
-                                else if (drawObject20.ObjectType == CommonEnums.EShape.Circle && drawObject21.ObjectType == CommonEnums.EShape.Circle)
-                                {
-                                    list9 ??= [];
-                                    list9.Add(drawObject20);
-                                    list9.Add(drawObject21);
-                                }
-                                if (list9.IsNullOrEmpty())
-                                {
-                                    drawObject19 = null;
-                                    list_3.Add(drawObject20);
-                                    continue;
-                                }
-                                flag4 = true;
-                                _ = list_3.Remove(drawObject20);
-                                for (int num11 = 0; num11 < list9.Count; num11++)
-                                {
-                                    IDrawObject drawObject22 = list9[num11];
-                                    if (drawObject22.ShapeParam.Bevel == null)
-                                    {
-                                        drawObject22.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(bevel3);
-                                    }
-                                }
-                                if (num9 > 0 && drawObject19 != null)
-                                {
-                                    UnitPoint[] array3 = list9[0].ShapeParam.Points;
-                                    if (drawObject20 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
-                                    {
-                                        array3 =
-                                        [
-                                            drawObject19.ShapeParam.Points[2],
-                                            array3[1],
-                                            array3[0]
-                                        ];
-                                    }
-                                    else
-                                    {
-                                        ref UnitPoint reference3 = ref array3[0];
-                                        reference3 = drawObject19.ShapeParam.Points[0];
-                                    }
-                                    list9[0].ShapeParam.Points = array3;
-                                }
-                                if (list9.Count == 2)
-                                {
-                                    list_3.Add(list9[0]);
-                                }
-                                else if (list9.Count > 2)
-                                {
-                                    for (int num12 = 0; num12 < list9.Count - 1; num12++)
-                                    {
-                                        list_3.Add(list9[num12]);
-                                    }
-                                }
-                                drawObject19 = list9.Last();
-                                if (num10 == 0)
-                                {
-                                    IDrawObject drawObject23 = list_3.First();
-                                    UnitPoint[] array4 = drawObject23.ShapeParam.Points;
-                                    if (drawObject23 is { ObjectType: CommonEnums.EShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.EArc3PDirection.kCW } })
-                                    {
-                                        array4 =
-                                        [
-                                            drawObject19.ShapeParam.Points[2],
-                                            array4[1],
-                                            array4[0]
-                                        ];
-                                    }
-                                    else
-                                    {
-                                        ref UnitPoint reference4 = ref array4[0];
-                                        reference4 = drawObject19.ShapeParam.Points[0];
-                                    }
-                                    drawObject23.ShapeParam.Points = array4;
-                                }
-                            }
-                            else
-                            {
-                                drawObject19 = null;
-                                list_3.Add(drawObject20);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        list_3.AddRange(list_2);
-                    }
-                    _ = list_3.RemoveAll(drawObject26 => drawObject26.BevelOperationMode == CommonEnums.BevelOperationMode.Normal);
-                    if (flag4)
-                    {
-                        ResolveLoops(ref list_3);
-                    }
+                    list_3.AddRange(list_2);
                 }
-                if (list_3.IsNullOrEmpty())
+                _ = list_3.RemoveAll(drawObject26 => drawObject26.BevelOperationMode == CommonEnums.BevelOperationMode.Normal);
+                if (flag4)
                 {
-                    return null;
+                    ResolveLoops(ref list_3);
                 }
-                direction = GetDirection(list_3);
-                list_3 = !closeShapeTool_0.IsOuterShape
-                    ? ArrangeShapesInContinuousOrder(list_3, CommonEnums.EArc3PDirection.kCCW, bool0: true)
-                    : ArrangeShapesInContinuousOrder(list_3, CommonEnums.EArc3PDirection.kCW, bool0: true);
-                for (int num13 = 0; num13 < list_3.Count; num13++)
+            }
+            if (list_3.IsNullOrEmpty())
+            {
+                return null;
+            }
+            direction = GetDirection(list_3);
+            list_3 = !closeShapeTool_0.IsOuterShape
+                ? ArrangeShapesInContinuousOrder(list_3, CommonEnums.EArc3PDirection.kCCW, bool0: true)
+                : ArrangeShapesInContinuousOrder(list_3, CommonEnums.EArc3PDirection.kCW, bool0: true);
+            for (int num13 = 0; num13 < list_3.Count; num13++)
+            {
+                IDrawObject drawObject24 = list_3[num13];
+                if (drawObject24.ObjectType == CommonEnums.EShape.Curve)
                 {
-                    IDrawObject drawObject24 = list_3[num13];
-                    if (drawObject24.ObjectType == CommonEnums.EShape.Curve)
-                    {
-                        ArcTool arcTool3 = ArcHelper.ConvertCurveToArc((CurveTool)drawObject24);
-                        AssignExistingObjectId(drawObject24, arcTool3);
-                        list_3[num13] = arcTool3;
-                    }
+                    ArcTool arcTool3 = ArcHelper.ConvertCurveToArc((CurveTool)drawObject24);
+                    AssignExistingObjectId(drawObject24, arcTool3);
+                    list_3[num13] = arcTool3;
                 }
-                if (flag)
+            }
+            if (flag)
+            {
+                switch (bevelCuttingType_0)
+                {
+                    case BevelCuttingType.Top:
+                        closeShapeTool_0.IsTopBevelDirty = true;
+                        bool_1 = true;
+                        break;
+                    case BevelCuttingType.Bottom:
+                        closeShapeTool_0.IsBottomBevelDirty = true;
+                        bool_2 = true;
+                        break;
+                    case BevelCuttingType.Side:
+                    default:
+                        break;
+                }
+            }
+            foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
+            {
+                if (drawingObject.BevelObjects != null)
                 {
                     switch (bevelCuttingType_0)
                     {
                         case BevelCuttingType.Top:
-                            closeShapeTool_0.IsTopBevelDirty = true;
-                            bool_1 = true;
+                            drawingObject.BevelObjects.TopBevelObject = null;
+                            drawingObject.BevelObjects.TopBevelAttachedObjects = [];
                             break;
                         case BevelCuttingType.Bottom:
-                            closeShapeTool_0.IsBottomBevelDirty = true;
-                            bool_2 = true;
+                            drawingObject.BevelObjects.BottomBevelObject = null;
+                            drawingObject.BevelObjects.BottomBevelAttachedObjects = [];
                             break;
                         case BevelCuttingType.Side:
                         default:
                             break;
                     }
                 }
-                foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
+            }
+            drawObject = null;
+            drawObject2 = null;
+            list = [];
+            for (int num14 = 0; num14 < list_3.Count; num14++)
+            {
+                IDrawObject idrawObject_1 = list_3[num14];
+                if (idrawObject_1 == null)
                 {
-                    if (drawingObject.BevelObjects != null)
+                    continue;
+                }
+                if (idrawObject_1.ShapeParam.IsGeneratedObject())
+                {
+                    list.Add(idrawObject_1);
+                }
+                KeyValuePair<string, string> keyValuePair_1 = dictionary.FirstOrDefault(keyValuePair => keyValuePair.Value == idrawObject_1.Id);
+                if (keyValuePair_1.Key == null)
+                {
+                    if (!list.Exists(drawObject26 => drawObject26 == idrawObject_1))
+                    {
+                        list.Add(idrawObject_1);
+                    }
+                    continue;
+                }
+                IDrawObject? drawObject25 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject26 => drawObject26.Id == keyValuePair_1.Key);
+                if (drawObject25 == null)
+                {
+                    continue;
+                }
+                drawObject ??= drawObject25;
+                if (drawObject2 == null && drawObject != drawObject25)
+                {
+                    drawObject2 = drawObject25;
+                    if (list.Count > 0)
                     {
                         switch (bevelCuttingType_0)
                         {
                             case BevelCuttingType.Top:
-                                drawingObject.BevelObjects.TopBevelObject = null;
-                                drawingObject.BevelObjects.TopBevelAttachedObjects = [];
+                                if (drawObject.BevelObjects.TopBevelAttachedObjects == null)
+                                {
+                                    drawObject.BevelObjects.TopBevelAttachedObjects = [];
+                                }
+                                drawObject.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
+                                if (drawObject2.BevelObjects.TopBevelAttachedObjects == null)
+                                {
+                                    drawObject2.BevelObjects.TopBevelAttachedObjects = [];
+                                }
+                                drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
                                 break;
                             case BevelCuttingType.Bottom:
-                                drawingObject.BevelObjects.BottomBevelObject = null;
-                                drawingObject.BevelObjects.BottomBevelAttachedObjects = [];
+                                if (drawObject.BevelObjects.BottomBevelAttachedObjects == null)
+                                {
+                                    drawObject.BevelObjects.BottomBevelAttachedObjects = [];
+                                }
+                                drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
+                                if (drawObject2.BevelObjects.BottomBevelAttachedObjects == null)
+                                {
+                                    drawObject2.BevelObjects.BottomBevelAttachedObjects = [];
+                                }
+                                drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
                                 break;
                             case BevelCuttingType.Side:
                             default:
                                 break;
                         }
                     }
+                    drawObject = drawObject2;
+                    drawObject2 = null;
+                    list.Clear();
                 }
-                drawObject = null;
-                drawObject2 = null;
-                list = [];
-                for (int num14 = 0; num14 < list_3.Count; num14++)
+                switch (bevelCuttingType_0)
                 {
-                    IDrawObject idrawObject_1 = list_3[num14];
-                    if (idrawObject_1 == null)
-                    {
-                        continue;
-                    }
-                    if (idrawObject_1.ShapeParam.IsGeneratedObject())
-                    {
-                        list.Add(idrawObject_1);
-                    }
-                    KeyValuePair<string, string> keyValuePair_1 = dictionary.FirstOrDefault(keyValuePair => keyValuePair.Value == idrawObject_1.Id);
-                    if (keyValuePair_1.Key == null)
-                    {
-                        if (!list.Exists(drawObject26 => drawObject26 == idrawObject_1))
+                    case BevelCuttingType.Top:
+                        if (flag && drawObject25.ShapeParam.Bevel != null)
                         {
-                            list.Add(idrawObject_1);
+                            drawObject25.ShapeParam.Bevel.OffsetTopBevel = false;
                         }
-                        continue;
-                    }
-                    IDrawObject? drawObject25 = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject26 => drawObject26.Id == keyValuePair_1.Key);
-                    if (drawObject25 == null)
-                    {
-                        continue;
-                    }
-                    drawObject ??= drawObject25;
-                    if (drawObject2 == null && drawObject != drawObject25)
-                    {
-                        drawObject2 = drawObject25;
-                        if (list.Count > 0)
+                        drawObject25.BevelObjects.TopBevelObject = idrawObject_1;
+                        break;
+                    case BevelCuttingType.Bottom:
+                        if (flag && drawObject25.ShapeParam.Bevel != null)
                         {
-                            switch (bevelCuttingType_0)
-                            {
-                                case BevelCuttingType.Top:
-                                    if (drawObject.BevelObjects.TopBevelAttachedObjects == null)
-                                    {
-                                        drawObject.BevelObjects.TopBevelAttachedObjects = [];
-                                    }
-                                    drawObject.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
-                                    if (drawObject2.BevelObjects.TopBevelAttachedObjects == null)
-                                    {
-                                        drawObject2.BevelObjects.TopBevelAttachedObjects = [];
-                                    }
-                                    drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
-                                    break;
-                                case BevelCuttingType.Bottom:
-                                    if (drawObject.BevelObjects.BottomBevelAttachedObjects == null)
-                                    {
-                                        drawObject.BevelObjects.BottomBevelAttachedObjects = [];
-                                    }
-                                    drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
-                                    if (drawObject2.BevelObjects.BottomBevelAttachedObjects == null)
-                                    {
-                                        drawObject2.BevelObjects.BottomBevelAttachedObjects = [];
-                                    }
-                                    drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
-                                    break;
-                                case BevelCuttingType.Side:
-                                default:
-                                    break;
-                            }
+                            drawObject25.ShapeParam.Bevel.OffsetBottomBevel = false;
                         }
-                        drawObject = drawObject2;
-                        drawObject2 = null;
-                        list.Clear();
-                    }
-                    switch (bevelCuttingType_0)
-                    {
-                        case BevelCuttingType.Top:
-                            if (flag && drawObject25.ShapeParam.Bevel != null)
-                            {
-                                drawObject25.ShapeParam.Bevel.OffsetTopBevel = false;
-                            }
-                            drawObject25.BevelObjects.TopBevelObject = idrawObject_1;
-                            break;
-                        case BevelCuttingType.Bottom:
-                            if (flag && drawObject25.ShapeParam.Bevel != null)
-                            {
-                                drawObject25.ShapeParam.Bevel.OffsetBottomBevel = false;
-                            }
-                            drawObject25.BevelObjects.BottomBevelObject = idrawObject_1;
-                            break;
-                        case BevelCuttingType.Side:
-                        default:
-                            break;
-                    }
+                        drawObject25.BevelObjects.BottomBevelObject = idrawObject_1;
+                        break;
+                    case BevelCuttingType.Side:
+                    default:
+                        break;
                 }
-                if (list.Count > 0)
-                {
-                    switch (bevelCuttingType_0)
-                    {
-                        case BevelCuttingType.Top:
-                            if (drawObject != null)
-                            {
-                                if (drawObject.BevelObjects.TopBevelAttachedObjects == null)
-                                {
-                                    drawObject.BevelObjects.TopBevelAttachedObjects = [];
-                                }
-                                drawObject.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
-                            }
-                            if (drawObject2 != null)
-                            {
-                                if (drawObject2.BevelObjects.TopBevelAttachedObjects == null)
-                                {
-                                    drawObject2.BevelObjects.TopBevelAttachedObjects = [];
-                                }
-                                drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
-                            }
-                            break;
-                        case BevelCuttingType.Bottom:
-                            if (drawObject != null)
-                            {
-                                if (drawObject.BevelObjects.BottomBevelAttachedObjects == null)
-                                {
-                                    drawObject.BevelObjects.BottomBevelAttachedObjects = [];
-                                }
-                                drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
-                            }
-                            if (drawObject2 != null)
-                            {
-                                if (drawObject2.BevelObjects.BottomBevelAttachedObjects == null)
-                                {
-                                    drawObject2.BevelObjects.BottomBevelAttachedObjects = [];
-                                }
-                                drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
-                            }
-                            break;
-                        case BevelCuttingType.Side:
-                        default:
-                            break;
-                    }
-                }
-                return closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            IL_0d63:
-                num2++;
             }
-            return null;
+            if (list.Count > 0)
+            {
+                switch (bevelCuttingType_0)
+                {
+                    case BevelCuttingType.Top:
+                        if (drawObject != null)
+                        {
+                            if (drawObject.BevelObjects.TopBevelAttachedObjects == null)
+                            {
+                                drawObject.BevelObjects.TopBevelAttachedObjects = [];
+                            }
+                            drawObject.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
+                        }
+                        if (drawObject2 != null)
+                        {
+                            if (drawObject2.BevelObjects.TopBevelAttachedObjects == null)
+                            {
+                                drawObject2.BevelObjects.TopBevelAttachedObjects = [];
+                            }
+                            drawObject2.BevelObjects.TopBevelAttachedObjects.AddRange([.. list]);
+                        }
+                        break;
+                    case BevelCuttingType.Bottom:
+                        if (drawObject != null)
+                        {
+                            if (drawObject.BevelObjects.BottomBevelAttachedObjects == null)
+                            {
+                                drawObject.BevelObjects.BottomBevelAttachedObjects = [];
+                            }
+                            drawObject.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
+                        }
+                        if (drawObject2 != null)
+                        {
+                            if (drawObject2.BevelObjects.BottomBevelAttachedObjects == null)
+                            {
+                                drawObject2.BevelObjects.BottomBevelAttachedObjects = [];
+                            }
+                            drawObject2.BevelObjects.BottomBevelAttachedObjects.AddRange([.. list]);
+                        }
+                        break;
+                    case BevelCuttingType.Side:
+                    default:
+                        break;
+                }
+            }
+            return closeShapeTool_0.CloseShapeParam.DrawingObjects;
         }
 
         public static List<IDrawObject> MeetBevelLines(LineTool lineTool0, LineTool lineTool1, double double1, bool bool0, UnitPoint unitPoint0, CommonEnums.EArc3PDirection eArc3PDirection0)

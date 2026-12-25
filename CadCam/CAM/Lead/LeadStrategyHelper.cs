@@ -809,7 +809,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         num12++;
                                         drawObject5 = list_[num12];
                                     }
-                                    break;
+                                    continue;
                                 }
                                 if (unitPoint.X.AbsoluteEqualsInPrecision(unitPoint_5.X, double_3) && unitPoint.Y.AbsoluteEqualsInPrecision(unitPoint_5.Y, double_3))
                                 {
@@ -1032,7 +1032,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         flag4 = true;
                                     }
                                 }
-                                goto IL_27c8;
+                                break;
                             }
                         case { ObjectType: CommonEnums.EShape.Curve }:
                             {
@@ -1057,7 +1057,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         num12++;
                                         drawObject5 = list_[num12];
                                     }
-                                    break;
+                                    continue;
                                 }
                                 if (unitPoint.X.AbsoluteEqualsInPrecision(curveParam.StartPoint.X, double_3) && unitPoint.Y.AbsoluteEqualsInPrecision(curveParam.StartPoint.Y, double_3))
                                 {
@@ -1265,13 +1265,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             num12++;
                                             drawObject5 = list_[num12];
                                         }
-                                        break;
+                                        continue;
                                     }
                                     list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter3));
                                     list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter5));
                                     flag4 = true;
                                 }
-                                goto IL_27c8;
+                                break;
                             }
                         case { ObjectType: CommonEnums.EShape.Circle }:
                             {
@@ -1424,7 +1424,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2));
                                     flag4 = true;
                                 }
-                                goto IL_27c8;
+                                break;
                             }
                         default:
                             {
@@ -1485,7 +1485,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, shapeParam3));
                                     flag4 = true;
                                 }
-                                goto IL_27c8;
+                                break;
                             }
                         case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                             {
@@ -1611,110 +1611,106 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             list.AddRange(list2.Take(num28));
                                         }
                                     }
-                                    goto IL_27c8;
+                                    break;
                                 }
                                 return false;
                             }
-                        IL_27c8:
-                            if (flag3)
-                            {
-                                closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-                                switch (drawObject5.ObjectType)
-                                {
-                                    case CommonEnums.EShape.Line or CommonEnums.EShape.Arc or
-                                        CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
-                                        CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
-                                        CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                                        CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
-                                        CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
-                                        CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
-                                        CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                                        CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                                        CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                                        CommonEnums.EShape.RectangleUsingHeightWidth or
-                                        CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                                        CommonEnums.EShape.LineUsingInputDialog or
-                                        CommonEnums.EShape.CircleUsingInputDialog or
-                                        CommonEnums.EShape.PolygonUsingInputDialog or
-                                        CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                                        CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
-                                        CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                                        CommonEnums.EShape.CommonCutLeadGuide or
-                                        CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                                        CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
-                                        CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                                        CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                                        CommonEnums.EShape.TextMark:
-                                    default:
-                                        if (flag4)
-                                        {
-                                            closeShapeTool.CloseShapeParam.DrawingObjects.Add(list[0]);
-                                            if (num12 != list_.Count - 1)
-                                            {
-                                                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Skip(num12 + 1));
-                                            }
-                                            if (num12 > 0)
-                                            {
-                                                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Take(num12));
-                                            }
-                                            closeShapeTool.CloseShapeParam.DrawingObjects.Add(list[1]);
-                                        }
-                                        else
-                                        {
-                                            closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Skip(num12));
-                                            closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Take(num12));
-                                        }
-                                        break;
-                                    case CommonEnums.EShape.Ellipse:
-                                        closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);
-                                        break;
-                                    case CommonEnums.EShape.Circle:
-                                        closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);
-                                        break;
-                                }
-                                leadPoint_1.DrawObjects.Clear();
-                                leadPoint_1.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
-                                if (flag16)
-                                {
-                                    List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_1.DrawObjects, leadPoint_1.CuttingDirection, bool2: true, bool3: false);
-                                    if (list3 == null)
-                                    {
-                                        flag3 = false;
-                                    }
-                                    if (flag3 && list3 is not null)
-                                    {
-                                        leadPoint_1.DrawObjects.Clear();
-                                        leadPoint_1.DrawObjects.AddRange(list3);
-                                        flag3 = TryApplyLeadBevels(leadPoint_1);
-                                    }
-                                    if (!flag3)
-                                    {
-                                        return false;
-                                    }
-                                }
-                                if (LeadHelper.HasLeadInPoint(leadPoint_1))
-                                {
-                                    LeadHelper.SetPiercingHoleForLead(leadPoint_1, num13, configuration.IsLaserMachine);
-                                }
-                                if (leadPoint_1.IsGeneratedBasedOnNewStrategy)
-                                {
-                                    leadPoint_1.IsGeneratedBasedOnNewStrategy = false;
-                                }
-                            }
-                            if (bool_0 || updateLeadPointInput_0 == null ||
-                                !(updateLeadPointInput_0.OldLeadPoint ?? throw new InvalidOperationException()).IsGeneratedBasedOnNewStrategy ||
-                                flag3 || flag13)
-                            {
-                                if (flag3 && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
-                                {
-                                    ResetLeadOut(leadPoint_1);
-                                }
-                                return flag3;
-                            }
-                            goto end_IL_1339;
                     }
-                    continue;
-                end_IL_1339:
+                    if (flag3)
+                    {
+                        closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
+                        switch (drawObject5.ObjectType)
+                        {
+                            case CommonEnums.EShape.Line or CommonEnums.EShape.Arc or
+                                CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
+                                CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
+                                CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
+                                CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
+                                CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
+                                CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
+                                CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
+                                CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
+                                CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                                CommonEnums.EShape.RectangleUsingHeightWidth or
+                                CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                                CommonEnums.EShape.LineUsingInputDialog or
+                                CommonEnums.EShape.CircleUsingInputDialog or
+                                CommonEnums.EShape.PolygonUsingInputDialog or
+                                CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                                CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                                CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                                CommonEnums.EShape.CommonCutLeadGuide or
+                                CommonEnums.EShape.CommonCutLeadDirectionGuide or
+                                CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
+                                CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
+                                CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
+                                CommonEnums.EShape.TextMark:
+                            default:
+                                if (flag4)
+                                {
+                                    closeShapeTool.CloseShapeParam.DrawingObjects.Add(list[0]);
+                                    if (num12 != list_.Count - 1)
+                                    {
+                                        closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Skip(num12 + 1));
+                                    }
+                                    if (num12 > 0)
+                                    {
+                                        closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Take(num12));
+                                    }
+                                    closeShapeTool.CloseShapeParam.DrawingObjects.Add(list[1]);
+                                }
+                                else
+                                {
+                                    closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Skip(num12));
+                                    closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list_.Take(num12));
+                                }
+                                break;
+                            case CommonEnums.EShape.Ellipse:
+                                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);
+                                break;
+                            case CommonEnums.EShape.Circle:
+                                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(list);
+                                break;
+                        }
+                        leadPoint_1.DrawObjects.Clear();
+                        leadPoint_1.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
+                        if (flag16)
+                        {
+                            List<IDrawObject>? list3 = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint_1.DrawObjects, leadPoint_1.CuttingDirection, bool2: true, bool3: false);
+                            if (list3 == null)
+                            {
+                                flag3 = false;
+                            }
+                            if (flag3 && list3 is not null)
+                            {
+                                leadPoint_1.DrawObjects.Clear();
+                                leadPoint_1.DrawObjects.AddRange(list3);
+                                flag3 = TryApplyLeadBevels(leadPoint_1);
+                            }
+                            if (!flag3)
+                            {
+                                return false;
+                            }
+                        }
+                        if (LeadHelper.HasLeadInPoint(leadPoint_1))
+                        {
+                            LeadHelper.SetPiercingHoleForLead(leadPoint_1, num13, configuration.IsLaserMachine);
+                        }
+                        if (leadPoint_1.IsGeneratedBasedOnNewStrategy)
+                        {
+                            leadPoint_1.IsGeneratedBasedOnNewStrategy = false;
+                        }
+                    }
+                    if (bool_0 || updateLeadPointInput_0 == null ||
+                        !(updateLeadPointInput_0.OldLeadPoint ?? throw new InvalidOperationException()).IsGeneratedBasedOnNewStrategy ||
+                        flag3 || flag13)
+                    {
+                        if (flag3 && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
+                        {
+                            ResetLeadOut(leadPoint_1);
+                        }
+                        return flag3;
+                    }
                     break;
                 }
                 flag13 = true;
@@ -2190,7 +2186,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         num2++;
                                         drawObject = list3[num2];
                                     }
-                                    break;
+                                    continue;
                                 }
                                 if (!flag && unitPoint.X.AbsoluteEqualsInPrecision(unitPoint_3.X, double_3) && unitPoint.Y.AbsoluteEqualsInPrecision(unitPoint_3.Y, double_3))
                                 {
@@ -2454,7 +2450,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         flag5 = true;
                                     }
                                 }
-                                goto IL_293e;
+                                break;
                             }
                         case { ObjectType: CommonEnums.EShape.Curve }:
                             {
@@ -2479,7 +2475,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         num2++;
                                         drawObject = list3[num2];
                                     }
-                                    break;
+                                    continue;
                                 }
                                 if (unitPoint.X.AbsoluteEqualsInPrecision(curveParam.StartPoint.X, double_3) && unitPoint.Y.AbsoluteEqualsInPrecision(curveParam.StartPoint.Y, double_3))
                                 {
@@ -2721,13 +2717,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             num2++;
                                             drawObject = list3[num2];
                                         }
-                                        break;
+                                        continue;
                                     }
                                     list2.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter5));
                                     list2.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, curveParameter7));
                                     flag5 = true;
                                 }
-                                goto IL_293e;
+                                break;
                             }
                         case { ObjectType: CommonEnums.EShape.Circle }:
                             {
@@ -2903,7 +2899,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     list2.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2));
                                     flag5 = true;
                                 }
-                                goto IL_293e;
+                                break;
                             }
                         default:
                             {
@@ -2973,7 +2969,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     list2.Add(ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, shapeParam3));
                                     flag5 = true;
                                 }
-                                goto IL_293e;
+                                break;
                             }
                         case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                             {
@@ -3099,109 +3095,105 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             list2.AddRange(list4.Take(num18));
                                         }
                                     }
-                                    goto IL_293e;
+                                    break;
                                 }
                                 return false;
                             }
-                        IL_293e:
-                            if (flag4)
-                            {
-                                ArgumentNullException.ThrowIfNull(closeShapeTool1);
-                                closeShapeTool1.CloseShapeParam.DrawingObjects.Clear();
-                                switch (drawObject.ObjectType)
-                                {
-                                    case CommonEnums.EShape.Line or CommonEnums.EShape.Arc or
-                                        CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
-                                        CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
-                                        CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
-                                        CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
-                                        CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
-                                        CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
-                                        CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
-                                        CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
-                                        CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
-                                        CommonEnums.EShape.RectangleUsingHeightWidth or
-                                        CommonEnums.EShape.RectangleUsingStartPointEndPoint or
-                                        CommonEnums.EShape.LineUsingInputDialog or
-                                        CommonEnums.EShape.CircleUsingInputDialog or
-                                        CommonEnums.EShape.PolygonUsingInputDialog or
-                                        CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
-                                        CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
-                                        CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
-                                        CommonEnums.EShape.CommonCutLeadGuide or
-                                        CommonEnums.EShape.CommonCutLeadDirectionGuide or
-                                        CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
-                                        CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
-                                        CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
-                                        CommonEnums.EShape.TextMark:
-                                    default:
-                                        if (flag5)
-                                        {
-                                            closeShapeTool1.CloseShapeParam.DrawingObjects.Add(list2[0]);
-                                            if (num2 != list3.Count - 1)
-                                            {
-                                                closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Skip(num2 + 1));
-                                            }
-                                            if (num2 > 0)
-                                            {
-                                                closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Take(num2));
-                                            }
-                                            closeShapeTool1.CloseShapeParam.DrawingObjects.Add(list2[1]);
-                                        }
-                                        else
-                                        {
-                                            closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Skip(num2));
-                                            closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Take(num2));
-                                        }
-                                        break;
-                                    case CommonEnums.EShape.Ellipse:
-                                        closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list2);
-                                        break;
-                                    case CommonEnums.EShape.Circle:
-                                        closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list2);
-                                        break;
-                                }
-                                leadPoint1.DrawObjects.Clear();
-                                leadPoint1.DrawObjects.AddRange(closeShapeTool1.CloseShapeParam.DrawingObjects);
-                                if (flag14)
-                                {
-                                    List<IDrawObject>? list5 = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
-                                    if (list5 is not null && flag4)
-                                    {
-                                        leadPoint1.DrawObjects.Clear();
-                                        leadPoint1.DrawObjects.AddRange(list5);
-                                        flag4 = TryApplyLeadBevels(leadPoint1);
-                                    }
-                                    else
-                                    {
-                                        flag4 = false;
-                                    }
-                                    if (!flag4)
-                                    {
-                                        return false;
-                                    }
-                                }
-                                if (LeadHelper.HasLeadInPoint(leadPoint1))
-                                {
-                                    LeadHelper.SetPiercingHoleForLead(leadPoint1, num3, activeConfiguration.IsLaserMachine);
-                                }
-                                if (leadPoint1.IsGeneratedBasedOnNewStrategy)
-                                {
-                                    leadPoint1.IsGeneratedBasedOnNewStrategy = false;
-                                }
-                            }
-                            if (bool0 || oldLeadPoint?.IsGeneratedBasedOnNewStrategy != true || flag4 || flag11)
-                            {
-                                if (flag4 && !activeConfiguration.UseManualLeadInLeadOutSettings && activeConfiguration.IsLaserMachine)
-                                {
-                                    ResetLeadOut(leadPoint1);
-                                }
-                                return flag4;
-                            }
-                            goto end_IL_11db;
                     }
-                    continue;
-                end_IL_11db:
+                    if (flag4)
+                    {
+                        ArgumentNullException.ThrowIfNull(closeShapeTool1);
+                        closeShapeTool1.CloseShapeParam.DrawingObjects.Clear();
+                        switch (drawObject.ObjectType)
+                        {
+                            case CommonEnums.EShape.Line or CommonEnums.EShape.Arc or
+                                CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or
+                                CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
+                                CommonEnums.EShape.ClosedShape or CommonEnums.EShape.LeadInLeadOut or
+                                CommonEnums.EShape.CAMShape or CommonEnums.EShape.CuttingTool or
+                                CommonEnums.EShape.Arc2 or CommonEnums.EShape.Arc3 or
+                                CommonEnums.EShape.BezierCurve or CommonEnums.EShape.PolyBezierCurve or
+                                CommonEnums.EShape.Remnant or CommonEnums.EShape.Curve or
+                                CommonEnums.EShape.Dimension or CommonEnums.EShape.Insert or
+                                CommonEnums.EShape.Spline or CommonEnums.EShape.MText or
+                                CommonEnums.EShape.RectangleUsingHeightWidth or
+                                CommonEnums.EShape.RectangleUsingStartPointEndPoint or
+                                CommonEnums.EShape.LineUsingInputDialog or
+                                CommonEnums.EShape.CircleUsingInputDialog or
+                                CommonEnums.EShape.PolygonUsingInputDialog or
+                                CommonEnums.EShape.EllipseUsingInputDialog or CommonEnums.EShape.ErrorTool or
+                                CommonEnums.EShape.Point or CommonEnums.EShape.Oval or
+                                CommonEnums.EShape.RadiusSlot or CommonEnums.EShape.CommonCutGuide or
+                                CommonEnums.EShape.CommonCutLeadGuide or
+                                CommonEnums.EShape.CommonCutLeadDirectionGuide or
+                                CommonEnums.EShape.JoinTool or CommonEnums.EShape.Square or
+                                CommonEnums.EShape.EquilateralTriangle or CommonEnums.EShape.Triangle or
+                                CommonEnums.EShape.IrregularShape or CommonEnums.EShape.Image or
+                                CommonEnums.EShape.TextMark:
+                            default:
+                                if (flag5)
+                                {
+                                    closeShapeTool1.CloseShapeParam.DrawingObjects.Add(list2[0]);
+                                    if (num2 != list3.Count - 1)
+                                    {
+                                        closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Skip(num2 + 1));
+                                    }
+                                    if (num2 > 0)
+                                    {
+                                        closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Take(num2));
+                                    }
+                                    closeShapeTool1.CloseShapeParam.DrawingObjects.Add(list2[1]);
+                                }
+                                else
+                                {
+                                    closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Skip(num2));
+                                    closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list3.Take(num2));
+                                }
+                                break;
+                            case CommonEnums.EShape.Ellipse:
+                                closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list2);
+                                break;
+                            case CommonEnums.EShape.Circle:
+                                closeShapeTool1.CloseShapeParam.DrawingObjects.AddRange(list2);
+                                break;
+                        }
+                        leadPoint1.DrawObjects.Clear();
+                        leadPoint1.DrawObjects.AddRange(closeShapeTool1.CloseShapeParam.DrawingObjects);
+                        if (flag14)
+                        {
+                            List<IDrawObject>? list5 = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, bool2: true, bool3: false);
+                            if (list5 is not null && flag4)
+                            {
+                                leadPoint1.DrawObjects.Clear();
+                                leadPoint1.DrawObjects.AddRange(list5);
+                                flag4 = TryApplyLeadBevels(leadPoint1);
+                            }
+                            else
+                            {
+                                flag4 = false;
+                            }
+                            if (!flag4)
+                            {
+                                return false;
+                            }
+                        }
+                        if (LeadHelper.HasLeadInPoint(leadPoint1))
+                        {
+                            LeadHelper.SetPiercingHoleForLead(leadPoint1, num3, activeConfiguration.IsLaserMachine);
+                        }
+                        if (leadPoint1.IsGeneratedBasedOnNewStrategy)
+                        {
+                            leadPoint1.IsGeneratedBasedOnNewStrategy = false;
+                        }
+                    }
+                    if (bool0 || oldLeadPoint?.IsGeneratedBasedOnNewStrategy != true || flag4 || flag11)
+                    {
+                        if (flag4 && !activeConfiguration.UseManualLeadInLeadOutSettings && activeConfiguration.IsLaserMachine)
+                        {
+                            ResetLeadOut(leadPoint1);
+                        }
+                        return flag4;
+                    }
                     break;
                 }
                 flag11 = true;
