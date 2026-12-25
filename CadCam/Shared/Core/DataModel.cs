@@ -18,37 +18,37 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private readonly object drawingLock = new();
 
-        private Dictionary<IDrawObject, bool> dictionary_0 = [];
+        private Dictionary<IDrawObject, bool> selection = [];
 
-        private List<IDrawObject> list_2;
+        private List<IDrawObject> hovered;
 
-        public override IEnumerable<IDrawObject> MouseHoverObjects => list_2;
+        public override IEnumerable<IDrawObject> MouseHoverObjects => hovered;
 
-        public override IEnumerable<IDrawObject> SelectedObjects => dictionary_0.Keys;
+        public override IEnumerable<IDrawObject> SelectedObjects => selection.Keys;
 
-        public override int SelectedCount => dictionary_0.Count;
+        public override int SelectedCount => selection.Count;
 
         public bool IsDirty => UndoRedoBuffer.Dirty;
 
         public DataModel()
         {
-            list_2 = [];
+            hovered = [];
         }
 
         public override void AddToMouseHoverList(IDrawObject drawobject)
         {
             ArgumentNullException.ThrowIfNull(drawobject);
             drawobject.SetMouseHover(isTrue: true);
-            list_2.Add(drawobject);
+            hovered.Add(drawobject);
         }
 
         public override void ClearMouseHoverList()
         {
-            foreach (IDrawObject item in list_2)
+            foreach (IDrawObject item in hovered)
             {
                 item.SetMouseHover(isTrue: false);
             }
-            Method11();
+            ResetHover();
         }
 
         public override void Insert(ICanvasLayer layer, int index, IDrawObject drawObject, bool isSilent = false)
@@ -83,11 +83,11 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     return;
                 }
-                int num = Method9(layer);
+                int num = IndexOfLayer(layer);
                 if (num < 0)
                 {
                     CanvasLayers.Add(layer);
-                    num = Method9(layer);
+                    num = IndexOfLayer(layer);
                 }
                 CanvasLayers[num].Insert(index, drawObject);
                 if (!isSilent && UndoRedoBuffer.CanCapture && drawObject != null && layer != BackgroundLayer)
@@ -197,7 +197,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     default:
                         break;
                 }
-                if (!Method8(layer))
+                if (!HasLayer(layer))
                 {
                     CanvasLayers.Add(layer);
                 }
@@ -236,10 +236,10 @@ namespace SteelsFab.CadCam.Shared.Core
                         BackgroundLayer.AddObject(drawobjects);
                         if (UndoRedoBuffer.CanCapture)
                         {
-                            IEnumerable<ContourErrorTool> ienumerable_ = drawobjects.OfType<ContourErrorTool>();
-                            if (!ienumerable_.IsNullOrEmpty())
+                            IEnumerable<ContourErrorTool> nodes = drawobjects.OfType<ContourErrorTool>();
+                            if (!nodes.IsNullOrEmpty())
                             {
-                                UndoRedoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, ienumerable_));
+                                UndoRedoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, nodes));
                             }
                         }
                         break;
@@ -248,7 +248,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CommonEnums.CanvasLayers.InActiveLayer:
                     case CommonEnums.CanvasLayers.SnapPointLayer:
                     default:
-                        if (!Method8(layer))
+                        if (!HasLayer(layer))
                         {
                             CanvasLayers.Add(layer);
                         }
@@ -441,90 +441,90 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                List<IDrawObject> list = [];
-                List<IDrawObject> drawObjects = [];
-                List<IDrawObject> otherDrawObjects = [];
-                List<IDrawObject> thirdDrawObjects = [];
-                List<IDrawObject> fourthDrawObjects = [];
-                List<IDrawObject> list6 = [];
-                List<IDrawObject> list7 = [];
-                List<IDrawObject> list8 = [];
-                List<IDrawObject> list9 = [];
-                foreach (IDrawObject lstObjShape in lstObjShapes)
+                List<IDrawObject> active = [];
+                List<IDrawObject> background = [];
+                List<IDrawObject> informer = [];
+                List<IDrawObject> inactive = [];
+                List<IDrawObject> snapPoints = [];
+                List<IDrawObject> crossHairs = [];
+                List<IDrawObject> dimensions = [];
+                List<IDrawObject> images = [];
+                List<IDrawObject> temporary = [];
+                foreach (IDrawObject shape in lstObjShapes)
                 {
-                    ICanvasLayer? layer = lstObjShape.ShapeParam.Layer;
+                    ICanvasLayer? layer = shape.ShapeParam.Layer;
                     if (layer != null)
                     {
                         switch (layer.Type)
                         {
                             case CommonEnums.CanvasLayers.ActiveLayer:
-                                list.Add(lstObjShape);
+                                active.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.BackgroundLayer:
-                                drawObjects.Add(lstObjShape);
+                                background.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.InformerLayer:
-                                otherDrawObjects.Add(lstObjShape);
+                                informer.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.InActiveLayer:
-                                thirdDrawObjects.Add(lstObjShape);
+                                inactive.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.SnapPointLayer:
-                                fourthDrawObjects.Add(lstObjShape);
+                                snapPoints.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.CrossHairLinesLayer:
-                                list6.Add(lstObjShape);
+                                crossHairs.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.DimensionLayer:
-                                list7.Add(lstObjShape);
+                                dimensions.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.ImageLayer:
-                                list8.Add(lstObjShape);
+                                images.Add(shape);
                                 break;
                             case CommonEnums.CanvasLayers.TemporaryLayer:
-                                list9.Add(lstObjShape);
+                                temporary.Add(shape);
                                 break;
                             default:
                                 break;
                         }
                     }
                 }
-                ICanvasLayer? canvasLayer = Method0(list);
-                ICanvasLayer? canvasLayer2 = Method0(drawObjects);
-                _ = Method0(otherDrawObjects);
-                ICanvasLayer? canvasLayer3 = Method0(thirdDrawObjects);
-                _ = Method0(fourthDrawObjects);
-                _ = Method0(list6);
-                ICanvasLayer? canvasLayer4 = Method0(list7);
-                ICanvasLayer? canvasLayer5 = Method0(list8);
-                _ = Method0(list9);
+                ICanvasLayer? activeLayer = DeleteFromLayer(active);
+                ICanvasLayer? backgroundLayer = DeleteFromLayer(background);
+                _ = DeleteFromLayer(informer);
+                ICanvasLayer? inactiveLayer = DeleteFromLayer(inactive);
+                _ = DeleteFromLayer(snapPoints);
+                _ = DeleteFromLayer(crossHairs);
+                ICanvasLayer? dimensionLayer = DeleteFromLayer(dimensions);
+                ICanvasLayer? imageLayer = DeleteFromLayer(images);
+                _ = DeleteFromLayer(temporary);
                 if (UndoRedoBuffer.CanCapture)
                 {
-                    if (canvasLayer != null)
+                    if (activeLayer != null)
                     {
-                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer, list));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(activeLayer, active));
                     }
-                    if (canvasLayer3 != null)
+                    if (inactiveLayer != null)
                     {
-                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer3, thirdDrawObjects));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(inactiveLayer, inactive));
                     }
-                    if (canvasLayer2 != null)
+                    if (backgroundLayer != null)
                     {
-                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer2, drawObjects));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(backgroundLayer, background));
                     }
-                    if (canvasLayer4 != null)
+                    if (dimensionLayer != null)
                     {
-                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer4, list7));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(dimensionLayer, dimensions));
                     }
-                    if (canvasLayer5 != null)
+                    if (imageLayer != null)
                     {
-                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer5, list8));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(imageLayer, images));
                     }
                 }
             }
         }
 
-        private static ICanvasLayer? Method0(List<IDrawObject> drawObjects)
+        private static ICanvasLayer? DeleteFromLayer(List<IDrawObject> drawObjects)
         {
             IDrawObject? drawObject = drawObjects.FirstOrDefault();
             if (drawObject != null)
@@ -550,8 +550,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     allCanvasLayer.DeleteSelectedObjects(UndoRedoBuffer);
                 }
-                Method10();
-                Method11();
+                ResetSelection();
+                ResetHover();
             }
         }
 
@@ -595,7 +595,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     UndoRedoRemove iundoRedoBase_ = lstLeads.Any() ? new UndoRedoRemove(dictionary, [.. lstLeads]) : new UndoRedoRemove(dictionary);
                     UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
-                Method10();
+                ResetSelection();
             }
         }
 
@@ -612,7 +612,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     InformerLayer.DeleteAll();
                 }
                 BackgroundLayer.DeleteAll();
-                Method10();
+                ResetSelection();
                 if (UndoRedoBuffer.CanCapture && ActiveLayer.Objects.Any())
                 {
                     UndoRedoBuffer.AddCommand(new UndoRedoRemove(ActiveLayer, [.. ActiveLayer.Objects]));
@@ -626,9 +626,9 @@ namespace SteelsFab.CadCam.Shared.Core
             lock (drawingLock)
             {
                 if (drawobject is not (IStaticObject or ContourErrorTool or ErrorTool) &&
-                    !(ApplicationInfo.IsCad() && !drawobject.CanEditInCad) && !dictionary_0.ContainsKey(drawobject))
+                    !(ApplicationInfo.IsCad() && !drawobject.CanEditInCad) && !selection.ContainsKey(drawobject))
                 {
-                    dictionary_0[drawobject] = true;
+                    selection[drawobject] = true;
                     drawobject.IsSelected = true;
                     drawobject.OnSelect();
                 }
@@ -642,7 +642,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 ArgumentNullException.ThrowIfNull(drawobject);
                 drawobject.IsSelected = false;
                 drawobject.OnDeSelect();
-                _ = dictionary_0.Remove(drawobject);
+                _ = selection.Remove(drawobject);
             }
         }
 
@@ -655,7 +655,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     item.IsSelected = false;
                     item.OnDeSelect();
-                    _ = dictionary_0.Remove(item);
+                    _ = selection.Remove(item);
                 }
             }
         }
@@ -669,7 +669,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     selectedObject.IsSelected = false;
                     selectedObject.OnDeSelect();
                 }
-                Method10();
+                ResetSelection();
             }
         }
 
@@ -682,7 +682,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     selectedObject.IsSelected = false;
                     selectedObject.OnDeSelect();
                 }
-                Method10();
+                ResetSelection();
                 DeselectAllDimensions();
                 DeselectAllImages();
                 foreach (ICanvasLayer allCanvasLayer in AllCanvasLayers)
@@ -719,14 +719,14 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public bool IsObjectSelected(IDrawObject drawObject)
         {
-            return dictionary_0.ContainsKey(drawObject);
+            return selection.ContainsKey(drawObject);
         }
 
         public override void AddAllToSelectedObjectList()
         {
             lock (drawingLock)
             {
-                Method10();
+                ResetSelection();
                 foreach (IDrawObject @object in ActiveLayer.Objects)
                 {
                     AddObjectToSelectedList(@object);
@@ -757,17 +757,17 @@ namespace SteelsFab.CadCam.Shared.Core
         public override void DeleteSelectedObject(ICanvasLayer canvasLayer)
         {
             ArgumentNullException.ThrowIfNull(canvasLayer);
-            Method_1(canvasLayer);
+            DeleteSelectedOnLayer(canvasLayer);
         }
 
-        private void Method_1(ICanvasLayer canvasLayer)
+        private void DeleteSelectedOnLayer(ICanvasLayer canvasLayer)
         {
             lock (drawingLock)
             {
                 if (!SelectedObjects.IsNullOrEmpty())
                 {
                     canvasLayer.DeleteSelectedObjects(UndoRedoBuffer);
-                    Method10();
+                    ResetSelection();
                 }
             }
         }
@@ -888,10 +888,10 @@ namespace SteelsFab.CadCam.Shared.Core
         public override List<IDrawObject> GetHitObjects(ICanvas canvas, UnitPoint point)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            return Method2(canvas, point);
+            return HitTest(canvas, point);
         }
 
-        private List<IDrawObject> Method2(ICanvas canvas, UnitPoint unitPoint)
+        private List<IDrawObject> HitTest(ICanvas canvas, UnitPoint unitPoint)
         {
             List<IDrawObject> list = [];
             foreach (ICanvasLayer hitObjectLayer in canvas.DataModel.HitObjectLayers)
@@ -938,7 +938,7 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(layer);
             if (layer.Visible && !layer.Objects.IsNullOrEmpty())
             {
-                IEnumerable<IDrawObject> enumerable = (layer.Type != CommonEnums.CanvasLayers.ActiveLayer || canvas is not CadCanvas) ? Method3(point, layer, canvas.CoOrdinateSys.GetHitWidth()) : MouseHoverObjects;
+                IEnumerable<IDrawObject> enumerable = (layer.Type != CommonEnums.CanvasLayers.ActiveLayer || canvas is not CadCanvas) ? SearchLayer(point, layer, canvas.CoOrdinateSys.GetHitWidth()) : MouseHoverObjects;
                 {
                     foreach (IDrawObject item in enumerable)
                     {
@@ -954,10 +954,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<IDrawObject> Method3(UnitPoint unitPoint, ICanvasLayer canvasLayer, double tolerance = 0.0)
+        private static List<IDrawObject> SearchLayer(UnitPoint unitPoint, ICanvasLayer canvasLayer, double tolerance = 0.0)
         {
-            IEnumerable<RTreeNode> ienumerable_ = canvasLayer.RTree.Search(unitPoint.XWhole, unitPoint.YWhole, tolerance);
-            return RTreeHelper.ExtractIDrawObjects(ienumerable_);
+            IEnumerable<RTreeNode> nodes = canvasLayer.RTree.Search(unitPoint.XWhole, unitPoint.YWhole, tolerance);
+            return RTreeHelper.ExtractIDrawObjects(nodes);
         }
 
         public override IEnumerable<IDrawObject> GetSelectedObjects(params CommonEnums.EShape[] objectTypesToExclude)
@@ -998,30 +998,30 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 return currentObject;
             }
-            CamCanvas? wPFCamCanvas = canvas as CamCanvas;
-            if (!(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).IsBevelEdgeSelectionModeOn)
+            CamCanvas? camCanvas = canvas as CamCanvas;
+            if (!(camCanvas ?? throw new UnreachableException("camCanvas has no value.")).IsBevelEdgeSelectionModeOn)
             {
                 return currentObject;
             }
-            CAMShapeTool? cAMShapeTool = currentObject as CAMShapeTool;
-            ArgumentNullException.ThrowIfNull(cAMShapeTool);
-            if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && cAMShapeTool.UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
+            CAMShapeTool? part = currentObject as CAMShapeTool;
+            ArgumentNullException.ThrowIfNull(part);
+            if (!string.IsNullOrEmpty(camCanvas.CurrentBevelCamShapeId) && part.UniqueID != camCanvas.CurrentBevelCamShapeId)
             {
                 return null;
             }
-            wPFCamCanvas.CurrentBevelCamShapeId = cAMShapeTool.UniqueID;
-            foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
+            camCanvas.CurrentBevelCamShapeId = part.UniqueID;
+            foreach (IDrawObject drawingObject in part.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects)
             {
-                if (Method4(drawingObject) && drawingObject.PointInObject(wPFCamCanvas, mousePoint))
+                if (IsSelectableBevelEdge(drawingObject) && drawingObject.PointInObject(camCanvas, mousePoint))
                 {
                     return drawingObject;
                 }
             }
-            foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
+            foreach (CloseShapeTool closedShapeInnerObject in part.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
                 {
-                    if (Method4(drawingObject2) && drawingObject2.PointInObject(wPFCamCanvas, mousePoint))
+                    if (IsSelectableBevelEdge(drawingObject2) && drawingObject2.PointInObject(camCanvas, mousePoint))
                     {
                         return drawingObject2;
                     }
@@ -1030,27 +1030,27 @@ namespace SteelsFab.CadCam.Shared.Core
             return null;
         }
 
-        private static bool Method4(IDrawObject drawObject)
+        private static bool IsSelectableBevelEdge(IDrawObject drawObject)
         {
             return drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop;
         }
 
         public override List<IDrawObject> GetHitObjects(RectangleF selection)
         {
-            return Method5(selection);
+            return SelectInRectangle(selection);
         }
 
         public override List<IDrawObject> GetHitObjects(RectangleF selection, CommonEnums.SelectionRectangleType selectionRectangleType, bool isSearchInnerEdgeInRange = false)
         {
-            return Method5(selection, selectionRectangleType, isSearchInnerEdgeInRange);
+            return SelectInRectangle(selection, selectionRectangleType, isSearchInnerEdgeInRange);
         }
 
-        private List<IDrawObject> Method5(RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType = CommonEnums.SelectionRectangleType.LeftToRight, bool isSearchInnerEdgeInRange = false)
+        private List<IDrawObject> SelectInRectangle(RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType = CommonEnums.SelectionRectangleType.LeftToRight, bool isSearchInnerEdgeInRange = false)
         {
             List<IDrawObject> list = [];
             foreach (ICanvasLayer hitObjectLayer in HitObjectLayers)
             {
-                List<IDrawObject> drawObjects = Method6(hitObjectLayer, rectangleF, selectionRectangleType, isSearchInnerEdgeInRange);
+                List<IDrawObject> drawObjects = SelectOnLayer(hitObjectLayer, rectangleF, selectionRectangleType, isSearchInnerEdgeInRange);
                 if (!drawObjects.IsNullOrEmpty())
                 {
                     list.AddRange(drawObjects);
@@ -1059,11 +1059,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<IDrawObject> Method6(ICanvasLayer canvasLayer, RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType, bool isSearchInnerEdgeInRange)
+        private static List<IDrawObject> SelectOnLayer(ICanvasLayer canvasLayer, RectangleF rectangleF, CommonEnums.SelectionRectangleType selectionRectangleType, bool isSearchInnerEdgeInRange)
         {
             List<IDrawObject> list = [];
-            Envelope envelope_ = new(rectangleF.X, rectangleF.Y, rectangleF.Right, rectangleF.Bottom);
-            IEnumerable<RTreeNode> enumerable = (selectionRectangleType == CommonEnums.SelectionRectangleType.RightToLeft) ? canvasLayer.RTree.SearchIntersectingOrContaining(envelope_, RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope, isSearchInnerEdgeInRange) : canvasLayer.RTree.SearchContaining(envelope_);
+            Envelope envelope = new(rectangleF.X, rectangleF.Y, rectangleF.Right, rectangleF.Bottom);
+            IEnumerable<RTreeNode> enumerable = (selectionRectangleType == CommonEnums.SelectionRectangleType.RightToLeft) ? canvasLayer.RTree.SearchIntersectingOrContaining(envelope, RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope, isSearchInnerEdgeInRange) : canvasLayer.RTree.SearchContaining(envelope);
             if (!enumerable.IsNullOrEmpty())
             {
                 foreach (RTreeNode item in enumerable)
@@ -1103,19 +1103,19 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        if (@object is not CAMShapeTool cAMShapeTool)
+                        if (@object is not CAMShapeTool part)
                         {
                             continue;
                         }
-                        if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape is { } topBevelCloseShape && topBevelCloseShape.PointInObject(canvas, point))
+                        if (part.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape is { } topBevelCloseShape && topBevelCloseShape.PointInObject(canvas, point))
                         {
                             list.Add(topBevelCloseShape);
                         }
-                        if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape is { } bottomBevelCloseShape && bottomBevelCloseShape.PointInObject(canvas, point))
+                        if (part.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape is { } bottomBevelCloseShape && bottomBevelCloseShape.PointInObject(canvas, point))
                         {
                             list.Add(bottomBevelCloseShape);
                         }
-                        foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
+                        foreach (CloseShapeTool closedShapeInnerObject in part.CAMShapeParam.ClosedShapeInnerObjects)
                         {
                             if (closedShapeInnerObject.TopBevelCloseShape != null && closedShapeInnerObject.TopBevelCloseShape.PointInObject(canvas, point))
                             {
@@ -1242,12 +1242,12 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        private bool Method8(ICanvasLayer layer)
+        private bool HasLayer(ICanvasLayer layer)
         {
             return CanvasLayers.Exists(canvasLayer => canvasLayer.Id == layer.Id);
         }
 
-        private int Method9(ICanvasLayer layer)
+        private int IndexOfLayer(ICanvasLayer layer)
         {
             return layer == null
                 ? -1
@@ -1262,14 +1262,14 @@ namespace SteelsFab.CadCam.Shared.Core
             });
         }
 
-        private void Method10()
+        private void ResetSelection()
         {
-            dictionary_0 = [];
+            selection = [];
         }
 
-        private void Method11()
+        private void ResetHover()
         {
-            list_2 = [];
+            hovered = [];
         }
 
         public override void SuspendRTreeUpdate()
