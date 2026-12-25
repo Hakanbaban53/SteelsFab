@@ -27,44 +27,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             closeShapeTool0.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool0.CloseShapeParam.DrawingObjects);
             closeShapeTool0.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool0.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW);
-            List<IDrawObject> list_ = closeShapeTool0.CloseShapeParam.DrawingObjects;
-            UnitPoint[] shapePoints = [.. ShapeHelper.GetShapePoints(list_)];
-            if (shapePoints.Length < 2)
+            if (OrientClockwise(closeShapeTool0.CloseShapeParam.DrawingObjects) is not var (source, direction))
             {
                 return;
             }
-            CommonEnums.EArc3PDirection eArc3PDirection = ShapeHelper.GetDirection(
-                shapePoints[0].IsEqual(shapePoints[^1]) ? shapePoints[..^1] : shapePoints);
-            if (eArc3PDirection == CommonEnums.EArc3PDirection.kCCW)
-            {
-                eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
-                ShapeHelper.ReverseShapes(ref list_);
-            }
-            List<IDrawObject> list_2 = list_.CloneWithSameId();
-            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list_2)
-                ?? throw new InvalidOperationException("Generated curve source must not be empty.");
-            List<IDrawObject> list = list_.CloneWithSameId();
-            InsertGeneratedCurves(list_, list, closeShapeTool_1, eArc3PDirection, double1);
-            if (list == null || list.Count <= 0)
+            CloseShapeTool boundary = CreateBoundary(source);
+            List<IDrawObject> destination = source.CloneWithSameId();
+            InsertGeneratedCurves(source, destination, boundary, direction, double1);
+            if (destination.Count == 0)
             {
                 return;
             }
-            List<IDrawObject> list2 = [];
-            list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection);
-            foreach (IDrawObject item6 in list)
-            {
-                if (item6.ObjectType == CommonEnums.EShape.Curve)
-                {
-                    ArcTool item5 = ArcHelper.ConvertCurveToArc((CurveTool)item6);
-                    list2.Add(item5);
-                }
-                else
-                {
-                    list2.Add(item6);
-                }
-            }
-            closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(list2);
+            ReplaceWithArcs(closeShapeTool0, destination, direction);
             CutEdgeNotCutEdgeHelper.Smethod15(closeShapeTool0);
         }
 
@@ -76,181 +50,134 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return;
             }
             closeShapeTool0.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool0.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
-            List<IDrawObject> list_ = closeShapeTool0.CloseShapeParam.DrawingObjects;
-            UnitPoint[] shapePoints = [.. ShapeHelper.GetShapePoints(list_)];
-            if (shapePoints.Length < 2)
+            if (OrientClockwise(closeShapeTool0.CloseShapeParam.DrawingObjects) is not var (source, direction))
             {
                 return;
             }
-            CommonEnums.EArc3PDirection eArc3PDirection = ShapeHelper.GetDirection(
-                shapePoints[0].IsEqual(shapePoints[^1]) ? shapePoints[..^1] : shapePoints);
-            if (eArc3PDirection == CommonEnums.EArc3PDirection.kCCW)
+            CloseShapeTool boundary = CreateBoundary(source);
+            List<IDrawObject> destination = source.CloneWithSameId();
+            List<IDrawObject> original = source.CloneWithSameId();
+            _ = source.RemoveAll(shape => shape.ShapeParam.IsReplacementObject);
+            _ = destination.RemoveAll(shape => shape.ShapeParam.IsReplacementObject);
+            InsertGeneratedCurves(source, destination, boundary, direction, double1);
+            if (destination.Count > 0)
             {
-                eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
-                ShapeHelper.ReverseShapes(ref list_);
-            }
-            List<IDrawObject> list_2 = list_.CloneWithSameId();
-            CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list_2)
-                ?? throw new InvalidOperationException("Generated curve source must not be empty.");
-            List<IDrawObject> list = list_.CloneWithSameId();
-            List<IDrawObject> collection = list_.CloneWithSameId();
-            _ = list_.RemoveAll(drawObject9 => drawObject9.ShapeParam.IsReplacementObject);
-            _ = list.RemoveAll(drawObject9 => drawObject9.ShapeParam.IsReplacementObject);
-            InsertGeneratedCurves(list_, list, closeShapeTool_1, eArc3PDirection, double1);
-            if (list != null && list.Count > 0)
-            {
-                List<IDrawObject> list2 = [];
-                list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection);
-                foreach (IDrawObject item6 in list)
-                {
-                    if (item6.ObjectType == CommonEnums.EShape.Curve)
-                    {
-                        ArcTool item5 = ArcHelper.ConvertCurveToArc((CurveTool)item6);
-                        list2.Add(item5);
-                    }
-                    else
-                    {
-                        list2.Add(item6);
-                    }
-                }
-                closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(list2);
+                ReplaceWithArcs(closeShapeTool0, destination, direction);
             }
             else
             {
                 closeShapeTool0.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(collection);
+                closeShapeTool0.CloseShapeParam.DrawingObjects.AddRange(original);
             }
         }
 
+        /// <summary>The contour running clockwise, or null when it has too few points to tell.</summary>
+        private static (List<IDrawObject> Contour, CommonEnums.EArc3PDirection Direction)? OrientClockwise(List<IDrawObject> contour)
+        {
+            UnitPoint[] points = [.. ShapeHelper.GetShapePoints(contour)];
+            if (points.Length < 2)
+            {
+                return null;
+            }
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(points[0].IsEqual(points[^1]) ? points[..^1] : points);
+            if (direction == CommonEnums.EArc3PDirection.kCCW)
+            {
+                direction = CommonEnums.EArc3PDirection.kCW;
+                ShapeHelper.ReverseShapes(ref contour);
+            }
+            return (contour, direction);
+        }
+
+        private static CloseShapeTool CreateBoundary(List<IDrawObject> contour)
+        {
+            return CloseShapeTool.CreateCloseShapeFromShapes(contour.CloneWithSameId())
+                ?? throw new InvalidOperationException("Generated curve source must not be empty.");
+        }
+
+        private static void ReplaceWithArcs(CloseShapeTool contour, List<IDrawObject> shapes, CommonEnums.EArc3PDirection direction)
+        {
+            List<IDrawObject> arranged = ShapeHelper.ArrangeShapesInContinuousOrder(shapes, direction);
+            List<IDrawObject> result = [.. arranged.Select(shape => shape.ObjectType == CommonEnums.EShape.Curve ? ArcHelper.ConvertCurveToArc((CurveTool)shape) : shape)];
+            contour.CloseShapeParam.DrawingObjects.Clear();
+            contour.CloseShapeParam.DrawingObjects.AddRange(result);
+        }
+
+        /// <summary>Puts an arc into each extended corner of <paramref name="destination"/>, where the offset segments cross.</summary>
         private static void InsertGeneratedCurves(List<IDrawObject> source, List<IDrawObject> destination,
             CloseShapeTool boundary, CommonEnums.EArc3PDirection direction, double kerf)
         {
-            for (int num = 0; num < source.Count; num++)
+            for (int i = 0; i < source.Count; i++)
             {
-                int nextIndex = ShapeHelper.GetNextIndex(num, source.Count);
-                IDrawObject incoming = source[num];
-                IDrawObject outgoing = source[nextIndex];
-                if (incoming.ShapeParam.EpExtendedDistance == 0.0 && outgoing.ShapeParam.SpExtendedDistance == 0.0)
+                IDrawObject incoming = source[i];
+                IDrawObject outgoing = source[ShapeHelper.GetNextIndex(i, source.Count)];
+                if ((incoming.ShapeParam.EpExtendedDistance == 0.0 && outgoing.ShapeParam.SpExtendedDistance == 0.0)
+                    || incoming.ObjectType is not (CommonEnums.EShape.Line or CommonEnums.EShape.Curve)
+                    || outgoing.ObjectType is not (CommonEnums.EShape.Line or CommonEnums.EShape.Curve))
                 {
                     continue;
                 }
-                if (incoming.ObjectType == CommonEnums.EShape.Line && outgoing.ObjectType == CommonEnums.EShape.Line)
-                {
-                    UnitPoint iP = UnitPoint.Empty;
-                    LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, incoming.ShapeParam);
-                    LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, outgoing.ShapeParam);
-                    LineTool lineTool3 = Smethod26((LineTool)lineTool.Clone(), kerf, boundary);
-                    LineTool lineTool4 = Smethod26((LineTool)lineTool2.Clone(), kerf, boundary);
-                    if (IntersectionHelper.LineLineIntersection(lineTool3.LineParam, lineTool4.LineParam, CommonConstants.IntersectionTestTolerance, ref iP) == 0 || iP == UnitPoint.Empty)
-                    {
-                        continue;
-                    }
-                    UnitPoint unitPoint = Smethod22(LineHelper.LineAngle(lineTool.LineParam.EndPoint, lineTool.LineParam.StartPoint), lineTool.LineParam.EpExtendedDistance, lineTool.LineParam.EndPoint);
-                    UnitPoint unitPoint2 = Smethod22(LineHelper.LineAngle(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint), lineTool2.LineParam.SpExtendedDistance, lineTool2.LineParam.StartPoint);
-                    CurveTool item = CreateGeneratedCurve(direction, iP, unitPoint, unitPoint2, kerf);
-                    if (destination.Find(shape => shape.Id == incoming.Id) is not LineTool drawObject
-                        || destination.Find(shape => shape.Id == outgoing.Id) is not LineTool drawObject2)
-                    {
-                        continue;
-                    }
-                    drawObject.LineParam.EndPoint = unitPoint;
-                    drawObject2.LineParam.StartPoint = unitPoint2;
-                    drawObject.ShapeParam.EpExtendedDistance = 0.0;
-                    drawObject2.ShapeParam.SpExtendedDistance = 0.0;
-                    incoming.ShapeParam.EpExtendedDistance = 0.0;
-                    outgoing.ShapeParam.SpExtendedDistance = 0.0;
-                    int index = destination.IndexOf(drawObject2);
-                    destination.Insert(index, item);
-                }
-                if (incoming.ObjectType == CommonEnums.EShape.Line && outgoing.ObjectType == CommonEnums.EShape.Curve)
-                {
-                    LineTool lineTool5 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, incoming.ShapeParam);
-                    CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, outgoing.ShapeParam);
-                    LineTool lineTool6 = Smethod26((LineTool)lineTool5.Clone(), kerf, boundary);
-                    CurveTool curveTool2 = Smethod27((CurveTool)curveTool.Clone(), kerf, direction);
-                    UnitPoint empty = UnitPoint.Empty;
-                    UnitPoint empty2 = UnitPoint.Empty;
-                    if (IntersectionHelper.CurveLineIntersection(curveTool2.CurveParam, lineTool6.LineParam, CommonConstants.IntersectionTestTolerance, ref empty, ref empty2) == 0)
-                    {
-                        continue;
-                    }
-                    UnitPoint unitPoint3 = Smethod22(LineHelper.LineAngle(lineTool5.LineParam.EndPoint, lineTool5.LineParam.StartPoint), lineTool5.LineParam.EpExtendedDistance, lineTool5.LineParam.EndPoint);
-                    UnitPoint unitPoint4 = Smethod23(curveTool, CommonEnums.EArc3PDirection.kCW);
-                    CurveTool item2 = CreateGeneratedCurve(direction, empty, unitPoint3, unitPoint4, kerf);
-                    if (destination.Find(shape => shape.Id == incoming.Id) is not LineTool drawObject3
-                        || destination.Find(shape => shape.Id == outgoing.Id) is not CurveTool drawObject4)
-                    {
-                        continue;
-                    }
-                    drawObject3.LineParam.EndPoint = unitPoint3;
-                    drawObject4.CurveParam.StartPoint = unitPoint4;
-                    drawObject3.ShapeParam.EpExtendedDistance = 0.0;
-                    drawObject4.ShapeParam.SpExtendedDistance = 0.0;
-                    incoming.ShapeParam.EpExtendedDistance = 0.0;
-                    outgoing.ShapeParam.SpExtendedDistance = 0.0;
-                    int index2 = destination.IndexOf(drawObject4);
-                    destination.Insert(index2, item2);
-                }
-                if (incoming.ObjectType == CommonEnums.EShape.Curve && outgoing.ObjectType == CommonEnums.EShape.Line)
-                {
-                    CurveTool curveTool3 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, incoming.ShapeParam);
-                    LineTool lineTool7 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, outgoing.ShapeParam);
-                    CurveTool curveTool4 = Smethod27((CurveTool)curveTool3.Clone(), kerf, direction);
-                    LineTool lineTool8 = Smethod26((LineTool)lineTool7.Clone(), kerf, boundary);
-                    UnitPoint empty = UnitPoint.Empty;
-                    UnitPoint empty2 = UnitPoint.Empty;
-                    if (IntersectionHelper.CurveLineIntersection(curveTool4.CurveParam, lineTool8.LineParam, CommonConstants.IntersectionTestTolerance, ref empty, ref empty2) == 0)
-                    {
-                        continue;
-                    }
-                    UnitPoint unitPoint5 = Smethod23(curveTool3, CommonEnums.EArc3PDirection.kCCW);
-                    UnitPoint unitPoint6 = Smethod22(LineHelper.LineAngle(lineTool7.LineParam.StartPoint, lineTool7.LineParam.EndPoint), lineTool7.LineParam.SpExtendedDistance, lineTool7.LineParam.StartPoint);
-                    CurveTool item3 = CreateGeneratedCurve(direction, empty, unitPoint5, unitPoint6, kerf);
-                    if (destination.Find(shape => shape.Id == incoming.Id) is not CurveTool drawObject5
-                        || destination.Find(shape => shape.Id == outgoing.Id) is not LineTool drawObject6)
-                    {
-                        continue;
-                    }
-                    drawObject5.CurveParam.EndPoint = unitPoint5;
-                    drawObject6.LineParam.StartPoint = unitPoint6;
-                    drawObject5.ShapeParam.EpExtendedDistance = 0.0;
-                    drawObject6.ShapeParam.SpExtendedDistance = 0.0;
-                    incoming.ShapeParam.EpExtendedDistance = 0.0;
-                    outgoing.ShapeParam.SpExtendedDistance = 0.0;
-                    int index3 = destination.IndexOf(drawObject6);
-                    destination.Insert(index3, item3);
-                }
-                if (incoming.ObjectType != CommonEnums.EShape.Curve || outgoing.ObjectType != CommonEnums.EShape.Curve)
+                IDrawObject first = ShapeFactory.CreateShape(incoming.ObjectType, incoming.ShapeParam);
+                IDrawObject second = ShapeFactory.CreateShape(outgoing.ObjectType, outgoing.ShapeParam);
+                if (FindOffsetIntersection(OffsetByHalfKerf(first, kerf, direction, boundary), OffsetByHalfKerf(second, kerf, direction, boundary)) is not { } center)
                 {
                     continue;
                 }
-                CurveTool curveTool5 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, incoming.ShapeParam);
-                CurveTool curveTool6 = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, outgoing.ShapeParam);
-                CurveTool curveTool7 = Smethod27((CurveTool)curveTool5.Clone(), kerf, direction);
-                CurveTool curveTool8 = Smethod27((CurveTool)curveTool6.Clone(), kerf, direction);
-                UnitPoint intersection = UnitPoint.Empty;
-                UnitPoint otherIntersection = UnitPoint.Empty;
-                if (IntersectionHelper.CurveCurveIntersection(curveTool7.CurveParam, curveTool8.CurveParam, CommonConstants.IntersectionTestTolerance, ref intersection, ref otherIntersection) != 0)
+                UnitPoint end = ExtensionPoint(first, atStart: false);
+                UnitPoint start = ExtensionPoint(second, atStart: true);
+                CurveTool corner = CreateGeneratedCurve(direction, center, end, start, kerf);
+                if (destination.Find(shape => shape.Id == incoming.Id) is not { } previous || previous.ObjectType != incoming.ObjectType
+                    || destination.Find(shape => shape.Id == outgoing.Id) is not { } next || next.ObjectType != outgoing.ObjectType)
                 {
-                    UnitPoint unitPoint7 = Smethod23(curveTool5, CommonEnums.EArc3PDirection.kCCW);
-                    UnitPoint unitPoint8 = Smethod23(curveTool6, CommonEnums.EArc3PDirection.kCW);
-                    CurveTool item4 = CreateGeneratedCurve(direction, intersection, unitPoint7, unitPoint8, kerf);
-                    if (destination.Find(shape => shape.Id == incoming.Id) is not CurveTool drawObject7
-                        || destination.Find(shape => shape.Id == outgoing.Id) is not CurveTool drawObject8)
-                    {
-                        continue;
-                    }
-                    drawObject7.CurveParam.EndPoint = unitPoint7;
-                    drawObject8.CurveParam.StartPoint = unitPoint8;
-                    drawObject7.ShapeParam.EpExtendedDistance = 0.0;
-                    drawObject8.ShapeParam.SpExtendedDistance = 0.0;
-                    incoming.ShapeParam.EpExtendedDistance = 0.0;
-                    outgoing.ShapeParam.SpExtendedDistance = 0.0;
-                    int index4 = destination.IndexOf(drawObject8);
-                    destination.Insert(index4, item4);
+                    continue;
                 }
+                SetRestoredEndpoint(previous.ShapeParam, end, atStart: false, 0.0);
+                SetRestoredEndpoint(next.ShapeParam, start, atStart: true, 0.0);
+                incoming.ShapeParam.EpExtendedDistance = 0.0;
+                outgoing.ShapeParam.SpExtendedDistance = 0.0;
+                destination.Insert(destination.IndexOf(next), corner);
             }
+        }
+
+        private static IDrawObject OffsetByHalfKerf(IDrawObject segment, double kerf, CommonEnums.EArc3PDirection direction, CloseShapeTool boundary)
+        {
+            return segment.Clone() switch
+            {
+                LineTool line => LineTool.GetLine(OffsetHelper.OffsetLine(line.LineParam, kerf / 2.0, bool0: true, boundary)),
+                CurveTool curve => CurveTool.GetCurve(OffsetHelper.OffsetCurve(curve.CurveParam, kerf / 2.0, true, direction)),
+                _ => throw new InvalidOperationException("Only lines and curves get generated corners.")
+            };
+        }
+
+        private static UnitPoint? FindOffsetIntersection(IDrawObject first, IDrawObject second)
+        {
+            UnitPoint intersection = UnitPoint.Empty;
+            UnitPoint other = UnitPoint.Empty;
+            bool found = (first, second) switch
+            {
+                (LineTool a, LineTool b) => IntersectionHelper.LineLineIntersection(a.LineParam, b.LineParam, CommonConstants.IntersectionTestTolerance, ref intersection) != 0
+                    && intersection != UnitPoint.Empty,
+                (CurveTool a, CurveTool b) => IntersectionHelper.CurveCurveIntersection(a.CurveParam, b.CurveParam, CommonConstants.IntersectionTestTolerance, ref intersection, ref other) != 0,
+                (CurveTool curve, LineTool line) => IntersectionHelper.CurveLineIntersection(curve.CurveParam, line.LineParam, CommonConstants.IntersectionTestTolerance, ref intersection, ref other) != 0,
+                (LineTool line, CurveTool curve) => IntersectionHelper.CurveLineIntersection(curve.CurveParam, line.LineParam, CommonConstants.IntersectionTestTolerance, ref intersection, ref other) != 0,
+                _ => false
+            };
+            return found ? intersection : null;
+        }
+
+        /// <summary>Where the segment's extension begins, measured back from its start or end.</summary>
+        private static UnitPoint ExtensionPoint(IDrawObject segment, bool atStart)
+        {
+            if (segment is CurveTool curve)
+            {
+                return ArcExtensionPoint(curve, atStart);
+            }
+            LineParameter line = ((LineTool)segment).LineParam;
+            UnitPoint endpoint = atStart ? line.StartPoint : line.EndPoint;
+            double angle = atStart
+                ? LineHelper.LineAngle(line.StartPoint, line.EndPoint)
+                : LineHelper.LineAngle(line.EndPoint, line.StartPoint);
+            double distance = atStart ? line.SpExtendedDistance : line.EpExtendedDistance;
+            return HitUtil.LineEndpointFloating(endpoint, ConversionHelper.DegressToRadians(angle), distance, bool0: false);
         }
 
         public static void RemoveGeneratedCurves(CAMShapeTool camshapeTool0)
@@ -317,7 +244,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         continue;
                     }
-                    Smethod28(previousLine, transitionProbe, nextLine);
+                    ArrangeStartToEnd(previousLine, transitionProbe, nextLine);
                     intersection = LineHelper.LinesIntersectPoint(previousLine.LineParam.StartPoint, previousLine.LineParam.EndPoint,
                         nextLine.LineParam.StartPoint, nextLine.LineParam.EndPoint, bool0: true, bool1: true);
                     if (!intersection.IsEmpty &&
@@ -328,7 +255,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else if (previousProbe is LineTool incomingLine && AsIntersectionCurve(nextProbe) is { } outgoingCurve)
                 {
-                    Smethod28(incomingLine, transitionProbe, outgoingCurve);
+                    ArrangeStartToEnd(incomingLine, transitionProbe, outgoingCurve);
                     intersection = GetTransitionLineCurveIntersection(incomingLine, outgoingCurve, curveIsNext: true);
                     if (intersection.IsEmpty)
                     {
@@ -337,7 +264,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else if (nextProbe is LineTool outgoingLine && AsIntersectionCurve(previousProbe) is { } incomingCurve)
                 {
-                    Smethod28(incomingCurve, transitionProbe, outgoingLine);
+                    ArrangeStartToEnd(incomingCurve, transitionProbe, outgoingLine);
                     intersection = GetTransitionLineCurveIntersection(outgoingLine, incomingCurve, curveIsNext: false);
                     if (intersection.IsEmpty)
                     {
@@ -346,7 +273,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else if (AsIntersectionCurve(previousProbe) is { } previousCurve && AsIntersectionCurve(nextProbe) is { } nextCurve)
                 {
-                    Smethod28(previousCurve, transitionProbe, nextCurve);
+                    ArrangeStartToEnd(previousCurve, transitionProbe, nextCurve);
                     intersection = GetTransitionCurveIntersection(previousCurve, nextCurve);
                     if (intersection.IsEmpty)
                     {
@@ -475,8 +402,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint to = atStart ? connection : intersection;
             return original.ShapeParam switch
             {
-                ArcParameter arc => Smethod21(from, to, arc.CenterPoint, arc.Radius, arc.Direction, original.ObjectType),
-                CurveParameter curve => Smethod21(from, to, curve.CenterPoint, curve.Radius, curve.Direction, original.ObjectType),
+                ArcParameter arc => MeasureArcLength(from, to, arc.CenterPoint, arc.Radius, arc.Direction, original.ObjectType),
+                CurveParameter curve => MeasureArcLength(from, to, curve.CenterPoint, curve.Radius, curve.Direction, original.ObjectType),
                 _ => PointHelper.Distance(from, to)
             };
         }
@@ -560,7 +487,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     continue;
                 }
 
-                if (filter != null ? filter(run.Previous) && filter(run.Next) : !Smethod3(run.Previous) && !Smethod3(run.Next))
+                if (filter != null ? filter(run.Previous) && filter(run.Next) : !IsTopOrBottomBevelOnly(run.Previous) && !IsTopOrBottomBevelOnly(run.Next))
                 {
                     continue;
                 }
@@ -572,47 +499,27 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return changed;
         }
 
-        private static bool Smethod3(IDrawObject idrawObject_0)
+        private static bool IsTopOrBottomBevelOnly(IDrawObject shape)
         {
-            return idrawObject_0.ShapeParam.HasBevel() && idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0 && idrawObject_0.ShapeParam.Bevel.AppliedOn != 2 && (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
-                    ? idrawObject_0.ShapeParam.Bevel.BottomHeight != 0.0
-                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0);
+            return shape.ShapeParam.HasBevel() && shape.ShapeParam.Bevel.SideHeight == 0.0 && shape.ShapeParam.Bevel.AppliedOn != 2
+                && (shape.ShapeParam.Bevel.TopHeight == 0.0 ? shape.ShapeParam.Bevel.BottomHeight != 0.0 : shape.ShapeParam.Bevel.BottomHeight == 0.0);
         }
 
         public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1 = false)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
-            bool flag = ShouldRemoveTransitionsForBevel(bevelCuttingType0, closeShapeTool0.IsOuterShape);
+            if (!ShouldRemoveTransitionsForBevel(bevelCuttingType0, closeShapeTool0.IsOuterShape))
+            {
+                return;
+            }
             if (!bool0)
             {
-                if (flag)
-                {
-                    RemoveReplaceGeneratedCurves(closeShapeTool0, bool1);
-                }
+                RemoveReplaceGeneratedCurves(closeShapeTool0, bool1);
             }
-            else
+            else if (closeShapeTool0.CloseShapeParam.DrawingObjects.RemoveAll(shape => shape.ShapeParam.IsGeneratedObject()
+                && shape.ObjectType is CommonEnums.EShape.Curve or CommonEnums.EShape.Arc) > 0)
             {
-                if (!flag)
-                {
-                    return;
-                }
-                List<IDrawObject> list = [];
-                List<IDrawObject> list_0 = closeShapeTool0.CloseShapeParam.DrawingObjects;
-                foreach (IDrawObject item in list_0)
-                {
-                    if (item.ShapeParam.IsGeneratedObject() && (item.ObjectType == CommonEnums.EShape.Curve || item.ObjectType == CommonEnums.EShape.Arc))
-                    {
-                        list.Add(item);
-                    }
-                }
-                if (list.Count > 0)
-                {
-                    list.ForEach(idrawObject_0 =>
-                    {
-                        _ = list_0.Remove(idrawObject_0);
-                    });
-                    closeShapeTool0.InvalidateContourRegion();
-                }
+                closeShapeTool0.InvalidateContourRegion();
             }
         }
 
@@ -629,85 +536,54 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return false;
             }
 
-            UnitPoint intersection;
-            if (previousProbe is LineTool previousLine && nextProbe is LineTool nextLine)
-            {
-                if (CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(previousLine, nextLine))
-                {
-                    return false;
-                }
-                Smethod28(previousLine, transitionProbe, nextLine);
-                if (!Smethod8(previousLine, nextLine) &&
-                    ReplaceWithTangents(transition, transitionProbe, previous, next, previousLine, nextLine, contour, transitionIndex))
-                {
-                    return true;
-                }
-
-                intersection = LineHelper.LinesIntersectPoint(previousLine.LineParam.StartPoint, previousLine.LineParam.EndPoint,
-                    nextLine.LineParam.StartPoint, nextLine.LineParam.EndPoint, bool0: true, bool1: true);
-                if (intersection.IsEmpty)
-                {
-                    return ReplaceWithTangents(transition, transitionProbe, previous, next, previousLine, nextLine, contour, transitionIndex);
-                }
-            }
-            else if (nextProbe is LineTool outgoingLine && AsIntersectionCurve(previousProbe) is { } incomingCurve)
-            {
-                Smethod28(incomingCurve, transitionProbe, outgoingLine);
-                if (!Smethod10(incomingCurve, outgoingLine) &&
-                    ReplaceWithTangents(transition, transitionProbe, previous, next, incomingCurve, outgoingLine, contour, transitionIndex))
-                {
-                    return true;
-                }
-
-                UnitPoint first = UnitPoint.Empty;
-                UnitPoint second = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(incomingCurve, outgoingLine, ref first, ref second, bool0: false) == 0 || first.IsEmpty)
-                {
-                    return ReplaceWithTangents(transition, transitionProbe, previous, next, incomingCurve, outgoingLine, contour, transitionIndex);
-                }
-                intersection = IntersectionHelper.ChooseLineCurveIntersection(outgoingLine, incomingCurve, first, second, bool_0: false);
-            }
-            else if (previousProbe is LineTool incomingLine && AsIntersectionCurve(nextProbe) is { } outgoingCurve)
-            {
-                Smethod28(incomingLine, transitionProbe, outgoingCurve);
-                if (!Smethod9(incomingLine, outgoingCurve) &&
-                    ReplaceWithTangents(transition, transitionProbe, previous, next, incomingLine, outgoingCurve, contour, transitionIndex))
-                {
-                    return true;
-                }
-
-                UnitPoint first = UnitPoint.Empty;
-                UnitPoint second = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(outgoingCurve, incomingLine, ref first, ref second, bool0: true) == 0 || first.IsEmpty)
-                {
-                    return ReplaceWithTangents(transition, transitionProbe, previous, next, incomingLine, outgoingCurve, contour, transitionIndex);
-                }
-                intersection = IntersectionHelper.ChooseLineCurveIntersection(incomingLine, outgoingCurve, first, second, bool_0: true);
-            }
-            else if (AsIntersectionCurve(previousProbe) is { } previousCurve && AsIntersectionCurve(nextProbe) is { } nextCurve)
-            {
-                Smethod28(previousCurve, transitionProbe, nextCurve);
-                if (!Smethod11(previousCurve, nextCurve) &&
-                    ReplaceWithTangents(transition, transitionProbe, previous, next, previousCurve, nextCurve, contour, transitionIndex))
-                {
-                    return true;
-                }
-
-                UnitPoint first = UnitPoint.Empty;
-                UnitPoint second = UnitPoint.Empty;
-                if (IntersectionHelper.CurveCurveIntersectionByConsideringCircles(previousCurve, nextCurve, ref first, ref second) == 0 || first.IsEmpty)
-                {
-                    return ReplaceWithTangents(transition, transitionProbe, previous, next, previousCurve, nextCurve, contour, transitionIndex);
-                }
-                intersection = ChooseTransitionCurveIntersection(previousCurve, nextCurve, first, second);
-            }
-            else
+            if (previousProbe is LineTool previousLine && nextProbe is LineTool nextLine
+                && CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(previousLine, nextLine))
             {
                 return false;
             }
+            // Arcs take part in the intersections as curves.
+            IDrawObject incoming = AsIntersectionCurve(previousProbe) ?? previousProbe;
+            IDrawObject outgoing = AsIntersectionCurve(nextProbe) ?? nextProbe;
+            ArrangeStartToEnd(incoming, transitionProbe, outgoing);
+            return (!TurnsSharply(incoming, outgoing) && ReplaceWithTangents(transition, transitionProbe, previous, next, incoming, outgoing, contour, transitionIndex))
+                || (FindRestoredCorner(incoming, outgoing) is { } intersection
+                    ? TryRestoreConnectedEndpoints(previous, next, transitionProbe, intersection) && contour.Remove(transition)
+                    : ReplaceWithTangents(transition, transitionProbe, previous, next, incoming, outgoing, contour, transitionIndex));
+        }
 
-            return TryRestoreConnectedEndpoints(previous, next, transitionProbe, intersection)
-                && contour.Remove(transition);
+        private static bool TurnsSharply(IDrawObject incoming, IDrawObject outgoing)
+        {
+            LineTool first = incoming as LineTool ?? ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)incoming, bool0: false);
+            LineTool second = outgoing as LineTool ?? ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)outgoing, bool0: true);
+            return LineHelper.GetAngleBetweenLines((LineTool)first.Clone(), (LineTool)second.Clone()) >= 45.0;
+        }
+
+        /// <summary>The corner the two neighbors made before the transition, or null when they do not cross.</summary>
+        private static UnitPoint? FindRestoredCorner(IDrawObject incoming, IDrawObject outgoing)
+        {
+            UnitPoint first = UnitPoint.Empty;
+            UnitPoint second = UnitPoint.Empty;
+            switch (incoming, outgoing)
+            {
+                case (LineTool a, LineTool b):
+                    UnitPoint corner = LineHelper.LinesIntersectPoint(a.LineParam.StartPoint, a.LineParam.EndPoint,
+                        b.LineParam.StartPoint, b.LineParam.EndPoint, bool0: true, bool1: true);
+                    return corner.IsEmpty ? null : corner;
+                case (CurveTool curve, LineTool line):
+                    return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, bool0: false) == 0 || first.IsEmpty
+                        ? null
+                        : IntersectionHelper.ChooseLineCurveIntersection(line, curve, first, second, bool_0: false);
+                case (LineTool line, CurveTool curve):
+                    return IntersectionHelper.CurveLineIntersection(curve, line, ref first, ref second, bool0: true) == 0 || first.IsEmpty
+                        ? null
+                        : IntersectionHelper.ChooseLineCurveIntersection(line, curve, first, second, bool_0: true);
+                case (CurveTool a, CurveTool b):
+                    return IntersectionHelper.CurveCurveIntersectionByConsideringCircles(a, b, ref first, ref second) == 0 || first.IsEmpty
+                        ? null
+                        : ChooseTransitionCurveIntersection(a, b, first, second);
+                default:
+                    return null;
+            }
         }
 
         private static bool ReplaceTransitionRun(IDrawObject previous, IDrawObject next, List<IDrawObject> transitions, List<IDrawObject> contour)
@@ -723,7 +599,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             foreach (IDrawObject transition in transitions)
             {
                 if (AsIntersectionCurve(transition.Clone()) is not { } curve ||
-                    Smethod12(curve) is not { Count: > 0 } tangentLines)
+                    BuildTangentPair(curve) is not { Count: > 0 } tangentLines)
                 {
                     return false;
                 }
@@ -768,7 +644,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         private static bool ReplaceWithTangents(IDrawObject transition, CurveTool transitionProbe, IDrawObject previous, IDrawObject next,
             IDrawObject previousProbe, IDrawObject nextProbe, List<IDrawObject> contour, int insertionIndex)
         {
-            if (Smethod12(transitionProbe) is not { Count: > 1 } replacements ||
+            if (BuildTangentPair(transitionProbe) is not { Count: > 1 } replacements ||
                 !TryJoinReplacementTangents(previous, next, previousProbe, nextProbe, transitionProbe, transitionProbe, replacements))
             {
                 return false;
@@ -801,34 +677,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return true;
         }
 
-        private static bool Smethod8(LineTool lineTool_0, LineTool lineTool_1)
-        {
-            LineTool lineTool_2 = (LineTool)lineTool_0.Clone();
-            LineTool lineTool_3 = (LineTool)lineTool_1.Clone();
-            double angleBetweenLines = LineHelper.GetAngleBetweenLines(lineTool_2, lineTool_3);
-            return angleBetweenLines >= 45.0;
-        }
-
-        private static bool Smethod9(LineTool lineTool_0, CurveTool curveTool_0)
-        {
-            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: true);
-            return Smethod8(lineTool_0, lineSegmentFragmentFromCurve);
-        }
-
-        private static bool Smethod10(CurveTool curveTool_0, LineTool lineTool_0)
-        {
-            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: false);
-            return Smethod8(lineSegmentFragmentFromCurve, lineTool_0);
-        }
-
-        private static bool Smethod11(CurveTool curveTool_0, CurveTool curveTool_1)
-        {
-            LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: false);
-            LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_1, bool0: true);
-            return Smethod8(lineSegmentFragmentFromCurve, lineSegmentFragmentFromCurve2);
-        }
-
-        private static List<LineTool>? Smethod12(CurveTool curveTool_0)
+        private static List<LineTool>? BuildTangentPair(CurveTool curveTool_0)
         {
             List<CurveTool>? pieces = ArcHelper.BreakCurveAtBisectionalAngle(curveTool_0);
             if (pieces is not { Count: > 1 })
@@ -893,7 +742,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return null;
         }
 
-        private static double Smethod21(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EShape eShape_0)
+        private static double MeasureArcLength(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1, CommonEnums.EArc3PDirection eArc3PDirection_0, CommonEnums.EShape eShape_0)
         {
             if (eShape_0 == CommonEnums.EShape.Curve)
             {
@@ -904,34 +753,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return ArcHelper.GetArcLenght(arc.ArcParam);
         }
 
-        private static UnitPoint Smethod22(double double_1, double double_2, UnitPoint unitPoint_0)
+        private static UnitPoint ArcExtensionPoint(CurveTool curve, bool atStart)
         {
-            return HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(double_1), double_2, bool0: false);
-        }
-
-        private static UnitPoint Smethod23(CurveTool curveTool_0, CommonEnums.EArc3PDirection eArc3PDirection_0)
-        {
-            if (eArc3PDirection_0 == CommonEnums.EArc3PDirection.kCW)
-            {
-                double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool_0.CurveParam.Radius, curveTool_0.ShapeParam.SpExtendedDistance);
-                double num = curveTool_0.CurveParam.StartAngle - arcSweepAngle;
-                UnitPoint unitPoint = CircleHelper.PointOnCircle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius, ConversionHelper.DegressToRadians(num));
-                if (!ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint))
-                {
-                    num = curveTool_0.CurveParam.StartAngle + arcSweepAngle;
-                    unitPoint = CircleHelper.PointOnCircle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius, ConversionHelper.DegressToRadians(num));
-                }
-                return unitPoint;
-            }
-            double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(curveTool_0.CurveParam.Radius, curveTool_0.ShapeParam.EpExtendedDistance);
-            double num2 = curveTool_0.CurveParam.EndAngle - arcSweepAngle2;
-            UnitPoint unitPoint2 = CircleHelper.PointOnCircle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius, ConversionHelper.DegressToRadians(num2));
-            if (!ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint2))
-            {
-                num2 = curveTool_0.CurveParam.EndAngle + arcSweepAngle2;
-                unitPoint2 = CircleHelper.PointOnCircle(curveTool_0.CurveParam.CenterPoint, curveTool_0.CurveParam.Radius, ConversionHelper.DegressToRadians(num2));
-            }
-            return unitPoint2;
+            CurveParameter parameter = curve.CurveParam;
+            double sweep = ArcHelper.GetArcSweepAngle(parameter.Radius, atStart ? curve.ShapeParam.SpExtendedDistance : curve.ShapeParam.EpExtendedDistance);
+            double endpointAngle = atStart ? parameter.StartAngle : parameter.EndAngle;
+            UnitPoint point = CircleHelper.PointOnCircle(parameter.CenterPoint, parameter.Radius, ConversionHelper.DegressToRadians(endpointAngle - sweep));
+            return ArcHelper.IsPointOnCurve(parameter, point)
+                ? point
+                : CircleHelper.PointOnCircle(parameter.CenterPoint, parameter.Radius, ConversionHelper.DegressToRadians(endpointAngle + sweep));
         }
 
         private static CurveTool CreateGeneratedCurve(CommonEnums.EArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1)
@@ -944,23 +774,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return CurveTool.GetCurve(curveParameter_);
         }
 
-        private static LineTool Smethod26(LineTool lineTool_0, double double_1, CloseShapeTool closeShapeTool_0)
+        private static void ArrangeStartToEnd(IDrawObject previous, IDrawObject transition, IDrawObject next)
         {
-            LineParameter lineParameter_ = OffsetHelper.OffsetLine(lineTool_0.LineParam, double_1 / 2.0, bool0: true, closeShapeTool_0);
-            return LineTool.GetLine(lineParameter_);
-        }
-
-        private static CurveTool Smethod27(CurveTool curveTool_0, double double_1, CommonEnums.EArc3PDirection eArc3PDirection_0, bool bool_0 = true)
-        {
-            CurveParameter curveParameter_ = OffsetHelper.OffsetCurve(curveTool_0.CurveParam, double_1 / 2.0, bool_0, eArc3PDirection_0);
-            return CurveTool.GetCurve(curveParameter_);
-        }
-
-        private static void Smethod28(IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2)
-        {
-            List<IDrawObject> list = [idrawObject_0, idrawObject_1, idrawObject_2];
-            List<IDrawObject> list_ = list;
-            ShapeHelper.ArrangeShapesInStartEndFormat(ref list_);
+            List<IDrawObject> shapes = [previous, transition, next];
+            ShapeHelper.ArrangeShapesInStartEndFormat(ref shapes);
         }
 
         internal static bool ShouldRemoveTransitionsForBevel(BevelCuttingType bevel, bool isOuterContour)
