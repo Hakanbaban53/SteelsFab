@@ -449,7 +449,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (leadPoint is not null and LastCutCloseShapeLeadPoint)
                 {
                     LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint_ = leadPoint as LastCutCloseShapeLeadPoint;
-                    LeadPoint? leadPoint2 = LastCutCloseShapeLeadPoint.MirrorLastCutCloseShapeLeadPoints(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true), configurationSettings, bool0: false, list0, lastCutCloseShapeLeadPoint_);
+                    LeadPoint? leadPoint2 = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), ShapeHelper.CloneCloseShapeWithSameId(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bool0: true), configurationSettings, bool0: false, list0, lastCutCloseShapeLeadPoint_);
                     if (leadPoint2 == null)
                     {
                         return result;
@@ -531,7 +531,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (num != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_ = toolPath[num] as BevelCloseShapeLeadPoint;
-                    LeadPoint? leadPoint7 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_);
+                    LeadPoint? leadPoint7 = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Top, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), topBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_);
                     if (leadPoint7 == null)
                     {
                         return result;
@@ -546,7 +546,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (num != -1)
                 {
                     BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_2 = toolPath[num] as BevelCloseShapeLeadPoint;
-                    LeadPoint? leadPoint8 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_2);
+                    LeadPoint? leadPoint8 = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Bottom, camshapeTool0, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), bottomBevelCloseShape, configurationSettings, bool0: false, list0, bevelCloseShapeLeadPoint_2);
                     if (leadPoint8 == null)
                     {
                         return result;
@@ -581,7 +581,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (leadPoint9 is not null and LastCutCloseShapeLeadPoint)
                     {
                         LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint_2 = leadPoint9 as LastCutCloseShapeLeadPoint;
-                        LeadPoint? leadPoint10 = LastCutCloseShapeLeadPoint.MirrorLastCutCloseShapeLeadPoints(camshapeTool0, closeShapeTool_0, ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true), configurationSettings, bool0: true, [], lastCutCloseShapeLeadPoint_2);
+                        LeadPoint? leadPoint10 = LastCutCloseShapeLeadPoint.CreateTransformedLastCutLead(camshapeTool0, closeShapeTool_0, ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true), configurationSettings, bool0: true, [], lastCutCloseShapeLeadPoint_2);
                         if (leadPoint10 == null)
                         {
                             return result;
@@ -675,7 +675,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         if (num != -1)
                         {
                             BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_3 = toolPath[num] as BevelCloseShapeLeadPoint;
-                            LeadPoint? leadPoint14 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Top, camshapeTool0, closeShapeTool_0, closeShapeTool_0.TopBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_3);
+                            LeadPoint? leadPoint14 = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Top, camshapeTool0, closeShapeTool_0, closeShapeTool_0.TopBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_3);
                             if (leadPoint14 == null)
                             {
                                 return result;
@@ -692,7 +692,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     if (num != -1)
                     {
                         BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint_4 = toolPath[num] as BevelCloseShapeLeadPoint;
-                        LeadPoint? leadPoint15 = BevelCloseShapeLeadPoint.MirrorBevelLeadPoints(BevelCuttingType.Bottom, camshapeTool0, closeShapeTool_0, closeShapeTool_0.BottomBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_4);
+                        LeadPoint? leadPoint15 = BevelCloseShapeLeadPoint.CreateTransformedBevelLead(BevelCuttingType.Bottom, camshapeTool0, closeShapeTool_0, closeShapeTool_0.BottomBevelCloseShape, configurationSettings, bool0: true, [], bevelCloseShapeLeadPoint_4);
                         if (leadPoint15 == null)
                         {
                             return result;

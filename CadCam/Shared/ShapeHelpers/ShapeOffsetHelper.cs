@@ -250,16 +250,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     if (drawObject2.ObjectType == CommonEnums.EShape.Line)
                     {
-                        AlignLineToLine((LineTool)drawObject, (LineTool)drawObject2);
+                        ConnectLineToLine((LineTool)drawObject, (LineTool)drawObject2);
                     }
                     else
                     {
-                        AlignLineAndCurve((LineTool)drawObject, (CurveTool)drawObject2, bool_0: true);
+                        ConnectLineToCurve((LineTool)drawObject, (CurveTool)drawObject2, bool_0: true);
                     }
                 }
                 else if (drawObject2.ObjectType == CommonEnums.EShape.Line)
                 {
-                    AlignLineAndCurve((LineTool)drawObject2, (CurveTool)drawObject, bool_0: false);
+                    ConnectLineToCurve((LineTool)drawObject2, (CurveTool)drawObject, bool_0: false);
                 }
                 else
                 {
@@ -268,7 +268,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static void AlignLineToLine(LineTool lineTool_0, LineTool lineTool_1)
+        internal static void ConnectLineToLine(LineTool lineTool_0, LineTool lineTool_1)
         {
             if (lineTool_0.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint))
             {
@@ -353,7 +353,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static void AlignLineAndCurve(LineTool lineTool_0, CurveTool curveTool_0, bool bool_0)
+        internal static void ConnectLineToCurve(LineTool lineTool_0, CurveTool curveTool_0, bool bool_0)
         {
             if (bool_0)
             {

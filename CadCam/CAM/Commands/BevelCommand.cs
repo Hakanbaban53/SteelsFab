@@ -790,7 +790,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                List<UnitPoint> list_1 = Method20(value2, camshapeTool_0, camshapeTool_0);
+                List<UnitPoint> list_1 = MapPointsBetweenParts(value2, camshapeTool_0, camshapeTool_0);
                 List<string> list = Method18(closeShapeTool, list_1, closeShapeTool);
                 if (!list.IsNullOrEmpty())
                 {
@@ -800,7 +800,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<CloseShapeTool>? list2 = list_2 == null ? null : ShapeHelper.ApplyRotationToInnerContours(camshapeTool_0, list_2, BevelCuttingType.Side);
                 if (!list2.IsNullOrEmpty())
                 {
-                    list_1 = Method20(value2, camshapeTool_0, camshapeTool_0);
+                    list_1 = MapPointsBetweenParts(value2, camshapeTool_0, camshapeTool_0);
                     List<string>? list3 = Method16(list2, list_1, closeShapeTool);
                     if (!list3.IsNullOrEmpty())
                     {
@@ -994,7 +994,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        List<UnitPoint> list_3 = Method20(value2, camshapeTool_0, cAMShapeTool);
+                        List<UnitPoint> list_3 = MapPointsBetweenParts(value2, camshapeTool_0, cAMShapeTool);
                         List<string> list4 = Method18(closeShapeTool, list_3, closeShapeTool);
                         if (!list4.IsNullOrEmpty())
                         {
@@ -1004,7 +1004,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         List<CloseShapeTool>? list5 = list_4 == null ? null : ShapeHelper.ApplyRotationToInnerContours(cAMShapeTool, list_4, BevelCuttingType.Side);
                         if (!list5.IsNullOrEmpty())
                         {
-                            list_3 = Method20(value2, camshapeTool_0, cAMShapeTool);
+                            list_3 = MapPointsBetweenParts(value2, camshapeTool_0, cAMShapeTool);
                             List<string>? list6 = Method16(list5, list_3, closeShapeTool);
                             if (!list6.IsNullOrEmpty())
                             {
@@ -1029,7 +1029,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static List<UnitPoint> Method20(Dictionary<IDrawObject, UnitPoint> dictionary_2, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
+        internal static List<UnitPoint> MapPointsBetweenParts(Dictionary<IDrawObject, UnitPoint> dictionary_2, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
         {
             Configuration configuration = Configuration.GetConfiguration();
             List<UnitPoint> list = [];

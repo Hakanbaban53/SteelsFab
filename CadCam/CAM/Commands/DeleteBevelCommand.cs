@@ -933,7 +933,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    List<UnitPoint> list = Method27(value, camshapeTool_0, camshapeTool_0);
+                    List<UnitPoint> list = BevelCommand.MapPointsBetweenParts(value, camshapeTool_0, camshapeTool_0);
                     List<string> list2 = Method28(closeShapeTool, list, closeShapeTool);
                     if (!list2.IsNullOrEmpty() && !dictionary.ContainsKey(closeShapeTool))
                     {
@@ -1012,7 +1012,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (!closeShapeTool_0.IsOuterShape)
                         {
                             CloseShapeTool? closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.FamilyId == closeShapeTool_0.FamilyId);
-                            List<UnitPoint> list_2 = Method27(value2, camshapeTool_0, cAMShapeTool);
+                            List<UnitPoint> list_2 = BevelCommand.MapPointsBetweenParts(value2, camshapeTool_0, cAMShapeTool);
                             List<string> list3 = Method28(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."), list_2, closeShapeTool);
                             if (!list3.IsNullOrEmpty() && !dictionary2.ContainsKey(closeShapeTool))
                             {
@@ -1022,7 +1022,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             List<CloseShapeTool>? list4 = ShapeHelper.ApplyRotationToInnerContours(cAMShapeTool, list_3, BevelCuttingType.Side);
                             if (!list4.IsNullOrEmpty())
                             {
-                                list_2 = Method27(value2, camshapeTool_0, cAMShapeTool);
+                                list_2 = BevelCommand.MapPointsBetweenParts(value2, camshapeTool_0, cAMShapeTool);
                                 Dictionary<CloseShapeTool, List<string>>? dictionary3 = Method24(list4, list_2, closeShapeTool);
                                 if (!dictionary3.IsNullOrEmpty())
                                 {
@@ -1296,70 +1296,6 @@ namespace SteelsFab.CadCam.CAM.Commands
         private static bool Method26(List<IDrawObject> list_0)
         {
             return !list_0.IsNullOrEmpty() && list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.HasBevel());
-        }
-
-        private static List<UnitPoint> Method27(Dictionary<IDrawObject, UnitPoint> dictionary_2, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
-        {
-            Configuration configuration = Configuration.GetConfiguration();
-            List<UnitPoint> list = [];
-            UnitPoint centerOfGravityPoint = camshapeTool_0.CenterOfGravityPoint;
-            UnitPoint unitPoint_ = UnitPoint.Empty;
-            UnitPoint unitPoint_2 = UnitPoint.Empty;
-            UnitPoint unitPoint_3 = UnitPoint.Empty;
-            UnitPoint unitPoint_4 = UnitPoint.Empty;
-            double num = 0.0;
-            foreach (KeyValuePair<IDrawObject, UnitPoint> item2 in dictionary_2)
-            {
-                UnitPoint value = item2.Value;
-                if (camshapeTool_0.RotationAngle != 0.0)
-                {
-                    num = camshapeTool_0.RotationAngle;
-                    unitPoint_ = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, (double)configuration.FirstRotation - num);
-                    unitPoint_2 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, (double)configuration.SecondRotation - num);
-                    unitPoint_3 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, (double)configuration.ThirdRotation - num);
-                    unitPoint_4 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, (double)configuration.FourthRotation - num);
-                }
-                else
-                {
-                    switch (camshapeTool_0.Rotation)
-                    {
-                        case 0:
-                        case 1:
-                            num = configuration.FirstRotation;
-                            unitPoint_ = value;
-                            unitPoint_2 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.SecondRotation - configuration.FirstRotation);
-                            unitPoint_3 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.ThirdRotation - configuration.FirstRotation);
-                            unitPoint_4 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.FourthRotation - configuration.FirstRotation);
-                            break;
-                        case 2:
-                            num = configuration.SecondRotation;
-                            unitPoint_ = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.FirstRotation - configuration.SecondRotation);
-                            unitPoint_2 = value;
-                            unitPoint_3 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.ThirdRotation - configuration.SecondRotation);
-                            unitPoint_4 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.FourthRotation - configuration.SecondRotation);
-                            break;
-                        case 3:
-                            num = configuration.ThirdRotation;
-                            unitPoint_ = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.FirstRotation - configuration.ThirdRotation);
-                            unitPoint_2 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.SecondRotation - configuration.ThirdRotation);
-                            unitPoint_3 = value;
-                            unitPoint_4 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.FourthRotation - configuration.ThirdRotation);
-                            break;
-                        case 4:
-                            num = configuration.FourthRotation;
-                            unitPoint_ = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.FirstRotation - configuration.FourthRotation);
-                            unitPoint_2 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
-                            unitPoint_3 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
-                            unitPoint_4 = value;
-                            break;
-                        default:
-                            break;
-                    }
-                }
-                UnitPoint item = LeadHelper.MapPointBetweenParts(camshapeTool_0, camshapeTool_1, centerOfGravityPoint, value, unitPoint_, unitPoint_2, unitPoint_3, unitPoint_4, num);
-                list.Add(item);
-            }
-            return list;
         }
 
         private List<string> Method28(CloseShapeTool closeShapeTool_0, List<UnitPoint> list_0, CloseShapeTool closeShapeTool_1)

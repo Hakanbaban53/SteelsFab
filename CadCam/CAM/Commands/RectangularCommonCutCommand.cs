@@ -1213,7 +1213,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!bool_5 || !bool_4)
             {
                 lineTool.Id = lineTool_1.Id;
-                camshapeTool_2 = Smethod0(camshapeTool_2, lineTool);
+                camshapeTool_2 = CommonCutCommand.FindShapeAcrossLine(camshapeTool_2, lineTool);
                 if (camshapeTool_2 != null)
                 {
                     bool flag = true;
@@ -1258,7 +1258,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!bool_5 || !bool_4)
             {
                 lineTool.Id = lineTool_1.Id;
-                camshapeTool_2 = Smethod0(camshapeTool_2, lineTool);
+                camshapeTool_2 = CommonCutCommand.FindShapeAcrossLine(camshapeTool_2, lineTool);
                 if (camshapeTool_2 != null)
                 {
                     list.Add(new RotatedCommonCut
@@ -1371,33 +1371,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             return list;
-        }
-
-        private static CAMShapeTool? Smethod0(CAMShapeTool camshapeTool_1, LineTool lineTool_1)
-        {
-            CloseShapeTool closedShapeOuterLayer = camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer();
-            LineTool? lineTool = (from lineTool3 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
-                                  where lineTool3.LineParam.StartPoint.IsConnected(lineTool_1.LineParam.StartPoint) && lineTool3.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint)
-                                  select lineTool3).FirstOrDefault();
-            if (lineTool == null)
-            {
-                return null;
-            }
-            int index = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.IndexOf(lineTool);
-            CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_1.Clone();
-            cAMShapeTool.RotateShape(180.0, camshapeTool_1.CenterOfGravityPoint);
-            LineTool? lineTool2 = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects[index] as LineTool;
-            UnitPoint offSet = lineTool.LineParam.StartPoint - (lineTool2 ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.EndPoint;
-            cAMShapeTool.Move(offSet);
-            cAMShapeTool.UpdateMeasurementsAndLocation();
-            cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
-            {
-                if (idrawObject_0 is LineTool)
-                {
-                    idrawObject_0.ShapeParam.ChangeParameterOrder();
-                }
-            });
-            return cAMShapeTool;
         }
 
         private static List<IDrawObject> Smethod3(List<IDrawObject> list_3)
@@ -2027,7 +2000,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     else if (item3 is LightCurveParameter lightCurveParameter_3)
                     {
-                        CollisionStatus collisionStatus3 = CurveCurveIntersectionOnly(lightCurveParameter_2, lightCurveParameter_3);
+                        CollisionStatus collisionStatus3 = CommonCutCommand.CurveCurveIntersectionOnly(lightCurveParameter_2, lightCurveParameter_3);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
                             return Smethod28(collisionStatus3);
@@ -2039,81 +2012,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             return new ManualNestingCollisionResult(isInside
                 ? IntersectionDetectionHelper.IntersectionResult.IsInside
                 : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-        }
-
-        public static CollisionStatus CurveCurveIntersectionOnly(LightCurveParameter lightCurveParameter0, LightCurveParameter lightCurveParameter1)
-        {
-            CollisionStatus collisionStatus = new()
-            {
-                Intersection = CollisionStatus.IntersectionStatus.NoIntersection
-            };
-            CollisionStatus collisionStatus2 = collisionStatus;
-            UnitPoint iP = UnitPoint.Empty;
-            UnitPoint iP2 = UnitPoint.Empty;
-            UnitPoint ciP = UnitPoint.Empty;
-            UnitPoint ciP2 = UnitPoint.Empty;
-            int num = ShapeIntersectionHelper.CurveCurveIntersectionExtended(lightCurveParameter0, lightCurveParameter1, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2);
-            switch (num)
-            {
-                case -1:
-                    {
-                        CollisionStatus collisionStatus3 = new()
-                        {
-                            Intersection = CollisionStatus.IntersectionStatus.IsInside
-                        };
-                        return collisionStatus3;
-                    }
-                default:
-                    {
-                        List<UnitPoint> list = [iP];
-                        List<UnitPoint> list2 = list;
-                        if (num == 2)
-                        {
-                            list2.Add(iP2);
-                        }
-                        ArgumentNullException.ThrowIfNull(lightCurveParameter1);
-                        List<UnitPoint> list3 =
-                        [
-                            new UnitPoint(lightCurveParameter1.X1, lightCurveParameter1.Y1),
-                            new UnitPoint(lightCurveParameter1.X2, lightCurveParameter1.Y2),
-                        ];
-                        List<UnitPoint> list4 = list3;
-                        using (List<UnitPoint>.Enumerator enumerator = list2.GetEnumerator())
-                        {
-                            while (enumerator.MoveNext())
-                            {
-                                Func<UnitPoint, bool>? func = null;
-                                UnitPoint unitPoint_0 = enumerator.Current;
-                                func = unitPoint => unitPoint.EqualsInPrecision(unitPoint_0, 0.01);
-                                if (list4.Any(func))
-                                {
-                                    _ = list4[0];
-                                    _ = list4[1];
-                                    ArgumentNullException.ThrowIfNull(lightCurveParameter0);
-                                    List<UnitPoint> list5 =
-                                    [
-                                        new UnitPoint(lightCurveParameter0.X1, lightCurveParameter0.Y1),
-                                        new UnitPoint(lightCurveParameter0.X2, lightCurveParameter0.Y2),
-                                    ];
-                                    List<UnitPoint> source = list5;
-                                    if (source.Any(unitPoint => unitPoint.EqualsInPrecision(unitPoint_0, 0.01)))
-                                    {
-                                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.NoIntersection;
-                                        continue;
-                                    }
-                                    collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                                    break;
-                                }
-                                collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                                break;
-                            }
-                        }
-                        return collisionStatus2;
-                    }
-                case 0:
-                case 3:
-                    return collisionStatus2;
-            }
         }
 
         public static IntersectionDetectionHelper.IntersectionResult LineLineIntersectionOnly(LightLineParameter lightLineParameter0, LightLineParameter lightLineParameter1, CloseShapeTool closeShapeTool0)

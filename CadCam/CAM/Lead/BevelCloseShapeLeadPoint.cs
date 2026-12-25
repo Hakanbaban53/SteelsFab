@@ -600,46 +600,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        public static LeadPoint? MirrorBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
-        {
-            LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
-            {
-                BevelType = bevelCuttingType0,
-                OriginalSideCloseShape = closeShapeTool0,
-                IsAllowedToValidate = true
-            };
-            NewLeadPointInput newLeadPointInput2 = newLeadPointInput;
-            newLeadPointInput2.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
-            bool flag = false;
-            if (!bool0 && HasSideAndBevelTransition(closeShapeTool0))
-            {
-                flag = true;
-            }
-            try
-            {
-                MOldLeadPoint = bevelCloseShapeLeadPoint0;
-                if (flag)
-                {
-                    newLeadPointInput2.BevelCutProcess = BevelCutProcessType.OnePiercing;
-                }
-                BevelCloseShapeLeadPoint result = new(newLeadPointInput2, bool0);
-                MOldLeadPoint = null;
-                return result;
-            }
-            catch (LeadPointFailedException)
-            {
-                if (!CAxisHelper.GetCAxisStatus())
-                {
-                    CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(camshapeTool0);
-                }
-                MOldLeadPoint = null;
-                return null;
-            }
-        }
-
-        public static LeadPoint? RotateBevelLeadPoints(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
+        /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
+        public static LeadPoint? CreateTransformedBevelLead(BevelCuttingType bevelCuttingType0, CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)

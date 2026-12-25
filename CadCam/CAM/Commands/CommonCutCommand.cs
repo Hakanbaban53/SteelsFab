@@ -814,7 +814,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!bool_5 || !bool_4)
             {
                 lineTool.Id = lineTool_1.Id;
-                camshapeTool_2 = Smethod0(camshapeTool_2, lineTool);
+                camshapeTool_2 = FindShapeAcrossLine(camshapeTool_2, lineTool);
                 if (camshapeTool_2 != null)
                 {
                     bool flag = true;
@@ -859,7 +859,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!bool_5 || !bool_4)
             {
                 lineTool.Id = lineTool_1.Id;
-                camshapeTool_2 = Smethod0(camshapeTool_2, lineTool);
+                camshapeTool_2 = FindShapeAcrossLine(camshapeTool_2, lineTool);
                 if (camshapeTool_2 != null)
                 {
                     list.Add(new RotatedCommonCut
@@ -938,7 +938,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return list;
         }
 
-        private static CAMShapeTool? Smethod0(CAMShapeTool camshapeTool_1, LineTool lineTool_1)
+        internal static CAMShapeTool? FindShapeAcrossLine(CAMShapeTool camshapeTool_1, LineTool lineTool_1)
         {
             CloseShapeTool closedShapeOuterLayer = camshapeTool_1.CAMShapeParam.RequireClosedShapeOuterLayer();
             LineTool? lineTool = (from lineTool3 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
@@ -1817,7 +1817,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 : IntersectionDetectionHelper.IntersectionResult.NoIntersection);
         }
 
-        public static CollisionStatus CurveCurveIntersectionOnly(LightCurveParameter lightCurveParameter0, LightCurveParameter lightCurveParameter1)
+        internal static CollisionStatus CurveCurveIntersectionOnly(LightCurveParameter lightCurveParameter0, LightCurveParameter lightCurveParameter1)
         {
             CollisionStatus collisionStatus = new()
             {

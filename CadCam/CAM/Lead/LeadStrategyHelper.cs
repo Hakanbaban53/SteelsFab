@@ -4201,7 +4201,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 flag2 = TryUpdateFormulaInnerLineCurveLead(leadEdgeLine, curve3, null, unitPoint0, closeShapeTool0, closeShapeTool1, list2, configuration, list0.Count, ref leadPoint1, bool_0: false, ref bool0, ref bool1);
                                 break;
                             case LineTool { ObjectType: CommonEnums.EShape.Line } previousEdgeLine:
-                                flag2 = TryUpdateFormulaInnerLineLineLead(leadEdgeLine, previousEdgeLine, null, unitPoint0, closeShapeTool0, closeShapeTool1, list2, configuration, list0.Count, ref leadPoint1, bool_0: false, ref bool0, ref bool1);
+                                flag2 = TryPlaceFormulaInnerLineLineLead(leadEdgeLine, previousEdgeLine, null, unitPoint0, closeShapeTool0, closeShapeTool1, list2, configuration, list0.Count, ref leadPoint1, bool_0: false, ref bool0, ref bool1);
                                 break;
                             default:
                                 break;
@@ -12238,104 +12238,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         private static bool TryPlaceFormulaInnerLineLineLead(LineTool lineTool_0, LineTool lineTool_1, CurveTool? curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, IReadOnlyList<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
-        {
-            double num;
-            double num2;
-            leadPoint_1.LeadInRadius = 0.0;
-            leadPoint_1.LeadOutRadius = 0.0;
-            bool flag = false;
-            leadPoint_1.IsLeadInAsArcSelected = false;
-            leadPoint_1.IsLeadOutAsArcSelected = false;
-            if (bool_0)
-            {
-                if (CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(lineTool_1, lineTool_0))
-                {
-                    return false;
-                }
-                unitPoint_0 = LineHelper.FindApparentIntersectPoint(lineTool_1, lineTool_0, bool0: true, bool1: true);
-            }
-            if (unitPoint_0 != UnitPoint.Empty)
-            {
-                leadPoint_1.LiloPointOnShape = unitPoint_0;
-                if (TryCopyModifiedState(leadPoint_1, MOldLeadPoint))
-                {
-                    LeadFormulaOutput? leadFormulaOutput = LeadFormulas.Smethod5(new LeadFormulaInput(CommonEnums.LeadFormulaType.LineLine, LeadFormulas.Smethod1(configuration_0, bool_0: false), MExtraOffsetDistance, lineTool_0, lineTool_1, bool_2: false, configuration_0.IsLaserMachine));
-                    if (leadFormulaOutput == null)
-                    {
-                        return false;
-                    }
-                    num = leadFormulaOutput.LeadIn.Length;
-                    num2 = leadFormulaOutput.LeadOut.Length;
-                }
-                else
-                {
-                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
-                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
-                }
-                double num3;
-                double num4;
-                LineTool lineTool = (LineTool)lineTool_1.Clone();
-                LineTool lineTool2 = (LineTool)lineTool_0.Clone();
-                if (PointHelper.Distance(lineTool_1.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_1.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
-                {
-                    if (bool_0)
-                    {
-                        lineTool.LineParam.EndPoint = leadPoint_1.LiloPointOnShape;
-                        lineTool2.LineParam.StartPoint = leadPoint_1.LiloPointOnShape;
-                    }
-                    num4 = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, lineTool.LineParam.StartPoint);
-                    num3 = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, lineTool2.LineParam.EndPoint);
-                }
-                else
-                {
-                    if (bool_0)
-                    {
-                        lineTool.LineParam.StartPoint = leadPoint_1.LiloPointOnShape;
-                        lineTool2.LineParam.EndPoint = leadPoint_1.LiloPointOnShape;
-                    }
-                    num4 = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, lineTool.LineParam.EndPoint);
-                    num3 = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, lineTool2.LineParam.StartPoint);
-                }
-                double num5 = num3 + 90.0;
-                double num6 = num4 + 180.0 + 90.0 - 45.0;
-                leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_1.LiloPointOnShape, num, num5, bool0: true);
-                leadPoint_1.LeadInLength = num;
-                leadPoint_1.LeadInAngle = LineHelper.LineAngle(leadPoint_1.LeadInPoint, leadPoint_1.LiloPointOnShape);
-                leadPoint_1.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_1.LiloPointOnShape, num2, num6, bool0: true);
-                leadPoint_1.LeadOutLength = num2;
-                leadPoint_1.LeadOutAngle = LineHelper.LineAngle(leadPoint_1.LiloPointOnShape, leadPoint_1.LeadOutPoint);
-                flag = !bool_1 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool_0, ref leadPoint_1, bool0: true);
-                if (!flag)
-                {
-                    flag = false;
-                    bool_2 = true;
-                }
-                if (bool_1 && flag)
-                {
-                    if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_1, list_0))
-                    {
-                        flag = true;
-                    }
-                    else
-                    {
-                        flag = false;
-                        bool_2 = true;
-                    }
-                }
-                if (flag && bool_0 && curveTool_0 is { } transition)
-                {
-                    int int_1 = closeShapeTool_1.CloseShapeParam.DrawingObjects.IndexOf(transition);
-                    double curveBisectorAngle = transition.CurveParam.GetCurveBisectorAngle();
-                    if (TryStartContourAtCornerArc(ref closeShapeTool_1, ref transition, ref leadPoint_1, int_1, int_0, curveBisectorAngle))
-                    {
-                        flag = true;
-                    }
-                }
-            }
-            return flag;
-        }
-
-        private static bool TryUpdateFormulaInnerLineLineLead(LineTool lineTool_0, LineTool lineTool_1, CurveTool? curveTool_0, UnitPoint unitPoint_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CAMShapeTool> list_0, Configuration configuration_0, int int_0, ref LeadPoint leadPoint_1, bool bool_0, ref bool bool_1, ref bool bool_2)
         {
             double num;
             double num2;

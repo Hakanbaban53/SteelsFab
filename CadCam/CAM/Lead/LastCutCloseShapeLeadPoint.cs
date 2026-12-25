@@ -2173,37 +2173,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        public static LeadPoint? MirrorLastCutCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0 = null)
-        {
-            LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
-            {
-                BevelType = BevelCuttingType.Side,
-                OriginalSideCloseShape = closeShapeTool0,
-                IsAllowedToValidate = true
-            };
-            newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = !bool0;
-            try
-            {
-                MOldLeadPoint = lastCutCloseShapeLeadPoint0;
-                LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = new(newLeadPointInput, bool0);
-                MOldLeadPoint = null;
-                lastCutCloseShapeLeadPoint.OriginalDrawObject = closeShapeTool0;
-                return lastCutCloseShapeLeadPoint;
-            }
-            catch (LeadPointFailedException)
-            {
-                if (!CAxisHelper.GetCAxisStatus())
-                {
-                    CAxisHelper.SetInvalidCAxisWarningMessageStatus();
-                    CAxisHelper.SetInvalidShape(camshapeTool0);
-                }
-                MOldLeadPoint = null;
-                return null;
-            }
-        }
-
-        public static LeadPoint? RotateLastCutCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0 = null)
+        /// <summary>Creates the lead of a mirrored or rotated contour.</summary>
+        public static LeadPoint? CreateTransformedLastCutLead(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(closeShapeTool1, camshapeTool0, list0, leadPointValidityInput_, null, configuration0)
