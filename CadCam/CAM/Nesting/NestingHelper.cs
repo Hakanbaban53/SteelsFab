@@ -155,10 +155,10 @@ namespace SteelsFab.CadCam.CAM.Nesting
             camshapeTool0.MoveShape(unitPoint_);
         }
 
-        public static void MoveShapeToResolveIntersection(CAMShapeTool camshapeTool0, double verticalDistance, double double2)
+        public static void MoveShapeToResolveIntersection(CAMShapeTool camshapeTool0, double verticalDistance, double verticalScanDistance)
         {
             ArgumentNullException.ThrowIfNull(camshapeTool0);
-            camshapeTool0.MoveShape(new UnitPoint(0.0, (verticalDistance < double2) ? double2 : verticalDistance));
+            camshapeTool0.MoveShape(new UnitPoint(0.0, (verticalDistance < verticalScanDistance) ? verticalScanDistance : verticalDistance));
         }
 
         public static void ResetClass()

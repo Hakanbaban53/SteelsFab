@@ -1193,8 +1193,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 return;
             }
             bool flag = IsEmptyCell(firstGrid);
-            bool flag2 = IsEmptyCell(secondGrid);
-            if (!flag && !flag2)
+            bool isEmptyCell = IsEmptyCell(secondGrid);
+            if (!flag && !isEmptyCell)
             {
                 if (firstGrid.Children[0] is Border element && secondGrid.Children[0] is Border element2)
                 {
@@ -1204,7 +1204,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     secondGrid.Children.Add(element);
                 }
             }
-            else if (!flag && flag2)
+            else if (!flag && isEmptyCell)
             {
                 if (firstGrid.Children[0] is Border element3)
                 {
@@ -1213,7 +1213,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     secondGrid.Children.Add(element3);
                 }
             }
-            else if (flag && !flag2 && secondGrid.Children[0] is Border element4)
+            else if (flag && !isEmptyCell && secondGrid.Children[0] is Border element4)
             {
                 firstGrid.Children.Clear();
                 secondGrid.Children.Clear();
@@ -1692,8 +1692,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 if (grid != null && grid2 != null)
                 {
                     bool flag = IsEmptyCell(grid);
-                    bool flag2 = IsEmptyCell(grid2);
-                    if ((!flag && !flag2) || (flag && !flag2))
+                    bool isEmptyCell = IsEmptyCell(grid2);
+                    if ((!flag && !isEmptyCell) || (flag && !isEmptyCell))
                     {
                         if (grid2.Children[0] is not Border element)
                         {
@@ -1703,7 +1703,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         grid2.Children.Clear();
                         grid.Children.Add(element);
                     }
-                    else if (!flag && flag2)
+                    else if (!flag && isEmptyCell)
                     {
                         grid.Children.Clear();
                         grid2.Children.Clear();
@@ -1842,8 +1842,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 if (grid != null && grid2 != null)
                 {
                     bool flag = IsEmptyCell(grid);
-                    bool flag2 = IsEmptyCell(grid2);
-                    if ((!flag && !flag2) || (flag && !flag2))
+                    bool isEmptyCell = IsEmptyCell(grid2);
+                    if ((!flag && !isEmptyCell) || (flag && !isEmptyCell))
                     {
                         if (grid2.Children[0] is not Border element)
                         {
@@ -1853,7 +1853,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         grid2.Children.Clear();
                         grid.Children.Add(element);
                     }
-                    else if (!flag && flag2)
+                    else if (!flag && isEmptyCell)
                     {
                         grid.Children.Clear();
                         grid2.Children.Clear();

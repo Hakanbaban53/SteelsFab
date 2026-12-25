@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
     {
         private protected override bool StopsAtSheetEdge => true;
 
-        private protected override NestingShapeGroup BuildGroup(List<CAMShapeTool> list_10, IEnumerable<CAMShapeTool> ienumerable_0)
+        private protected override NestingShapeGroup BuildGroup(List<CAMShapeTool> list_10, IEnumerable<CAMShapeTool> available)
         {
             CAMShapeTool cAMShapeTool = new();
             List<CAMShapeTool> list = [];
-            List<CAMShapeTool> camShapes = [.. ienumerable_0];
+            List<CAMShapeTool> camShapes = [.. available];
             CAMShapeTool camshapeTool_ = (CAMShapeTool)list_10[0].Clone();
             NestingHelper.MoveAndUpdateShape(ref camshapeTool_, new UnitPoint(0.0 - camshapeTool_.CurrentLocation.Left, 0.0 - camshapeTool_.CurrentLocation.Top));
             List<CAMShapeTool> otherCamShapes = [camshapeTool_];
@@ -61,7 +61,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         {
                             NestingHelper.MoveAndUpdateShape(ref camshapeTool_6, new UnitPoint(0.0 - camshapeTool_6.CurrentLocation.Left, 0.0 - camshapeTool_6.CurrentLocation.Top));
                         });
-                        NestingHelper.FilterRotations(ref list7, this.rectangleF_0);
+                        NestingHelper.FilterRotations(ref list7, this.sheetArea);
                         CAMShapeTool otherCamShape = new();
                         CAMShapeTool[] array = new CAMShapeTool[list7.Count];
                         bool flag = true;
@@ -142,23 +142,23 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 list.Add(cAMShapeTool);
             }
             NestingShapeGroup nestingShapeGroup = new(list);
-            Smethod1(ienumerable_0, nestingShapeGroup);
+            UpdatePossibleQuantity(available, nestingShapeGroup);
             return nestingShapeGroup;
         }
 
-        private protected override void Method11(double double_10, double double_11, IEnumerable<CAMShapeTool> ienumerable_0, CamCanvas wpfcamCanvas_1, ref int int_4)
+        private protected override void NestRemainderArea(double sizeHeight, double sizeWidth, IEnumerable<CAMShapeTool> available, CamCanvas camCanvas, ref int placedCount)
         {
-            int currentSheetReplicateCount = wpfcamCanvas_1.CurrentSheetReplicateCount;
-            if (currentSheetReplicateCount > int_4)
+            int currentSheetReplicateCount = camCanvas.CurrentSheetReplicateCount;
+            if (currentSheetReplicateCount > placedCount)
             {
                 return;
             }
             RectangleF rectangleF = default;
-            NestingHelper.MoveShapesToZeroLocation(ienumerable_0);
-            List<CAMShapeTool> list = [.. from camshapeTool_0 in ienumerable_0
+            NestingHelper.MoveShapesToZeroLocation(available);
+            List<CAMShapeTool> list = [.. from camshapeTool_0 in available
                                        orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
                                        select camshapeTool_0];
-            double num = Math.Ceiling(rectangleF_0.Width / double_11);
+            double num = Math.Ceiling(sheetArea.Width / sizeWidth);
             for (int num2 = 0; num2 < num; num2++)
             {
                 int num3 = 0;
@@ -166,8 +166,8 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 NestingStrip @class = new();
                 while (true)
                 {
-                    UnitPoint offSet = new(double_11 * num2, double_10 * num3);
-                    int count = list_4.Count;
+                    UnitPoint offSet = new(sizeWidth * num2, sizeHeight * num3);
+                    int count = placedShapes.Count;
                     List<CAMShapeTool> camShapes = [];
                     NestingCell class2 = new();
                     for (int num4 = 0; num4 < list.Count; num4++)
@@ -179,37 +179,37 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         }
                         cAMShapeTool2.Move(offSet);
                         cAMShapeTool2.UpdateMeasurementsAndLocation();
-                        if (!rectangleF_0.Height.LessThanInPrecision(cAMShapeTool2.CurrentLocation.Bottom, 3) && !rectangleF_0.Right.LessThanInPrecision(cAMShapeTool2.CurrentLocation.Right, 3))
+                        if (!sheetArea.Height.LessThanInPrecision(cAMShapeTool2.CurrentLocation.Bottom, 3) && !sheetArea.Right.LessThanInPrecision(cAMShapeTool2.CurrentLocation.Right, 3))
                         {
-                            Method5(wpfcamCanvas_1, cAMShapeTool2);
-                            Method25(cAMShapeTool2);
-                            int_4 -= currentSheetReplicateCount;
+                            AddToSheet(camCanvas, cAMShapeTool2);
+                            RememberPlaced(cAMShapeTool2);
+                            placedCount -= currentSheetReplicateCount;
                             rectangleF2 = (!(rectangleF2 == rectangleF)) ? RectangleF.Union(rectangleF2, cAMShapeTool2.CurrentLocation) : cAMShapeTool2.CurrentLocation;
                             camShapes.Add(cAMShapeTool2);
                             class2.Add(cAMShapeTool2);
-                            if (int_4 < currentSheetReplicateCount)
+                            if (placedCount < currentSheetReplicateCount)
                             {
-                                Method26(camShapes, list.Count);
+                                SortSetByCompleteness(camShapes, list.Count);
                                 @class.Add(class2);
-                                list_8.Add(@class);
+                                currentStrips.Add(@class);
                                 return;
                             }
                         }
                     }
-                    Method26(camShapes, list.Count);
+                    SortSetByCompleteness(camShapes, list.Count);
                     if (class2.List_0.Count > 0)
                     {
                         @class.Add(class2);
                     }
-                    if (count == list_4.Count)
+                    if (count == placedShapes.Count)
                     {
                         break;
                     }
                     num3++;
                 }
-                if (@class.List_0.Count > 0)
+                if (@class.Cells.Count > 0)
                 {
-                    list_8.Add(@class);
+                    currentStrips.Add(@class);
                 }
             }
         }
@@ -234,13 +234,13 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         }
                         while (shapeIntersectionResult.IntersectionResult != CommonEnums.EIntersectionResult.IsInSide)
                         {
-                            Method3();
+                            ThrowIfCancelled();
                             shapeIntersectionResult = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(closeShape, camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer());
                             double verticalDistance = shapeIntersectionResult.VerticalDistance;
-                            NestingHelper.MoveShapeToResolveIntersection(camshapeTool0, verticalDistance, double_9);
+                            NestingHelper.MoveShapeToResolveIntersection(camshapeTool0, verticalDistance, verticalScanDistance);
                             if (!NestingHelper.IsShapeInsideSheet(ref currentLocation, camshapeTool0))
                             {
-                                NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + double_8, currentLocation.Location.Y);
+                                NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + horizontalScanDistance, currentLocation.Location.Y);
                             }
                             if (camshapeTool0.CurrentLocation.Right > currentLocation.Right)
                             {
@@ -262,7 +262,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         ArgumentNullException.ThrowIfNull(camShapes);
                         for (int i = 0; i < camShapes.Count; i++)
                         {
-                            Method3();
+                            ThrowIfCancelled();
                             CAMShapeTool cAMShapeTool = camShapes[i];
                             if (!cAMShapeTool.CurrentLocation.IntersectsWith(camshapeTool0.CurrentLocation))
                             {
@@ -275,11 +275,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             }
                             while (shapeIntersectionResult2.IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect)
                             {
-                                Method3();
-                                NestingHelper.MoveShapeToResolveIntersection(camshapeTool0, shapeIntersectionResult2.VerticalDistance, double_9);
+                                ThrowIfCancelled();
+                                NestingHelper.MoveShapeToResolveIntersection(camshapeTool0, shapeIntersectionResult2.VerticalDistance, verticalScanDistance);
                                 if (!NestingHelper.IsShapeInsideSheet(ref currentLocation, camshapeTool0))
                                 {
-                                    NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + double_8, currentLocation.Location.Y);
+                                    NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + horizontalScanDistance, currentLocation.Location.Y);
                                 }
                                 if (camshapeTool0.CurrentLocation.Right <= currentLocation.Right)
                                 {
@@ -307,16 +307,16 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             ArgumentNullException.ThrowIfNull(lstCloseShapes);
             ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(nestingTaskContext);
-            CamCanvas wPFCamCanvas = wpfcamCanvas_0 = canvas as CamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.");
+            CamCanvas wPFCamCanvas = nestingCanvasOrNull = canvas as CamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.");
             bool isAddPart = wPFCamCanvas.IsAddPart;
-            nestingTaskContext_0 = nestingTaskContext;
-            int_0 = lstCloseShapes.Count;
-            Method38(canvas);
+            taskContextOrNull = nestingTaskContext;
+            totalShapeCount = lstCloseShapes.Count;
+            PrepareSheet(canvas);
             if (!isAddPart)
             {
                 wPFCamCanvas.MultiSheetFileNames.Clear();
             }
-            if (!Method27(wPFCamCanvas, lstCloseShapes))
+            if (!AllShapesFitSheet(wPFCamCanvas, lstCloseShapes))
             {
                 if (nestingTaskContext.NestingCompletedEventArg is { } completed)
                 {
@@ -324,7 +324,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 }
                 return lstCloseShapes;
             }
-            Method3();
+            ThrowIfCancelled();
             List<CAMShapeTool> list;
             list = Method34_pipe(canvas, lstNestingShapeGroup, lstCloseShapes, nestingTaskContext);
             NestingHelper.ResetClass();
@@ -345,8 +345,8 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
         private void Method31()
         {
-            (double_5, double_2) = (double_2, double_5);
-            unitPoint_0 = new UnitPoint(double_2, double_4);
+            (rightMargin, leftMargin) = (leftMargin, rightMargin);
+            sheetOrigin = new UnitPoint(leftMargin, bottomMargin);
         }
 
         private void Method32_pipe()
@@ -369,19 +369,19 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 camCanvas.MultiSheetFileNames.ForEach(File.Delete);
                 camCanvas.MultiSheetFileNames.Clear();
             }
-            list_0.Clear();
+            remainingGroups.Clear();
             camCanvas.ClearAll();
             camCanvas.PartsCollection.Clear();
             lstNestingShapeGroup = NestingShapesOrderManager.GetOrderedShapesGroup(lstNestingShapeGroup);
-            list_0.AddRange(lstNestingShapeGroup);
+            remainingGroups.AddRange(lstNestingShapeGroup);
             canvas.DataModel.Clear();
-            nestingTaskContext_0 = nestingTaskContext;
-            int_0 = lstCloseShapes.Count;
-            double num = double_6 * 2.0;
+            taskContextOrNull = nestingTaskContext;
+            totalShapeCount = lstCloseShapes.Count;
+            double num = halfShapeSpacing * 2.0;
             SizeF sizeF_ = default;
             camCanvas.CurrentSheetReplicateCount = 1;
-            List<CAMShapeTool> camShapes = Method23(lstCloseShapes);
-            Method36(camShapes);
+            List<CAMShapeTool> camShapes = UniqueShapesAtOrigin(lstCloseShapes);
+            PrepareRotations(camShapes);
             bool flag = true;
             while (true)
             {
@@ -390,14 +390,14 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     Method30(bool_1: false);
                     if (camShapes.Count == 0)
                     {
-                        camShapes = Method23(lstCloseShapes);
-                        Method36(camShapes);
+                        camShapes = UniqueShapesAtOrigin(lstCloseShapes);
+                        PrepareRotations(camShapes);
                     }
                     if (flag && camCanvas.DataModel.ActiveDrawingObjects.Count == 0)
                     {
                         camCanvas.InitNewSheet();
                     }
-                    list_4.AddRange(camCanvas.DataModel.InformerDrawingObjects.Cast<CAMShapeTool>());
+                    placedShapes.AddRange(camCanvas.DataModel.InformerDrawingObjects.Cast<CAMShapeTool>());
                     Dictionary<int, RectangleF> dictionary_ = [];
                     while (camShapes.Count > 0)
                     {
@@ -406,7 +406,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             PlaceGroup(i, lstNestingShapeGroup, ref camCanvas, ref lstCloseShapes, ref camShapes, ref sizeF_, num, ref dictionary_);
                         }
                     }
-                    List<CAMShapeTool> otherCamShapes = Method24(list_4);
+                    List<CAMShapeTool> otherCamShapes = UniqueShapes(placedShapes);
                     List<NestingShapeGroup> nestingShapeGroups = [.. lstNestingShapeGroup.Where(nestingShapeGroup => otherCamShapes.Any(camShape => camShape.Id == nestingShapeGroup.Shapes[0].Id))];
                     for (int index = 0; index < nestingShapeGroups.Count; index++)
                     {
@@ -414,21 +414,21 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         {
                             bool flag3 = true;
                             NestingShapeGroup otherNestingShapeGroup = nestingShapeGroups[index];
-                            list_1.Add(otherNestingShapeGroup);
-                            Smethod1(lstCloseShapes, otherNestingShapeGroup);
+                            placedGroups.Add(otherNestingShapeGroup);
+                            UpdatePossibleQuantity(lstCloseShapes, otherNestingShapeGroup);
                             if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && flag3)
                             {
                                 int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
                                 PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
                                 camCanvas.DoInvalidate();
-                                Method14(possibleQuantity, otherNestingShapeGroup, ref lstCloseShapes);
+                                ConsumeGroupByShapeId(possibleQuantity, otherNestingShapeGroup, ref lstCloseShapes);
                                 otherNestingShapeGroup.PossibleQuantity -= otherNestingShapeGroup.PossibleQuantity - possibleQuantity;
                             }
                         }
                     }
                     if (camCanvas.DataModel.ActiveDrawingObjects.Count <= 0)
                     {
-                        if (int_3 == 1)
+                        if (sheetNumber == 1)
                         {
                             break;
                         }
@@ -437,19 +437,19 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         camCanvas.StockSheetId = -1;
                         continue;
                     }
-                    camCanvas.CurrentSheetReplicateCount = Method17(camCanvas, ref lstCloseShapes);
-                    Method0(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
+                    camCanvas.CurrentSheetReplicateCount = FillRemainingSpace(camCanvas, ref lstCloseShapes);
+                    ReportPlaced(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
                     List<CAMShapeTool> thirdCamShapes = Method42(ref camCanvas, lstNestingShapeGroup, ref lstCloseShapes, out List<NestingStrip> nestingStrips, out List<CAMShapeTool> fourthCamShapes);
-                    NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, unitPoint_0, bool0: false);
+                    NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: false);
                     Method30(bool_1: true);
-                    camCanvas.CurrentSheetName = Method21(camCanvas);
-                    int_3++;
-                    if (list_0.Count > 0)
+                    camCanvas.CurrentSheetName = SaveSheetToTemporaryFile(camCanvas);
+                    sheetNumber++;
+                    if (remainingGroups.Count > 0)
                     {
-                        list_4.Clear();
-                        list_7.Clear();
-                        list_9.Clear();
+                        placedShapes.Clear();
+                        usedStrips.Clear();
+                        gapFillShapes.Clear();
                         camCanvas.ToolPath.Clear();
                         if (lstCloseShapes.Count > 0)
                         {
@@ -462,21 +462,21 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         }
                         camCanvas.DataModel.DeleteAllObject(includeInformerlayer: false);
                         camCanvas.CurrentSheetReplicateCount = 1;
-                        Method6(camCanvas, thirdCamShapes);
-                        thirdCamShapes.ForEach(Method25);
-                        list_7.AddRange(nestingStrips);
-                        list_9.AddRange(fourthCamShapes);
-                        camShapes = Method23(lstCloseShapes);
+                        AddAllToSheet(camCanvas, thirdCamShapes);
+                        thirdCamShapes.ForEach(RememberPlaced);
+                        usedStrips.AddRange(nestingStrips);
+                        gapFillShapes.AddRange(fourthCamShapes);
+                        camShapes = UniqueShapesAtOrigin(lstCloseShapes);
                         if (lstCloseShapes.Count > 0)
                         {
                             continue;
                         }
                         camCanvas.DataModel.DeselectedAllShapes();
                         Method30(bool_1: false);
-                        NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, unitPoint_0, bool0: false);
+                        NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: false);
                         Method30(bool_1: true);
-                        camCanvas.CurrentSheetName = Method21(camCanvas);
-                        int_3++;
+                        camCanvas.CurrentSheetName = SaveSheetToTemporaryFile(camCanvas);
+                        sheetNumber++;
                     }
                     else
                     {
@@ -498,14 +498,14 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             List<CAMShapeTool> otherCamShapes = [];
             nestingStrips = [];
             camShapes = [];
-            list_1.Clear();
-            List<CAMShapeTool> source = Method24([.. camCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()]);
+            placedGroups.Clear();
+            List<CAMShapeTool> source = UniqueShapes([.. camCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()]);
             source = [.. source.Select(cAMShapeTool => (CAMShapeTool)cAMShapeTool.Clone())];
             source.ForEach(cAMShapeTool =>
             {
                 cAMShapeTool.RotateShape(cAMShapeTool.RotationAngle, cAMShapeTool.BoundingBoxCenter);
             });
-            source = Method24(source);
+            source = UniqueShapes(source);
             List<CAMShapeTool> thirdCamShapes = [];
             foreach (NestingShapeGroup item in nestingShapeGroups)
             {
@@ -527,7 +527,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 }
                 bool flag = false;
                 bool flag2 = false;
-                int int_0 = Enumerable.Count(list_9, cAMShapeTool => cAMShapeTool.Id == otherCamShape.Id);
+                int int_0 = Enumerable.Count(gapFillShapes, cAMShapeTool => cAMShapeTool.Id == otherCamShape.Id);
                 if (int_0 > num3)
                 {
                     int_0 = num3;
@@ -536,7 +536,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 if (int_0 > 0 && num2 > 0)
                 {
                     flag2 = true;
-                    List<CAMShapeTool> collection = [.. from cAMShapeTool in list_9.Where(cAMShapeTool => cAMShapeTool.Id == otherCamShape.Id).Take(int_0)
+                    List<CAMShapeTool> collection = [.. from cAMShapeTool in gapFillShapes.Where(cAMShapeTool => cAMShapeTool.Id == otherCamShape.Id).Take(int_0)
                                                      select (CAMShapeTool)cAMShapeTool.Clone()];
                     camShapes.AddRange(collection);
                     otherCamShapes.AddRange(collection);
@@ -550,12 +550,12 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     }
                     num3 -= int_0;
                 }
-                List<NestingStrip> otherNestingStrips = Smethod10(list_7, otherCamShape);
+                List<NestingStrip> otherNestingStrips = Smethod10(usedStrips, otherCamShape);
                 otherNestingStrips.ForEach(class297_0 =>
                 {
-                    class297_0.List_0.ForEach(class384_0 =>
+                    class297_0.Cells.ForEach(cell =>
                     {
-                        class384_0.List_0.ForEach(cAMShapeTool =>
+                        cell.List_0.ForEach(cAMShapeTool =>
                         {
                             if (cAMShapeTool.Id == otherCamShape.Id)
                             {
@@ -567,7 +567,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 foreach (NestingStrip nestingStrip in otherNestingStrips)
                 {
                     NestingStrip @class = new();
-                    foreach (NestingCell nestingCell in nestingStrip.List_0)
+                    foreach (NestingCell nestingCell in nestingStrip.Cells)
                     {
                         NestingCell class2 = new();
                         for (int num4 = 0; num4 < nestingCell.List_0.Count; num4++)
@@ -604,7 +604,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             break;
                         }
                     }
-                    if (@class.List_0.Count > 0)
+                    if (@class.Cells.Count > 0)
                     {
                         nestingStrips.Add(@class);
                     }
@@ -617,7 +617,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 {
                     FillRemainingPartGaps(camCanvas, otherCamShapes, otherCamShape, list);
                 }
-                list_1.Add(list_0.First(nestingShapeGroup => nestingShapeGroup.Shapes[0].Id == otherCamShape.Id));
+                placedGroups.Add(remainingGroups.First(nestingShapeGroup => nestingShapeGroup.Shapes[0].Id == otherCamShape.Id));
                 if (flag)
                 {
                     break;
@@ -630,7 +630,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
         private static List<NestingStrip> Smethod10(List<NestingStrip> nestingStrips, CAMShapeTool camShape)
         {
             List<NestingStrip> list = [];
-            return [.. nestingStrips.Where(class297_0 => class297_0.List_0[0].List_0[0].Id == camShape.Id)];
+            return [.. nestingStrips.Where(class297_0 => class297_0.Cells[0].List_0[0].Id == camShape.Id)];
         }
     }
 }
