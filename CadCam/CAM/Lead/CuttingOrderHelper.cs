@@ -271,6 +271,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 (true, true) => [.. shapes.OrderBy(Left).ThenBy(Top).ThenBy(Right).ThenBy(Bottom)],
                 (true, false) => [.. shapes.OrderBy(Left).ThenByDescending(Bottom).ThenBy(Right).ThenBy(Top)],
+                // Contours that share their right and top edges keep the order they came in.
+                (false, true) when shapes is IEnumerable<CloseShapeTool> => [.. shapes.OrderByDescending(Right).ThenBy(Top)],
                 (false, true) => [.. shapes.OrderByDescending(Right).ThenBy(Top).ThenByDescending(Left).ThenBy(Bottom)],
                 _ => [.. shapes.OrderByDescending(Right).ThenByDescending(Bottom)]
             };

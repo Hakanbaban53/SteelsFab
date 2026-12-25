@@ -33,45 +33,39 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
-            CAMShapeTool cAMShapeTool = OffsetShapeCopy(camshapeTool0, offsetShape0.OffsetBy, offsetShape0.OffsetInside, out bool bool_);
-            if (bool_)
-            {
-                ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-                wpfcommonCanvas0.DataModel.AddObjects(wpfcommonCanvas0.DataModel.ActiveLayer, cAMShapeTool.GetDrawingObjects());
-                if (bool_ && !offsetShape0.KeepOriginalShape)
-                {
-                    wpfcommonCanvas0.DataModel.DeleteObjects(wpfcommonCanvas0.DataModel.SelectedObjects);
-                }
-            }
-            else
+            CAMShapeTool? offsetCopy = OffsetShapeCopy(camshapeTool0, offsetShape0.OffsetBy, offsetShape0.OffsetInside);
+            if (offsetCopy == null)
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"));
+                return;
+            }
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
+            wpfcommonCanvas0.DataModel.AddObjects(wpfcommonCanvas0.DataModel.ActiveLayer, offsetCopy.GetDrawingObjects());
+            if (!offsetShape0.KeepOriginalShape)
+            {
+                wpfcommonCanvas0.DataModel.DeleteObjects(wpfcommonCanvas0.DataModel.SelectedObjects);
             }
         }
 
-        private static CAMShapeTool OffsetShapeCopy(CAMShapeTool camshapeTool_0, double double_0, bool bool_0, out bool bool_1)
+        /// <summary>The shape with all its contours offset, or null when any contour cannot be offset.</summary>
+        internal static CAMShapeTool? OffsetShapeCopy(CAMShapeTool shape, double distance, bool inside)
         {
-            if (double_0 == 0.0)
+            if (distance == 0.0)
             {
-                bool_1 = true;
-                return camshapeTool_0;
+                return shape;
             }
-            CloseShapeTool closeShapeTool_ = (CloseShapeTool)camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
-            CAMShapeTool? cAMShapeTool = BuildOffsetShape(camshapeTool_0, double_0, bool_0, closeShapeTool_);
-            if (cAMShapeTool == null)
+            CloseShapeTool outer = (CloseShapeTool)shape.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
+            CAMShapeTool? offsetCopy = BuildOffsetShape(shape, distance, inside, outer);
+            if (offsetCopy != null)
             {
-                bool_1 = false;
-                return camshapeTool_0;
+                offsetCopy.Data = shape.Data;
             }
-            cAMShapeTool.Data = camshapeTool_0.Data;
-            bool_1 = true;
-            return cAMShapeTool;
+            return offsetCopy;
         }
 
         private static CAMShapeTool? BuildOffsetShape(CAMShapeTool camshapeTool_0, double double_0, bool bool_0, CloseShapeTool closeShapeTool_0)
         {
-            CloseShapeTool? closeShapeTool = OffsetContourOrKeep(double_0, bool_0, closeShapeTool_0);
-            if (closeShapeTool == null)
+            if (!TryOffsetContour(double_0, bool_0, closeShapeTool_0))
             {
                 return null;
             }
@@ -82,36 +76,20 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 CloseShapeTool closeShapeTool2 = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects[i];
                 closeShapeTool2.IsOuterShape = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count > 1 && camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects[i].IsOuterShape;
                 CloseShapeTool closeShapeTool_1 = (CloseShapeTool)closeShapeTool2.Clone();
-                CloseShapeTool? offsetContour = OffsetContourOrKeep(double_0, bool_1, closeShapeTool_1);
-                if (offsetContour != null)
+                if (!TryOffsetContour(double_0, bool_1, closeShapeTool_1)
+                    || new CAMShapeTool(closeShapeTool_1.CloseShapeParam.DrawingObjects).CAMShapeParam.ClosedShapeOuterLayer == null)
                 {
-                    CAMShapeTool cAMShapeTool = new(offsetContour.CloseShapeParam.DrawingObjects);
-                    if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
-                    {
-                        list.Add(offsetContour);
-                    }
+                    return null;
                 }
+                list.Add(closeShapeTool_1);
             }
-            CAMShapeTool cAMShapeTool2 = CAMShapeTool.New(camshapeTool_0.Id, closeShapeTool, list, camshapeTool_0.CAMShapeParam.MarkingShapes, camshapeTool_0.CAMShapeParam.OpenShapes);
+            CAMShapeTool cAMShapeTool2 = CAMShapeTool.New(camshapeTool_0.Id, closeShapeTool_0, list, camshapeTool_0.CAMShapeParam.MarkingShapes, camshapeTool_0.CAMShapeParam.OpenShapes);
             cAMShapeTool2.Id = camshapeTool_0.Id;
             cAMShapeTool2.UniqueID = camshapeTool_0.UniqueID;
             CAMShapeTool cAMShapeTool3 = (CAMShapeTool)cAMShapeTool2.Clone();
             List<CloseShapeTool> list2 = [cAMShapeTool3.CAMShapeParam.RequireClosedShapeOuterLayer(), .. cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects];
             CAMShapeTool? cAMShapeTool4 = TryCreateShapeTool(list2, cAMShapeTool3.CAMShapeParam.MarkingShapes, cAMShapeTool3.CAMShapeParam.OpenShapes);
             return cAMShapeTool4 != null ? cAMShapeTool2 : null;
-        }
-
-        private static CloseShapeTool? OffsetContourOrKeep(double double_0, bool bool_0, CloseShapeTool closeShapeTool_0)
-        {
-            if (!TryOffsetContour(double_0, bool_0, closeShapeTool_0))
-            {
-                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape(closeShapeTool_0);
-                if (cAMShapeTool == null)
-                {
-                    return null;
-                }
-            }
-            return closeShapeTool_0;
         }
 
         private static bool TryOffsetContour(double double_0, bool bool_0, CloseShapeTool closeShapeTool_0)
@@ -122,8 +100,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 OffsetInside = bool_0
             };
             OffsetShape offsetShape_ = offsetShape;
-            CloseShapeTool? closeShapeTool_1 = (CloseShapeTool)closeShapeTool_0.Clone();
-            OffsetContour(ref closeShapeTool_1, offsetShape_);
+            CloseShapeTool? closeShapeTool_1 = OffsetContour((CloseShapeTool)closeShapeTool_0.Clone(), offsetShape_);
             if (closeShapeTool_1 != null)
             {
                 List<IDrawObject> drawingObjects = closeShapeTool_1.CloseShapeParam.DrawingObjects;
@@ -147,37 +124,28 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        private static void OffsetContour(ref CloseShapeTool? closeShapeTool_0, OffsetShape offsetShape_0)
+        private static CloseShapeTool? OffsetContour(CloseShapeTool closeShapeTool_0, OffsetShape offsetShape_0)
         {
-            if (closeShapeTool_0 == null)
-            {
-                return;
-            }
-
             double offsetBy = offsetShape_0.OffsetBy;
             bool offsetInside = offsetShape_0.OffsetInside;
-            _ = closeShapeTool_0.BoundingBox;
-            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].IsCloseShape && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.Rectangle && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.Polygon && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.PolyLine)
+            List<IDrawObject> shapes = closeShapeTool_0.CloseShapeParam.DrawingObjects;
+            if (shapes is [{ IsCloseShape: true, ObjectType: not (CommonEnums.EShape.Rectangle or CommonEnums.EShape.Polygon or CommonEnums.EShape.PolyLine) } only])
             {
-                IDrawObject? drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].Offset(offsetBy, offsetInside, closeShapeTool_0);
+                IDrawObject? drawObject = only.Offset(offsetBy, offsetInside, closeShapeTool_0);
                 if (drawObject == null)
                 {
-                    closeShapeTool_0 = null;
+                    return null;
                 }
-                else
-                {
-                    closeShapeTool_0.CloseShapeParam.DrawingObjects[0] = drawObject;
-                }
-                return;
+                shapes[0] = drawObject;
+                return closeShapeTool_0;
             }
             List<IDrawObject>? list = Offset(offsetShape_0, closeShapeTool_0);
             if (list == null)
             {
-                closeShapeTool_0 = null;
-                return;
+                return null;
             }
-            _ = RectangleHelper.GetBoundingRectangle(list);
             closeShapeTool_0.CloseShapeParam.DrawingObjects = list;
+            return closeShapeTool_0;
         }
 
         private static List<IDrawObject>? Offset(OffsetShape offsetShape_0, CloseShapeTool closeShapeTool_0)
