@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
     internal partial class UcButtonsControl : UserControl
     {

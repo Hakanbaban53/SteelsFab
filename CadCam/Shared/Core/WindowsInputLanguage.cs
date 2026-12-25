@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static partial class WindowsInputLanguage
     {

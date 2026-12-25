@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class LineToArcHelper
     {

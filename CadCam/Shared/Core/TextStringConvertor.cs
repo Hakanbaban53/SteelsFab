@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Globalization;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class TextStringConvertor : TypeConverter
     {

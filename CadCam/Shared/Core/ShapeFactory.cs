@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Remnants;
 using System;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class ShapeFactory
     {

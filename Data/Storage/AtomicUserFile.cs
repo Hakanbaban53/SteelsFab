@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading;
 using System.Text.Json;
 
-namespace SteelsCAM.Data.Storage
+namespace SteelsFab.Data.Storage
 {
     /// <summary>Serializes updates to a profile file and publishes complete replacements.</summary>
     public static class AtomicUserFile

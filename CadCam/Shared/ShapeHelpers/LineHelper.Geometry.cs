@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static partial class LineHelper
     {

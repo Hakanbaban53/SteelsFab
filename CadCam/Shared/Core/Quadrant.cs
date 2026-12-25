@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class Quadrant
     {

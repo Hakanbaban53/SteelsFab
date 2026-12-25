@@ -8,7 +8,7 @@ using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class DxfExportCompatibility
     {
@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Shared.Core
 
         internal static Block CreateDimensionBlock(string name)
         {
-            return new("STEELSCAM_" + name.TrimStart('*'));
+            return new("STEELSFAB_" + name.TrimStart('*'));
         }
 
         internal static void AddDimensionGeometry(Block block, IDrawObject shape)

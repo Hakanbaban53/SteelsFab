@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.IO;
 using System.Linq;
 using Avalonia.Media.Imaging;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
     internal sealed class ImageParameter : IShapeParameter, IDisposable

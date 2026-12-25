@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [Description("Expand to see the Arc Parameters")]

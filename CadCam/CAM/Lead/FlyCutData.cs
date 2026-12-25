@@ -1,6 +1,6 @@
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     [ProtoContract(SkipConstructor = true)]
     internal class FlyCutData

@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Rendering;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Controls.RulerControl;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Rendering;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Controls.RulerControl;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
@@ -18,17 +18,17 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
-using SteelsCAM.Appearance;
+using SteelsFab.Appearance;
 using AvRect = Avalonia.Rect;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using DrawingGroup = Avalonia.Media.DrawingGroup;
 using AvPoint = Avalonia.Point;
 using Avalonia;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Canvases
+namespace SteelsFab.CadCam.CAM.Canvases
 {
     internal partial class CamCanvasControl : DrawingCanvasControl
     {
@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
                 if (CanvasD2D.CanvasRenderTarget.IsReady)
                 {
                     CanvasD2D.SetDefaultTransform(default);
-                    CanvasD2D.SetFitToWindow(new SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF(0.0, 0.0, CurrentCanvas.Width, CurrentCanvas.Height));
+                    CanvasD2D.SetFitToWindow(new SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF(0.0, 0.0, CurrentCanvas.Width, CurrentCanvas.Height));
                     CanvasD2D.ForceRenderTargetUpdate();
                 }
                 UpdateRuler();
@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
 
         protected override void CanvasD2DOnMouseMiddleDownDoubleClick(object? sender, EventArgs e)
         {
-            CanvasD2D.SetFitToWindow(new SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF(0f - float_1, 0f - float_1, CurrentCanvas.Width + float_1, CurrentCanvas.Height + float_1));
+            CanvasD2D.SetFitToWindow(new SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF(0f - float_1, 0f - float_1, CurrentCanvas.Width + float_1, CurrentCanvas.Height + float_1));
             UpdateViewPort();
             DoInvalidate();
         }
@@ -490,7 +490,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
             }
             if (CurrentCanvas != null && CurrentCanvas.DataModel.SelectedCount > 0)
             {
-                SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(CurrentCanvas.DataModel.SelectedObjects.ToList());
+                SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(CurrentCanvas.DataModel.SelectedObjects.ToList());
                 return RectangleHelper.RectangleCenterPoint(boundingRectangle);
             }
             return MousePoint;
@@ -503,7 +503,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
 
         private bool FitsInTemporaryPreview(bool shadow)
         {
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(GetTemporaryShapes(shadow).Cast<IDrawObject>().ToList());
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(GetTemporaryShapes(shadow).Cast<IDrawObject>().ToList());
             bool_2 = boundingRectangle.Width < (double)rectangleF_0.Width && boundingRectangle.Height < (double)rectangleF_0.Height;
             return bool_2;
         }
@@ -531,7 +531,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
 
         private RenderTargetBitmap? Method13()
         {
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: false)]);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: false)]);
             _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
             TempCamLayerGeometry? tempCamLayerGeometry = CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry as TempCamLayerGeometry;
             return tempCamLayerGeometry?.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out rectangleF_4);
@@ -553,7 +553,7 @@ namespace SteelsCAM.CadCam.CAM.Canvases
 
         private RenderTargetBitmap? Method15(TempCamLayerGeometry geometry)
         {
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: true)]);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: true)]);
             _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
             return geometry.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out rectangleF_5, shadow: true);
         }
@@ -675,10 +675,10 @@ namespace SteelsCAM.CadCam.CAM.Canvases
             int rulerSize = settings.GetRulerSize();
             float_1 = rulerSize / zoom;
 
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF viewport = canvas.ViewPort;
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF viewport = canvas.ViewPort;
             if (bool4)
             {
-                viewport = new SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF(viewport.Left - viewport.Width, viewport.Top - viewport.Height,
+                viewport = new SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF(viewport.Left - viewport.Width, viewport.Top - viewport.Height,
                     viewport.Width * 3, viewport.Height * 3);
             }
 

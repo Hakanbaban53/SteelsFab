@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using Xunit;
-using Unit = SteelsCAM.CadCam.Shared.Core.CommonEnums.EMeasurementUnit;
+using Unit = SteelsFab.CadCam.Shared.Core.CommonEnums.EMeasurementUnit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [CollectionDefinition("Drawing measurement settings", DisableParallelization = true)]
     public sealed class DrawingMeasurementSettings;

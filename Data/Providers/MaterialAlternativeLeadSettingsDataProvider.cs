@@ -1,8 +1,8 @@
 using System.Data;
-using SteelsCAM.Data.Model;
-using SteelsCAM.Data.CommonHelpers;
+using SteelsFab.Data.Model;
+using SteelsFab.Data.CommonHelpers;
 
-namespace SteelsCAM.Data.Providers
+namespace SteelsFab.Data.Providers
 {
     /// <summary>Provides alternative lead settings for the active material catalog.</summary>
     public class MaterialAlternativeLeadSettingsDataProvider

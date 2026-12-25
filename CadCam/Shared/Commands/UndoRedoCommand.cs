@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class UndoRedoCommand(CommonEnums.ECommandType eCommandType1) : BaseCommand
     {

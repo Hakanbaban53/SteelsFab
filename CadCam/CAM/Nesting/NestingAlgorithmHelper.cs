@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.CAM.Nesting.Algorithms;
+using SteelsFab.CadCam.CAM.Nesting.Algorithms;
 
-namespace SteelsCAM.CadCam.CAM.Nesting
+namespace SteelsFab.CadCam.CAM.Nesting
 {
     internal static class NestingAlgorithmHelper
     {

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
-using SnapPointType = SteelsCAM.CadCam.Shared.Core.CommonEnums.SnapPointType;
+using SnapPointType = SteelsFab.CadCam.Shared.Core.CommonEnums.SnapPointType;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class CanvasMarkerGeometry
     {

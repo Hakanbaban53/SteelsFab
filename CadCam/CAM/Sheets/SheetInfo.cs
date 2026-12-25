@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using SteelsCAM.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Lead;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Sheets
+namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal partial class SheetInfo
     {

@@ -1,20 +1,20 @@
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Point = Avalonia.Point;
 using System.Numerics;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.CAM.Bevel
+namespace SteelsFab.CadCam.CAM.Bevel
 {
     internal static class Preview3DBevelHelper
     {

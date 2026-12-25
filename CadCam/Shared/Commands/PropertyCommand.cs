@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class PropertyCommand : BaseCommand
     {

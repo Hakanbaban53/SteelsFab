@@ -1,8 +1,8 @@
 using System.Globalization;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,16 +11,16 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.Localization;
-using SteelsCAM.Data;
-using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.Localization;
+using SteelsFab.Data;
+using Buttons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using IconKind = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using Avalonia.Input;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class MainWorkspace
     {

@@ -1,5 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcPreviewImage" x:ClassModifier="internal">
+             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.UcPreviewImage" x:ClassModifier="internal">
   <Grid Background="{DynamicResource ThemeCanvas}">
     <Image Name="imgPreviewCanvas" Stretch="Uniform" />
     <TextBlock Name="tbNoDataMessage" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"

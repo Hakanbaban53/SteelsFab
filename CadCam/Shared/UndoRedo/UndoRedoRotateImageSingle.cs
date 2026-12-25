@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.UndoRedo
+namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRotateImageSingle(string string0, double double0, UnitPoint unitPoint0) : IUndoRedoBase

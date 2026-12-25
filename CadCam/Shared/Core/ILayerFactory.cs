@@ -1,7 +1,7 @@
 
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.Rendering;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal interface ILayerFactory
     {

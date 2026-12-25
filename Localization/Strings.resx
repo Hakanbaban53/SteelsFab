@@ -1710,8 +1710,8 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In/Out: Hold Ctrl key to Zoom In, Hold Shift key to Zoom out, Esc to Cancel operation </value>
   </data>
-  <data name="Pdf.STEELSCAM_SOFTWARE" xml:space="preserve">
-    <value>Steel's CAM</value>
+  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
+    <value>SteelsFab</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Amperage</value>
@@ -4395,7 +4395,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="StatusBar.VERTICAL_DIMENSION" xml:space="preserve">
     <value>Vertical</value>
   </data>
-  <data name="Wpf.about.AboutSteelsCAM" xml:space="preserve">
+  <data name="Wpf.about.AboutSteelsFab" xml:space="preserve">
     <value>About %PRODUCT%</value>
   </data>
   <data name="Wpf.about.HardwareInformation" xml:space="preserve">
@@ -8821,7 +8821,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>3D rendering mode</value>
   </data>
   <data name="Rendering3D.Restart" xml:space="preserve">
-    <value>Restart Steel’s CAM and the simulator to apply this setting to every 3D view.</value>
+    <value>Restart SteelsFab and the simulator to apply this setting to every 3D view.</value>
   </data>
   <data name="Rendering3D.Automatic" xml:space="preserve">
     <value>Automatic</value>
@@ -9080,7 +9080,7 @@ Excluded items {4} · Items with converted splines {5}</value>
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Updates</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Keep Steel's CAM secure and current with signed releases.</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Keep SteelsFab secure and current with signed releases.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Installed version</value></data>
   <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Update channel</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
@@ -9090,7 +9090,7 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Checking for updates…</value></data>
   <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Contacting the signed release server.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>You are up to date</value></data>
-  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} is the latest available version.</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} is the latest available version.</value></data>
   <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Update check cancelled</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Could not check for updates</value></data>
   <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Update available</value></data>

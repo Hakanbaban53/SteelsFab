@@ -1,20 +1,20 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Converters;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Converters;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAD.Commands;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Validates arguments for core application helpers.</summary>
     public sealed class CoreArgumentValidationTests

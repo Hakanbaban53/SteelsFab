@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal partial class ArcHelper
     {

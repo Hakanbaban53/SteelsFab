@@ -1,16 +1,16 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using SteelsCAM.CadCam.Shared.Commands;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Commands
+namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ExtendBevelCommand : BaseCommand
     {

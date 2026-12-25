@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Commands
+namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class CuttingPathStrategyCommand(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode1) : BaseCommand
     {

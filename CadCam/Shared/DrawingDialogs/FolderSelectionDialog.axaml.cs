@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class FolderSelectionDialog : Window
     {

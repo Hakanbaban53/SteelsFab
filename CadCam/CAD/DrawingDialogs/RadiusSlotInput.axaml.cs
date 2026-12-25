@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using System.Diagnostics;
 using System;
 using System.Globalization;
@@ -8,9 +8,9 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAD.DrawingDialogs
+namespace SteelsFab.CadCam.CAD.DrawingDialogs
 {
     internal partial class RadiusSlotInput : UserControl
     {

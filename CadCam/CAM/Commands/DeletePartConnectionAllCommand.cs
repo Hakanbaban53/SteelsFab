@@ -1,15 +1,15 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Connections;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Connections;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Commands
+namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class DeletePartConnectionAllCommand : BaseCommand
     {

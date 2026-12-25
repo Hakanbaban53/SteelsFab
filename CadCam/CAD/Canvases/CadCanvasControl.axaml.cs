@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using Matrix3x2 = System.Numerics.Matrix3x2;
@@ -18,11 +18,11 @@ using Avalonia.Layout;
 using Bitmap = Avalonia.Media.Imaging.Bitmap;
 using Point = Avalonia.Point;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAD.Canvases
+namespace SteelsFab.CadCam.CAD.Canvases
 {
     internal partial class CadCanvasControl : DrawingCanvasControl
     {

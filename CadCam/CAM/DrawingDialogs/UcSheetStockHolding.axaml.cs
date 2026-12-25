@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.Shared.Compat;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.Shared.Compat;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -17,15 +17,15 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.Localization;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
-using SteelsCAM.Data;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.Localization;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using SteelsFab.Data;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal sealed partial class UcSheetStockHolding : UserControl, IDisposable
     {
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                     return;
                 }
 
-                temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelscam-sheet-stock-{Guid.NewGuid():N}.zip");
+                temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelsfab-sheet-stock-{Guid.NewGuid():N}.zip");
                 Stream input = await file.OpenReadAsync().ConfigureAwait(true);
                 await using (input.ConfigureAwait(true))
                 {
@@ -364,7 +364,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
                     return;
                 }
 
-                temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelscam-sheet-stock-{Guid.NewGuid():N}.zip");
+                temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelsfab-sheet-stock-{Guid.NewGuid():N}.zip");
                 archive = temporaryArchive;
             }
 

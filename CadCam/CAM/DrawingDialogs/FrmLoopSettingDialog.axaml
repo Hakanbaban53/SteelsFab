@@ -1,4 +1,4 @@
-<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmLoopSettingDialog" x:ClassModifier="internal"
+<Window x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.FrmLoopSettingDialog" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     WindowStartupLocation="CenterOwner" CanResize="False" Width="400" SizeToContent="Height"
     Classes="fit-work-area" ShowInTaskbar="False" Icon="/Assets/app.ico"

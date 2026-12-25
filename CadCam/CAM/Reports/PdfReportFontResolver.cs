@@ -4,7 +4,7 @@ using System.IO;
 using Avalonia.Media;
 using PdfSharp.Fonts;
 
-namespace SteelsCAM.CadCam.CAM.Reports
+namespace SteelsFab.CadCam.CAM.Reports
 {
     internal sealed class PdfReportFontResolver : IFontResolver
     {

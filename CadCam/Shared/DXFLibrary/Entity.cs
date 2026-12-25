@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal abstract class Entity : Element
     {
@@ -95,7 +95,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
     internal sealed class EntityDisplayAttributes
     {
-        internal const string ProductionRoleApplication = "STEELSCAM_ROLE";
+        internal const string ProductionRoleApplication = "STEELSFAB_ROLE";
+        // Drawings exported while the product was called SteelsCAM name the role this way.
+        internal const string OriginalProductionRoleApplication = "STEELSCAM_ROLE";
 
         internal string? Layer { get; set; }
         internal bool Invisible { get; set; }

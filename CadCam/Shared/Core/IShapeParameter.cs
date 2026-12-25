@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ImportExport;
 using ProtoBuf;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Toolpaths;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -9,7 +9,7 @@ using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal abstract partial class IShapeParameter
     {

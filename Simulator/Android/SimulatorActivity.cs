@@ -1,4 +1,4 @@
-using SteelsCAM.Simulator.Core;
+using SteelsFab.Simulator.Core;
 using System;
 using System.IO;
 using System.Linq;
@@ -15,25 +15,25 @@ using Android.Runtime;
 using Android.Views;
 using Avalonia.Android;
 using Avalonia.Controls;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.Simulator.Mobile;
+namespace SteelsFab.Simulator.Mobile;
 
-[Application(Icon = "@drawable/steelscam")]
+[Application(Icon = "@drawable/steelsfab")]
 internal sealed class SimulatorApplication(nint javaReference, JniHandleOwnership transfer)
 	: AvaloniaAndroidApplication<App>(javaReference, transfer)
 {
 	public override void OnCreate()
 	{
 		var directory = FilesDir ?? throw new InvalidOperationException("Android did not provide a private profile directory.");
-		Environment.SetEnvironmentVariable("STEELSCAM_PROFILE_ROOT", Path.Combine(directory.AbsolutePath, "profile"));
+		Environment.SetEnvironmentVariable("STEELSFAB_PROFILE_ROOT", Path.Combine(directory.AbsolutePath, "profile"));
 		SimulationAudioOutput.AndroidOutputFactory = () => new AndroidAudioOutput();
 		App.ActivityShareHandler = SimulatorActivity.ShareDocumentAsync;
 		base.OnCreate();
 	}
 }
 
-[Activity(Name = "com.steelscam.simulator.SimulatorActivity", MainLauncher = true, Exported = true,
+[Activity(Name = "com.steelsfab.simulator.SimulatorActivity", MainLauncher = true, Exported = true,
 	LaunchMode = LaunchMode.SingleTask,
 	Theme = "@style/Theme.AppCompat.NoActionBar", WindowSoftInputMode = SoftInput.AdjustResize,
 	ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.SmallestScreenSize

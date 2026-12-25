@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -10,14 +10,14 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.CadCam.CAM.Sheets;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Reports;
+using SteelsFab.CadCam.CAM.Sheets;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal partial class SaveCamFileCommand(CommonEnums.EApplicationMode eApplicationMode1) : BaseCommand
     {

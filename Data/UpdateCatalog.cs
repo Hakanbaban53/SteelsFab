@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Signed release metadata produced by the desktop release workflow.</summary>
     public sealed class UpdateCatalog
@@ -38,7 +38,7 @@ namespace SteelsCAM.Data
         public static string ReadEmbeddedPublicKey()
         {
             Assembly assembly = typeof(UpdateCatalog).Assembly;
-            using Stream stream = assembly.GetManifestResourceStream("SteelsCAM.Data.Updates.updater.pub")
+            using Stream stream = assembly.GetManifestResourceStream("SteelsFab.Data.Updates.updater.pub")
                 ?? throw new InvalidDataException("The update public key is missing.");
             using StreamReader reader = new(stream);
             return reader.ReadToEnd();
@@ -103,7 +103,7 @@ namespace SteelsCAM.Data
 
         private static void ValidateManifest(string version, string target, ManifestDocument manifest)
         {
-            if (manifest.SchemaVersion != 1 || manifest.Version != version || manifest.Product != "SteelsCAM"
+            if (manifest.SchemaVersion != 1 || manifest.Version != version || manifest.Product != "SteelsFab"
                 || manifest.Target != target || !IsTarget(target) || string.IsNullOrWhiteSpace(manifest.Asset)
                 || manifest.Size <= 0 || !IsSha256(manifest.Sha256) || string.IsNullOrWhiteSpace(manifest.Signature)
                 || manifest.SignatureAlgorithm != "rsa-sha256" || manifest.Asset.Any(char.IsControl)

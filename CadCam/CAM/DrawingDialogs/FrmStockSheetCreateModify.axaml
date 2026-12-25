@@ -1,8 +1,8 @@
-<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmStockSheetCreateModify" x:ClassModifier="internal"
+<Window x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.FrmStockSheetCreateModify" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base" x:CompileBindings="False"
+        xmlns:base="using:SteelsFab.CadCam.Shared.DrawingDialogs.Base" x:CompileBindings="False"
         x:Name="FrmMain" Width="700" SizeToContent="Height"
         WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
-        Icon="avares://SteelsCAM.CadCam/Assets/app.ico" FontSize="12"
+        Icon="avares://SteelsFab.CadCam/Assets/app.ico" FontSize="12"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
 </Window>

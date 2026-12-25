@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.Shared.Core;
 using System.IO;
-using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Sheets;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.UndoRedo
+namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoWholeSheet(string string0) : IUndoRedoBase

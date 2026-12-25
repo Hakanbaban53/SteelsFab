@@ -9,10 +9,10 @@ using System.Runtime.Versioning;
 using System.Text;
 using System.Xml.Linq;
 using Avalonia;
-using SteelsCAM.Localization;
-using SteelsCAM.Data;
+using SteelsFab.Localization;
+using SteelsFab.Data;
 
-namespace SteelsCAM.Printing.Utils
+namespace SteelsFab.Printing.Utils
 {
     [SupportedOSPlatform("windows")]
     internal static unsafe partial class WindowsPrinterSettings

@@ -1,6 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:local="using:SteelsCAM.Desktop.Windows"
-        xmlns:icons="using:SteelsCAM.Appearance">
+        xmlns:local="using:SteelsFab.Desktop.Windows"
+        xmlns:icons="using:SteelsFab.Appearance">
     <Style Selector="FlyoutPresenter.command-menu">
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />

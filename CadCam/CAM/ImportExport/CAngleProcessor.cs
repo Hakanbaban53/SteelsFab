@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.CAM.ImportExport
+namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal static class CAngleProcessor
     {

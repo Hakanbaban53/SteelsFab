@@ -1,17 +1,17 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Rendering;
 using System.Diagnostics;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
 using netDxf;
-using OperationMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.EOperationMode;
+using OperationMode = SteelsFab.CadCam.Shared.Core.CommonEnums.EOperationMode;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {

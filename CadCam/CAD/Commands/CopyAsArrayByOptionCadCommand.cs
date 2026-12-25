@@ -1,14 +1,14 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using SteelsCAM.CadCam.Shared.Commands;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAD.Commands
+namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class CopyAsArrayByOptionCadCommand : BaseCommand
     {

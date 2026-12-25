@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.Shared.Core;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.UndoRedo
+namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
     internal class UndoRedoRemnantRemove(RemnantTool remnantTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase

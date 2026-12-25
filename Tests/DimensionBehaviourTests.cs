@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using Avalonia.Headless;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Compares dimension geometry with output recorded before the nullable cleanup.</summary>
     [Collection(nameof(DialogInteractionTests))]
@@ -80,7 +80,7 @@ namespace SteelsCAM.Tests
 
         private static void Check(string actual)
         {
-            if (Environment.GetEnvironmentVariable("STEELSCAM_RECORD_EXPORTS") is { Length: > 0 } target)
+            if (Environment.GetEnvironmentVariable("STEELSFAB_RECORD_EXPORTS") is { Length: > 0 } target)
             {
                 File.WriteAllText(Path.Combine(target, "dimensions.txt"), actual);
                 return;

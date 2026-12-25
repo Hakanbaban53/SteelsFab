@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<base:UcDrawingPropertyInputControlBase x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property.UcPolygonInputControl" x:ClassModifier="internal"
+<base:UcDrawingPropertyInputControlBase x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property.UcPolygonInputControl" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
-    xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-    xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
-    xmlns:icons="using:SteelsCAM.Appearance"
+    xmlns:base="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
+    xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+    xmlns:converters="using:SteelsFab.CadCam.Shared.Converters"
+    xmlns:icons="using:SteelsFab.Appearance"
     x:CompileBindings="False" Loaded="UcDrawingInputControlBase_Loaded">
   <UserControl.Resources>
     <converters:DoubleToStringConverter x:Key="doubleTostringOrDefaultConverter" />

@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.CAD.Input
+namespace SteelsFab.CadCam.CAD.Input
 {
     internal class Arc3InputParam(Arc3Parameter arcParam) : BaseInputParam<Arc3Parameter>(arcParam), INotifyPropertyChanged
     {

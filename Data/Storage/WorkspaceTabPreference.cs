@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Security;
 
-namespace SteelsCAM.Data.Storage
+namespace SteelsFab.Data.Storage
 {
     /// <summary>Persists the workspace tab selected on application exit.</summary>
     public static class WorkspaceTabPreference

@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace SteelsCAM.Pipe.Geometry
+namespace SteelsFab.Pipe.Geometry
 {
     internal sealed class PipeDrawingResult
     {

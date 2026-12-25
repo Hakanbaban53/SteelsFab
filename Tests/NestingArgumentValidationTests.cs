@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Canvases;
 using System;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAM.Nesting.Algorithms;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Nesting.Algorithms;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Validates arguments accepted by nesting algorithm entry points.</summary>
     public sealed class NestingArgumentValidationTests

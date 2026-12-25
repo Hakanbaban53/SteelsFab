@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
+namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
 {
     internal readonly record struct SceneProjection(Matrix4x4 WorldToClip, Vector3 Eye, bool Perspective, float PerspectiveDepthScale = 0)
     {

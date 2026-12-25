@@ -1,16 +1,16 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.CommonCut;
-using SteelsCAM.CadCam.CAM.Connections;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.RotatingCalipers;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.CommonCut;
+using SteelsFab.CadCam.CAM.Connections;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.RotatingCalipers;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -22,28 +22,28 @@ using Avalonia;
 using Avalonia.Headless;
 using ProtoBuf;
 using SkiaSharp;
-using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAM.Parts;
-using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.CAM.Commands.ConnectPartsAutomaticallyCommand;
-using ConnectPartsManuallyCommand = SteelsCAM.CadCam.CAM.Commands.ConnectPartsManuallyCommand;
-using ConnectingResult = SteelsCAM.CadCam.CAM.Commands.ConnectingResult;
-using ConnectionStrategyInput = SteelsCAM.CadCam.CAM.Commands.ConnectionStrategyInput;
-using CornerToCornerConnectionStrategyInput = SteelsCAM.CadCam.CAM.Commands.CornerToCornerConnectionStrategyInput;
-using IConnectionStrategy = SteelsCAM.CadCam.CAM.Commands.IConnectionStrategy;
-using LinearDimensionCommand = SteelsCAM.CadCam.CAD.Commands.LinearDimensionCommand;
-using ModifyLeadOnCanvasCommand = SteelsCAM.CadCam.CAM.Commands.ModifyLeadOnCanvasCommand;
-using VectorTextCommand = SteelsCAM.CadCam.CAD.Commands.VectorTextCommand;
-using VectorTextParam = SteelsCAM.CadCam.CAD.Commands.VectorTextParam;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Parts;
+using ConnectPartsAutomaticallyCommand = SteelsFab.CadCam.CAM.Commands.ConnectPartsAutomaticallyCommand;
+using ConnectPartsManuallyCommand = SteelsFab.CadCam.CAM.Commands.ConnectPartsManuallyCommand;
+using ConnectingResult = SteelsFab.CadCam.CAM.Commands.ConnectingResult;
+using ConnectionStrategyInput = SteelsFab.CadCam.CAM.Commands.ConnectionStrategyInput;
+using CornerToCornerConnectionStrategyInput = SteelsFab.CadCam.CAM.Commands.CornerToCornerConnectionStrategyInput;
+using IConnectionStrategy = SteelsFab.CadCam.CAM.Commands.IConnectionStrategy;
+using LinearDimensionCommand = SteelsFab.CadCam.CAD.Commands.LinearDimensionCommand;
+using ModifyLeadOnCanvasCommand = SteelsFab.CadCam.CAM.Commands.ModifyLeadOnCanvasCommand;
+using VectorTextCommand = SteelsFab.CadCam.CAD.Commands.VectorTextCommand;
+using VectorTextParam = SteelsFab.CadCam.CAD.Commands.VectorTextParam;
 using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
 using NetTopologySuite.Geometries.Prepared;
-using SteelsCAM.CadCam.CAM.Rendering;
-using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.CAM.Rendering;
+using DXFLibrary = SteelsFab.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class CadGeometryTests

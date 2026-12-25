@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Errors;
+using SteelsFab.CadCam.Errors;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal abstract class Element
     {

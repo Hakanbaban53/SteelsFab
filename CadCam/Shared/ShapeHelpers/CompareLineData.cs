@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal class CompareLineData(IDrawObject idrawObject1, int int1, double double2, double double3) : CompareShapeDataBase(idrawObject1, int1)
     {

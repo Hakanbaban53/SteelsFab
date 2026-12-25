@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal static class SimulationSheetMesh
     {

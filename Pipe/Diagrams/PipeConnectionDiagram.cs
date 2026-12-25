@@ -1,4 +1,4 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System;
 using System.Linq;
 using System.Numerics;
@@ -12,7 +12,7 @@ using Avalonia.Platform;
 using Avalonia.Styling;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.Pipe.Diagrams
+namespace SteelsFab.Pipe.Diagrams
 {
     internal sealed class PipeConnectionDiagram : Canvas, IDisposable
     {

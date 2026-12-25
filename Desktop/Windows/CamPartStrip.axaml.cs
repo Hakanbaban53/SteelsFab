@@ -1,15 +1,15 @@
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.Localization;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal partial class CamPartStrip : UserControl
     {

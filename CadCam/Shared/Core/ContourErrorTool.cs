@@ -1,15 +1,15 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using netDxf.Entities;
-using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.Shared.DXFLibrary;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal abstract class ContourErrorTool : IDrawObject
     {

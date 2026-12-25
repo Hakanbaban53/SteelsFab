@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Toolpaths
+namespace SteelsFab.CadCam.CAM.Toolpaths
 {
     [ProtoContract(SkipConstructor = true)]
     internal class CutEdgeNotCutEdgeInfo(bool bool0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)

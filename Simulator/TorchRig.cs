@@ -1,11 +1,11 @@
-using SteelsCAM.Simulator.Core;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Simulator.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Numerics;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 using TorchPoint = (double X, double Y, double Z);
 
-namespace SteelsCAM.Simulator
+namespace SteelsFab.Simulator
 {
     internal sealed class TorchRig
     {

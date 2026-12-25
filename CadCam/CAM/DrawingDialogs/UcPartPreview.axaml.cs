@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,10 +7,10 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.Localization;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcPartPreview : UserControl
     {

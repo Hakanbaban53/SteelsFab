@@ -1,30 +1,30 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.CommonCut;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.CommonCut;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CommonResources;
-using SteelsCAM.Data;
-using MaterialThicknessRecord = SteelsCAM.Data.MaterialThickness;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
-using SteelsCAM.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CommonResources;
+using SteelsFab.Data;
+using MaterialThicknessRecord = SteelsFab.Data.MaterialThickness;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using SteelsFab.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class LeadHelper
     {

@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class CoOrdinateHelper
     {

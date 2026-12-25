@@ -2,7 +2,7 @@ using System;
 using System.Buffers.Binary;
 using System.IO;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal static class SimulationSoundBank
     {
@@ -15,7 +15,7 @@ namespace SteelsCAM.Simulator.Core
 
         private static short[] Load(string name)
         {
-            using Stream stream = typeof(SimulationSoundBank).Assembly.GetManifestResourceStream($"SteelsCAM.Simulator.{name}.pcm")
+            using Stream stream = typeof(SimulationSoundBank).Assembly.GetManifestResourceStream($"SteelsFab.Simulator.{name}.pcm")
                 ?? throw new InvalidDataException($"The simulator sound '{name}' is missing.");
             byte[] pcm = new byte[stream.Length];
             stream.ReadExactly(pcm);

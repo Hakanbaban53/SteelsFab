@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Diagnostics;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     [ProtoContract]
     internal class CuttingToolParameter : IShapeParameter

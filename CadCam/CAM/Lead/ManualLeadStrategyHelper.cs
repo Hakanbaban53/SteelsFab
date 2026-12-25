@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class ManualLeadStrategyHelper
     {

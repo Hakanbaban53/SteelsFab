@@ -1,6 +1,6 @@
 using ProtoBuf.Meta;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class RuntimeTypeModelExt
     {

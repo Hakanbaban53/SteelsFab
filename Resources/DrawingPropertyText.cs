@@ -1,7 +1,7 @@
 using System.Resources;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CommonResources
+namespace SteelsFab.CommonResources
 {
     /// <summary>Provides translated names and descriptions for drawing properties.</summary>
     public static class DrawingPropertyText

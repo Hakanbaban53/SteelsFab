@@ -1,8 +1,8 @@
 using System;
 using System.Reflection;
-using SteelsCAM.Branding;
+using SteelsFab.Branding;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Exposes the product metadata supplied by the build.</summary>
     public static class ProductIdentity

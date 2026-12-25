@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Commands
+namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class CommonCutLeadPatternSelectionCommand : BaseCommand
     {

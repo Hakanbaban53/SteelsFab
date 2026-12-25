@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LeadMeasurement(double double2, double double3)
     {

@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal static class EssiGenerationType
     {

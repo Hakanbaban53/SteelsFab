@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,14 +16,14 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.Data.Providers;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Reports;
+using SteelsFab.Data.Providers;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class StockSheetSelection : UserControl
     {
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
         private bool bool_0;
         private bool isExporting;
 
-        private readonly SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
+        private readonly SteelsFab.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
 
         public StockSheetInfo? SelectedStockSheetInfo { get; private set; }
         public bool Accepted { get; private set; }
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 
         private static string Method_1(Configuration configuration_0)
         {
-            string text = "SteelsCAM-1";
+            string text = "SteelsFab-1";
             if (Directory.Exists(configuration_0.ExportDirectoryPath.Trim()))
             {
                 int num = 0;

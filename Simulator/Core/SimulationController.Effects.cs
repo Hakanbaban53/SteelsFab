@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Avalonia;
-using SteelsCAM.Simulator.Visuals;
+using SteelsFab.Simulator.Visuals;
 using SceneColor = Avalonia.Media.Color;
 using Vector3 = System.Numerics.Vector3;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal sealed partial class SimulationController
     {

@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Connections;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Connections;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class PolarDimensionHelper
     {

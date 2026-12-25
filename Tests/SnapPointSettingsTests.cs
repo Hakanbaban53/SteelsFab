@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Xunit;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class SnapPointSettingsTests
     {

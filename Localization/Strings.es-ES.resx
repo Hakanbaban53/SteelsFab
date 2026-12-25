@@ -2988,7 +2988,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="StatusBar.VERTICAL_DIMENSION" xml:space="preserve">
     <value>Vertical</value>
   </data>
-  <data name="Wpf.about.AboutSteelsCAM" xml:space="preserve">
+  <data name="Wpf.about.AboutSteelsFab" xml:space="preserve">
     <value>Sobre %PRODUCT%</value>
   </data>
   <data name="Wpf.about.HardwareInformation" xml:space="preserve">
@@ -7369,7 +7369,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Modo de renderizado 3D</value>
   </data>
   <data name="Rendering3D.Restart" xml:space="preserve">
-    <value>Reinicia Steel’s CAM y el simulador para aplicar este ajuste a todas las vistas 3D.</value>
+    <value>Reinicia SteelsFab y el simulador para aplicar este ajuste a todas las vistas 3D.</value>
   </data>
   <data name="Rendering3D.Automatic" xml:space="preserve">
     <value>Automático</value>
@@ -7628,7 +7628,7 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Actualizaciones</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Actualizaciones</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Mantén Steel's CAM seguro y actualizado con versiones firmadas.</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Mantén SteelsFab seguro y actualizado con versiones firmadas.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Versión instalada</value></data>
   <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Canal de actualización</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Buscar actualizaciones</value></data>
@@ -7638,7 +7638,7 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Buscando actualizaciones…</value></data>
   <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Contactando con el servidor de versiones firmado.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Está actualizado</value></data>
-  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} es la versión más reciente disponible.</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} es la versión más reciente disponible.</value></data>
   <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Búsqueda cancelada</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>No se pudieron buscar actualizaciones</value></data>
   <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Actualización disponible</value></data>

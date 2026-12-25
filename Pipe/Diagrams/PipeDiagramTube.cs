@@ -1,11 +1,11 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System;
 using Avalonia;
 using Avalonia.Controls.Shapes;
 using Avalonia.Media;
 using Avalonia.Styling;
 
-namespace SteelsCAM.Pipe.Diagrams
+namespace SteelsFab.Pipe.Diagrams
 {
     internal sealed class PipeDiagramTube : Path
     {

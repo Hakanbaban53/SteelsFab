@@ -9,10 +9,10 @@ using Avalonia.OpenGL;
 using Avalonia.OpenGL.Controls;
 using Avalonia.Threading;
 using Silk.NET.OpenGLES;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.Data.Storage;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.AndroidGraphics;
+namespace SteelsFab.AndroidGraphics;
 
 internal sealed class GraphicsProbeView : Grid
 {

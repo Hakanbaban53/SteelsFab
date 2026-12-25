@@ -1,14 +1,14 @@
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
+using SteelsFab.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class TextToolInputDataParameter : ShapeEditInputParameters
     {

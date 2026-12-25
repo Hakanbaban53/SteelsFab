@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class CloseShapeObject
     {

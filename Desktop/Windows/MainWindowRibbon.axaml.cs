@@ -1,4 +1,4 @@
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
@@ -7,11 +7,11 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class MainWindowRibbon : UserControl
     {
-        private const string ProjectUrl = "https://github.com/Zarestia-Dev/SteelsCAM";
+        private const string ProjectUrl = "https://github.com/Zarestia-Dev/SteelsFab";
         private readonly Action about;
 
         internal MainWindowRibbon(Action about)

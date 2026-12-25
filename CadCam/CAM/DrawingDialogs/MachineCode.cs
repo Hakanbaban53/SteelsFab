@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal class MachineCode : IEquatable<MachineCode>
     {

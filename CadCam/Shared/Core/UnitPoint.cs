@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.ComponentModel;
 using System.Xml;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [LocalizedDescription("Expand_to_see_Line_Points")]
     [TypeConverter(typeof(PropertyTypeConvertor))]

@@ -1,7 +1,7 @@
 using System;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.Shared.Controls.RulerControl
+namespace SteelsFab.CadCam.Shared.Controls.RulerControl
 {
     internal static class RulerTracking
     {

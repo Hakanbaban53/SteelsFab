@@ -9,10 +9,10 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
-using SteelsCAM.Appearance;
-using static SteelsCAM.Pipe.Geometry.PipeEditorText;
+using SteelsFab.Appearance;
+using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed class PipeEditorPanels : Grid
     {

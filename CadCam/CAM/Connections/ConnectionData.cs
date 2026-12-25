@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Interfaces;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Connections
+namespace SteelsFab.CadCam.CAM.Connections
 {
     [ProtoContract]
     internal class ConnectionData : IShapeMovement

@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal class Document
     {

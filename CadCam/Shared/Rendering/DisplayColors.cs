@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using RgbColor = System.Drawing.Color;
 
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal class DisplayColors
     {

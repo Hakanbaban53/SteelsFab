@@ -1,7 +1,7 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
+namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     [ProtoContract(SkipConstructor = true)]
     internal struct SizeF : IEquatable<SizeF>

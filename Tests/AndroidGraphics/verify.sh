@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-package=com.steelscam.graphicsprobe
+package=com.steelsfab.graphicsprobe
 activity="$package/.GraphicsProbeActivity"
-tag=SteelsCAMGraphics
-marker_tag=SteelsCAMVerify
+tag=SteelsFabGraphics
+marker_tag=SteelsFabVerify
 run_id="$(date +%s)-$$-$RANDOM-$RANDOM"
 marker=
 app_pid=

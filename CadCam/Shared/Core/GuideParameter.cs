@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.CAM.CommonCut;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.CommonCut;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
     internal class GuideParameter : IShapeParameter

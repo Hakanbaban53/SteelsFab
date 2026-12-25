@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal class SeqEnd(string string3) : Entity(CommonEnums.EDXFSections.SEQEND.ToString(), string3)
     {

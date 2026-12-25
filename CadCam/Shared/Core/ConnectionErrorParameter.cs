@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.CAM.Connections;
+using SteelsFab.CadCam.CAM.Connections;
 using System.Diagnostics;
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class ConnectionErrorParameter : ContourErrorParameter
     {

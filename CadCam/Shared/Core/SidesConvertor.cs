@@ -1,9 +1,9 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
-using SteelsCAM.CommonResources.Properties;
+using SteelsFab.CommonResources.Properties;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class SidesConvertor : TypeConverter
     {

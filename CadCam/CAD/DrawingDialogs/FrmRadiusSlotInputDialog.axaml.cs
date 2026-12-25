@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
 
-namespace SteelsCAM.CadCam.CAD.DrawingDialogs
+namespace SteelsFab.CadCam.CAD.DrawingDialogs
 {
     internal partial class FrmRadiusSlotInputDialog : Window
     {

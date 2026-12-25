@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.Shared.Controls.NumericTextBox;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.Controls.NumericTextBox;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 using System;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcMarkingOptionWindow : Window
     {

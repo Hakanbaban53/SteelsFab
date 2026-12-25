@@ -1,8 +1,8 @@
 
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
 
-namespace SteelsCAM.CadCam.CAM.Rendering
+namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal class CamLayerFactory : ILayerFactory
     {

@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public class CuttingToolParameterTests
     {

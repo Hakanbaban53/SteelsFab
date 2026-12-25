@@ -1,10 +1,10 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System.Collections.Generic;
 using System.Numerics;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 using RasterColor = System.Drawing.Color;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed class PipeGpuPreview
     {

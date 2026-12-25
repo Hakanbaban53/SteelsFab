@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Validates arguments for spatial index operations.</summary>
     public sealed class RTreeArgumentValidationTests

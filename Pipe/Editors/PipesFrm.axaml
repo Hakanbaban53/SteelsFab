@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.Pipe.Editors.PipesFrm" x:ClassModifier="internal"
+        x:Class="SteelsFab.Pipe.Editors.PipesFrm" x:ClassModifier="internal"
         Width="650" Height="330" MinWidth="310" MinHeight="280"
         Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner">

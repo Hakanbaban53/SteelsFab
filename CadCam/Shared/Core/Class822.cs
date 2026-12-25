@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 using System.Linq;
 

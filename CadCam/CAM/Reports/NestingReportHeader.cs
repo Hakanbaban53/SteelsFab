@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.Reports
+namespace SteelsFab.CadCam.CAM.Reports
 {
     internal class NestingReportHeader
     {

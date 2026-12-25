@@ -1,18 +1,18 @@
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.CAM.Bevel
+namespace SteelsFab.CadCam.CAM.Bevel
 {
     internal static class BevelOffset
     {

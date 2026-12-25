@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -21,20 +21,20 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using NetTopologySuite.Geometries.Prepared;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Sheets;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Sheets;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using SteelsFab.Data;
 using SkiaSharp;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Canvases
+namespace SteelsFab.CadCam.CAM.Canvases
 {
     internal class CamCanvas : CommonCanvas
     {

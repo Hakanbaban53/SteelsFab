@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.CAD.Commands
+namespace SteelsFab.CadCam.CAD.Commands
 {
     [Description("Expand to see the Text String")]
     [TypeConverter(typeof(OrderedPropertyObjectConverter))]

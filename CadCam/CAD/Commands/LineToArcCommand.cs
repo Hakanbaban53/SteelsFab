@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAD.Commands
+namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class LineToArcCommand : BaseCommand
     {

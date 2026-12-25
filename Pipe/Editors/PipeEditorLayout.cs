@@ -1,4 +1,4 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System;
 using System.Threading.Tasks;
 using Avalonia;
@@ -12,10 +12,10 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Styling;
-using SteelsCAM.Appearance;
-using static SteelsCAM.Pipe.Geometry.PipeEditorText;
+using SteelsFab.Appearance;
+using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal static class PipeEditorLayout
     {
@@ -132,7 +132,7 @@ namespace SteelsCAM.Pipe.Editors
         internal static async Task ShowDiagram(Control owner, params string[] diagrams)
         {
             string title = PipeText("DimensionDiagram");
-            Uri assets = new("avares://SteelsCAM.Pipe/Diagrams/");
+            Uri assets = new("avares://SteelsFab.Pipe/Diagrams/");
             ScrollViewer scroll = new() { Focusable = true };
             scroll.Styles.Add(new StyleInclude(assets) { Source = new Uri(assets, "DiagramStyles.axaml") });
             scroll.Resources["PipeDiagramOffset"] = PipeText("Offset");
@@ -214,7 +214,7 @@ namespace SteelsCAM.Pipe.Editors
             };
             dialog.Opened += (_, _) => scroll.Focus();
             Arrange(dialog.Width);
-            SteelsCAM.CadCam.Shared.Core.DialogHelper.FitToWorkingArea(window, dialog);
+            SteelsFab.CadCam.Shared.Core.DialogHelper.FitToWorkingArea(window, dialog);
             await dialog.ShowDialog(window).ConfigureAwait(true);
         }
     }

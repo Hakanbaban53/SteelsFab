@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmLeadInLeadOutValidationErrorDialog" x:ClassModifier="internal"
+<Window x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.FrmLeadInLeadOutValidationErrorDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         KeyDown="Window_KeyDown" WindowStartupLocation="CenterOwner" CanResize="False"
         Title="{DynamicResource Title}" Width="445" MaxHeight="350" SizeToContent="Height"

@@ -3,7 +3,7 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Media;
 
-namespace SteelsCAM.Printing.Paginators
+namespace SteelsFab.Printing.Paginators
 {
     internal sealed class VisualPaginator
     {

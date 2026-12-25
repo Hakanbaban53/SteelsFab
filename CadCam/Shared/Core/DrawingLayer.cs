@@ -1,12 +1,12 @@
 using ProtoBuf;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class DrawingLayer : ICanvasLayer
     {

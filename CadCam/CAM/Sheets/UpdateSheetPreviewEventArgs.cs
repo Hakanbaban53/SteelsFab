@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.Sheets
+namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal class UpdateSheetPreviewEventArgs : EventArgs
     {

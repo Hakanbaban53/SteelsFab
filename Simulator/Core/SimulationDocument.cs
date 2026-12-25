@@ -1,14 +1,14 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.Localization;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal sealed class SimulationDocument
     {

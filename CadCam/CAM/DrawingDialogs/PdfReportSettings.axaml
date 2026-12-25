@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs" xmlns:local2="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.PdfReportSettings" x:ClassModifier="internal"
+             xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs" xmlns:local2="using:SteelsFab.CadCam.Shared.DrawingDialogs"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.PdfReportSettings" x:ClassModifier="internal"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" x:CompileBindings="False"
              SizeChanged="ReportSettingsSizeChanged">
   <UserControl.Styles>

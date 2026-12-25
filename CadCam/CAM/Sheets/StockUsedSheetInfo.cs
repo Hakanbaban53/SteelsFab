@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.Data.Providers;
+using SteelsFab.Data.Providers;
 
-namespace SteelsCAM.CadCam.CAM.Sheets
+namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal class StockUsedSheetInfo : StockSheetInfo, ICloneable
     {

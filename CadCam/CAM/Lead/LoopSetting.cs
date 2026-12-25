@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ImportExport;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     [ProtoContract]
     internal class LoopSetting

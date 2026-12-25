@@ -1,20 +1,20 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Styling;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 using Xunit;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class SelectionInteractionTests

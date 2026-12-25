@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using NetTopologySuite;
 using NetTopologySuite.Geometries;
 
-namespace SteelsCAM.CadCam.Shared.RotatingCalipers
+namespace SteelsFab.CadCam.Shared.RotatingCalipers
 {
     internal static partial class CCOMBBGenerator
     {

@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAD.Commands
+namespace SteelsFab.CadCam.CAD.Commands
 {
     internal class CopyAsArrayByOptionCadInputParam
     {

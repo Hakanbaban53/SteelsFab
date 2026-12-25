@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<UserControl x:Class="SteelsCAM.Printing.Views.PrintControlView"
+<UserControl x:Class="SteelsFab.Printing.Views.PrintControlView"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:wait="using:SteelsCAM.Printing.Controls.WaitScreen"
-             xmlns:vm="using:SteelsCAM.Printing.ViewModels"
+             xmlns:wait="using:SteelsFab.Printing.Controls.WaitScreen"
+             xmlns:vm="using:SteelsFab.Printing.ViewModels"
              x:Name="preview"
              x:DataType="vm:PrintControlViewModel"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"

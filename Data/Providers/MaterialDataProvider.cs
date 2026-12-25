@@ -4,10 +4,10 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.Data.Model;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Model;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.Data.Providers
+namespace SteelsFab.Data.Providers
 {
     /// <summary>Manages the working material catalog and saves edits for the active measurement unit.</summary>
     public static class MaterialDataProvider

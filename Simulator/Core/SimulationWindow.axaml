@@ -1,7 +1,7 @@
-<Window x:Class="SteelsCAM.Simulator.Core.SimulationWindow" x:ClassModifier="internal"
+<Window x:Class="SteelsFab.Simulator.Core.SimulationWindow" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:sim="using:SteelsCAM.Simulator.Core"
-        Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
+        xmlns:sim="using:SteelsFab.Simulator.Core"
+        Icon="avares://SteelsFab.CadCam/Assets/app.ico"
         WindowStartupLocation="CenterScreen" WindowState="Maximized" Width="1180" Height="760"
         MinWidth="360" MinHeight="340" Background="{DynamicResource ThemeSurface}" FontSize="13" UseLayoutRounding="True">
   <sim:SimulationWorkspace Name="Workspace" />

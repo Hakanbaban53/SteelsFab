@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,16 +12,16 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
-using SteelsCAM.Appearance;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.Localization;
-using SteelsCAM.Data;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using MessageBoxResult = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.Appearance;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.Localization;
+using SteelsFab.Data;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal sealed partial class UcDesktopFolderBrowser : UserControl, IDisposable
     {

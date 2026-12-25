@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -14,8 +14,8 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.CAM.Parts;
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+using SteelsFab.CadCam.CAM.Parts;
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class FrmSortPartsDialog : UserControl
     {

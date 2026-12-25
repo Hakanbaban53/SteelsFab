@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class LegacyTypeNameTests
     {
@@ -21,6 +21,20 @@ namespace SteelsCAM.Tests
                     != Current(name))];
 
             Assert.NotEmpty(names);
+            Assert.Empty(lost);
+        }
+
+        /// <summary>Binary drawings also carry the assembly name the application was built with.</summary>
+        [Fact]
+        public void EveryTypeNameStillBindsWithTheOriginalAssemblyName()
+        {
+            const string assembly = "SteelsCAM.CadCam, Version=0.1.3.0, Culture=neutral, PublicKeyToken=null";
+            string[] names = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Legacy", "drawing-type-names.txt"));
+
+            string[] lost = [.. names.Where(name =>
+                (LegacyDrawingBinder.BindToType(assembly, name) ?? Type.GetType($"{name}, {assembly}"))?.Name
+                    != Current(name))];
+
             Assert.Empty(lost);
         }
 

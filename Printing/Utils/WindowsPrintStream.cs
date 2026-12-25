@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 using System.Runtime.Versioning;
 
-namespace SteelsCAM.Printing.Utils
+namespace SteelsFab.Printing.Utils
 {
     [SupportedOSPlatform("windows")]
     internal sealed partial class WindowsPrintStream : IDisposable

@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class QuadrantLocation(int int2, int int3)
     {

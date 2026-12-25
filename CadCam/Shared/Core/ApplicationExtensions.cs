@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Nesting;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class ApplicationExtensions
     {

@@ -5,11 +5,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.Localization;
-using SteelsCAM.Printing.ViewModels;
-using SteelsCAM.Printing.Utils;
+using SteelsFab.Localization;
+using SteelsFab.Printing.ViewModels;
+using SteelsFab.Printing.Utils;
 
-namespace SteelsCAM.Printing.Views
+namespace SteelsFab.Printing.Views
 {
     /// <summary>Hosts the print preview, printer settings, and print actions.</summary>
     public partial class PrintControlView : UserControl

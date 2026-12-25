@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:scene3D="using:SteelsCAM.CadCam.Shared.Graphics.Scene3D"
-             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.BevelInputWithPreview" x:ClassModifier="internal"
+             xmlns:scene3D="using:SteelsFab.CadCam.Shared.Graphics.Scene3D"
+             xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.BevelInputWithPreview" x:ClassModifier="internal"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
              Loaded="LoadInput" SizeChanged="UpdateFormLayout">
   <UserControl.Resources>
@@ -83,7 +83,7 @@
                 <Grid RowDefinitions="Auto,Auto,Auto">
                   <Viewbox Name="dimensionDrawing" MaxHeight="220" StretchDirection="DownOnly" FlowDirection="LeftToRight">
                     <Canvas Name="sheetSizeCanvas" Width="280" Height="220" HorizontalAlignment="Center" VerticalAlignment="Top">
-                    <Image Width="280" Height="220" Source="avares://SteelsCAM.CadCam/Assets/bevel-preview.png" Stretch="Uniform" />
+                    <Image Width="280" Height="220" Source="avares://SteelsFab.CadCam/Assets/bevel-preview.png" Stretch="Uniform" />
                   <TextBlock Name="imgTopAngle" Canvas.Right="30" Canvas.Top="7" Text="{DynamicResource Top_Bevel_Angle}" Foreground="Black" />
                   <TextBlock Name="imgTopHeight" Canvas.Left="82" Canvas.Top="53" Text="{DynamicResource Top_Bevel_Height}" Foreground="Black" />
                   <TextBlock Name="imgSideHeight" Canvas.Left="82" Canvas.Top="102" Text="{DynamicResource Side_Height}" Foreground="Black" />

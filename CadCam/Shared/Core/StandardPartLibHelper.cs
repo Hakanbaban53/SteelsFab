@@ -3,10 +3,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.Data;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.Data;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static partial class StandardPartLibHelper
     {

@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
+namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     internal enum FPSimplifyTools
     {

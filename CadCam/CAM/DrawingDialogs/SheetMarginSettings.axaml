@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-             xmlns:local="using:SteelsCAM.CadCam.CAM.DrawingDialogs"
-             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.SheetMarginSettings" x:ClassModifier="internal">
+             xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+             xmlns:local="using:SteelsFab.CadCam.CAM.DrawingDialogs"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.SheetMarginSettings" x:ClassModifier="internal">
     <Grid Margin="12" Background="{DynamicResource ThemeSurface}">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />

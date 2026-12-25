@@ -1,10 +1,10 @@
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using System;
 using System.Data.HashFunction.xxHash;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal sealed class HashManager
     {

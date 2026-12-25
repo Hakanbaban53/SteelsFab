@@ -1,20 +1,20 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using SteelsCAM.Localization;
-using SteelsCAM.CadCam.CAD.Commands;
+using SteelsFab.Localization;
+using SteelsFab.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
     {

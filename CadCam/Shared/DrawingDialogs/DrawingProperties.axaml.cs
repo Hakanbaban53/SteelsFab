@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Diagnostics;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -19,11 +19,11 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class DrawingProperties : UserControl
     {

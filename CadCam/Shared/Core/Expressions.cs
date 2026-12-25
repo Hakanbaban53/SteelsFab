@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static partial class Expressions
     {

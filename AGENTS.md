@@ -2,7 +2,7 @@
 
 ## Project
 
-Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths, pipe developments, and cut simulation. Build the projects in this repository with the SDK in `global.json`.
+SteelsFab is a desktop application for CAD drawing, CAM nesting and toolpaths, pipe developments, and cut simulation. Build the projects in this repository with the SDK in `global.json`.
 
 - `Desktop/` owns the application entry point and main workspace. `CadCam/`, `Pipe/`, `Printing/`, and `Simulator/` own their respective features.
 - Within `CadCam/`, put drawing and editing tools in `CAD/`. Put nesting, toolpaths, and machining tools in `CAM/`. Keep shared geometry, rendering, drawing formats, and undo/redo in `Shared/`.
@@ -16,7 +16,7 @@ Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths,
 - Remove superseded WPF screens, code, assets, and dependencies after their Avalonia replacements are verified. The completed migration must build and run through Avalonia on Windows, Linux, and macOS.
 - Put user-visible strings in the existing localization resources. Reuse shared colors and icons. Keep inputs and actions reachable at the minimum supported window size.
 - Use a stable package version. If a newer version removes a required API, document the specific API and the compatible version. Test package upgrades against the features and files that use them.
-- In changed C# files, remove unused `using` directives (`IDE0005`) and simplify qualified names (`IDE0002`) when they still resolve to the same symbols. Keep imports used by any supported target framework or conditional compilation branch. To apply these fixes in bulk, use `dotnet format style SteelsCAM.sln --diagnostics IDE0002 IDE0005 --severity hidden --include <changed-files>` and inspect the diff.
+- In changed C# files, remove unused `using` directives (`IDE0005`) and simplify qualified names (`IDE0002`) when they still resolve to the same symbols. Keep imports used by any supported target framework or conditional compilation branch. To apply these fixes in bulk, use `dotnet format style SteelsFab.sln --diagnostics IDE0002 IDE0005 --severity hidden --include <changed-files>` and inspect the diff.
 - Inspect the diff before handing off. Keep unrelated refactors, formatting changes, generated files, and binaries out of the change.
 
 ## Removing code
@@ -39,7 +39,7 @@ If one of these callers exists, the member is in use. Keep it and record the cal
 Procedure:
 
 - Search the whole repository, including `Tests/`, for the member's name in C# and in every `.axaml` file before deleting it.
-- Delete in batches. After each batch, build the solution and the test project with `-warnaserror`, run the tests, and rerun `dotnet format style SteelsCAM.sln --diagnostics IDE0051 IDE0052 IDE0059 --severity hidden --verify-no-changes`. Removing a member can leave others unused, so repeat until no new finding is left that you have not reviewed. Review each new finding against the rules above.
+- Delete in batches. After each batch, build the solution and the test project with `-warnaserror`, run the tests, and rerun `dotnet format style SteelsFab.sln --diagnostics IDE0051 IDE0052 IDE0059 --severity hidden --verify-no-changes`. Removing a member can leave others unused, so repeat until no new finding is left that you have not reviewed. Review each new finding against the rules above.
 - Remove a field together with every assignment to it. Keep an assignment whose right side has side effects, such as a method call, a singleton lookup, or I/O, by turning it into a statement.
 - Before removing public or internal API, search the whole repository. Do not remove a field whose name is reused by a nested class without checking which declaration is flagged.
 - Removing unused code must not change behavior. If the removed code is in a window or control, run it before and after in light and dark themes and confirm it looks and works the same.
@@ -53,23 +53,23 @@ Procedure:
 
 ## Running the application
 
-On Windows, Linux, and macOS, build the solution from the repository root and run `dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build`. Before a manual session, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory. Printing on Linux and macOS uses the system CUPS service.
+On Windows, Linux, and macOS, build the solution from the repository root and run `dotnet run --project Desktop/SteelsFab.Desktop.csproj -c Release --no-build`. Before a manual session, set `STEELSFAB_PROFILE_ROOT` to an absolute temporary directory. Printing on Linux and macOS uses the system CUPS service.
 
-Run the standalone simulator with `dotnet run --project Simulator/SteelsCAM.Simulator.csproj -c Release`. It opens an MPG file picker. To load a job directly, append `-- <path-to-job.mpg>`.
+Run the standalone simulator with `dotnet run --project Simulator/SteelsFab.Simulator.csproj -c Release`. It opens an MPG file picker. To load a job directly, append `-- <path-to-job.mpg>`.
 
 ## Tests
 
 - Add or update regression tests for changes in geometry, validation, parsing, serialization, profile storage, or command state. Cover representative valid input and the failure or boundary case affected by the change.
 - Keep small format fixtures close to their tests. For compatibility changes, read files produced by the existing application and verify their content as well as a save-and-reopen round trip.
-- Direct profile and output writes to per-test temporary directories. For a manual run, set `STEELSCAM_PROFILE_ROOT` to an absolute temporary directory before launching the application.
+- Direct profile and output writes to per-test temporary directories. For a manual run, set `STEELSFAB_PROFILE_ROOT` to an absolute temporary directory before launching the application.
 - For UI changes, open the actual window and exercise the affected action in light and dark themes. Check keyboard focus, resizing, and the result in the workspace. Record the platform and any path you could only verify by building.
 
 ## Local and CI checks
 
 ```shell
-dotnet build SteelsCAM.sln -c Release -warnaserror
-dotnet build Tests/SteelsCAM.Tests.csproj -c Release -warnaserror
-dotnet test --project Tests/SteelsCAM.Tests.csproj -c Release
+dotnet build SteelsFab.sln -c Release -warnaserror
+dotnet build Tests/SteelsFab.Tests.csproj -c Release -warnaserror
+dotnet test --project Tests/SteelsFab.Tests.csproj -c Release
 git diff --check
 ```
 

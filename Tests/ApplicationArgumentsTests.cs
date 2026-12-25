@@ -1,10 +1,10 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class ApplicationArgumentsTests
     {

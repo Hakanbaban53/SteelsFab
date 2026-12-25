@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,15 +8,15 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.Simulator.Visuals;
-using SteelsCAM.Localization;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.Simulator.Visuals;
+using SteelsFab.Localization;
 using AvaloniaThumb = Avalonia.Controls.Primitives.Thumb;
 using SceneBrush = Avalonia.Media.SolidColorBrush;
 using SceneColor = Avalonia.Media.Color;
 using Vector3 = System.Numerics.Vector3;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal sealed partial class SimulationController
     {

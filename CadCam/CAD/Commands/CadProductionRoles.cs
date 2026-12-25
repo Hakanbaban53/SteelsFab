@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.CAD.Commands
+namespace SteelsFab.CadCam.CAD.Commands
 {
     internal static class CadProductionRoles
     {

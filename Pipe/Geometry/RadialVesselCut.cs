@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.Pipe.Geometry
+namespace SteelsFab.Pipe.Geometry
 {
     internal sealed class RadialVesselCut(double radius, VesselRadialPipes branch)
     {

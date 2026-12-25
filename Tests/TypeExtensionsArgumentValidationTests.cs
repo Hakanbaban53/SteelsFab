@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Validates arguments for drawing-object collection helpers.</summary>
     public sealed class TypeExtensionsArgumentValidationTests

@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 using System.IO;
 using ProtoBuf;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Undo steps are saved with the drawing, often before the values for redo are recorded.</summary>
     public sealed class UndoSerializationTests

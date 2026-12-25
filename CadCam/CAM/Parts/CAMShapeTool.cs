@@ -1,27 +1,27 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Lead;
 using netDxf.Entities;
-using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
-using SteelsCAM.CadCam.CAM.Rendering;
+using SteelsFab.CadCam.CAM.Rendering;
 
-namespace SteelsCAM.CadCam.CAM.Parts
+namespace SteelsFab.CadCam.CAM.Parts
 {
     internal partial class CAMShapeTool : IDrawObject
     {

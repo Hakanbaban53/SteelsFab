@@ -1,16 +1,16 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     [Obsolete]
     internal class SaveFileCommand(CommonEnums.EApplicationMode eApplicationMode2, string string1, bool bool4 = true) : BaseCommand

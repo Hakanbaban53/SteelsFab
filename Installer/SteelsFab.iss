@@ -5,24 +5,24 @@
   #define PackageArch "win-x64"
 #endif
 
-#define DesktopExe "SteelsCAM.exe"
-#define SimulatorExe "Simulator\SteelsCAMSimulator.exe"
+#define DesktopExe "SteelsFab.exe"
+#define SimulatorExe "Simulator\SteelsFabSimulator.exe"
 #define AppExe PayloadDir + "\" + DesktopExe
 #define ProductName GetStringFileInfo(AppExe, "ProductName")
 #define ProductVersion GetStringFileInfo(AppExe, "ProductVersion")
 #define ProductPublisher GetStringFileInfo(AppExe, "CompanyName")
-#define AppCapabilities "Software\SteelsCAM\Desktop\Capabilities"
-#define DxfProgId "SteelsCAM.Desktop.DXF"
-#define CcaProgId "SteelsCAM.Desktop.CCA"
-#define NestProgId "SteelsCAM.Desktop.NEST"
-#define EssiProgId "SteelsCAM.Desktop.ESSI"
+#define AppCapabilities "Software\SteelsFab\Desktop\Capabilities"
+#define DxfProgId "SteelsFab.Desktop.DXF"
+#define CcaProgId "SteelsFab.Desktop.CCA"
+#define NestProgId "SteelsFab.Desktop.NEST"
+#define EssiProgId "SteelsFab.Desktop.ESSI"
 
 [Setup]
 AppId={{F08E0EBD-E476-41F6-83A8-4C4D0E6134FE}
 AppName={#ProductName}
 AppVersion={#ProductVersion}
 AppPublisher={#ProductPublisher}
-DefaultDirName={localappdata}\Programs\SteelsCAM
+DefaultDirName={localappdata}\Programs\SteelsFab
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -35,7 +35,7 @@ VersionInfoVersion={#GetFileVersion(AppExe)}
 VersionInfoProductName={#ProductName}
 VersionInfoProductTextVersion={#ProductVersion}
 VersionInfoCompany={#ProductPublisher}
-OutputBaseFilename=SteelsCAM-Setup-{#ProductVersion}-{#PackageArch}
+OutputBaseFilename=SteelsFab-Setup-{#ProductVersion}-{#PackageArch}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -51,7 +51,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Registry]
-Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "SteelsCAM.Desktop"; ValueData: "{#AppCapabilities}"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "SteelsFab.Desktop"; ValueData: "{#AppCapabilities}"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "{#AppCapabilities}"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#ProductName}"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "{#AppCapabilities}"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "{cm:FileAssociationDescription}"
 Root: HKCU; Subkey: "{#AppCapabilities}\FileAssociations"; ValueType: string; ValueName: ".dxf"; ValueData: "{#DxfProgId}"
@@ -80,9 +80,9 @@ Root: HKCU; Subkey: "Software\Classes\{#EssiProgId}\DefaultIcon"; ValueType: str
 Root: HKCU; Subkey: "Software\Classes\{#EssiProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\{#SimulatorExe}"" ""%1"""
 
 [Icons]
-Name: "{userprograms}\SteelsCAM\{#ProductName}"; Filename: "{app}\{#DesktopExe}"; WorkingDir: "{app}"
-Name: "{userprograms}\SteelsCAM\{#ProductName} Simulator"; Filename: "{app}\{#SimulatorExe}"; WorkingDir: "{app}\Simulator"; IconFilename: "{app}\{#DesktopExe}"
-Name: "{userdesktop}\SteelsCAM"; Filename: "{app}\{#DesktopExe}"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{userprograms}\SteelsFab\{#ProductName}"; Filename: "{app}\{#DesktopExe}"; WorkingDir: "{app}"
+Name: "{userprograms}\SteelsFab\{#ProductName} Simulator"; Filename: "{app}\{#SimulatorExe}"; WorkingDir: "{app}\Simulator"; IconFilename: "{app}\{#DesktopExe}"
+Name: "{userdesktop}\SteelsFab"; Filename: "{app}\{#DesktopExe}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#DesktopExe}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent

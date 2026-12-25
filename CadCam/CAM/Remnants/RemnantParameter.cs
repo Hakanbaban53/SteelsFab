@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Remnants
+namespace SteelsFab.CadCam.CAM.Remnants
 {
     [ProtoContract(SkipConstructor = true)]
     internal class RemnantParameter(UnitPoint[] points) : IShapeParameter

@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal interface ICanvasLayer
     {

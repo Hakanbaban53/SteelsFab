@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ImportExport;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class StandardPartLibHelper
     {

@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -8,9 +8,9 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Threading;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static partial class DialogHelper
     {

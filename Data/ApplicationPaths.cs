@@ -2,19 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using SteelsCAM.Data.CommonHelpers;
+using SteelsFab.Data.CommonHelpers;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Resolves installation, profile, and per-instance file locations.</summary>
     public static class ApplicationPaths
     {
         private const string GalleryName = "MyGallery";
         private const string TempName = "Temp";
-        private static readonly string? profileOverride = Environment.GetEnvironmentVariable("STEELSCAM_PROFILE_ROOT");
-        private static readonly string localProductDirectory = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify),
-            ProductIdentity.ProfileName);
+        private static readonly string? profileOverride = Environment.GetEnvironmentVariable("STEELSFAB_PROFILE_ROOT");
+        private static readonly string localProductDirectory = ResolveLocalProductDirectory();
         private static readonly object instanceLock = new();
         private static string? instanceDirectory;
 
@@ -197,6 +195,14 @@ namespace SteelsCAM.Data
                     ExceptionHelper.LogError(exception);
                 }
             }
+        }
+
+        private static string ResolveLocalProductDirectory()
+        {
+            string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify);
+            string current = Path.Combine(local, ProductIdentity.ProfileName);
+            return string.IsNullOrWhiteSpace(profileOverride)
+                ? ProfileMigration.Adopt(Path.Combine(local, "SteelsCAM"), current) : current;
         }
 
         private static string CreateProfileDirectory(params string[] parts)

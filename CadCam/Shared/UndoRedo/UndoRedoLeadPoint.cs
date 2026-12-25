@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Lead;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.UndoRedo
+namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract]
     internal class UndoRedoLeadPoint

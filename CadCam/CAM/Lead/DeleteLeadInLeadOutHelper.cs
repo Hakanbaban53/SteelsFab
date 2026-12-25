@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class DeleteLeadInLeadOutHelper
     {

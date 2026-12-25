@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Parts
+namespace SteelsFab.CadCam.CAM.Parts
 {
     [ProtoContract]
     internal class GroupedPartInfo : BasePartInfo

@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcStockSheetImage : UserControl
     {

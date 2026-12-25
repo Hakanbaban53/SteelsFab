@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Globalization;
 using System.IO;
@@ -11,12 +11,12 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
-using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
-using SteelsCAM.Data;
-using SteelsCAM.Data.Storage;
-using SteelsCAM.Localization;
+using ExceptionHelper = SteelsFab.Data.CommonHelpers.ExceptionHelper;
+using SteelsFab.Data;
+using SteelsFab.Data.Storage;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal sealed partial class App : Application
     {

@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ImportExport;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal sealed class LineType(string name, DxfLinePattern? pattern) : TableEntry("LTYPE")
     {

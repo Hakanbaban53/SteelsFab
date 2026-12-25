@@ -7,7 +7,7 @@ using Avalonia;
 using Avalonia.OpenGL;
 using Silk.NET.OpenGLES;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
+namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
 {
     internal sealed class GlSceneRenderer(GL gl) : IDisposable
     {

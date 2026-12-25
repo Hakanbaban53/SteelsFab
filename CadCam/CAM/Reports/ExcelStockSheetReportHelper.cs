@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,9 +8,9 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using WorkbookSheets = DocumentFormat.OpenXml.Spreadsheet.Sheets;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.CadCam.CAM.Reports
+namespace SteelsFab.CadCam.CAM.Reports
 {
     internal sealed class ExcelStockSheetReportHelper
     {

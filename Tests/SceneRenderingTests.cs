@@ -1,15 +1,15 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System;
 using System.IO;
 using System.Linq;
 using System.Numerics;
 using Avalonia;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.Data.Storage;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.Data.Storage;
 using Xunit;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class SceneRenderingTests
     {

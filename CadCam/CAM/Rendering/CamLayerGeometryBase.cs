@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.CAM.Rendering
+namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal abstract class CamLayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {

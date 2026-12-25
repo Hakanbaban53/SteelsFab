@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -10,11 +10,11 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Shared.Commands;
-using SteelsCAM.Desktop.Windows;
+using SteelsFab.CadCam.Shared.Commands;
+using SteelsFab.Desktop.Windows;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class NestingWorkflowTests

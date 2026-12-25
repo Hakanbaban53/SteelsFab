@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator.Visuals
+namespace SteelsFab.Simulator.Visuals
 {
     internal sealed class LinesVisual3DEx
     {

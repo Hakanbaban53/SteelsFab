@@ -1,21 +1,21 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using netDxf.Entities;
-using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
-using SteelsCAM.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Remnants
+namespace SteelsFab.CadCam.CAM.Remnants
 {
     [ProtoContract(SkipConstructor = true)]
     internal class RemnantTool : IDrawObject

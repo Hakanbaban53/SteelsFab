@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Errors;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Errors;
+using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.Shared.ExceptionHandling
+namespace SteelsFab.CadCam.Shared.ExceptionHandling
 {
     internal static class CCException
     {

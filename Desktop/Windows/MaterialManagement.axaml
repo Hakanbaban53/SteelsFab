@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.Desktop.Windows"
-             xmlns:forms="using:SteelsCAM.CadCam.CAM.DrawingDialogs"
-             x:Class="SteelsCAM.Desktop.Windows.MaterialManagement"
+             xmlns:local="using:SteelsFab.Desktop.Windows"
+             xmlns:forms="using:SteelsFab.CadCam.CAM.DrawingDialogs"
+             x:Class="SteelsFab.Desktop.Windows.MaterialManagement"
              x:CompileBindings="False" SizeChanged="MaterialSizeChanged"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>

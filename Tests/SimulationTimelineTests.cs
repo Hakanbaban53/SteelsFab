@@ -1,21 +1,21 @@
-using SteelsCAM.Simulator.Core;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Storage;
+using SteelsFab.Simulator.Core;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Storage;
 using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Numerics;
 using ProtoBuf;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.Simulator.Visuals;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.Simulator.Visuals;
 using Xunit;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 using Avalonia;
 using System.Collections.Generic;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class SimulationTimelineTests
     {
@@ -31,7 +31,7 @@ namespace SteelsCAM.Tests
         [InlineData(true)]
         public void SimulatorReadsExistingApplicationSettings(bool legacy)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-sim-profile-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-sim-profile-");
             try
             {
                 string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
@@ -288,7 +288,7 @@ namespace SteelsCAM.Tests
         [InlineData("+10+0\n+100+0\n+0+100\n-100+0", true)]
         public void ContourWithALeadInIsOpenOnlyWhenItNeverClosesALoop(string moves, bool open)
         {
-            string code = $"3\nSteel's CAM V0.1.0\nSheet 500X300\n+\n+1\nRepeat by 1 times\nOrigin 0|0\n4\n3\n0+83KA|CAM_kaKIag\n4\n5\n+305+155\n6\n7\n{moves}\n8";
+            string code = $"3\nSteelsFab V0.1.0\nSheet 500X300\n+\n+1\nRepeat by 1 times\nOrigin 0|0\n4\n3\n0+83KA|CAM_kaKIag\n4\n5\n+305+155\n6\n7\n{moves}\n8";
 
             SimulationDocument document = new("lead-in.mpg", code);
 

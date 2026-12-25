@@ -1,14 +1,14 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using Avalonia.Input;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class TrackLineTool : LineTool
     {

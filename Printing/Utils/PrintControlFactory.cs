@@ -2,10 +2,10 @@ using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using SteelsCAM.Printing.ViewModels;
-using SteelsCAM.Printing.Views;
+using SteelsFab.Printing.ViewModels;
+using SteelsFab.Printing.Views;
 
-namespace SteelsCAM.Printing.Utils
+namespace SteelsFab.Printing.Utils
 {
     /// <summary>Creates print previews for Avalonia drawings.</summary>
     public static class PrintControlFactory

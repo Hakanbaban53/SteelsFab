@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using Avalonia.Controls;
 using Avalonia.Input;
-using PropertyType = SteelsCAM.CadCam.Shared.Core.CommonEnums.PropertyGridUserControlType;
+using PropertyType = SteelsFab.CadCam.Shared.Core.CommonEnums.PropertyGridUserControlType;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class FrmPropertyGridDialog : Window
     {

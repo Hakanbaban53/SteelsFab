@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
 using System.IO;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal static class Writer
     {

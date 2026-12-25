@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CommonResources.Properties;
+using SteelsFab.CommonResources.Properties;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [TypeConverter(typeof(ScalingFactorTypeConvertor))]
     [Description("Expand to see the Scaling Factors")]

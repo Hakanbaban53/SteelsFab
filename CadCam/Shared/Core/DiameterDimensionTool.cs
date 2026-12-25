@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +9,7 @@ using netDxf.Blocks;
 using netDxf.Entities;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
     internal class DiameterDimensionTool : CompositeDimensionTool

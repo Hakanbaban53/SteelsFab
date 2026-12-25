@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using System;
 using System.IO;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Validates arguments for Avalonia dialog helpers.</summary>
     public sealed class DialogHelperArgumentValidationTests
@@ -37,7 +37,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void BindFilesPreservesMissingDirectoryBehaviorAndValidatesFilter()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-file-explorer-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-file-explorer-");
             try
             {
                 UcFileExplorer explorer = new();

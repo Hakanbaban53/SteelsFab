@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 
-namespace SteelsCAM.CadCam.Shared.Converters
+namespace SteelsFab.CadCam.Shared.Converters
 {
     internal class RoundDoubleToThreePrecisionConverter : IValueConverter
     {

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Data;
-using SteelsCAM.Data.Model;
+using SteelsFab.Data.Model;
 
-namespace SteelsCAM.Data.Providers
+namespace SteelsFab.Data.Providers
 {
     /// <summary>Provides machine records from the active material catalog.</summary>
     public static class MachineMasterDataProvider

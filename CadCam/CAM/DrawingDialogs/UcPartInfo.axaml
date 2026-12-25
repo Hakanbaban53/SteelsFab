@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcPartInfo" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcPartInfo" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:parts="using:SteelsCAM.CadCam.CAM.Parts" x:DataType="parts:IPartInfo"
+             xmlns:parts="using:SteelsFab.CadCam.CAM.Parts" x:DataType="parts:IPartInfo"
              Width="190" Margin="0,0,7,0" VerticalAlignment="Top" UseLayoutRounding="True"
              Loaded="UserControl_Loaded" PointerPressed="UserControl_MouseLeftButtonDown">
   <UserControl.Styles>

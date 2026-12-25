@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAM.Rendering;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Rendering;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 using RectangleF = System.Drawing.RectangleF;
 using System;
 using System.Collections.Generic;
@@ -10,7 +10,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal static class CanvasImageEncoder
     {

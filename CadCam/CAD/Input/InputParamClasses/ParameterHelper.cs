@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 
-namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
+namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
 {
     internal static class ParameterHelper
     {

@@ -7,11 +7,11 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using Avalonia.Styling;
-using SteelsCAM.Appearance;
-using SteelsCAM.Data;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Appearance;
+using SteelsFab.Data;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.CadCam
+namespace SteelsFab.CadCam
 {
     /// <summary>Whether the application follows the system appearance or a chosen one.</summary>
     public enum AppThemeMode

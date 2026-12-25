@@ -1,15 +1,15 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.Serialization;
 using Avalonia.Media;
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Parts;
 using ProtoBuf;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.CAM.Commands
+namespace SteelsFab.CadCam.CAM.Commands
 {
     [ProtoContract]
     internal class PdfExportSettings

@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.CAD.DrawingDialogs.RadiusSlotInput" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAD.DrawingDialogs.RadiusSlotInput" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:base="using:SteelsCAM.CadCam.Shared.DrawingDialogs.Base"
+             xmlns:base="using:SteelsFab.CadCam.Shared.DrawingDialogs.Base"
              SizeChanged="UpdateLayout" x:CompileBindings="False">
   <UserControl.Styles>
     <Style Selector="Image">
@@ -27,7 +27,7 @@
   <Grid Margin="12" RowDefinitions="*,Auto" KeyboardNavigation.TabNavigation="Cycle">
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <Grid Name="slotLayout" ColumnDefinitions="*,Auto" RowDefinitions="Auto,0" ColumnSpacing="12">
-        <Image Name="diagram" Source="avares://SteelsCAM.CadCam/Assets/radiusslot.png" MaxWidth="530"
+        <Image Name="diagram" Source="avares://SteelsFab.CadCam/Assets/radiusslot.png" MaxWidth="530"
                Stretch="Uniform" StretchDirection="DownOnly" FlowDirection="LeftToRight" />
         <Grid Name="radiusFields" Grid.Column="1" RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,96"
               RowSpacing="6" ColumnSpacing="8" VerticalAlignment="Center">

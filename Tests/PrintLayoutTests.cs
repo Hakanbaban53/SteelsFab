@@ -1,5 +1,5 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -10,11 +10,11 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Skia;
 using SkiaSharp;
-using SteelsCAM.Printing.Paginators;
-using SteelsCAM.Printing.Utils;
+using SteelsFab.Printing.Paginators;
+using SteelsFab.Printing.Utils;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class PrintLayoutTests
     {

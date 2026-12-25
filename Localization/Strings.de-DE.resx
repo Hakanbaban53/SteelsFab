@@ -1397,8 +1397,8 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In / Out: Halten Sie Strg-Taste, um Heranzoomen, Halten Sie Shift-Taste, um zu verkleinern, Esc, um Vorgang abbrechen</value>
   </data>
-  <data name="Pdf.STEELSCAM_SOFTWARE" xml:space="preserve">
-    <value>Steel's CAM</value>
+  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
+    <value>SteelsFab</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Stromstärke</value>
@@ -3230,7 +3230,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   <data name="StatusBar.VERTICAL_DIMENSION" xml:space="preserve">
     <value>Vertikal</value>
   </data>
-  <data name="Wpf.about.AboutSteelsCAM" xml:space="preserve">
+  <data name="Wpf.about.AboutSteelsFab" xml:space="preserve">
     <value>Über %PRODUCT%</value>
   </data>
   <data name="Wpf.about.HardwareInformation" xml:space="preserve">
@@ -7620,7 +7620,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>3D-Rendermodus</value>
   </data>
   <data name="Rendering3D.Restart" xml:space="preserve">
-    <value>Starten Sie Steel’s CAM und den Simulator neu, um diese Einstellung auf alle 3D-Ansichten anzuwenden.</value>
+    <value>Starten Sie SteelsFab und den Simulator neu, um diese Einstellung auf alle 3D-Ansichten anzuwenden.</value>
   </data>
   <data name="Rendering3D.Automatic" xml:space="preserve">
     <value>Automatisch</value>
@@ -7879,7 +7879,7 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Updates</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Halten Sie Steel's CAM mit signierten Versionen sicher und aktuell.</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Halten Sie SteelsFab mit signierten Versionen sicher und aktuell.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Installierte Version</value></data>
   <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Update-Kanal</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Nach Updates suchen</value></data>
@@ -7889,7 +7889,7 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Suche nach Updates…</value></data>
   <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Signierter Release-Server wird kontaktiert.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Sie sind auf dem neuesten Stand</value></data>
-  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} ist die neueste verfügbare Version.</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} ist die neueste verfügbare Version.</value></data>
   <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Update-Prüfung abgebrochen</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Updates konnten nicht geprüft werden</value></data>
   <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Update verfügbar</value></data>

@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Commands;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -16,11 +16,11 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using PdfSharp.Pdf.IO;
 using ProtoBuf;
-using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Reports;
+using SteelsFab.Data;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class PlatformDirectoryTests
@@ -56,7 +56,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ConsumableCostsReadLegacyXmlAndRoundTripOverrides()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-consumable-costs-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-consumable-costs-");
             try
             {
                 string path = Path.Combine(directory.FullName, "ConsumableCost.xml");
@@ -95,7 +95,7 @@ namespace SteelsCAM.Tests
         [InlineData(true)]
         public void ReportCleanupRemovesGeneratedImagesAfterMissingFiles(bool includeSheetImage)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-report-images-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-report-images-");
             try
             {
                 string missing = Path.Combine(directory.FullName, "missing.png");
@@ -146,7 +146,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ExcelSummariesUseTheSelectedDirectory()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-excel-summary-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-excel-summary-");
             try
             {
                 string logoPath = Path.Combine(directory.FullName, "logo.png");
@@ -181,7 +181,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ExcelExportKeepsTheExistingWorkbookWhenAnImageCannotBeOpened()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-excel-image-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-excel-image-");
             try
             {
                 string path = Path.Combine(directory.FullName, "nesting.xlsx");
@@ -208,7 +208,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ExcelStockReportStoresNumbersUsingTheWorkbookFormat()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-excel-stock-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-excel-stock-");
             CultureInfo originalCulture = CultureInfo.CurrentCulture;
             try
             {
@@ -263,7 +263,7 @@ namespace SteelsCAM.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(() =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-pdf-sheet-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-pdf-sheet-");
                 try
                 {
                     string preview = Path.Combine(directory.FullName, "preview.png");
@@ -301,7 +301,7 @@ namespace SteelsCAM.Tests
         public void NumberedReportChecksOnlyNamesItWillWrite(bool separate, string extension, string existingName,
             int reportSheetCount, int expectedNumber)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-numbered-report-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-numbered-report-");
             try
             {
                 PdfExportSettings settings = PdfExportSettings.GetDefaultPdfExportSettings();
@@ -339,7 +339,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void OutputDirectoryCreatesAnExplicitPathAndFallsBackWhenItCannotUseThePath()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-job-folder-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-job-folder-");
             try
             {
                 string output = Path.Combine(directory.FullName, "jobs");

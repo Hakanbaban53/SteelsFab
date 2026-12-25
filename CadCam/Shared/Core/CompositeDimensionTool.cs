@@ -1,19 +1,19 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using netDxf.Entities;
-using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract]
     internal class CompositeDimensionTool : IDrawObject

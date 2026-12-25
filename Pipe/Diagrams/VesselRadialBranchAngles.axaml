@@ -1,4 +1,4 @@
-<Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsCAM.Pipe.Diagrams" Stretch="Uniform">
+<Viewbox xmlns="https://github.com/avaloniaui" xmlns:pipe="using:SteelsFab.Pipe.Diagrams" Stretch="Uniform">
   <Canvas Width="380" Height="250">
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="1" ShadingStart="116,67" ShadingEnd="101,96" Data="M 178.7,133.2 L 83.7,84.2 98.3,55.8 193.3,104.8 Z" />
     <pipe:PipeDiagramTube Classes="body tube" MaterialIndex="2" ShadingStart="100,157" ShadingEnd="118,184" Data="M 194.9,132.3 L 103.9,193.3 86.1,166.7 177.1,105.7 Z" />

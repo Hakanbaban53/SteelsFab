@@ -6,10 +6,10 @@ using System.Security.Cryptography;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class UpdateManifestTests
     {
@@ -76,7 +76,7 @@ namespace SteelsCAM.Tests
 
             AvailableUpdate update = Assert.IsType<AvailableUpdate>(await client.CheckAsync("1.0.0", "linux-x64", TestContext.Current.CancellationToken).ConfigureAwait(true));
             Assert.Equal("9.9.9", update.Version);
-            string directory = Directory.CreateTempSubdirectory("steelscam-update-").FullName;
+            string directory = Directory.CreateTempSubdirectory("steelsfab-update-").FullName;
             try
             {
                 string path = await client.DownloadAsync(update, directory, TestContext.Current.CancellationToken).ConfigureAwait(true);
@@ -94,8 +94,8 @@ namespace SteelsCAM.Tests
             using FixtureHandler handler = new([], []);
             using HttpClient http = new(handler, disposeHandler: false);
             UpdateClient client = new(new Uri("https://github.example/owner/repository"), http,
-                FixturePublicKey, new Uri("http://127.0.0.1:8765/repos/test/steelscam/releases"));
-            Assert.Equal("http://127.0.0.1:8765/repos/test/steelscam/releases", client.ReleasesUri.ToString());
+                FixturePublicKey, new Uri("http://127.0.0.1:8765/repos/test/steelsfab/releases"));
+            Assert.Equal("http://127.0.0.1:8765/repos/test/steelsfab/releases", client.ReleasesUri.ToString());
             _ = Assert.Throws<ArgumentException>(() => new UpdateClient(new Uri("https://github.example/owner/repository"), http,
                 FixturePublicKey, new Uri("http://updates.example/releases")));
         }
@@ -103,7 +103,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void UpdateInstallerCreatesNativeInstallerCommands()
         {
-            string directory = Directory.CreateTempSubdirectory("steelscam-installer-").FullName;
+            string directory = Directory.CreateTempSubdirectory("steelsfab-installer-").FullName;
             try
             {
                 string deb = Path.Combine(directory, "update.deb");
@@ -122,7 +122,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void UpdateInstallerCreatesRpmPacmanAndMsiCommands()
         {
-            string directory = Directory.CreateTempSubdirectory("steelscam-installer-").FullName;
+            string directory = Directory.CreateTempSubdirectory("steelsfab-installer-").FullName;
             try
             {
                 string rpm = Path.Combine(directory, "update.rpm");

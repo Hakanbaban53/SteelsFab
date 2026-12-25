@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.IO;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Linq;
 using netDxf;
 using netDxf.Entities;
 
-namespace SteelsCAM.CadCam.Shared.ImportExport
+namespace SteelsFab.CadCam.Shared.ImportExport
 {
     internal static class DxfGeometry
     {

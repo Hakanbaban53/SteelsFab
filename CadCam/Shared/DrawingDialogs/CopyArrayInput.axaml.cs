@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia;
@@ -7,10 +7,10 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
-using SteelsCAM.Localization;
-using SteelsCAM.CadCam.CAD.Commands;
+using SteelsFab.Localization;
+using SteelsFab.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class CopyArrayInput : UserControl
     {

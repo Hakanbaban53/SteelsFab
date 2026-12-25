@@ -1,20 +1,20 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CommonResources;
+using SteelsFab.CommonResources;
 using netDxf;
 using netDxf.Entities;
-using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class CircleTool : IDrawObject
     {

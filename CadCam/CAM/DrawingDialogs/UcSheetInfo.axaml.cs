@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using System;
 using Avalonia;
 using Avalonia.Controls;
@@ -10,10 +10,10 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SizeF = SteelsCAM.CadCam.Shared.Graphics.Geometry.SizeF;
+using SteelsFab.CadCam.CAM.Sheets;
+using SizeF = SteelsFab.CadCam.Shared.Graphics.Geometry.SizeF;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcSheetInfo : UserControl
     {

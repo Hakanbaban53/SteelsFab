@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Linq;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Arguments used to open a drawing, verify startup, or uninstall the Windows installation.</summary>
     /// <param name="DrawingPath">The drawing to open, when supplied.</param>

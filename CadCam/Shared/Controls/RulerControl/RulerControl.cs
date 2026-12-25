@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
 using System;
 using System.Globalization;
 using Avalonia;
@@ -7,7 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Vector2 = System.Numerics.Vector2;
 
-namespace SteelsCAM.CadCam.Shared.Controls.RulerControl
+namespace SteelsFab.CadCam.Shared.Controls.RulerControl
 {
     internal sealed class RulerControl(DrawingCanvasSurface canvas, RulerOrientation orientation, FontFamily fontFamily) : Control
     {

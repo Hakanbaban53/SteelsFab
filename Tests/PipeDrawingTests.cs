@@ -1,6 +1,6 @@
-using SteelsCAM.Pipe.Editors;
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Pipe.Editors;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.IO;
@@ -9,7 +9,7 @@ using System.Numerics;
 using System.Text;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class PipeDrawingTests
     {

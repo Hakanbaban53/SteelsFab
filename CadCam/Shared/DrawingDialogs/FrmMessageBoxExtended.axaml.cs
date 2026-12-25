@@ -1,10 +1,10 @@
 using System;
 using Avalonia.Controls;
-using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using Result = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using Buttons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using IconKind = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using Result = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class FrmMessageBoxExtended : Window
     {

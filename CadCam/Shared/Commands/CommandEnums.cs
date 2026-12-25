@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal static class CommandEnums
     {

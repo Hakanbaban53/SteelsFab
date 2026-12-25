@@ -1389,8 +1389,8 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In / Out: Przytrzymaj klawisz Ctrl, aby powiększyć, Przytrzymaj klawisz Shift, aby pomniejszyć, Esc, aby anulować operację</value>
   </data>
-  <data name="Pdf.STEELSCAM_SOFTWARE" xml:space="preserve">
-    <value>Steel's CAM OPROGRAMOWANIE</value>
+  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
+    <value>SteelsFab OPROGRAMOWANIE</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Amperaż</value>
@@ -3280,7 +3280,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Pionowy
 </value>
   </data>
-  <data name="Wpf.about.AboutSteelsCAM" xml:space="preserve">
+  <data name="Wpf.about.AboutSteelsFab" xml:space="preserve">
     <value>O %PRODUCT%</value>
   </data>
   <data name="Wpf.about.HardwareInformation" xml:space="preserve">
@@ -7670,7 +7670,7 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
     <value>Tryb renderowania 3D</value>
   </data>
   <data name="Rendering3D.Restart" xml:space="preserve">
-    <value>Uruchom ponownie Steel’s CAM i symulator, aby zastosować to ustawienie we wszystkich widokach 3D.</value>
+    <value>Uruchom ponownie SteelsFab i symulator, aby zastosować to ustawienie we wszystkich widokach 3D.</value>
   </data>
   <data name="Rendering3D.Automatic" xml:space="preserve">
     <value>Automatyczny</value>
@@ -7929,7 +7929,7 @@ Zastosować naprawę pokazaną na rysunku?</value>
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Aktualizacje</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Aktualizacje</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Dbaj o bezpieczeństwo i aktualność Steel's CAM dzięki podpisanym wydaniom.</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Dbaj o bezpieczeństwo i aktualność SteelsFab dzięki podpisanym wydaniom.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Zainstalowana wersja</value></data>
   <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Kanał aktualizacji</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Sprawdź aktualizacje</value></data>
@@ -7939,7 +7939,7 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Sprawdzanie aktualizacji…</value></data>
   <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Łączenie z podpisanym serwerem wydań.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Masz najnowszą wersję</value></data>
-  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} to najnowsza dostępna wersja.</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} to najnowsza dostępna wersja.</value></data>
   <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Anulowano sprawdzanie</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Nie można sprawdzić aktualizacji</value></data>
   <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Dostępna aktualizacja</value></data>

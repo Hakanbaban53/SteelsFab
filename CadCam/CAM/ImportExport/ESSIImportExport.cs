@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,11 +11,11 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.Data.Providers;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.Data.Providers;
 
 
-namespace SteelsCAM.CadCam.CAM.ImportExport
+namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal partial class ESSIImportExport : IInterface0
     {

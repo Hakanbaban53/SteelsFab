@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal partial class SimulationPlaybackControls : UserControl
     {

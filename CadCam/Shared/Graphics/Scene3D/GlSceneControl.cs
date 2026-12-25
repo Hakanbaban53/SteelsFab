@@ -9,10 +9,10 @@ using Avalonia.OpenGL;
 using Avalonia.OpenGL.Controls;
 using Avalonia.Threading;
 using Silk.NET.OpenGLES;
-using SteelsCAM.Data;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
+namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
 {
     internal sealed class GlSceneControl(SceneRenderingMode mode, string viewName) : OpenGlControlBase, IDisposable
     {

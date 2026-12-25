@@ -8,10 +8,10 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
-using SteelsCAM.Data.Storage;
-using SteelsCAM.Localization;
+using SteelsFab.Data.Storage;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
+namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
 {
     /// <summary>Hosts a 3D view with a hardware renderer and a CPU fallback.</summary>
     internal abstract class SceneView : Control, IDisposable

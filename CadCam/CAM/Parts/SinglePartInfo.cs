@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Parts
+namespace SteelsFab.CadCam.CAM.Parts
 {
     [ProtoContract]
     internal class SinglePartInfo : BasePartInfo

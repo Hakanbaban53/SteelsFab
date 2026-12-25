@@ -11,10 +11,10 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
 using SkiaSharp;
-using SteelsCAM.Printing.Paginators;
-using SteelsCAM.Data;
+using SteelsFab.Printing.Paginators;
+using SteelsFab.Data;
 
-namespace SteelsCAM.Printing.Utils
+namespace SteelsFab.Printing.Utils
 {
     internal sealed partial class PrintUtility
     {

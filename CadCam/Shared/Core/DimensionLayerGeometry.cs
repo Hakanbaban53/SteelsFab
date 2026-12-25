@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.Rendering;
 using Avalonia;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class DimensionLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {

@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Parts;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.Nesting
+namespace SteelsFab.CadCam.CAM.Nesting
 {
     internal class NestingShapeQuantity
     {

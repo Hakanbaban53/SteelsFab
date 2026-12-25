@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.Interfaces
+namespace SteelsFab.CadCam.Shared.Interfaces
 {
     internal enum RevertConnectionTypes
     {

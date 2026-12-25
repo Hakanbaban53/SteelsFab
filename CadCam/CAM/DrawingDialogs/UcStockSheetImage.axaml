@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcStockSheetImage" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcStockSheetImage" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Grid>
     <Image Name="img" Stretch="Uniform" Margin="5" />

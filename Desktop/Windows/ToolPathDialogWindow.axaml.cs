@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Core;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal partial class ToolPathDialogWindow : Window
     {

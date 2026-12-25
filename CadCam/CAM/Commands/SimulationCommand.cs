@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Commands
+namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class SimulationCommand : BaseCommand
     {

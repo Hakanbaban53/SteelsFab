@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class IntersectionHelper
     {
@@ -25,11 +25,11 @@ namespace SteelsCAM.CadCam.Shared.Core
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject idrawObject_0 = list[i];
-                SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRect = idrawObject_0.GetBoundingRect();
+                SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRect = idrawObject_0.GetBoundingRect();
                 for (int j = 0; j < list2.Count; j++)
                 {
                     IDrawObject idrawObject_1 = list2[j];
-                    SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRect2 = idrawObject_1.GetBoundingRect();
+                    SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRect2 = idrawObject_1.GetBoundingRect();
                     if (RectangleHelper.IntersectsWithHavingZeroHeightOrWidth(boundingRect, boundingRect2) || boundingRect.IntersectsWith(boundingRect2) || boundingRect.ContainsIn4Precision(boundingRect2))
                     {
                         if (!list3.Exists(drawObject3 => drawObject3 == idrawObject_0))
@@ -2888,7 +2888,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             if (applyRotation = !angle.EqualsInPrecision4(0.0))
             {
                 List<IDrawObject> list = [lineTool0, ellipseTool0];
-                SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
+                SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
                 rotationReferencePoint = RectangleHelper.RectangleCenterPoint(empty);
             }
             ArgumentNullException.ThrowIfNull(lineTool0);
@@ -2948,7 +2948,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             if (applyRotation = !angle.EqualsInPrecision4(0.0))
             {
                 List<IDrawObject> list = [lineTool0, ellipseTool0];
-                SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
+                SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
                 rotationReferencePoint = RectangleHelper.RectangleCenterPoint(empty);
             }
             ArgumentNullException.ThrowIfNull(lineTool0);

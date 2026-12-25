@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class RectangleAreaComparer : IComparer<RectangleF>
     {

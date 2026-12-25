@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
-namespace SteelsCAM.CadCam.CAM.Connections
+namespace SteelsFab.CadCam.CAM.Connections
 {
     internal static class ConnectionHelper
     {

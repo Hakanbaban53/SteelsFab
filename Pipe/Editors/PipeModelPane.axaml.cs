@@ -1,4 +1,4 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System.Collections.Generic;
 using System.Globalization;
 using Avalonia;
@@ -7,9 +7,9 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
-using SteelsCAM.Appearance;
+using SteelsFab.Appearance;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed partial class PipeModelPane : UserControl
     {

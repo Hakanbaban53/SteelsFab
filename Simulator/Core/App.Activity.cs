@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.IO;
 using System.Threading.Tasks;
@@ -6,11 +6,11 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
-using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
-using SteelsCAM.Localization;
+using ExceptionHelper = SteelsFab.Data.CommonHelpers.ExceptionHelper;
+using SteelsFab.Localization;
 using System.Collections.Generic;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal sealed partial class App
     {

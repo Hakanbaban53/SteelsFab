@@ -1,5 +1,5 @@
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -17,11 +17,11 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SteelsCAM.Appearance;
-using SteelsCAM.Localization;
-using static SteelsCAM.Pipe.Geometry.PipeEditorText;
+using SteelsFab.Appearance;
+using SteelsFab.Localization;
+using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed partial class PipeBranchEditor : UserControl
     {

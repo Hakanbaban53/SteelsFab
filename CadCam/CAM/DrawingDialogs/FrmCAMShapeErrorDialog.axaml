@@ -1,4 +1,4 @@
-<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmCAMShapeErrorDialog" x:ClassModifier="internal"
+<Window x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.FrmCAMShapeErrorDialog" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         WindowStartupLocation="CenterOwner" CanResize="False"
         Height="450" Width="450" ShowInTaskbar="False"

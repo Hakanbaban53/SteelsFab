@@ -4,7 +4,7 @@ using System.Globalization;
 using netDxf;
 using netDxf.Entities;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal sealed class SolidHatch(List<List<HatchBoundaryPath.Edge>> paths, double normalZ, int edgeCount) : Entity
     {

@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.CAM.Nesting
+namespace SteelsFab.CadCam.CAM.Nesting
 {
     internal class FittingHelper
     {

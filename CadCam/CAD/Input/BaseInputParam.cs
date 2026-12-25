@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 
-namespace SteelsCAM.CadCam.CAD.Input
+namespace SteelsFab.CadCam.CAD.Input
 {
     internal abstract class BaseInputParam<T>(T gparam0) : INotifyPropertyChanged
     {

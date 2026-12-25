@@ -1,17 +1,17 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Bevel;
-using static SteelsCAM.CadCam.Shared.Core.CanvasContour;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Bevel;
+using static SteelsFab.CadCam.Shared.Core.CanvasContour;
 
-namespace SteelsCAM.CadCam.CAM.Rendering
+namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal class CamGeometry(CAMShapeTool shape, bool retainFigures = false)
     {

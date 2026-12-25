@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
-using SteelsCAM.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class FrmCopyAsArrayDialog : Window
     {

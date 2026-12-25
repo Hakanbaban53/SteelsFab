@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using SteelsCAM.Data;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Data;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,15 +13,15 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.Localization;
-using MessageBoxIconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.Localization;
+using MessageBoxIconKind = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using Avalonia.Input;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class MainWorkspace
     {
@@ -647,7 +647,7 @@ namespace SteelsCAM.Desktop.Windows
         private static async Task WriteCadDrawing(DataModel drawing, List<IDrawObject> selection, IStorageFile document,
             string localPath, string extension)
         {
-            DirectoryInfo folder = localPath == null ? Directory.CreateTempSubdirectory("steelscam-cad-")
+            DirectoryInfo folder = localPath == null ? Directory.CreateTempSubdirectory("steelsfab-cad-")
                 : Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(localPath)!, Path.GetRandomFileName()));
             try
             {

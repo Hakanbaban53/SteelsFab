@@ -13,10 +13,10 @@
     <None Include="../RuntimeAssets/StandardParts/**/*.cca;../RuntimeAssets/StandardParts/**/*.CCA" Link="StandardParts/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
     <PackageReference Include="xunit.v3" Version="4.0.4" />
-    <ProjectReference Include="../CadCam/SteelsCAM.CadCam.csproj" />
-    <ProjectReference Include="../Data/SteelsCAM.Data.csproj" />
-    <ProjectReference Include="../Desktop/SteelsCAM.Desktop.csproj" />
-    <ProjectReference Include="../Pipe/SteelsCAM.Pipe.csproj" />
-    <ProjectReference Include="../Simulator/SteelsCAM.Simulator.csproj" />
+    <ProjectReference Include="../CadCam/SteelsFab.CadCam.csproj" />
+    <ProjectReference Include="../Data/SteelsFab.Data.csproj" />
+    <ProjectReference Include="../Desktop/SteelsFab.Desktop.csproj" />
+    <ProjectReference Include="../Pipe/SteelsFab.Pipe.csproj" />
+    <ProjectReference Include="../Simulator/SteelsFab.Simulator.csproj" />
   </ItemGroup>
 </Project>

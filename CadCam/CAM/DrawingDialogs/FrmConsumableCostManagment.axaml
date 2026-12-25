@@ -1,5 +1,5 @@
-<Window x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmConsumableCostManagment" x:ClassModifier="internal"
+<Window x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.FrmConsumableCostManagment" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Width="350" Classes="fit-work-area" WindowStartupLocation="CenterOwner" CanResize="False"
-        SizeToContent="Height" ShowInTaskbar="False" Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
+        SizeToContent="Height" ShowInTaskbar="False" Icon="avares://SteelsFab.CadCam/Assets/app.ico"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" />

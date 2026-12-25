@@ -1,14 +1,14 @@
-using SteelsCAM.Data;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Data;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal partial class SimulationWorkspace : UserControl
     {

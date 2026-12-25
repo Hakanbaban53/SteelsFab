@@ -1,10 +1,10 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.Shared.Converters;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls;
+using SteelsFab.CadCam.Shared.Converters;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -18,10 +18,10 @@ using Avalonia.Headless;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using Xunit;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DrawingInputPrecisionTests

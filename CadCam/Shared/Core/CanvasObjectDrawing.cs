@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,13 +11,13 @@ using System.Threading;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Sheets;
-using Shape = SteelsCAM.CadCam.Shared.Core.CommonEnums.EShape;
-using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.EOperationMode;
-using SteelsCAM.CadCam.CAM.Rendering;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Sheets;
+using Shape = SteelsFab.CadCam.Shared.Core.CommonEnums.EShape;
+using Operation = SteelsFab.CadCam.Shared.Core.CommonEnums.EOperationMode;
+using SteelsFab.CadCam.CAM.Rendering;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class CanvasObjectDrawing
     {

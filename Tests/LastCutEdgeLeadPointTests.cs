@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 using System.Reflection;
-using SteelsCAM.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Lead;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public class LastCutEdgeLeadPointTests
     {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.ImportExport
+namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal class CAngleIndexData
     {

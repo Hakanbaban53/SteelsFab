@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
     internal class UcArcInputControlBase : UcDrawingInputControlBase
     {

@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,12 +12,12 @@ using netDxf.Entities;
 using ProtoBuf;
 using ProtoBuf.Meta;
 using SkiaSharp;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Sheets;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class NativeDrawingTests
     {
@@ -50,7 +50,7 @@ namespace SteelsCAM.Tests
             Assert.NotEmpty(original);
             drawing.AddObjects(original);
             drawing.UndoRedoBuffer.Dirty = true;
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-drawing-save-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-drawing-save-");
             try
             {
                 string copy = Path.Combine(directory.FullName, "copy.DXF");
@@ -155,7 +155,7 @@ namespace SteelsCAM.Tests
             Assert.Equal((18.0, 22.0, 5.75), (circle.Center.X, circle.Center.Y, circle.Radius));
             Assert.False(drawing.IsDirty);
 
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-cca-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-cca-");
             try
             {
                 string path = Path.Combine(directory.FullName, "roundtrip.cca");
@@ -199,7 +199,7 @@ namespace SteelsCAM.Tests
             Assert.Equal((350.0, 20.0), (Assert.Single(drawing.Entities.OfType<Arc>()).StartAngle,
                 Assert.Single(drawing.Entities.OfType<Arc>()).EndAngle));
             Assert.True(Assert.Single(drawing.Entities.OfType<Polyline2D>()).IsClosed);
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-cca-layer-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-cca-layer-");
             try
             {
                 string path = Path.Combine(temporary.FullName, "layered.cca");
@@ -229,7 +229,7 @@ namespace SteelsCAM.Tests
             Assert.NotNull(workspaceSheet);
             Assert.Same(Assert.Single(workspaceSheet.ActiveLayer!.Objects), Assert.Single(workspaceSheet.PartsColletion!).Part);
 
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-part-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nest-part-");
             try
             {
                 string destination = Path.Combine(directory.FullName, "copy.NEST");
@@ -279,7 +279,7 @@ namespace SteelsCAM.Tests
             Assert.True(sheet.Redo());
             AssertMoved(sheet);
 
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-margins-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nest-margins-");
             try
             {
                 string path = Path.Combine(directory.FullName, "updated.NEST");
@@ -320,7 +320,7 @@ namespace SteelsCAM.Tests
             Assert.True(sheet.TryResize(620.5, 405));
             Assert.True(sheet.IsDirty);
 
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-resize-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nest-resize-");
             try
             {
                 _ = Assert.Throws<DirectoryNotFoundException>(() => sheet.Save(Path.Combine(directory.FullName, "missing", "sheet.nest")));
@@ -358,7 +358,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void EmptySheetCanOmitLayersButRequiresPositiveDimensions()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-empty-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nest-empty-");
             try
             {
                 string path = Path.Combine(directory.FullName, "empty.NEST");
@@ -397,7 +397,7 @@ namespace SteelsCAM.Tests
             IDrawObject shape = Assert.Single(sheet.ActiveLayer!.Objects);
             Circle circle = Assert.IsType<Circle>(shape.ToDxf());
             Assert.Equal((18.0, 22.0, 5.75), (circle.Center.X, circle.Center.Y, circle.Radius));
-            string directory = Directory.CreateTempSubdirectory("steelscam-nest-").FullName;
+            string directory = Directory.CreateTempSubdirectory("steelsfab-nest-").FullName;
             try
             {
                 string path = Path.Combine(directory, "sheet.nest");
@@ -421,7 +421,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void NestRoundTripRestoresTheToolpathOrigin()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-toolpath-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nest-toolpath-");
             try
             {
                 SheetInfo sheet = new() { SheetSize = new System.Drawing.SizeF(500, 300) };

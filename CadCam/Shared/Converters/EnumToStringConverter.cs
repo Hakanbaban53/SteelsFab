@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 
-namespace SteelsCAM.CadCam.Shared.Converters
+namespace SteelsFab.CadCam.Shared.Converters
 {
     internal class EnumToStringConverter : IValueConverter
     {

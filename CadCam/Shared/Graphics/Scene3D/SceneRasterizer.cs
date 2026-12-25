@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
+namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
 {
     internal sealed record SceneMesh(Vector3[] Vertices, Vector3[] Normals, int[] Triangles,
         Vector3[]? QuadFacingNormals = null);

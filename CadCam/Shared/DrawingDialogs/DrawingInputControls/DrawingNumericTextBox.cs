@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Controls.NumericTextBox;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Controls.NumericTextBox;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Avalonia;
 using Avalonia.Controls;
@@ -7,7 +7,7 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
     internal sealed class DrawingNumericTextBox : TextBox
     {

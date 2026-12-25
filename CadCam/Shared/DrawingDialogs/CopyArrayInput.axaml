@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.CopyArrayInput" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.CopyArrayInput" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:icons="using:SteelsCAM.Appearance" SizeChanged="ArrayDialog_SizeChanged">
+    xmlns:icons="using:SteelsFab.Appearance" SizeChanged="ArrayDialog_SizeChanged">
   <UserControl.Styles>
     <Style Selector="TextBox.array-value">
       <Setter Property="MinHeight" Value="32" />

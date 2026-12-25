@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [AttributeUsage(AttributeTargets.All)]
     internal sealed class IsUnsignedDoubleAttribute(bool bool0) : Attribute

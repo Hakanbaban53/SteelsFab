@@ -1,9 +1,9 @@
 <drawing:UcLineInputControlBase xmlns="https://github.com/avaloniaui"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-         xmlns:drawing="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
-         xmlns:input="using:SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls" xmlns:input2="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-         xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
-         x:Class="SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls.UcEditLineInputControl" x:ClassModifier="internal" x:DataType="input:UcEditLineInputControl"
+         xmlns:drawing="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
+         xmlns:input="using:SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls" xmlns:input2="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+         xmlns:converters="using:SteelsFab.CadCam.Shared.Converters"
+         x:Class="SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls.UcEditLineInputControl" x:ClassModifier="internal" x:DataType="input:UcEditLineInputControl"
          ResourceName="UcLineInputControl" Loaded="UcDrawingInputControlBase_Loaded">
   <drawing:UcLineInputControlBase.Resources>
     <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />

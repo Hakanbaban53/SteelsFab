@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.Storage;
+using SteelsFab.CadCam;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.Storage;
 using System.IO;
 using Avalonia.Media;
 using ProtoBuf;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class AppearanceProfileTests
     {
@@ -16,7 +16,7 @@ namespace SteelsCAM.Tests
         [InlineData(false)]
         public void DrawingColorsRoundTripWithExistingProfileFields(bool legacy)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-drawing-colors-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-drawing-colors-");
             try
             {
                 string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
@@ -67,7 +67,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void IsolatedProfileThemeRoundTripsAndFallsBackToSystem()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-appearance-profile-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-appearance-profile-");
             try
             {
                 string path = Path.Combine(directory.FullName, "appearance.mode");

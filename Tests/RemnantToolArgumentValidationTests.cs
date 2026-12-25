@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.CAM.Remnants;
 using System;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Validates remnant-tool pointer event arguments.</summary>
     public sealed class RemnantToolArgumentValidationTests

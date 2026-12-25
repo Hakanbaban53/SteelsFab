@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using RectangleF = System.Drawing.RectangleF;
 using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
@@ -14,10 +14,10 @@ using AvMedia = Avalonia.Media;
 using IBrush = Avalonia.Media.IBrush;
 using RenderTargetBitmap = Avalonia.Media.Imaging.RenderTargetBitmap;
 using Avalonia;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Rendering
+namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal class TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0), ITempCamLayerGeometry
     {
@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
         }
 
         internal RenderTargetBitmap? CreatePreviewBitmap(CanvasRenderTarget target,
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF drawingBounds, out RectangleF previewBounds, bool shadow = false)
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF drawingBounds, out RectangleF previewBounds, bool shadow = false)
         {
             RenderTargetBitmap? bitmap = null;
             try

@@ -1,14 +1,14 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Sheets;
 
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal abstract class GenerateFileBaseCommand : BaseCommand
     {

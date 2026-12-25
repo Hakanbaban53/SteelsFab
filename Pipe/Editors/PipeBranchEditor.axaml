@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SteelsCAM.Pipe.Editors.PipeBranchEditor" x:ClassModifier="internal"
+             x:Class="SteelsFab.Pipe.Editors.PipeBranchEditor" x:ClassModifier="internal"
              KeyboardNavigation.TabNavigation="Cycle">
   <UserControl.Resources>
     <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>

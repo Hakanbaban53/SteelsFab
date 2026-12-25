@@ -4,9 +4,9 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.Printing.Controls.WaitScreen
+namespace SteelsFab.Printing.Controls.WaitScreen
 {
     /// <summary>Displays the busy overlay while a printing operation runs.</summary>
     public partial class WaitScreenView : UserControl

@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.Base
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.Base
 {
     internal class UcPropertyGridControlBase : UserControl
     {

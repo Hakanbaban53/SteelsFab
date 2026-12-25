@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.Errors
+namespace SteelsFab.CadCam.Errors
 {
     /// <summary>Shapes could not be distributed into quadrants.</summary>
     public class QuadrantDistributionException : Exception

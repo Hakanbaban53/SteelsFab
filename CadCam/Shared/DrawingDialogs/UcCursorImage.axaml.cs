@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.IO;
 using Avalonia;
@@ -6,7 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal sealed partial class UcCursorImage : UserControl
     {
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Shared.DrawingDialogs
 
         private static Bitmap LoadCursorImage(string file)
         {
-            using Stream stream = AssetLoader.Open(new Uri($"avares://SteelsCAM.CadCam/Cursors/{file}"));
+            using Stream stream = AssetLoader.Open(new Uri($"avares://SteelsFab.CadCam/Cursors/{file}"));
             return new Bitmap(stream);
         }
     }

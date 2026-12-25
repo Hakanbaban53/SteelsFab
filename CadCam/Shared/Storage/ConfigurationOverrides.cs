@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
 using System.Diagnostics;
 using System;
 using System.Collections;
@@ -11,10 +11,10 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Storage;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Storage
+namespace SteelsFab.CadCam.Shared.Storage
 {
     internal static class ConfigurationOverrides
     {

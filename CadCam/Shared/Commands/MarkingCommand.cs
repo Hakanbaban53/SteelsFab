@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.CAD.Commands;
-namespace SteelsCAM.CadCam.Shared.Commands
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAD.Commands;
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs0) : BaseCommand
     {

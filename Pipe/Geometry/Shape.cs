@@ -1,6 +1,6 @@
 using System.Drawing;
 
-namespace SteelsCAM.Pipe.Geometry
+namespace SteelsFab.Pipe.Geometry
 {
     internal abstract class Shape
     {

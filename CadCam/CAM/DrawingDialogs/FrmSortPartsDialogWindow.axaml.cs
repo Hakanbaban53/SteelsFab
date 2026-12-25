@@ -1,7 +1,7 @@
 
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal sealed partial class FrmSortPartsDialogWindow : Avalonia.Controls.Window
     {

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>SteelsCAM.CommonResources</AssemblyName>
+    <AssemblyName>SteelsFab.CommonResources</AssemblyName>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <PropertyGroup>
@@ -9,14 +9,14 @@
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
   <PropertyGroup>
-    <RootNamespace>SteelsCAM.CommonResources</RootNamespace>
+    <RootNamespace>SteelsFab.CommonResources</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
+    <ProjectReference Include="..\Localization\SteelsFab.Localization.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Update="SteelsCAM.CommonResources.MessageContainer.resx" LogicalName="SteelsCAM.CommonResources.MessageContainer.resources" />
-    <EmbeddedResource Update="SteelsCAM.CommonResources.StatusBarMessageContainer.resx" LogicalName="SteelsCAM.CommonResources.StatusBarMessageContainer.resources" />
+    <EmbeddedResource Update="SteelsFab.CommonResources.MessageContainer.resx" LogicalName="SteelsFab.CommonResources.MessageContainer.resources" />
+    <EmbeddedResource Update="SteelsFab.CommonResources.StatusBarMessageContainer.resx" LogicalName="SteelsFab.CommonResources.StatusBarMessageContainer.resources" />
   </ItemGroup>
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">

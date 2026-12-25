@@ -1,15 +1,15 @@
 using System.IO;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Storage;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class WorkspaceTabPreferenceTests
     {
         [Fact]
         public void MissingOrInvalidPreferenceFallsBackToCad()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-workspace-tab-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-workspace-tab-");
             try
             {
                 string path = Path.Combine(directory.FullName, "missing");
@@ -30,7 +30,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void SavesAndReopensTheSelectedTabAtomically()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-workspace-tab-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-workspace-tab-");
             try
             {
                 string path = Path.Combine(directory.FullName, "workspace.tab");

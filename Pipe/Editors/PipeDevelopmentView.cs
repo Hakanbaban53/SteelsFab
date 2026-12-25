@@ -1,5 +1,5 @@
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using Avalonia;
 using Avalonia.Automation;
@@ -9,9 +9,9 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Styling;
-using SteelsCAM.Appearance;
+using SteelsFab.Appearance;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed class PipeDevelopmentView : Control
     {

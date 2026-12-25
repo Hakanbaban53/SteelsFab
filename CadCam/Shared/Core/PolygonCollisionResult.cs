@@ -1,6 +1,6 @@
 using Vector2 = nkast.Aether.Physics2D.Common.Vector2;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal struct PolygonCollisionResult
     {

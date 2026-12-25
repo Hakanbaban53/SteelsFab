@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-             xmlns:icons="using:SteelsCAM.Appearance"
-             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.UcPipeOptionDialog" x:ClassModifier="internal"
+             xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+             xmlns:icons="using:SteelsFab.Appearance"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.UcPipeOptionDialog" x:ClassModifier="internal"
              x:CompileBindings="False" Loaded="Window_Loaded">
   <UserControl.Styles>
     <Style Selector="TextBlock.pipe-setting-label">
@@ -38,7 +38,7 @@
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
           <StackPanel Margin="8" Spacing="8">
             <Image Name="uc3DPartPreview" MaxHeight="295" Stretch="Uniform"
-                   Source="avares://SteelsCAM.CadCam/Assets/pipecontainer.png" />
+                   Source="avares://SteelsFab.CadCam/Assets/pipecontainer.png" />
             <WrapPanel HorizontalAlignment="Center">
               <Grid Margin="6" MinWidth="230" ColumnDefinitions="*,1.2*" RowDefinitions="Auto,Auto,Auto,Auto">
                 <TextBlock Text="{DynamicResource Machine}" Classes="pipe-setting-label" />
@@ -69,7 +69,7 @@
       <TabItem Name="tabPipeMargins" Header="{DynamicResource PipeSheetMargins}">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
           <StackPanel Margin="8" Spacing="10">
-            <Image MaxHeight="300" Stretch="Uniform" Source="avares://SteelsCAM.CadCam/Assets/pipemargincontainer.png" />
+            <Image MaxHeight="300" Stretch="Uniform" Source="avares://SteelsFab.CadCam/Assets/pipemargincontainer.png" />
             <Grid MaxWidth="480" ColumnDefinitions="*,120" RowDefinitions="Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="8">
               <TextBlock Text="{DynamicResource PipeChunkMargin}" Classes="pipe-setting-label" />
               <input:DrawingNumericTextBox Classes="pipe-settings" x:Name="txtChunkMargin" Grid.Column="1" MaxLength="7"
@@ -87,7 +87,7 @@
       <TabItem Name="tabCuttingDirection" Header="{DynamicResource PipeCuttingDirection}">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
           <StackPanel Margin="8" Spacing="10">
-            <Image MaxHeight="320" Stretch="Uniform" Source="avares://SteelsCAM.CadCam/Assets/pipecuttingdirection.png" />
+            <Image MaxHeight="320" Stretch="Uniform" Source="avares://SteelsFab.CadCam/Assets/pipecuttingdirection.png" />
             <UniformGrid Columns="2" MaxWidth="400">
               <RadioButton Name="rbOuterXPlusYPlus" GroupName="PipeCuttingDirection" MinHeight="44" HorizontalAlignment="Center">
                 <icons:AvaloniaCommandIcon IconName="x-right-icon" Width="28" Height="28" Foreground="{DynamicResource ThemeText}" />

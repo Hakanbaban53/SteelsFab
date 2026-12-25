@@ -1,19 +1,19 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.Simulator.Core;
-using SteelsCAM.Pipe.Editors;
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.CAD.DrawingDialogs;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Connections;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.Simulator.Core;
+using SteelsFab.Pipe.Editors;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAD.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Connections;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -40,19 +40,19 @@ using netDxf.Header;
 using netDxf.Tables;
 using netDxf.Units;
 using SkiaSharp;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.Data.Model;
-using SteelsCAM.Data.Storage;
-using SteelsCAM.Localization;
-using SteelsCAM.Printing.Utils;
-using SteelsCAM.Printing.Views;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.Data.Model;
+using SteelsFab.Data.Storage;
+using SteelsFab.Localization;
+using SteelsFab.Printing.Utils;
+using SteelsFab.Printing.Views;
 using Xunit;
 using DxfCircle = netDxf.Entities.Circle;
 using DxfLine = netDxf.Entities.Line;
@@ -61,11 +61,11 @@ using Hatch = netDxf.Entities.Hatch;
 using HatchBoundaryPath = netDxf.Entities.HatchBoundaryPath;
 using HatchFillType = netDxf.Entities.HatchFillType;
 using HatchPattern = netDxf.Entities.HatchPattern;
-using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.Shared.Commands;
+using DXFLibrary = SteelsFab.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     internal sealed class DialogTestApplication : Application
     {
@@ -139,7 +139,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-hatch-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-hatch-");
                 try
                 {
                     string source = Path.Combine(directory.FullName, "source.dxf");
@@ -245,7 +245,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-dimension-units-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-dimension-units-");
                 try
                 {
                     string source = Path.Combine(directory.FullName, "inch.dxf");
@@ -317,7 +317,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void PreservesSimpleDxfLinetypesAndPhysicalScaleAcrossNestedBlocks()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-linetypes-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-linetypes-");
             try
             {
                 string source = Path.Combine(directory.FullName, "pattern.dxf");
@@ -378,7 +378,7 @@ namespace SteelsCAM.Tests
         [InlineData("Simple", "0")]
         public void ReportsUnsupportedDxfLinetypesWithTheirNameAndLocation(string name, string scale)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-linetype-error-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-linetype-error-");
             try
             {
                 string path = Path.Combine(directory.FullName, "invalid.dxf");
@@ -401,7 +401,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ResolvesDxfColorsAcrossLayersAndNestedBlocksAndPreservesThemOnSave()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-colors-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-colors-");
             try
             {
                 CancellationToken token = TestContext.Current.CancellationToken;
@@ -477,7 +477,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void DxfLayerLockProtectsGeometryAndSurvivesBothDrawingFormats()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-layer-lock-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-layer-lock-");
             try
             {
                 string path = Path.Combine(directory.FullName, "locked.dxf");
@@ -538,7 +538,7 @@ namespace SteelsCAM.Tests
         [InlineData(DrawingUnits.Inches, true)]
         public void ChecksInchDxfPlateBeforePersistingCamGeometry(DrawingUnits units, bool openCut)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-cam-dxf-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-cam-dxf-");
             try
             {
                 string source = Path.Combine(directory.FullName, "inch-plate.dxf");
@@ -623,7 +623,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-marking-text-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-marking-text-");
                 try
                 {
                     string source = Path.Combine(directory.FullName, "labels.dxf");
@@ -791,7 +791,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void KeepsInvisibleAndLayoutGeometryOutOfCamWithoutRemovingItFromTheDrawing()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-visibility-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-visibility-");
             try
             {
                 string path = Path.Combine(directory.FullName, "visibility.dxf");
@@ -878,7 +878,7 @@ namespace SteelsCAM.Tests
             _ = await session.Dispatch(() =>
             {
                 const string annotation = "Ölçü İğış";
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-text-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-text-");
                 try
                 {
                     string source = Path.Combine(directory.FullName, "source.dxf");
@@ -918,19 +918,21 @@ namespace SteelsCAM.Tests
             }, token).ConfigureAwait(true);
         }
 
-        [Fact]
-        public async Task ReadsR12TextWrittenByEarlierSteelCam()
+        [Theory]
+        [InlineData("Steel's CAM")]
+        [InlineData("SteelsFab")]
+        public async Task ReadsR12TextNamedByItsCreator(string product)
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-text-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-text-");
                 try
                 {
                     string filename = Path.Combine(directory.FullName, "r12.DXF");
-                    File.WriteAllText(filename, "999\nCreated By Steel's CAM Version 10.0\n0\nSECTION\n2\nHEADER\n" +
+                    File.WriteAllText(filename, $"999\nCreated By {product} Version 10.0\n0\nSECTION\n2\nHEADER\n" +
                         "9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nTEXT\n" +
                         "8\n0\n10\n10\n20\n20\n30\n0\n40\n5\n1\nÖlçü İğış\n0\nENDSEC\n0\nEOF\n");
                     List<IDrawObject> drawing = StaticCanvas.OpenFile(filename, token);
@@ -988,7 +990,7 @@ namespace SteelsCAM.Tests
                 Assert.False(canvas.DataModel.UndoRedoBuffer.Dirty);
                 Assert.False(canvas.DataModel.CanUndo());
                 Assert.NotEmpty(canvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>());
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-checked-drawing-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-checked-drawing-");
                 try
                 {
                     string path = Path.Combine(directory.FullName, "checked.DXF");
@@ -1020,7 +1022,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-open-unit-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-open-unit-");
                 try
                 {
                     string path = Path.Combine(directory.FullName, "unitless.dxf");
@@ -1076,7 +1078,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-background-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-background-");
                 try
                 {
                     string path = Path.Combine(directory.FullName, "unitless.dxf");
@@ -1129,7 +1131,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void CcaSaveFailureKeepsThePreviousDrawing()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-cca-save-failure-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-cca-save-failure-");
             try
             {
                 string path = Path.Combine(directory.FullName, "drawing.CCA");
@@ -1160,7 +1162,7 @@ namespace SteelsCAM.Tests
             _ = await session.Dispatch(() =>
             {
                 string fixture = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", fixtureName);
-                DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-cca-desktop-");
+                DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-cca-desktop-");
                 try
                 {
                     using FileStream source = File.OpenRead(fixture);
@@ -1246,7 +1248,7 @@ namespace SteelsCAM.Tests
                 part.RotateShape(90, new UnitPoint(80, 52.5));
                 AssertOutline(part, (92.5, 32.5), (92.5, 72.5), (67.5, 72.5), (67.5, 32.5));
 
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-legacy-contour-edit-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-legacy-contour-edit-");
                 try
                 {
                     string copy = Path.Combine(directory.FullName, "rotated.NEST");
@@ -1344,7 +1346,7 @@ namespace SteelsCAM.Tests
                 UndoRedoBuffer = history
             };
 
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-inch-placement-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-inch-placement-");
             try
             {
                 sheet.FileName = Path.Combine(directory.FullName, "two-placements.NEST");
@@ -1434,7 +1436,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(() =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-mirror-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-mirror-");
                 try
                 {
                     string source = Path.Combine(directory.FullName, "nested-spline.dxf");
@@ -1572,7 +1574,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             _ = await session.Dispatch(async () =>
             {
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-check-repair-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-check-repair-");
                 try
                 {
                     string source = Path.Combine(directory.FullName, "unitless.dxf");
@@ -1797,7 +1799,7 @@ namespace SteelsCAM.Tests
                     Assert.Equal(600, model.ActiveDrawingObjects.Where(shape => shape != mark && shape != reference).Sum(Utils.CalculatePerimeter), 8);
                     if (duplicateEdge)
                     {
-                        DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-repaired-contour-");
+                        DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-repaired-contour-");
                         try
                         {
                             foreach (string extension in UpperCaseExtensions)
@@ -1837,7 +1839,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public async Task CamEssiImportWithoutCuttingGeometryKeepsTheCurrentSheet()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-empty-essi-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-empty-essi-");
             try
             {
                 string path = Path.Combine(directory.FullName, "empty.mpg");
@@ -2372,7 +2374,7 @@ namespace SteelsCAM.Tests
         [InlineData(true)]
         public async Task CcaStartupReadReportsOpenFailureThroughTheWorkspace(bool exists)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-cca-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-cca-");
             try
             {
                 string path = Path.Combine(directory.FullName, "invalid.cca");
@@ -2769,7 +2771,7 @@ namespace SteelsCAM.Tests
             _ = await session.Dispatch(() =>
             {
                 CommonEnums.EApplicationMode originalMode = ApplicationInfo.ApplicationMode;
-                DirectoryInfo output = Directory.CreateTempSubdirectory("steelscam-essi-");
+                DirectoryInfo output = Directory.CreateTempSubdirectory("steelsfab-essi-");
                 try
                 {
                     ApplicationInfo.ApplicationMode = CommonEnums.EApplicationMode.CAM;
@@ -4125,6 +4127,11 @@ namespace SteelsCAM.Tests
             await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
             _ = await session.Dispatch(async () =>
             {
+                // The lead radio buttons stay outside the window here, where one group is shared across test
+                // threads. Collect those left by earlier tests.
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
                 Configuration active = Configuration.GetConfiguration();
                 double previousWidth = active.SheetWidth;
                 double previousHeight = active.SheetHeight;
@@ -4216,7 +4223,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void InvalidSheetDxfLeavesTheDimensionsAndStockSelectionUntouched()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-sheet-dxf-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-sheet-dxf-");
             try
             {
                 string file = Path.Combine(directory.FullName, "broken.dxf");
@@ -4940,7 +4947,7 @@ namespace SteelsCAM.Tests
         [InlineData(".CCA")]
         public async Task NestingDocumentShowsASheetPreviewBeforeOpening(string extension)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nesting-preview-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nesting-preview-");
             try
             {
                 string path = Path.Combine(directory.FullName, "sheet" + extension);
@@ -4986,7 +4993,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void NestingSheetPreservesPartHistoryWhenSavedToTheWorkingFile()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nesting-history-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nesting-history-");
             try
             {
                 ProtoBufInitializer.Init();
@@ -5008,7 +5015,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public async Task FolderPickerReturnsOnlyTheConfirmedDirectory()
         {
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-folder-picker-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-folder-picker-");
             try
             {
                 HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));

@@ -1,5 +1,5 @@
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -8,7 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed class PipeWorkspace : ContentControl, INotifyPropertyChanged, IDisposable
     {

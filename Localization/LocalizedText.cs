@@ -4,14 +4,14 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Resources;
 
-namespace SteelsCAM.Localization
+namespace SteelsFab.Localization
 {
     /// <summary>Looks up translated strings in the shared application resources.</summary>
     public static class LocalizedText
     {
-        private static readonly ResourceManager Strings = new("SteelsCAM.Localization.Strings", typeof(LocalizedText).Assembly);
+        private static readonly ResourceManager Strings = new("SteelsFab.Localization.Strings", typeof(LocalizedText).Assembly);
         // ResourceManager caches fallback sets under the culture originally requested.
-        private static readonly ResourceManager ExactStrings = new("SteelsCAM.Localization.Strings", typeof(LocalizedText).Assembly);
+        private static readonly ResourceManager ExactStrings = new("SteelsFab.Localization.Strings", typeof(LocalizedText).Assembly);
 
         /// <summary>Reads a translation using the requested culture or the current UI culture.</summary>
         /// <returns>The translated string, or <see langword="null"/> if the key is absent.</returns>

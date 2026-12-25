@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.Pipe.Editors"
-             xmlns:geometry="using:SteelsCAM.Pipe.Geometry"
-             x:Class="SteelsCAM.Pipe.Editors.PipeDevelopmentPane" x:ClassModifier="internal"
+             xmlns:local="using:SteelsFab.Pipe.Editors"
+             xmlns:geometry="using:SteelsFab.Pipe.Geometry"
+             x:Class="SteelsFab.Pipe.Editors.PipeDevelopmentPane" x:ClassModifier="internal"
              Background="{DynamicResource PipePaneSurface}" Foreground="{DynamicResource PipePaneText}">
   <UserControl.Styles>
     <StyleInclude Source="PipePreviewPaneStyles.axaml" />

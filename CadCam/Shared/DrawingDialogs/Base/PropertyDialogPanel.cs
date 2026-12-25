@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Linq;
@@ -9,7 +9,7 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.Base
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.Base
 {
     internal class PropertyDialogPanel : UserControl
     {

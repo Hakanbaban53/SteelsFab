@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Media;
-using SteelsCAM.Appearance;
+using SteelsFab.Appearance;
 
-namespace SteelsCAM.CadCam
+namespace SteelsFab.CadCam
 {
     /// <summary>Display colors for interactive canvases, independent of document and export settings.</summary>
     public static partial class CanvasTheme

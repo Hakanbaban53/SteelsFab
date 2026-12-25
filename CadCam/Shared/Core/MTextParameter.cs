@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +9,7 @@ using Avalonia;
 using ProtoBuf;
 using SkiaSharp;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [ProtoContract(SkipConstructor = true)]
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         protected UnitPoint mMidPoint41;
 
         [ProtoMember(9)]
-        protected SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF mScalePoint;
+        protected SteelsFab.CadCam.Shared.Graphics.Geometry.PointF mScalePoint;
 
         [ProtoMember(10)]
         protected string? mText;
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         }
 
         [Browsable(false)]
-        public SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF ScalePoint
+        public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF ScalePoint
         {
             get => mScalePoint;
             set
@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             Text = T1;
         }
 
-        public MTextParameter(UnitPoint P1, string T1, double F1, double A1, SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF S1)
+        public MTextParameter(UnitPoint P1, string T1, double F1, double A1, SteelsFab.CadCam.Shared.Graphics.Geometry.PointF S1)
         {
             FourthPoint = P1;
             Text = T1;

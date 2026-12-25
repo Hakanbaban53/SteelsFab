@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.Desktop.Windows.AddPartWindow"
+        x:Class="SteelsFab.Desktop.Windows.AddPartWindow"
         Width="840" Height="630" MinWidth="344" MinHeight="300"
-        Icon="avares://SteelsCAM/Assets/app.ico" WindowStartupLocation="CenterOwner"
+        Icon="avares://SteelsFab/Assets/app.ico" WindowStartupLocation="CenterOwner"
         CanMinimize="False" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}" />

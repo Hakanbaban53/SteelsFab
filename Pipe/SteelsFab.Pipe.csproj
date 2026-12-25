@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>SteelsCAM.Pipe</AssemblyName>
+    <AssemblyName>SteelsFab.Pipe</AssemblyName>
     <AssemblyTitle>$(ApplicationName) Pipe</AssemblyTitle>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
@@ -10,13 +10,13 @@
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
   <PropertyGroup>
-    <RootNamespace>SteelsCAM.Pipe</RootNamespace>
+    <RootNamespace>SteelsFab.Pipe</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
-    <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
-    <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
+    <ProjectReference Include="..\CadCam\SteelsFab.CadCam.csproj" />
+    <ProjectReference Include="..\Localization\SteelsFab.Localization.csproj" />
   </ItemGroup>
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
@@ -26,7 +26,7 @@
     <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
       <_Parameter1>f51ffb0d-2aa1-4b5c-9bfe-bd8032c586fa</_Parameter1>
     </AssemblyAttribute>
-    <InternalsVisibleTo Include="SteelsCAM.Tests" />
+    <InternalsVisibleTo Include="SteelsFab.Tests" />
     <InternalsVisibleTo Include="$(ApplicationExecutableName)" />
   </ItemGroup>
 </Project>

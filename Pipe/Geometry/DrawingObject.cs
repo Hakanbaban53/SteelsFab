@@ -1,4 +1,4 @@
-namespace SteelsCAM.Pipe.Geometry
+namespace SteelsFab.Pipe.Geometry
 {
     internal class DrawingObject(int shapeID, int ix)
     {

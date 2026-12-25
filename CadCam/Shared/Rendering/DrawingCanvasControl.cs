@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using RectangleF = System.Drawing.RectangleF;
 using Vector2 = System.Numerics.Vector2;
 using System;
@@ -15,9 +15,9 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal class DrawingCanvasControl : UserControl
     {
@@ -395,7 +395,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
 
         protected virtual void CanvasD2DOnMouseLeftUp(object? sender, EventArgs e)
         {
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF position = UpdatePointerPosition();
+            SteelsFab.CadCam.Shared.Graphics.Geometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;
             CurrentCanvas.OnMouseLeftButtonUp(position);
         }
@@ -434,16 +434,16 @@ namespace SteelsCAM.CadCam.Shared.Rendering
 
         protected virtual void CanvasD2DOnMouseLeftDown(object? sender, EventArgs e)
         {
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF position = UpdatePointerPosition();
+            SteelsFab.CadCam.Shared.Graphics.Geometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;
             CurrentCanvas.OnMouseLeftButtonDown(position);
         }
 
-        protected SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF UpdatePointerPosition()
+        protected SteelsFab.CadCam.Shared.Graphics.Geometry.PointF UpdatePointerPosition()
         {
             Vector2 position = CanvasD2D.MousePoint;
             MousePoint = new UnitPoint(position.X, position.Y);
-            return new SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF(position.X, -position.Y);
+            return new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(position.X, -position.Y);
         }
 
         protected virtual void CanvasD2DOnRender(CanvasRenderTarget renderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
@@ -550,7 +550,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
             }
         }
 
-        public virtual void FitToWindow(SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF0)
+        public virtual void FitToWindow(SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF0)
         {
             CanvasD2D.SetFitToWindow(rectangleF0);
             UpdateViewPort();
@@ -654,10 +654,10 @@ namespace SteelsCAM.CadCam.Shared.Rendering
             return result;
         }
 
-        public virtual SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF GetViewPort()
+        public virtual SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF GetViewPort()
         {
             RectangleF viewPort = CanvasD2D.ViewPort;
-            return new SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF(viewPort.X, viewPort.Y, viewPort.Width, viewPort.Height);
+            return new SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF(viewPort.X, viewPort.Y, viewPort.Width, viewPort.Height);
         }
 
         protected virtual void UpdateViewPort()

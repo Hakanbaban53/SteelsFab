@@ -1,10 +1,10 @@
 using System.IO;
 using System.Text.Json;
-using SteelsCAM.Data.Model;
-using SteelsCAM.Data.Providers;
+using SteelsFab.Data.Model;
+using SteelsFab.Data.Providers;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Isolates tests that reset the active material catalog.</summary>
     [CollectionDefinition(nameof(MaterialCatalogTests), DisableParallelization = true)]
@@ -18,7 +18,7 @@ namespace SteelsCAM.Tests
         [InlineData(true, 212)]
         public void ThicknessOverrideRoundTripsWithoutChangingDefaults(bool inch, long expectedSpeed)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-catalog-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-catalog-");
             try
             {
                 string path = Path.Combine(directory.FullName, "miş-ölçü.json");

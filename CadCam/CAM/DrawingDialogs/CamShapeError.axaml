@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.CamShapeError" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.CamShapeError" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:icons="using:SteelsCAM.Appearance">
+             xmlns:icons="using:SteelsFab.Appearance">
   <UserControl.Styles>
     <Style Selector="Grid.error-example TextBlock">
       <Setter Property="TextWrapping" Value="Wrap" />
@@ -42,7 +42,7 @@
           <TextBlock Grid.Column="1" Text="{DynamicResource OuterContourErrorMessage}" />
         </Grid>
         <Grid Classes="error-example" ColumnDefinitions="100,*" ColumnSpacing="10">
-          <TextBlock FontSize="62" Text="{DynamicResource TextSample}" FontFamily="avares://SteelsCAM.CadCam/fonts#Stencil" />
+          <TextBlock FontSize="62" Text="{DynamicResource TextSample}" FontFamily="avares://SteelsFab.CadCam/fonts#Stencil" />
           <TextBlock Grid.Column="1" Text="{DynamicResource TextErrorMessage}" />
         </Grid>
       </StackPanel>

@@ -1,14 +1,14 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
     internal partial class UcRotateInputControl : UcRotateInputControlBase
     {

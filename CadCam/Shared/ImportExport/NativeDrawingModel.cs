@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Drawing;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Parts;
 using ProtoBuf.Meta;
 
-namespace SteelsCAM.CadCam.Shared.ImportExport
+namespace SteelsFab.CadCam.Shared.ImportExport
 {
     internal static class NativeDrawingModel
     {

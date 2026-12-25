@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:product="using:SteelsCAM.Data"
-        x:Class="SteelsCAM.Desktop.Windows.StartupSplash"
+        xmlns:product="using:SteelsFab.Data"
+        x:Class="SteelsFab.Desktop.Windows.StartupSplash"
         Title="{x:Static product:ProductIdentity.Name}" WindowStartupLocation="CenterScreen"
         Width="940" Height="400" CanResize="False" ShowInTaskbar="False" WindowDecorations="None">
   <Canvas>

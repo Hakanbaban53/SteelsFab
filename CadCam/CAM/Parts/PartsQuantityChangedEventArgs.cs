@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.CAM.Parts
+namespace SteelsFab.CadCam.CAM.Parts
 {
     internal class PartsQuantityChangedEventArgs : EventArgs
     {

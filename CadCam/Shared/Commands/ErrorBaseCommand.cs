@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -10,10 +10,10 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using NetTopologySuite.Index.Strtree;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
-using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Nesting;
 using System.Threading;
 
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal class ErrorBaseCommand : BaseCommand
     {

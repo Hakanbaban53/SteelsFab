@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace SteelsCAM.Data.Storage
+namespace SteelsFab.Data.Storage
 {
     /// <summary>Identifies the application or workspace that owns a settings file.</summary>
     public enum SettingsProfile

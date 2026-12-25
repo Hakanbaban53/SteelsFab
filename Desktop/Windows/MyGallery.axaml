@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.Desktop.Windows.MyGallery" Title="{DynamicResource MyGallery}"
+        x:Class="SteelsFab.Desktop.Windows.MyGallery" Title="{DynamicResource MyGallery}"
         Height="500" Width="600" MinHeight="180" MinWidth="390"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Background="{DynamicResource ThemeWindow}" Icon="avares://SteelsCAM/Assets/app.ico"
+        Background="{DynamicResource ThemeWindow}" Icon="avares://SteelsFab/Assets/app.ico"
         KeyDown="Window_KeyDown" Opened="Window_Opened">
   <Window.Styles>
     <Style Selector="Border.gallery-footer">

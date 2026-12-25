@@ -1,6 +1,6 @@
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,10 +9,10 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
-using SteelsCAM.Localization;
-using SteelsCAM.Appearance;
+using SteelsFab.Localization;
+using SteelsFab.Appearance;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed partial class PipeDevelopmentPane : UserControl
     {

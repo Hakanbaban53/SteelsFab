@@ -1,15 +1,15 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.CAM.Rendering
+namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
     {

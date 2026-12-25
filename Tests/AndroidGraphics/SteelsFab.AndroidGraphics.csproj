@@ -3,8 +3,8 @@
     <TargetFramework>net11.0-android</TargetFramework>
     <LangVersion>12.0</LangVersion>
     <OutputType>Exe</OutputType>
-    <ApplicationId>com.steelscam.graphicsprobe</ApplicationId>
-    <ApplicationTitle>Steel's CAM Graphics Probe</ApplicationTitle>
+    <ApplicationId>com.steelsfab.graphicsprobe</ApplicationId>
+    <ApplicationTitle>SteelsFab Graphics Probe</ApplicationTitle>
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <PublishTrimmed>false</PublishTrimmed>
@@ -13,6 +13,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Android" Version="12.2.2" />
-    <ProjectReference Include="../../CadCam/SteelsCAM.CadCam.csproj" />
+    <ProjectReference Include="../../CadCam/SteelsFab.CadCam.csproj" />
   </ItemGroup>
 </Project>

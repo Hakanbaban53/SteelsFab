@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Bevel
+namespace SteelsFab.CadCam.CAM.Bevel
 {
     [ProtoContract]
     internal abstract class IBevel

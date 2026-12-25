@@ -1,8 +1,8 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal partial class SimulationViewport : UserControl
     {

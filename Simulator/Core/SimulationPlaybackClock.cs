@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal sealed class SimulationPlaybackClock(TimeProvider timeProvider)
     {

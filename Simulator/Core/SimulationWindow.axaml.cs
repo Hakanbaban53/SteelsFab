@@ -1,8 +1,8 @@
 using System;
 using Avalonia.Controls;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal partial class SimulationWindow : Window
     {

@@ -10,7 +10,7 @@ import tempfile
 
 
 def configured_private_key(value: str | None = None) -> str | None:
-    return value or os.environ.get("STEELSCAM_UPDATE_PRIVATE_KEY_BASE64")
+    return value or os.environ.get("STEELSFAB_UPDATE_PRIVATE_KEY_BASE64")
 
 
 def sign_bytes(data: bytes, private_key_base64: str) -> str:
@@ -18,8 +18,8 @@ def sign_bytes(data: bytes, private_key_base64: str) -> str:
     try:
         key = base64.b64decode(private_key_base64, validate=True)
     except (ValueError, UnicodeEncodeError) as error:
-        raise ValueError("STEELSCAM_UPDATE_PRIVATE_KEY_BASE64 is not valid base64") from error
-    with tempfile.TemporaryDirectory(prefix="steelscam-sign-") as directory:
+        raise ValueError("STEELSFAB_UPDATE_PRIVATE_KEY_BASE64 is not valid base64") from error
+    with tempfile.TemporaryDirectory(prefix="steelsfab-sign-") as directory:
         directory_path = Path(directory)
         input_path = directory_path / "input"
         key_path = directory_path / "private.pem"

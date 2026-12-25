@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using System.Diagnostics;
 using System;
 using System.Globalization;
@@ -8,10 +8,10 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using SteelsCAM.CadCam.CAM.Reports;
-using SteelsCAM.Localization;
+using SteelsFab.CadCam.CAM.Reports;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class ConsumableCostForm : UserControl
     {

@@ -1,9 +1,9 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -12,13 +12,13 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using Avalonia.Headless;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.Data;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.Data;
+using SteelsFab.CadCam.Shared.Commands;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Compares generated cutting programs with output recorded before the nullable cleanup.</summary>
     [Collection(nameof(DialogInteractionTests))]
@@ -220,7 +220,7 @@ namespace SteelsCAM.Tests
                     await editToolPath(canvas).ConfigureAwait(true);
                 }
 
-                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-export-behaviour-");
+                DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-export-behaviour-");
                 try
                 {
                     string essi = Path.Combine(directory.FullName, "program.mpg");
@@ -306,7 +306,7 @@ namespace SteelsCAM.Tests
                 }
             }
             string normalized = string.Join('\n', lines);
-            if (Environment.GetEnvironmentVariable("STEELSCAM_RECORD_EXPORTS") is { Length: > 0 } target)
+            if (Environment.GetEnvironmentVariable("STEELSFAB_RECORD_EXPORTS") is { Length: > 0 } target)
             {
                 File.WriteAllText(Path.Combine(target, name), normalized);
                 return;

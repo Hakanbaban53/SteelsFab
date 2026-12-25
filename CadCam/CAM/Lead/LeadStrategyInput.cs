@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy1, CommonEnums.AxisDirection axisDirection2, CommonEnums.AxisDirection axisDirection3)
     {

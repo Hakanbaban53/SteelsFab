@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
 using System;
 using System.IO;
 using System.Linq;
 using netDxf.Entities;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class CadDrawingTests
     {
@@ -33,7 +33,7 @@ namespace SteelsCAM.Tests
             drawing.Redo();
             _ = Assert.Single(drawing.Entities.OfType<Polyline2D>());
 
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-cad-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-cad-");
             try
             {
                 _ = Assert.Throws<DirectoryNotFoundException>(() => drawing.Save(Path.Combine(temporary.FullName, "missing", "drawing.dxf")));

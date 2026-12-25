@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System.Collections.Generic;
 using System.Drawing;
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Parts;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Sheets
+namespace SteelsFab.CadCam.CAM.Sheets
 {
     [ProtoContract]
     internal partial class SheetInfo

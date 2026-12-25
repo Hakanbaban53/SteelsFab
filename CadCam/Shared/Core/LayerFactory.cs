@@ -1,9 +1,9 @@
 
-using SteelsCAM.CadCam.CAD.Core;
-using SteelsCAM.CadCam.CAM.Rendering;
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.CAD.Core;
+using SteelsFab.CadCam.CAM.Rendering;
+using SteelsFab.CadCam.Shared.Rendering;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class LayerFactory
     {

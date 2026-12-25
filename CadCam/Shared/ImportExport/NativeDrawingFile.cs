@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Sheets;
 using ProtoBuf;
 using ProtoBuf.Meta;
 
-namespace SteelsCAM.CadCam.Shared.ImportExport
+namespace SteelsFab.CadCam.Shared.ImportExport
 {
     internal static class NativeDrawingFile
     {

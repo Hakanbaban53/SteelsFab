@@ -1,7 +1,7 @@
 using System;
 using Avalonia.Threading;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class AsyncHelper
     {

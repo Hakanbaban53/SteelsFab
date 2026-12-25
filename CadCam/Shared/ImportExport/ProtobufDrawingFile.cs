@@ -1,7 +1,7 @@
 using System.IO;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.ImportExport
+namespace SteelsFab.CadCam.Shared.ImportExport
 {
     internal static class ProtobufDrawingFile
     {

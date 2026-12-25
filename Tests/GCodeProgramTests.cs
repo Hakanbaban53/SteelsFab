@@ -1,16 +1,16 @@
-using SteelsCAM.Simulator.Core;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Simulator.Core;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.CAM.Lead;
 using Xunit;
-using SteelsCAM.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Commands;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class GCodeProgramTests

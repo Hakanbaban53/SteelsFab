@@ -7,7 +7,7 @@ using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 
-namespace SteelsCAM.Printing.Utils
+namespace SteelsFab.Printing.Utils
 {
     [SupportedOSPlatform("windows")]
     internal static partial class WindowsXpsPrintJob

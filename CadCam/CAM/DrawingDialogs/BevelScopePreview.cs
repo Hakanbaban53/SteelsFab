@@ -2,9 +2,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
-using ApplyMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.ApplyOperationMode;
+using ApplyMode = SteelsFab.CadCam.Shared.Core.CommonEnums.ApplyOperationMode;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal sealed class BevelScopePreview : Control
     {

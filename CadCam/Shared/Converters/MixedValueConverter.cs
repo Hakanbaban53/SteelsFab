@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.Shared.Converters
+namespace SteelsFab.CadCam.Shared.Converters
 {
     internal sealed class MixedValueConverter : IValueConverter
     {

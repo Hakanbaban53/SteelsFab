@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,12 +9,12 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.Data;
-using SteelsCAM.Data.Providers;
-using SteelsCAM.Data.Model;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.Data;
+using SteelsFab.Data.Providers;
+using SteelsFab.Data.Model;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class UcLeadSettings : UserControl
     {

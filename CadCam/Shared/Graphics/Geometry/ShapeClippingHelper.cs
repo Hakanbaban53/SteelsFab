@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using SkiaSharp;
 using Region = NetTopologySuite.Geometries.Geometry;
 using NtsLocation = NetTopologySuite.Geometries.Location;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
+namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     internal enum ContourRelation
     {

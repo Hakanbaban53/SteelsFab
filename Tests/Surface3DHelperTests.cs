@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Avalonia;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class Surface3DHelperTests
     {

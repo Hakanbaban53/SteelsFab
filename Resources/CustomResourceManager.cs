@@ -1,14 +1,14 @@
 using System.Globalization;
 using System.Resources;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CommonResources
+namespace SteelsFab.CommonResources
 {
     /// <summary>Provides the message, status bar, and report resource managers.</summary>
     public static class CustomResourceManager
     {
         private static readonly ResourceManager StatusBar = LocalizedText.ForSection("StatusBar",
-            new ResourceManager("SteelsCAM.CommonResources.StatusBarMessageContainer", typeof(CustomResourceManager).Assembly));
+            new ResourceManager("SteelsFab.CommonResources.StatusBarMessageContainer", typeof(CustomResourceManager).Assembly));
 
         private static readonly ResourceManager Pdf = LocalizedText.ForSection("Pdf");
 

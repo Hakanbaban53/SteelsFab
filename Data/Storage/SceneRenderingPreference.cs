@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Security;
 
-namespace SteelsCAM.Data.Storage
+namespace SteelsFab.Data.Storage
 {
     /// <summary>Specifies which rendering backend is preferred for interactive 3D views.</summary>
     public enum SceneRenderingMode

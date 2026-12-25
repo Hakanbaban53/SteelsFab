@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
+namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
 {
     internal class DimensionInputParameter : ShapeEditInputParameters
     {

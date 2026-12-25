@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal class TableEntry : Element
     {

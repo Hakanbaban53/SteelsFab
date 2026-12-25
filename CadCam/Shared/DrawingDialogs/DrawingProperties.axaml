@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingProperties" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DrawingProperties" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:drawingInputControls="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+    xmlns:drawingInputControls="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
     x:CompileBindings="False">
   <UserControl.Styles>
     <StyleInclude Source="/Shared/DrawingDialogs/DrawingInputControls/DrawingInputControlStyle.axaml" />

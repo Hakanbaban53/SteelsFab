@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Controls.RulerControl;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Controls.RulerControl;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,7 +11,7 @@ using SkiaSharp;
 using Matrix = Avalonia.Matrix;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
     [Description("Expand to see the Text Parameters")]
@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         private UnitPoint mMidPoint41;
 
         [ProtoMember(9)]
-        private SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF mScalePoint;
+        private SteelsFab.CadCam.Shared.Graphics.Geometry.PointF mScalePoint;
 
         [ProtoMember(10)]
         private string? mText;
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam.Shared.Core
         }
 
         [Browsable(false)]
-        public SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF ScalePoint
+        public SteelsFab.CadCam.Shared.Graphics.Geometry.PointF ScalePoint
         {
             get => mScalePoint;
             set
@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             Text = T1;
         }
 
-        public TextParameter(UnitPoint P1, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF S1, CadFont font, CadFontStyle fontStyle)
+        public TextParameter(UnitPoint P1, string textToDraw, double textHeight, double textWidth, double xScaleFactor, double rotationAngle, double obliqueAngle, SteelsFab.CadCam.Shared.Graphics.Geometry.PointF S1, CadFont font, CadFontStyle fontStyle)
         {
             mFirstPoint = P1;
             mText = textToDraw;

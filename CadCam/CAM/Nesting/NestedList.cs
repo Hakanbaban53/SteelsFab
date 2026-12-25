@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Nesting
+namespace SteelsFab.CadCam.CAM.Nesting
 {
     [ProtoContract]
     internal class NestedList<T>

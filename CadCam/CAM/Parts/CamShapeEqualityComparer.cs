@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using SteelsCAM.CadCam.CAM.Reports;
+using SteelsFab.CadCam.CAM.Reports;
 
-namespace SteelsCAM.CadCam.CAM.Parts
+namespace SteelsFab.CadCam.CAM.Parts
 {
     internal class CamShapeEqualityComparer : IEqualityComparer<CAMShapeTool>
     {

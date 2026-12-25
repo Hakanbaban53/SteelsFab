@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.Desktop.Windows.FrmOptionDialog"
+        x:Class="SteelsFab.Desktop.Windows.FrmOptionDialog"
         Title="{DynamicResource Settings}" Height="600" Width="950" MinWidth="344" MinHeight="280" Classes="fit-work-area"
-        Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
+        Icon="avares://SteelsFab.CadCam/Assets/app.ico"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
         Closing="SaveOrRevertOnClosing" Closed="Window_Closed" KeyDown="Window_KeyDown">

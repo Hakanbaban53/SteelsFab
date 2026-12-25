@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,13 +9,13 @@ using System.IO;
 using System.Linq;
 using Avalonia.Input.TextInput;
 using AvImaging = Avalonia.Media.Imaging;
-using SteelsCAM.Data.Providers;
-using SteelsCAM.Data.Model;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Providers;
+using SteelsFab.Data.Model;
+using SteelsFab.Data.Storage;
 using Av = Avalonia.Controls;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcOptionDialog
     {

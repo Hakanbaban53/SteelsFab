@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,17 +8,17 @@ using System.IO;
 using System.Linq;
 using System.Resources;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CommonResources;
+using SteelsFab.CommonResources;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
 using PdfSharp.Fonts;
-using SteelsCAM.Data;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data;
+using SteelsFab.Data.Storage;
 using Avalonia.Media.Imaging;
 
-namespace SteelsCAM.CadCam.CAM.Reports
+namespace SteelsFab.CadCam.CAM.Reports
 {
     internal static class PdfHelper
     {

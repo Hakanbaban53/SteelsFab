@@ -1,16 +1,16 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.CAM.Commands;
-using SteelsCAM.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.CAM.Commands;
+using SteelsFab.CadCam.CAM.Toolpaths;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class EssiFormatTests
     {
@@ -65,7 +65,7 @@ namespace SteelsCAM.Tests
             Assert.Null(job.Header);
             Assert.Empty(job.Contours);
 
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-essi-import-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-essi-import-");
             try
             {
                 string path = Path.Combine(directory.FullName, "interrupted.mpg");
@@ -85,7 +85,7 @@ namespace SteelsCAM.Tests
         {
             string prefix = $"5\n+50+50\n6\n{start}\n+10+20\n";
             string suffix = $"+20+0\n+0+20\n{end}\n";
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-essi-feed-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-essi-feed-");
             try
             {
                 string path = Path.Combine(directory.FullName, "feed.mpg");

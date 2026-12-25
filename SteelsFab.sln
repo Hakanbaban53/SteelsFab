@@ -3,25 +3,25 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.Desktop", "Desktop\SteelsCAM.Desktop.csproj", "{DA937832-59AE-4E4F-9B4B-4413AC76918F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.Desktop", "Desktop\SteelsFab.Desktop.csproj", "{DA937832-59AE-4E4F-9B4B-4413AC76918F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.CadCam", "CadCam\SteelsCAM.CadCam.csproj", "{3EB18ACD-451E-40B8-8C45-210253669BD2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.CadCam", "CadCam\SteelsFab.CadCam.csproj", "{3EB18ACD-451E-40B8-8C45-210253669BD2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.CommonResources", "Resources\SteelsCAM.CommonResources.csproj", "{F2BF8A8E-4D63-4D2D-8FF9-7C4201232B5E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.CommonResources", "Resources\SteelsFab.CommonResources.csproj", "{F2BF8A8E-4D63-4D2D-8FF9-7C4201232B5E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.Localization", "Localization\SteelsCAM.Localization.csproj", "{9069CE96-9C08-40A2-96C0-FCD77E57F07D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.Localization", "Localization\SteelsFab.Localization.csproj", "{9069CE96-9C08-40A2-96C0-FCD77E57F07D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.Data", "Data\SteelsCAM.Data.csproj", "{5A03FBEC-1E38-438D-AE97-4467F9C89359}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.Data", "Data\SteelsFab.Data.csproj", "{5A03FBEC-1E38-438D-AE97-4467F9C89359}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.Printing", "Printing\SteelsCAM.Printing.csproj", "{31912148-2828-40CB-AC18-00E31FC3A3D5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.Printing", "Printing\SteelsFab.Printing.csproj", "{31912148-2828-40CB-AC18-00E31FC3A3D5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.Pipe", "Pipe\SteelsCAM.Pipe.csproj", "{F7977C8A-F323-4EF6-96C6-4210FA78F3EC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.Pipe", "Pipe\SteelsFab.Pipe.csproj", "{F7977C8A-F323-4EF6-96C6-4210FA78F3EC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.Simulator", "Simulator\SteelsCAM.Simulator.csproj", "{B73CA078-581F-4EAD-969C-AFFBD43D844A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.Simulator", "Simulator\SteelsFab.Simulator.csproj", "{B73CA078-581F-4EAD-969C-AFFBD43D844A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsCAM.Tests", "Tests\SteelsCAM.Tests.csproj", "{00C81D20-5992-4C22-B9C3-3FED4D7141E3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteelsFab.Tests", "Tests\SteelsFab.Tests.csproj", "{00C81D20-5992-4C22-B9C3-3FED4D7141E3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

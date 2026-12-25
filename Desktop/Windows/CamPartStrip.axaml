@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.Desktop.Windows.CamPartStrip"
+<UserControl x:Class="SteelsFab.Desktop.Windows.CamPartStrip"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:cards="using:SteelsCAM.CadCam.CAM.DrawingDialogs" UseLayoutRounding="True">
+             xmlns:cards="using:SteelsFab.CadCam.CAM.DrawingDialogs" UseLayoutRounding="True">
   <Grid Background="{DynamicResource ThemeSurface}">
     <Border Name="EmptyParts" MinHeight="44" Margin="10,4,10,11" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
             CornerRadius="5" IsHitTestVisible="False">

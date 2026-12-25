@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Av = Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class UcOptionDialog
     {

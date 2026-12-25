@@ -10,7 +10,7 @@ using System.Xml;
 using System.Xml.Schema;
 using System.Xml.Serialization;
 
-namespace SteelsCAM.Data.Model
+namespace SteelsFab.Data.Model
 {
     /// <summary>Represents the typed schema and rows of an application material catalog.</summary>
     [ToolboxItem(true)]

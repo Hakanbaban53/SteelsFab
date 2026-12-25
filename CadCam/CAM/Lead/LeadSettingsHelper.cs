@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class LeadSettingsHelper
     {

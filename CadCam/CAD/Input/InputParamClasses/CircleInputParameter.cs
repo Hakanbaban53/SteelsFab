@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
+namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
 {
     internal class CircleInputParameter : ShapeEditInputParameters
     {

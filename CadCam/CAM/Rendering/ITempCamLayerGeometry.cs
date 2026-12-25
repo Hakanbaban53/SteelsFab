@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.CAM.Rendering
+namespace SteelsFab.CadCam.CAM.Rendering
 {
     internal interface ITempCamLayerGeometry
     {

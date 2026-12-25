@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,11 +6,11 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Threading;
-using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.Shared.DXFLibrary;
 using netDxf.Units;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class DxfReadCancellationTests
     {
@@ -49,7 +49,7 @@ namespace SteelsCAM.Tests
         [InlineData(true)]
         public void DisposingReaderReleasesAnOwnedFileWithUnreadGroups(bool binary)
         {
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-dxf-dispose-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-dxf-dispose-");
             try
             {
                 string path = Path.Combine(temporary.FullName, "drawing.dxf");
@@ -81,7 +81,7 @@ namespace SteelsCAM.Tests
         public void CancellationDuringUnitSelectionDiscardsTheParsedDrawing()
         {
             using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-dxf-cancel-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-dxf-cancel-");
             try
             {
                 string path = Path.Combine(temporary.FullName, "unitless.dxf");

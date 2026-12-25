@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Reports
+namespace SteelsFab.CadCam.CAM.Reports
 {
     /// <summary>Prices used to estimate the cost of cutting.</summary>
     [ProtoContract]

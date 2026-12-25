@@ -5,7 +5,7 @@ using NetTopologySuite.Geometries;
 using NetTopologySuite.Index.Strtree;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     /// <summary>
     /// Static nearest-neighbour index over the end points of open shapes.

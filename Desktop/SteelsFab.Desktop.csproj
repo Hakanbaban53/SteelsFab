@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>SteelsCAM.Desktop</RootNamespace>
+    <RootNamespace>SteelsFab.Desktop</RootNamespace>
     <AssemblyName>$(ApplicationExecutableName)</AssemblyName>
     <AssemblyTitle>$(ApplicationName)</AssemblyTitle>
     <TargetFramework>net11.0</TargetFramework>
@@ -12,19 +12,19 @@
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
-    <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />
-    <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
+    <ProjectReference Include="..\CadCam\SteelsFab.CadCam.csproj" />
+    <ProjectReference Include="..\Resources\SteelsFab.CommonResources.csproj" />
+    <ProjectReference Include="..\Data\SteelsFab.Data.csproj" />
   </ItemGroup>
   <PropertyGroup>
-    <StartupObject>SteelsCAM.Desktop.Windows.App</StartupObject>
+    <StartupObject>SteelsFab.Desktop.Windows.App</StartupObject>
     <ApplicationIcon>..\Assets\Icons\Product\app.ico</ApplicationIcon>
     <RuntimeAssetsDir>$(MSBuildThisFileDirectory)..\RuntimeAssets\</RuntimeAssetsDir>
   </PropertyGroup>
   <ItemGroup>
     <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\Assets\Icons\Product\logo-128.png" Dest="Images\" />
     <RuntimeAsset Include="$(RuntimeAssetsDir)StandardParts\**" Dest="StandardParts\" />
-    <ProjectReference Include="..\Simulator\SteelsCAM.Simulator.csproj" Private="true" OutputItemType="SimulatorExe" />
+    <ProjectReference Include="..\Simulator\SteelsFab.Simulator.csproj" Private="true" OutputItemType="SimulatorExe" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
@@ -37,8 +37,8 @@
                       Condition="$(RuntimeIdentifier.StartsWith('android-'))" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../Localization/SteelsCAM.Localization.csproj" />
-    <ProjectReference Include="../Pipe/SteelsCAM.Pipe.csproj" />
+    <ProjectReference Include="../Localization/SteelsFab.Localization.csproj" />
+    <ProjectReference Include="../Pipe/SteelsFab.Pipe.csproj" />
   </ItemGroup>
   <Target Name="CopyRuntimeAssets" AfterTargets="Build">
     <PropertyGroup>
@@ -63,11 +63,11 @@
     <PropertyGroup>
       <SimulatorPublishDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)', 'Simulator'))</SimulatorPublishDirectory>
     </PropertyGroup>
-    <MSBuild Projects="..\Simulator\SteelsCAM.Simulator.csproj"
+    <MSBuild Projects="..\Simulator\SteelsFab.Simulator.csproj"
              Targets="Publish"
              Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$(SimulatorPublishDirectory)" />
   </Target>
   <ItemGroup>
-    <InternalsVisibleTo Include="SteelsCAM.Tests" />
+    <InternalsVisibleTo Include="SteelsFab.Tests" />
   </ItemGroup>
 </Project>

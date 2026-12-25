@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.Appearance
+namespace SteelsFab.Appearance
 {
     internal readonly struct ThemeColors(bool dark)
     {

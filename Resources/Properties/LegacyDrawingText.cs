@@ -1,6 +1,6 @@
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CommonResources.Properties
+namespace SteelsFab.CommonResources.Properties
 {
     /// <summary>Provides the legacy drawing strings that are accessed by name in code.</summary>
     public static class LegacyDrawingText

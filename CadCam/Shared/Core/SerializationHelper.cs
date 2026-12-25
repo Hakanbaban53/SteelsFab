@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ImportExport;
 using System.Xml;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using System;
 using System.IO;
 using System.Xml.Serialization;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class SerializationHelper
     {

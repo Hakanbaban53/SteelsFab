@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
-namespace SteelsCAM.Pipe.Geometry
+namespace SteelsFab.Pipe.Geometry
 {
     internal readonly struct PipePreviewBranch(Vector3 origin, Vector3 axis, float length, float radius, float wall, int material, int key)
     {

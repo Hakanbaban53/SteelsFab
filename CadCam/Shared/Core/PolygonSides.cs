@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the PolygonSides Degree")]
     [TypeConverter(typeof(PolygonSidesTypeConvertor))]

@@ -1,7 +1,7 @@
 using System.Data;
-using SteelsCAM.Data.Providers;
+using SteelsFab.Data.Providers;
 
-namespace SteelsCAM.Data.Storage
+namespace SteelsFab.Data.Storage
 {
     internal static class CatalogRows
     {

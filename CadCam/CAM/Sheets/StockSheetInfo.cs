@@ -1,4 +1,4 @@
-﻿using SteelsCAM.CadCam.Shared.Core;
+﻿using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,9 +6,9 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using SteelsCAM.Data.Providers;
+using SteelsFab.Data.Providers;
 
-namespace SteelsCAM.CadCam.CAM.Sheets
+namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged
     {

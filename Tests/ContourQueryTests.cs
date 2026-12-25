@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
 using System.Linq;
-using SteelsCAM.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.CAM.Nesting;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public class ContourQueryTests
     {

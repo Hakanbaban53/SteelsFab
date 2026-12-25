@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [AttributeUsage(AttributeTargets.All)]
     internal sealed class MaxDoubleValueLengthAttribute(int int1) : Attribute

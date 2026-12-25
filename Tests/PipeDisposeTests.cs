@@ -1,11 +1,11 @@
 using System.Runtime.CompilerServices;
 using Avalonia.Headless;
-using SteelsCAM.Pipe.Diagrams;
-using SteelsCAM.Pipe.Editors;
+using SteelsFab.Pipe.Diagrams;
+using SteelsFab.Pipe.Editors;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class PipeDisposeTests

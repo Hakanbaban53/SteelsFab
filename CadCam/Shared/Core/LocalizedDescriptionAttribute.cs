@@ -2,9 +2,9 @@ using System;
 using System.ComponentModel;
 using System.Resources;
 using System.Threading;
-using SteelsCAM.CommonResources;
+using SteelsFab.CommonResources;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal sealed class LocalizedDescriptionAttribute(string string1) : DescriptionAttribute
     {

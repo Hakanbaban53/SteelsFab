@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
-using SteelsCAM.Data.Model;
+using SteelsFab.Data.Model;
 
-namespace SteelsCAM.Data.Providers
+namespace SteelsFab.Data.Providers
 {
     /// <summary>Provides material types and their editable view for the active material catalog.</summary>
     public sealed class MaterialTypeDataProvider

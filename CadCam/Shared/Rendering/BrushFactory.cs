@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal class BrushFactory
     {

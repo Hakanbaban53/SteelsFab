@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Canvases;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class DimensionHelper
     {

@@ -2967,7 +2967,7 @@ English to Arabic translation
   <data name="StatusBar.VERTICAL_DIMENSION" xml:space="preserve">
     <value>الرأسي</value>
   </data>
-  <data name="Wpf.about.AboutSteelsCAM" xml:space="preserve">
+  <data name="Wpf.about.AboutSteelsFab" xml:space="preserve">
     <value>حول %PRODUCT%</value>
   </data>
   <data name="Wpf.about.HardwareInformation" xml:space="preserve">
@@ -7381,7 +7381,7 @@ English to Arabic translation
     <value>وضع الرسم ثلاثي الأبعاد</value>
   </data>
   <data name="Rendering3D.Restart" xml:space="preserve">
-    <value>أعد تشغيل Steel’s CAM والمحاكي لتطبيق هذا الإعداد على جميع العروض ثلاثية الأبعاد.</value>
+    <value>أعد تشغيل SteelsFab والمحاكي لتطبيق هذا الإعداد على جميع العروض ثلاثية الأبعاد.</value>
   </data>
   <data name="Rendering3D.Automatic" xml:space="preserve">
     <value>تلقائي</value>
@@ -7640,7 +7640,7 @@ English to Arabic translation
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>التحديثات</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>التحديثات</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>حافظ على أمان Steel's CAM وتحديثه باستخدام إصدارات موقعة.</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>حافظ على أمان SteelsFab وتحديثه باستخدام إصدارات موقعة.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>الإصدار المثبت</value></data>
   <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>قناة التحديث</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>التحقق من وجود تحديثات</value></data>
@@ -7650,7 +7650,7 @@ English to Arabic translation
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>جارٍ التحقق من التحديثات…</value></data>
   <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>جارٍ الاتصال بخادم الإصدارات الموقعة.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>لديك أحدث إصدار</value></data>
-  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>الإصدار {0} من Steel's CAM هو أحدث إصدار متاح.</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>الإصدار {0} من SteelsFab هو أحدث إصدار متاح.</value></data>
   <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>تم إلغاء التحقق</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>تعذر التحقق من التحديثات</value></data>
   <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>يتوفر تحديث</value></data>

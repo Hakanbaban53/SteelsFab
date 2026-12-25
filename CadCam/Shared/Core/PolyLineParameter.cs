@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the PolyLine Parameters")]
     [TypeConverter(typeof(PropertyTypeConvertor))]

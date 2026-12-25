@@ -29,7 +29,7 @@ def merge(
         required = {"schemaVersion", "version", "product", "target", "asset", "size", "sha256"}
         if not required.issubset(manifest) or manifest["schemaVersion"] != 1:
             raise ValueError(f"invalid update manifest: {file}")
-        if manifest["version"] != version or manifest["product"] != "SteelsCAM" or not isinstance(manifest["asset"], str):
+        if manifest["version"] != version or manifest["product"] != "SteelsFab" or not isinstance(manifest["asset"], str):
             raise ValueError(f"manifest version or product mismatch: {file}")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,159}", manifest["asset"]):
             raise ValueError(f"invalid release asset name: {file}")
@@ -82,7 +82,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--private-key-base64", default=os.environ.get("STEELSCAM_UPDATE_PRIVATE_KEY_BASE64"))
+    parser.add_argument("--private-key-base64", default=os.environ.get("STEELSFAB_UPDATE_PRIVATE_KEY_BASE64"))
     parser.add_argument("--require-signature", action="store_true")
     parser.add_argument("--assets-directory", type=Path)
     parser.add_argument("manifests", type=Path, nargs="+")

@@ -1,9 +1,9 @@
-using SteelsCAM.Pipe.Editors;
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam.CAD.DrawingDialogs;
-using SteelsCAM.CadCam.CAM.DrawingDialogs;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.Pipe.Editors;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam.CAD.DrawingDialogs;
+using SteelsFab.CadCam.CAM.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Threading.Tasks;
 using Avalonia;
@@ -14,14 +14,14 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using SteelsCAM.Data;
-using SteelsCAM.Localization;
-using SteelsCAM.Printing.Views;
-using Buttons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using IconKind = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using Result = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
+using SteelsFab.Data;
+using SteelsFab.Localization;
+using SteelsFab.Printing.Views;
+using Buttons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using IconKind = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using Result = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class MainWorkspace
     {

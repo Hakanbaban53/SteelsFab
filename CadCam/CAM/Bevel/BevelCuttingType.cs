@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.CAM.Bevel
+namespace SteelsFab.CadCam.CAM.Bevel
 {
     internal enum BevelCuttingType
     {

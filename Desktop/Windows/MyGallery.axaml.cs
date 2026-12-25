@@ -1,16 +1,16 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SteelsCAM.Localization;
-using SteelsCAM.Data;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.Localization;
+using SteelsFab.Data;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal partial class MyGallery : Window
     {

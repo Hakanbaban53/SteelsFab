@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Builds the platform installer process for a verified downloaded update.</summary>
     public static class UpdateInstaller

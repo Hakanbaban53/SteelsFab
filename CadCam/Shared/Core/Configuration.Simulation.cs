@@ -1,16 +1,16 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Storage;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Storage;
 using System;
 using System.Data;
 using System.IO;
-using SteelsCAM.Data;
-using SteelsCAM.Data.Providers;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data;
+using SteelsFab.Data.Providers;
+using SteelsFab.Data.Storage;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract]
     internal sealed partial class Configuration

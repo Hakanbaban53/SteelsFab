@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [Description("Expand to see the Polygon Parameters")]
     [ProtoContract(SkipConstructor = true)]

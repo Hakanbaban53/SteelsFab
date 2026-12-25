@@ -3,7 +3,7 @@
     <TargetFramework>net11.0-android</TargetFramework>
     <LangVersion>12.0</LangVersion>
     <OutputType>Exe</OutputType>
-    <ApplicationId>com.steelscam.simulator</ApplicationId>
+    <ApplicationId>com.steelsfab.simulator</ApplicationId>
     <ApplicationTitle>$(ApplicationName) Simulator</ApplicationTitle>
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
@@ -12,9 +12,9 @@
     <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
   </PropertyGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources/drawable/steelscam.png" />
+    <AndroidResource Include="Resources/drawable/steelsfab.png" />
     <AndroidResource Include="Resources/xml/share_paths.xml" />
     <PackageReference Include="Avalonia.Android" Version="12.2.2" />
-    <ProjectReference Include="../SteelsCAM.Simulator.csproj" />
+    <ProjectReference Include="../SteelsFab.Simulator.csproj" />
   </ItemGroup>
 </Project>

@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace SteelsCAM.CadCam.Shared.IWshRuntimeLibrary
+namespace SteelsFab.CadCam.Shared.IWshRuntimeLibrary
 {
     [ComImport]
     [TypeIdentifier]

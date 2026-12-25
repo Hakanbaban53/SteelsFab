@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [Flags]
     internal enum CadFontStyle

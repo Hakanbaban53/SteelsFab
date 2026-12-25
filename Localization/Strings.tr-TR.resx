@@ -1392,8 +1392,8 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In / out: Tut Ctrl tuşunu Zoom yılında Tut Uzaklaştır Zoom tuşu Shift, Esc İptal işlemi</value>
   </data>
-  <data name="Pdf.STEELSCAM_SOFTWARE" xml:space="preserve">
-    <value>Steel's CAM YAZILIM </value>
+  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
+    <value>SteelsFab YAZILIM </value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
     <value>Kesim Amperi </value>
@@ -3226,7 +3226,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="StatusBar.VERTICAL_DIMENSION" xml:space="preserve">
     <value>Dikey</value>
   </data>
-  <data name="Wpf.about.AboutSteelsCAM" xml:space="preserve">
+  <data name="Wpf.about.AboutSteelsFab" xml:space="preserve">
     <value>Hakkında</value>
   </data>
   <data name="Wpf.about.HardwareInformation" xml:space="preserve">
@@ -7652,7 +7652,7 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
     <value>3B çizim modu</value>
   </data>
   <data name="Rendering3D.Restart" xml:space="preserve">
-    <value>Ayarı tüm 3B görünümlere uygulamak için Steel’s CAM’i ve simülatörü yeniden başlatın.</value>
+    <value>Ayarı tüm 3B görünümlere uygulamak için SteelsFab’ı ve simülatörü yeniden başlatın.</value>
   </data>
   <data name="Rendering3D.Automatic" xml:space="preserve">
     <value>Otomatik</value>
@@ -7911,7 +7911,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Güncellemeler</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Güncellemeler</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>İmzalı sürümlerle Steel's CAM uygulamasını güvenli ve güncel tutun.</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>İmzalı sürümlerle SteelsFab uygulamasını güvenli ve güncel tutun.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Yüklü sürüm</value></data>
   <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Güncelleme kanalı</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Güncellemeleri denetle</value></data>
@@ -7921,7 +7921,7 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Güncellemeler denetleniyor…</value></data>
   <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>İmzalı sürüm sunucusuna bağlanılıyor.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>Güncelsiniz</value></data>
-  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} kullanılabilir en son sürüm.</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} kullanılabilir en son sürüm.</value></data>
   <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Güncelleme denetimi iptal edildi</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Güncellemeler denetlenemedi</value></data>
   <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Güncelleme var</value></data>

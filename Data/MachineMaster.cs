@@ -1,8 +1,8 @@
 using System;
 using System.Data;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Queries records from the MachineMaster material catalog table.</summary>
     public static class MachineMaster

@@ -6,10 +6,10 @@ using System.Linq;
 using System.Numerics;
 using System.Xml.Linq;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     internal sealed class SimulationTorch
     {
@@ -31,7 +31,7 @@ namespace SteelsCAM.Simulator.Core
 
         private SimulationTorch()
         {
-            using Stream resource = typeof(SimulationTorch).Assembly.GetManifestResourceStream("SteelsCAM.Simulator.SimulationTorch.xml")
+            using Stream resource = typeof(SimulationTorch).Assembly.GetManifestResourceStream("SteelsFab.Simulator.SimulationTorch.xml")
                 ?? throw new InvalidOperationException("SimulationTorch.xml");
             XElement model = XDocument.Load(resource).Root!;
             XElement world = model.Element("World")!;

@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LeadPointFailedException : LeadException
     {

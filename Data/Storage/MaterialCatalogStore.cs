@@ -4,10 +4,10 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
-using SteelsCAM.Data.Catalog;
-using SteelsCAM.Data.Model;
+using SteelsFab.Data.Catalog;
+using SteelsFab.Data.Model;
 
-namespace SteelsCAM.Data.Storage
+namespace SteelsFab.Data.Storage
 {
     /// <summary>Combines a shipped catalog with the user's explicit changes.</summary>
     public sealed class MaterialCatalogStore

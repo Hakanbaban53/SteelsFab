@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.UndoRedo
+namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     internal interface IUndoRedoLeadBase : IUndoRedoBase
     {

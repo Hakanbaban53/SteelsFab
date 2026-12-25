@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.CAM.CommonCut
+namespace SteelsFab.CadCam.CAM.CommonCut
 {
     internal enum CommonCutLeadGuideArrowDirections
     {

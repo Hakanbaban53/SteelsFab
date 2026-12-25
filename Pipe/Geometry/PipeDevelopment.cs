@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 
-namespace SteelsCAM.Pipe.Geometry
+namespace SteelsFab.Pipe.Geometry
 {
     internal sealed class PipeDevelopment
     {

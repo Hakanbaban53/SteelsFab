@@ -1,9 +1,9 @@
 <drawing:UcRotateInputControlBase xmlns="https://github.com/avaloniaui"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-         xmlns:drawing="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
-         xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-         xmlns:converters="using:SteelsCAM.CadCam.Shared.Converters"
-         x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.UcRotateInputControl" x:ClassModifier="internal" x:DataType="input:UcRotateInputControl"
+         xmlns:drawing="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base"
+         xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+         xmlns:converters="using:SteelsFab.CadCam.Shared.Converters"
+         x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.UcRotateInputControl" x:ClassModifier="internal" x:DataType="input:UcRotateInputControl"
          ResourceName="UcRotateInputControl" Loaded="UcDrawingInputControlBase_Loaded">
   <drawing:UcRotateInputControlBase.Resources>
     <converters:DrawingInputLockConverter x:Key="drawingInputLockConverter" />

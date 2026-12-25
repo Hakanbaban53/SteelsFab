@@ -1,9 +1,9 @@
 using System;
 using System.Data;
-using SteelsCAM.Data.Model;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Model;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.Data.Providers
+namespace SteelsFab.Data.Providers
 {
     /// <summary>A material catalog independent of the active desktop application's unit.</summary>
     public sealed class MaterialCatalog : IDisposable

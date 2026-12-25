@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.CAD.Input;
+using SteelsFab.CadCam.CAD.Input;
 
-namespace SteelsCAM.CadCam.CAD.DrawingDialogs
+namespace SteelsFab.CadCam.CAD.DrawingDialogs
 {
     internal partial class UcPolygonPropertyInputControl : UcDrawingPropertyInputControlBase
     {

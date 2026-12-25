@@ -4,7 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 
-namespace SteelsCAM.Data.CommonHelpers
+namespace SteelsFab.Data.CommonHelpers
 {
     /// <summary>Writes application failures to the current profile's log directory.</summary>
     public static class ExceptionHelper

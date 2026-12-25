@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace SteelsCAM.Appearance
+namespace SteelsFab.Appearance
 {
     internal sealed class CommandIconSvg
     {

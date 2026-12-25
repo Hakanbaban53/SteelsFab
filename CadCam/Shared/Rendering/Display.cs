@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
+using SteelsFab.Data;
 using RectangleF = System.Drawing.RectangleF;
 using System;
 using System.Collections.Generic;
@@ -9,9 +9,9 @@ using System.Numerics;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using static SteelsCAM.CadCam.Shared.Core.CanvasContour;
+using static SteelsFab.CadCam.Shared.Core.CanvasContour;
 
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal static class Display
     {

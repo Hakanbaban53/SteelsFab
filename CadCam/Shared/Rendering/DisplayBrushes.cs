@@ -1,7 +1,7 @@
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal sealed class DisplayBrushes(DisplayColors colors)
     {

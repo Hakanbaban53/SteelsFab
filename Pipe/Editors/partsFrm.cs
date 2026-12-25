@@ -1,4 +1,4 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -9,10 +9,10 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
-using SteelsCAM.Appearance;
-using static SteelsCAM.Pipe.Geometry.PipeEditorText;
+using SteelsFab.Appearance;
+using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed partial class PipeTemplateCatalog : UserControl
     {

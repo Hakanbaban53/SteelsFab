@@ -11,7 +11,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Reads the signed GitHub release catalog and downloads a verified package.</summary>
     public sealed class UpdateClient
@@ -36,7 +36,7 @@ namespace SteelsCAM.Data
             this.httpClient = httpClient ?? new HttpClient();
             if (this.httpClient.DefaultRequestHeaders.UserAgent.Count == 0)
             {
-                this.httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("SteelsCAM", ProductIdentity.Version));
+                this.httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("SteelsFab", ProductIdentity.Version));
             }
 
             ReleasesUri = releasesUri ?? new Uri($"https://api.github.com/repos/{segments[0]}/{segments[1]}/releases?per_page=30");
@@ -55,7 +55,7 @@ namespace SteelsCAM.Data
         /// <summary>Gets the release target for the current platform, if supported.</summary>
         public static string GetCurrentTarget()
         {
-            string? overrideTarget = Environment.GetEnvironmentVariable("STEELSCAM_UPDATE_TARGET");
+            string? overrideTarget = Environment.GetEnvironmentVariable("STEELSFAB_UPDATE_TARGET");
             if (!string.IsNullOrWhiteSpace(overrideTarget))
             {
                 return overrideTarget;
@@ -74,7 +74,7 @@ namespace SteelsCAM.Data
         public static UpdateClient CreateDefault(HttpClient? httpClient = null)
         {
             Uri repository = ProductIdentity.RepositoryUri ?? throw new InvalidDataException("The product update repository is invalid.");
-            string? endpoint = Environment.GetEnvironmentVariable("STEELSCAM_UPDATE_API_URL");
+            string? endpoint = Environment.GetEnvironmentVariable("STEELSFAB_UPDATE_API_URL");
             _ = Uri.TryCreate(endpoint, UriKind.Absolute, out Uri? releases);
             return new UpdateClient(repository, httpClient, releasesUri: releases);
         }

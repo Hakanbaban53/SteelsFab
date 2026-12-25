@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.CAD.Input
+namespace SteelsFab.CadCam.CAD.Input
 {
     internal class RectangleInputParam(RectangleParameter rectParam) : BaseInputParam<RectangleParameter>(rectParam), INotifyPropertyChanged
     {

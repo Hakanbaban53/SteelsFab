@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -11,15 +11,15 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.Data.Providers;
-using SteelsCAM.Localization;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.Data.Providers;
+using SteelsFab.Localization;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Commands
+namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ExportGCodeCommand : GenerateFileBaseCommand
     {
@@ -190,7 +190,7 @@ namespace SteelsCAM.CadCam.CAM.Commands
         {
             StringBuilder code = new();
             _ = preview
-                ? code.AppendLine("(Steel's CAM XY geometry preview)").AppendLine("G17")
+                ? code.AppendLine("(SteelsFab XY geometry preview)").AppendLine("G17")
                     .AppendLine(inches ? "G20" : "G21").AppendLine("G90").AppendLine("G91.1")
                 : code.AppendLine("G90");
 

@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.Desktop.Windows.CommonCutInput" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="/Assets/app.ico" WindowStartupLocation="CenterOwner" CanResize="False" Title="{DynamicResource CommonCutInput}" Height="300" Width="350" Classes="fit-work-area" ShowInTaskbar="False" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}">
+<Window x:Class="SteelsFab.Desktop.Windows.CommonCutInput" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="/Assets/app.ico" WindowStartupLocation="CenterOwner" CanResize="False" Title="{DynamicResource CommonCutInput}" Height="300" Width="350" Classes="fit-work-area" ShowInTaskbar="False" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}">
 </Window>

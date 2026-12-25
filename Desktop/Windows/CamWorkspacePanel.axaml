@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.Desktop.Windows.CamWorkspacePanel"
+<UserControl x:Class="SteelsFab.Desktop.Windows.CamWorkspacePanel"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:desktop="using:SteelsCAM.Desktop.Windows" x:DataType="desktop:MainWorkspace" Classes="cam-panel" UseLayoutRounding="True">
+             xmlns:desktop="using:SteelsFab.Desktop.Windows" x:DataType="desktop:MainWorkspace" Classes="cam-panel" UseLayoutRounding="True">
   <UserControl.Resources>
     <StreamGeometry x:Key="AddGlyph">M 6,0 V 12 M 0,6 H 12</StreamGeometry>
     <StreamGeometry x:Key="MenuChevron">M 0,0 L 4,4 L 8,0</StreamGeometry>

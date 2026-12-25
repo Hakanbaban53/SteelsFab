@@ -1,9 +1,9 @@
 using System.IO;
 using System.Xml.Serialization;
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Parts;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Nesting
+namespace SteelsFab.CadCam.CAM.Nesting
 {
     [ProtoContract]
     internal class NestingShape

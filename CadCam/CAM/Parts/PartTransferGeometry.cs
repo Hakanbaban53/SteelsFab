@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -8,10 +8,10 @@ using System.Linq;
 using NetTopologySuite.Index.Strtree;
 using NtsEnvelope = NetTopologySuite.Geometries.Envelope;
 using Region = NetTopologySuite.Geometries.Geometry;
-using Operation = SteelsCAM.CadCam.Shared.Core.CommonEnums.EOperationMode;
-using SteelsCAM.CadCam.CAD.Commands;
+using Operation = SteelsFab.CadCam.Shared.Core.CommonEnums.EOperationMode;
+using SteelsFab.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.CAM.Parts
+namespace SteelsFab.CadCam.CAM.Parts
 {
     internal sealed class PartTransferGeometry
     {

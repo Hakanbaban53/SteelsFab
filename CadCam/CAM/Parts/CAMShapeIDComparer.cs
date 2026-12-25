@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.CAM.Parts
+namespace SteelsFab.CadCam.CAM.Parts
 {
     internal class CAMShapeIDComparer : IEqualityComparer<CAMShapeTool>
     {

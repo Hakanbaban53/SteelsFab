@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace SteelsCAM.CadCam.Shared.IWshRuntimeLibrary
+namespace SteelsFab.CadCam.Shared.IWshRuntimeLibrary
 {
     [ComImport]
     [Guid("41904400-BE18-11D3-A28B-00104BD35090")]

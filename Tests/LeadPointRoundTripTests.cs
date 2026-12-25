@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
 using System;
 using System.IO;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Sheets;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     [Collection(nameof(DialogInteractionTests))]
     public sealed class LeadPointRoundTripTests
@@ -22,7 +22,7 @@ namespace SteelsCAM.Tests
         [InlineData(typeof(LastCutCloseShapeLeadPoint))]
         public void NestRoundTripKeepsALeadPointWithoutAnOriginalSideShape(Type leadType)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-lead-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-nest-lead-");
             try
             {
                 SheetInfo sheet = new() { SheetSize = new System.Drawing.SizeF(500, 300) };

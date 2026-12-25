@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.Base;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.Base;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.CadCam.CAD.DrawingDialogs
+namespace SteelsFab.CadCam.CAD.DrawingDialogs
 {
     internal partial class UcReduceNodesInputDialog : PropertyDialogPanel
     {

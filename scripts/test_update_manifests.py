@@ -25,7 +25,7 @@ class UpdateManifestTests(unittest.TestCase):
                         {
                             "schemaVersion": 1,
                             "version": "1.2.3",
-                            "product": "SteelsCAM",
+                            "product": "SteelsFab",
                             "target": target,
                             "asset": f"{target}.{suffix}",
                             "size": 12,
@@ -51,7 +51,7 @@ class UpdateManifestTests(unittest.TestCase):
             content = {
                 "schemaVersion": 1,
                 "version": "1.2.3",
-                "product": "SteelsCAM",
+                "product": "SteelsFab",
                 "target": "linux-x64",
                 "asset": "a.tar.gz",
                 "size": 1,
@@ -70,7 +70,7 @@ class UpdateManifestTests(unittest.TestCase):
                     {
                         "schemaVersion": 1,
                         "version": "1.2.3",
-                        "product": "SteelsCAM",
+                        "product": "SteelsFab",
                         "target": "linux-x64",
                         "asset": "missing.deb",
                         "size": 1,
@@ -89,9 +89,9 @@ class UpdateManifestTests(unittest.TestCase):
             base = {
                 "schemaVersion": 1,
                 "version": "1.2.3",
-                "product": "SteelsCAM",
+                "product": "SteelsFab",
                 "target": "android-arm64",
-                "asset": "SteelsCAM-1.2.3-android-arm64.apk",
+                "asset": "SteelsFab-1.2.3-android-arm64.apk",
                 "size": 1,
                 "sha256": "a" * 64,
             }

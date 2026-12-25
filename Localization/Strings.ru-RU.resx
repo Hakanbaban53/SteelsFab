@@ -1395,7 +1395,7 @@
   <data name="Messages.ZoomStarted" xml:space="preserve">
     <value>Zoom In / Out: держите клавишу CTRL для увеличения, держите Shift Key, чтобы уменьшить масштаб, Esc, чтобы отменить операцию</value>
   </data>
-  <data name="Pdf.STEELSCAM_SOFTWARE" xml:space="preserve">
+  <data name="Pdf.STEELSFAB_SOFTWARE" xml:space="preserve">
     <value>Software Name</value>
   </data>
   <data name="Pdf.AMPERAGE" xml:space="preserve">
@@ -3287,7 +3287,7 @@
     <value>Вертикальный размер
 </value>
   </data>
-  <data name="Wpf.about.AboutSteelsCAM" xml:space="preserve">
+  <data name="Wpf.about.AboutSteelsFab" xml:space="preserve">
     <value>О программе %PRODUCT%</value>
   </data>
   <data name="Wpf.about.HardwareInformation" xml:space="preserve">
@@ -7671,7 +7671,7 @@
     <value>Режим 3D-отрисовки</value>
   </data>
   <data name="Rendering3D.Restart" xml:space="preserve">
-    <value>Перезапустите Steel’s CAM и симулятор, чтобы применить эту настройку ко всем 3D-видам.</value>
+    <value>Перезапустите SteelsFab и симулятор, чтобы применить эту настройку ко всем 3D-видам.</value>
   </data>
   <data name="Rendering3D.Automatic" xml:space="preserve">
     <value>Автоматически</value>
@@ -7930,7 +7930,7 @@ in → {2:G6} × {3:G6} {4}</value>
 
   <data name="Wpf.mainwindow.Updates" xml:space="preserve"><value>Обновления</value></data>
   <data name="Wpf.update.UpdateTitle" xml:space="preserve"><value>Обновления</value></data>
-  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Поддерживайте Steel's CAM в безопасности с помощью подписанных выпусков.</value></data>
+  <data name="Wpf.update.UpdateSubtitle" xml:space="preserve"><value>Поддерживайте SteelsFab в безопасности с помощью подписанных выпусков.</value></data>
   <data name="Wpf.update.CurrentVersion" xml:space="preserve"><value>Установленная версия</value></data>
   <data name="Wpf.update.UpdateTarget" xml:space="preserve"><value>Канал обновлений</value></data>
   <data name="Wpf.update.CheckForUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
@@ -7940,7 +7940,7 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Wpf.update.CheckingForUpdates" xml:space="preserve"><value>Проверка обновлений…</value></data>
   <data name="Wpf.update.UpdateServerHint" xml:space="preserve"><value>Подключение к подписанному серверу выпусков.</value></data>
   <data name="Wpf.update.NoUpdatesAvailable" xml:space="preserve"><value>У вас последняя версия</value></data>
-  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>Steel's CAM {0} — последняя доступная версия.</value></data>
+  <data name="Wpf.update.UpToDateDetails" xml:space="preserve"><value>SteelsFab {0} — последняя доступная версия.</value></data>
   <data name="Wpf.update.UpdateCheckCancelled" xml:space="preserve"><value>Проверка отменена</value></data>
   <data name="Wpf.update.UpdateCheckFailed" xml:space="preserve"><value>Не удалось проверить обновления</value></data>
   <data name="Wpf.update.UpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>

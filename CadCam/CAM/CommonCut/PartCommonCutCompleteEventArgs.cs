@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Parts;
 using System;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.CommonCut
+namespace SteelsFab.CadCam.CAM.CommonCut
 {
     internal class PartCommonCutCompleteEventArgs : EventArgs
     {

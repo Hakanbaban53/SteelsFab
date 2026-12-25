@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Rendering;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -15,9 +15,9 @@ using Avalonia.Threading;
 using AvaloniaDragDrop = Avalonia.Input.DragDrop;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingModifiers = Avalonia.Input.KeyModifiers;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class MainWorkspace
     {

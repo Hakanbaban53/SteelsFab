@@ -4,11 +4,11 @@ using System.Windows.Input;
 using Avalonia;
 using Avalonia.Media;
 using Prism.Commands;
-using SteelsCAM.Printing.Paginators;
-using SteelsCAM.Printing.Views;
-using SteelsCAM.Printing.Utils;
+using SteelsFab.Printing.Paginators;
+using SteelsFab.Printing.Views;
+using SteelsFab.Printing.Utils;
 
-namespace SteelsCAM.Printing.ViewModels
+namespace SteelsFab.Printing.ViewModels
 {
     /// <summary>Paginates an Avalonia drawing for print preview and submission.</summary>
     public sealed class PrintControlViewModel : APrintControlViewModel

@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     internal class LeadPointValidityInput(bool bool0)
     {

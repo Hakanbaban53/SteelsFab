@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
+namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     [ProtoContract]
     internal struct RectangleF : IEquatable<RectangleF>

@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.Controls.RulerControl
+namespace SteelsFab.CadCam.Shared.Controls.RulerControl
 {
     internal enum RulerAlignment
     {

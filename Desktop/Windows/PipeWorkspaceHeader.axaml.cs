@@ -1,5 +1,5 @@
-using SteelsCAM.Pipe.Editors;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Pipe.Editors;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -10,10 +10,10 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.Platform.Storage;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 using System.Collections.Generic;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class PipeWorkspaceHeader : UserControl
     {
@@ -95,7 +95,7 @@ namespace SteelsCAM.Desktop.Windows
             {
                 Stream stream = await files[0].OpenReadAsync().ConfigureAwait(true);
                 await using ConfiguredAsyncDisposable streamScope = stream.ConfigureAwait(true);
-                string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
+                string temporary = Path.Combine(Path.GetTempPath(), "steelsfab-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
                 try
                 {
                     FileStream output = File.Create(temporary);
@@ -136,7 +136,7 @@ namespace SteelsCAM.Desktop.Windows
                 return;
             }
 
-            string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
+            string temporary = Path.Combine(Path.GetTempPath(), "steelsfab-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
             try
             {
                 _ = ((PipeWorkspace)DataContext!).SaveSelectedDraft(temporary);

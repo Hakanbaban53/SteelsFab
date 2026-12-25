@@ -1,19 +1,19 @@
-# Steel's CAM
+# SteelsFab
 
-Steel’s CAM, CAD, CAM, boru açınımı ve kesim simülasyonu uygulamasıdır. Kaynak kodunu derlemek için .NET 11 SDK gerekir.
+SteelsFab, CAD, CAM, boru açınımı ve kesim simülasyonu uygulamasıdır. Kaynak kodunu derlemek için .NET 11 SDK gerekir.
 
 ## Windows, Linux ve macOS
 
 Depo kökünde `global.json` içindeki SDK'yı kullanarak tam çözümü derleyin. Avalonia masaüstü uygulaması ve simülatör `net11.0` hedefini kullanır.
 
 ```sh
-dotnet build SteelsCAM.sln -c Release -warnaserror
-dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build
+dotnet build SteelsFab.sln -c Release -warnaserror
+dotnet run --project Desktop/SteelsFab.Desktop.csproj -c Release --no-build
 ```
 
-Visual Studio’da başlangıç projesi olarak `SteelsCAM.Desktop` projesini seçin. Derleme, simülatörü ve çalışma zamanı varlıklarını masaüstü uygulamasının çıktı klasörüne kopyalar. Linux ve macOS’ta fiziksel yazıcılar sistemin CUPS hizmetiyle kullanılır.
+Visual Studio’da başlangıç projesi olarak `SteelsFab.Desktop` projesini seçin. Derleme, simülatörü ve çalışma zamanı varlıklarını masaüstü uygulamasının çıktı klasörüne kopyalar. Linux ve macOS’ta fiziksel yazıcılar sistemin CUPS hizmetiyle kullanılır.
 
-Uygulama ayarları platformun yerel uygulama verisi dizininde, `SteelsCAM/Profile` altında saklanır. Geçici doğrulamalar için `STEELSCAM_PROFILE_ROOT` değişkenine mutlak bir klasör yolu verin.
+Uygulama ayarları platformun yerel uygulama verisi dizininde, `SteelsFab/Profile` altında saklanır. Geçici doğrulamalar için `STEELSFAB_PROFILE_ROOT` değişkenine mutlak bir klasör yolu verin.
 
 ## Pipe, CAD, CAM ve G-code
 
@@ -31,7 +31,7 @@ Pipe'ta **2D pattern** görünümündeki seçili açınımı CAD'e kopyalayabili
 Windows için `win-arm64`, Linux için `linux-arm64`, Apple Silicon için `osx-arm64` hedefini kullanın.
 
 ```sh
-dotnet publish Desktop/SteelsCAM.Desktop.csproj -c Release -r win-arm64 --self-contained
+dotnet publish Desktop/SteelsFab.Desktop.csproj -c Release -r win-arm64 --self-contained
 ```
 
 `Desktop/bin/Release/net11.0/<RID>/publish/` klasörü masaüstü uygulamasını, aynı mimarideki simülatörü ve .NET çalışma zamanını içerir.
@@ -39,7 +39,7 @@ dotnet publish Desktop/SteelsCAM.Desktop.csproj -c Release -r win-arm64 --self-c
 ## Testler
 
 ```sh
-dotnet test --project Tests/SteelsCAM.Tests.csproj -c Release --no-build
+dotnet test --project Tests/SteelsFab.Tests.csproj -c Release --no-build
 ```
 
 CI, üç platformda tam çözümü derler, testleri çalıştırır ve bir DXF çiziminin masaüstü uygulamasında açıldığını doğrular.
@@ -55,12 +55,12 @@ ve Arch Linux `.pkg.tar.zst`, macOS’ta `.pkg` ve Android’de imzalı `.apk` �
 İş akışı önce çözümü ve testleri çalıştırır, sonra paketleri taslak GitHub sürümüne yükler.
 Her hedef için SHA-256 bilgisi oluşturulur ve `updater.json` içinde birleştirilir.
 Payload ve metadata RSA-SHA256 ile imzalanır. Bunun için repository secret olarak
-`STEELSCAM_UPDATE_PRIVATE_KEY_BASE64` tanımlanmalı ve karşılık gelen public key
+`STEELSFAB_UPDATE_PRIVATE_KEY_BASE64` tanımlanmalı ve karşılık gelen public key
 `Assets/Updates/updater.pub` dosyasında bulunmalıdır. Yeni anahtar oluşturmak için
 `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out private.pem` ve
 `openssl rsa -in private.pem -pubout -out Assets/Updates/updater.pub` komutları kullanılabilir.
-Android işi ayrıca `STEELSCAM_ANDROID_KEYSTORE_BASE64`,
-`STEELSCAM_ANDROID_KEYSTORE_PASSWORD`, `STEELSCAM_ANDROID_KEY_ALIAS` ve
-`STEELSCAM_ANDROID_KEY_PASSWORD` secret’larını kullanır.
+Android işi ayrıca `STEELSFAB_ANDROID_KEYSTORE_BASE64`,
+`STEELSFAB_ANDROID_KEYSTORE_PASSWORD`, `STEELSFAB_ANDROID_KEY_ALIAS` ve
+`STEELSFAB_ANDROID_KEY_PASSWORD` secret’larını kullanır.
 Portable hedefi bu akışa dahil değildir. Android tarafında yalnızca `android-arm64`
 paketi üretilir. Eski ARMv7, x86 ve x64 Android hedefleri çalıştırılmaz.

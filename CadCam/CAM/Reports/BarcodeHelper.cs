@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 using System;
 using Avalonia;
 using Avalonia.Media.Imaging;
@@ -7,7 +7,7 @@ using Avalonia.Platform;
 using ZXing;
 using ZXing.Rendering;
 
-namespace SteelsCAM.CadCam.CAM.Reports
+namespace SteelsFab.CadCam.CAM.Reports
 {
     internal static class BarcodeHelper
     {

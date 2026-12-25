@@ -1,9 +1,9 @@
 using System;
 using System.ComponentModel;
 using System.Threading;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class PointStatus : INotifyPropertyChanged
     {

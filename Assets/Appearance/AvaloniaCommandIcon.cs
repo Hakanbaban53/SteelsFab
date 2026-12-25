@@ -5,7 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Platform;
 
-namespace SteelsCAM.Appearance
+namespace SteelsFab.Appearance
 {
     /// <summary>Draws the icon of a command by its name.</summary>
     public sealed class AvaloniaCommandIcon : Control
@@ -50,7 +50,7 @@ namespace SteelsCAM.Appearance
 
             if (design == null || loadedName != name)
             {
-                using Stream stream = AssetLoader.Open(new Uri($"avares://SteelsCAM.CadCam/CommandIcons/{name}.svg"));
+                using Stream stream = AssetLoader.Open(new Uri($"avares://SteelsFab.CadCam/CommandIcons/{name}.svg"));
                 design = CommandIconSvg.Read(stream);
                 loadedName = name;
             }

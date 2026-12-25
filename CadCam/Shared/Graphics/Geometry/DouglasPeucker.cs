@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Geometry
+namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     internal static class DouglasPeucker
     {

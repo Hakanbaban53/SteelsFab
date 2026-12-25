@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.OpenFileDialogWithPreview" x:ClassModifier="internal"
+        x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.OpenFileDialogWithPreview" x:ClassModifier="internal"
         Title="{DynamicResource Open}" Height="500" Width="1000" MinWidth="344" MinHeight="280" Classes="fit-work-area"
-        Icon="avares://SteelsCAM.CadCam/Assets/app.ico" WindowStartupLocation="CenterOwner"
+        Icon="avares://SteelsFab.CadCam/Assets/app.ico" WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
 </Window>

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.ComponentModel;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class NoneSortingPropertyDescriptorCollection(PropertyDescriptor[] propertyDescriptor0) : PropertyDescriptorCollection(propertyDescriptor0)
     {

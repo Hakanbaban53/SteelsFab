@@ -14,12 +14,12 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Prism.Commands;
 using Prism.Mvvm;
-using SteelsCAM.Localization;
-using SteelsCAM.Printing.Paginators;
-using SteelsCAM.Printing.Utils;
-using SteelsCAM.Printing.Views;
+using SteelsFab.Localization;
+using SteelsFab.Printing.Paginators;
+using SteelsFab.Printing.Utils;
+using SteelsFab.Printing.Views;
 
-namespace SteelsCAM.Printing.ViewModels
+namespace SteelsFab.Printing.ViewModels
 {
     /// <summary>Coordinates print preview, printer options, and print submission.</summary>
     public abstract class APrintControlViewModel : BindableBase

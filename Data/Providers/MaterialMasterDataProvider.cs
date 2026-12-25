@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
-using SteelsCAM.Data.Model;
+using SteelsFab.Data.Model;
 
-namespace SteelsCAM.Data.Providers
+namespace SteelsFab.Data.Providers
 {
     /// <summary>Provides material rows and their editable view for the active machine.</summary>
     public sealed class MaterialMasterDataProvider

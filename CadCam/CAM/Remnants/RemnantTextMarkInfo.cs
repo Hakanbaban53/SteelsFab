@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 
-namespace SteelsCAM.CadCam.CAM.Remnants
+namespace SteelsFab.CadCam.CAM.Remnants
 {
     internal class RemnantTextMarkInfo
     {

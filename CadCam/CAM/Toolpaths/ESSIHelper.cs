@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.ImportExport;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
-using SteelsCAM.CadCam.CAM.Lead;
+using SteelsFab.CadCam.CAM.Lead;
 
-namespace SteelsCAM.CadCam.CAM.Toolpaths
+namespace SteelsFab.CadCam.CAM.Toolpaths
 {
     internal static class EssiHelper
     {

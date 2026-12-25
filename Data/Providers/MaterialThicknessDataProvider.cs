@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Data;
 using System;
-using SteelsCAM.Data.Model;
+using SteelsFab.Data.Model;
 
-namespace SteelsCAM.Data.Providers
+namespace SteelsFab.Data.Providers
 {
     /// <summary>Provides thickness records for the active material catalog.</summary>
     public sealed class MaterialThicknessDataProvider

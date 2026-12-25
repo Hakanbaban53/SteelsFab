@@ -1,7 +1,7 @@
-<UserControl x:Class="SteelsCAM.Desktop.Windows.DrawingWorkspaceSurface"
+<UserControl x:Class="SteelsFab.Desktop.Windows.DrawingWorkspaceSurface"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:SteelsCAM.Desktop.Windows"
+             xmlns:local="using:SteelsFab.Desktop.Windows"
              UseLayoutRounding="True">
   <Grid RowDefinitions="*,Auto">
     <Grid Name="CadDockPanel" RowDefinitions="*,Auto" ColumnDefinitions="Auto,*">

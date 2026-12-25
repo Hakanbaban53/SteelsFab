@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     internal static class TestProfile
     {
@@ -10,10 +10,10 @@ namespace SteelsCAM.Tests
         [ModuleInitializer]
         internal static void Isolate()
         {
-            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("STEELSCAM_PROFILE_ROOT")))
+            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("STEELSFAB_PROFILE_ROOT")))
             {
-                Environment.SetEnvironmentVariable("STEELSCAM_PROFILE_ROOT",
-                    Directory.CreateTempSubdirectory("steelscam-tests-").FullName);
+                Environment.SetEnvironmentVariable("STEELSFAB_PROFILE_ROOT",
+                    Directory.CreateTempSubdirectory("steelsfab-tests-").FullName);
             }
         }
     }

@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.CAM.Remnants;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAM.Remnants;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Xml.Serialization;
 
-namespace SteelsCAM.CadCam.CAM.Sheets
+namespace SteelsFab.CadCam.CAM.Sheets
 {
     /// <summary>
     /// The stock sheet XML as it is stored. XmlSerializer only handles public types, so the file has

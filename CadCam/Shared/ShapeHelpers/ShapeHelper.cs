@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.Errors;
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.CAM.Rendering;
-using SteelsCAM.CadCam.CAM.Toolpaths;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Errors;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Rendering;
+using SteelsFab.CadCam.CAM.Toolpaths;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.Data;
 using System;
 using System.Security.Cryptography;
 using System.Collections.Generic;
@@ -18,14 +18,14 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using netDxf.Units;
-using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.Localization;
-using MessageBoxButtons = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
-using MessageBoxIcon = SteelsCAM.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
+using SteelsFab.CadCam.CAM.Lead;
+using SteelsFab.Localization;
+using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxButtons;
+using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal partial class ShapeHelper
     {
@@ -1388,7 +1388,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             }
         }
 
-        public static IReadOnlyList<int> GetIndicesRectangleLineCurveIntersectionOnly(SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF0, IReadOnlyList<IDrawObject> list0, bool bool0 = false)
+        public static IReadOnlyList<int> GetIndicesRectangleLineCurveIntersectionOnly(SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF0, IReadOnlyList<IDrawObject> list0, bool bool0 = false)
         {
             ArgumentNullException.ThrowIfNull(list0);
             List<int> intersections = [];
@@ -1414,7 +1414,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             return intersections;
         }
 
-        private static bool RectangleCurveIntersectionOnly(SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF rectanglePara, CurveParameter curve)
+        private static bool RectangleCurveIntersectionOnly(SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF rectanglePara, CurveParameter curve)
         {
             LineParameter line = new(new UnitPoint(rectanglePara.Left, rectanglePara.Top), new UnitPoint(rectanglePara.Left, rectanglePara.Bottom));
             UnitPoint iP = UnitPoint.Empty;
@@ -1439,7 +1439,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
             return ShapeIntersectionHelperExtended.CurveLineIntersection(curve, line, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2) > 0;
         }
 
-        public static bool RectangleLineIntersectionOnly(SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF rectangle, LineParameter line)
+        public static bool RectangleLineIntersectionOnly(SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF rectangle, LineParameter line)
         {
             ArgumentNullException.ThrowIfNull(line);
             return RectangleLineIntersectionOnly(rectangle.Left, rectangle.Top, rectangle.Right, rectangle.Bottom, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole);
@@ -1698,7 +1698,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
 
         private static List<IDrawObject> Smethod12(List<IDrawObject> list_0)
         {
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list_0, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.IsNullOrEmpty())
             {
@@ -2028,7 +2028,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 ReverseShapes(ref list2);
             }
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list2, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.Count > 0 && indicesRectangleLineCurveIntersectionOnly[0] != 0)
             {
@@ -2503,7 +2503,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 ReverseShapes(ref list9);
             }
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list9);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list9);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list9, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.Count > 0 && indicesRectangleLineCurveIntersectionOnly[0] != 0)
             {
@@ -2969,7 +2969,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 ReverseShapes(ref list_1);
             }
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_1);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_1);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list_1, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.Count > 0 && indicesRectangleLineCurveIntersectionOnly[0] != 0)
             {
@@ -4544,7 +4544,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 direction = CommonEnums.EArc3PDirection.kCW;
                 list_2 = ArrangeShapesInContinuousOrder(list_2, CommonEnums.EArc3PDirection.kCW);
             }
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_2);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_2);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list_2, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.Count > 0 && indicesRectangleLineCurveIntersectionOnly[0] != 0)
             {
@@ -6004,7 +6004,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 ReverseShapes(ref list_2);
             }
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_2);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_2);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list_2, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.Count > 0 && indicesRectangleLineCurveIntersectionOnly[0] != 0)
             {
@@ -6395,7 +6395,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 ReverseShapes(ref list_);
             }
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list_, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.Count > 0 && indicesRectangleLineCurveIntersectionOnly[0] != 0)
             {
@@ -6860,7 +6860,7 @@ namespace SteelsCAM.CadCam.Shared.ShapeHelpers
                 eArc3PDirection = CommonEnums.EArc3PDirection.kCW;
                 ReverseShapes(ref list_1);
             }
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_1);
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_1);
             IReadOnlyList<int> indicesRectangleLineCurveIntersectionOnly = GetIndicesRectangleLineCurveIntersectionOnly(boundingRectangle, list_1, bool0: true);
             if (indicesRectangleLineCurveIntersectionOnly.Count > 0 && indicesRectangleLineCurveIntersectionOnly[0] != 0)
             {

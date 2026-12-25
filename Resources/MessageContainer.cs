@@ -1,7 +1,7 @@
 using System.Resources;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CommonResources
+namespace SteelsFab.CommonResources
 {
     /// <summary>Provides messages used by drawing and machining commands.</summary>
     public static class MessageContainer

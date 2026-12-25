@@ -12,7 +12,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
+namespace SteelsFab.CadCam.Shared.Graphics.Scene3D
 {
     /// <summary>Displays a 3D scene and handles camera navigation.</summary>
     internal sealed class SceneSurface : SceneView

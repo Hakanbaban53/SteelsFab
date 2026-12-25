@@ -1,7 +1,7 @@
 using Avalonia.Media;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal sealed partial class Configuration
     {

@@ -1,7 +1,7 @@
-<UserControl x:Class="SteelsCAM.Desktop.Windows.UpdateContent"
+<UserControl x:Class="SteelsFab.Desktop.Windows.UpdateContent"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:product="clr-namespace:SteelsCAM.Data;assembly=SteelsCAM.Data">
+             xmlns:product="clr-namespace:SteelsFab.Data;assembly=SteelsFab.Data">
   <UserControl.Styles>
     <Style Selector="Border.update-card">
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />

@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -14,18 +14,18 @@ using netDxf.Blocks;
 using netDxf.Entities;
 using netDxf.Header;
 using netDxf.Units;
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Parts;
 using Xunit;
-using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
+using DXFLibrary = SteelsFab.CadCam.Shared.DXFLibrary;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class DxfExportTests
     {
         [Fact]
         public void SavesModernBlocksWithOnlyExportableChildren()
         {
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-dxf-block-children-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-dxf-block-children-");
             try
             {
                 UnitPoint origin = new(0, 0);
@@ -121,7 +121,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void OpensDxfCamPartWithCuttingContourAndSeparateMarking()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-cam-part-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-cam-part-");
             try
             {
                 UnitPoint lowerLeft = new(10, 10);
@@ -170,7 +170,7 @@ namespace SteelsCAM.Tests
         {
             const double x = -12.123456789;
             const double y = 36.987654321;
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-dxf-point-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-dxf-point-");
             try
             {
                 string source = Path.Combine(temporary.FullName, "mark.dxf");
@@ -240,7 +240,7 @@ namespace SteelsCAM.Tests
         {
             const double left = 1000000.1234567;
             const double right = left + 20;
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-legacy-polyline-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-legacy-polyline-");
             try
             {
                 string source = Path.Combine(temporary.FullName, "legacy.dxf");
@@ -310,7 +310,7 @@ namespace SteelsCAM.Tests
         public void OpensPlanarWcsPolylineWrittenByEarlierDesktopVersions()
         {
             const double x = 1234567.1234567;
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-wcs-polyline-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-wcs-polyline-");
             try
             {
                 string source = Path.Combine(temporary.FullName, "polyline-3d.dxf");
@@ -344,7 +344,7 @@ namespace SteelsCAM.Tests
             }
 
             IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter([.. points]));
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-polyline-format-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-polyline-format-");
             try
             {
                 CancellationToken token = TestContext.Current.CancellationToken;
@@ -386,7 +386,7 @@ namespace SteelsCAM.Tests
             string polyline = legacy
                 ? $"0\nPOLYLINE\n8\n0\n66\n1\n0\nVERTEX\n{first}0\nVERTEX\n{last}0\nSEQEND\n"
                 : $"0\nLWPOLYLINE\n8\n0\n90\n2\n{first}{last}";
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-dxf-bulge-precision-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-dxf-bulge-precision-");
             try
             {
                 string source = Path.Combine(temporary.FullName, "quarter-arc.dxf");
@@ -421,7 +421,7 @@ namespace SteelsCAM.Tests
         [InlineData(-1, -1, true)]
         public void KeepsClosedLightweightPolylineBulgesAndExtrusionInCam(int normal, int bulge, bool repeatedLastVertex)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-lightweight-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-lightweight-");
             try
             {
                 string source = Path.Combine(directory.FullName, "outline.dxf");
@@ -488,7 +488,7 @@ namespace SteelsCAM.Tests
             const double x = 1234567.123456789;
             const double y = -987654.7654321;
             const double tolerance = 1e-8;
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-ellipse-dxf-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-ellipse-dxf-");
             try
             {
                 string source = Path.Combine(directory.FullName, "source.dxf");
@@ -558,7 +558,7 @@ namespace SteelsCAM.Tests
         [InlineData(2, 0.5)]
         public void ScalesAndMirrorsRoundArcsAndRotatedEllipsesInsideDxfBlocks(double scaleX, double scaleY)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-block-curves-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-block-curves-");
             try
             {
                 string input = Path.Combine(directory.FullName, "curves.dxf");
@@ -647,7 +647,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ReadsExplicitProductionRolesWhenDxfColorsChange()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-roles-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-roles-");
             try
             {
                 ProductionRole[] chosen = [ProductionRole.Cut, ProductionRole.Marking, ProductionRole.Auxiliary, ProductionRole.Excluded];
@@ -692,7 +692,7 @@ namespace SteelsCAM.Tests
         [InlineData("70\n1\n230\n1\n", "73\n0\n")]
         public void ReportsPatternedNonPlanarAndOpenHatches(string header, string closure)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-hatch-rejected-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-hatch-rejected-");
             try
             {
                 string file = Path.Combine(directory.FullName, "hatch.dxf");
@@ -711,7 +711,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void KeepsReflectedHatchBulgeAtItsAnalyticCenterAfterSave()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-hatch-bulge-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-hatch-bulge-");
             try
             {
                 string file = Path.Combine(directory.FullName, "bulge.dxf");
@@ -744,7 +744,7 @@ namespace SteelsCAM.Tests
         [InlineData("HATCH", true, false)]
         public void ReportsUnsupportedDxfEntitiesWhenTheyWouldAffectImportedGeometry(string entity, bool inBlock, bool referenced)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-unsupported-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-unsupported-");
             try
             {
                 string source = Path.Combine(directory.FullName, "unsupported.dxf");
@@ -777,7 +777,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void OpensBinaryDxfThroughTheDesktopGeometryAndUnitConversion()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-binary-dxf-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-binary-dxf-");
             try
             {
                 string source = Path.Combine(directory.FullName, "binary.dxf");
@@ -827,7 +827,7 @@ namespace SteelsCAM.Tests
         [InlineData(true)]
         public void KeepsRoundEntityCenterAndMirroredArcAnglesWithReorderedDxfGroups(bool insideBlock)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-round-dxf-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-round-dxf-");
             try
             {
                 string source = Path.Combine(directory.FullName, "round.dxf");
@@ -999,7 +999,7 @@ namespace SteelsCAM.Tests
         [InlineData(DrawingUnits.Unitless, 2)]
         public void DeclaredDxfUnitsConvertOnceToTheProjectUnit(DrawingUnits sourceUnit, double expectedLengthMm)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-units-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-units-");
             try
             {
                 string source = Path.Combine(directory.FullName, "source.DXF");
@@ -1066,7 +1066,7 @@ namespace SteelsCAM.Tests
         [InlineData("70", "25")]
         public void RejectsInvalidDxfUnits(string group, string value)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-units-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-units-");
             try
             {
                 string path = Path.Combine(directory.FullName, "invalid.DXF");
@@ -1086,7 +1086,7 @@ namespace SteelsCAM.Tests
             List<IDrawObject> original = StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken);
             AssertQuarterCircle(original);
 
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-spline-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-spline-");
             try
             {
                 string saved = Path.Combine(directory.FullName, "saved.DXF");
@@ -1153,7 +1153,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void MirroredNestedBlockKeepsSplineGeometryWhenSavedFromTheDesktopDrawing()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-spline-block-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-spline-block-");
             try
             {
                 Vector3[] controlPoints = [new(100, 0, 0), new(100, 100, 0), new(0, 100, 0)];
@@ -1255,7 +1255,7 @@ namespace SteelsCAM.Tests
             double endY = weighted ? 80.0 / 7.0 : 10;
             string source = SplineDxf([3, 4, 5, 6, 7, 8, 9],
                 [(origin, 0), (origin + 10, 20), (origin + 20, 0), (origin + 30, 20)], weighted ? [1, 2, 3, 4] : []);
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-spline-domain-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-spline-domain-");
             try
             {
                 CancellationToken token = TestContext.Current.CancellationToken;
@@ -1317,7 +1317,7 @@ namespace SteelsCAM.Tests
             const double radiusMillimeters = 2000;
             const double toleranceMillimeters = 0.05;
             double radius = radiusMillimeters / millimetersPerUnit;
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-cam-spline-tolerance-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-cam-spline-tolerance-");
             try
             {
                 string path = Path.Combine(temporary.FullName, "large-spline.dxf");
@@ -1432,7 +1432,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void RoundTripsTheWrappedControlsAndGeometryOfAPeriodicDxfSpline()
         {
-            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-spline-periodic-");
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelsfab-spline-periodic-");
             try
             {
                 CancellationToken token = TestContext.Current.CancellationToken;
@@ -1536,7 +1536,7 @@ namespace SteelsCAM.Tests
         [InlineData("Body", "70\n2\n44\n100\n")]
         public void InvalidBlockReferencesCannotSilentlyDropGeometry(string blockName, string extraGroups)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-insert-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-insert-");
             try
             {
                 string path = Path.Combine(directory.FullName, "fixture.DXF");
@@ -1555,7 +1555,7 @@ namespace SteelsCAM.Tests
         [InlineData(33, false)]
         public void ReadingNestedBlocksStopsAtCyclesAndTheDepthLimit(int depth, bool cycle)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-nesting-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-nesting-");
             try
             {
                 string path = Path.Combine(directory.FullName, "fixture.DXF");
@@ -1588,7 +1588,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void NonUniformBlockScalingKeepsBothAxesOfTheEllipseOnSave()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-ellipse-block-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-ellipse-block-");
             try
             {
                 Circle circle = new(new Vector2(4, 8), 10);
@@ -1740,7 +1740,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void DesktopOpenRejectsACompleteEntityFollowedByAnInvalidFileEnding()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-invalid-dxf-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-invalid-dxf-");
             try
             {
                 string path = Path.Combine(directory.FullName, "bad-ending.dxf");
@@ -1758,7 +1758,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ExportReplacesAnExistingFileAndPreservesLegacyCommentsAndCoordinates()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-");
             try
             {
                 string path = Path.Combine(directory.FullName, "ölçü.dxf");
@@ -1790,7 +1790,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void FailedDesktopDxfSaveKeepsTheDrawingDirtyAndCanBeRetried()
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-save-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-dxf-save-");
             try
             {
                 DataModel model = new();

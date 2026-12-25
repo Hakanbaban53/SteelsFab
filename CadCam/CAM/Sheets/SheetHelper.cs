@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Nesting;
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
-using SteelsCAM.CadCam.Shared.UndoRedo;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Nesting;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.UndoRedo;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -12,11 +12,11 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.Data;
-using SteelsCAM.Data.Storage;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.Data;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.CadCam.CAM.Sheets
+namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal static class SheetHelper
     {
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             return sheetInfo;
         }
 
-        internal static SheetInfo GetSheetForPreview(CamCanvas canvas, SteelsCAM.CadCam.Shared.Graphics.Geometry.SizeF size)
+        internal static SheetInfo GetSheetForPreview(CamCanvas canvas, SteelsFab.CadCam.Shared.Graphics.Geometry.SizeF size)
         {
             SheetInfo sheet = GetSheet(canvas);
             sheet.SheetSize = new SizeF((float)size.Width, (float)size.Height);
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             wpfcamCanvas0.ConfigurationSettings.SheetHeight = double1;
             wpfcamCanvas0.Width = double0;
             wpfcamCanvas0.Height = double1;
-            wpfcamCanvas0.MCanvasSize = new SteelsCAM.CadCam.Shared.Graphics.Geometry.SizeF(double0, double1);
+            wpfcamCanvas0.MCanvasSize = new SteelsFab.CadCam.Shared.Graphics.Geometry.SizeF(double0, double1);
         }
 
         public static bool SaveSheet(SheetInfo sheetInfo0)
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
                 wpfcamCanvas0.DataModel.DeleteAllObject();
                 wpfcamCanvas0.UpdateOriginPoint(sheetInfo0.OriginPoint);
                 wpfcamCanvas0.CurrentSheetReplicateCount = sheetInfo0.ReplicationCount;
-                wpfcamCanvas0.SetSizeOfCanvas(new SteelsCAM.CadCam.Shared.Graphics.Geometry.SizeF(sheetInfo0.SheetSize));
+                wpfcamCanvas0.SetSizeOfCanvas(new SteelsFab.CadCam.Shared.Graphics.Geometry.SizeF(sheetInfo0.SheetSize));
                 if (bool0)
                 {
                     wpfcamCanvas0.UpdateSheetName(wpfcamCanvas0.CurrentSheetName, sheetInfo0.FileName ?? wpfcamCanvas0.CurrentSheetName);

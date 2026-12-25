@@ -1,18 +1,18 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal partial class AboutContent : UserControl
     {
         internal event Action? Finished;
-        internal string Title => (string)Resources["AboutSteelsCAM"]!;
+        internal string Title => (string)Resources["AboutSteelsFab"]!;
 
         public AboutContent()
         {

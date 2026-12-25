@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Point = Avalonia.Point;
 
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class GeometryHelper
     {

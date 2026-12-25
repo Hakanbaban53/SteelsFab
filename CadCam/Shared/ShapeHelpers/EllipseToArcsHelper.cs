@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class EllipseToArcsHelper
     {

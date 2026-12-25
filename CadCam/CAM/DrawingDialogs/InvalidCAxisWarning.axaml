@@ -1,6 +1,6 @@
-<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.InvalidCAxisWarning" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.InvalidCAxisWarning" x:ClassModifier="internal"
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:icons="using:SteelsCAM.Appearance"
+             xmlns:icons="using:SteelsFab.Appearance"
              Loaded="RenderPreviews" Unloaded="ReleasePreviews">
   <UserControl.Styles>
     <Style Selector=":is(UserControl)">

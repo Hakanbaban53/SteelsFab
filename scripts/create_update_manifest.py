@@ -60,7 +60,7 @@ def create_manifest(
     manifest = {
         "schemaVersion": 1,
         "version": version,
-        "product": "SteelsCAM",
+        "product": "SteelsFab",
         "target": target,
         "asset": asset.name,
         "size": asset.stat().st_size,
@@ -81,7 +81,7 @@ def main() -> int:
     parser.add_argument("--platform", required=True)
     parser.add_argument("--arch", required=True)
     parser.add_argument("--target")
-    parser.add_argument("--private-key-base64", default=os.environ.get("STEELSCAM_UPDATE_PRIVATE_KEY_BASE64"))
+    parser.add_argument("--private-key-base64", default=os.environ.get("STEELSFAB_UPDATE_PRIVATE_KEY_BASE64"))
     parser.add_argument("--require-signature", action="store_true")
     args = parser.parse_args()
     try:

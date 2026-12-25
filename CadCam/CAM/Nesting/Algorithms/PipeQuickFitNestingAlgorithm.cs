@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Parts;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -10,10 +10,10 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using SteelsCAM.Data;
-using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsFab.Data;
+using SteelsFab.CadCam.CAM.Sheets;
 
-namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
+namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 {
     internal class PipeQuickFitNestingAlgorithm : INestingAlgorithm, IGroupedNestingAlgorithm
     {

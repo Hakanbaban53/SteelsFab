@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>SteelsCAM.Simulator</RootNamespace>
+    <RootNamespace>SteelsFab.Simulator</RootNamespace>
     <AssemblyName>$(ApplicationExecutableName)Simulator</AssemblyName>
     <AssemblyTitle>$(ApplicationName) Simulator</AssemblyTitle>
     <TargetFramework>net11.0</TargetFramework>
@@ -22,22 +22,22 @@
   <ItemGroup>
     <Compile Remove="Android/**" />
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>SteelsCAM.Tests</_Parameter1>
+      <_Parameter1>SteelsFab.Tests</_Parameter1>
     </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>SteelsCAM.Simulator.Android</_Parameter1>
+      <_Parameter1>SteelsFab.Simulator.Android</_Parameter1>
     </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
       <_Parameter1>$(ApplicationExecutableName)</_Parameter1>
     </AssemblyAttribute>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Core/SimulationTorch.xml" LogicalName="SteelsCAM.Simulator.SimulationTorch.xml" />
-    <EmbeddedResource Include="Core/Audio/PierceImpact.pcm" LogicalName="SteelsCAM.Simulator.PierceImpact.pcm" />
-    <EmbeddedResource Include="Core/Audio/CutLoop.pcm" LogicalName="SteelsCAM.Simulator.CutLoop.pcm" />
-    <ProjectReference Include="../Localization/SteelsCAM.Localization.csproj" />
-    <ProjectReference Include="..\CadCam\SteelsCAM.CadCam.csproj" />
-    <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />
-    <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
+    <EmbeddedResource Include="Core/SimulationTorch.xml" LogicalName="SteelsFab.Simulator.SimulationTorch.xml" />
+    <EmbeddedResource Include="Core/Audio/PierceImpact.pcm" LogicalName="SteelsFab.Simulator.PierceImpact.pcm" />
+    <EmbeddedResource Include="Core/Audio/CutLoop.pcm" LogicalName="SteelsFab.Simulator.CutLoop.pcm" />
+    <ProjectReference Include="../Localization/SteelsFab.Localization.csproj" />
+    <ProjectReference Include="..\CadCam\SteelsFab.CadCam.csproj" />
+    <ProjectReference Include="..\Resources\SteelsFab.CommonResources.csproj" />
+    <ProjectReference Include="..\Data\SteelsFab.Data.csproj" />
   </ItemGroup>
 </Project>

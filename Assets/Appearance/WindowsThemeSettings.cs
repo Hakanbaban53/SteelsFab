@@ -2,21 +2,24 @@ using System;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Security;
-using SteelsCAM.Branding;
+using SteelsFab.Branding;
 using Microsoft.Win32;
 
-namespace SteelsCAM.Appearance
+namespace SteelsFab.Appearance
 {
     [SupportedOSPlatform("windows")]
     internal static class WindowsThemeSettings
     {
         private static readonly string PreferenceKey = $@"Software\{ProductBuildMetadata.Get("ApplicationProfileName")}\Appearance";
+        // The choice saved while the product was called SteelsCAM applies until a new one is saved.
+        private const string OriginalPreferenceKey = @"Software\SteelsCAM\Appearance";
 
         internal static object? ReadMode()
         {
             try
             {
-                using RegistryKey? key = Registry.CurrentUser.OpenSubKey(PreferenceKey);
+                using RegistryKey? key = Registry.CurrentUser.OpenSubKey(PreferenceKey)
+                    ?? Registry.CurrentUser.OpenSubKey(OriginalPreferenceKey);
                 return key?.GetValue("Mode");
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)

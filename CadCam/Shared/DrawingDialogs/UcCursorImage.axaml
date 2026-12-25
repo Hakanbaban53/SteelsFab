@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.UcCursorImage" x:ClassModifier="internal"
+             x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.UcCursorImage" x:ClassModifier="internal"
              IsHitTestVisible="False" IsVisible="False">
   <Grid ColumnDefinitions="Auto,Auto">
     <Image Name="cursorImage" HorizontalAlignment="Left" VerticalAlignment="Top" />

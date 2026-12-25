@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.CAM.Parts;
+using SteelsFab.CadCam.CAM.Parts;
 using System;
 
-namespace SteelsCAM.CadCam.Shared.Converters
+namespace SteelsFab.CadCam.Shared.Converters
 {
     internal static class PartSizeToString
     {

@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.CAM.Connections;
+using SteelsFab.CadCam.CAM.Connections;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class IntersectionErrorParameter : ContourErrorParameter
     {

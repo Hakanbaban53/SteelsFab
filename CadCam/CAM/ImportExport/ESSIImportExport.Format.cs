@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using SteelsCAM.Data;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.CAM.ImportExport
+namespace SteelsFab.CadCam.CAM.ImportExport
 {
     internal partial class ESSIImportExport
     {
@@ -29,6 +29,8 @@ namespace SteelsCAM.CadCam.CAM.ImportExport
 
             // The sheet-dimensions line identifies a job header from earlier releases.
             bool isJobHeader = lines[0].StartsWith(ProductIdentity.Name + " V", StringComparison.Ordinal)
+                // Programs written while the product was called SteelsCAM name it this way.
+                || lines[0].StartsWith("Steel's CAM V", StringComparison.Ordinal)
                 || (lines.Count > 1 && lines[1].StartsWith("Sheet ", StringComparison.Ordinal));
             if (isJobHeader)
             {

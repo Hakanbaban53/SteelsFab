@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam.CAD.DrawingDialogs;
-using SteelsCAM.CadCam.CAD.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property;
-using SteelsCAM.CadCam.CAD.Commands;
-using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
-using SteelsCAM.CadCam.Shared.Commands;
+using SteelsFab.CadCam.CAD.DrawingDialogs;
+using SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property;
+using SteelsFab.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
+using SteelsFab.CadCam.Shared.Commands;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 {
     internal static class DrawingInputControlHelper
     {

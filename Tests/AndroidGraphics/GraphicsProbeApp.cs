@@ -1,4 +1,4 @@
-using SteelsCAM.Simulator.Core;
+using SteelsFab.Simulator.Core;
 using System;
 using System.IO;
 using Android.App;
@@ -6,9 +6,9 @@ using Android.Runtime;
 using Android.Util;
 using Avalonia.Android;
 using Avalonia.Controls.ApplicationLifetimes;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.AndroidGraphics;
+namespace SteelsFab.AndroidGraphics;
 
 [Application]
 public sealed class GraphicsProbeApplication(nint javaReference, JniHandleOwnership transfer)
@@ -17,13 +17,13 @@ public sealed class GraphicsProbeApplication(nint javaReference, JniHandleOwners
     public override void OnCreate()
     {
         var directory = FilesDir ?? throw new InvalidOperationException("Android did not provide a private profile directory.");
-        Environment.SetEnvironmentVariable("STEELSCAM_PROFILE_ROOT", Path.Combine(directory.AbsolutePath, "graphics-profile"));
+        Environment.SetEnvironmentVariable("STEELSFAB_PROFILE_ROOT", Path.Combine(directory.AbsolutePath, "graphics-profile"));
         SceneRenderingPreference.Save(SceneRenderingMode.Cpu);
         base.OnCreate();
     }
 }
 
-[Activity(Name = "com.steelscam.graphicsprobe.GraphicsProbeActivity", MainLauncher = true, Exported = true,
+[Activity(Name = "com.steelsfab.graphicsprobe.GraphicsProbeActivity", MainLauncher = true, Exported = true,
     Theme = "@style/Theme.AppCompat.NoActionBar")]
 public sealed class GraphicsProbeActivity : AvaloniaMainActivity
 {
@@ -47,7 +47,7 @@ public sealed class GraphicsProbeActivity : AvaloniaMainActivity
 
 public sealed class GraphicsProbeApp : Avalonia.Application
 {
-    internal const string Tag = "SteelsCAMGraphics";
+    internal const string Tag = "SteelsFabGraphics";
 
     public override void OnFrameworkInitializationCompleted()
     {

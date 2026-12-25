@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.Desktop.Windows.About"
+<Window x:Class="SteelsFab.Desktop.Windows.About"
                  xmlns="https://github.com/avaloniaui"
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                 Title="{DynamicResource AboutSteelsCAM}" Width="440" Classes="fit-work-area" UseLayoutRounding="True"
+                 Title="{DynamicResource AboutSteelsFab}" Width="440" Classes="fit-work-area" UseLayoutRounding="True"
                  SizeToContent="Height" WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
                  Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
                  Icon="/Assets/app.ico">

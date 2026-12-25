@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Globalization;
 using Avalonia.Controls;
-using SteelsCAM.Data;
-using SteelsCAM.Localization;
+using SteelsFab.Data;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class DialogHelper
     {

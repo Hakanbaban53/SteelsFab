@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="SteelsFab.Tests" />
+  </ItemGroup>
   <PropertyGroup>
-    <AssemblyName>SteelsCAM.Printing</AssemblyName>
+    <AssemblyName>SteelsFab.Data</AssemblyName>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <PropertyGroup>
@@ -8,24 +11,16 @@
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
-  <PropertyGroup>
-    <RootNamespace>SteelsCAM.Printing</RootNamespace>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.2.2" />
-    <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
-    <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
-  </ItemGroup>
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
       <_Parameter1>false</_Parameter1>
       <_Parameter1_TypeName>System.Boolean</_Parameter1_TypeName>
     </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
-      <_Parameter1>fc243aca-d04a-4957-88a8-130b8d05d1fb</_Parameter1>
+      <_Parameter1>a237ad35-ac11-4fc7-ba2c-ba8e685a21f0</_Parameter1>
     </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../Assets/Updates/updater.pub" LogicalName="SteelsFab.Data.Updates.updater.pub" />
   </ItemGroup>
 </Project>

@@ -1,14 +1,14 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base;
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
-using SteelsCAM.CadCam.CAD.Input.InputParamClasses;
+using SteelsFab.CadCam.CAD.Input.InputParamClasses;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcDimensionInputControl : UcDrawingPropertyInputControlBase
     {

@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -6,7 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 
-namespace SteelsCAM.CadCam.Shared.Controls.NumericTextBox
+namespace SteelsFab.CadCam.Shared.Controls.NumericTextBox
 {
     internal sealed partial class MarkingCustomTextBox : TextBox
     {

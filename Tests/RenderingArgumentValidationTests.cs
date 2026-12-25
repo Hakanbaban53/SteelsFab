@@ -1,9 +1,9 @@
-using SteelsCAM.CadCam.Shared.Rendering;
+using SteelsFab.CadCam.Shared.Rendering;
 using System;
 using Avalonia.Input;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     /// <summary>Validates arguments for rendering helpers.</summary>
     public sealed class RenderingArgumentValidationTests

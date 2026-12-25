@@ -5,9 +5,9 @@ Run from the repository root with:
   python3 scripts/update_test_server.py --port 8765
 
 Then launch the desktop app with:
-  STEELSCAM_UPDATE_API_URL=http://127.0.0.1:8765/repos/test/steelscam/releases?per_page=30 \
-  STEELSCAM_UPDATE_TARGET=linux-x64 \
-  dotnet run --project Desktop/SteelsCAM.Desktop.csproj -c Release --no-build
+  STEELSFAB_UPDATE_API_URL=http://127.0.0.1:8765/repos/test/steelsfab/releases?per_page=30 \
+  STEELSFAB_UPDATE_TARGET=linux-x64 \
+  dotnet run --project Desktop/SteelsFab.Desktop.csproj -c Release --no-build
 
 The fixture is signed by the public key embedded in the product, so the normal
 catalog and payload verification paths remain active during manual testing.
@@ -27,7 +27,7 @@ FIXTURE = ROOT / "Tests" / "Fixtures" / "Updates"
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SteelsCAMUpdateTestServer/1.0"
+    server_version = "SteelsFabUpdateTestServer/1.0"
 
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path

@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
 using SkiaSharp;
-using SteelsCAM.Printing.Paginators;
+using SteelsFab.Printing.Paginators;
 
-namespace SteelsCAM.Printing.Utils
+namespace SteelsFab.Printing.Utils
 {
     /// <summary>Describes a print destination exposed by the operating system.</summary>
     /// <param name="FullName">The name used to identify the destination.</param>
@@ -80,7 +80,7 @@ namespace SteelsCAM.Printing.Utils
         private static async Task WriteAndSubmitAsync(VisualPaginator layout, Drawing drawing,
             string extension, Func<string, SKDocument> createDocument, Func<string, Task> submit)
         {
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-print-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-print-");
             string path = Path.Combine(directory.FullName, "drawing." + extension);
             try
             {

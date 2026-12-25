@@ -3,7 +3,7 @@
 
 The release workflow calls this script after ``dotnet publish``.  It deliberately
 knows only the supported desktop targets.  Android and portable targets are not
-valid desktop package targets for Steel's CAM.
+valid desktop package targets for SteelsFab.
 """
 
 from __future__ import annotations
@@ -67,10 +67,10 @@ def sha256(path: Path) -> str:
 
 
 def find_executable(publish_dir: Path, platform: str) -> Path:
-    executable = publish_dir / ("SteelsCAM.exe" if platform == "windows" else "SteelsCAM")
+    executable = publish_dir / ("SteelsFab.exe" if platform == "windows" else "SteelsFab")
     if not executable.is_file():
         raise FileNotFoundError(f"published desktop executable is missing: {executable}")
-    simulator = publish_dir / ("Simulator/SteelsCAMSimulator.exe" if platform == "windows" else "Simulator/SteelsCAMSimulator")
+    simulator = publish_dir / ("Simulator/SteelsFabSimulator.exe" if platform == "windows" else "Simulator/SteelsFabSimulator")
     if not simulator.is_file():
         raise FileNotFoundError(f"published simulator is missing: {simulator}")
     return executable
@@ -90,12 +90,12 @@ def copy_publish_tree(publish_dir: Path, destination: Path) -> None:
 
 def make_archive(publish_dir: Path, output_dir: Path, version: str, platform: str, arch: str) -> Path:
     """Build a reproducible archive used by Linux and macOS installers."""
-    archive = output_dir / f"SteelsCAM-{version}-{platform}-{arch}.tar.gz"
+    archive = output_dir / f"SteelsFab-{version}-{platform}-{arch}.tar.gz"
     with tarfile.open(archive, "w:gz", format=tarfile.PAX_FORMAT) as stream:
         for source in sorted(publish_dir.rglob("*")):
             if source.is_dir() or source.suffix.lower() == ".pdb":
                 continue
-            relative = Path("SteelsCAM") / source.relative_to(publish_dir)
+            relative = Path("SteelsFab") / source.relative_to(publish_dir)
             info = stream.gettarinfo(str(source), arcname=str(relative))
             info.mtime = 0
             if source.is_file():
@@ -108,21 +108,21 @@ def make_archive(publish_dir: Path, output_dir: Path, version: str, platform: st
 
 def make_deb(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Path:
     architecture = {"x64": "amd64", "arm64": "arm64"}[arch]
-    package = output_dir / f"SteelsCAM-{version}-linux-{arch}.deb"
-    with tempfile.TemporaryDirectory(prefix="steelscam-deb-") as directory:
+    package = output_dir / f"SteelsFab-{version}-linux-{arch}.deb"
+    with tempfile.TemporaryDirectory(prefix="steelsfab-deb-") as directory:
         root = Path(directory)
         (root / "DEBIAN").mkdir()
-        (root / "opt" / "steelscam").mkdir(parents=True)
-        copy_publish_tree(publish_dir, root / "opt" / "steelscam")
+        (root / "opt" / "steelsfab").mkdir(parents=True)
+        copy_publish_tree(publish_dir, root / "opt" / "steelsfab")
         (root / "usr" / "share" / "applications").mkdir(parents=True)
-        (root / "usr" / "share" / "applications" / "steelscam.desktop").write_text(
-            "[Desktop Entry]\nType=Application\nName=Steel's CAM\nExec=/opt/steelscam/SteelsCAM %F\nTerminal=false\nCategories=Graphics;Engineering;\n",
+        (root / "usr" / "share" / "applications" / "steelsfab.desktop").write_text(
+            "[Desktop Entry]\nType=Application\nName=SteelsFab\nExec=/opt/steelsfab/SteelsFab %F\nTerminal=false\nCategories=Graphics;Engineering;\n",
             encoding="utf-8",
         )
         (root / "DEBIAN" / "control").write_text(
-            f"Package: steelscam\nVersion: {version.replace('-', '~')}\nArchitecture: {architecture}\n"
+            f"Package: steelsfab\nVersion: {version.replace('-', '~')}\nArchitecture: {architecture}\n"
             "Maintainer: Zarestia-Dev\nSection: graphics\nPriority: optional\n"
-            "Description: Steel's CAM CAD and CAM application\n",
+            "Description: SteelsFab CAD and CAM application\n",
             encoding="utf-8",
         )
         subprocess.run(
@@ -136,28 +136,28 @@ def make_deb(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Pa
 
 
 def make_macos_pkg(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Path:
-    package = output_dir / f"SteelsCAM-{version}-macos-{arch}.pkg"
+    package = output_dir / f"SteelsFab-{version}-macos-{arch}.pkg"
     package_version = version.replace("-", ".")
-    with tempfile.TemporaryDirectory(prefix="steelscam-pkg-") as directory:
-        root = Path(directory) / "Applications" / "SteelsCAM.app" / "Contents" / "MacOS"
+    with tempfile.TemporaryDirectory(prefix="steelsfab-pkg-") as directory:
+        root = Path(directory) / "Applications" / "SteelsFab.app" / "Contents" / "MacOS"
         root.mkdir(parents=True)
         copy_publish_tree(publish_dir, root)
         (root.parent / "Info.plist").write_text(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
             "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
             "<plist version=\"1.0\"><dict>"
-            "<key>CFBundleIdentifier</key><string>com.zarestia.steelscam</string>"
-            "<key>CFBundleName</key><string>Steel's CAM</string>"
-            "<key>CFBundleDisplayName</key><string>Steel's CAM</string>"
+            "<key>CFBundleIdentifier</key><string>com.zarestia.steelsfab</string>"
+            "<key>CFBundleName</key><string>SteelsFab</string>"
+            "<key>CFBundleDisplayName</key><string>SteelsFab</string>"
             f"<key>CFBundleShortVersionString</key><string>{version}</string>"
             f"<key>CFBundleVersion</key><string>{package_version}</string>"
-            "<key>CFBundleExecutable</key><string>SteelsCAM</string>"
+            "<key>CFBundleExecutable</key><string>SteelsFab</string>"
             "<key>CFBundlePackageType</key><string>APPL</string>"
             "</dict></plist>\n",
             encoding="utf-8",
         )
         subprocess.run(
-            ["pkgbuild", "--root", str(Path(directory)), "--identifier", "com.zarestia.steelscam",
+            ["pkgbuild", "--root", str(Path(directory)), "--identifier", "com.zarestia.steelsfab",
              "--version", package_version, "--install-location", "/", str(package)],
             check=True,
             stdout=subprocess.PIPE,
@@ -175,36 +175,36 @@ def make_nfpm_package(
     architecture = {"x64": "amd64", "arm64": "arm64"}[arch]
     nfpm_format = "archlinux" if package_format == "pacman" else "rpm"
     suffix = ".pkg.tar.zst" if package_format == "pacman" else ".rpm"
-    package = output_dir / f"SteelsCAM-{version}-linux-{arch}{suffix}"
+    package = output_dir / f"SteelsFab-{version}-linux-{arch}{suffix}"
     package_version = version.replace("-", ".") if package_format == "rpm" else version.replace("-", "")
-    with tempfile.TemporaryDirectory(prefix="steelscam-nfpm-") as directory:
+    with tempfile.TemporaryDirectory(prefix="steelsfab-nfpm-") as directory:
         root = Path(directory)
-        payload = root / "opt" / "steelscam"
+        payload = root / "opt" / "steelsfab"
         payload.mkdir(parents=True)
         copy_publish_tree(publish_dir, payload)
-        desktop = root / "steelscam.desktop"
+        desktop = root / "steelsfab.desktop"
         desktop.write_text(
-            "[Desktop Entry]\nType=Application\nName=Steel's CAM\n"
-            "Exec=/opt/steelscam/SteelsCAM %F\nTerminal=false\n"
+            "[Desktop Entry]\nType=Application\nName=SteelsFab\n"
+            "Exec=/opt/steelsfab/SteelsFab %F\nTerminal=false\n"
             "Categories=Graphics;Engineering;\n",
             encoding="utf-8",
         )
         config = root / "nfpm.yaml"
         config.write_text(
-            "name: steelscam\n"
+            "name: steelsfab\n"
             f"arch: {architecture}\n"
             "platform: linux\n"
             f"version: {package_version}\n"
             "maintainer: Zarestia-Dev\n"
-            "description: Steel's CAM CAD and CAM application\n"
+            "description: SteelsFab CAD and CAM application\n"
             "section: graphics\n"
             "priority: optional\n"
             "contents:\n"
             f"  - src: {payload}\n"
-            "    dst: /opt/steelscam\n"
+            "    dst: /opt/steelsfab\n"
             "    type: tree\n"
             f"  - src: {desktop}\n"
-            "    dst: /usr/share/applications/steelscam.desktop\n"
+            "    dst: /usr/share/applications/steelsfab.desktop\n"
             "    type: file\n",
             encoding="utf-8",
         )
@@ -219,24 +219,24 @@ def make_nfpm_package(
 
 
 def make_msi(publish_dir: Path, output_dir: Path, version: str, arch: str) -> Path:
-    package = output_dir / f"SteelsCAM-{version}-windows-{arch}.msi"
+    package = output_dir / f"SteelsFab-{version}-windows-{arch}.msi"
     package_version = version.split("-", 1)[0]
     wix_arch = {"x64": "x64", "arm64": "arm64"}[arch]
-    with tempfile.TemporaryDirectory(prefix="steelscam-msi-") as directory:
-        source = Path(directory) / "SteelsCAM.wxs"
+    with tempfile.TemporaryDirectory(prefix="steelsfab-msi-") as directory:
+        source = Path(directory) / "SteelsFab.wxs"
         source.write_text(
             '<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">\n'
-            f'  <Package Name="Steel\'s CAM" Manufacturer="Zarestia-Dev" Version="{package_version}" '
+            f'  <Package Name="SteelsFab" Manufacturer="Zarestia-Dev" Version="{package_version}" '
             'UpgradeCode="F08E0EBD-E476-41F6-83A8-4C4D0E6134FE" Scope="perUser">\n'
-            '    <MajorUpgrade DowngradeErrorMessage="A newer version of Steel\'s CAM is already installed." />\n'
+            '    <MajorUpgrade DowngradeErrorMessage="A newer version of SteelsFab is already installed." />\n'
             '    <MediaTemplate EmbedCab="yes" />\n'
-            '    <Feature Id="Main" Title="Steel\'s CAM" Level="1">\n'
+            '    <Feature Id="Main" Title="SteelsFab" Level="1">\n'
             '      <ComponentGroupRef Id="ApplicationFiles" />\n'
             '    </Feature>\n'
             '  </Package>\n'
             '  <Fragment>\n'
             '    <StandardDirectory Id="LocalAppDataFolder">\n'
-            '      <Directory Id="INSTALLFOLDER" Name="SteelsCAM" />\n'
+            '      <Directory Id="INSTALLFOLDER" Name="SteelsFab" />\n'
             '    </StandardDirectory>\n'
             '    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">\n'
             '      <Files Include="$(var.PayloadDir)\\**" Exclude="$(var.PayloadDir)\\**\\*.pdb" />\n'
@@ -270,7 +270,7 @@ def write_manifest(
     manifest = {
         "schemaVersion": 1,
         "version": version,
-        "product": "SteelsCAM",
+        "product": "SteelsFab",
         "target": target,
         "asset": asset.name,
         "size": asset.stat().st_size,
@@ -333,7 +333,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--arch", choices=("x64", "arm64"), required=True)
     parser.add_argument("--format", choices=sorted(PACKAGE_FORMATS), default="archive")
     parser.add_argument("--target")
-    parser.add_argument("--private-key-base64", default=os.environ.get("STEELSCAM_UPDATE_PRIVATE_KEY_BASE64"))
+    parser.add_argument("--private-key-base64", default=os.environ.get("STEELSFAB_UPDATE_PRIVATE_KEY_BASE64"))
     parser.add_argument("--require-signature", action="store_true")
     return parser.parse_args(argv)
 

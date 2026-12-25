@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Window x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.FrmMessageBoxExtended" x:ClassModifier="internal"
+<Window x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.FrmMessageBoxExtended" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:icons="using:SteelsCAM.Appearance"
+        xmlns:icons="using:SteelsFab.Appearance"
         WindowStartupLocation="CenterOwner" CanResize="False" SizeToContent="Height" Width="445" Classes="fit-work-area"
         ShowInTaskbar="False" Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"
-        Icon="avares://SteelsCAM.CadCam/Assets/app.ico">
+        Icon="avares://SteelsFab.CadCam/Assets/app.ico">
 </Window>

@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Graphics.Geometry;
+using SteelsFab.CadCam.Shared.Graphics.Geometry;
 using System;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class SelectionRectangle(UnitPoint unitPoint2)
     {

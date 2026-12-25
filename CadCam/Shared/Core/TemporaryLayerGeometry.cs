@@ -1,12 +1,12 @@
-using SteelsCAM.CadCam.Shared.Rendering;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.Rendering;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     internal class TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {

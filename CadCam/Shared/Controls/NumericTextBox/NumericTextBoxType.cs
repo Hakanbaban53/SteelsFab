@@ -1,4 +1,4 @@
-namespace SteelsCAM.CadCam.Shared.Controls.NumericTextBox
+namespace SteelsFab.CadCam.Shared.Controls.NumericTextBox
 {
     internal enum NumericTextBoxType
     {

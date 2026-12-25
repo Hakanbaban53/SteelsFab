@@ -1,7 +1,7 @@
-using SteelsCAM.CadCam.Shared.Controls.NumericTextBox;
+using SteelsFab.CadCam.Shared.Controls.NumericTextBox;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class MarkingInputTests
     {

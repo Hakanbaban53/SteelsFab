@@ -1,9 +1,9 @@
-using SteelsCAM.Pipe.Editors;
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Editors;
+using SteelsFab.Pipe.Geometry;
 using System.IO;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class PipeDraftTests
     {
@@ -16,7 +16,7 @@ namespace SteelsCAM.Tests
                 Values = [0, 200, 6, 1000, 0, 350, 0, 37, 120, 4, 80, 4, 0, 350, 4, 50, 3],
                 Branches = [new VesselRadialPipes(80, 120, 350, 0, 37), new VesselRadialPipes(50, 90, 700, 120, 90)]
             };
-            string directory = Directory.CreateTempSubdirectory("steelscam-pipe-draft-").FullName;
+            string directory = Directory.CreateTempSubdirectory("steelsfab-pipe-draft-").FullName;
             string path = Path.Combine(directory, "multi-branch.pipe");
             try
             {
@@ -40,7 +40,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void PipeDraftRejectsAnUnknownEditor()
         {
-            string directory = Directory.CreateTempSubdirectory("steelscam-pipe-draft-editor-").FullName;
+            string directory = Directory.CreateTempSubdirectory("steelsfab-pipe-draft-editor-").FullName;
             string path = Path.Combine(directory, "invalid.pipejob");
             try
             {
@@ -56,7 +56,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void PipeDraftRejectsNonFiniteDimensions()
         {
-            string directory = Directory.CreateTempSubdirectory("steelscam-pipe-draft-invalid-").FullName;
+            string directory = Directory.CreateTempSubdirectory("steelsfab-pipe-draft-invalid-").FullName;
             string path = Path.Combine(directory, "invalid.pipe");
             try
             {

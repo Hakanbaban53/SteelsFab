@@ -1,6 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 
-namespace SteelsCAM.CadCam.Shared.Interfaces
+namespace SteelsFab.CadCam.Shared.Interfaces
 {
     internal interface IShapeMovement
     {

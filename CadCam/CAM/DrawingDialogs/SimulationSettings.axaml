@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:input="using:SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls"
-             x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.SimulationSettings" x:ClassModifier="internal"
+             xmlns:input="using:SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls"
+             x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.SimulationSettings" x:ClassModifier="internal"
              Foreground="{DynamicResource ThemeText}" x:CompileBindings="False">
   <Grid Margin="5">
     <StackPanel Orientation="Vertical" Margin="20,15">

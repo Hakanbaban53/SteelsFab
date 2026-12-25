@@ -1,9 +1,9 @@
-using SteelsCAM.Simulator.Core;
+using SteelsFab.Simulator.Core;
 using System;
 using System.Threading;
 using Android.Media;
 
-namespace SteelsCAM.Simulator.Mobile;
+namespace SteelsFab.Simulator.Mobile;
 
 internal sealed class AndroidAudioOutput : SimulationAudioOutput
 {

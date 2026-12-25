@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.Errors
+namespace SteelsFab.CadCam.Errors
 {
     /// <summary>A DXF element could not be processed.</summary>
     public class DxfElementException : Exception

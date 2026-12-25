@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.Data
+namespace SteelsFab.Data
 {
     /// <summary>Decides which errors an operation boundary may handle.</summary>
     public static class ErrorPolicy

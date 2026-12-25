@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.FrmStockSheetSelection" x:ClassModifier="internal"
+    x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.FrmStockSheetSelection" x:ClassModifier="internal"
     x:Name="frmMain" x:CompileBindings="False" Title="{DynamicResource SelectStockSheet}" Width="1070" Height="635"
     MinWidth="344" MinHeight="290" Classes="fit-work-area" CanResize="True" WindowStartupLocation="CenterOwner"
-    Icon="avares://SteelsCAM.CadCam/Assets/app.ico"
+    Icon="avares://SteelsFab.CadCam/Assets/app.ico"
     Background="{DynamicResource ThemeWindow}" ShowInTaskbar="False">
 </Window>

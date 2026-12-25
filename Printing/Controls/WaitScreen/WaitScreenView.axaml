@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<UserControl x:Class="SteelsCAM.Printing.Controls.WaitScreen.WaitScreenView" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<UserControl x:Class="SteelsFab.Printing.Controls.WaitScreen.WaitScreenView" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <StackPanel Name="LayoutRoot" Background="#00FFFFFF" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
     <Canvas RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Center" VerticalAlignment="Center" Width="48" Height="48" Name="Spinner" Loaded="HandleLoaded" Unloaded="HandleUnloaded">
       <Ellipse Name="C0" Width="8" Height="8" Canvas.Left="0" Canvas.Top="0" Stretch="Fill" Fill="{DynamicResource ThemeText}" Opacity="1.0" />

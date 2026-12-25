@@ -1,7 +1,7 @@
-<UserControl x:Class="SteelsCAM.CadCam.CAM.DrawingDialogs.EditPartQuantityForm" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.CAM.DrawingDialogs.EditPartQuantityForm" x:ClassModifier="internal"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:parts="using:SteelsCAM.CadCam.CAM.Parts"
+    xmlns:parts="using:SteelsFab.CadCam.CAM.Parts"
     x:DataType="parts:IPartInfo"
     Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>

@@ -5,9 +5,9 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Skia.Helpers;
 using SkiaSharp;
-using SteelsCAM.Printing.Paginators;
+using SteelsFab.Printing.Paginators;
 
-namespace SteelsCAM.Printing.Utils
+namespace SteelsFab.Printing.Utils
 {
     internal static class VectorPrintDocument
     {

@@ -1,5 +1,6 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ImportExport;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ImportExport;
+using SteelsFab.Data;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -8,9 +9,9 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
-using SteelsCAM.Localization;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.Shared.DXFLibrary
+namespace SteelsFab.CadCam.Shared.DXFLibrary
 {
     internal partial class Reader : IDisposable
     {
@@ -210,7 +211,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     currentEntityAttributes.PaperSpace = IsNonzero(value);
                     break;
                 case "1001":
-                    readingProductionRole = value.SequenceEqual(EntityDisplayAttributes.ProductionRoleApplication);
+                    readingProductionRole = value.SequenceEqual(EntityDisplayAttributes.ProductionRoleApplication)
+                        || value.SequenceEqual(EntityDisplayAttributes.OriginalProductionRoleApplication);
                     break;
                 case "1070" when currentEntityAttributes != null && readingProductionRole:
                     currentEntityAttributes.ProductionRole = short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short role)
@@ -305,7 +307,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 switch (code)
                 {
                     case "999":
-                        legacySteelCam |= value?.StartsWith(Common.DXFCREATEDBY, StringComparison.OrdinalIgnoreCase) == true;
+                        legacySteelCam |= value?.StartsWith(Common.DXFCREATEDBY, StringComparison.OrdinalIgnoreCase) == true
+                            || value?.StartsWith($"Created By {ProductIdentity.Name} V", StringComparison.OrdinalIgnoreCase) == true;
                         continue;
                     case "9":
                         variable = value;

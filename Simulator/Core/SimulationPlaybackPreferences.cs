@@ -1,11 +1,11 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.Storage;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Storage;
 using System;
-using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
+using ExceptionHelper = SteelsFab.Data.CommonHelpers.ExceptionHelper;
 using ProtoBuf;
-using SteelsCAM.Data.Storage;
+using SteelsFab.Data.Storage;
 
-namespace SteelsCAM.Simulator.Core
+namespace SteelsFab.Simulator.Core
 {
     [ProtoContract]
     internal sealed class SimulationPlaybackPreferences

@@ -19,12 +19,12 @@
     <AssemblyMetadata Include="ApplicationProfileName" Value="$(ApplicationProfileName)" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Data'">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsFab.Data'">
     <AssemblyMetadata Include="ApplicationExecutableName" Value="$(ApplicationExecutableName)" />
     <AssemblyMetadata Include="ApplicationRepositoryUrl" Value="$(ApplicationRepositoryUrl)" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Data' Or $(MSBuildProjectName.StartsWith('SteelsCAM.CadCam')) Or $(MSBuildProjectName.StartsWith('SteelsCAM.Printing'))">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsFab.Data' Or $(MSBuildProjectName.StartsWith('SteelsFab.CadCam')) Or $(MSBuildProjectName.StartsWith('SteelsFab.Printing'))">
     <Compile Include="$(MSBuildThisFileDirectory)Assets\Branding\ProductBuildMetadata.cs" Link="Branding\ProductBuildMetadata.cs" />
   </ItemGroup>
 
@@ -68,7 +68,7 @@
   </PropertyGroup>
 
   <!-- Windows application manifest -->
-  <PropertyGroup Condition="$([System.OperatingSystem]::IsWindows()) And '$(MSBuildProjectName)' == 'SteelsCAM.Desktop'">
+  <PropertyGroup Condition="$([System.OperatingSystem]::IsWindows()) And '$(MSBuildProjectName)' == 'SteelsFab.Desktop'">
     <ApplicationManifest>$(MSBuildThisFileDirectory)Assets\Appearance\CommonControls.manifest</ApplicationManifest>
   </PropertyGroup>
 
@@ -84,12 +84,12 @@
 
   <!-- Project-specific dependency groups -->
   <PropertyGroup>
-    <UsesCadLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">true</UsesCadLibs>
-    <UsesPrintLibs Condition="'$(MSBuildProjectName)' == 'SteelsCAM.Printing'">true</UsesPrintLibs>
+    <UsesCadLibs Condition="'$(MSBuildProjectName)' == 'SteelsFab.CadCam'">true</UsesCadLibs>
+    <UsesPrintLibs Condition="'$(MSBuildProjectName)' == 'SteelsFab.Printing'">true</UsesPrintLibs>
   </PropertyGroup>
 
   <!-- Common resources dependencies -->
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CommonResources' And '$(TargetFramework)' == 'net11.0'">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsFab.CommonResources' And '$(TargetFramework)' == 'net11.0'">
     <PackageReference Include="System.Resources.Extensions" Version="11.0.1" />
   </ItemGroup>
 
@@ -105,14 +105,14 @@
   </ItemGroup>
 
   <!-- CAD geometry dependencies -->
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam'">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsFab.CadCam'">
     <PackageReference Include="NetTopologySuite" Version="2.6.0" />
     <PackageReference Include="netDxf.netstandard" Version="3.0.1" />
     <PackageReference Include="System.Formats.Nrbf" Version="11.0.1" />
   </ItemGroup>
 
   <!-- Serialization dependencies -->
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsCAM.CadCam' Or '$(MSBuildProjectName)' == 'SteelsCAM.Desktop'">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'SteelsFab.CadCam' Or '$(MSBuildProjectName)' == 'SteelsFab.Desktop'">
     <!-- CCA and NEST use AsReference, AsReferenceDefault,
          and DynamicType, which protobuf-net 3.x does not implement. -->
     <PackageReference Include="protobuf-net" Version="2.4.9" />

@@ -1,7 +1,7 @@
 using System;
-using SteelsCAM.Data.Model;
+using SteelsFab.Data.Model;
 
-namespace SteelsCAM.Data.Catalog
+namespace SteelsFab.Data.Catalog
 {
     internal static partial class CatalogDefaults
     {

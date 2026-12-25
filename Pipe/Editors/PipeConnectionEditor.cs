@@ -1,4 +1,4 @@
-using SteelsCAM.Pipe.Geometry;
+using SteelsFab.Pipe.Geometry;
 using System.Globalization;
 using System;
 using System.Collections.Generic;
@@ -10,10 +10,10 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using ConnectionTemplate = SteelsCAM.Pipe.Geometry.PipeConnection.Template;
-using static SteelsCAM.Pipe.Geometry.PipeEditorText;
+using ConnectionTemplate = SteelsFab.Pipe.Geometry.PipeConnection.Template;
+using static SteelsFab.Pipe.Geometry.PipeEditorText;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed class PipeConnectionEditor : UserControl, IDisposable
     {

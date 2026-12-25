@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using System.Xml.Linq;
-using SteelsCAM.CadCam.CAM.Sheets;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.Shared.Core;
 using Xunit;
 
-namespace SteelsCAM.Tests
+namespace SteelsFab.Tests
 {
     public sealed class StockFileTests
     {
@@ -23,7 +23,7 @@ namespace SteelsCAM.Tests
 
             Assert.Equal(2, manager.StockSheetInfos.Count);
             _ = Assert.IsType<StockUsedSheetInfo>(manager.StockSheetInfos[1]);
-            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-stock-");
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelsfab-stock-");
             try
             {
                 string saved = Path.Combine(directory.FullName, "stock.xml");

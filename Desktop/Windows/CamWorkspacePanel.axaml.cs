@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.CAM.Canvases;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal partial class CamWorkspacePanel : UserControl
     {

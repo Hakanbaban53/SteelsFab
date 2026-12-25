@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Canvases;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Canvases;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -9,10 +9,10 @@ using System.Linq;
 using System.Resources;
 using System.Threading;
 using Avalonia.Input;
-using SteelsCAM.CommonResources;
-using SteelsCAM.Data;
+using SteelsFab.CommonResources;
+using SteelsFab.Data;
 
-namespace SteelsCAM.CadCam.Shared.Commands
+namespace SteelsFab.CadCam.Shared.Commands
 {
     internal static class CommonFunction
     {

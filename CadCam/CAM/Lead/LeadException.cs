@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.CAM.Lead
+namespace SteelsFab.CadCam.CAM.Lead
 {
     /// <summary>A lead could not be created.</summary>
     public class LeadException : Exception

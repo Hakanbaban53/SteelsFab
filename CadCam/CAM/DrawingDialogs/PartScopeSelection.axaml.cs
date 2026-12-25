@@ -1,4 +1,4 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System.Diagnostics;
 using System;
 using System.Globalization;
@@ -6,9 +6,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using ApplyMode = SteelsCAM.CadCam.Shared.Core.CommonEnums.ApplyOperationMode;
+using ApplyMode = SteelsFab.CadCam.Shared.Core.CommonEnums.ApplyOperationMode;
 
-namespace SteelsCAM.CadCam.CAM.DrawingDialogs
+namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal partial class PartScopeSelection : UserControl
     {
@@ -35,9 +35,9 @@ namespace SteelsCAM.CadCam.CAM.DrawingDialogs
             Selection = mode;
             if (showLeadPreviews)
             {
-                option1.Child = new SteelsCAM.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.OnlyCurrentPart);
-                option2.Child = new SteelsCAM.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.SamePositionParts);
-                option3.Child = new SteelsCAM.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.AllIdenticalParts);
+                option1.Child = new SteelsFab.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.OnlyCurrentPart);
+                option2.Child = new SteelsFab.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.SamePositionParts);
+                option3.Child = new SteelsFab.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.AllIdenticalParts);
             }
         }
 

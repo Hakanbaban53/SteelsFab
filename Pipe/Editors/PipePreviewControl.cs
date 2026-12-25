@@ -1,5 +1,5 @@
-using SteelsCAM.Pipe.Geometry;
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.Pipe.Geometry;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -13,11 +13,11 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Styling;
-using SteelsCAM.Appearance;
-using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
+using SteelsFab.Appearance;
+using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 using RasterColor = System.Drawing.Color;
 
-namespace SteelsCAM.Pipe.Editors
+namespace SteelsFab.Pipe.Editors
 {
     internal sealed class PipePreviewControl : SceneView
     {

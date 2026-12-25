@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
+namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 {
     internal class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
     {

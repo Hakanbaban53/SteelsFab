@@ -1,6 +1,6 @@
 using System;
 
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal interface IBusyIndicator
     {

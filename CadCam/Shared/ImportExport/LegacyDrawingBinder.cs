@@ -1,10 +1,10 @@
-﻿using SteelsCAM.CadCam.Shared.Core;
+﻿using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace SteelsCAM.CadCam.Shared.ImportExport
+namespace SteelsFab.CadCam.Shared.ImportExport
 {
     internal static partial class LegacyDrawingBinder
     {
@@ -237,6 +237,10 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
             ["SteelsCAM.DrawingGeometry.SizeF"] = typeof(Shared.Graphics.Geometry.SizeF)
         };
 
+        // The product was called SteelsCAM, and its drawings carry that prefix in type and assembly names.
+        private const string OriginalPrefix = "SteelsCAM.";
+        private const string CurrentPrefix = "SteelsFab.";
+
         [GeneratedRegex(@"SteelsCAM(\.\w+)+(`\d+)?")]
         private static partial Regex TypeName();
 
@@ -262,11 +266,22 @@ namespace SteelsCAM.CadCam.Shared.ImportExport
 
             // Generic arguments and arrays carry further type names inside this one.
             string updated = TypeName().Replace(typeName, match =>
-                RenamedTypes.TryGetValue(match.Value, out Type? current) ? current.FullName! : match.Value);
+                RenamedTypes.TryGetValue(match.Value, out Type? current) ? current.FullName! : CurrentName(match.Value));
             // Enumerations nested in CommonEnums used to start with a lower case "e".
             updated = LegacyEnumName().Replace(updated, "CommonEnums+E");
 
-            return updated == typeName ? null : Type.GetType($"{updated}, {assemblyName}", throwOnError: false);
+            return updated == typeName ? null : Type.GetType($"{updated}, {CurrentAssembly(assemblyName)}", throwOnError: false);
+        }
+
+        private static string CurrentName(string name)
+        {
+            return name.StartsWith(OriginalPrefix, StringComparison.Ordinal) ? CurrentPrefix + name[OriginalPrefix.Length..] : name;
+        }
+
+        private static string CurrentAssembly(string assemblyName)
+        {
+            string name = new AssemblyName(assemblyName).Name!;
+            return name.StartsWith(OriginalPrefix, StringComparison.Ordinal) ? CurrentName(name) : assemblyName;
         }
     }
 

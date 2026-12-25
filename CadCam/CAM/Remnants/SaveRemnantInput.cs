@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.CAM.Sheets;
+using SteelsFab.CadCam.CAM.Sheets;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace SteelsCAM.CadCam.CAM.Remnants
+namespace SteelsFab.CadCam.CAM.Remnants
 {
     internal class SaveRemnantInput
     {

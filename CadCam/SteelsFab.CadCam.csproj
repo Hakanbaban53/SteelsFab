@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>SteelsCAM.CadCam</AssemblyName>
+    <AssemblyName>SteelsFab.CadCam</AssemblyName>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <PropertyGroup>
@@ -13,16 +13,16 @@
     <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
     <PackageReference Include="Silk.NET.OpenGLES" Version="2.23.0" />
     <EmbeddedResource Include="Shared/Graphics/Scene3D/Shaders/*.glsl" LogicalName="Scene3D.%(Filename)%(Extension)" />
-    <InternalsVisibleTo Include="SteelsCAM.Pipe" />
-    <InternalsVisibleTo Include="SteelsCAM.AndroidGraphics" />
+    <InternalsVisibleTo Include="SteelsFab.Pipe" />
+    <InternalsVisibleTo Include="SteelsFab.AndroidGraphics" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.2" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <AvaloniaResource Include="../Assets/Icons/Vector/detecterror.svg;../Assets/Icons/Vector/help.svg;../Assets/Icons/Vector/about.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/new.svg;../Assets/Icons/Vector/new-job.svg;../Assets/Icons/Vector/save.svg;../Assets/Icons/Vector/saveas.svg;../Assets/Icons/Vector/printer.svg;../Assets/Icons/Vector/select-shape.svg;../Assets/Icons/Vector/copy-as-array.svg;../Assets/Icons/Vector/dimensions.svg;../Assets/Icons/Vector/linear-dimension.svg;../Assets/Icons/Vector/h-dimension.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/v-dimension.svg;../Assets/Icons/Vector/aligned-dimension.svg;../Assets/Icons/Vector/angular-dimension.svg;../Assets/Icons/Vector/d-dimension.svg;../Assets/Icons/Vector/mark.svg;../Assets/Icons/Vector/add-part.svg;../Assets/Icons/Vector/autonest-remaining-shapes.svg;../Assets/Icons/Vector/make-group.svg;../Assets/Icons/Vector/move-origin.svg;../Assets/Icons/Vector/save-sheet-stockholding.svg;../Assets/Icons/Vector/open-sheet-stockholding.svg;../Assets/Icons/Vector/cut-edge.svg;../Assets/Icons/Vector/not-cut-edge.svg;../Assets/Icons/Vector/changecuttingdirection.svg;../Assets/Icons/Vector/text-vector.svg;../Assets/Icons/Vector/close.svg" Link="CommandIcons/%(Filename)%(Extension)" />
-    <ProjectReference Include="..\Resources\SteelsCAM.CommonResources.csproj" />
-    <ProjectReference Include="..\Data\SteelsCAM.Data.csproj" />
-    <ProjectReference Include="..\Localization\SteelsCAM.Localization.csproj" />
+    <ProjectReference Include="..\Resources\SteelsFab.CommonResources.csproj" />
+    <ProjectReference Include="..\Data\SteelsFab.Data.csproj" />
+    <ProjectReference Include="..\Localization\SteelsFab.Localization.csproj" />
     <AvaloniaResource Include="../Assets/Icons/Vector/folder.svg;../Assets/Icons/Vector/open.svg;../Assets/Icons/Vector/diskdrive.svg;../Assets/Icons/Vector/new-folder.svg;../Assets/Icons/Vector/delete-folder.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/deletered.svg;../Assets/Icons/Vector/zoomwindow.svg;../Assets/Icons/Vector/undo.svg;../Assets/Icons/Vector/redo.svg;../Assets/Icons/Vector/move.svg;../Assets/Icons/Vector/copy-shape.svg;../Assets/Icons/Vector/rotate.svg;../Assets/Icons/Vector/smart-dimensions.svg;../Assets/Icons/Vector/calculator.svg;../Assets/Icons/Vector/mouse-right-click.svg;../Assets/Icons/Vector/modify-lead.svg;../Assets/Icons/Vector/convert-to-line-arc.svg;../Assets/Icons/Vector/delete-lead.svg;../Assets/Icons/Vector/last-cut-edge.svg;../Assets/Icons/Vector/bevel-edge-lead.svg" Link="CommandIcons/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Assets/Icons/Vector/strategy-vertical.svg;../Assets/Icons/Vector/strategy-vertical-alternate.svg;../Assets/Icons/Vector/strategy-horizontal.svg;../Assets/Icons/Vector/strategy-horizontal-alternate.svg;../Assets/Icons/Vector/strategy-around-contour.svg;../Assets/Icons/Vector/x-right-icon.svg;../Assets/Icons/Vector/x-left-icon.svg;../Assets/Icons/Vector/y-top.svg;../Assets/Icons/Vector/y-bottom.svg;../Assets/Icons/Vector/preview-common-cut-part.svg;../Assets/Icons/Vector/preview-common-cut-slice.svg" Link="CommandIcons/%(Filename)%(Extension)" />
@@ -48,7 +48,7 @@
     <AvaloniaResource Include="../Assets/Icons/Interface/flagicons/*.svg" Link="CommandIcons/CurrencyFlags/%(Filename)%(Extension)" />
     <AvaloniaResource Include="Shared/Fonts/stencil.ttf" Link="fonts/stencil.ttf" />
     <AvaloniaResource Include="../Assets/Icons/Vector/preview-gap-error.svg;../Assets/Icons/Vector/preview-intersection-error.svg;../Assets/Icons/Vector/preview-overlap-error.svg;../Assets/Icons/Vector/preview-outer-contour-error.svg" Link="CommandIcons/%(Filename)%(Extension)" />
-    <ProjectReference Include="..\Printing\SteelsCAM.Printing.csproj" />
+    <ProjectReference Include="..\Printing\SteelsFab.Printing.csproj" />
   </ItemGroup>
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
@@ -57,7 +57,7 @@
   </ItemGroup>
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>SteelsCAM.Tests</_Parameter1>
+      <_Parameter1>SteelsFab.Tests</_Parameter1>
     </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
       <_Parameter1>$(ApplicationExecutableName)Simulator</_Parameter1>

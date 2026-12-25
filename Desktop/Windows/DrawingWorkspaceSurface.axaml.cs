@@ -1,10 +1,10 @@
-using SteelsCAM.CadCam.CAD.Canvases;
-using SteelsCAM.CadCam.CAM.Canvases;
-using SteelsCAM.CadCam.Shared.Controls.RulerControl;
+using SteelsFab.CadCam.CAD.Canvases;
+using SteelsFab.CadCam.CAM.Canvases;
+using SteelsFab.CadCam.Shared.Controls.RulerControl;
 using Avalonia.Automation;
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop.Windows
+namespace SteelsFab.Desktop.Windows
 {
     internal sealed partial class DrawingWorkspaceSurface : UserControl
     {

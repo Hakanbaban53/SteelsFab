@@ -1,10 +1,10 @@
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
-using SteelsCAM.Data.Storage;
-using SteelsCAM.Localization;
+using SteelsFab.Data.Storage;
+using SteelsFab.Localization;
 
-namespace SteelsCAM.CadCam.Shared.DrawingDialogs
+namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal partial class DisplaySettings : UserControl
     {

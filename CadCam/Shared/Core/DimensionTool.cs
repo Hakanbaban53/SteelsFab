@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.CAM.Bevel;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.CAM.Bevel;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Diagnostics;
 using System;
 using System.Collections.Generic;
@@ -8,10 +8,10 @@ using System.Linq;
 using System.Text;
 using netDxf;
 using netDxf.Entities;
-using SteelsCAM.CadCam.Shared.DXFLibrary;
+using SteelsFab.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.Shared.Core
+namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
     // The original CCA dimension type is still supported alongside CompositeDimensionTool.
@@ -102,7 +102,7 @@ namespace SteelsCAM.CadCam.Shared.Core
             return $"{DimensionParam.DimensionType}: First Point:{DimensionParam.DimensionReferencePoint1} Second Point: {DimensionParam.DimensionReferencePoint2} Dimension Value: {DimensionParam.DimensionText}";
         }
 
-        public override SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF GetRectangle()
+        public override SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF GetRectangle()
         {
             return RectangleHelper.GetFullBoundingRectangle(DimensionParam.DimensionObjects ?? throw new UnreachableException("DimensionObjects has no value."));
         }
@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam.Shared.Core
                     LineTool? object2 = DimensionParam.Object2 as LineTool;
                     dimension.Object1 = @object;
                     dimension.Object2 = object2;
-                    dimension.ArcDefinitionPoint = new SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole);
+                    dimension.ArcDefinitionPoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole);
                     dimension.SetData(DimensionParam.DimensionType);
                 }
             }
@@ -225,8 +225,8 @@ namespace SteelsCAM.CadCam.Shared.Core
                     num = curveTool.CurveParam.Radius;
                 }
                 UnitPoint unitPoint2 = CircleHelper.PointOnCircleAtAngle(unitPoint, 0.0 - num, lineTool.LineParam.Angle);
-                dimension.CircumferencePoint = new SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF(lineTool.LineParam.EndPoint.XWhole, lineTool.LineParam.EndPoint.YWhole);
-                dimension.OppositeCircumferencePoint = new SteelsCAM.CadCam.Shared.Graphics.Geometry.PointF(unitPoint2.XWhole, unitPoint2.YWhole);
+                dimension.CircumferencePoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(lineTool.LineParam.EndPoint.XWhole, lineTool.LineParam.EndPoint.YWhole);
+                dimension.OppositeCircumferencePoint = new SteelsFab.CadCam.Shared.Graphics.Geometry.PointF(unitPoint2.XWhole, unitPoint2.YWhole);
                 dimension.SetData(DimensionParam.DimensionType);
             }
             return dimension;

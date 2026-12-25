@@ -1,5 +1,5 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.Data;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.Data;
 using System;
 using System.IO;
 using System.Numerics;
@@ -12,7 +12,7 @@ using Avalonia.Platform;
 using Avalonia.Threading;
 using RectangleF = System.Drawing.RectangleF;
 
-namespace SteelsCAM.CadCam.Shared.Rendering
+namespace SteelsFab.CadCam.Shared.Rendering
 {
     internal class DrawingCanvasSurface : Control
     {
@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
         private Vector2 lastPointer;
         private bool hasPointer;
         private bool hasInitialView;
-        private SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF? pendingFit;
+        private SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF? pendingFit;
         private bool isReadyForRendering;
         private Cursor? canvasCursor;
         private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
@@ -619,7 +619,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
 
         public bool UpdateViewPort()
         {
-            SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF bounds = CanvasRenderTarget is { IsReady: true } target
+            SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF bounds = CanvasRenderTarget is { IsReady: true } target
                 ? CanvasViewport.VisibleBounds(target.Transform, ClientSize.Width, ClientSize.Height)
                 : default;
             bool result = ViewPort.Location.X != bounds.X || ViewPort.Location.Y != bounds.Y;
@@ -627,7 +627,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
             return result;
         }
 
-        public void SetFitToWindow(SteelsCAM.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF1)
+        public void SetFitToWindow(SteelsFab.CadCam.Shared.Graphics.Geometry.RectangleF rectangleF1)
         {
             if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
             {
@@ -713,7 +713,7 @@ namespace SteelsCAM.CadCam.Shared.Rendering
 
         private static Cursor LoadCursor(string name, PixelPoint hotSpot)
         {
-            using Stream stream = AssetLoader.Open(new Uri("avares://SteelsCAM.CadCam/Cursors/" + name));
+            using Stream stream = AssetLoader.Open(new Uri("avares://SteelsFab.CadCam/Cursors/" + name));
             using Bitmap bitmap = new(stream);
             return new Cursor(bitmap, hotSpot);
         }

@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:SteelsCAM.CadCam.Shared.DrawingDialogs"
-        x:Class="SteelsCAM.CadCam.Shared.Core.FrmQuadrantObjectsViewer" x:ClassModifier="internal" Height="600" Width="600"
+        xmlns:local="using:SteelsFab.CadCam.Shared.DrawingDialogs"
+        x:Class="SteelsFab.CadCam.Shared.Core.FrmQuadrantObjectsViewer" x:ClassModifier="internal" Height="600" Width="600"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Loaded="Window_Loaded">
   <Grid>
     <local:UcPreviewImage x:Name="imgPreview" Margin="1" />

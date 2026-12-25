@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Reflection;
 
-namespace SteelsCAM.Branding
+namespace SteelsFab.Branding
 {
     internal static class ProductBuildMetadata
     {

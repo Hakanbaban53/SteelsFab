@@ -1,4 +1,4 @@
-<UserControl x:Class="SteelsCAM.CadCam.Shared.DrawingDialogs.DrawingInputForm" x:ClassModifier="internal"
+<UserControl x:Class="SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputForm" x:ClassModifier="internal"
         xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <UserControl.Styles>
     <Style Selector="TextBlock.input-label">

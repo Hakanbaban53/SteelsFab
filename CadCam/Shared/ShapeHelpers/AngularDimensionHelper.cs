@@ -1,13 +1,13 @@
-using DimensionParameter = SteelsCAM.CadCam.Shared.Core.DimensionParameter;
-using SteelsCAM.CadCam.Shared.Core;
+using DimensionParameter = SteelsFab.CadCam.Shared.Core.DimensionParameter;
+using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
-using SteelsCAM.CadCam.CAD.Commands;
+using SteelsFab.CadCam.CAD.Commands;
 
-namespace SteelsCAM.CadCam.Shared.ShapeHelpers
+namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class AngularDimensionHelper
     {

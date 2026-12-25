@@ -1,8 +1,8 @@
-using SteelsCAM.CadCam.Shared.Core;
-using SteelsCAM.CadCam.Shared.ShapeHelpers;
+using SteelsFab.CadCam.Shared.Core;
+using SteelsFab.CadCam.Shared.ShapeHelpers;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.CAD.Input.InputParamClasses
+namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
 {
     internal class ArcInputParameter : ShapeEditInputParameters
     {
