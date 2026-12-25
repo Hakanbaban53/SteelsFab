@@ -4577,7 +4577,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         IDrawObject drawObject21 = drawObjects[num10];
                         if (drawObject20.ShapeParam.HasBevel(bevelCuttingType) && drawObject21.ShapeParam.HasBevel(bevelCuttingType))
                         {
-                            if (!BevelShapeHelper.Smethod12(bevelCuttingType, drawObject20, drawObject21))
+                            if (!BevelShapeHelper.HaveSameBevelAngleAndHeight(bevelCuttingType, drawObject20, drawObject21))
                             {
                                 drawObject19 = null;
                                 thirdDrawObjects.Add(drawObject20);

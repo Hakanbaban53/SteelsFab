@@ -517,7 +517,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double double_ = -1.0;
                 if (originalSideObject == curve)
                 {
-                    double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint.Type);
+                    double_ = BevelShapeHelper.GetBevelOffset(originalSideObject, leadPoint.Type);
                 }
                 if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
@@ -555,7 +555,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_3 = -1.0;
             if (originalSideObject2 == curve)
             {
-                double_3 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint.Type);
+                double_3 = BevelShapeHelper.GetBevelOffset(originalSideObject2, leadPoint.Type);
             }
             if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
             {
@@ -597,7 +597,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double double_ = -1.0;
                 if (originalSideObject == curve)
                 {
-                    double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint.Type);
+                    double_ = BevelShapeHelper.GetBevelOffset(originalSideObject, leadPoint.Type);
                 }
                 if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
@@ -642,7 +642,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_3 = -1.0;
             if (originalSideObject2 == curve)
             {
-                double_3 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint.Type);
+                double_3 = BevelShapeHelper.GetBevelOffset(originalSideObject2, leadPoint.Type);
             }
             if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
             {
@@ -792,7 +792,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double double_ = -1.0;
                 if (originalSideObject == curve)
                 {
-                    double_ = BevelShapeHelper.Smethod10(originalSideObject, leadPoint.Type);
+                    double_ = BevelShapeHelper.GetBevelOffset(originalSideObject, leadPoint.Type);
                 }
                 if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
@@ -829,7 +829,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_3 = -1.0;
             if (originalSideObject2 == curve)
             {
-                double_3 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint.Type);
+                double_3 = BevelShapeHelper.GetBevelOffset(originalSideObject2, leadPoint.Type);
             }
             if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
             {
@@ -883,7 +883,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double double_2 = -1.0;
                 if (originalSideObject == curve)
                 {
-                    double_2 = BevelShapeHelper.Smethod10(originalSideObject, leadPoint.Type);
+                    double_2 = BevelShapeHelper.GetBevelOffset(originalSideObject, leadPoint.Type);
                 }
                 if (originalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
@@ -927,7 +927,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double double_4 = -1.0;
             if (originalSideObject2 == curve)
             {
-                double_4 = BevelShapeHelper.Smethod10(originalSideObject2, leadPoint.Type);
+                double_4 = BevelShapeHelper.GetBevelOffset(originalSideObject2, leadPoint.Type);
             }
             if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
             {

@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 List<IDrawObject> drawObjects = [.. camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().SelectMany(shape =>
                 {
                     List<IDrawObject> drawingObjects = shape.GetDrawingObjects();
-                    if (BevelShapeHelper.Smethod15(shape) is { } bevelObjects)
+                    if (BevelShapeHelper.GetBevelDrawObjects(shape) is { } bevelObjects)
                     {
                         drawingObjects.AddRange(bevelObjects);
                     }

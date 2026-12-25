@@ -12,7 +12,7 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         public static void Assign(IDrawObject drawingObject, IBevel newBevel, ref bool changed)
         {
-            if (!BevelShapeHelper.bool_0 && drawingObject.ShapeParam.IsGeneratedObject())
+            if (!BevelShapeHelper.includeGeneratedObjects && drawingObject.ShapeParam.IsGeneratedObject())
             {
                 return;
             }

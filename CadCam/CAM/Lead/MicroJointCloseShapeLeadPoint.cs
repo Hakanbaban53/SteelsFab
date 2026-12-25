@@ -58,7 +58,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 CloseShapeTool cuttingContour = CreateCuttingContour(DrawObjects, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
                 cuttingContour.IsOuterShape = closeShapeTool.IsOuterShape;
-                BevelShapeHelper.Smethod8(cuttingContour, closeShapeTool);
+                BevelShapeHelper.CopyBevelCloseShapes(cuttingContour, closeShapeTool);
                 DrawObjects = MergeBevelToSideWhileSideIsZero(cuttingContour);
             }
             StartAtBottomRight(closeShapeTool, DrawObjects);
@@ -104,7 +104,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 CloseShapeTool cuttingContour = CreateCuttingContour(DrawObjects, closeShapeTool.CloseShapeCuttingSequence, bool_0: true);
                 cuttingContour.IsOuterShape = closeShapeTool.IsOuterShape;
-                BevelShapeHelper.Smethod8(cuttingContour, closeShapeTool);
+                BevelShapeHelper.CopyBevelCloseShapes(cuttingContour, closeShapeTool);
                 DrawObjects = MergeBevelToSideWhileSideIsZero(cuttingContour);
             }
             StartAtPoint(DrawObjects, mousePoint, double0);

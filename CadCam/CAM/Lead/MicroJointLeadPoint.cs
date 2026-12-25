@@ -481,7 +481,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                             break;
                         }
-                        double num8 = BevelShapeHelper.Smethod11(drawObject);
+                        double num8 = BevelShapeHelper.GetTransitionBevelOffset(drawObject);
                         num += num8;
                         LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
                         double shapeAngle = lineSegmentFragmentFromCurve.LineParam.Angle;
@@ -517,7 +517,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                             break;
                         }
-                        double num4 = BevelShapeHelper.Smethod11(drawObject);
+                        double num4 = BevelShapeHelper.GetTransitionBevelOffset(drawObject);
                         num += num4;
                         double double_ = shapeAngle + 90.0;
                         if ((leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW && !bool_0) || (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW && bool_0))

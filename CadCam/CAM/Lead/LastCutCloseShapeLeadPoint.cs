@@ -1560,7 +1560,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         return null;
                     }
                     List<CloseShapeTool> closeShapes = [];
-                    closeShapes = BevelShapeHelper.Smethod14(closeShapeFromShapes.CloseShapeParam.DrawingObjects);
+                    closeShapes = BevelShapeHelper.GroupIntoCloseShapes(closeShapeFromShapes.CloseShapeParam.DrawingObjects);
                     if (closeShapes == null)
                     {
                         return null;
@@ -1577,7 +1577,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     return null;
                 }
-                List<CloseShapeTool> thirdCloseShapes = BevelShapeHelper.Smethod14(thirdCloseShapeFromShapes.CloseShapeParam.DrawingObjects);
+                List<CloseShapeTool> thirdCloseShapes = BevelShapeHelper.GroupIntoCloseShapes(thirdCloseShapeFromShapes.CloseShapeParam.DrawingObjects);
                 if (thirdCloseShapes == null)
                 {
                     return null;

@@ -157,7 +157,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return result;
             }
             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(firstCloseShape);
-            BevelShapeHelper.Smethod20(firstCloseShape);
+            BevelShapeHelper.ConvertToNormal(firstCloseShape);
             return result;
         }
 

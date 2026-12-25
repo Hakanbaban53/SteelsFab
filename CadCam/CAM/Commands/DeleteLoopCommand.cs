@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if ((flag = LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool_, clickedLoop, @class.IDrawObject_1 as CloseShapeTool)) && BevelShapeHelper.HasBevelParameters(closeShapeTool_))
                 {
                     GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool_);
-                    BevelShapeHelper.Smethod20(closeShapeTool_);
+                    BevelShapeHelper.ConvertToNormal(closeShapeTool_);
                 }
                 cAMShapeTool_.UpdateMeasurementsAndLocation();
                 ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool0: true);
@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if ((flag4 = (@class.BevelCuttingType_0 == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop, @class.IDrawObject_1 as CloseShapeTool) : LoopHelper.DeleteLoopsManually(@class.BevelCuttingType_0, closeShapeTool, clickedLoop)) && BevelShapeHelper.HasBevelParameters(closeShapeTool))
                             {
                                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
-                                BevelShapeHelper.Smethod20(closeShapeTool);
+                                BevelShapeHelper.ConvertToNormal(closeShapeTool);
                             }
                             cAMShapeTool_.UpdateMeasurementsAndLocation();
                         }
@@ -362,7 +362,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (BevelShapeHelper.HasBevelParameters(closeShapeTool))
                         {
                             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
-                            BevelShapeHelper.Smethod20(closeShapeTool);
+                            BevelShapeHelper.ConvertToNormal(closeShapeTool);
                         }
                         LoopHelper.UpdateSelectedLeadDrawing(selectedLeadPoint, closeShapeTool);
                     }

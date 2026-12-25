@@ -214,19 +214,19 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 {
                                     bevelCuttingType = BevelCuttingType.Bottom;
                                 }
-                                BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, bevelCuttingType, bool1: true);
+                                BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, bevelCuttingType, isOffset: true);
                                 switch (bevelCuttingType)
                                 {
                                     case BevelCuttingType.Top:
                                         if (item.Key.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.ShapeParam.Bevel != null && drawObject2.ShapeParam.Bevel.OffsetBottomBevel))
                                         {
-                                            BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, BevelCuttingType.Bottom, bool1: true);
+                                            BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, BevelCuttingType.Bottom, isOffset: true);
                                         }
                                         break;
                                     case BevelCuttingType.Bottom:
                                         if (item.Key.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.ShapeParam.Bevel != null && drawObject2.ShapeParam.Bevel.OffsetTopBevel))
                                         {
-                                            BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, BevelCuttingType.Top, bool1: true);
+                                            BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, BevelCuttingType.Top, isOffset: true);
                                         }
                                         break;
                                     case BevelCuttingType.Side:
@@ -320,10 +320,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             switch (bevelCuttingType)
             {
                 case BevelCuttingType.Top:
-                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Top, bevel.TopAngle, bevel.TopHeight, secondDrawObjects);
+                    list = BevelShapeHelper.FindEdgesWithBevel(BevelCuttingType.Top, bevel.TopAngle, bevel.TopHeight, secondDrawObjects);
                     break;
                 case BevelCuttingType.Bottom:
-                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Bottom, bevel.BottomAngle, bevel.BottomHeight, secondDrawObjects);
+                    list = BevelShapeHelper.FindEdgesWithBevel(BevelCuttingType.Bottom, bevel.BottomAngle, bevel.BottomHeight, secondDrawObjects);
                     break;
                 case BevelCuttingType.Side:
                 default:

@@ -88,7 +88,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 CloseShapeTool cuttingContour = CreateCuttingContour(DrawObjects, closeShape.CloseShapeCuttingSequence, bool_0: true);
                 cuttingContour.IsOuterShape = closeShape.IsOuterShape;
-                BevelShapeHelper.Smethod8(cuttingContour, closeShape);
+                BevelShapeHelper.CopyBevelCloseShapes(cuttingContour, closeShape);
                 DrawObjects = MergeBevelToSideWhileSideIsZero(cuttingContour);
             }
             if (HasSideAndBevelTransition(closeShape))

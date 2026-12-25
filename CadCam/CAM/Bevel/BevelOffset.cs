@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             camshapeTool0.NeedToPreviewBevel = false;
             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
-            BevelShapeHelper.Smethod20(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+            BevelShapeHelper.ConvertToNormal(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
             if (!RemoveBevel(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bool3, camshapeTool0.UniqueID, bool4))
             {
                 return false;
@@ -42,7 +42,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closedShapeInnerObject);
-                BevelShapeHelper.Smethod20(closedShapeInnerObject);
+                BevelShapeHelper.ConvertToNormal(closedShapeInnerObject);
                 if (RemoveBevel(closedShapeInnerObject, bool3, camshapeTool0.UniqueID, bool4))
                 {
                     Smethod1(closedShapeInnerObject);
@@ -73,7 +73,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 CloseShapeTool otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closeShape);
                 Smethod13(otherCloseShape);
                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(otherCloseShape);
-                BevelShapeHelper.Smethod20(otherCloseShape);
+                BevelShapeHelper.ConvertToNormal(otherCloseShape);
                 bool flag;
                 if (flag = Smethod3(BevelCuttingType.Top, otherCloseShape))
                 {
@@ -167,7 +167,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     }
                 }
             }
-            BevelShapeHelper.Smethod22(list);
+            BevelShapeHelper.ConvertToNormal(list);
         }
 
         private static CloseShapeTool? Smethod2(CloseShapeTool closeShape, BevelCuttingType bevelCuttingType, bool bool_3)
@@ -260,7 +260,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             {
                 return false;
             }
-            if (BevelShapeHelper.bool_0 && edges.Any(edge => edge.ShapeParam is { IsGenerated: true, Bevel: null }))
+            if (BevelShapeHelper.includeGeneratedObjects && edges.Any(edge => edge.ShapeParam is { IsGenerated: true, Bevel: null }))
             {
                 return false;
             }

@@ -768,7 +768,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     _ = LoopHelper.DeleteLoopsAutomatic(camShape.CAMShapeParam.ClosedShapeOuterLayer);
                 }
                 GeneratedCurveAddRemoveHelper.AddGeneratedCurvesExtended(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), CurrentCanvas.ConfigurationSettings.CuttingOffset);
-                BevelShapeHelper.Smethod21(camShape.CAMShapeParam.ClosedShapeOuterLayer);
+                BevelShapeHelper.RestoreGenerated(camShape.CAMShapeParam.ClosedShapeOuterLayer);
                 if (flag)
                 {
                     LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
@@ -863,13 +863,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             bevelCuttingType = BevelCuttingType.Bottom;
                         }
-                        BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, bevelCuttingType, bool1: true);
+                        BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, bevelCuttingType, isOffset: true);
                         switch (bevelCuttingType)
                         {
                             case BevelCuttingType.Top:
                                 if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetBottomBevel))
                                 {
-                                    BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Bottom, bool1: true);
+                                    BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Bottom, isOffset: true);
                                 }
                                 else
                                 {
@@ -879,7 +879,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             case BevelCuttingType.Bottom:
                                 if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetTopBevel))
                                 {
-                                    BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Top, bool1: true);
+                                    BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Top, isOffset: true);
                                 }
                                 else
                                 {
@@ -893,8 +893,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (removalType == 3)
                     {
-                        BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Top, bool1: true);
-                        BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Bottom, bool1: true);
+                        BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Top, isOffset: true);
+                        BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Bottom, isOffset: true);
                     }
                     BevelOffset.CurrentCanvas = CurrentCanvas;
                     _ = BevelOffset.RemoveBevel(closeShapeTool, bool_3: false, camShape.UniqueID, bool_4: true);
@@ -1093,13 +1093,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             bevelCuttingType = BevelCuttingType.Bottom;
                         }
-                        BevelShapeHelper.UpdateOffsetBevelProperty(key, bevelCuttingType, bool1: true);
+                        BevelShapeHelper.UpdateOffsetBevelProperty(key, bevelCuttingType, isOffset: true);
                         switch (bevelCuttingType)
                         {
                             case BevelCuttingType.Top:
                                 if (key.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetBottomBevel))
                                 {
-                                    BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Bottom, bool1: true);
+                                    BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Bottom, isOffset: true);
                                 }
                                 else
                                 {
@@ -1109,7 +1109,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             case BevelCuttingType.Bottom:
                                 if (key.CloseShapeParam.DrawingObjects.Any(edge => edge.ShapeParam.Bevel != null && edge.ShapeParam.Bevel.OffsetTopBevel))
                                 {
-                                    BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Top, bool1: true);
+                                    BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Top, isOffset: true);
                                 }
                                 else
                                 {
@@ -1123,8 +1123,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (removalType == 3)
                     {
-                        BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Top, bool1: true);
-                        BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Bottom, bool1: true);
+                        BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Top, isOffset: true);
+                        BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Bottom, isOffset: true);
                     }
                     BevelOffset.CurrentCanvas = CurrentCanvas;
                     _ = BevelOffset.RemoveBevel(key, bool_3: false, uniqueID, bool_4: true);
