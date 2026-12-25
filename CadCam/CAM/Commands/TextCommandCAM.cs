@@ -35,11 +35,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public CommonEnums.TextMarkOperationType OperationType { get; set; }
 
-        public TextCommandCAM(TextCommand.TextToolsCommandType textToolsCommandType1, CommonEnums.TextMarkOperationType textMarkOperationType1)
+        public TextCommandCAM(TextCommand.TextToolsCommandType commandType, CommonEnums.TextMarkOperationType operationType)
         {
-            CommandType = textToolsCommandType1;
+            CommandType = commandType;
             CaptureSnapPoint = true;
-            OperationType = textMarkOperationType1;
+            OperationType = operationType;
         }
 
         public override bool CanExecute()
@@ -48,10 +48,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvasView = CurrentCanvas as CamCanvas;
             if (OperationType == CommonEnums.TextMarkOperationType.InsertTextMark)
             {
-                if ((wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).DataModel.SelectedCount == 0 && (wPFCamCanvas.RemnantShapes.IsNullOrEmpty() || wPFCamCanvas.RemnantShapes.Where(remnant => remnant.IsValidRemnant).ToList().IsNullOrEmpty()))
+                if ((camCanvasView ?? throw new UnreachableException("camCanvasView has no value.")).DataModel.SelectedCount == 0 && (camCanvasView.RemnantShapes.IsNullOrEmpty() || camCanvasView.RemnantShapes.Where(remnant => remnant.IsValidRemnant).ToList().IsNullOrEmpty()))
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     CurrentCanvas.SetCommand(new SelectCommand());
@@ -64,7 +64,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return false;
                 }
             }
-            else if (OperationType == CommonEnums.TextMarkOperationType.DeleteTextMark && (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).RemanantMarkingTexts.IsNullOrEmpty())
+            else if (OperationType == CommonEnums.TextMarkOperationType.DeleteTextMark && (camCanvasView ?? throw new UnreachableException("camCanvasView has no value.")).RemanantMarkingTexts.IsNullOrEmpty())
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return false;
@@ -80,21 +80,21 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (OperationType == CommonEnums.TextMarkOperationType.InsertTextMark)
             {
-                double num = mousePoint.XWhole.RoundToThreePrecision();
+                double xLocation = mousePoint.XWhole.RoundToThreePrecision();
                 double yLocation = mousePoint.YWhole.RoundToThreePrecision();
-                UnitPoint unitPoint = new(num, yLocation);
-                CAMShapeTool? cAMShapeTool = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().FirstOrDefault();
-                if (cAMShapeTool == null)
+                UnitPoint location = new(xLocation, yLocation);
+                CAMShapeTool? part = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().FirstOrDefault();
+                if (part == null)
                 {
                     return;
                 }
-                if (!((CAMShapeParameter)cAMShapeTool.ShapeParam).RequireClosedShapeOuterLayer().IsPointInsideContour(unitPoint))
+                if (!((CAMShapeParameter)part.ShapeParam).RequireClosedShapeOuterLayer().IsPointInsideContour(location))
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
                 }
                 TextToolInputData textToolInputData = (TextToolInputData)(InputParam ?? throw new UnreachableException("InputParam has no value."));
-                textToolInputData.XLocation = num;
+                textToolInputData.XLocation = xLocation;
                 textToolInputData.YLocation = yLocation;
                 textToolInputData.IsPickLocationPoint = false;
                 InputParam = textToolInputData;
@@ -110,13 +110,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     else
                     {
-                        Method_1((CamCanvas)CurrentCanvas);
+                        MarkRemnant((CamCanvas)CurrentCanvas);
                     }
                 }
             }
             else if (OperationType == CommonEnums.TextMarkOperationType.DeleteTextMark)
             {
-                Method18(mousePoint);
+                DeleteTextMarkAt(mousePoint);
             }
             else
             {
@@ -127,21 +127,21 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public override async void Execute()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            if (!(wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).RemnantShapes.IsNullOrEmpty())
+            CamCanvas? camCanvasView = CurrentCanvas as CamCanvas;
+            if (!(camCanvasView ?? throw new UnreachableException("camCanvasView has no value.")).RemnantShapes.IsNullOrEmpty())
             {
                 TextMarkCommandType = TextMarkType.OnRemnantArea;
             }
             else
             {
-                if (wPFCamCanvas.DataModel.SelectedCount <= 0)
+                if (camCanvasView.DataModel.SelectedCount <= 0)
                 {
                     return;
                 }
                 TextMarkCommandType = TextMarkType.OnPart;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            Method16();
+            EnsureTextInput();
             if (!await EditTextSettings(InputParam ?? throw new UnreachableException("InputParam has no value.")).ConfigureAwait(true))
             {
                 return;
@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else if (!((TextToolInputData)InputParam).IsPickLocationPoint)
             {
-                Method_1((CamCanvas)CurrentCanvas);
+                MarkRemnant((CamCanvas)CurrentCanvas);
             }
         }
 
@@ -175,9 +175,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            MarkingFailType markingFailtype_ = MarkingFailType.None;
-            List<CloseShapeTool>? list_ = [];
-            UnitPoint unitPoint_ = new(textToolInputData.XLocation, textToolInputData.YLocation);
+            MarkingFailType failType = MarkingFailType.None;
+            List<CloseShapeTool>? markings = [];
+            UnitPoint location = new(textToolInputData.XLocation, textToolInputData.YLocation);
             CommonEnums.ApplyOperationMode mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode).ConfigureAwait(true);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
             {
@@ -189,26 +189,26 @@ namespace SteelsFab.CadCam.CAM.Commands
             switch (ApplyOperationMode)
             {
                 case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                    _ = Method7(camShape, unitPoint_, out markingFailtype_, out list_);
+                    _ = MarkCurrentPart(camShape, location, out failType, out markings);
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    _ = Method7(camShape, unitPoint_, out markingFailtype_, out list_);
-                    if (!list_.IsNullOrEmpty())
+                    _ = MarkCurrentPart(camShape, location, out failType, out markings);
+                    if (!markings.IsNullOrEmpty())
                     {
-                        List<CAMShapeTool> camShapes = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
-                                                     where cAMShapeTool.UniqueID != camShape.UniqueID
-                                                     select cAMShapeTool];
-                        Method8(camShape, camShapes, ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts, list_, unitPoint_);
+                        List<CAMShapeTool> camShapes = [.. from other in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
+                                                     where other.UniqueID != camShape.UniqueID
+                                                     select other];
+                        MarkOtherParts(camShape, camShapes, ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts, markings, location);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    _ = Method7(camShape, unitPoint_, out markingFailtype_, out list_);
-                    if (!list_.IsNullOrEmpty())
+                    _ = MarkCurrentPart(camShape, location, out failType, out markings);
+                    if (!markings.IsNullOrEmpty())
                     {
-                        List<CAMShapeTool> otherCamShapes = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
-                                                     where cAMShapeTool.UniqueID != camShape.UniqueID
-                                                     select cAMShapeTool];
-                        Method8(camShape, otherCamShapes, ApplyOperationMode != CommonEnums.ApplyOperationMode.AllIdenticalParts, list_, unitPoint_);
+                        List<CAMShapeTool> otherCamShapes = [.. from other in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
+                                                     where other.UniqueID != camShape.UniqueID
+                                                     select other];
+                        MarkOtherParts(camShape, otherCamShapes, ApplyOperationMode != CommonEnums.ApplyOperationMode.AllIdenticalParts, markings, location);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
@@ -218,20 +218,20 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void Method_1(CamCanvas camCanvas)
+        private void MarkRemnant(CamCanvas camCanvas)
         {
             if (InputParam is not TextToolInputData textToolInputData)
             {
                 return;
             }
-            VectorTextParam? vectorTextParam = Method17(textToolInputData);
-            MarkingFailType markingFailtype_ = MarkingFailType.None;
+            VectorTextParam? vectorTextParam = ToVectorTextParam(textToolInputData);
+            MarkingFailType failType = MarkingFailType.None;
             _ = new List<CloseShapeTool>();
             if (vectorTextParam == null)
             {
                 return;
             }
-            List<CloseShapeTool> list = [];
+            List<CloseShapeTool> markings = [];
             RemnantTextInputParam remnantTextInputParam = new()
             {
                 FontAngle = vectorTextParam.FontAngle,
@@ -246,8 +246,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             try
             {
                 List<IDrawObject>? drawObjects = [];
-                UnitPoint unitPoint = new(textToolInputData.XLocation, textToolInputData.YLocation);
-                drawObjects = Method3(unitPoint, vectorTextParam);
+                UnitPoint location = new(textToolInputData.XLocation, textToolInputData.YLocation);
+                drawObjects = CreateVectorText(location, vectorTextParam);
                 if (drawObjects.IsNullOrEmpty())
                 {
                     return;
@@ -256,33 +256,33 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                 });
-                list = MarkingHelper.GetMarkingShapes(drawObjects);
-                if (!list.IsNullOrEmpty())
+                markings = MarkingHelper.GetMarkingShapes(drawObjects);
+                if (!markings.IsNullOrEmpty())
                 {
-                    if (!Method2(camCanvas, list, out markingFailtype_) && markingFailtype_ != MarkingFailType.None)
+                    if (!FitsRemnant(camCanvas, markings, out failType) && failType != MarkingFailType.None)
                     {
-                        string string_ = (markingFailtype_ == MarkingFailType.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT");
-                        _ = CurrentCanvas.ShowCommandDialog(string_, CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                        _ = list.ToList();
-                        list.Clear();
+                        string message = (failType == MarkingFailType.MarkingTextFailed) ? CommonFunction.GetUIMessage("REMNANT_MARKING_NOT_ALLOW") : CommonFunction.GetUIMessage("MARKING_OUT_OF_REMNANT");
+                        _ = CurrentCanvas.ShowCommandDialog(message, CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                        _ = markings.ToList();
+                        markings.Clear();
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                         CurrentCanvas.SetCommand(new SelectCommand());
                         return;
                     }
-                    TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(list, textInputParameter, unitPoint));
+                    TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(markings, textInputParameter, location));
                     camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                     camCanvas.AddTextMark(textmarkShape, bool12: true);
                     camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
                 CurrentCanvas.SetCommand(new SelectCommand());
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(caught);
             }
         }
 
-        public static void CreateAndAddRemnantTextsToCanvas(CamCanvas wpfcamCanvas0, IReadOnlyList<RemnantTextMarkInfo> remnantTextMarkInfos)
+        public static void CreateAndAddRemnantTextsToCanvas(CamCanvas camCanvas, IReadOnlyList<RemnantTextMarkInfo> remnantTextMarkInfos)
         {
             if (remnantTextMarkInfos.IsNullOrEmpty())
             {
@@ -290,27 +290,27 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             try
             {
-                ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-                wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                foreach (RemnantTextMarkInfo item in remnantTextMarkInfos)
+                ArgumentNullException.ThrowIfNull(camCanvas);
+                camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                foreach (RemnantTextMarkInfo info in remnantTextMarkInfos)
                 {
-                    List<CloseShapeTool> list = [];
+                    List<CloseShapeTool> markings = [];
                     try
                     {
                         List<IDrawObject>? drawObjects = [];
-                        UnitPoint location = item.Location;
+                        UnitPoint location = info.Location;
                         VectorTextParam vectorTextParam = new()
                         {
-                            FontAngle = (item.TextInputParameter ?? throw new UnreachableException("TextInputParameter has no value.")).FontAngle,
-                            FontHeight = item.TextInputParameter.FontHeight,
-                            SkewAngle = item.TextInputParameter.SkewAngle,
-                            Text = item.TextInputParameter.Text ?? throw new UnreachableException("Text has no value."),
-                            TextWidth = item.TextInputParameter.TextWidth,
-                            Units = item.TextInputParameter.Units,
-                            VectorTextType = item.TextInputParameter.VectorTextType
+                            FontAngle = (info.TextInputParameter ?? throw new UnreachableException("TextInputParameter has no value.")).FontAngle,
+                            FontHeight = info.TextInputParameter.FontHeight,
+                            SkewAngle = info.TextInputParameter.SkewAngle,
+                            Text = info.TextInputParameter.Text ?? throw new UnreachableException("Text has no value."),
+                            TextWidth = info.TextInputParameter.TextWidth,
+                            Units = info.TextInputParameter.Units,
+                            VectorTextType = info.TextInputParameter.VectorTextType
                         };
-                        VectorTextParam vectorTextParam_ = vectorTextParam;
-                        drawObjects = Method3(location, vectorTextParam_);
+                        VectorTextParam textParam = vectorTextParam;
+                        drawObjects = CreateVectorText(location, textParam);
                         if (drawObjects.IsNullOrEmpty())
                         {
                             return;
@@ -319,27 +319,27 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                         });
-                        list = MarkingHelper.GetMarkingShapes(drawObjects);
-                        if (!list.IsNullOrEmpty())
+                        markings = MarkingHelper.GetMarkingShapes(drawObjects);
+                        if (!markings.IsNullOrEmpty())
                         {
-                            TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(list, item.TextInputParameter, location));
-                            wpfcamCanvas0.AddTextMark(textmarkShape, bool12: true);
+                            TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(markings, info.TextInputParameter, location));
+                            camCanvas.AddTextMark(textmarkShape, bool12: true);
                         }
                     }
-                    catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+                    catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
                     {
-                        ExceptionHelper.LogError(exception_);
+                        ExceptionHelper.LogError(caught);
                     }
                 }
-                wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
-            catch (Exception exception_2) when (ErrorPolicy.IsRecoverable(exception_2))
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
-                ExceptionHelper.LogError(exception_2);
+                ExceptionHelper.LogError(caught);
             }
         }
 
-        private bool Method2(CamCanvas camCanvas, List<CloseShapeTool> closeShapes, out MarkingFailType markingFailType)
+        private bool FitsRemnant(CamCanvas camCanvas, List<CloseShapeTool> closeShapes, out MarkingFailType markingFailType)
         {
             markingFailType = MarkingFailType.None;
             if (closeShapes.IsNullOrEmpty())
@@ -347,8 +347,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
             StockHelper.DummyUsedSheetInfo? dummyUsedSheetInfo = StockHelper.Smethod7(camCanvas);
-            RectangleLight boundingRectangleLightCached = RectangleHelper.GetBoundingRectangleLightCached(closeShapes);
-            bool result = false;
+            RectangleLight bounds = RectangleHelper.GetBoundingRectangleLightCached(closeShapes);
+            bool fits = false;
             if (dummyUsedSheetInfo == null)
             {
                 markingFailType = MarkingFailType.MarkingTextFailed;
@@ -356,32 +356,32 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             foreach (CloseShapeTool reusableCloseShape in dummyUsedSheetInfo.ReusableCloseShapes)
             {
-                CAMShapeTool? camshapeTool_ = CAMShapeTool.CreateCAMShape(reusableCloseShape);
-                if (camshapeTool_ != null && Method5(boundingRectangleLightCached, camshapeTool_, out markingFailType))
+                CAMShapeTool? sheetPart = CAMShapeTool.CreateCAMShape(reusableCloseShape);
+                if (sheetPart != null && FitsSheet(bounds, sheetPart, out markingFailType))
                 {
-                    result = true;
+                    fits = true;
                 }
             }
-            return result;
+            return fits;
         }
 
-        private static List<IDrawObject>? Method3(UnitPoint unitPoint, VectorTextParam vectorTextParam)
+        private static List<IDrawObject>? CreateVectorText(UnitPoint unitPoint, VectorTextParam vectorTextParam)
         {
             List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint, vectorTextParam);
             return vectorTextDrawObjs.Count == 0 ? null : vectorTextDrawObjs;
         }
 
-        private static bool Method4(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape, bool bool_3)
+        private static bool IsSamePartFamily(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape, bool requireSameRotation)
         {
             if (firstCamShape.FamilyId != secondCamShape.FamilyId)
             {
                 return false;
             }
-            if (bool_3)
+            if (requireSameRotation)
             {
-                double double_ = firstCamShape.RotationAngle % 360.0;
-                double double_2 = secondCamShape.RotationAngle % 360.0;
-                if (!double_.EqualsInPrecision(double_2, 1.0))
+                double firstAngle = firstCamShape.RotationAngle % 360.0;
+                double secondAngle = secondCamShape.RotationAngle % 360.0;
+                if (!firstAngle.EqualsInPrecision(secondAngle, 1.0))
                 {
                     return false;
                 }
@@ -389,47 +389,47 @@ namespace SteelsFab.CadCam.CAM.Commands
             return true;
         }
 
-        private bool Method5(RectangleLight boundingRectangleLightCached, CAMShapeTool camShape, out MarkingFailType markingFailType)
+        private bool FitsSheet(RectangleLight bounds, CAMShapeTool camShape, out MarkingFailType markingFailType)
         {
             markingFailType = MarkingFailType.None;
-            CamCanvas sheetRectange = (CamCanvas)CurrentCanvas;
-            RectangleLight secondRectangleLight = CanvasCommandHelper.SetSheetRectange(sheetRectange);
-            return Smethod0(camShape, boundingRectangleLightCached, secondRectangleLight, out markingFailType);
+            CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
+            RectangleLight sheetBounds = CanvasCommandHelper.SetSheetRectange(camCanvas);
+            return CheckMarkingPlacement(camShape, bounds, sheetBounds, out markingFailType);
         }
 
-        private bool Method7(CAMShapeTool camShape, UnitPoint unitPoint, out MarkingFailType markingFailType, out List<CloseShapeTool>? closeShapes)
+        private bool MarkCurrentPart(CAMShapeTool camShape, UnitPoint unitPoint, out MarkingFailType markingFailType, out List<CloseShapeTool>? closeShapes)
         {
             closeShapes = [];
             markingFailType = MarkingFailType.None;
-            Dictionary<string, List<CloseShapeTool>> dictionary = [];
+            Dictionary<string, List<CloseShapeTool>> markingsByPart = [];
             try
             {
-                double num = camShape.RotationAngle + camShape.RotationAngleAdjusted;
-                camShape.RotateShape(0.0 - num, camShape.CenterOfGravityPoint);
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint, camShape.CenterOfGravityPoint, 0.0 - num);
-                closeShapes = Method_12(rotatedPoint);
+                double rotation = camShape.RotationAngle + camShape.RotationAngleAdjusted;
+                camShape.RotateShape(0.0 - rotation, camShape.CenterOfGravityPoint);
+                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint, camShape.CenterOfGravityPoint, 0.0 - rotation);
+                closeShapes = CreateMarkingShapes(rotatedPoint);
                 if (closeShapes.IsNullOrEmpty())
                 {
                     return false;
                 }
-                List<CloseShapeTool> otherCloseShapes = [];
-                closeShapes.ForEach(closeShapeTool_0 =>
+                List<CloseShapeTool> added = [];
+                closeShapes.ForEach(shape =>
                 {
-                    CloseShapeTool item = closeShapeTool_0.CloneWithSameId();
-                    camShape.CAMShapeParam.MarkingShapes.Add(item);
-                    otherCloseShapes.Add(item);
+                    CloseShapeTool copy = shape.CloneWithSameId();
+                    camShape.CAMShapeParam.MarkingShapes.Add(copy);
+                    added.Add(copy);
                 });
                 closeShapes.Clear();
-                closeShapes.AddRange(otherCloseShapes);
-                RectangleLight boundingRectangleLightCached = RectangleHelper.GetBoundingRectangleLightCached(closeShapes.Cast<CloseShapeTool>().ToList());
-                if (!Method5(boundingRectangleLightCached, camShape, out markingFailType))
+                closeShapes.AddRange(added);
+                RectangleLight bounds = RectangleHelper.GetBoundingRectangleLightCached(closeShapes.Cast<CloseShapeTool>().ToList());
+                if (!FitsSheet(bounds, camShape, out markingFailType))
                 {
-                    camShape.RotateShape(num, camShape.CenterOfGravityPoint);
+                    camShape.RotateShape(rotation, camShape.CenterOfGravityPoint);
                     if (markingFailType == MarkingFailType.MarkingShapeIsBigger)
                     {
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_NOTFIT"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                        List<CloseShapeTool> thirdCloseShapes = [.. closeShapes];
-                        _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(closeShapeTool_0 => thirdCloseShapes.Any(closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id));
+                        List<CloseShapeTool> tooBig = [.. closeShapes];
+                        _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(shape => tooBig.Any(markingShape => markingShape.Id == shape.Id));
                         closeShapes.Clear();
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                         return false;
@@ -439,8 +439,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         MessageBoxResult dialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("MARKING_INTERSECT_HOLE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.OkCancel, MessageBoxIcon.Warning);
                         if (dialogResult == MessageBoxResult.Cancel)
                         {
-                            List<CloseShapeTool> fourthCloseShapes = [.. closeShapes];
-                            _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(closeShapeTool_0 => fourthCloseShapes.Any(closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id));
+                            List<CloseShapeTool> rejected = [.. closeShapes];
+                            _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(shape => rejected.Any(markingShape => markingShape.Id == shape.Id));
                             closeShapes.Clear();
                             return false;
                         }
@@ -448,112 +448,112 @@ namespace SteelsFab.CadCam.CAM.Commands
                     else if (markingFailType == MarkingFailType.MarkingShapeIsOutOfShape)
                     {
                         _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("MARKING_OUT_OF_SHAPE"), CommonFunction.GetUIMessage("MARKING_OPERATION_FAIL"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-                        List<CloseShapeTool> list_4 = [.. closeShapes];
-                        _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(closeShapeTool_0 => list_4.Any(closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id));
+                        List<CloseShapeTool> outside = [.. closeShapes];
+                        _ = camShape.CAMShapeParam.MarkingShapes.RemoveAll(shape => outside.Any(markingShape => markingShape.Id == shape.Id));
                         closeShapes.Clear();
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
                         return false;
                     }
                 }
-                camShape.RotateShape(num, camShape.CenterOfGravityPoint);
+                camShape.RotateShape(rotation, camShape.CenterOfGravityPoint);
                 camShape.SetDirtyFlagOn();
                 camShape.UpdateMeasurementsAndLocation();
-                List<CloseShapeTool> list_5 = [.. closeShapes];
-                List<CloseShapeTool> value = [.. camShape.CAMShapeParam.MarkingShapes.Where(closeShapeTool_0 => list_5.Any(closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id))];
-                dictionary.Add(camShape.UniqueID, value);
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoTextMark(dictionary));
+                List<CloseShapeTool> placed = [.. closeShapes];
+                List<CloseShapeTool> partMarkings = [.. camShape.CAMShapeParam.MarkingShapes.Where(shape => placed.Any(markingShape => markingShape.Id == shape.Id))];
+                markingsByPart.Add(camShape.UniqueID, partMarkings);
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoTextMark(markingsByPart));
                 CurrentCanvas.DoInvalidate();
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(caught);
                 return false;
             }
             return true;
         }
 
-        private void Method8(CAMShapeTool camShape, List<CAMShapeTool>? camShapes, bool bool_3, List<CloseShapeTool> closeShapes, UnitPoint unitPoint)
+        private void MarkOtherParts(CAMShapeTool camShape, List<CAMShapeTool>? camShapes, bool requireSameRotation, List<CloseShapeTool> closeShapes, UnitPoint unitPoint)
         {
             if (closeShapes.IsNullOrEmpty() || camShapes.IsNullOrEmpty())
             {
                 return;
             }
-            Dictionary<string, List<CloseShapeTool>> dictionary = [];
+            Dictionary<string, List<CloseShapeTool>> markingsByPart = [];
             try
             {
                 for (int i = 0; i < camShapes.Count; i++)
                 {
-                    CAMShapeTool cAMShapeTool = camShapes[i];
-                    if (Method4(cAMShapeTool, camShape, bool_3) && cAMShapeTool.UniqueID != camShape.UniqueID)
+                    CAMShapeTool part = camShapes[i];
+                    if (IsSamePartFamily(part, camShape, requireSameRotation) && part.UniqueID != camShape.UniqueID)
                     {
-                        List<CloseShapeTool>? list = Method10(camShape, cAMShapeTool, unitPoint);
-                        if (!list.IsNullOrEmpty())
+                        List<CloseShapeTool>? markings = AddMarkingToPart(camShape, part, unitPoint);
+                        if (!markings.IsNullOrEmpty())
                         {
-                            List<CloseShapeTool> source = list;
-                            dictionary.Add(cAMShapeTool.UniqueID, [.. source]);
+                            List<CloseShapeTool> source = markings;
+                            markingsByPart.Add(part.UniqueID, [.. source]);
                         }
                     }
                 }
-                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoTextMark(dictionary));
+                CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoTextMark(markingsByPart));
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.OperationFailed);
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(caught);
             }
             CurrentCanvas.DoInvalidate();
         }
 
-        private List<CloseShapeTool>? Method10(CAMShapeTool firstCamShape, CAMShapeTool secondCamShape, UnitPoint unitPoint_1)
+        private List<CloseShapeTool>? AddMarkingToPart(CAMShapeTool source, CAMShapeTool target, UnitPoint point)
         {
-            List<CloseShapeTool> closeShapes = [];
+            List<CloseShapeTool> added = [];
             try
             {
-                double num = firstCamShape.RotationAngle + firstCamShape.RotationAngleAdjusted;
-                firstCamShape.RotateShape(0.0 - num, firstCamShape.CenterOfGravityPoint);
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, firstCamShape.CenterOfGravityPoint, 0.0 - num);
-                UnitPoint unitPoint = new(firstCamShape.BoundingBox.Left, firstCamShape.BoundingBox.Top);
-                UnitPoint otherUnitPoint = rotatedPoint - unitPoint;
-                firstCamShape.RotateShape(num, firstCamShape.CenterOfGravityPoint);
-                double degree = secondCamShape.RotationAngle + secondCamShape.RotationAngleAdjusted;
-                secondCamShape.RotateShape(0.0 - degree, secondCamShape.CenterOfGravityPoint);
-                UnitPoint thirdUnitPoint = new(secondCamShape.BoundingBox.Left, secondCamShape.BoundingBox.Top);
-                UnitPoint fourthUnitPoint = thirdUnitPoint + otherUnitPoint;
-                List<CloseShapeTool>? list = Method_12(fourthUnitPoint);
-                if (list.IsNullOrEmpty())
+                double rotation = source.RotationAngle + source.RotationAngleAdjusted;
+                source.RotateShape(0.0 - rotation, source.CenterOfGravityPoint);
+                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(point, source.CenterOfGravityPoint, 0.0 - rotation);
+                UnitPoint sourceCorner = new(source.BoundingBox.Left, source.BoundingBox.Top);
+                UnitPoint offset = rotatedPoint - sourceCorner;
+                source.RotateShape(rotation, source.CenterOfGravityPoint);
+                double targetRotation = target.RotationAngle + target.RotationAngleAdjusted;
+                target.RotateShape(0.0 - targetRotation, target.CenterOfGravityPoint);
+                UnitPoint targetCorner = new(target.BoundingBox.Left, target.BoundingBox.Top);
+                UnitPoint targetPoint = targetCorner + offset;
+                List<CloseShapeTool>? markings = CreateMarkingShapes(targetPoint);
+                if (markings.IsNullOrEmpty())
                 {
                     return null;
                 }
-                list.ForEach(closeShape =>
+                markings.ForEach(closeShape =>
                 {
-                    secondCamShape.CAMShapeParam.MarkingShapes.Add(closeShape);
-                    closeShapes.Add(closeShape);
+                    target.CAMShapeParam.MarkingShapes.Add(closeShape);
+                    added.Add(closeShape);
                 });
-                secondCamShape.RotateShape(degree, secondCamShape.CenterOfGravityPoint);
-                secondCamShape.SetDirtyFlagOn();
+                target.RotateShape(targetRotation, target.CenterOfGravityPoint);
+                target.SetDirtyFlagOn();
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(caught);
             }
-            return closeShapes;
+            return added;
         }
 
-        private List<CloseShapeTool>? Method_12(UnitPoint unitPoint)
+        private List<CloseShapeTool>? CreateMarkingShapes(UnitPoint unitPoint)
         {
             if (InputParam == null)
             {
                 return null;
             }
-            List<CloseShapeTool> list = [];
-            TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
-            VectorTextParam? vectorTextParam = Method17(textToolInputData_);
+            List<CloseShapeTool> markings = [];
+            TextToolInputData? textInput = InputParam as TextToolInputData;
+            VectorTextParam? vectorTextParam = ToVectorTextParam(textInput);
             if (vectorTextParam == null)
             {
                 return null;
             }
-            List<IDrawObject>? drawObjects = Method3(unitPoint, vectorTextParam);
+            List<IDrawObject>? drawObjects = CreateVectorText(unitPoint, vectorTextParam);
             if (drawObjects.IsNullOrEmpty())
             {
                 return null;
@@ -562,8 +562,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
             });
-            list = MarkingHelper.GetMarkingShapes(drawObjects);
-            return list ?? null;
+            markings = MarkingHelper.GetMarkingShapes(drawObjects);
+            return markings ?? null;
         }
 
         private async Task<bool> EditTextSettings(object input)
@@ -575,11 +575,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
             InputParam = input;
-            Method14(InputParam);
+            ApplyFont(InputParam);
             return true;
         }
 
-        private static void Method14(object inputParam)
+        private static void ApplyFont(object inputParam)
         {
             if (inputParam != null && inputParam is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
             {
@@ -588,7 +588,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void Method16()
+        private void EnsureTextInput()
         {
             switch (CommandType)
             {
@@ -609,7 +609,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static VectorTextParam? Method17(TextToolInputData? textToolInputData)
+        private static VectorTextParam? ToVectorTextParam(TextToolInputData? textToolInputData)
         {
             if (textToolInputData == null)
             {
@@ -635,29 +635,29 @@ namespace SteelsFab.CadCam.CAM.Commands
                 (CommandEnums.CommandStatusExtended.Step1, "INPUT_TEXT_VARIABLE"));
         }
 
-        private static bool Smethod0(CAMShapeTool camShape, RectangleLight firstRectangleLight, RectangleLight secondRectangleLight, out MarkingFailType markingFailType)
+        private static bool CheckMarkingPlacement(CAMShapeTool camShape, RectangleLight textBounds, RectangleLight sheetBounds, out MarkingFailType markingFailType)
         {
             markingFailType = MarkingFailType.None;
-            List<IDrawObject> list =
+            List<IDrawObject> lines =
             [
-                LineTool.GetLine(new LineParameter(new UnitPoint(firstRectangleLight.Left, firstRectangleLight.Top), new UnitPoint(firstRectangleLight.Right, firstRectangleLight.Top))),
-                LineTool.GetLine(new LineParameter(new UnitPoint(firstRectangleLight.Right, firstRectangleLight.Top), new UnitPoint(firstRectangleLight.Right, firstRectangleLight.Bottom))),
-                LineTool.GetLine(new LineParameter(new UnitPoint(firstRectangleLight.Right, firstRectangleLight.Bottom), new UnitPoint(firstRectangleLight.Left, firstRectangleLight.Bottom))),
-                LineTool.GetLine(new LineParameter(new UnitPoint(firstRectangleLight.Left, firstRectangleLight.Bottom), new UnitPoint(firstRectangleLight.Left, firstRectangleLight.Top))),
+                LineTool.GetLine(new LineParameter(new UnitPoint(textBounds.Left, textBounds.Top), new UnitPoint(textBounds.Right, textBounds.Top))),
+                LineTool.GetLine(new LineParameter(new UnitPoint(textBounds.Right, textBounds.Top), new UnitPoint(textBounds.Right, textBounds.Bottom))),
+                LineTool.GetLine(new LineParameter(new UnitPoint(textBounds.Right, textBounds.Bottom), new UnitPoint(textBounds.Left, textBounds.Bottom))),
+                LineTool.GetLine(new LineParameter(new UnitPoint(textBounds.Left, textBounds.Bottom), new UnitPoint(textBounds.Left, textBounds.Top))),
             ];
-            CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(list)
+            CloseShapeTool outline = CloseShapeTool.CreateCloseShapeFromShapes(lines)
                 ?? throw new InvalidOperationException("The text outline must contain drawing objects.");
-            CloseShapeTool closeShapeTool = closeShapeTool_.CloneWithSameId();
+            CloseShapeTool rotatedOutline = outline.CloneWithSameId();
             double degree = camShape.RotationAngle + camShape.RotationAngleAdjusted;
-            UnitPoint referencePoint = new(firstRectangleLight.Left, firstRectangleLight.Top);
-            closeShapeTool.RotateShape(degree, referencePoint);
-            return Smethod1(closeShapeTool_, closeShapeTool, [camShape], firstRectangleLight, secondRectangleLight, out markingFailType);
+            UnitPoint referencePoint = new(textBounds.Left, textBounds.Top);
+            rotatedOutline.RotateShape(degree, referencePoint);
+            return CheckMarkingAgainstParts(outline, rotatedOutline, [camShape], textBounds, sheetBounds, out markingFailType);
         }
 
-        private static bool Smethod1(CloseShapeTool closeShape, CloseShapeTool sideShape, List<CAMShapeTool>? camShapes, RectangleLight firstRectangleLight, RectangleLight secondRectangleLight, out MarkingFailType markingFailType)
+        private static bool CheckMarkingAgainstParts(CloseShapeTool outline, CloseShapeTool rotatedOutline, List<CAMShapeTool>? camShapes, RectangleLight textBounds, RectangleLight sheetBounds, out MarkingFailType markingFailType)
         {
             markingFailType = MarkingFailType.None;
-            if (!Utils.IsInsideSheet(firstRectangleLight, secondRectangleLight))
+            if (!Utils.IsInsideSheet(textBounds, sheetBounds))
             {
                 markingFailType = MarkingFailType.MarkingShapeIsBigger;
                 return false;
@@ -666,35 +666,35 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            List<CAMShapeTool> source = [.. camShapes];
-            CloseShapeTool? closeShapeTool = null;
+            List<CAMShapeTool> parts = [.. camShapes];
+            CloseShapeTool? bevelOutline = null;
             bool checkBothSideShapes = false;
-            bool flag = false;
-            List<CanvasCommandHelper.PreparedDataShape> source2 = [.. source.Select(CanvasCommandHelper.PrepareSideData)];
-            if (flag = BevelShapeHelper.HasBevelCloseShape(sideShape, BevelCuttingType.Bottom))
+            bool hasBottomBevel = false;
+            List<CanvasCommandHelper.PreparedDataShape> preparedParts = [.. parts.Select(CanvasCommandHelper.PrepareSideData)];
+            if (hasBottomBevel = BevelShapeHelper.HasBevelCloseShape(rotatedOutline, BevelCuttingType.Bottom))
             {
-                closeShapeTool = sideShape.BottomBevelCloseShape;
-                checkBothSideShapes = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShape);
+                bevelOutline = rotatedOutline.BottomBevelCloseShape;
+                checkBothSideShapes = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(outline);
             }
-            CanvasCommandHelper.PreparedData preparedData = new()
+            CanvasCommandHelper.PreparedData prepared = new()
             {
-                SideShape = sideShape,
-                SideBevelShape = closeShapeTool,
+                SideShape = rotatedOutline,
+                SideBevelShape = bevelOutline,
                 CheckBothSideShapes = checkBothSideShapes,
-                ShapeHasBottomBevel = flag
+                ShapeHasBottomBevel = hasBottomBevel
             };
-            CanvasCommandHelper.PreparedData outer = preparedData;
-            CanvasCommandHelper.PreparedDataShape preparedDataShape = new()
+            CanvasCommandHelper.PreparedData text = prepared;
+            CanvasCommandHelper.PreparedDataShape textShape = new()
             {
-                Outer = outer
+                Outer = text
             };
             bool result = false;
-            List<CanvasCommandHelper.PreparedDataShape> list = [.. source2];
-            for (int num = 0; num < list.Count; num++)
+            List<CanvasCommandHelper.PreparedDataShape> candidates = [.. preparedParts];
+            for (int i = 0; i < candidates.Count; i++)
             {
-                CanvasCommandHelper.PreparedDataShape preparedDataShape2 = list[num];
-                CanvasCommandHelper.PreparedData outer2 = preparedDataShape2.Outer;
-                switch (CanvasCommandHelper.CheckIntersection(sideShape, closeShapeTool, outer2.SideShape, outer2.SideBevelShape, checkBothSideShapes, flag, outer2.CheckBothSideShapes, outer2.ShapeHasBottomBevel))
+                CanvasCommandHelper.PreparedDataShape candidate = candidates[i];
+                CanvasCommandHelper.PreparedData part = candidate.Outer;
+                switch (CanvasCommandHelper.CheckIntersection(rotatedOutline, bevelOutline, part.SideShape, part.SideBevelShape, checkBothSideShapes, hasBottomBevel, part.CheckBothSideShapes, part.ShapeHasBottomBevel))
                 {
                     case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
                         markingFailType = MarkingFailType.MarkingShapeIsOutOfShape;
@@ -702,9 +702,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     case IntersectionDetectionHelper.IntersectionResult.IsInside:
                         markingFailType = MarkingFailType.None;
                         result = true;
-                        foreach (CanvasCommandHelper.PreparedData item in preparedDataShape2.Inner)
+                        foreach (CanvasCommandHelper.PreparedData hole in candidate.Inner)
                         {
-                            switch (CanvasCommandHelper.CheckIntersection(sideShape, closeShapeTool, item.SideShape, item.SideBevelShape, checkBothSideShapes, flag, item.CheckBothSideShapes, item.ShapeHasBottomBevel))
+                            switch (CanvasCommandHelper.CheckIntersection(rotatedOutline, bevelOutline, hole.SideShape, hole.SideBevelShape, checkBothSideShapes, hasBottomBevel, hole.CheckBothSideShapes, hole.ShapeHasBottomBevel))
                             {
                                 case IntersectionDetectionHelper.IntersectionResult.NoIntersection:
                                     markingFailType = MarkingFailType.None;
@@ -732,47 +732,47 @@ namespace SteelsFab.CadCam.CAM.Commands
             return result;
         }
 
-        private void Method18(UnitPoint unitPoint)
+        private void DeleteTextMarkAt(UnitPoint unitPoint)
         {
-            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            TextMarkTool? textMarkTool = Method19(wPFCamCanvas, unitPoint);
+            CamCanvas camCanvasView = (CamCanvas)CurrentCanvas;
+            TextMarkTool? textMarkTool = FindTextMarkAt(camCanvasView, unitPoint);
             if (textMarkTool == null)
             {
                 return;
             }
-            wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            wPFCamCanvas.DeleteTextMarkShape(textMarkTool, bool12: true);
+            camCanvasView.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            camCanvasView.DeleteTextMarkShape(textMarkTool, bool12: true);
             foreach (CloseShapeTool textMarkCloseShape in textMarkTool.TextMarkToolParam.TextMarkCloseShapes)
             {
-                LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(textMarkCloseShape);
+                LeadPoint? leadPoint = camCanvasView.ToolPath.FindLeadPoint(textMarkCloseShape);
                 if (leadPoint != null)
                 {
-                    _ = wPFCamCanvas.ToolPath.Remove(leadPoint);
+                    _ = camCanvasView.ToolPath.Remove(leadPoint);
                 }
             }
-            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            wPFCamCanvas.DoInvalidate();
+            camCanvasView.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            camCanvasView.DoInvalidate();
         }
 
-        private static TextMarkTool? Method19(CamCanvas camCanvas, UnitPoint unitPoint)
+        private static TextMarkTool? FindTextMarkAt(CamCanvas camCanvas, UnitPoint unitPoint)
         {
             if (camCanvas.RemanantMarkingTexts.IsNullOrEmpty())
             {
                 return null;
             }
-            foreach (TextMarkTool remanantMarkingText in camCanvas.RemanantMarkingTexts)
+            foreach (TextMarkTool textMark in camCanvas.RemanantMarkingTexts)
             {
-                if (remanantMarkingText.TextMarkToolParam.TextMarkCloseShapes.IsNullOrEmpty())
+                if (textMark.TextMarkToolParam.TextMarkCloseShapes.IsNullOrEmpty())
                 {
                     break;
                 }
-                _ = RectangleHelper.GetBoundingRectangle(remanantMarkingText.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
-                _ = RectangleHelper.GetBoundingRectangleLightCached(remanantMarkingText.TextMarkToolParam.TextMarkCloseShapes.ToList());
-                foreach (CloseShapeTool textMarkCloseShape in remanantMarkingText.TextMarkToolParam.TextMarkCloseShapes)
+                _ = RectangleHelper.GetBoundingRectangle(textMark.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
+                _ = RectangleHelper.GetBoundingRectangleLightCached(textMark.TextMarkToolParam.TextMarkCloseShapes.ToList());
+                foreach (CloseShapeTool textMarkCloseShape in textMark.TextMarkToolParam.TextMarkCloseShapes)
                 {
                     if (textMarkCloseShape.CloseShapeParam.DrawingObjects.Any(drawObject => ShapeHelper.IsPointOnGeometry(drawObject, unitPoint, 0.5)))
                     {
-                        return remanantMarkingText;
+                        return textMark;
                     }
                 }
             }
