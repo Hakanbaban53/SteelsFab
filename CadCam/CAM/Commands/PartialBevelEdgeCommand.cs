@@ -246,7 +246,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     break;
             }
             BevelOffset.CurrentCanvas ??= CurrentCanvas;
-            _ = BevelOffset.ApplyBevelOffset(cAMShapeTool, bool3: true, bool4: true);
+            _ = BevelOffset.ApplyBevelOffset(cAMShapeTool, recordUndo: true, resolveLoops: true);
             BevelShapeHelper.AssignBevelOnRemainingObjects(cAMShapeTool, int_1);
             LoopHelper.CreateLoopsAutomaticOnBevelOperation(CurrentCanvas, cAMShapeTool);
             BevelShapeHelper.DisableSideCutting(cAMShapeTool);

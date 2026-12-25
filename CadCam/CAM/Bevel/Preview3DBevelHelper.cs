@@ -2305,7 +2305,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
         private static bool IsBevelFaceValid(CAMShapeTool camShape, BevelFaceShapes? face, IBevel? bevel, BevelCuttingType bevelCuttingType)
         {
             return face != null && MSideBevelCamShape is { } side
-                && BevelOffset.ValidateBevelOffset(MCurrentCanvas, camShape, bevelCuttingType, bool3: false)
+                && BevelOffset.ValidateBevelOffset(MCurrentCanvas, camShape, bevelCuttingType, resolveLoops: false)
                 && HasNoContourCollisions(face) && IsFaceConsistentWithSide(side, face, bevelCuttingType, bevel);
         }
 

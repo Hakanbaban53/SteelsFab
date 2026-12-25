@@ -441,7 +441,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (cAMShapeTool3.OffsettedPart == null)
                 {
                     cAMShapeTool3.OffsettedPart = cAMShapeTool3.OffsetPart(num, bool0: true);
-                    BevelOffset.OffsetBevelCloseShape(cAMShapeTool3.OffsettedPart, BevelCuttingType.Bottom, num, bool3: false);
+                    BevelOffset.OffsetBevelCloseShape(cAMShapeTool3.OffsettedPart, BevelCuttingType.Bottom, num, isInsideOffset: false);
                 }
                 (cAMShapeTool3.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
                 bool flag = false;
@@ -451,7 +451,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (cAMShapeTool4.OffsettedPart == null)
                     {
                         cAMShapeTool4.OffsettedPart = cAMShapeTool4.OffsetPart(offsetBy, bool0: true);
-                        BevelOffset.OffsetBevelCloseShape(cAMShapeTool4.OffsettedPart, BevelCuttingType.Bottom, num, bool3: false);
+                        BevelOffset.OffsetBevelCloseShape(cAMShapeTool4.OffsettedPart, BevelCuttingType.Bottom, num, isInsideOffset: false);
                     }
                     (cAMShapeTool4.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
                     CAMShapeTool cAMShapeTool5 = cAMShapeTool3;
@@ -476,7 +476,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (closeShapeTool.OffsettedInner == null)
                             {
                                 closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(num, bool0: true);
-                                BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, num, bool3: true);
+                                BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, num, isInsideOffset: true);
                             }
                             (closeShapeTool.OffsettedInner ?? throw new UnreachableException("OffsettedInner has no value.")).UpdateMeasurementsAndLocation();
                             CloseShapeTool offsettedPart = cAMShapeTool5.OffsettedPart;

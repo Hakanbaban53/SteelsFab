@@ -297,7 +297,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         camshapeTool_0.OffsettedPart ??= ShapeHelper.OffsetCloseShapeForMovingPartOnly(offsetBy, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
                     }
                     CloseShapeTool offsettedPart = camshapeTool_0.OffsettedPart ?? throw new InvalidOperationException("The CAM shape offset could not be created.");
-                    BevelOffset.OffsetBevelCloseShape(offsettedPart, BevelCuttingType.Bottom, offsetBy, bool3: false);
+                    BevelOffset.OffsetBevelCloseShape(offsettedPart, BevelCuttingType.Bottom, offsetBy, isInsideOffset: false);
                     UnitPoint otherUnitPoint = camshapeTool_0.CenterOfGravityPoint - offsettedPart.CenterOfGravityPoint;
                     offsettedPart.Move(otherUnitPoint);
                     MoveBevelContour(offsettedPart, BevelCuttingType.Bottom, otherUnitPoint);
@@ -312,7 +312,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         camshapeTool_0.OffsettedPart ??= ShapeHelper.OffsetCloseShapeForMovingPartOnly(offsetBy, camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer());
                     }
                     CloseShapeTool offsettedPart = camshapeTool_0.OffsettedPart ?? throw new InvalidOperationException("The CAM shape offset could not be created.");
-                    BevelOffset.OffsetBevelCloseShape(offsettedPart, BevelCuttingType.Bottom, offsetBy, bool3: false);
+                    BevelOffset.OffsetBevelCloseShape(offsettedPart, BevelCuttingType.Bottom, offsetBy, isInsideOffset: false);
                     UnitPoint thirdUnitPoint = camshapeTool_0.CenterOfGravityPoint - offsettedPart.CenterOfGravityPoint;
                     offsettedPart.Move(thirdUnitPoint);
                     MoveBevelContour(offsettedPart, BevelCuttingType.Bottom, thirdUnitPoint);
@@ -963,7 +963,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         cAMShapeTool.OffsettedPart = cAMShapeTool.OffsetPart(double_);
                         if (cAMShapeTool.OffsettedPart is { } newlyCreatedOffset)
                         {
-                            BevelOffset.OffsetBevelCloseShape(newlyCreatedOffset, BevelCuttingType.Bottom, double_, bool3: false);
+                            BevelOffset.OffsetBevelCloseShape(newlyCreatedOffset, BevelCuttingType.Bottom, double_, isInsideOffset: false);
                         }
                     }
                     if (cAMShapeTool.OffsettedPart is { } offsettedPart)

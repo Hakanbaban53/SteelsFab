@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 DeleteBevelFromContour(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), removalType, camShape.UniqueID, useCopy);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.RemoveBevel(camShape.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camShape.UniqueID, bool_4: true);
+                _ = BevelOffset.RemoveBevel(camShape.CAMShapeParam.ClosedShapeOuterLayer, recordUndo: false, camShape.UniqueID, resolveLoops: true);
                 camShape.CAMShapeParam.RequireClosedShapeOuterLayer().SetTopBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
@@ -207,7 +207,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     DeleteBevelFromContour(closedShapeInnerObject, removalType, camShape.UniqueID, useCopy);
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.RemoveBevel(closedShapeInnerObject, bool_3: false, camShape.UniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(closedShapeInnerObject, recordUndo: false, camShape.UniqueID, resolveLoops: true);
                     closedShapeInnerObject.SetTopBevelCloseShape();
                 }
             }
@@ -223,7 +223,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 DeleteBevelFromContour(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), removalType, camShape.UniqueID);
                 BevelOffset.CurrentCanvas = CurrentCanvas;
-                _ = BevelOffset.RemoveBevel(camShape.CAMShapeParam.ClosedShapeOuterLayer, bool_3: false, camShape.UniqueID, bool_4: true);
+                _ = BevelOffset.RemoveBevel(camShape.CAMShapeParam.ClosedShapeOuterLayer, recordUndo: false, camShape.UniqueID, resolveLoops: true);
                 camShape.CAMShapeParam.RequireClosedShapeOuterLayer().SetBottomBevelCloseShape();
             }
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     DeleteBevelFromContour(closedShapeInnerObject, removalType, camShape.UniqueID);
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.RemoveBevel(closedShapeInnerObject, bool_3: false, camShape.UniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(closedShapeInnerObject, recordUndo: false, camShape.UniqueID, resolveLoops: true);
                     closedShapeInnerObject.SetBottomBevelCloseShape();
                 }
             }
@@ -897,7 +897,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         BevelShapeHelper.UpdateOffsetBevelProperty(closeShapeTool, BevelCuttingType.Bottom, isOffset: true);
                     }
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.RemoveBevel(closeShapeTool, bool_3: false, camShape.UniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(closeShapeTool, recordUndo: false, camShape.UniqueID, resolveLoops: true);
                     closeShapeTool.IsTopBevelDirty = false;
                     if (flag)
                     {
@@ -1127,7 +1127,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         BevelShapeHelper.UpdateOffsetBevelProperty(key, BevelCuttingType.Bottom, isOffset: true);
                     }
                     BevelOffset.CurrentCanvas = CurrentCanvas;
-                    _ = BevelOffset.RemoveBevel(key, bool_3: false, uniqueID, bool_4: true);
+                    _ = BevelOffset.RemoveBevel(key, recordUndo: false, uniqueID, resolveLoops: true);
                     key.IsTopBevelDirty = false;
                     if (flag)
                     {

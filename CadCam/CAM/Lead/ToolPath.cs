@@ -1006,7 +1006,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (item.NeedToPreviewBevel)
                 {
                     BevelOffset.CurrentCanvas ??= camCanvas;
-                    _ = BevelOffset.ApplyBevelOffset(item, bool3: true, bool4: true);
+                    _ = BevelOffset.ApplyBevelOffset(item, recordUndo: true, resolveLoops: true);
                 }
             }
             List<LeadPoint>? list = LeadHelper.GenerateToolPathInParentToChildOrder(camCanvas.GetCamShapes(), camCanvas);
@@ -1182,7 +1182,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (item.NeedToPreviewBevel)
                 {
                     BevelOffset.CurrentCanvas ??= camCanvas;
-                    _ = BevelOffset.ApplyBevelOffset(item, bool3: true, bool4: true);
+                    _ = BevelOffset.ApplyBevelOffset(item, recordUndo: true, resolveLoops: true);
                 }
             }
             List<LeadPoint>? list = LeadHelper.GenerateToolPathAsPerCuttingPathStrategy(camCanvas.GetCamShapes(), camCanvas, cuttingPathStragtegyMode);

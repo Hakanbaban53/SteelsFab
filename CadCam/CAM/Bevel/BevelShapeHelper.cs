@@ -1208,7 +1208,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 ApplyPipeBevelParameters(camShape, camCanvas);
                 CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(camShape, camCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence);
                 BevelOffset.CurrentCanvas ??= camCanvas;
-                _ = BevelOffset.ApplyBevelOffset(camShape, bool3: true, bool4: true);
+                _ = BevelOffset.ApplyBevelOffset(camShape, recordUndo: true, resolveLoops: true);
                 DisableSideCutting(camShape);
             }
         }

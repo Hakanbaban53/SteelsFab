@@ -1079,7 +1079,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private bool ApplyOffset(CAMShapeTool camShape, CamCanvas camCanvas)
         {
             bool result;
-            if (result = BevelOffset.ApplyBevelOffset(camShape, bool3: false, bool4: true))
+            if (result = BevelOffset.ApplyBevelOffset(camShape, recordUndo: false, resolveLoops: true))
             {
                 BevelShapeHelper.AssignBevelOnRemainingObjects(camShape, int_1);
                 LoopHelper.CreateLoopsAutomaticOnBevelOperation(CurrentCanvas, camShape);
