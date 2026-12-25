@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             ArgumentNullException.ThrowIfNull(ellipseTool0);
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            IDrawObject drawObject = Smethod1(idrawObject0);
+            IDrawObject drawObject = ToFullShape(idrawObject0);
             List<LineTool> list = [.. PolyLineTool.GetLines(drawObject.GetPolylinePoints(isAllPoints: false)).Cast<LineTool>()];
             List<UnitPoint> list2 = [];
             bool isCloseShape = drawObject.IsCloseShape;
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     _ = list.Count;
                 }
-                List<UnitPoint> list3 = Smethod0(ellipseTool0, lineTool.LineParam, bool0, isCloseShape);
+                List<UnitPoint> list3 = IntersectWithLine(ellipseTool0, lineTool.LineParam, bool0, isCloseShape);
                 if (list3.Count != 0)
                 {
                     list2.AddRange(list3);
@@ -304,8 +304,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             LineParameter lineParameter_ = new(p, p2);
             LineParameter lineParameter_2 = new(p, p3);
-            List<UnitPoint> list = Smethod0(ellipseTool0, lineParameter_, bool_0: true, bool_1: true);
-            List<UnitPoint> list2 = Smethod0(ellipseTool0, lineParameter_2, bool_0: true, bool_1: true);
+            List<UnitPoint> list = IntersectWithLine(ellipseTool0, lineParameter_, bool_0: true, bool_1: true);
+            List<UnitPoint> list2 = IntersectWithLine(ellipseTool0, lineParameter_2, bool_0: true, bool_1: true);
             List<UnitPoint> list3 = [];
             if (list != null)
             {
@@ -337,12 +337,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             UnitPoint p3 = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double_), 1.0, bool0: false);
             LineParameter lineParameter_ = new(unitPoint0, p3);
-            List<UnitPoint> list = Smethod0(ellipseTool0, lineParameter_, bool_0: true, bool_1: false);
+            List<UnitPoint> list = IntersectWithLine(ellipseTool0, lineParameter_, bool_0: true, bool_1: false);
             _ = (list?.RemoveAll(unitPoint => unitPoint == UnitPoint.Empty || unitPoint == UnitPoint.Null));
             return list;
         }
 
-        private static List<UnitPoint> Smethod0(EllipseTool ellipseTool_0, LineParameter lineParameter_0, bool bool_0, bool bool_1)
+        private static List<UnitPoint> IntersectWithLine(EllipseTool ellipseTool_0, LineParameter lineParameter_0, bool bool_0, bool bool_1)
         {
             EllipseTool ellipseTool = (EllipseTool)ellipseTool_0.Clone();
             ellipseTool.RotateShape(0.0 - ellipseTool.EllipseParam.Angle, ellipseTool.EllipseParam.CenterPoint);
@@ -351,7 +351,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             lineParameter_0 = lineTool.LineParam;
             UnitPoint unitPoint = ellipseTool.EllipseParam.CenterPoint - new UnitPoint(ellipseTool.EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
             RectangleF rectangleF_ = new(sizeF0: new SizeF(ellipseTool.EllipseParam.XRadius * 2.0, ellipseTool.EllipseParam.YRadius * 2.0), pointF0: new PointF(unitPoint.XWhole, unitPoint.YWhole));
-            List<UnitPoint> list = Smethod2(rectangleF_, lineParameter_0.StartPoint, lineParameter_0.EndPoint, bool_0: false);
+            List<UnitPoint> list = IntersectRectangleEllipseWithLine(rectangleF_, lineParameter_0.StartPoint, lineParameter_0.EndPoint, bool_0: false);
             if (bool_0 || bool_1)
             {
                 for (int i = 0; i < list.Count; i++)
@@ -371,7 +371,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return [];
         }
 
-        private static IDrawObject Smethod1(IDrawObject idrawObject_0)
+        private static IDrawObject ToFullShape(IDrawObject idrawObject_0)
         {
             switch (idrawObject_0)
             {
@@ -403,7 +403,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static List<UnitPoint> Smethod2(RectangleF rectangleF_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
+        private static List<UnitPoint> IntersectRectangleEllipseWithLine(RectangleF rectangleF_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
         {
             if (rectangleF_0.Width != 0.0 && rectangleF_0.Height != 0.0 && (unitPoint_0.X != unitPoint_1.X || unitPoint_0.Y != unitPoint_1.Y))
             {

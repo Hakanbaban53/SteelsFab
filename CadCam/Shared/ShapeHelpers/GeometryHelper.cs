@@ -18,13 +18,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (num <= list0.Count)
                 {
                     Point point = list0[num % list0.Count];
-                    Point point2 = Smethod3(result.X, result.Y, point.X, point.Y);
-                    double num2 = Smethod4(result.X, result.Y, point.X, point.Y, 0.0);
-                    Point point3 = Smethod2(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_, bool_0: false);
-                    if (!Smethod5(list0, point3))
+                    Point point2 = Midpoint(result.X, result.Y, point.X, point.Y);
+                    double num2 = DirectionAngle(result.X, result.Y, point.X, point.Y, 0.0);
+                    Point point3 = OffsetPoint(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_);
+                    if (!IsInsidePolygon(list0, point3))
                     {
-                        point4 = Smethod2(point2.X, point2.Y, num2 - (Math.PI / 2.0), double_, bool_0: false);
-                        if (Smethod5(list0, point4))
+                        point4 = OffsetPoint(point2.X, point2.Y, num2 - (Math.PI / 2.0), double_);
+                        if (IsInsidePolygon(list0, point4))
                         {
                             break;
                         }
@@ -39,25 +39,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return point4;
         }
 
-        private static Point Smethod2(double double_0, double double_1, double double_2, double double_3, bool bool_0)
+        private static Point OffsetPoint(double x, double y, double angle, double distance)
         {
-            if (bool_0)
-            {
-                double num = Math.Round(Math.Cos(double_2) * double_3);
-                double num2 = Math.Round(Math.Sin(double_2) * double_3);
-                return new Point(double_0 + num, double_1 + num2);
-            }
-            double num3 = Math.Round(Math.Cos(double_2) * double_3, 3);
-            double num4 = Math.Round(Math.Sin(double_2) * double_3, 3);
-            return new Point(double_0 + num3, double_1 + num4);
+            return new Point(x + Math.Round(Math.Cos(angle) * distance, 3), y + Math.Round(Math.Sin(angle) * distance, 3));
         }
 
-        private static Point Smethod3(double double_0, double double_1, double double_2, double double_3)
+        private static Point Midpoint(double double_0, double double_1, double double_2, double double_3)
         {
             return new Point((double_0 + double_2) / 2.0, (double_1 + double_3) / 2.0);
         }
 
-        private static double Smethod4(double double_0, double double_1, double double_2, double double_3, double double_4)
+        private static double DirectionAngle(double double_0, double double_1, double double_2, double double_3, double double_4)
         {
             if (double_0 == double_2)
             {
@@ -82,14 +74,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num3;
         }
 
-        private static bool Smethod5(IReadOnlyList<Point> list_0, Point point_0)
+        private static bool IsInsidePolygon(IReadOnlyList<Point> list_0, Point point_0)
         {
             int num = 0;
             Point point = list_0[0];
             for (int i = 1; i <= list_0.Count; i++)
             {
                 Point point2 = list_0[i % list_0.Count];
-                if (point_0.Y > Smethod6(point.Y, point2.Y) && point_0.Y <= Smethod7(point.Y, point2.Y) && point_0.X <= Smethod7(point.X, point2.X) && point.Y != point2.Y)
+                if (point_0.Y > Math.Min(point.Y, point2.Y) && point_0.Y <= Math.Max(point.Y, point2.Y) && point_0.X <= Math.Max(point.X, point2.X) && point.Y != point2.Y)
                 {
                     double num2 = ((point_0.Y - point.Y) * (point2.X - point.X) / (point2.Y - point.Y)) + point.X;
                     if (point.X == point2.X || point_0.X <= num2)
@@ -100,16 +92,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 point = point2;
             }
             return num % 2 != 0;
-        }
-
-        private static double Smethod6(double double_0, double double_1)
-        {
-            return !(double_0 < double_1) ? double_1 : double_0;
-        }
-
-        private static double Smethod7(double double_0, double double_1)
-        {
-            return !(double_0 > double_1) ? double_1 : double_0;
         }
     }
 }

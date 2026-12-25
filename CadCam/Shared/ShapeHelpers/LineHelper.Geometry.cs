@@ -145,12 +145,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             double double_ = 0.0;
             double double_2 = 0.0;
-            return !Smethod0(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, unitPoint3.XWhole, unitPoint3.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
+            return !TryIntersect(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, unitPoint3.XWhole, unitPoint3.YWhole, ref double_, ref double_2, bool_0: true, bool0, bool1)
                 ? UnitPoint.Empty
                 : new UnitPoint(double_, double_2);
         }
 
-        private static bool Smethod0(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)
+        private static bool TryIntersect(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)
         {
             double num = ((double_7 - double_5) * (double_2 - double_0)) - ((double_6 - double_4) * (double_3 - double_1));
             if (num == 0.0)

@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double num = PointHelper.Distance(unitPoint2, unitPoint0, bool0: false);
             double num2 = PointHelper.Distance(unitPoint2, unitPoint1, bool0: false);
             UnitPoint unitPoint_3 = (num < num2) ? unitPoint0 : unitPoint1;
-            double double_ = Smethod0(unitPoint2, unitPoint_3, line.LineParam.Angle);
+            double double_ = DistanceAcrossAngle(unitPoint2, unitPoint_3, line.LineParam.Angle);
             double double_2 = CommonDimensionHelper.GetMousePointDirection((LineTool)line.Clone(), unitPoint2) ? (line.LineParam.Angle - 90.0) : (line.LineParam.Angle + 90.0);
             double double_3 = ConversionHelper.DegressToRadians(double_2);
             LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(unitPoint0, unitPoint2, double_3, double_, dimensionType0);
@@ -101,7 +101,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        private static double Smethod0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
+        private static double DistanceAcrossAngle(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
         {
             LineTool line = LineTool.GetLine(new LineParameter(unitPoint_1, unitPoint_0));
             double double_1 = double_0 - line.LineParam.Angle;

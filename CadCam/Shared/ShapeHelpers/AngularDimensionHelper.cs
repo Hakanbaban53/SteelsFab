@@ -44,12 +44,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (Object1 != null && Object2 != null)
             {
                 ArgumentNullException.ThrowIfNull(dimensionParameter);
-                result = Smethod0((LineTool)Object1, (LineTool)Object2, MousePoint, dimensionParameter);
+                result = CreateDimension((LineTool)Object1, (LineTool)Object2, MousePoint, dimensionParameter);
             }
             return result;
         }
 
-        private static List<IDrawObject> Smethod0(LineTool lineTool_0, LineTool lineTool_1, UnitPoint unitPoint_0, DimensionParameter dimensionParameter_0)
+        private static List<IDrawObject> CreateDimension(LineTool lineTool_0, LineTool lineTool_1, UnitPoint unitPoint_0, DimensionParameter dimensionParameter_0)
         {
             double num = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
@@ -174,13 +174,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
                         list.Add(line3);
-                        Smethod1(dimensionParameter_0, line3);
+                        AddReferencedLine(dimensionParameter_0, line3);
                     }
                     else if (num12 > num15)
                     {
                         LineTool line4 = LineTool.GetLine(new LineParameter(list2[num8].Line.LineParam.EndPoint, curve.CurveParam.StartPoint));
                         list.Add(line4);
-                        Smethod1(dimensionParameter_0, line4);
+                        AddReferencedLine(dimensionParameter_0, line4);
                     }
                 }
             }
@@ -190,14 +190,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     LineTool line5 = LineTool.GetLine(new LineParameter(list2[num8].Line.LineParam.StartPoint, curve.CurveParam.StartPoint));
                     list.Add(line5);
-                    Smethod1(dimensionParameter_0, line5);
+                    AddReferencedLine(dimensionParameter_0, line5);
                 }
             }
             else
             {
                 LineTool line6 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
                 list.Add(line6);
-                Smethod1(dimensionParameter_0, line6);
+                AddReferencedLine(dimensionParameter_0, line6);
             }
             if (!list2[num9].Boolean_0)
             {
@@ -209,13 +209,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     {
                         LineTool line7 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
                         list.Add(line7);
-                        Smethod1(dimensionParameter_0, line7);
+                        AddReferencedLine(dimensionParameter_0, line7);
                     }
                     else if (num12 > num17)
                     {
                         LineTool line8 = LineTool.GetLine(new LineParameter(list2[num9].Line.LineParam.EndPoint, curve.CurveParam.EndPoint));
                         list.Add(line8);
-                        Smethod1(dimensionParameter_0, line8);
+                        AddReferencedLine(dimensionParameter_0, line8);
                     }
                 }
             }
@@ -225,14 +225,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     LineTool line9 = LineTool.GetLine(new LineParameter(list2[num9].Line.LineParam.StartPoint, curve.CurveParam.EndPoint));
                     list.Add(line9);
-                    Smethod1(dimensionParameter_0, line9);
+                    AddReferencedLine(dimensionParameter_0, line9);
                 }
             }
             else
             {
                 LineTool line10 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
                 list.Add(line10);
-                Smethod1(dimensionParameter_0, line10);
+                AddReferencedLine(dimensionParameter_0, line10);
             }
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
             LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, CommonDimensionHelper.ArrowAngle, num);
@@ -335,7 +335,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return list;
         }
 
-        private static void Smethod1(DimensionParameter dimensionParameter_0, LineTool lineTool_0)
+        private static void AddReferencedLine(DimensionParameter dimensionParameter_0, LineTool lineTool_0)
         {
             if (dimensionParameter_0.ReferencedLine1 == null)
             {
@@ -361,13 +361,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 List<IDrawObject> list2 = ExplodeHelper.ExplodeObjects(list);
                 if (list2 != null && list2.Count > 0)
                 {
-                    result = Smethod2(list2, unitPoint0, double0);
+                    result = FindLineAt(list2, unitPoint0, double0);
                 }
             }
             return result;
         }
 
-        private static LineTool? Smethod2(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
+        private static LineTool? FindLineAt(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
         {
             LineTool? result = null;
             List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.EShape.Line)];

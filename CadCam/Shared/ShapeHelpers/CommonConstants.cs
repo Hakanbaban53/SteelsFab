@@ -140,9 +140,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public const int DefaultCommonCutGroupId = CAMShapeTool.DefaultCommonCutGroupId;
 
-        public static double InsideTestDistance { get; internal set; } = Smethod0();
+        public static double InsideTestDistance { get; internal set; } = DefaultInsideTestDistance();
 
-        public static double InsideTestDistancePointFive { get; internal set; } = Smethod1();
+        public static double InsideTestDistancePointFive { get; internal set; } = DefaultInsideTestDistancePointFive();
 
         public static readonly double MaximumSheetLength = GetMaximumSheetLength();
 
@@ -190,12 +190,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static readonly double IntersectionRemovalVerticalDistance = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 0.03 : 0.0394;
 
-        private static double Smethod0()
+        private static double DefaultInsideTestDistance()
         {
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 0.03937 : 0.1;
         }
 
-        private static double Smethod1()
+        private static double DefaultInsideTestDistancePointFive()
         {
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 0.019685 : 0.5;
         }
@@ -224,15 +224,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             if (eMeasurementUnit0 == CommonEnums.EMeasurementUnit.INCH)
             {
-                Smethod2();
+                UseInchTolerances();
             }
             else
             {
-                Smethod3();
+                UseMillimeterTolerances();
             }
         }
 
-        private static void Smethod2()
+        private static void UseInchTolerances()
         {
             CurrentMeasurementUnit = CommonEnums.EMeasurementUnit.INCH;
             MMScan = 0.03937;
@@ -252,7 +252,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             DigitOneTolerance = 0.03937;
         }
 
-        private static void Smethod3()
+        private static void UseMillimeterTolerances()
         {
             CurrentMeasurementUnit = CommonEnums.EMeasurementUnit.MM;
             MMScan = 1.0;

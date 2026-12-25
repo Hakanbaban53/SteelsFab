@@ -193,14 +193,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static bool IntersectsWithHavingZeroHeightOrWidth(RectangleF rectangleF0, RectangleF rectangleF1)
         {
-            bool flag = (!(rectangleF0.Width > 0.0)) ? (rectangleF1.X.EqualsInPrecision4(rectangleF0.X) || rectangleF1.Right.EqualsInPrecision4(rectangleF0.X)) : (Smethod0(rectangleF1.X, rectangleF0.X + rectangleF0.Width) && rectangleF1.Right.GreaterThanInP4(rectangleF0.X));
-            bool flag2 = (!(rectangleF1.Width > 0.0)) ? (rectangleF0.X.EqualsInPrecision4(rectangleF1.X) || rectangleF0.Right.EqualsInPrecision4(rectangleF1.X)) : (Smethod0(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && rectangleF0.Right.GreaterThanInP4(rectangleF1.X));
-            bool flag3 = (!(rectangleF0.Height > 0.0)) ? (rectangleF1.Y.EqualsInPrecision4(rectangleF0.Y) || rectangleF1.Bottom.EqualsInPrecision4(rectangleF0.Y)) : (Smethod0(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && rectangleF1.Bottom.GreaterThanInP4(rectangleF0.Y));
-            bool result = (rectangleF1.Height > 0.0) ? Smethod0(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height) : (rectangleF0.Y.EqualsInPrecision4(rectangleF1.Y) || rectangleF0.Bottom.EqualsInPrecision4(rectangleF1.Y));
+            bool flag = (!(rectangleF0.Width > 0.0)) ? (rectangleF1.X.EqualsInPrecision4(rectangleF0.X) || rectangleF1.Right.EqualsInPrecision4(rectangleF0.X)) : (IsClearlyLess(rectangleF1.X, rectangleF0.X + rectangleF0.Width) && rectangleF1.Right.GreaterThanInP4(rectangleF0.X));
+            bool flag2 = (!(rectangleF1.Width > 0.0)) ? (rectangleF0.X.EqualsInPrecision4(rectangleF1.X) || rectangleF0.Right.EqualsInPrecision4(rectangleF1.X)) : (IsClearlyLess(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && rectangleF0.Right.GreaterThanInP4(rectangleF1.X));
+            bool flag3 = (!(rectangleF0.Height > 0.0)) ? (rectangleF1.Y.EqualsInPrecision4(rectangleF0.Y) || rectangleF1.Bottom.EqualsInPrecision4(rectangleF0.Y)) : (IsClearlyLess(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && rectangleF1.Bottom.GreaterThanInP4(rectangleF0.Y));
+            bool result = (rectangleF1.Height > 0.0) ? IsClearlyLess(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height) : (rectangleF0.Y.EqualsInPrecision4(rectangleF1.Y) || rectangleF0.Bottom.EqualsInPrecision4(rectangleF1.Y));
             return flag && flag2 && flag3 && result;
         }
 
-        private static bool Smethod0(double double_0, double double_1)
+        private static bool IsClearlyLess(double double_0, double double_1)
         {
             double num = 0.0001;
             double num2 = Math.Floor(double_0 / num);
