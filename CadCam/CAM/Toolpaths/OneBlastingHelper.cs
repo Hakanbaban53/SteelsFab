@@ -11,200 +11,200 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
 {
     internal static class OneBlastingHelper
     {
-        internal static void Smethod_0(CloseShapeTool firstCloseShape, CloseShapeTool secondCloseShape, BevelCuttingType bevelCuttingType)
+        internal static void BuildOneBlastingContour(CloseShapeTool contour, CloseShapeTool bevelContour, BevelCuttingType bevelCuttingType)
         {
-            if (firstCloseShape == null || secondCloseShape == null || bevelCuttingType == BevelCuttingType.Side || secondCloseShape.CloseShapeParam.DrawingObjects.Count == 0 || secondCloseShape.CloseShapeParam.DrawingObjects.Count == 1)
+            if (contour == null || bevelContour == null || bevelCuttingType == BevelCuttingType.Side || bevelContour.CloseShapeParam.DrawingObjects.Count == 0 || bevelContour.CloseShapeParam.DrawingObjects.Count == 1)
             {
                 return;
             }
-            List<IDrawObject>? list = secondCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            ShapeHelper.ConvertArcToCurve(list, bool0: true);
+            List<IDrawObject>? merged = bevelContour.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            ShapeHelper.ConvertArcToCurve(merged, bool0: true);
             bool isOuterShape;
-            CommonEnums.EArc3PDirection eArc3PDirection_ = (!(isOuterShape = firstCloseShape.IsOuterShape)) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-            List<IDrawObject> drawObjects = [];
-            if (LoopHelper.HasLoops(firstCloseShape))
+            CommonEnums.EArc3PDirection direction = (!(isOuterShape = contour.IsOuterShape)) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
+            List<IDrawObject> contourEdges = [];
+            if (LoopHelper.HasLoops(contour))
             {
-                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(firstCloseShape, bool0: true);
+                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_, bool0: true);
+                drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, direction, bool0: true);
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
                 _ = LoopHelper.DeleteLoopsAutomatic(closeShapeTool);
                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
-                drawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                contourEdges = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             }
             else
             {
-                drawObjects = firstCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                contourEdges = contour.CloseShapeParam.DrawingObjects.CloneWithSameId();
             }
-            drawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, eArc3PDirection_, bool0: true);
-            for (int i = 0; i < list.Count; i++)
+            contourEdges = ShapeHelper.ArrangeShapesInContinuousOrder(contourEdges, direction, bool0: true);
+            for (int i = 0; i < merged.Count; i++)
             {
-                IDrawObject secondDrawObject = list[i];
+                IDrawObject secondDrawObject = merged[i];
                 if (secondDrawObject != null)
                 {
-                    IDrawObject? drawObject = drawObjects.FirstOrDefault(drawObject2 => drawObject2.Id == secondDrawObject.Id);
+                    IDrawObject? drawObject = contourEdges.FirstOrDefault(drawObject2 => drawObject2.Id == secondDrawObject.Id);
                     if (drawObject != null)
                     {
                         ShapeHelper.OrderShape(drawObject, secondDrawObject);
                     }
                 }
             }
-            list = Smethod10(bevelCuttingType, list, drawObjects);
-            if (Smethod1(isOuterShape, drawObjects, list, bevelCuttingType))
+            merged = MergeBevelAndContour(bevelCuttingType, merged, contourEdges);
+            if (ConnectMergedContour(isOuterShape, contourEdges, merged, bevelCuttingType))
             {
-                if (list != null && list.Count > 0)
+                if (merged != null && merged.Count > 0)
                 {
-                    ShapeHelper.ConvertCurveToArc(list, bool0: true);
+                    ShapeHelper.ConvertCurveToArc(merged, bool0: true);
                 }
-                secondCloseShape.CloseShapeParam.DrawingObjects.Clear();
-                secondCloseShape.CloseShapeParam.DrawingObjects.AddRange(list ?? throw new UnreachableException("list has no value."));
+                bevelContour.CloseShapeParam.DrawingObjects.Clear();
+                bevelContour.CloseShapeParam.DrawingObjects.AddRange(merged ?? throw new UnreachableException("merged has no value."));
             }
         }
 
-        private static bool Smethod1(bool isOuterShape, List<IDrawObject>? firstDrawObjects, List<IDrawObject>? secondDrawObjects, BevelCuttingType bevelCuttingType)
+        private static bool ConnectMergedContour(bool isOuterShape, List<IDrawObject>? contourEdges, List<IDrawObject>? merged, BevelCuttingType bevelCuttingType)
         {
-            if (firstDrawObjects != null && secondDrawObjects != null && bevelCuttingType != BevelCuttingType.Side)
+            if (contourEdges != null && merged != null && bevelCuttingType != BevelCuttingType.Side)
             {
-                for (int i = 0; i < secondDrawObjects.Count; i++)
+                for (int i = 0; i < merged.Count; i++)
                 {
-                    IDrawObject drawObject = secondDrawObjects[i];
+                    IDrawObject drawObject = merged[i];
                     if (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape && drawObject.ShapeParam.IsGeneratedObject())
                     {
-                        secondDrawObjects.RemoveAt(i);
+                        merged.RemoveAt(i);
                         i--;
                     }
                 }
                 if (GeneratedCurveAddRemoveHelper.ShouldRemoveTransitionsForBevel(bevelCuttingType, isOuterShape))
                 {
-                    GeneratedCurveAddRemoveHelper.RemoveGeneratedObjects(firstDrawObjects);
+                    GeneratedCurveAddRemoveHelper.RemoveGeneratedObjects(contourEdges);
                 }
-                for (int j = 0; j < secondDrawObjects.Count; j++)
+                for (int j = 0; j < merged.Count; j++)
                 {
                     int num = j;
-                    IDrawObject firstDrawObject = secondDrawObjects[num];
+                    IDrawObject firstDrawObject = merged[num];
                     if (firstDrawObject == null)
                     {
                         continue;
                     }
-                    int nextIndex = ShapeHelper.GetNextIndex(num, secondDrawObjects.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(num, merged.Count);
                     if (nextIndex < 0)
                     {
                         continue;
                     }
-                    IDrawObject secondDrawObject = secondDrawObjects[nextIndex];
+                    IDrawObject secondDrawObject = merged[nextIndex];
                     if (secondDrawObject != null && (firstDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape || secondDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape) && (secondDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape || firstDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape) && !ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject))
                     {
-                        CollisionStatus collisionStatus = Smethod8(firstDrawObject, secondDrawObject);
-                        IDrawObject? otherFirstDrawObject = firstDrawObjects.FirstOrDefault(drawObject4 => drawObject4.Id == firstDrawObject.Id || drawObject4.FamilyId == firstDrawObject.FamilyId);
-                        IDrawObject? otherSecondDrawObject = firstDrawObjects.FirstOrDefault(drawObject4 => drawObject4.Id == secondDrawObject.Id || drawObject4.FamilyId == secondDrawObject.FamilyId);
-                        if (otherFirstDrawObject != null && otherSecondDrawObject != null && (ShapeHelper.IsBetweenNeighbours(otherFirstDrawObject, otherSecondDrawObject, firstDrawObjects) || collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection))
+                        CollisionStatus collisionStatus = CheckNeighbourIntersection(firstDrawObject, secondDrawObject);
+                        IDrawObject? otherFirstDrawObject = contourEdges.FirstOrDefault(drawObject4 => drawObject4.Id == firstDrawObject.Id || drawObject4.FamilyId == firstDrawObject.FamilyId);
+                        IDrawObject? otherSecondDrawObject = contourEdges.FirstOrDefault(drawObject4 => drawObject4.Id == secondDrawObject.Id || drawObject4.FamilyId == secondDrawObject.FamilyId);
+                        if (otherFirstDrawObject != null && otherSecondDrawObject != null && (ShapeHelper.IsBetweenNeighbours(otherFirstDrawObject, otherSecondDrawObject, contourEdges) || collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection))
                         {
-                            List<IDrawObject> list = [otherFirstDrawObject, otherSecondDrawObject];
-                            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
-                            _ = Smethod3(direction, firstDrawObject, secondDrawObject);
+                            List<IDrawObject> neighbours = [otherFirstDrawObject, otherSecondDrawObject];
+                            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(neighbours);
+                            _ = JoinAtIntersection(direction, firstDrawObject, secondDrawObject);
                         }
                     }
                 }
-                Smethod12(secondDrawObjects);
+                CloseGaps(merged);
                 if (ApplicationInfo.ApplicationMode != CommonEnums.EApplicationMode.PipeCam)
                 {
-                    Smethod13(ref secondDrawObjects);
+                    ResolveOverlaps(ref merged);
                 }
-                _ = secondDrawObjects.RemoveAll(drawObject4 => drawObject4.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
+                _ = merged.RemoveAll(drawObject4 => drawObject4.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
                 return true;
             }
             return false;
         }
 
-        private static CommonEnums.PointUpdateStrategy Smethod2(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint unitPoint, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static CommonEnums.PointUpdateStrategy ChooseEndpointsToUpdate(IDrawObject firstDrawObject, IDrawObject secondDrawObject, UnitPoint corner, CommonEnums.EArc3PDirection turn)
         {
-            IDrawObject drawObject = firstDrawObject.Clone();
-            IDrawObject otherDrawObject = secondDrawObject.Clone();
-            ShapeHelper.SetShapeEndPoint(drawObject, unitPoint, bool_0: false);
-            ShapeHelper.SetShapeEndPoint(otherDrawObject, unitPoint, bool_0: true);
-            List<IDrawObject> list = [drawObject, otherDrawObject];
-            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
-            if (direction == eArc3PDirection_0)
+            IDrawObject first = firstDrawObject.Clone();
+            IDrawObject second = secondDrawObject.Clone();
+            ShapeHelper.SetShapeEndPoint(first, corner, bool_0: false);
+            ShapeHelper.SetShapeEndPoint(second, corner, bool_0: true);
+            List<IDrawObject> pair = [first, second];
+            CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(pair);
+            if (direction == turn)
             {
                 return CommonEnums.PointUpdateStrategy.UpdateEndPointAndStartPoint;
             }
-            drawObject = firstDrawObject.Clone();
-            otherDrawObject = secondDrawObject.Clone();
-            ShapeHelper.SetShapeEndPoint(drawObject, unitPoint, bool_0: true);
-            ShapeHelper.SetShapeEndPoint(otherDrawObject, unitPoint, bool_0: false);
-            List<IDrawObject> drawObjects = [drawObject, otherDrawObject];
-            direction = ShapeHelper.GetDirection(drawObjects);
-            return direction == eArc3PDirection_0
+            first = firstDrawObject.Clone();
+            second = secondDrawObject.Clone();
+            ShapeHelper.SetShapeEndPoint(first, corner, bool_0: true);
+            ShapeHelper.SetShapeEndPoint(second, corner, bool_0: false);
+            List<IDrawObject> reversedPair = [first, second];
+            direction = ShapeHelper.GetDirection(reversedPair);
+            return direction == turn
                 ? CommonEnums.PointUpdateStrategy.UpdateStartPointAndEndPoint
                 : CommonEnums.PointUpdateStrategy.UpdateEndPointAndStartPoint;
         }
 
-        private static bool Smethod3(CommonEnums.EArc3PDirection eArc3PDirection_0, IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static bool JoinAtIntersection(CommonEnums.EArc3PDirection direction, IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             if (firstDrawObject != null && secondDrawObject != null)
             {
                 if (firstDrawObject.ObjectType == CommonEnums.EShape.Line && secondDrawObject.ObjectType == CommonEnums.EShape.Line)
                 {
-                    LineTool lineTool_ = (LineTool)firstDrawObject;
+                    LineTool firstLineShape = (LineTool)firstDrawObject;
                     LineTool secondLine = (LineTool)secondDrawObject;
-                    return Smethod4(lineTool_, secondLine, eArc3PDirection_0);
+                    return JoinLines(firstLineShape, secondLine, direction);
                 }
                 if (firstDrawObject.ObjectType == CommonEnums.EShape.Line && secondDrawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     LineTool line = (LineTool)firstDrawObject;
-                    CurveTool curveTool_ = (CurveTool)secondDrawObject;
-                    return Smethod5(line, curveTool_);
+                    CurveTool curveShape = (CurveTool)secondDrawObject;
+                    return JoinLineToCurve(line, curveShape);
                 }
                 if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && secondDrawObject.ObjectType == CommonEnums.EShape.Line)
                 {
                     CurveTool curve = (CurveTool)firstDrawObject;
                     LineTool otherLine = (LineTool)secondDrawObject;
-                    return Smethod6(curve, otherLine);
+                    return JoinCurveToLine(curve, otherLine);
                 }
                 if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && secondDrawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
                     CurveTool firstCurve = (CurveTool)firstDrawObject;
                     CurveTool secondCurve = (CurveTool)secondDrawObject;
-                    return Smethod7(firstCurve, secondCurve);
+                    return JoinCurves(firstCurve, secondCurve);
                 }
                 return false;
             }
             return false;
         }
 
-        private static bool Smethod4(LineTool firstLine, LineTool secondLine, CommonEnums.EArc3PDirection eArc3PDirection_0)
+        private static bool JoinLines(LineTool firstLine, LineTool secondLine, CommonEnums.EArc3PDirection direction)
         {
-            double num = LineHelper.AngleBetweenTwoLines(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint);
-            if ((num % 180.0).EqualsInPrecision4(0.0))
+            double angle = LineHelper.AngleBetweenTwoLines(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint);
+            if ((angle % 180.0).EqualsInPrecision4(0.0))
             {
                 return false;
             }
-            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, bool0: true, bool1: true);
-            if (unitPoint == UnitPoint.Empty)
+            UnitPoint corner = LineHelper.LinesIntersectPoint(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, bool0: true, bool1: true);
+            if (corner == UnitPoint.Empty)
             {
                 return false;
             }
-            if (Smethod2(firstLine.Clone(), secondLine.Clone(), unitPoint, eArc3PDirection_0) == CommonEnums.PointUpdateStrategy.UpdateEndPointAndStartPoint)
+            if (ChooseEndpointsToUpdate(firstLine.Clone(), secondLine.Clone(), corner, direction) == CommonEnums.PointUpdateStrategy.UpdateEndPointAndStartPoint)
             {
-                firstLine.LineParam.EndPoint = unitPoint;
-                secondLine.LineParam.StartPoint = unitPoint;
+                firstLine.LineParam.EndPoint = corner;
+                secondLine.LineParam.StartPoint = corner;
             }
             else
             {
-                firstLine.LineParam.StartPoint = unitPoint;
-                secondLine.LineParam.EndPoint = unitPoint;
+                firstLine.LineParam.StartPoint = corner;
+                secondLine.LineParam.EndPoint = corner;
             }
             return true;
         }
 
-        private static bool Smethod5(LineTool line, CurveTool curve)
+        private static bool JoinLineToCurve(LineTool line, CurveTool curve)
         {
-            UnitPoint unitPoint_ = UnitPoint.Empty;
+            UnitPoint intersection = UnitPoint.Empty;
             UnitPoint secondUnitPoint = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref secondUnitPoint, nearLineEnd: true) != 0 && !(unitPoint_ == UnitPoint.Empty))
+            if (IntersectionHelper.CurveLineIntersection(curve, line, ref intersection, ref secondUnitPoint, nearLineEnd: true) != 0 && !(intersection == UnitPoint.Empty))
             {
-                UnitPoint unitPoint = unitPoint_;
+                UnitPoint unitPoint = intersection;
                 line.LineParam.EndPoint = unitPoint;
                 curve.CurveParam.StartPoint = unitPoint;
                 return true;
@@ -212,13 +212,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return false;
         }
 
-        private static bool Smethod6(CurveTool curve, LineTool line)
+        private static bool JoinCurveToLine(CurveTool curve, LineTool line)
         {
-            UnitPoint unitPoint_ = UnitPoint.Empty;
+            UnitPoint intersection = UnitPoint.Empty;
             UnitPoint secondUnitPoint = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curve, line, ref unitPoint_, ref secondUnitPoint, nearLineEnd: false) != 0 && !(unitPoint_ == UnitPoint.Empty))
+            if (IntersectionHelper.CurveLineIntersection(curve, line, ref intersection, ref secondUnitPoint, nearLineEnd: false) != 0 && !(intersection == UnitPoint.Empty))
             {
-                UnitPoint unitPoint = unitPoint_;
+                UnitPoint unitPoint = intersection;
                 curve.CurveParam.EndPoint = unitPoint;
                 line.LineParam.StartPoint = unitPoint;
                 return true;
@@ -226,36 +226,36 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return false;
         }
 
-        private static bool Smethod7(CurveTool firstCurve, CurveTool secondCurve)
+        private static bool JoinCurves(CurveTool firstCurve, CurveTool secondCurve)
         {
-            UnitPoint unitPoint_ = UnitPoint.Empty;
+            UnitPoint intersection = UnitPoint.Empty;
             UnitPoint secondUnitPoint = UnitPoint.Empty;
-            if (IntersectionHelper.CurveCurveIntersectionByConsideringCircles(firstCurve, secondCurve, ref unitPoint_, ref secondUnitPoint) != 0 && !(unitPoint_ == UnitPoint.Empty))
+            if (IntersectionHelper.CurveCurveIntersectionByConsideringCircles(firstCurve, secondCurve, ref intersection, ref secondUnitPoint) != 0 && !(intersection == UnitPoint.Empty))
             {
-                UnitPoint unitPoint = unitPoint_;
+                UnitPoint unitPoint = intersection;
                 if (ShapeHelper.IsObjectsConnected(firstCurve, secondCurve))
                 {
                     double double_ = 0.01;
                     UnitPoint connectionPoint = ShapeHelper.GetConnectionPoint(firstCurve, secondCurve, CommonConstants.CamCorrectCountourTolerance);
                     if (connectionPoint != UnitPoint.Empty)
                     {
-                        if (unitPoint_.EqualsInPrecision(connectionPoint, double_) && !secondUnitPoint.EqualsInPrecision(connectionPoint, double_))
+                        if (intersection.EqualsInPrecision(connectionPoint, double_) && !secondUnitPoint.EqualsInPrecision(connectionPoint, double_))
                         {
                             unitPoint = secondUnitPoint;
                         }
-                        else if (secondUnitPoint.EqualsInPrecision(connectionPoint, double_) && !unitPoint_.EqualsInPrecision(connectionPoint, double_))
+                        else if (secondUnitPoint.EqualsInPrecision(connectionPoint, double_) && !intersection.EqualsInPrecision(connectionPoint, double_))
                         {
-                            unitPoint = unitPoint_;
+                            unitPoint = intersection;
                         }
                     }
                     else
                     {
-                        unitPoint = IntersectionHelper.ChooseCurveCurveIntersection(firstCurve, secondCurve, unitPoint_, secondUnitPoint);
+                        unitPoint = IntersectionHelper.ChooseCurveCurveIntersection(firstCurve, secondCurve, intersection, secondUnitPoint);
                     }
                 }
                 else
                 {
-                    unitPoint = IntersectionHelper.ChooseCurveCurveIntersection(firstCurve, secondCurve, unitPoint_, secondUnitPoint);
+                    unitPoint = IntersectionHelper.ChooseCurveCurveIntersection(firstCurve, secondCurve, intersection, secondUnitPoint);
                 }
                 if (unitPoint == UnitPoint.Empty)
                 {
@@ -268,68 +268,68 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return false;
         }
 
-        private static CollisionStatus Smethod8(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static CollisionStatus CheckNeighbourIntersection(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             CollisionStatus collisionStatus = new()
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
-            IDrawObject drawObject = firstDrawObject.Clone();
-            IDrawObject otherDrawObject = secondDrawObject.Clone();
-            if (firstDrawObject.ObjectType == CommonEnums.EShape.Line && otherDrawObject.ObjectType == CommonEnums.EShape.Line)
+            CollisionStatus status = collisionStatus;
+            IDrawObject first = firstDrawObject.Clone();
+            IDrawObject second = secondDrawObject.Clone();
+            if (firstDrawObject.ObjectType == CommonEnums.EShape.Line && second.ObjectType == CommonEnums.EShape.Line)
             {
-                LineTool? lineTool = drawObject as LineTool;
-                LineTool? line = otherDrawObject as LineTool;
+                LineTool? lineTool = first as LineTool;
+                LineTool? line = second as LineTool;
                 UnitPoint unitPoint = LineHelper.LinesIntersectPoint((lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, (line ?? throw new UnreachableException("lineTool2 has no value.")).LineParam.StartPoint, line.LineParam.EndPoint, bool0: false, bool1: false);
                 if (unitPoint == UnitPoint.Empty)
                 {
-                    return collisionStatus2;
+                    return status;
                 }
-                collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                status.Intersection = CollisionStatus.IntersectionStatus.Intersection;
             }
-            else if (firstDrawObject.ObjectType == CommonEnums.EShape.Line && otherDrawObject.ObjectType == CommonEnums.EShape.Curve)
+            else if (firstDrawObject.ObjectType == CommonEnums.EShape.Line && second.ObjectType == CommonEnums.EShape.Curve)
             {
-                LineTool? lineTool_ = drawObject as LineTool;
-                CurveTool curveTool_ = (CurveTool)otherDrawObject;
-                UnitPoint unitPoint_ = UnitPoint.Empty;
+                LineTool? firstLineShape = first as LineTool;
+                CurveTool curveShape = (CurveTool)second;
+                UnitPoint intersection = UnitPoint.Empty;
                 UnitPoint secondUnitPoint = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(curveTool_, lineTool_, ref unitPoint_, ref secondUnitPoint, nearLineEnd: true) == 0 || unitPoint_ == UnitPoint.Empty)
+                if (IntersectionHelper.CurveLineIntersection(curveShape, firstLineShape, ref intersection, ref secondUnitPoint, nearLineEnd: true) == 0 || intersection == UnitPoint.Empty)
                 {
-                    return collisionStatus2;
+                    return status;
                 }
-                collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                status.Intersection = CollisionStatus.IntersectionStatus.Intersection;
             }
-            else if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && otherDrawObject.ObjectType == CommonEnums.EShape.Line)
+            else if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && second.ObjectType == CommonEnums.EShape.Line)
             {
-                CurveTool? curve = drawObject as CurveTool;
-                LineTool? otherLine = otherDrawObject as LineTool;
+                CurveTool? curve = first as CurveTool;
+                LineTool? otherLine = second as LineTool;
                 UnitPoint firstUnitPoint = UnitPoint.Empty;
                 UnitPoint otherSecondUnitPoint = UnitPoint.Empty;
                 if (IntersectionHelper.CurveLineIntersection(curve, otherLine, ref firstUnitPoint, ref otherSecondUnitPoint, nearLineEnd: false) == 0 || firstUnitPoint == UnitPoint.Empty)
                 {
-                    return collisionStatus2;
+                    return status;
                 }
-                collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                status.Intersection = CollisionStatus.IntersectionStatus.Intersection;
             }
-            else if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && otherDrawObject.ObjectType == CommonEnums.EShape.Curve)
+            else if (firstDrawObject.ObjectType == CommonEnums.EShape.Curve && second.ObjectType == CommonEnums.EShape.Curve)
             {
-                CurveTool? firstCurve = drawObject as CurveTool;
-                CurveTool secondCurve = (CurveTool)otherDrawObject;
+                CurveTool? firstCurve = first as CurveTool;
+                CurveTool secondCurve = (CurveTool)second;
                 UnitPoint otherFirstUnitPoint = UnitPoint.Empty;
                 UnitPoint thirdSecondUnitPoint = UnitPoint.Empty;
                 if (IntersectionHelper.CurveCurveIntersectionByConsideringCircles(firstCurve, secondCurve, ref otherFirstUnitPoint, ref thirdSecondUnitPoint) == 0 || otherFirstUnitPoint == UnitPoint.Empty)
                 {
-                    return collisionStatus2;
+                    return status;
                 }
-                collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                status.Intersection = CollisionStatus.IntersectionStatus.Intersection;
             }
-            return collisionStatus2;
+            return status;
         }
 
-        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType, List<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects)
+        private static List<IDrawObject>? MergeBevelAndContour(BevelCuttingType bevelCuttingType, List<IDrawObject> contourEdges, List<IDrawObject> bevelEdges)
         {
-            if (firstDrawObjects.IsNullOrEmpty())
+            if (contourEdges.IsNullOrEmpty())
             {
                 return null;
             }
@@ -338,7 +338,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 IsTemp = true
             };
             BevelVGroove currentBevel = bevelVGroove;
-            foreach (IDrawObject item in secondDrawObjects)
+            foreach (IDrawObject item in bevelEdges)
             {
                 if (item.ShapeParam.Bevel == null)
                 {
@@ -364,90 +364,90 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 }
                 item.OperationMode = new OperationInfo(CommonEnums.EOperationMode.OpenShape);
             }
-            List<List<IDrawObject>> loops = LoopHelper.GetLoops(firstDrawObjects);
+            List<List<IDrawObject>> loops = LoopHelper.GetLoops(contourEdges);
             if (!loops.IsNullOrEmpty())
             {
-                _ = firstDrawObjects.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
+                _ = contourEdges.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
             }
-            for (int num = 0; num < secondDrawObjects.Count; num++)
+            for (int i = 0; i < bevelEdges.Count; i++)
             {
-                IDrawObject gparam_ = secondDrawObjects[num];
-                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(gparam_, firstDrawObjects, Smethod11);
+                IDrawObject edge = bevelEdges[i];
+                Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(edge, contourEdges, IsSameFamily);
                 if (tuple != null)
                 {
-                    secondDrawObjects[num] = tuple.Item2;
-                    firstDrawObjects.RemoveAt(tuple.Item1);
+                    bevelEdges[i] = tuple.Item2;
+                    contourEdges.RemoveAt(tuple.Item1);
                 }
             }
-            for (int index = 0; index < secondDrawObjects.Count; index++)
+            for (int i = 0; i < bevelEdges.Count; i++)
             {
-                IDrawObject drawObject = secondDrawObjects[index];
+                IDrawObject drawObject = bevelEdges[i];
                 if (drawObject != null && drawObject.ShapeParam.Bevel != null && drawObject.ShapeParam.Bevel.IsTemp && drawObject.ShapeParam.IsGeneratedObject())
                 {
-                    secondDrawObjects.RemoveAt(index);
-                    index--;
+                    bevelEdges.RemoveAt(i);
+                    i--;
                 }
             }
-            IEnumerable<IDrawObject> enumerable = firstDrawObjects.Where(drawObject3 => drawObject3.ShapeParam.IsGeneratedObject());
-            if (!enumerable.IsNullOrEmpty())
+            IEnumerable<IDrawObject> generated = contourEdges.Where(drawObject3 => drawObject3.ShapeParam.IsGeneratedObject());
+            if (!generated.IsNullOrEmpty())
             {
-                foreach (IDrawObject otherDrawObject in enumerable)
+                foreach (IDrawObject generatedEdge in generated)
                 {
-                    if (otherDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
+                    if (generatedEdge.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                     {
                         continue;
                     }
-                    List<int> list = ShapeHelper.GetConnectedShapeIndices(otherDrawObject, secondDrawObjects);
-                    if (list.IsNullOrEmpty())
+                    List<int> indices = ShapeHelper.GetConnectedShapeIndices(generatedEdge, bevelEdges);
+                    if (indices.IsNullOrEmpty())
                     {
                         continue;
                     }
-                    int num3 = list.First();
-                    IDrawObject firstDrawObject = secondDrawObjects[num3];
-                    if (firstDrawObject != null)
+                    int neighbour = indices.First();
+                    IDrawObject neighbourEdge = bevelEdges[neighbour];
+                    if (neighbourEdge != null)
                     {
-                        int num4 = -1;
-                        num4 = (!ShapeHelper.IsObjectsConnected(firstDrawObject, otherDrawObject, bool0: true)) ? ShapeHelper.GetNextIndex(num3, secondDrawObjects.Count) : num3;
-                        if (num4 >= 0)
+                        int insertAt = -1;
+                        insertAt = (!ShapeHelper.IsObjectsConnected(neighbourEdge, generatedEdge, bool0: true)) ? ShapeHelper.GetNextIndex(neighbour, bevelEdges.Count) : neighbour;
+                        if (insertAt >= 0)
                         {
-                            secondDrawObjects.Insert(num4, otherDrawObject);
+                            bevelEdges.Insert(insertAt, generatedEdge);
                         }
                     }
                 }
             }
             if (!loops.IsNullOrEmpty())
             {
-                foreach (List<IDrawObject> drawObjects in loops)
+                foreach (List<IDrawObject> loop in loops)
                 {
-                    IDrawObject idrawObject_ = drawObjects.First();
-                    IDrawObject thirdDrawObject = drawObjects.Last();
-                    List<int> connectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(idrawObject_, secondDrawObjects);
+                    IDrawObject loopStart = loop.First();
+                    IDrawObject loopEnd = loop.Last();
+                    List<int> connectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(loopStart, bevelEdges);
                     if (connectedShapeIndices.IsNullOrEmpty())
                     {
-                        connectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(thirdDrawObject, secondDrawObjects);
+                        connectedShapeIndices = ShapeHelper.GetConnectedShapeIndices(loopEnd, bevelEdges);
                         if (!connectedShapeIndices.IsNullOrEmpty())
                         {
-                            secondDrawObjects.InsertRange(connectedShapeIndices.First(), drawObjects);
+                            bevelEdges.InsertRange(connectedShapeIndices.First(), loop);
                         }
                         continue;
                     }
-                    int int_ = connectedShapeIndices.First();
-                    int nextIndex = ShapeHelper.GetNextIndex(int_, secondDrawObjects.Count);
+                    int last = connectedShapeIndices.First();
+                    int nextIndex = ShapeHelper.GetNextIndex(last, bevelEdges.Count);
                     if (nextIndex >= 0)
                     {
-                        secondDrawObjects.InsertRange(nextIndex, drawObjects);
+                        bevelEdges.InsertRange(nextIndex, loop);
                     }
                 }
             }
-            return secondDrawObjects;
+            return bevelEdges;
         }
 
-        private static bool Smethod11(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
+        private static bool IsSameFamily(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             return firstDrawObject.Id == secondDrawObject.Id || firstDrawObject.FamilyId == secondDrawObject.FamilyId;
         }
 
-        private static void Smethod12(List<IDrawObject> drawObjects)
+        private static void CloseGaps(List<IDrawObject> drawObjects)
         {
             for (int i = 0; i < drawObjects.Count; i++)
             {
@@ -483,21 +483,21 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
         }
 
-        private static void Smethod13(ref List<IDrawObject> drawObjects)
+        private static void ResolveOverlaps(ref List<IDrawObject> drawObjects)
         {
-            bool flag = false;
+            bool changed = false;
             for (int i = 0; i < drawObjects.Count - 1; i++)
             {
-                LineTool? lineTool_ = null;
-                CurveTool? curveTool_ = null;
+                LineTool? firstLineShape = null;
+                CurveTool? curveShape = null;
                 IDrawObject drawObject = drawObjects[i];
                 switch (drawObject)
                 {
                     case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
-                        curveTool_ = curve;
+                        curveShape = curve;
                         break;
                     case { ObjectType: CommonEnums.EShape.Line }:
-                        lineTool_ = (LineTool)drawObject;
+                        firstLineShape = (LineTool)drawObject;
                         break;
                     default:
                         break;
@@ -506,17 +506,17 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 for (int j = num; j < drawObjects.Count; j++)
                 {
                     IDrawObject otherDrawObject = drawObjects[j];
-                    flag = false;
-                    UnitPoint unitPoint_ = UnitPoint.Empty;
+                    changed = false;
+                    UnitPoint intersection = UnitPoint.Empty;
                     UnitPoint unitPoint = UnitPoint.Empty;
                     HitUtil.ResolveIntersectionStatus resolveIntersectionStatus = HitUtil.ResolveIntersectionStatus.NonIntersecting;
                     if (drawObject.ObjectType == CommonEnums.EShape.Line)
                     {
-                        resolveIntersectionStatus = HitUtil.IsIntersectsWithLine(lineTool_, otherDrawObject, ref unitPoint_, ref unitPoint, CommonConstants.ResolveTolerance);
+                        resolveIntersectionStatus = HitUtil.IsIntersectsWithLine(firstLineShape, otherDrawObject, ref intersection, ref unitPoint, CommonConstants.ResolveTolerance);
                     }
                     else if (drawObject.ObjectType == CommonEnums.EShape.Curve)
                     {
-                        resolveIntersectionStatus = HitUtil.IsIntersectsWithCurve(curveTool_, otherDrawObject, ref unitPoint_, ref unitPoint, CommonConstants.ResolveTolerance);
+                        resolveIntersectionStatus = HitUtil.IsIntersectsWithCurve(curveShape, otherDrawObject, ref intersection, ref unitPoint, CommonConstants.ResolveTolerance);
                     }
                     if (otherDrawObject.ObjectType is CommonEnums.EShape.Line or CommonEnums.EShape.Curve)
                     {
@@ -530,19 +530,19 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             continue;
                         case HitUtil.ResolveIntersectionStatus.Shape1InsideShape2:
                             drawObjects.RemoveAt(i);
-                            flag = true;
+                            changed = true;
                             break;
                         case HitUtil.ResolveIntersectionStatus.Parallel:
                         case HitUtil.ResolveIntersectionStatus.Shape2InsideShape1:
                             drawObjects.RemoveAt(j);
-                            flag = true;
+                            changed = true;
                             break;
                         case HitUtil.ResolveIntersectionStatus.IsIntersecting:
                         case HitUtil.ResolveIntersectionStatus.Overlaps:
                             if (ShapeHelper.IsInnerPathShorter(drawObjects, i, j))
                             {
-                                ShapeHelper.SetShapeEndPoint(drawObject, unitPoint_, bool_0: false);
-                                ShapeHelper.SetShapeEndPoint(otherDrawObject, unitPoint_, bool_0: true);
+                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, bool_0: false);
+                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, bool_0: true);
                                 for (int k = i + 1; k < j; k++)
                                 {
                                     drawObjects.RemoveAt(i + 1);
@@ -550,96 +550,96 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             }
                             else
                             {
-                                ShapeHelper.SetShapeEndPoint(drawObject, unitPoint_, bool_0: true);
-                                ShapeHelper.SetShapeEndPoint(otherDrawObject, unitPoint_, bool_0: false);
+                                ShapeHelper.SetShapeEndPoint(drawObject, intersection, bool_0: true);
+                                ShapeHelper.SetShapeEndPoint(otherDrawObject, intersection, bool_0: false);
                                 if (i == 0 && j == drawObjects.Count - 1)
                                 {
                                     break;
                                 }
                                 ShapeHelper.KeepShapesBetween(drawObjects, i, j);
                             }
-                            flag = true;
+                            changed = true;
                             break;
                     }
                     break;
                 }
-                if (flag)
+                if (changed)
                 {
                     i = -1;
                 }
             }
         }
 
-        internal static void Smethod14(List<IDrawObject> firstDrawObjects, List<IDrawObject> secondDrawObjects)
+        internal static void JoinSeparatedLines(List<IDrawObject> edges, List<IDrawObject> referenceEdges)
         {
-            if (firstDrawObjects == null || secondDrawObjects == null)
+            if (edges == null || referenceEdges == null)
             {
                 return;
             }
-            for (int i = 0; i < firstDrawObjects.Count; i++)
+            for (int i = 0; i < edges.Count; i++)
             {
-                IDrawObject firstDrawObject = firstDrawObjects[i];
+                IDrawObject firstDrawObject = edges[i];
                 if (firstDrawObject.ObjectType != CommonEnums.EShape.Line)
                 {
                     continue;
                 }
-                int nextIndex = ShapeHelper.GetNextIndex(i, firstDrawObjects.Count);
-                IDrawObject secondDrawObject = firstDrawObjects[nextIndex];
+                int nextIndex = ShapeHelper.GetNextIndex(i, edges.Count);
+                IDrawObject secondDrawObject = edges[nextIndex];
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Line)
                 {
-                    IDrawObject? drawObject = secondDrawObjects.FirstOrDefault(drawObject3 => drawObject3.Id == firstDrawObject.Id || drawObject3.FamilyId == firstDrawObject.FamilyId);
-                    IDrawObject? otherSecondDrawObject = secondDrawObjects.FirstOrDefault(drawObject3 => drawObject3.Id == secondDrawObject.Id || drawObject3.FamilyId == secondDrawObject.FamilyId);
-                    if (drawObject != null && otherSecondDrawObject != null && ShapeHelper.IsBetweenNeighbours(drawObject, otherSecondDrawObject, secondDrawObjects) && !ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject))
+                    IDrawObject? drawObject = referenceEdges.FirstOrDefault(drawObject3 => drawObject3.Id == firstDrawObject.Id || drawObject3.FamilyId == firstDrawObject.FamilyId);
+                    IDrawObject? otherSecondDrawObject = referenceEdges.FirstOrDefault(drawObject3 => drawObject3.Id == secondDrawObject.Id || drawObject3.FamilyId == secondDrawObject.FamilyId);
+                    if (drawObject != null && otherSecondDrawObject != null && ShapeHelper.IsBetweenNeighbours(drawObject, otherSecondDrawObject, referenceEdges) && !ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject))
                     {
-                        List<IDrawObject> list = [drawObject, otherSecondDrawObject];
-                        CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(list);
-                        _ = Smethod4((LineTool)firstDrawObject, (LineTool)secondDrawObject, direction);
+                        List<IDrawObject> pair = [drawObject, otherSecondDrawObject];
+                        CommonEnums.EArc3PDirection direction = ShapeHelper.GetDirection(pair);
+                        _ = JoinLines((LineTool)firstDrawObject, (LineTool)secondDrawObject, direction);
                     }
                 }
             }
         }
 
-        internal static IDrawObject Smethod15(IDrawObject secondDrawObject, List<IDrawObject> drawObjects)
+        internal static IDrawObject ExtendToNeighbourLines(IDrawObject shape, List<IDrawObject> referenceEdges)
         {
-            if (secondDrawObject.ObjectType == CommonEnums.EShape.Line)
+            if (shape.ObjectType == CommonEnums.EShape.Line)
             {
-                IDrawObject? drawObject = drawObjects.FirstOrDefault(drawObject2 => drawObject2.Id == secondDrawObject.Id || drawObject2.FamilyId == secondDrawObject.FamilyId);
-                if (drawObject != null && drawObject.ObjectType == CommonEnums.EShape.Line)
+                IDrawObject? original = referenceEdges.FirstOrDefault(drawObject2 => drawObject2.Id == shape.Id || drawObject2.FamilyId == shape.FamilyId);
+                if (original != null && original.ObjectType == CommonEnums.EShape.Line)
                 {
-                    IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(drawObject, drawObjects);
-                    IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(drawObject, drawObjects);
-                    LineTool lineTool = (LineTool)ShapeHelper.CloneDrawingObjectWithSameId(secondDrawObject);
-                    bool flag = Smethod16(lineTool, drawObject, previousNonLoopShape, bool_0: true);
-                    bool flag2 = Smethod16(lineTool, drawObject, nextNonLoopShape, bool_0: false);
-                    return !flag && !flag2 ? secondDrawObject : lineTool;
+                    IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(original, referenceEdges);
+                    IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(original, referenceEdges);
+                    LineTool extended = (LineTool)ShapeHelper.CloneDrawingObjectWithSameId(shape);
+                    bool extendedStart = ExtendToNeighbourLine(extended, original, previousNonLoopShape, atStart: true);
+                    bool extendedEnd = ExtendToNeighbourLine(extended, original, nextNonLoopShape, atStart: false);
+                    return !extendedStart && !extendedEnd ? shape : extended;
                 }
-                return secondDrawObject;
+                return shape;
             }
-            return secondDrawObject;
+            return shape;
         }
 
-        private static bool Smethod16(LineTool line, IDrawObject firstDrawObject, IDrawObject? secondDrawObject, bool bool_0)
+        private static bool ExtendToNeighbourLine(LineTool line, IDrawObject original, IDrawObject? neighbour, bool atStart)
         {
-            if (secondDrawObject != null && secondDrawObject.ObjectType == CommonEnums.EShape.Line)
+            if (neighbour != null && neighbour.ObjectType == CommonEnums.EShape.Line)
             {
-                LineTool? lineTool = ShapeHelper.CloneDrawingObjectWithSameId(secondDrawObject) as LineTool;
-                ShapeHelper.OrderShape(firstDrawObject, line);
-                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, (lineTool ?? throw new UnreachableException("lineTool has no value.")).LineParam.StartPoint, lineTool.LineParam.EndPoint, bool0: true, bool1: false);
-                if (unitPoint == UnitPoint.Empty)
+                LineTool? neighbourLine = ShapeHelper.CloneDrawingObjectWithSameId(neighbour) as LineTool;
+                ShapeHelper.OrderShape(original, line);
+                UnitPoint corner = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, (neighbourLine ?? throw new UnreachableException("neighbourLine has no value.")).LineParam.StartPoint, neighbourLine.LineParam.EndPoint, bool0: true, bool1: false);
+                if (corner == UnitPoint.Empty)
                 {
                     return false;
                 }
-                if (!IntersectionHelper.ContainsPointOnEdge(lineTool, unitPoint))
+                if (!IntersectionHelper.ContainsPointOnEdge(neighbourLine, corner))
                 {
                     return false;
                 }
-                if (bool_0)
+                if (atStart)
                 {
-                    line.LineParam.StartPoint = unitPoint;
+                    line.LineParam.StartPoint = corner;
                 }
                 else
                 {
-                    line.LineParam.EndPoint = unitPoint;
+                    line.LineParam.EndPoint = corner;
                 }
                 return true;
             }

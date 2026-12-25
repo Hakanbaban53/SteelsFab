@@ -795,7 +795,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 {
                     ShapeHelper.OrderShape(drawObject, secondDrawObject);
                     ShapeHelper.AssignExistingObjectId(drawObject, secondDrawObject);
-                    secondDrawObject = OneBlastingHelper.Smethod15(secondDrawObject, secondCloseShape.CloseShapeParam.DrawingObjects);
+                    secondDrawObject = OneBlastingHelper.ExtendToNeighbourLines(secondDrawObject, secondCloseShape.CloseShapeParam.DrawingObjects);
                     if (secondDrawObject != null)
                     {
                         list.Add(secondDrawObject);
@@ -805,7 +805,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             if (drawObjects != null && drawObjects.Count > 0)
             {
-                OneBlastingHelper.Smethod14(drawObjects, secondCloseShape.CloseShapeParam.DrawingObjects);
+                OneBlastingHelper.JoinSeparatedLines(drawObjects, secondCloseShape.CloseShapeParam.DrawingObjects);
             }
             List<IDrawObject>? list_ = JoinOffsetEdges(list, firstCloseShape.CloseShapeParam.DrawingObjects,
                 flag, direction);

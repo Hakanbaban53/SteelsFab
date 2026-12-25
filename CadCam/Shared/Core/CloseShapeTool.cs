@@ -2716,7 +2716,7 @@ namespace SteelsFab.CadCam.Shared.Core
             GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(bevelCuttingType, closeShape, flag, bool1: true);
             if (flag2)
             {
-                OneBlastingHelper.Smethod_0(this, closeShape, bevelCuttingType);
+                OneBlastingHelper.BuildOneBlastingContour(this, closeShape, bevelCuttingType);
             }
             return closeShape;
         }

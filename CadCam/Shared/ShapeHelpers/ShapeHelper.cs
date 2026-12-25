@@ -4266,7 +4266,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             drawObjects[num2].ShapeParam.IsConvertedToNormal = isConvertedToNormal;
                             drawObjects[num2].ShapeParam.IsReplacementObject = isReplacementObject;
                             drawObjects[num2].ShapeParam.IsLastCut = isLastCut;
-                            drawObjects[num2] = OneBlastingHelper.Smethod15(drawObjects[num2], referenceSegments);
+                            drawObjects[num2] = OneBlastingHelper.ExtendToNeighbourLines(drawObjects[num2], referenceSegments);
                             break;
                         case CommonEnums.EShape.Circle or CommonEnums.EShape.Arc or
                             CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
