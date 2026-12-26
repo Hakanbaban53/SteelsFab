@@ -7750,6 +7750,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Program.ExportFromCam" xml:space="preserve">
     <value>G-code dışa aktarmak için CAM takım yolu üretin.</value>
   </data>
+  <data name="Program.ContoursWithoutToolpath" xml:space="preserve">
+    <value>Bazı konturların takım yolu yok. Takım yolunu yeniden oluşturup dışa aktarın.</value>
+  </data>
   <data name="Program.DuplicateOutput" xml:space="preserve">
     <value>Her sac için farklı bir çıktı dosyası seçin.</value>
   </data>

@@ -7467,6 +7467,9 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   <data name="Program.ExportFromCam" xml:space="preserve">
     <value>Genere una trayectoria CAM para exportar G-code.</value>
   </data>
+  <data name="Program.ContoursWithoutToolpath" xml:space="preserve">
+    <value>Algunos contornos no tienen trayectoria. Vuelva a generar la trayectoria y después exporte.</value>
+  </data>
   <data name="Program.DuplicateOutput" xml:space="preserve">
     <value>Elija un archivo de salida distinto para cada chapa.</value>
   </data>

@@ -8919,6 +8919,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Program.ExportFromCam" xml:space="preserve">
     <value>Generate a CAM toolpath to export G-code.</value>
   </data>
+  <data name="Program.ContoursWithoutToolpath" xml:space="preserve">
+    <value>Some contours have no toolpath. Generate the toolpath again, then export.</value>
+  </data>
   <data name="Program.DuplicateOutput" xml:space="preserve">
     <value>Choose a different output file for each sheet.</value>
   </data>

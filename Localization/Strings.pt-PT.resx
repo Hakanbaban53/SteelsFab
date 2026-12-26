@@ -7470,6 +7470,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Program.ExportFromCam" xml:space="preserve">
     <value>Gere um percurso CAM para exportar G-code.</value>
   </data>
+  <data name="Program.ContoursWithoutToolpath" xml:space="preserve">
+    <value>Alguns contornos não têm percurso de ferramenta. Gere novamente o percurso e depois exporte.</value>
+  </data>
   <data name="Program.DuplicateOutput" xml:space="preserve">
     <value>Escolha um ficheiro de saída diferente para cada chapa.</value>
   </data>

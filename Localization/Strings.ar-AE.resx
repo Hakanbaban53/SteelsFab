@@ -7479,6 +7479,9 @@ English to Arabic translation
   <data name="Program.ExportFromCam" xml:space="preserve">
     <value>أنشئ مسار أداة في CAM لتصدير G-code.</value>
   </data>
+  <data name="Program.ContoursWithoutToolpath" xml:space="preserve">
+    <value>بعض الملامح ليس لها مسار أداة. أعد إنشاء مسار الأداة ثم صدّر.</value>
+  </data>
   <data name="Program.DuplicateOutput" xml:space="preserve">
     <value>اختر ملف إخراج مختلفًا لكل لوح.</value>
   </data>

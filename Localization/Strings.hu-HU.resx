@@ -7716,6 +7716,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   <data name="Program.ExportFromCam" xml:space="preserve">
     <value>G-kód exportálásához hozzon létre CAM szerszámpályát.</value>
   </data>
+  <data name="Program.ContoursWithoutToolpath" xml:space="preserve">
+    <value>Egyes kontúrokhoz nincs szerszámpálya. Hozza létre újra a szerszámpályát, majd exportáljon.</value>
+  </data>
   <data name="Program.DuplicateOutput" xml:space="preserve">
     <value>Minden lemezhez válasszon külön kimeneti fájlt.</value>
   </data>

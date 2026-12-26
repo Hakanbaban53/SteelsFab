@@ -7768,6 +7768,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   <data name="Program.ExportFromCam" xml:space="preserve">
     <value>Wygeneruj ścieżkę CAM, aby wyeksportować G-code.</value>
   </data>
+  <data name="Program.ContoursWithoutToolpath" xml:space="preserve">
+    <value>Niektóre kontury nie mają ścieżki narzędzia. Wygeneruj ścieżkę ponownie, a następnie wyeksportuj.</value>
+  </data>
   <data name="Program.DuplicateOutput" xml:space="preserve">
     <value>Wybierz osobny plik wyjściowy dla każdego arkusza.</value>
   </data>

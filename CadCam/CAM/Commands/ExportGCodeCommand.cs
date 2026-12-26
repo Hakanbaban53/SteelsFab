@@ -139,9 +139,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     try
                     {
                         if (ExportHelper.HasMissingToolPaths(sheet.ToolPath,
-                                sheet.ActiveLayer?.Objects ?? throw new InvalidDataException(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"))))
+                                sheet.ActiveLayer?.Objects ?? throw new InvalidDataException(LocalizedText.GetRequired("Program.ContoursWithoutToolpath"))))
                         {
-                            throw new InvalidDataException(CommonFunction.GetUIMessage("SOME_CONTOURS_HAVE_NOT_BEEN_CUT"));
+                            throw new InvalidDataException(LocalizedText.GetRequired("Program.ContoursWithoutToolpath"));
                         }
 
                         sheets.Add((sheet, index, multiple, BuildProgram(sheet.ToolPath, IsXyPreview, inches, feed)));
