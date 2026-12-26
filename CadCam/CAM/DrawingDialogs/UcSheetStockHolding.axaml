@@ -35,7 +35,7 @@
                   <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate>
                       <Button Classes="application-dialog" ToolTip.Tip="{DynamicResource Delete}"
-                              Height="24" Width="24" Padding="3" HorizontalContentAlignment="Center" Click="OnMethod1">
+                              Height="24" Width="24" Padding="3" HorizontalContentAlignment="Center" Click="OnDeleteRowClick">
                         <icons:AvaloniaCommandIcon IconName="deletered" Width="16" Height="16"
                                                    Foreground="{DynamicResource ThemeText}" />
                       </Button>

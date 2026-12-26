@@ -29,10 +29,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 {
     internal sealed partial class UcSheetStockHolding : UserControl, IDisposable
     {
-        private readonly CamCanvas? wpfcamCanvas_0;
-        private ObservableCollection<SheetStockDetails> observableCollection_0 = [];
+        private readonly CamCanvas? camCanvas;
+        private ObservableCollection<SheetStockDetails> stocks = [];
         private CancellationTokenSource? archiveCancellation;
-        private SheetStockDetails? sheetStockDetails_0;
+        private SheetStockDetails? selectedStock;
         private SheetInfo? previewSheet;
         private bool initialized;
         private bool disposed;
@@ -48,7 +48,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public UcSheetStockHolding(CamCanvas? canvas)
         {
-            wpfcamCanvas_0 = canvas;
+            camCanvas = canvas;
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucsheetstockholding");
             Resources["NoDataFound"] = LocalizedText.Get("Wpf.ucdesktopfolderbrowser.NoDataFound");
@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 return null;
             }
 
-            sheetStockDetails_0 = selected;
+            selectedStock = selected;
             SelectedSheetStockList = [.. dgSheetStock.SelectedItems.OfType<SheetStockDetails>()];
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
             return [.. SelectedSheetStockList.Select(sheet => Path.Combine(directory, Path.GetFileName(sheet.RequireSheetFilePath())))];
@@ -79,22 +79,22 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
 
         public int GetMaterialThicknessId()
         {
-            return sheetStockDetails_0?.MaterialThicknessId ?? -1;
+            return selectedStock?.MaterialThicknessId ?? -1;
         }
 
-        private async Task Method0()
+        private async Task LoadStockListAsync()
         {
             SetBusy(LocalizedText.Get("Common.PleaseWait"));
             try
             {
-                List<SheetStockDetails> list = await Task.Run(Smethod0).ConfigureAwait(true);
+                List<SheetStockDetails> list = await Task.Run(ReadStockList).ConfigureAwait(true);
                 if (disposed)
                 {
                     return;
                 }
 
-                observableCollection_0 = new ObservableCollection<SheetStockDetails>(list);
-                dgSheetStock.ItemsSource = observableCollection_0;
+                stocks = new ObservableCollection<SheetStockDetails>(list);
+                dgSheetStock.ItemsSource = stocks;
                 dgSheetStock.SelectedIndex = list.Count == 0 ? -1 : 0;
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
@@ -121,20 +121,20 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             dgSheetStock.Columns[0].IsVisible = CanDeleteRow;
             gbPreview.IsVisible = PreviewSheet;
             btnImport.IsVisible = btnExport.IsVisible = PreviewSheet;
-            await Method0().ConfigureAwait(true);
+            await LoadStockListAsync().ConfigureAwait(true);
         }
 
-        private void OnMethod1(object sender, RoutedEventArgs e)
+        private void OnDeleteRowClick(object sender, RoutedEventArgs e)
         {
             if (sender is Button { DataContext: SheetStockDetails row })
             {
                 dgSheetStock.SelectedItem = row;
             }
 
-            Method2();
+            DeleteSelectedStock();
         }
 
-        private void Method2()
+        private void DeleteSelectedStock()
         {
             if (!CanDeleteRow || IsBusy || dgSheetStock.SelectedItem is not SheetStockDetails selected
                 || ShowMessage(CommonFunction.GetUIMessage("DELETE_SHEET_ARE_YOU_SURE"), ResourceText("SheetStockHolding"),
@@ -147,22 +147,22 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
             File.Delete(Path.Combine(directory, Path.GetFileName(selected.RequireSheetFilePath())));
             File.Delete(Path.Combine(directory, selected.Code + ".ssh"));
-            _ = observableCollection_0.Remove(selected);
-            dgSheetStock.SelectedIndex = Math.Min(index, observableCollection_0.Count - 1);
+            _ = stocks.Remove(selected);
+            dgSheetStock.SelectedIndex = Math.Min(index, stocks.Count - 1);
         }
 
         private void OnSheetStockSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
-            sheetStockDetails_0 = dgSheetStock.SelectedItem as SheetStockDetails;
+            selectedStock = dgSheetStock.SelectedItem as SheetStockDetails;
             previewSheet = null;
-            if (PreviewSheet && sheetStockDetails_0 != null)
+            if (PreviewSheet && selectedStock != null)
             {
-                string path = Path.Combine(ApplicationExtensions.SheetStockHoldingDirectory(), Path.GetFileName(sheetStockDetails_0.RequireSheetFilePath()));
+                string path = Path.Combine(ApplicationExtensions.SheetStockHoldingDirectory(), Path.GetFileName(selectedStock.RequireSheetFilePath()));
                 if (SheetHelper.LoadSheet(path, out SheetInfo? sheet))
                 {
-                    if (sheet.ToolPath != null && wpfcamCanvas_0 != null)
+                    if (sheet.ToolPath != null && camCanvas != null)
                     {
-                        sheet.ToolPath.ParentCamCanvas = wpfcamCanvas_0;
+                        sheet.ToolPath.ParentCamCanvas = camCanvas;
                     }
 
                     previewSheet = sheet;
@@ -175,7 +175,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             if (e.Key == Key.Delete)
             {
-                Method2();
+                DeleteSelectedStock();
                 e.Handled = true;
             }
         }
@@ -209,19 +209,19 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;
-            noPreview.IsVisible = bitmap == null && sheetStockDetails_0 != null;
+            noPreview.IsVisible = bitmap == null && selectedStock != null;
             previous?.Dispose();
         }
 
-        private static List<SheetStockDetails> Smethod0()
+        private static List<SheetStockDetails> ReadStockList()
         {
             DirectoryInfo directory = new(ApplicationExtensions.SheetStockHoldingDirectory());
             return [.. directory.GetFiles("*.ssh").OrderBy(file => file.LastWriteTime)
                 .Where(file => File.Exists(file.FullName))
-                .Select(file => Smethod1(file.FullName)).OfType<SheetStockDetails>()];
+                .Select(file => ReadStockDetails(file.FullName)).OfType<SheetStockDetails>()];
         }
 
-        private static SheetStockDetails? Smethod1(string path)
+        private static SheetStockDetails? ReadStockDetails(string path)
         {
             return SerializationHelper.ProtoDeserialize<SheetStockDetails>(path);
         }
@@ -291,7 +291,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 {
                     ZipFile.ExtractToDirectory(archive, staging, overwriteFiles: true);
 
-                    Method6(staging, token);
+                    ImportStocks(staging, token);
                 }
                 finally
                 {
@@ -432,7 +432,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 _ = ShowMessage(completed, title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 if (refresh)
                 {
-                    await Method0().ConfigureAwait(true);
+                    await LoadStockListAsync().ConfigureAwait(true);
                 }
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
@@ -506,66 +506,66 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             SetPreviewBitmap(null);
         }
 
-        private void Method6(string staging, CancellationToken cancellationToken)
+        private void ImportStocks(string staging, CancellationToken cancellationToken)
         {
-            string text = ApplicationExtensions.SheetStockHoldingDirectory();
-            DirectoryInfo directoryInfo = new(staging);
-            List<FileInfo> list = [.. directoryInfo.GetFiles(string.Format(System.Globalization.CultureInfo.CurrentCulture, "*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
-            int num = 0;
-            int count = list.Count;
-            foreach (FileInfo item in list)
+            string stockDirectory = ApplicationExtensions.SheetStockHoldingDirectory();
+            DirectoryInfo stagingDirectory = new(staging);
+            List<FileInfo> descriptions = [.. stagingDirectory.GetFiles(string.Format(System.Globalization.CultureInfo.CurrentCulture, "*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
+            int processed = 0;
+            int count = descriptions.Count;
+            foreach (FileInfo description in descriptions)
             {
-                SheetStockDetails? sheetStockDetails = Smethod1(item.FullName);
-                if (sheetStockDetails == null)
+                SheetStockDetails? stock = ReadStockDetails(description.FullName);
+                if (stock == null)
                 {
-                    num++;
+                    processed++;
                     continue;
                 }
-                string fileName = Path.GetFileName(item.FullName);
+                string fileName = Path.GetFileName(description.FullName);
                 cancellationToken.ThrowIfCancellationRequested();
-                ReportProgress((num + 1) * 100.0 / count, fileName);
-                string sheetFilePath = Path.GetFileName(sheetStockDetails.RequireSheetFilePath());
-                string text4 = Path.Combine(staging, sheetFilePath);
-                if (!File.Exists(text4))
+                ReportProgress((processed + 1) * 100.0 / count, fileName);
+                string sheetName = Path.GetFileName(stock.RequireSheetFilePath());
+                string stagedSheet = Path.Combine(staging, sheetName);
+                if (!File.Exists(stagedSheet))
                 {
-                    num++;
+                    processed++;
                     continue;
                 }
-                if (File.Exists(Path.Combine(text, sheetFilePath)))
+                if (File.Exists(Path.Combine(stockDirectory, sheetName)))
                 {
-                    sheetFilePath = Method7(sheetFilePath, text);
+                    sheetName = UniqueFileName(sheetName, stockDirectory);
                 }
-                string destFileName = Path.Combine(text, sheetFilePath);
-                File.Copy(text4, destFileName);
-                if (File.Exists(Path.Combine(text, fileName)))
+                string target = Path.Combine(stockDirectory, sheetName);
+                File.Copy(stagedSheet, target);
+                if (File.Exists(Path.Combine(stockDirectory, fileName)))
                 {
-                    fileName = Method7(fileName, text);
-                    sheetStockDetails.Code = Path.GetFileNameWithoutExtension(fileName);
+                    fileName = UniqueFileName(fileName, stockDirectory);
+                    stock.Code = Path.GetFileNameWithoutExtension(fileName);
                 }
-                sheetStockDetails.SheetFilePath = sheetFilePath;
-                string text5 = Path.Combine(text, fileName);
-                _ = SerializationHelper.ProtoSerialize(sheetStockDetails, text5);
-                num++;
+                stock.SheetFilePath = sheetName;
+                string descriptionPath = Path.Combine(stockDirectory, fileName);
+                _ = SerializationHelper.ProtoSerialize(stock, descriptionPath);
+                processed++;
             }
         }
 
-        private static string Method7(string string_1, string string_2)
+        private static string UniqueFileName(string fileName, string directory)
         {
-            int num = 1;
-            string extension = Path.GetExtension(string_1);
-            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
-            string text = Method8(1, fileNameWithoutExtension, extension);
-            while (File.Exists(Path.Combine(string_2, text)))
+            int number = 1;
+            string extension = Path.GetExtension(fileName);
+            string stem = Path.GetFileNameWithoutExtension(fileName);
+            string candidate = NumberedFileName(1, stem, extension);
+            while (File.Exists(Path.Combine(directory, candidate)))
             {
-                num++;
-                text = Method8(num, fileNameWithoutExtension, extension);
+                number++;
+                candidate = NumberedFileName(number, stem, extension);
             }
-            return text;
+            return candidate;
         }
 
-        private static string Method8(int num, string fileNameWithoutExtension, string string_2)
+        private static string NumberedFileName(int number, string stem, string extension)
         {
-            return Path.ChangeExtension(fileNameWithoutExtension + "-" + num, string_2);
+            return Path.ChangeExtension(stem + "-" + number, extension);
         }
 
 
