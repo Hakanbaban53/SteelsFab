@@ -9,13 +9,13 @@ using System.Linq;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class CornerToEdgeConnection(CornerToEdgeConnectionStrategyInput cornerToEdgeConnectionStrategyInput1) : IConnectionStrategy(cornerToEdgeConnectionStrategyInput1)
+    internal class CornerToEdgeConnection(CornerToEdgeConnectionStrategyInput cornerToEdgeConnectionStrategyInput1) : ConnectionStrategy(cornerToEdgeConnectionStrategyInput1)
     {
         private readonly CornerToEdgeConnectionStrategyInput cornerToEdgeConnectionStrategyInput = cornerToEdgeConnectionStrategyInput1;
 
         private UnitPoint unitPoint_0 = UnitPoint.Empty;
 
-        protected override bool PerfromConnection(out CAMShapeTool? resultCamshape)
+        protected override bool TryConnect(out CAMShapeTool? resultCamshape)
         {
             resultCamshape = ConnectShapesForCornerToNonCorner(cornerToEdgeConnectionStrategyInput);
             return resultCamshape != null;
@@ -184,7 +184,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
                 UnitPoint otherUnitPoint = UnitPoint.Null;
                 UnitPoint otherPoint = UnitPoint.Null;
-                IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint, unitPoint_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
+                IReadOnlyList<PossibleConnectionObject> pointOnShapeV = FindIntersectionsOnShapes(unitPoint, unitPoint_, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
                 if (!pointOnShapeV.IsNullOrEmpty())
                 {
                     otherUnitPoint = pointOnShapeV[0].IntersectingPoint;
@@ -327,7 +327,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             PossibleConnectionObject possibleConnectionObject2 = possibleConnectionObject;
             LineParameter p5 = new(cornerConnectingPoint, possibleConnectionObject2.IntersectingPoint);
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(line.LineParam.EndPoint, line.LineParam.StartPoint, firstOuterCloseShapeDrawObjects, secondOuterCloseShapeDrawObjects);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = FindIntersectionsOnShapes(line.LineParam.EndPoint, line.LineParam.StartPoint, firstOuterCloseShapeDrawObjects, secondOuterCloseShapeDrawObjects);
             if (pointOnShapeV.Count != 0)
             {
                 PossibleConnectionObject possibleConnectionObject3 = pointOnShapeV[0];

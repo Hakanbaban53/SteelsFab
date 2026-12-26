@@ -8,9 +8,9 @@ using System.Linq;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class EdgeToEdgeConnection(ConnectionStrategyInput connectionStrategyInput1) : IConnectionStrategy(connectionStrategyInput1)
+    internal class EdgeToEdgeConnection(ConnectionStrategyInput connectionStrategyInput1) : ConnectionStrategy(connectionStrategyInput1)
     {
-        protected override bool PerfromConnection(out CAMShapeTool? resultCamshape)
+        protected override bool TryConnect(out CAMShapeTool? resultCamshape)
         {
             resultCamshape = Method_1(ConnectionStrategyInput);
             return resultCamshape != null;
@@ -45,7 +45,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 UnitPoint unitPoint_ = UnitPoint.Null;
                 UnitPoint unitPoint = UnitPoint.Null;
-                IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(point, secondUnitPoint, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
+                IReadOnlyList<PossibleConnectionObject> pointOnShapeV = FindIntersectionsOnShapes(point, secondUnitPoint, connectingResult.OuterCloseShapeDrawObjects, connectingResult2.OuterCloseShapeDrawObjects);
                 if (!pointOnShapeV.IsNullOrEmpty())
                 {
                     unitPoint_ = pointOnShapeV[0].IntersectingPoint;
@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             IReadOnlyList<LineTool> connectingLinesFromPoints = GetConnectingLinesFromPoints(firstUnitPoint, secondUnitPoint, lineOffset);
             LineTool lineTool = connectingLinesFromPoints[0];
             LineTool line = connectingLinesFromPoints[1];
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, firstDrawObjects, secondDrawObjects);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = FindIntersectionsOnShapes(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, firstDrawObjects, secondDrawObjects);
             if (pointOnShapeV.IsNullOrEmpty())
             {
                 return null;
@@ -140,7 +140,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             connectionData2.ShapeData1.EffectiveObject1 = possibleConnectionObject.DrawObject.CloneDrawingObjectWithSameId();
             connectionData2.ShapeData2.EffectiveObject1 = possibleConnectionObject2.DrawObject.CloneDrawingObjectWithSameId();
             LineParameter lineParameter = new(possibleConnectionObject.IntersectingPoint, possibleConnectionObject2.IntersectingPoint);
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV2 = GetPointOnShapeV2(line.LineParam.EndPoint, line.LineParam.StartPoint, firstDrawObjects, secondDrawObjects);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV2 = FindIntersectionsOnShapes(line.LineParam.EndPoint, line.LineParam.StartPoint, firstDrawObjects, secondDrawObjects);
             if (pointOnShapeV2.IsNullOrEmpty())
             {
                 return null;

@@ -8,11 +8,11 @@ using System.Linq;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class CornerToCornerConnection(CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput1) : IConnectionStrategy(cornerToCornerConnectionStrategyInput1)
+    internal class CornerToCornerConnection(CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput1) : ConnectionStrategy(cornerToCornerConnectionStrategyInput1)
     {
         private readonly CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput_0 = cornerToCornerConnectionStrategyInput1;
 
-        protected override bool PerfromConnection(out CAMShapeTool? resultCamshape)
+        protected override bool TryConnect(out CAMShapeTool? resultCamshape)
         {
             resultCamshape = ConnectCorners(cornerToCornerConnectionStrategyInput_0);
             return resultCamshape != null;
@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint secondUnitPoint = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
             UnitPoint unitPoint = UnitPoint.Null;
             UnitPoint otherUnitPoint = UnitPoint.Null;
-            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = GetPointOnShapeV2(unitPoint_, secondUnitPoint, cornerToCornerConnectionStrategyInput.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput.ConnectingResult2.OuterCloseShapeDrawObjects);
+            IReadOnlyList<PossibleConnectionObject> pointOnShapeV = FindIntersectionsOnShapes(unitPoint_, secondUnitPoint, cornerToCornerConnectionStrategyInput.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput.ConnectingResult2.OuterCloseShapeDrawObjects);
             if (!pointOnShapeV.IsNullOrEmpty())
             {
                 unitPoint = pointOnShapeV[0].IntersectingPoint;
@@ -318,7 +318,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             firstLine.RotateShape(center.Angle, from);
             guide.RotateShape(center.Angle, from);
 
-            IReadOnlyList<PossibleConnectionObject> contacts = GetPointOnShapeV2(
+            IReadOnlyList<PossibleConnectionObject> contacts = FindIntersectionsOnShapes(
                 guide.LineParam.EndPoint, guide.LineParam.StartPoint, firstContour, secondContour);
             if (contacts.Count != 2)
             {

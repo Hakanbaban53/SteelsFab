@@ -296,7 +296,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     (CAMShapeTool Shape, LineTool First, LineTool Second)? candidate =
                         FindConnectionCandidate(canvas, first, second, firstEdges, secondEdges, groupParts, projectionLength);
                     CAMShapeTool? merged = candidate is { } attempt
-                        ? IConnectionStrategy.CreateValidShape(first, second, attempt.Shape)
+                        ? ConnectionStrategy.CreateValidShape(first, second, attempt.Shape)
                         : null;
                     if (candidate is { } connection && merged != null)
                     {
@@ -519,7 +519,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
 
-            CAMShapeTool? shape = IConnectionStrategy.PerformConnection(canvas, firstShape, secondShape, from, to, LineOffset, group);
+            CAMShapeTool? shape = ConnectionStrategy.PerformConnection(canvas, firstShape, secondShape, from, to, LineOffset, group);
             return shape?.CAMShapeParam.ConnectionDataContainer?.ConnectionsList.LastOrDefault() is
             { ConnectionLine1: { } first, ConnectionLine2: { } second }
                 ? (shape, first, second)

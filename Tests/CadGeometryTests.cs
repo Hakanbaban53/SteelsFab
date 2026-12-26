@@ -32,7 +32,7 @@ using ConnectPartsManuallyCommand = SteelsFab.CadCam.CAM.Commands.ConnectPartsMa
 using ConnectingResult = SteelsFab.CadCam.CAM.Commands.ConnectingResult;
 using ConnectionStrategyInput = SteelsFab.CadCam.CAM.Commands.ConnectionStrategyInput;
 using CornerToCornerConnectionStrategyInput = SteelsFab.CadCam.CAM.Commands.CornerToCornerConnectionStrategyInput;
-using IConnectionStrategy = SteelsFab.CadCam.CAM.Commands.IConnectionStrategy;
+using ConnectionStrategy = SteelsFab.CadCam.CAM.Commands.ConnectionStrategy;
 using LinearDimensionCommand = SteelsFab.CadCam.CAD.Commands.LinearDimensionCommand;
 using ModifyLeadOnCanvasCommand = SteelsFab.CadCam.CAM.Commands.ModifyLeadOnCanvasCommand;
 using VectorTextCommand = SteelsFab.CadCam.CAD.Commands.VectorTextCommand;
@@ -1090,14 +1090,14 @@ namespace SteelsFab.Tests
             Assert.Equal(new UnitPoint(83.5, 0), nearest);
         }
 
-        private sealed class ConnectionIntersectionProbe(PolyLineTool polyline) : IConnectionStrategy(new ConnectionStrategyInput())
+        private sealed class ConnectionIntersectionProbe(PolyLineTool polyline) : ConnectionStrategy(new ConnectionStrategyInput())
         {
             internal IReadOnlyList<UnitPoint> Read(LineParameter line)
             {
                 return GetIntersectingPoint(polyline, line);
             }
 
-            protected override bool PerfromConnection(out CAMShapeTool? resultCamshape)
+            protected override bool TryConnect(out CAMShapeTool? resultCamshape)
             {
                 resultCamshape = null;
                 return false;
