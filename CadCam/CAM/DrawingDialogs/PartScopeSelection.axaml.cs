@@ -32,6 +32,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmpartsselectiondialog");
             AddHandler(KeyDownEvent, ScopeKeyDown, RoutingStrategies.Tunnel);
+            // The options sit in separate rows. A group of their own keeps two open pickers from sharing a selection.
+            string group = Guid.NewGuid().ToString();
+            rbtnApplyForThisPartOnly.GroupName = rbtnApplyForSamePositionParts.GroupName = rbtnApplyForAllIdenticalParts.GroupName = group;
             Selection = mode;
             if (showLeadPreviews)
             {

@@ -26,21 +26,21 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <StackPanel Spacing="5">
         <Grid ColumnDefinitions="156,*" ColumnSpacing="6">
-          <RadioButton Name="rbtnApplyForThisPartOnly" GroupName="ApplyOperation" VerticalAlignment="Center"
+          <RadioButton Name="rbtnApplyForThisPartOnly" VerticalAlignment="Center"
                        AutomationProperties.Name="{DynamicResource ApplyForThisPartOnly}">
             <TextBlock Text="{DynamicResource ApplyForThisPartOnly}" TextWrapping="Wrap" VerticalAlignment="Center" />
           </RadioButton>
           <Viewbox Name="option1" Grid.Column="1" StretchDirection="DownOnly" IsHitTestVisible="False" FlowDirection="LeftToRight" />
         </Grid>
         <Grid ColumnDefinitions="156,*" ColumnSpacing="6">
-          <RadioButton Name="rbtnApplyForSamePositionParts" GroupName="ApplyOperation" VerticalAlignment="Center"
+          <RadioButton Name="rbtnApplyForSamePositionParts" VerticalAlignment="Center"
                        AutomationProperties.Name="{DynamicResource ApplyForSamePositionParts}">
             <TextBlock Text="{DynamicResource ApplyForSamePositionParts}" TextWrapping="Wrap" VerticalAlignment="Center" />
           </RadioButton>
           <Viewbox Name="option2" Grid.Column="1" StretchDirection="DownOnly" IsHitTestVisible="False" FlowDirection="LeftToRight" />
         </Grid>
         <Grid ColumnDefinitions="156,*" ColumnSpacing="6">
-          <RadioButton Name="rbtnApplyForAllIdenticalParts" GroupName="ApplyOperation" VerticalAlignment="Center"
+          <RadioButton Name="rbtnApplyForAllIdenticalParts" VerticalAlignment="Center"
                        AutomationProperties.Name="{DynamicResource ApplyForAllIdenticalParts}">
             <TextBlock Text="{DynamicResource ApplyForAllIdenticalParts}" TextWrapping="Wrap" VerticalAlignment="Center" />
           </RadioButton>
