@@ -53,6 +53,7 @@ using MessageBoxButtons = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxBut
 using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResult;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.CAD.Commands;
 using SteelsFab.CadCam.Shared.Commands;
@@ -4510,6 +4511,47 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
+        private async Task SimulatePickedProgram()
+        {
+            if (TopLevel.GetTopLevel(this)?.StorageProvider is not { CanOpen: true } storage)
+            {
+                return;
+            }
+
+            try
+            {
+                IReadOnlyList<IStorageFile> files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    FileTypeFilter = [FilePickerFileTypes.All]
+                }).ConfigureAwait(true);
+                if (files.Count == 0)
+                {
+                    return;
+                }
+
+                using IStorageFile file = files[0];
+                using Stream input = await file.OpenReadAsync().ConfigureAwait(true);
+                using StreamReader reader = new(input);
+                DirectoryInfo folder = Directory.CreateTempSubdirectory();
+                try
+                {
+                    string path = Path.Combine(folder.FullName, Path.GetFileName(file.Name));
+                    await File.WriteAllTextAsync(path, await reader.ReadToEndAsync().ConfigureAwait(true)).ConfigureAwait(true);
+                    await LaunchSimulatorActivity(path, temporaryJob: false).ConfigureAwait(true);
+                }
+                finally
+                {
+                    folder.Delete(recursive: true);
+                }
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                ExceptionHelper.LogError(exception);
+                _ = await ShowWorkspaceMessage(LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message,
+                    ProductIdentity.Name, MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(true);
+            }
+        }
+
         private void SimulationButton_Click(object? sender, RoutedEventArgs e)
         {
             if (CurrentAppMode == CommonEnums.EApplicationMode.CAD)
@@ -4536,10 +4578,16 @@ namespace SteelsFab.Desktop.Windows
             }
         }
 
-        private void SimulationEssiButton_Click(object? sender, RoutedEventArgs e)
+        private async void SimulationEssiButton_Click(object? sender, RoutedEventArgs e)
         {
             if (IsPipeWorkspaceSelected)
             {
+                return;
+            }
+
+            if (OwnerWindow == null)
+            {
+                await SimulatePickedProgram().ConfigureAwait(true);
                 return;
             }
 
