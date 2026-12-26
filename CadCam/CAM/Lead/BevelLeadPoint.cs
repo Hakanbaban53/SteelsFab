@@ -97,11 +97,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                         _ = LastCutEdgeHelper.CopyLastCutParameter(bevelLeadPoint.DrawObjects, DrawObjects);
                     }
                 }
-                bool flag2 = TryPlaceOuterContourLead(newLeadPointInput0, closeShapeTool, this, newLeadPointInput0.NestedShapesOrEmpty, ref isAllowedToValidate, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings);
-                newLeadPointInput0.IsValid = flag2;
+                bool isValid = TryPlaceOuterContourLead(newLeadPointInput0, closeShapeTool, this, newLeadPointInput0.NestedShapesOrEmpty, ref isAllowedToValidate, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings);
+                newLeadPointInput0.IsValid = isValid;
                 newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 IsGeneratedBasedOnNewStrategy = true;
-                if (!flag2)
+                if (!isValid)
                 {
                     throw new LeadPointFailedException();
                 }
@@ -141,11 +141,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                         _ = LastCutEdgeHelper.CopyLastCutParameter(bevelLeadPoint.DrawObjects, DrawObjects);
                     }
                 }
-                bool flag2 = TryUpdateOuterContourLead(updateLeadPointInput0, closeShapeTool, this, updateLeadPointInput0.NestedShapesOrEmpty, ref isAllowedToValidate, canUseAlternativeLeadSettings: false, bool0);
-                updateLeadPointInput0.IsValid = flag2;
+                bool isValid = TryUpdateOuterContourLead(updateLeadPointInput0, closeShapeTool, this, updateLeadPointInput0.NestedShapesOrEmpty, ref isAllowedToValidate, canUseAlternativeLeadSettings: false, bool0);
+                updateLeadPointInput0.IsValid = isValid;
                 updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 IsGeneratedBasedOnNewStrategy = true;
-                if (!flag2)
+                if (!isValid)
                 {
                     throw new LeadPointFailedException();
                 }
@@ -194,11 +194,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
             }
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            bool flag2 = TryMoveOuterContourLead(updateLeadPointInput0, closeShapeTool, this, ref isAllowedToValidate);
-            updateLeadPointInput0.IsValid = flag2;
+            bool isValid = TryMoveOuterContourLead(updateLeadPointInput0, closeShapeTool, this, ref isAllowedToValidate);
+            updateLeadPointInput0.IsValid = isValid;
             updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
             IsGeneratedBasedOnNewStrategy = true;
-            if (!flag2)
+            if (!isValid)
             {
                 throw new LeadPointFailedException();
             }
@@ -1037,19 +1037,19 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     return bevelInnerCloseShapeLeadPointUsingFormulas;
                 }
-                for (int num2 = 0; num2 < list.Count; num2++)
+                for (int index = 0; index < list.Count; index++)
                 {
-                    IDrawObject otherDrawObject = list[num2];
+                    IDrawObject otherDrawObject = list[index];
                     int otherDrawObjectIndex = closeShapeTool.CloseShapeParam.DrawingObjects.IndexOf(otherDrawObject);
                     bool bevelInnerCloseShapeLeadPoint;
                     if (!(bevelInnerCloseShapeLeadPoint = LeadStrategyHelper.GetBevelInnerCloseShapeLeadPoint(newLeadPointInput.BevelType, otherDrawObjects, otherDrawObjectIndex, contourWithShapes, closeShapeTool, camShapes, configuration, ref leadPoint, ref checkIntersections, ref leadRejected, canUseAlternativeLeadSettings, UnitPoint.Empty)))
                     {
-                        if (leadRejected && num2 == list.Count - 1 && warnIntersectionAction != null)
+                        if (leadRejected && index == list.Count - 1 && warnIntersectionAction != null)
                         {
                             _ = warnIntersectionAction();
                             if (LeadPartCheckState.AllowPiercingOverlap)
                             {
-                                num2 = -1;
+                                index = -1;
                                 checkIntersections = false;
                             }
                         }

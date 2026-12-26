@@ -575,7 +575,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        public virtual void MoveLeadPointsObjectsCollection(List<List<IDrawObject>> list0, UnitPoint unitPoint0)
+        public virtual void MoveLeadPointsObjectsCollection(List<List<IDrawObject>> list0, UnitPoint offSet)
         {
             if (list0 == null || list0.Count == 0)
             {
@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 item.ForEach(drawObject =>
                 {
-                    drawObject.Move(unitPoint0);
+                    drawObject.Move(offSet);
                 });
             }
         }
@@ -755,10 +755,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             return OriginalDrawObject == idrawObject0;
         }
 
-        public virtual bool IsMatching(IDrawObject idrawObject0, UnitPoint unitPoint0)
+        public virtual bool IsMatching(IDrawObject idrawObject0, UnitPoint point)
         {
             bool flag = OriginalDrawObject == idrawObject0;
-            return !unitPoint0.IsNullOrEmpty() && flag ? IsPointOnLeadPointDrawingObjects(unitPoint0) : flag;
+            return !point.IsNullOrEmpty() && flag ? IsPointOnLeadPointDrawingObjects(point) : flag;
         }
 
         public virtual bool IsPointOnLeadPointDrawingObjects(UnitPoint point, double halfLineWidth = 0.1)
@@ -1678,16 +1678,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     else
                     {
-                        UnitPoint unitPoint5 = new(value8, value9);
+                        UnitPoint firstUnitPoint = new(value8, value9);
                         UnitPoint unitPoint6 = new(value10, value11);
-                        double num5 = PointHelper.Distance(unitPoint5, curveParam4.StartPoint);
+                        double num5 = PointHelper.Distance(firstUnitPoint, curveParam4.StartPoint);
                         double num6 = PointHelper.Distance(unitPoint6, curveParam4.StartPoint);
-                        unitPoint2 = unitPoint5;
+                        unitPoint2 = firstUnitPoint;
                         if (IsPointOnShape(otherDrawObject, unitPoint6) && IsPointOnShape(thirdDrawObject, unitPoint6))
                         {
                             unitPoint2 = unitPoint6;
                         }
-                        else if (num5 > num6 && (!IsPointOnShape(otherDrawObject, unitPoint5) || !IsPointOnShape(thirdDrawObject, unitPoint5)))
+                        else if (num5 > num6 && (!IsPointOnShape(otherDrawObject, firstUnitPoint) || !IsPointOnShape(thirdDrawObject, firstUnitPoint)))
                         {
                             unitPoint2 = unitPoint6;
                         }

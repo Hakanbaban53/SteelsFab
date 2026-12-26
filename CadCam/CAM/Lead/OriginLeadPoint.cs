@@ -12,9 +12,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             LiloPointOnShape = new UnitPoint(0.0, 0.0);
         }
 
-        public OriginLeadPoint(UnitPoint unitPoint0)
+        public OriginLeadPoint(UnitPoint unitPoint)
         {
-            ChangeOrigin(unitPoint0);
+            ChangeOrigin(unitPoint);
         }
 
         public OriginLeadPoint(LeadPoint leadPoint0)

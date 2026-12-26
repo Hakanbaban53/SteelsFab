@@ -165,16 +165,16 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(1, bool1 ? string.Empty : string7);
         }
 
-        public Dimension(string string5, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, System.Drawing.PointF pointF16, CommonEnums.DimensionType dimensionType1, short short1, string string6, bool bool1)
+        public Dimension(string blockName, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, System.Drawing.PointF pointF16, CommonEnums.DimensionType dimensionType1, short short1, string dimensionText, bool bool1)
         {
-            BlockName = string5;
+            BlockName = blockName;
             DimensionReferencePoint1 = pointF10;
             DimensionReferencePoint2 = pointF11;
             DimensionLocationPoint = pointF12;
             DimensionTextMidPoint = pointF13;
             DimensionType = dimensionType1;
             Color = short1;
-            DimensionText = string6;
+            DimensionText = dimensionText;
             SuppressText = bool1;
             Step1Point = pointF14;
             Step2Point = pointF15;

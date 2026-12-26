@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public MicroJointCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, bool bool0, double double0)
+        public MicroJointCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, bool bool0, double pointTolerance)
             : this((newLeadPointManuallyInput0 ?? throw new ArgumentNullException(nameof(newLeadPointManuallyInput0))).GetLeadSettings(), bool0)
         {
             CAMShapeTool targetCamShape = newLeadPointManuallyInput0.RequireTargetCamShape();
@@ -107,7 +107,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 BevelShapeHelper.CopyBevelCloseShapes(cuttingContour, closeShapeTool);
                 DrawObjects = MergeBevelToSideWhileSideIsZero(cuttingContour);
             }
-            StartAtPoint(DrawObjects, mousePoint, double0);
+            StartAtPoint(DrawObjects, mousePoint, pointTolerance);
             if (LoopHelper.HasLoops(DrawObjects))
             {
                 while (DrawObjects.First().OperationMode.Mode == CommonEnums.EOperationMode.Loop)

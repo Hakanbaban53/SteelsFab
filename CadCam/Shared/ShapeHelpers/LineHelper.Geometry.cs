@@ -14,13 +14,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     : ConversionHelper.RadiansToDegrees(4.71238898038469);
             }
             double num = secondUnitPoint.X - firstUnitPoint.X;
-            double num2 = secondUnitPoint.Y - firstUnitPoint.Y;
-            double num3 = Math.Atan(num2 / num);
+            double deltaY = secondUnitPoint.Y - firstUnitPoint.Y;
+            double num3 = Math.Atan(deltaY / num);
             if (num < 0.0)
             {
                 num3 += Math.PI;
             }
-            if (num > 0.0 && num2 < 0.0)
+            if (num > 0.0 && deltaY < 0.0)
             {
                 num3 += Math.PI * 2.0;
             }
@@ -61,9 +61,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return LineMidpoint(firstUnitPoint.X, firstUnitPoint.Y, secondUnitPoint.X, secondUnitPoint.Y);
         }
 
-        public static UnitPoint LineMidpoint(double double0, double double1, double double2, double double3)
+        public static UnitPoint LineMidpoint(double firstUnitPointX, double firstUnitPointY, double secondUnitPointX, double secondUnitPointY)
         {
-            return new UnitPoint((double0 + double2) / 2.0, (double1 + double3) / 2.0);
+            return new UnitPoint((firstUnitPointX + secondUnitPointX) / 2.0, (firstUnitPointY + secondUnitPointY) / 2.0);
         }
 
         public static double LineAngleR(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double num)

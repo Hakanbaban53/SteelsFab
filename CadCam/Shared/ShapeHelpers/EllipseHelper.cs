@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return (360.0 + num - ellipseParam.Angle) % 360.0;
         }
 
-        public static List<UnitPoint> GetIntersectionPoint(EllipseTool ellipse, IDrawObject idrawObject0, bool bool0, bool bool1)
+        public static List<UnitPoint> GetIntersectionPoint(EllipseTool ellipse, IDrawObject idrawObject0, bool onEllipseOnly, bool onShapeOnly)
         {
             ArgumentNullException.ThrowIfNull(ellipse);
             ArgumentNullException.ThrowIfNull(idrawObject0);
@@ -171,13 +171,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     _ = list.Count;
                 }
-                List<UnitPoint> otherUnitPoints = IntersectWithLine(ellipse, lineTool.LineParam, bool0, isCloseShape);
+                List<UnitPoint> otherUnitPoints = IntersectWithLine(ellipse, lineTool.LineParam, onEllipseOnly, isCloseShape);
                 if (otherUnitPoints.Count != 0)
                 {
                     unitPoints.AddRange(otherUnitPoints);
                 }
             }
-            if (bool1)
+            if (onShapeOnly)
             {
                 double intersectionTestTolerance = CommonConstants.IntersectionTestTolerance;
                 for (int j = 0; j < unitPoints.Count; j++)
@@ -285,7 +285,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return (ellipseParam.IsFullEllipse || IsAngleOnEllipse(ellipseParam, num)) && PointHelper.Distance(centerPoint, pointToCheck).LessOrEqualsInPrecision4(PointHelper.Distance(centerPoint, pointOnEllipse));
         }
 
-        public static List<UnitPoint>? GetTangentPoints(EllipseTool ellipse, UnitPoint unitPoint0)
+        public static List<UnitPoint>? GetTangentPoints(EllipseTool ellipse, UnitPoint firstUnitPoint)
         {
             ArgumentNullException.ThrowIfNull(ellipse);
             EllipseParameter ellipseParam = ellipse.EllipseParam;
@@ -294,7 +294,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint p = focusPoints.Last();
             double num = ellipseParam.XRadius.GreaterThanInP4(ellipseParam.YRadius) ? ellipseParam.XRadius : ellipseParam.YRadius;
             double r = 2.0 * num;
-            CircleParameter fixedCircle = new(unitPoint0, PointHelper.Distance(unitPoint0, secondUnitPoint));
+            CircleParameter fixedCircle = new(firstUnitPoint, PointHelper.Distance(firstUnitPoint, secondUnitPoint));
             CircleParameter movingCircle = new(p, r);
             UnitPoint p2 = UnitPoint.Empty;
             UnitPoint p3 = UnitPoint.Empty;
@@ -418,13 +418,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     rectangleF.Height = 0.0 - rectangleF.Height;
                 }
                 float num = Convert.ToSingle(rectangleF.Left + (rectangleF.Width / 2.0));
-                float num2 = Convert.ToSingle(rectangleF.Top + (rectangleF.Height / 2.0));
+                float rectangleFY = Convert.ToSingle(rectangleF.Top + (rectangleF.Height / 2.0));
                 rectangleF.X -= num;
-                rectangleF.Y -= num2;
+                rectangleF.Y -= rectangleFY;
                 firstUnitPoint.X -= num;
-                firstUnitPoint.Y -= num2;
+                firstUnitPoint.Y -= rectangleFY;
                 secondUnitPoint.X -= num;
-                secondUnitPoint.Y -= num2;
+                secondUnitPoint.Y -= rectangleFY;
                 float num3 = Convert.ToSingle(rectangleF.Width / 2.0);
                 float num4 = Convert.ToSingle(rectangleF.Height / 2.0);
                 float num5 = Convert.ToSingle(((secondUnitPoint.X - firstUnitPoint.X) * (secondUnitPoint.X - firstUnitPoint.X) / (double)num3 / (double)num3) + ((secondUnitPoint.Y - firstUnitPoint.Y) * (secondUnitPoint.Y - firstUnitPoint.Y) / (double)num4 / (double)num4));
@@ -449,7 +449,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         if (!flag9 || (num9 >= 0f && num9 <= 1f))
                         {
                             float num10 = Convert.ToSingle(firstUnitPoint.X + ((secondUnitPoint.X - firstUnitPoint.X) * (double)num9) + (double)num);
-                            float num11 = Convert.ToSingle(firstUnitPoint.Y + ((secondUnitPoint.Y - firstUnitPoint.Y) * (double)num9) + (double)num2);
+                            float num11 = Convert.ToSingle(firstUnitPoint.Y + ((secondUnitPoint.Y - firstUnitPoint.Y) * (double)num9) + (double)rectangleFY);
                             unitPoints.Add(new UnitPoint(num10, num11));
                         }
                     }

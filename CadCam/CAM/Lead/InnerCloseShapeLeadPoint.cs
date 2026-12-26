@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, int int0, UnitPoint unitPoint0)
+        public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, int index, UnitPoint meetPoint)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: true)
         {
             CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
@@ -92,7 +92,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             CamShape = targetCamShape;
             IsOuterLead = false;
-            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, null, nestedShapes, int0, unitPoint0, newLeadPointInput0.Configuration, newLeadPointInput0.WarnIntersectionAction, isAllowedToValidate);
+            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, null, nestedShapes, index, meetPoint, newLeadPointInput0.Configuration, newLeadPointInput0.WarnIntersectionAction, isAllowedToValidate);
             newLeadPointInput0.IsValid = innerCloseShapeLeadPoint;
             newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
             if ((!newLeadPointInput0.IsValid) ?? false)
@@ -101,7 +101,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, int int0, UnitPoint unitPoint0)
+        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, int index, UnitPoint meetPoint)
         {
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CamShape = targetCamShape;
             IsOuterLead = false;
             MOldLeadPoint = updateLeadPointInput0.OldLeadPoint;
-            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, int0, unitPoint0, updateLeadPointInput0.Configuration, updateLeadPointInput0.WarnIntersectionAction, isAllowedToValidate);
+            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, index, meetPoint, updateLeadPointInput0.Configuration, updateLeadPointInput0.WarnIntersectionAction, isAllowedToValidate);
             MOldLeadPoint = null;
             updateLeadPointInput0.IsValid = innerCloseShapeLeadPoint;
             updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
@@ -128,8 +128,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public InnerCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, double double0)
-            : base(newLeadPointManuallyInput0, bool0: true, double0)
+        public InnerCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, double hitWidth)
+            : base(newLeadPointManuallyInput0, bool0: true, hitWidth)
         {
         }
 

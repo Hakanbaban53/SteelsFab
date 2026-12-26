@@ -17,9 +17,9 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
         public static UnitPoint IntersectLines(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint)
         {
             double num = (secondUnitPoint.XWhole * fourthUnitPoint.YWhole) - (secondUnitPoint.YWhole * fourthUnitPoint.XWhole);
-            double num2 = thirdUnitPoint.XWhole - firstUnitPoint.XWhole;
-            double num3 = thirdUnitPoint.YWhole - firstUnitPoint.YWhole;
-            double num4 = ((num2 * fourthUnitPoint.YWhole) - (num3 * fourthUnitPoint.XWhole)) / num;
+            double deltaX = thirdUnitPoint.XWhole - firstUnitPoint.XWhole;
+            double deltaY = thirdUnitPoint.YWhole - firstUnitPoint.YWhole;
+            double num4 = ((deltaX * fourthUnitPoint.YWhole) - (deltaY * fourthUnitPoint.XWhole)) / num;
             return new UnitPoint(firstUnitPoint.XWhole + (num4 * secondUnitPoint.XWhole), firstUnitPoint.YWhole + (num4 * secondUnitPoint.YWhole));
         }
 

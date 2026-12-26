@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.CAM.Parts
         {
         }
 
-        public CommonCutPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> dictionary0)
+        public CommonCutPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> parentParts)
         {
-            base.ParentParts = dictionary0;
-            ArgumentNullException.ThrowIfNull(dictionary0);
-            foreach (KeyValuePair<IPartInfo, int> item in dictionary0)
+            base.ParentParts = parentParts;
+            ArgumentNullException.ThrowIfNull(parentParts);
+            foreach (KeyValuePair<IPartInfo, int> item in parentParts)
             {
                 if (item.Key.DependentParts == null)
                 {

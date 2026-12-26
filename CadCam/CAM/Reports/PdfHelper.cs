@@ -110,7 +110,7 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         private static readonly ResourceManager resourceManager = CustomResourceManager.PDFResourceManager();
 
-        internal static bool SavePdfSheetBySheet(string string5, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0, bool bool0, Func<int, string>? func3)
+        internal static bool SavePdfSheetBySheet(string reportPath, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0, bool bool0, Func<int, string>? func3)
         {
             ArgumentNullException.ThrowIfNull(nestingReport0);
             if (nestingReport0.Content.Count == 0 || nestingReport0.Content.Count > nestingReport0.Headers.Count)
@@ -119,8 +119,8 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
             try
             {
-                string directoryName = Path.GetDirectoryName(string5) ?? string.Empty;
-                string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string5);
+                string directoryName = Path.GetDirectoryName(reportPath) ?? string.Empty;
+                string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(reportPath);
                 int num = nestingReport0.Content.Select(nestingReportSheet2 => nestingReportSheet2.EssiFileName).Distinct().Count();
                 bool flag = num == 1;
                 for (int index = 0; index < nestingReport0.Content.Count; index++)
@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         }
                         else
                         {
-                            empty = (index != 0) ? func3(index) : string5;
+                            empty = (index != 0) ? func3(index) : reportPath;
                             if (string.IsNullOrEmpty(empty))
                             {
                                 continue;

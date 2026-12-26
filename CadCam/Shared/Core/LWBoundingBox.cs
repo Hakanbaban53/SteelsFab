@@ -18,15 +18,15 @@ namespace SteelsFab.CadCam.Shared.Core
         [ProtoMember(4)]
         public double Bottom { get; set; }
 
-        public static LWBoundingBox GetLWBoundingBox(RectangleF rectangleF0)
+        public static LWBoundingBox GetLWBoundingBox(RectangleF boundingBox)
         {
-            rectangleF0.Inflate(2.0, 2.0);
+            boundingBox.Inflate(2.0, 2.0);
             LWBoundingBox lWBoundingBox = new()
             {
-                Left = rectangleF0.Left,
-                Top = rectangleF0.Top,
-                Right = rectangleF0.Right,
-                Bottom = rectangleF0.Bottom
+                Left = boundingBox.Left,
+                Top = boundingBox.Top,
+                Right = boundingBox.Right,
+                Bottom = boundingBox.Bottom
             };
             return lWBoundingBox;
         }

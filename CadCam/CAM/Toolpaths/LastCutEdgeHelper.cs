@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
         }
 
-        public static bool ApplyMultipleLastCut(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0, IDrawObject? drawObject, CloseShapeTool? closeShape, bool bool0, bool bool1, bool bool2, ref bool bool3, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
+        public static bool ApplyMultipleLastCut(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0, IDrawObject? drawObject, CloseShapeTool? closeShape, bool bool0, bool bool1, bool bool2, ref bool needsSeparateLeads, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
         {
             if (lastCutCloseShapeLeadPoint0 == null)
             {
@@ -167,10 +167,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     }
                     flag3 = IsLastCutApplied(closeShape.BottomBevelCloseShape);
                 }
-                bool3 = true;
+                needsSeparateLeads = true;
                 if (flag || flag2 || flag3)
                 {
-                    bool3 = false;
+                    needsSeparateLeads = false;
                 }
                 return true;
             }
@@ -293,9 +293,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                             if (firstDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                             {
                                 thirdDrawObjects.Add(firstDrawObject);
-                                for (int num2 = num + 1; num2 < fourthDrawObjects.Count; num2++)
+                                for (int index = num + 1; index < fourthDrawObjects.Count; index++)
                                 {
-                                    IDrawObject secondDrawObject = fourthDrawObjects[num2];
+                                    IDrawObject secondDrawObject = fourthDrawObjects[index];
                                     if (secondDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                                     {
                                         if (!ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject, bool0: false, bool1: true))

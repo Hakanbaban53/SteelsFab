@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return false;
         }
 
-        private static void FindFixedAndMovingPoints(IDrawObject drawObject, UnitPoint unitPoint, ref UnitPoint fixedPoint, ref UnitPoint movingPoint, ref bool flag9)
+        private static void FindFixedAndMovingPoints(IDrawObject drawObject, UnitPoint unitPoint, ref UnitPoint fixedPoint, ref UnitPoint movingPoint, ref bool isMovingPointStartPoint)
         {
             switch (drawObject)
             {
@@ -183,13 +183,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             fixedPoint = curveTool.CurveParam.EndPoint;
                             movingPoint = curveTool.CurveParam.StartPoint;
-                            flag9 = true;
+                            isMovingPointStartPoint = true;
                         }
                         else
                         {
                             fixedPoint = curveTool.CurveParam.StartPoint;
                             movingPoint = curveTool.CurveParam.EndPoint;
-                            flag9 = false;
+                            isMovingPointStartPoint = false;
                         }
                         break;
                     }
@@ -202,13 +202,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             fixedPoint = lineTool.LineParam.EndPoint;
                             movingPoint = lineTool.LineParam.StartPoint;
-                            flag9 = true;
+                            isMovingPointStartPoint = true;
                         }
                         else
                         {
                             fixedPoint = lineTool.LineParam.StartPoint;
                             movingPoint = lineTool.LineParam.EndPoint;
-                            flag9 = false;
+                            isMovingPointStartPoint = false;
                         }
                         break;
                     }
@@ -221,13 +221,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             fixedPoint = arcTool.ArcParam.EndPoint;
                             movingPoint = arcTool.ArcParam.StartPoint;
-                            flag9 = true;
+                            isMovingPointStartPoint = true;
                         }
                         else
                         {
                             fixedPoint = arcTool.ArcParam.StartPoint;
                             movingPoint = arcTool.ArcParam.EndPoint;
-                            flag9 = false;
+                            isMovingPointStartPoint = false;
                         }
                         break;
                     }

@@ -73,9 +73,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             if (workspaceChanged)
             {
                 Configuration active = Configuration.GetConfiguration();
-                IsShowBevelTopChanged = flag4 != active.ShowBevelTopObjects;
-                IsShowBevelSideChanged = flag5 != active.ShowBevelSideObjects;
-                IsShowBevelBottomChanged = flag6 != active.ShowBevelBottomObjects;
+                IsShowBevelTopChanged = showBevelTopObjects != active.ShowBevelTopObjects;
+                IsShowBevelSideChanged = showBevelSideObjects != active.ShowBevelSideObjects;
+                IsShowBevelBottomChanged = showBevelBottomObjects != active.ShowBevelBottomObjects;
                 SettingsChanged?.Invoke(this, EventArgs.Empty);
             }
             return true;

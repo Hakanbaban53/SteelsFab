@@ -902,14 +902,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(firstCurve);
             bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
             ArgumentNullException.ThrowIfNull(secondCurve);
-            bool flag2 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            bool flag3 = flag && flag2;
+            bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
+            bool flag3 = flag && isPointOnCurve;
             bool flag4 = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
             bool flag5 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
             bool flag6 = flag4 && flag5;
             return flag3 && flag6
                 ? (PointHelper.Distance(firstCurve.CurveParam.EndPoint, firstUnitPoint) < PointHelper.Distance(firstCurve.CurveParam.EndPoint, secondUnitPoint)) ? firstUnitPoint : secondUnitPoint
-                : flag3 ? firstUnitPoint : flag6 ? secondUnitPoint : !flag && !flag2 ? !flag4 && !flag5 ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
+                : flag3 ? firstUnitPoint : flag6 ? secondUnitPoint : !flag && !isPointOnCurve ? !flag4 && !flag5 ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
         }
 
         public static UnitPoint FindOffsetCenterPoint(LineTool firstLine, LineTool secondLine, double length, bool useInternalJoin, UnitPoint unitPoint, CommonEnums.EArc3PDirection eArc3PDirection0)

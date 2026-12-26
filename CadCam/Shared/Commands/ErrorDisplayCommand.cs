@@ -633,7 +633,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 cAMShapeTool.DrawingFillColor = "Red";
                                 List<IDrawObject> shapesToDraw = [cAMShapeTool];
                                 ErrorParameter errorParameter2 = new(shapesToDraw, [target, otherShape]);
-                                list.Add(new ErrorTool(errorParameter2, ErrorToolType.Overlapping, bool1: true));
+                                list.Add(new ErrorTool(errorParameter2, ErrorToolType.Overlapping, isFullOverlap: true));
                             }
                             break;
                         }
@@ -926,10 +926,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     if (secondDrawObject is EllipseTool ellipse2)
                     {
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse2, secondDrawObject, bool0: false, bool1: false);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse2, secondDrawObject, onEllipseOnly: false, onShapeOnly: false);
                         if (intersectionPoint.Count > 0)
                         {
-                            return intersectionPoint.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, secondUnitPoint)).First();
+                            return intersectionPoint.OrderBy(firstUnitPoint => PointHelper.Distance(firstUnitPoint, secondUnitPoint)).First();
                         }
                     }
                 }
@@ -963,7 +963,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     if (secondDrawObject is EllipseTool ellipse3)
                     {
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(ellipse3, secondDrawObject, bool0: false, bool1: false);
+                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(ellipse3, secondDrawObject, onEllipseOnly: false, onShapeOnly: false);
                         if (intersectionPoint2.Count > 0)
                         {
                             return intersectionPoint2.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, secondUnitPoint)).First();
@@ -972,7 +972,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 else if (firstDrawObject is EllipseTool ellipse4)
                 {
-                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(ellipse4, secondDrawObject, bool0: false, bool1: false);
+                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(ellipse4, secondDrawObject, onEllipseOnly: false, onShapeOnly: false);
                     if (intersectionPoint3.Count > 0)
                     {
                         return intersectionPoint3.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, secondUnitPoint)).First();
@@ -1364,7 +1364,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             continue;
                         }
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse, otherDrawObject, bool0: true, bool1: true);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse, otherDrawObject, onEllipseOnly: true, onShapeOnly: true);
                         if (intersectionPoint.Count != 0)
                         {
                             intersectionPoint = [.. intersectionPoint.OrderBy(unitPoint => LineHelper.LineAngle(ellipse.EllipseParam.CenterPoint, unitPoint))];
@@ -1410,9 +1410,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             int num = fourthDrawObjects.Count;
             _ = new List<UnitPoint>();
             List<ErrorTool> errors = [];
-            for (int num2 = 0; num2 < num; num2++)
+            for (int index = 0; index < num; index++)
             {
-                IDrawObject drawObject2 = fourthDrawObjects[num2];
+                IDrawObject drawObject2 = fourthDrawObjects[index];
                 List<ErrorTool> otherErrors = OverlapErrorsOf(drawObject2, fourthDrawObjects, tolerance);
                 foreach (ErrorTool item in otherErrors)
                 {
@@ -1734,7 +1734,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 }
                 if (unitPoints.Count > 0)
                 {
-                    UnitPoint unitPoint = unitPoints.OrderBy(unitPoint3 => PointHelper.Distance(unitPoint3, otherUnitPoint)).First();
+                    UnitPoint unitPoint = unitPoints.OrderBy(firstUnitPoint => PointHelper.Distance(firstUnitPoint, otherUnitPoint)).First();
                     int index = unitPoints.IndexOf(unitPoint);
                     IDrawObject drawObject = thirdDrawObjects[index];
                     UnitPoint ip = FindJoinPoint(firstDrawObject, drawObject, otherUnitPoint, tolerance);

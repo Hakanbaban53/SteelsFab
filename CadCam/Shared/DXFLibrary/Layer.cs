@@ -20,14 +20,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         internal bool IsLocked => FindGroup(70).Value is short flags && (flags & 4) != 0;
 
-        public Layer(string string2, short short0, string string3)
+        public Layer(string name, short short0, string lineType)
             : base(CommonEnums.EDXFSections.LAYER.ToString())
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(70, (short)0);
-            AddReplace(2, string2);
+            AddReplace(2, name);
             AddReplace(62, short0);
-            AddReplace(6, string3);
+            AddReplace(6, lineType);
         }
 
         internal static Layer ReadLayer(Reader reader)

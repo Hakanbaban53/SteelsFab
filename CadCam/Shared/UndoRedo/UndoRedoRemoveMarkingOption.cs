@@ -29,22 +29,22 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(3)]
         public Dictionary<string, List<IDrawObject>>? DrawObjectsWithParentShapes { get; set; }
 
-        public UndoRedoRemoveMarkingOption(MarkingOptions markingOptions0, Dictionary<string, List<CloseShapeTool>> dictionary0)
+        public UndoRedoRemoveMarkingOption(MarkingOptions markingOptions0, Dictionary<string, List<CloseShapeTool>> camShapeAndMakedShapes)
         {
             MarkingOptionType = markingOptions0;
-            CamShapeAndMakedShapes = dictionary0;
+            CamShapeAndMakedShapes = camShapeAndMakedShapes;
         }
 
-        public UndoRedoRemoveMarkingOption(MarkingOptions markingOptions0, Dictionary<string, List<IDrawObject>> dictionary0)
+        public UndoRedoRemoveMarkingOption(MarkingOptions markingOptions0, Dictionary<string, List<IDrawObject>> drawObjectsWithParentShapes)
         {
             MarkingOptionType = markingOptions0;
-            DrawObjectsWithParentShapes = dictionary0;
+            DrawObjectsWithParentShapes = drawObjectsWithParentShapes;
         }
 
-        public UndoRedoRemoveMarkingOption(MarkingOptions markingOptions0, Dictionary<string, List<MappedData>> dictionary0)
+        public UndoRedoRemoveMarkingOption(MarkingOptions markingOptions0, Dictionary<string, List<MappedData>> camShapeAndMarkedShapesMapping)
         {
             MarkingOptionType = markingOptions0;
-            CamShapeAndMarkedShapesMapping = dictionary0;
+            CamShapeAndMarkedShapesMapping = camShapeAndMarkedShapesMapping;
         }
 
         private Dictionary<string, List<IDrawObject>> RequireDrawObjectsWithParentShapes()

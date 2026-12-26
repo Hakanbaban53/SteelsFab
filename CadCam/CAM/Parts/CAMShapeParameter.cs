@@ -98,9 +98,9 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 CloseShapeTool closeShape = cloneParameter.ClosedShapeInnerObjects[num];
                 List<CloseShapeTool> list = [];
-                for (int num2 = 0; num2 < closeShapeTool.CloseShapeParam.MarkingMappingShapes.Count; num2++)
+                for (int index = 0; index < closeShapeTool.CloseShapeParam.MarkingMappingShapes.Count; index++)
                 {
-                    CloseShapeTool otherCloseShape = closeShapeTool.CloseShapeParam.MarkingMappingShapes[num2];
+                    CloseShapeTool otherCloseShape = closeShapeTool.CloseShapeParam.MarkingMappingShapes[index];
                     if (otherCloseShape.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
                         list.AddRange([.. cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(otherCloseShape.FamilyId, StringComparison.Ordinal))]);

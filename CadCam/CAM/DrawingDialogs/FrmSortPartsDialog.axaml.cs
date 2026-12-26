@@ -79,16 +79,16 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
         }
 
-        public FrmSortPartsDialog(List<IPartInfo> list6, Configuration configuration1)
+        public FrmSortPartsDialog(List<IPartInfo> partsCollection, Configuration configuration1)
         {
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmsortpartsdialog");
-            PartsCollection = list6;
+            PartsCollection = partsCollection;
             SortConfiguration = configuration1;
-            IsMinimumPartsQuantityExist = list6 != null && list6.Count >= 6;
+            IsMinimumPartsQuantityExist = partsCollection != null && partsCollection.Count >= 6;
             chkFillPartsWithColor.IsChecked = SortConfiguration.IsFillPartsWithColor;
-            int columns = Math.Min(list6?.Count ?? 0, 6);
+            int columns = Math.Min(partsCollection?.Count ?? 0, 6);
             Width = Math.Max(480, (columns * minWidth) + 82);
             SnapshotInitialParts();
             AddHandler(KeyDownEvent, Window_KeyDown, RoutingStrategies.Tunnel);
@@ -894,7 +894,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     Width = GridLength.Auto
                 });
             }
-            for (int num2 = 0; num2 < count; num2++)
+            for (int index = 0; index < count; index++)
             {
                 grid2.RowDefinitions.Add(new RowDefinition
                 {

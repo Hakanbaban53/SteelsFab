@@ -146,27 +146,27 @@ namespace SteelsFab.CadCam.CAM.Connections
             double naN = double.NaN;
             bool flag = endPoint.IsConnected(startPoint2, arrangeTolerance, ref naN);
             double naN2 = double.NaN;
-            bool flag2 = endPoint.IsConnected(endPoint2, arrangeTolerance, ref naN2);
+            bool isConnected = endPoint.IsConnected(endPoint2, arrangeTolerance, ref naN2);
             double naN3 = double.NaN;
             bool flag3 = startPoint.IsConnected(endPoint2, arrangeTolerance, ref naN3);
             double naN4 = double.NaN;
             bool flag4 = startPoint.IsConnected(startPoint2, arrangeTolerance, ref naN4);
             double num = double.MaxValue;
             Enum13 enum13 = 0;
-            UnitPoint point4 = UnitPoint.Null;
+            UnitPoint point = UnitPoint.Null;
             if (flag)
             {
                 num = naN;
-                point4 = endPoint;
+                point = endPoint;
             }
-            if (flag2)
+            if (isConnected)
             {
                 if (num > naN2)
                 {
                     num = naN2;
                     enum13 = (Enum13)2;
                 }
-                point4 = endPoint;
+                point = endPoint;
             }
             if (flag3)
             {
@@ -175,7 +175,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                     num = naN3;
                     enum13 = (Enum13)1;
                 }
-                point4 = startPoint;
+                point = startPoint;
             }
             if (flag4)
             {
@@ -184,7 +184,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                     num = naN4;
                     enum13 = (Enum13)3;
                 }
-                point4 = startPoint;
+                point = startPoint;
             }
             if (num == double.MaxValue)
             {
@@ -196,7 +196,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                 Num = num,
                 Enum132 = enum13,
                 DrawObject = drawObject,
-                Point = point4
+                Point = point
             };
             return @class;
         }

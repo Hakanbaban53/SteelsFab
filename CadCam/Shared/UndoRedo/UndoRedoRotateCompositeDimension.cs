@@ -34,11 +34,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _Dimensions.Add(dimensionToolV70, CaptureOwnerDetails(dimensionToolV70));
         }
 
-        public UndoRedoRotateCompositeDimension(double double0, UnitPoint unitPoint0, IReadOnlyList<CompositeDimensionTool> list0)
-            : this(double0, unitPoint0)
+        public UndoRedoRotateCompositeDimension(double rotationAngle, UnitPoint unitPoint0, IReadOnlyList<CompositeDimensionTool> compositeDimensions)
+            : this(rotationAngle, unitPoint0)
         {
-            ArgumentNullException.ThrowIfNull(list0);
-            foreach (CompositeDimensionTool item in list0)
+            ArgumentNullException.ThrowIfNull(compositeDimensions);
+            foreach (CompositeDimensionTool item in compositeDimensions)
             {
                 _Dimensions.Add(item, CaptureOwnerDetails(item));
             }

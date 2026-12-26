@@ -23,19 +23,19 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(4)]
         internal readonly UnitPoint _offsetPoint;
 
-        public UndoRedoRotate(IEnumerable<string> ienumerable0, double double0, UnitPoint unitPoint0)
+        public UndoRedoRotate(IEnumerable<string> ienumerable0, double degree, UnitPoint referencePoint)
         {
             _lstshapeIds = ienumerable0;
-            _degree = double0;
-            _referencePoint = unitPoint0;
+            _degree = degree;
+            _referencePoint = referencePoint;
         }
 
-        public UndoRedoRotate(IEnumerable<string> ienumerable0, double double0, UnitPoint unitPoint0, UnitPoint unitPoint1)
+        public UndoRedoRotate(IEnumerable<string> ienumerable0, double degree, UnitPoint referencePoint, UnitPoint offsetPoint)
         {
             _lstshapeIds = ienumerable0;
-            _degree = double0;
-            _referencePoint = unitPoint0;
-            _offsetPoint = unitPoint1;
+            _degree = degree;
+            _referencePoint = referencePoint;
+            _offsetPoint = offsetPoint;
         }
 
         public bool DoUndo(ICanvas canvas)

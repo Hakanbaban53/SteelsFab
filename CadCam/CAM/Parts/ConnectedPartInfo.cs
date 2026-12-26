@@ -20,11 +20,11 @@ namespace SteelsFab.CadCam.CAM.Parts
         {
         }
 
-        public ConnectedPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> dictionary0, List<CAMShapeTool> list0, List<LineTool> list1)
-            : base(camshapeTool0, dictionary0)
+        public ConnectedPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> dictionary, List<CAMShapeTool> realCamShapes, List<LineTool> lines)
+            : base(camshapeTool0, dictionary)
         {
-            RealCamShapes = list0;
-            Lines = list1;
+            RealCamShapes = realCamShapes;
+            Lines = lines;
         }
 
         public override object Clone()

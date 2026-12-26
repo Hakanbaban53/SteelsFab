@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.Shared.Core
             Parallel
         }
 
-        public static IReadOnlyList<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF0, IReadOnlyList<IShapeParameter> shapeParameters)
+        public static IReadOnlyList<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangle, IReadOnlyList<IShapeParameter> shapeParameters)
         {
             ArgumentNullException.ThrowIfNull(shapeParameters);
             List<IShapeParameter> list = [];
@@ -23,8 +23,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 bool intersects = item switch
                 {
-                    LightLineParameter line => RectangleLineIntersectionExtended(ref rectangleF0, line),
-                    LightCurveParameter curve => RectangleCurveIntersectionExtended(ref rectangleF0, curve),
+                    LightLineParameter line => RectangleLineIntersectionExtended(ref rectangle, line),
+                    LightCurveParameter curve => RectangleCurveIntersectionExtended(ref rectangle, curve),
                     _ => false
                 };
                 if (intersects)
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return RectangleLineIntersectionExtended(ref rectangle, line.X1, line.Y1, line.X2, line.Y2);
         }
 
-        public static bool RectangleLineIntersectionExtended(ref RectangleF rectangleF0, double double0, double double1, double double2, double double3)
+        public static bool RectangleLineIntersectionExtended(ref RectangleF rectangle, double double0, double double1, double double2, double double3)
         {
             double num = double0;
             double num2 = double2;
@@ -84,13 +84,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 num = double2;
                 num2 = double0;
             }
-            if (num2 > rectangleF0.Right)
+            if (num2 > rectangle.Right)
             {
-                num2 = rectangleF0.Right;
+                num2 = rectangle.Right;
             }
-            if (num < rectangleF0.Left)
+            if (num < rectangle.Left)
             {
-                num = rectangleF0.Left;
+                num = rectangle.Left;
             }
             if (num > num2)
             {
@@ -110,13 +110,13 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 (num3, num4) = (num4, num3);
             }
-            if (num4 > rectangleF0.Bottom)
+            if (num4 > rectangle.Bottom)
             {
-                num4 = rectangleF0.Bottom;
+                num4 = rectangle.Bottom;
             }
-            if (num3 < rectangleF0.Top)
+            if (num3 < rectangle.Top)
             {
-                num3 = rectangleF0.Top;
+                num3 = rectangle.Top;
             }
             return num3 <= num4;
         }
@@ -391,9 +391,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(circle);
             _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, otherUnitPoint.XWhole, otherUnitPoint.YWhole, ref value6, ref value7, ref value8, ref value9);
             double thirdYWhole = (value7 < value9) ? value7 : value9;
-            double num3 = (value7 < value9) ? value6 : value8;
+            double thirdXWhole = (value7 < value9) ? value6 : value8;
             double fourthYWhole = ((line.Y1 > line.Y2) ? line.Y1 : line.Y2) + 1.0;
-            UnitPoint thirdUnitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, num3, thirdYWhole, num3, fourthYWhole);
+            UnitPoint thirdUnitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, thirdXWhole, thirdYWhole, thirdXWhole, fourthYWhole);
             return !thirdUnitPoint.IsEmpty ? thirdUnitPoint.YWhole - thirdYWhole : 0.0;
         }
 
@@ -2569,10 +2569,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (!(num3 <= num) && num4 < num2)
                 {
                     double num5 = fixedCircle.Radius - movingCircle.Radius;
-                    double num6 = fixedCircle.CenterPoint.XWhole - movingCircle.CenterPoint.XWhole;
-                    double num7 = Math.Sqrt((num5 * num5) - (num6 * num6));
-                    double num8 = Math.Abs(fixedCircle.CenterPoint.YWhole - movingCircle.CenterPoint.YWhole);
-                    return Math.Abs(num8 - num7);
+                    double deltaX = fixedCircle.CenterPoint.XWhole - movingCircle.CenterPoint.XWhole;
+                    double num7 = Math.Sqrt((num5 * num5) - (deltaX * deltaX));
+                    double absoluteDeltaY = Math.Abs(fixedCircle.CenterPoint.YWhole - movingCircle.CenterPoint.YWhole);
+                    return Math.Abs(absoluteDeltaY - num7);
                 }
                 return CircleCircleVerticalDistance(fixedCircle, movingCircle);
             }

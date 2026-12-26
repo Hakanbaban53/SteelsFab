@@ -35,10 +35,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _drawObjects.Add(idrawObject0);
         }
 
-        public UndoRedoAdd(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> list0)
+        public UndoRedoAdd(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> drawObjects)
             : this(icanvasLayer0 ?? throw new ArgumentNullException(nameof(icanvasLayer0)))
         {
-            _drawObjects.AddRange(list0);
+            _drawObjects.AddRange(drawObjects);
         }
 
         public IDrawObject? GetFirstDrawingObject()

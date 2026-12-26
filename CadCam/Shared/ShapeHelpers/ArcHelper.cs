@@ -324,11 +324,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             ArgumentNullException.ThrowIfNull(curvePara1);
             double num = Math.Abs(GetCurveLenght(new CurveParameter(curvePara1.CenterPoint, curvePara1.Radius, curvePara1.StartPoint, ip, curvePara1.Direction)));
-            double num2 = Math.Abs(GetCurveLenght(new CurveParameter(curvePara1.CenterPoint, curvePara1.Radius, ip, curvePara1.EndPoint, curvePara1.Direction)));
+            double absoluteCurveLenght = Math.Abs(GetCurveLenght(new CurveParameter(curvePara1.CenterPoint, curvePara1.Radius, ip, curvePara1.EndPoint, curvePara1.Direction)));
             ArgumentNullException.ThrowIfNull(curvePara2);
             double num3 = Math.Abs(GetCurveLenght(new CurveParameter(curvePara2.CenterPoint, curvePara2.Radius, curvePara2.StartPoint, ip, curvePara2.Direction)));
             double num4 = Math.Abs(GetCurveLenght(new CurveParameter(curvePara2.CenterPoint, curvePara2.Radius, ip, curvePara2.EndPoint, curvePara2.Direction)));
-            if (num < num2)
+            if (num < absoluteCurveLenght)
             {
                 curvePara1.StartPoint = ip;
             }

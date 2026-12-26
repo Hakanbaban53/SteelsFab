@@ -676,8 +676,8 @@ namespace SteelsFab.Desktop.Windows
                 Dispatcher.UIThread.Post(() =>
                 {
                     double value = Math.Round(cadCanvasDx.CurrentCanvas.MousePoint.X, 3);
-                    double value2 = Math.Round(cadCanvasDx.CurrentCanvas.MousePoint.Y, 3);
-                    ShowCoordinates(value, value2, cadCanvas.ConfigurationSettings.MeasurementUnit);
+                    double roundedMousePointY = Math.Round(cadCanvasDx.CurrentCanvas.MousePoint.Y, 3);
+                    ShowCoordinates(value, roundedMousePointY, cadCanvas.ConfigurationSettings.MeasurementUnit);
                     if (hruler.IsEffectivelyVisible)
                     {
                         hruler.InvalidateVisual();
@@ -690,15 +690,15 @@ namespace SteelsFab.Desktop.Windows
             }
             else
             {
-                double value3 = Math.Round(camCanvasDx.MousePoint.X - camCanvasDx.SheetOriginPointOffset.X, 3);
-                double value4 = Math.Round(camCanvasDx.MousePoint.Y - camCanvasDx.SheetOriginPointOffset.Y, 3);
-                ShowCoordinates(value3, value4, camCanvas.ConfigurationSettings.MeasurementUnit);
+                double roundedDeltaX = Math.Round(camCanvasDx.MousePoint.X - camCanvasDx.SheetOriginPointOffset.X, 3);
+                double roundedDeltaY = Math.Round(camCanvasDx.MousePoint.Y - camCanvasDx.SheetOriginPointOffset.Y, 3);
+                ShowCoordinates(roundedDeltaX, roundedDeltaY, camCanvas.ConfigurationSettings.MeasurementUnit);
             }
         }
 
-        private void ShowCoordinates(double value, double value2, CommonEnums.EMeasurementUnit eMeasurementUnit)
+        private void ShowCoordinates(double value, double roundedPointY, CommonEnums.EMeasurementUnit eMeasurementUnit)
         {
-            drawingStatusBar!.SetCoordinates(value.ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat), value2.ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat), eMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "in" : "mm");
+            drawingStatusBar!.SetCoordinates(value.ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat), roundedPointY.ToString("0.###", CultureInfo.CurrentUICulture.NumberFormat), eMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "in" : "mm");
         }
 
         private void RefreshCadRulers()
@@ -2475,14 +2475,14 @@ namespace SteelsFab.Desktop.Windows
                 BevelOffset.ClearMaterialThicknessDetails();
                 CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
                 ucPipeOptionDialog = null;
-                List<CommonEnums.PipeOptionDialogTabs> list3 =
+                List<CommonEnums.PipeOptionDialogTabs> pipeOptionDialogTabsList =
                 [
                     CommonEnums.PipeOptionDialogTabs.PipeSheetSize,
                     CommonEnums.PipeOptionDialogTabs.PipeSheetMargins,
                     CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy,
                     CommonEnums.PipeOptionDialogTabs.PipeSimulation,
                 ];
-                List<CommonEnums.PipeOptionDialogTabs> list4 = list3;
+                List<CommonEnums.PipeOptionDialogTabs> list4 = pipeOptionDialogTabsList;
                 FrmPipeOptionDialog frmPipeOptionDialog = new(list4)
                 {
                     CamCanvas = camCanvas,
@@ -3403,8 +3403,8 @@ namespace SteelsFab.Desktop.Windows
                 }
                 int sheetRepeatCount2 = ucSheetInfo.SheetRepeatCount - sheetInfo.ReplicationCount;
                 List<CAMShapeTool>? allCamShapes = sheetInfo.GetAllCamShapes();
-                List<CAMShapeTool> list2 = [.. allCamShapes!.Distinct(new CAMShapeIDComparer())];
-                using (List<CAMShapeTool>.Enumerator otherEnumerator = list2.GetEnumerator())
+                List<CAMShapeTool> camShapeTools = [.. allCamShapes!.Distinct(new CAMShapeIDComparer())];
+                using (List<CAMShapeTool>.Enumerator otherEnumerator = camShapeTools.GetEnumerator())
                 {
                     while (otherEnumerator.MoveNext())
                     {
@@ -4136,8 +4136,8 @@ namespace SteelsFab.Desktop.Windows
             double sheetWidth = configuration.SheetWidth;
             double sheetHeight = configuration.SheetHeight;
             CommonEnums.CommonCutType selectedCommonCutType = commonCutInput.SelectedCommonCutType;
-            List<CAMShapeTool> list2 = [];
-            List<IPartInfo> list3 = [];
+            List<CAMShapeTool> lstCloseShapes = [];
+            List<IPartInfo> partInfos = [];
             foreach (SinglePartInfo item3 in camCanvas.PartsCollection.OfType<SinglePartInfo>().ToList())
             {
                 if (((IPartInfo)item3).RemainingParts < 2 || ((IPartInfo)item3).Exclude)
@@ -4169,7 +4169,7 @@ namespace SteelsFab.Desktop.Windows
                 list.Add(item);
                 for (int i = 0; i < num; i++)
                 {
-                    list2.Add((automaticCommonCut2.CommonCutShape.Clone() as CAMShapeTool)!);
+                    lstCloseShapes.Add((automaticCommonCut2.CommonCutShape.Clone() as CAMShapeTool)!);
                 }
                 if (num != 0)
                 {
@@ -4189,11 +4189,11 @@ namespace SteelsFab.Desktop.Windows
                     }
                     CommonCutPartInfo commonCutPartInfo2 = PartPanelHelper.CreateCommonCutPart(automaticCommonCut2.CommonCutShape, list4, automaticCommonCut2.CommonCutTypes, camCanvas);
                     commonCutPartInfo2.NestedParts = num;
-                    list3.Add(commonCutPartInfo2);
+                    partInfos.Add(commonCutPartInfo2);
                 }
             }
-            list3.ForEach(camCanvas.PartsCollection.Add);
-            AddNestedSheets(list2, list);
+            partInfos.ForEach(camCanvas.PartsCollection.Add);
+            AddNestedSheets(lstCloseShapes, list);
         }
 
         private void AddNestedSheets(List<CAMShapeTool> lstCloseShapes, List<NestingShapeGroup> lstNestingShapeGroup)
@@ -5739,7 +5739,7 @@ namespace SteelsFab.Desktop.Windows
             CancelActiveCommand();
         }
 
-        private void ShowSheetStockSummary(string machineType, string? text6, string? materialTypeName, string text7)
+        private void ShowSheetStockSummary(string machineType, string? materialName, string? materialTypeName, string text7)
         {
             string text = FindText("Machine");
             string text2 = FindText("Material");
@@ -5749,9 +5749,9 @@ namespace SteelsFab.Desktop.Windows
             {
                 text7 = thickness.ToString(CultureInfo.CurrentUICulture.NumberFormat) + " " + CamPanelUnit;
             }
-            CamJobSummary = string.Join(" · ", new[] { machineType, text6, materialTypeName, text7 }
+            CamJobSummary = string.Join(" · ", new[] { machineType, materialName, materialTypeName, text7 }
                 .Where(value => !string.IsNullOrWhiteSpace(value)));
-            SheetInfoToopTip = "  " + text + ": " + machineType + Environment.NewLine + "  " + text2 + ": " + text6 + Environment.NewLine + "  " + text3 + ": " + materialTypeName + Environment.NewLine + "  " + text4 + ": " + text7;
+            SheetInfoToopTip = "  " + text + ": " + machineType + Environment.NewLine + "  " + text2 + ": " + materialName + Environment.NewLine + "  " + text3 + ": " + materialTypeName + Environment.NewLine + "  " + text4 + ": " + text7;
         }
 
         private void ShowStockDetails(List<SheetStockDetails> selectedStock)
@@ -5993,9 +5993,9 @@ namespace SteelsFab.Desktop.Windows
             }
             if (isFillPartsWithColor != camCanvas.ConfigurationSettings.IsFillPartsWithColor)
             {
-                List<IPartInfo> list3 = [.. camCanvas.PartsCollection];
+                List<IPartInfo> partInfos = [.. camCanvas.PartsCollection];
                 camCanvas.PartsCollection.Clear();
-                list3.ForEach(camCanvas.PartsCollection.Add);
+                partInfos.ForEach(camCanvas.PartsCollection.Add);
             }
             SelectedPanel?.SetDynamicSheetImage();
             camCanvas.DoInvalidate();
@@ -7189,8 +7189,8 @@ namespace SteelsFab.Desktop.Windows
         private async void OpenPipeCuttingOptions(object? sender, RoutedEventArgs e)
         {
             List<CommonEnums.PipeOptionDialogTabs> list = [CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy];
-            List<CommonEnums.PipeOptionDialogTabs> list2 = list;
-            FrmPipeOptionDialog frmPipeOptionDialog = new(list2);
+            List<CommonEnums.PipeOptionDialogTabs> pipeOptionDialogTabsList = list;
+            FrmPipeOptionDialog frmPipeOptionDialog = new(pipeOptionDialogTabsList);
             if (OwnerWindow is { } owner)
             {
                 DialogHelper.ShowOwnedAvaloniaDialog(owner, frmPipeOptionDialog);

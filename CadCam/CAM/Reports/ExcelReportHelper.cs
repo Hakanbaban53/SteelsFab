@@ -1473,7 +1473,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             row21.Append(CreateTextCell(excelCellCursor.NextColumn(), 6, GetText("PART_NOTE_1")));
             texts.Add("B" + excelCellCursor.Row + ":C" + excelCellCursor.Row);
             sheetData.Append(row21);
-            int number7 = 80;
+            int maxHeight = 80;
             int height = 68;
             if (pdfExportSettings.ShowPartBarcodeCode)
             {
@@ -1562,7 +1562,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         ShapesImgFilePath = item,
                         Row = excelCellCursor.Row,
                         Column = 6,
-                        MaxHeight = number7,
+                        MaxHeight = maxHeight,
                         MaxWidth = 500,
                         OffsetX = 5,
                         OffsetY = 5
@@ -1900,7 +1900,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
 
             Configuration configuration = Configuration.GetConfiguration();
-            int number7 = 80;
+            int maxHeight = 80;
             int num = 68;
             if (pdfExportSettings.ShowPartBarcodeCode)
             {
@@ -2320,7 +2320,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             ShapesImgFilePath = item,
                             Row = excelCellCursor.Row,
                             Column = 6,
-                            MaxHeight = number7,
+                            MaxHeight = maxHeight,
                             MaxWidth = 500,
                             OffsetX = 5,
                             OffsetY = 5
@@ -2544,7 +2544,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             return cell;
         }
 
-        private static void AddImage(WorksheetPart worksheetPart, string description, int number7, int number8, int maxWidth, int maxHeight, int offsetX, int offsetY)
+        private static void AddImage(WorksheetPart worksheetPart, string description, int column, int row, int maxWidth, int maxHeight, int offsetX, int offsetY)
         {
             DrawingsPart drawingsPart = worksheetPart.DrawingsPart ?? worksheetPart.AddNewPart<DrawingsPart>();
             Worksheet worksheet = worksheetPart.Worksheet ?? throw new InvalidDataException("Missing report worksheet.");
@@ -2579,8 +2579,8 @@ namespace SteelsFab.CadCam.CAM.Reports
             uint id = source.Select(properties => properties.Id?.Value ?? 0).DefaultIfEmpty().Max() + 1;
             OneCellAnchor oneCellAnchor = new(new DocumentFormat.OpenXml.Drawing.Spreadsheet.FromMarker
             {
-                ColumnId = new ColumnId((number7 - 1).ToString(CultureInfo.CurrentCulture)),
-                RowId = new RowId((number8 - 1).ToString(CultureInfo.CurrentCulture)),
+                ColumnId = new ColumnId((column - 1).ToString(CultureInfo.CurrentCulture)),
+                RowId = new RowId((row - 1).ToString(CultureInfo.CurrentCulture)),
                 ColumnOffset = new ColumnOffset(offsetX2.ToString(CultureInfo.CurrentCulture)),
                 RowOffset = new RowOffset(offsetY2.ToString(CultureInfo.CurrentCulture))
             }, new Extent

@@ -148,11 +148,11 @@ namespace SteelsFab.CadCam.CAM.Reports
             }
         }
 
-        private static int ExtractNumber(string text6)
+        private static int ExtractNumber(string materialTypeName)
         {
             string text = string.Empty;
             bool flag = false;
-            char[] array = text6.ToCharArray();
+            char[] array = materialTypeName.ToCharArray();
             foreach (char c in array)
             {
                 if (char.IsDigit(c))

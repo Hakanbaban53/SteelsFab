@@ -14,9 +14,9 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             CordinateList.Add(new LXDCoordinates(unitPoint));
         }
 
-        public void AddCordinate(UnitPoint unitPoint, double double0)
+        public void AddCordinate(UnitPoint unitPoint, double bulge)
         {
-            CordinateList.Add(new LXDCoordinates(unitPoint, double0));
+            CordinateList.Add(new LXDCoordinates(unitPoint, bulge));
         }
     }
 }

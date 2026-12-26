@@ -220,9 +220,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 UnitPoint point4 = drawObjects[0].ShapeParam.Points.First();
                 IDrawObject fourthDrawObject = (!point4.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                 drawObjects.Insert(0, fourthDrawObject);
-                bool flag3 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
+                bool isStartOfAnyShape = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
                 bool flag4 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);
-                if (flag3 && !flag4)
+                if (isStartOfAnyShape && !flag4)
                 {
                     leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
                     leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points[0];
@@ -458,9 +458,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 UnitPoint point4 = drawObjects[0].ShapeParam.Points.First();
                 IDrawObject fourthDrawObject = (!point4.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
                 drawObjects.Insert(0, fourthDrawObject);
-                bool flag3 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
+                bool isStartOfAnyShape = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points[0], drawObjects);
                 bool flag4 = IsStartOfAnyShape(fourthDrawObject.ShapeParam.Points.Last(), drawObjects);
-                if (flag3 && !flag4)
+                if (isStartOfAnyShape && !flag4)
                 {
                     leadPoint.LiPointOnShape = fourthDrawObject.ShapeParam.Points.Last();
                     leadPoint.LoPointOnShape = fourthDrawObject.ShapeParam.Points[0];

@@ -10,10 +10,10 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
     {
         private static readonly int[] SupportedGroupCodes = [0, 2, 5, 102, 360, 102, 330, 100, 70];
 
-        public Table(string string2)
+        public Table(string currentLine)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(2, string2);
+            AddReplace(2, currentLine);
             StartGroup = new DxfGroup(0, CommonEnums.EDXFSections.TABLE.ToString());
             EndGroup = new DxfGroup(0, CommonEnums.EDXFSections.ENDTAB.ToString());
         }

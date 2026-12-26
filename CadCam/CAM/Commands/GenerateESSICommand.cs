@@ -1769,23 +1769,23 @@ namespace SteelsFab.CadCam.CAM.Commands
                         enabled2 = false;
                     }
                     IDrawObject? drawObject8 = null;
-                    for (int num8 = 0; num8 < drawObjects2.Count; num8++)
+                    for (int index = 0; index < drawObjects2.Count; index++)
                     {
-                        IDrawObject drawObject9 = drawObjects2[num8];
+                        IDrawObject drawObject9 = drawObjects2[index];
                         num6 = azimuth;
                         num7 = cAxisEndAngle2;
                         IBevel edgeAxes = EssiHelper.RequireBevel(drawObject9);
                         azimuth = edgeAxes.CAxisStartAngle;
                         cAxisEndAngle2 = edgeAxes.CAxisEndAngle;
                         string value10 = string.Empty;
-                        if (num8 > 0)
+                        if (index > 0)
                         {
-                            drawObject8 = drawObjects2[num8 - 1];
+                            drawObject8 = drawObjects2[index - 1];
                             if (flag && drawObject8.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                             {
                                 if (drawObject9.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                 {
-                                    if (num8 + 1 < drawObjects2.Count && drawObject8.ObjectType == CommonEnums.EShape.Line)
+                                    if (index + 1 < drawObjects2.Count && drawObject8.ObjectType == CommonEnums.EShape.Line)
                                     {
                                         if (drawObject9.ObjectType != CommonEnums.EShape.Line)
                                         {
@@ -1793,7 +1793,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                         }
                                         else
                                         {
-                                            IDrawObject drawObject10 = drawObjects2[num8 + 1];
+                                            IDrawObject drawObject10 = drawObjects2[index + 1];
                                             if (drawObject10.OperationMode.Mode == CommonEnums.EOperationMode.Loop)
                                             {
                                                 LineParameter lineParameter7 = (LineParameter)drawObject8.ShapeParam;
@@ -1820,7 +1820,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     CurveTool curveTool3 = curve3;
                                     if (!IsSamePoint(curveTool3.CurveParam.StartPoint, unitPoint))
                                     {
-                                        if (drawObject8 == null && num8 == 0)
+                                        if (drawObject8 == null && index == 0)
                                         {
                                             empty4 = FormatStationaryBevel(otherLeadPoint.LeadInObject, num6, bevelCuttingType);
                                             empty2 = FormatEdgeBevel(otherLeadPoint.LeadInObject, num7, bevelCuttingType);
@@ -1895,7 +1895,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     ArcTool arcTool3 = arc3;
                                     if (!IsSamePoint(arcTool3.ArcParam.StartPoint, unitPoint))
                                     {
-                                        if (drawObject8 == null && num8 == 0)
+                                        if (drawObject8 == null && index == 0)
                                         {
                                             empty4 = FormatStationaryBevel(otherLeadPoint.LeadInObject, num6, bevelCuttingType);
                                             empty2 = FormatEdgeBevel(otherLeadPoint.LeadInObject, num7, bevelCuttingType);
@@ -1955,7 +1955,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 continue;
                             }
-                            if (drawObject8 == null && num8 == 0)
+                            if (drawObject8 == null && index == 0)
                             {
                                 empty4 = FormatStationaryBevel(drawObject9, num6, bevelCuttingType);
                                 empty2 = FormatBevelAxes(drawObject9.ShapeParam.Bevel, num7, bevelCuttingType);
@@ -1990,7 +1990,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             _ = otherStringBuilder.AppendLine(value10);
                         }
-                        if (num8 == drawObjects2.Count - 1 && !IsSamePoint(polylinePoints4[^1], unitPoint))
+                        if (index == drawObjects2.Count - 1 && !IsSamePoint(polylinePoints4[^1], unitPoint))
                         {
                             empty2 = FormatBevelAxes(drawObject9.ShapeParam.Bevel, cAxisEndAngle2, bevelCuttingType);
                             empty4 = FormatStationaryBevel(drawObject9, azimuth, bevelCuttingType);

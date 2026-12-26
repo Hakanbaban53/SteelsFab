@@ -243,9 +243,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
                     return;
                 }
                 List<ISnapPoint> list = [];
-                for (int num2 = 0; num2 < wPFCadCanvas.TemporaryTrackPointData.Count; num2++)
+                for (int index = 0; index < wPFCadCanvas.TemporaryTrackPointData.Count; index++)
                 {
-                    TemporaryTrackPointData temporaryTrackPointData = wPFCadCanvas.TemporaryTrackPointData[num2];
+                    TemporaryTrackPointData temporaryTrackPointData = wPFCadCanvas.TemporaryTrackPointData[index];
                     if (temporaryTrackPointData == null || temporaryTrackPointData.TemporaryTrackPoints.IsNullOrEmpty())
                     {
                         continue;

@@ -649,10 +649,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return null;
             }
             double num = unitPoint.XWhole;
-            double num2 = unitPoint.YWhole;
+            double unitPointY = unitPoint.YWhole;
             double xWhole = unitPoint.XWhole;
             double num4 = unitPoint.YWhole;
-            UnitPoint otherUnitPoint = new(num, num2);
+            UnitPoint otherUnitPoint = new(num, unitPointY);
             _ = new UnitPoint(xWhole, num4);
             double angle;
             if (otherUnitPoint.EqualsInPrecision(firstCurve.CurveParam.StartPoint, tolerance))
@@ -803,9 +803,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             bool flag = CanDeleteLoopsFromCloseShape(closeShape);
-            bool flag2 = CanDeleteLoopsFromCloseShape(closeShape.TopBevelCloseShape);
+            bool canDeleteLoopsFromCloseShape = CanDeleteLoopsFromCloseShape(closeShape.TopBevelCloseShape);
             bool flag3 = CanDeleteLoopsFromCloseShape(closeShape.BottomBevelCloseShape);
-            if (!flag && !flag2 && !flag3)
+            if (!flag && !canDeleteLoopsFromCloseShape && !flag3)
             {
                 return false;
             }
@@ -816,7 +816,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 flag4 = DeleteLoopsAutomatic(closeShape);
             }
-            if (flag2)
+            if (canDeleteLoopsFromCloseShape)
             {
                 flag5 = DeleteLoopsAutomatic(closeShape.TopBevelCloseShape);
             }
@@ -1306,9 +1306,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 if (!flag2)
                 {
-                    for (int num2 = 0; num2 < class4.LoopShapeStates.Count; num2++)
+                    for (int index = 0; index < class4.LoopShapeStates.Count; index++)
                     {
-                        LoopShapeState class5 = class4.LoopShapeStates[num2];
+                        LoopShapeState class5 = class4.LoopShapeStates[index];
                         if (class5 != null && IsOverlappingAnyEdge(class5.CloseShape, drawObjects))
                         {
                             return true;
@@ -1876,7 +1876,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public static void RemoveIntersectingLoops(CamCanvas wpfcamCanvas0, List<CAMShapeTool> list0)
+        public static void RemoveIntersectingLoops(CamCanvas wpfcamCanvas0, List<CAMShapeTool> camShapeTools)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             if (wpfcamCanvas0.ToolPath.Count <= 1)
@@ -1888,8 +1888,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return;
             }
-            ArgumentNullException.ThrowIfNull(list0);
-            using List<CAMShapeTool>.Enumerator enumerator = list0.GetEnumerator();
+            ArgumentNullException.ThrowIfNull(camShapeTools);
+            using List<CAMShapeTool>.Enumerator enumerator = camShapeTools.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Func<CAMShapeTool, bool>? func = null;

@@ -475,8 +475,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return false;
             }
-            double value6 = GetDiameter(((CircleParameter)shapeParameter).Radius);
-            return value6.LessThanInPrecision(valueToCheck, 4);
+            double diameter = GetDiameter(((CircleParameter)shapeParameter).Radius);
+            return diameter.LessThanInPrecision(valueToCheck, 4);
         }
 
         private static double GetDiameter(double radius)
@@ -583,10 +583,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             try
             {
                 ArgumentNullException.ThrowIfNull(noHoles);
-                foreach (Tuple<string, List<IDrawObject>> item2 in noHoles)
+                foreach (Tuple<string, List<IDrawObject>> noHole in noHoles)
                 {
-                    string text6 = item2.Item1;
-                    List<IDrawObject> drawObjects = [.. item2.Item2];
+                    string text6 = noHole.Item1;
+                    List<IDrawObject> drawObjects = [.. noHole.Item2];
                     Dictionary<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> dictionary = [];
                     IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)icanvas0).GetCamShapes();
                     CAMShapeTool? cAMShapeTool = camShapes.FirstOrDefault(camShape => camShape.UniqueID.Equals(text6, StringComparison.Ordinal));
@@ -618,21 +618,21 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 }
                                 if (!isOverWrite)
                                 {
-                                    _ = item2.Item2.RemoveAll(drawObject3 => drawObject3.Id.Equals(closeShape.Id, StringComparison.Ordinal));
+                                    _ = noHole.Item2.RemoveAll(drawObject3 => drawObject3.Id.Equals(closeShape.Id, StringComparison.Ordinal));
                                     continue;
                                 }
                                 List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list =
                                 [
                                     new Tuple<string, MarkingOptions, List<CloseShapeTool>?>(closeShape.Id, item, closeShape.CloseShapeParam.MarkingMappingShapes),
                                 ];
-                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list2 = list;
+                                List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> tuples = list;
                                 if (!dictionary.TryGetValue(text6, out List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>? list3))
                                 {
-                                    dictionary.Add(text6, list2);
+                                    dictionary.Add(text6, tuples);
                                 }
-                                else if (list2.Count != 0)
+                                else if (tuples.Count != 0)
                                 {
-                                    list3.AddRange(list2);
+                                    list3.AddRange(tuples);
                                 }
                             }
                             else
@@ -644,7 +644,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 item = MarkingOptions.MarkCirclePoint;
                                 if (!isOverWrite)
                                 {
-                                    _ = item2.Item2.RemoveAll(drawObject4 => drawObject4.Id.Equals(closeShape.Id, StringComparison.Ordinal));
+                                    _ = noHole.Item2.RemoveAll(drawObject4 => drawObject4.Id.Equals(closeShape.Id, StringComparison.Ordinal));
                                     continue;
                                 }
                                 List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list4 =
@@ -670,12 +670,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         continue;
                     }
-                    foreach (KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> item3 in dictionary)
+                    foreach (KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> entry in dictionary)
                     {
-                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCirclePoint, item3);
-                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkDrillingPoint, item3);
-                        ApplyMappedMarking(icanvas0, MarkingOptions.PierceDrillingPoint, item3);
-                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCenterCross, item3);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCirclePoint, entry);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkDrillingPoint, entry);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.PierceDrillingPoint, entry);
+                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCenterCross, entry);
                     }
                 }
             }
@@ -742,10 +742,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         return false;
                     }
                     Dictionary<string, List<MappedData>> dictionary = [];
-                    foreach (Tuple<string, List<IDrawObject>> item4 in noHoles)
+                    foreach (Tuple<string, List<IDrawObject>> noHole in noHoles)
                     {
-                        string text6 = item4.Item1;
-                        List<IDrawObject> drawObjects = [.. item4.Item2];
+                        string text6 = noHole.Item1;
+                        List<IDrawObject> drawObjects = [.. noHole.Item2];
                         IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)icanvas0).GetCamShapes();
                         CAMShapeTool? cAMShapeTool = camShapes.FirstOrDefault(camShape => camShape.UniqueID.Equals(text6, StringComparison.Ordinal));
                         if (cAMShapeTool == null)

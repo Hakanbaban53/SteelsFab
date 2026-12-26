@@ -402,10 +402,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Sqrt((XWhole * XWhole) + (YWhole * YWhole));
         }
 
-        public void Scale(double double0)
+        public void Scale(double xWhole)
         {
-            XWhole *= double0;
-            YWhole *= double0;
+            XWhole *= xWhole;
+            YWhole *= xWhole;
         }
 
         public readonly UnitPoint Difference(UnitPoint unitPoint)

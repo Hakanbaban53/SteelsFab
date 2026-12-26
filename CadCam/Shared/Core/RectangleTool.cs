@@ -256,9 +256,9 @@ namespace SteelsFab.CadCam.Shared.Core
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 UnitPoint[] points = RectangleParam.Points;
-                foreach (UnitPoint point4 in points)
+                foreach (UnitPoint point in points)
                 {
-                    list.Add(new VertexSnapPoint(this, point4));
+                    list.Add(new VertexSnapPoint(this, point));
                 }
             }
             if (snapPointSettings.CenterSnapPointEnable)
@@ -315,9 +315,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             List<ISnapPoint> list = [];
             UnitPoint[] points = RectangleParam.Points;
-            foreach (UnitPoint point4 in points)
+            foreach (UnitPoint point in points)
             {
-                list.Add(new VertexSnapPoint(this, point4));
+                list.Add(new VertexSnapPoint(this, point));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             list = [];

@@ -114,9 +114,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return double0.LessThanInPrecision(selectedMarkingValue, 2);
         }
 
-        protected static bool IsMatching(double double0, double double1)
+        protected static bool IsMatching(double lineParamLength, double double1)
         {
-            return double0.EqualsInPrecision(double1, 2.0);
+            return lineParamLength.EqualsInPrecision(double1, 2.0);
         }
 
         protected static bool IsMatching(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)

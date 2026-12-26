@@ -11,10 +11,10 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoBevelContourOffset(string string0, string string1, CloseShapeTool? closeShapeTool0, CloseShapeTool? closeShapeTool1, IEnumerable<IDrawObject>? list0, LeadPoint? leadPoint0 = null) : IUndoRedoBase
+    internal class UndoRedoBevelContourOffset(string uniqueID, string string1, CloseShapeTool? closeShapeTool0, CloseShapeTool? closeShapeTool1, IEnumerable<IDrawObject>? drawObjects, LeadPoint? leadPoint0 = null) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly string _camShapeUniqId = string0;
+        private readonly string _camShapeUniqId = uniqueID;
 
         [ProtoMember(2)]
         private readonly string _closeShapeId = string1;
@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private List<IDrawObject>? _modifiedShapes;
 
         [ProtoMember(4, AsReference = true)]
-        private List<IDrawObject>? _originalShapes = list0 as List<IDrawObject> ?? list0?.ToList();
+        private List<IDrawObject>? _originalShapes = drawObjects as List<IDrawObject> ?? drawObjects?.ToList();
 
         [ProtoMember(5, AsReference = true)]
         private CloseShapeTool? mOriginalTopBevelCloseShape = closeShapeTool0;

@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         {
-                            candidates.AddRange(EllipseHelper.GetIntersectionPoint(ellipse, target, bool0: true, bool1: false));
+                            candidates.AddRange(EllipseHelper.GetIntersectionPoint(ellipse, target, onEllipseOnly: true, onShapeOnly: false));
                             break;
                         }
                     default:
@@ -337,7 +337,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                     case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                         {
-                            candidates.AddRange(EllipseHelper.GetIntersectionPoint(ellipse, target, bool0: true, bool1: false));
+                            candidates.AddRange(EllipseHelper.GetIntersectionPoint(ellipse, target, onEllipseOnly: true, onShapeOnly: false));
                             break;
                         }
                     default:
@@ -471,7 +471,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<UnitPoint> candidates = [];
             foreach (IDrawObject cuttingObject in CuttingObjects)
             {
-                List<UnitPoint> hits = EllipseHelper.GetIntersectionPoint(fullEllipse, cuttingObject, bool0: true, bool1: true);
+                List<UnitPoint> hits = EllipseHelper.GetIntersectionPoint(fullEllipse, cuttingObject, onEllipseOnly: true, onShapeOnly: true);
                 _ = hits.RemoveAll(point => EllipseHelper.IsPointOnEllipse(ellipse.EllipseParam, point));
                 candidates.AddRange(hits);
             }

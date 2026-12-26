@@ -727,12 +727,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return false;
         }
 
-        public UnitPoint GetExactPointOnShapeBorder(UnitPoint unitPoint, bool isAllPoints, ref double lineAngle, double double1 = 0.001, bool bool1 = false)
+        public UnitPoint GetExactPointOnShapeBorder(UnitPoint unitPoint, bool isAllPoints, ref double lineAngle, double arrangeTolerance = 0.001, bool cuttingShapesOnly = false)
         {
             for (int i = 0; i < CloseShapeParam.DrawingObjects.Count; i++)
             {
                 IDrawObject drawObject = CloseShapeParam.DrawingObjects[i];
-                if (bool1 && !drawObject.OperationMode.IsApplicableForCutting())
+                if (cuttingShapesOnly && !drawObject.OperationMode.IsApplicableForCutting())
                 {
                     continue;
                 }
@@ -741,7 +741,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                         {
                             CurveTool curveTool = curve;
-                            if (ArcHelper.IsPointInCurve(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle, unitPoint, double1, curveTool.CurveParam.Direction))
+                            if (ArcHelper.IsPointInCurve(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle, unitPoint, arrangeTolerance, curveTool.CurveParam.Direction))
                             {
                                 double num2 = LineHelper.LineAngleR(curveTool.CurveParam.CenterPoint, unitPoint, 0.0);
                                 lineAngle = ConversionHelper.RadiansToDegrees(num2);
@@ -752,7 +752,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     case { ObjectType: CommonEnums.EShape.Line }:
                         {
                             LineTool lineTool = (LineTool)drawObject;
-                            if (LineHelper.IsPointInLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, double1))
+                            if (LineHelper.IsPointInLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, arrangeTolerance))
                             {
                                 lineAngle = ConversionHelper.RadiansToDegrees(lineTool.LineParam.Angle);
                                 return LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, bool0: false);
@@ -762,7 +762,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     case CircleTool circle when circle.ObjectType == CommonEnums.EShape.Circle:
                         {
                             CircleTool circleTool = circle;
-                            if (CircleHelper.IsPointInCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, double1))
+                            if (CircleHelper.IsPointInCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, arrangeTolerance))
                             {
                                 double num = LineHelper.LineAngleR(circleTool.CircleParam.CenterPoint, unitPoint, 0.0);
                                 lineAngle = ConversionHelper.RadiansToDegrees(num);
@@ -773,7 +773,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     case ArcTool arc when arc.ObjectType == CommonEnums.EShape.Arc:
                         {
                             ArcTool arcTool = arc;
-                            if (ArcHelper.IsPointInArc(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle.RoundToThreePrecision(), arcTool.ArcParam.EndAngle.RoundToThreePrecision(), unitPoint, double1))
+                            if (ArcHelper.IsPointInArc(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle.RoundToThreePrecision(), arcTool.ArcParam.EndAngle.RoundToThreePrecision(), unitPoint, arrangeTolerance))
                             {
                                 double num3 = LineHelper.LineAngleR(arcTool.ArcParam.CenterPoint, unitPoint, 0.0);
                                 lineAngle = ConversionHelper.RadiansToDegrees(num3);
@@ -787,7 +787,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             UnitPoint[] polylinePoints = ellipseTool.GetPolylinePoints(isAllPoints);
                             for (int j = 0; j < polylinePoints.Length - 1; j++)
                             {
-                                if (LineHelper.IsPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, double1))
+                                if (LineHelper.IsPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, arrangeTolerance))
                                 {
                                     lineAngle = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint);
                                     return LineHelper.NearestPointOnLine(polylinePoints[j], polylinePoints[j + 1], unitPoint, bool0: false);
@@ -801,7 +801,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 UnitPoint[] polylinePoints2 = drawObject.GetPolylinePoints(isAllPoints);
                 for (int k = 0; k < polylinePoints2.Length - 1; k++)
                 {
-                    if (LineHelper.IsPointInLine(polylinePoints2[k], polylinePoints2[k + 1], unitPoint, double1))
+                    if (LineHelper.IsPointInLine(polylinePoints2[k], polylinePoints2[k + 1], unitPoint, arrangeTolerance))
                     {
                         lineAngle = LineHelper.LineAngle(polylinePoints2[k], polylinePoints2[k + 1]);
                         return LineHelper.NearestPointOnLine(polylinePoints2[k], polylinePoints2[k + 1], unitPoint, bool0: false);
@@ -1289,15 +1289,15 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (num2 == -1)
                 {
                     List<ShapeHelper.VertexConnection2> points = [];
-                    for (int num3 = 0; num3 < pointOfShapes.Count; num3++)
+                    for (int index = 0; index < pointOfShapes.Count; index++)
                     {
-                        PointOfShape pointOfShape = pointOfShapes[num3];
+                        PointOfShape pointOfShape = pointOfShapes[index];
                         double distance = double.NaN;
                         if (pointOfShape.PointOfObject.IsConnected(unitPoint, tolerance, ref distance))
                         {
                             points.Add(new ShapeHelper.VertexConnection2
                             {
-                                Index = num3,
+                                Index = index,
                                 Distance = distance
                             });
                         }
@@ -1740,7 +1740,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [pointOfShape2, pointOfShape4];
         }
 
-        public static List<CloseShapeTool> GetClosedShape(List<IDrawObject> drawObjects, double double0, bool bool0, bool bool1, bool bool2)
+        public static List<CloseShapeTool> GetClosedShape(List<IDrawObject> drawObjects, double arrangeTolerance, bool bool0, bool bool1, bool bool2)
         {
             double connectionTolerance = CommonConstants.ConnectionTolerance;
             if (!bool0)
@@ -1806,8 +1806,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     closeShapes.Add(newCloseShapeTool);
                 }
                 CloseShapeTool activeCloseShapeTool = closeShapeTool ?? throw new InvalidOperationException("The current close shape must be initialized before adding connected objects.");
-                int num3 = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(otherUnitPoint, connectionTolerance) && pointOfShape4.DrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop && pointOfShape4.WhichPoint == CommonEnums.EShapePoints.End);
-                int num4 = num3;
+                int index = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(otherUnitPoint, connectionTolerance) && pointOfShape4.DrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop && pointOfShape4.WhichPoint == CommonEnums.EShapePoints.End);
+                int num4 = index;
                 if (num4 == -1)
                 {
                     num4 = pointOfShapes.FindIndex(pointOfShape4 => pointOfShape4.PointOfObject.IsConnected(otherUnitPoint, connectionTolerance));
@@ -1819,7 +1819,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         PointOfShape pointOfShape = pointOfShapes[num5];
                         double distance = double.NaN;
-                        if (pointOfShape.PointOfObject.IsConnected(otherUnitPoint, double0, ref distance))
+                        if (pointOfShape.PointOfObject.IsConnected(otherUnitPoint, arrangeTolerance, ref distance))
                         {
                             points.Add(new ShapeHelper.VertexConnection2
                             {
@@ -1980,7 +1980,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             AddEndPoints(pointOfShapes3, drawObject4);
                         }
                     });
-                    return (closeShape.CloseShapeParam.DrawingObjects.Count != 1 || !closeShape.CloseShapeParam.DrawingObjects[0].IsCloseShape) && HitUtil.IsShapeSelfIntersectsForAllExtended(closeShape.LineCurvesLight, ref shapeParameters, double0);
+                    return (closeShape.CloseShapeParam.DrawingObjects.Count != 1 || !closeShape.CloseShapeParam.DrawingObjects[0].IsCloseShape) && HitUtil.IsShapeSelfIntersectsForAllExtended(closeShape.LineCurvesLight, ref shapeParameters, arrangeTolerance);
                 });
                 if (num10 >= 0)
                 {

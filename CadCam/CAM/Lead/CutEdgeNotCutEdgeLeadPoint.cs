@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CuttingDirection = CommonEnums.ERotationDirection.CW;
         }
 
-        public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0, bool bool1)
+        public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, bool hasMicroJoint, bool bool1)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             OriginalDrawObject = TargetCloseShape;
             IsOuterLead = !isInnerCloseShape;
             cuttingOffset = LeadFormulas.GetCuttingOffset(newLeadPointInput0.Configuration, IsOuterLead);
-            if (!TryPlaceLeads(newLeadPointInput0, this, bool0, bool1))
+            if (!TryPlaceLeads(newLeadPointInput0, this, hasMicroJoint, bool1))
             {
                 throw new LeadPointFailedException();
             }
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, LeadPoint leadPoint0, bool bool0, bool bool1)
+        public CutEdgeNotCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, LeadPoint leadPoint0, bool bool0, bool hasCommonCut)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).Configuration.DefaultLeadSettings, !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint = (CutEdgeNotCutEdgeLeadPoint)leadPoint0;
             TargetCloseShape = cutEdgeNotCutEdgeLeadPoint.OriginalDrawObject as CloseShapeTool;
             isInnerCloseShape = !(TargetCloseShape ?? throw new UnreachableException("TargetCloseShape has no value.")).IsOuterShape;
-            DrawObjects = bool1 ? TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();
+            DrawObjects = hasCommonCut ? TargetCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId() : cutEdgeNotCutEdgeLeadPoint.DrawObjects.CloneWithSameId();
             OriginalDrawObject = TargetCloseShape;
             IsOuterLead = !isInnerCloseShape;
             cuttingOffset = LeadFormulas.GetCuttingOffset(newLeadPointInput0.Configuration, IsOuterLead);
@@ -115,7 +115,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape,
                 BevelType = Type
             };
-            if (!TryPlaceReversedLeads(newLeadPointInput, this, bool0, bool1))
+            if (!TryPlaceReversedLeads(newLeadPointInput, this, bool0, hasCommonCut))
             {
                 CuttingDrawingObjects = null;
                 throw new LeadPointFailedException();
@@ -789,9 +789,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return OriginalSideCloseShape;
         }
 
-        private static bool TryTrimLeadOut(LeadPoint leadPoint, double value6)
+        private static bool TryTrimLeadOut(LeadPoint leadPoint, double cuttingOffset)
         {
-            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, value6, leadPoint.DrawObjects))
+            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, cuttingOffset, leadPoint.DrawObjects))
             {
                 return false;
             }
@@ -840,10 +840,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             return flag;
         }
 
-        private static bool TryTrimReversedLeadOut(LeadPoint leadPoint, double value6)
+        private static bool TryTrimReversedLeadOut(LeadPoint leadPoint, double cuttingOffset)
         {
             if (leadPoint.CuttingDrawingObjects is not { Count: > 0 } cuttingObjects
-                || !CommonCutHelper.GetTrimmedShapes(bool0: true, value6, cuttingObjects) || cuttingObjects.Count == 0)
+                || !CommonCutHelper.GetTrimmedShapes(bool0: true, cuttingOffset, cuttingObjects) || cuttingObjects.Count == 0)
             {
                 return false;
             }

@@ -73,15 +73,15 @@ namespace SteelsFab.CadCam.CAM.Lead
             CuttingDirection = bool0 ? CommonEnums.ERotationDirection.CCW : CommonEnums.ERotationDirection.CW;
         }
 
-        public BevelCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
-            : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
+        public BevelCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool isInner)
+            : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), isInner)
         {
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapesOrEmpty;
             bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
-            IsOuterLead = !bool0;
+            IsOuterLead = !isInner;
             Type = newLeadPointInput0.BevelType;
             CamShape = targetCamShape;
             bool isOnePiercing = newLeadPointInput0.BevelCutProcess.IsOnePiercing();
@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 OriginalDrawObject = closeShapeTool;
                 if (!flag)
                 {
-                    DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, isInner ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
                 }
                 else
                 {
@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         newLeadPointInput0.OriginalSideCloseShape.UpdateParameterAsPerSide(DrawObjects);
                     }
                 }
-                newLeadPointInput0.IsValid = TryBuildNew(this, newLeadPointInput0, bool0, nestedShapes, flag);
+                newLeadPointInput0.IsValid = TryBuildNew(this, newLeadPointInput0, isInner, nestedShapes, flag);
                 newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 if (!newLeadPointInput0.IsValid.Value)
                 {
@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             throw new LeadPointFailedException();
         }
 
-        public BevelCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double double0 = 0.0)
+        public BevelCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double hitWidth = 0.0)
         {
             BevelLeadPoints = [];
             LeadPointsObjectsCollection = [];
@@ -166,7 +166,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 OriginalDrawObject = closeShapeTool;
                 DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW, bool0: true);
-                DrawObjects = StartShapesAtPoint(double0, ref mousePoint, ref flag9);
+                DrawObjects = StartShapesAtPoint(hitWidth, ref mousePoint, ref flag9);
                 updateLeadPointInput0.MousePoint = mousePoint;
                 updateLeadPointInput0.IsValid = TryBuildUpdated(this, updateLeadPointInput0, nestedShapes, flag9);
                 updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;

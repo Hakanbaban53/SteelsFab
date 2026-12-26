@@ -4,10 +4,10 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class MultipleParentErrorToolData : ErrorToolData
     {
-        public MultipleParentErrorToolData(IReadOnlyList<IDrawObject> list1)
+        public MultipleParentErrorToolData(IReadOnlyList<IDrawObject> drawObjects)
             : base(ErrorToolType.MultipleParent)
         {
-            ShapesToCheck.AddRange(list1);
+            ShapesToCheck.AddRange(drawObjects);
         }
     }
 }

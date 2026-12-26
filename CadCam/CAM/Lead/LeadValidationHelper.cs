@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return double0 is < 0.0 or > 0.0001;
         }
 
-        public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShape, double leadInLength, double leadOutLength, double double2, double leadOutRadius, ref LeadPoint leadPoint, double double6 = -1.0)
+        public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShape, double leadInLength, double leadOutLength, double leadInRadius, double leadOutRadius, ref LeadPoint leadPoint, double double6 = -1.0)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
             ArgumentNullException.ThrowIfNull(leadPoint);
@@ -78,7 +78,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag2;
             if (leadPoint.IsLeadInAsArcSelected)
             {
-                flag2 = double2 > 0.0;
+                flag2 = leadInRadius > 0.0;
                 if (double6 is not -1.0 or 0.0)
                 {
                     flag2 = false;
@@ -119,9 +119,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             foreach (CloseShapeTool closedShapeInnerObject in leadPoint.RequireCamShape().CAMShapeParam.ClosedShapeInnerObjects)
             {
-                bool flag2 = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadInPoint);
+                bool isPointInsideContour = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadInPoint);
                 bool flag3 = closedShapeInnerObject.IsPointInsideContour(leadPoint.LeadOutPoint);
-                if ((flag2 || flag3) && (closedShapeInnerObject.IsPointOn(leadPoint.LiPointOnShape, isAllPoints: false) || closedShapeInnerObject.IsPointOn(leadPoint.LoPointOnShape, isAllPoints: false)))
+                if ((isPointInsideContour || flag3) && (closedShapeInnerObject.IsPointOn(leadPoint.LiPointOnShape, isAllPoints: false) || closedShapeInnerObject.IsPointOn(leadPoint.LoPointOnShape, isAllPoints: false)))
                 {
                     flag = true;
                 }

@@ -35,14 +35,14 @@ namespace SteelsFab.CadCam.Shared.Commands
             callback = func1;
         }
 
-        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string? stem, int sheetIndex, bool bool4, string currentFileExtension, SheetInfo sheetInfo0)
+        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string? stem, int sheetIndex, bool isMultiple, string currentFileExtension, SheetInfo sheetInfo0)
         {
             string empty = string.Empty;
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && callback != null)
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
-                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", GetExportFileName(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, bool4), currentFileExtension.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", GetExportFileName(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, isMultiple), currentFileExtension.Trim(".".ToCharArray())));
             }
             else if (sheetIndex == 0)
             {

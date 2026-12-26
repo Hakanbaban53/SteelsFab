@@ -290,7 +290,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInRadius = leadPoint.LeadInRadius;
             double leadInAngle = leadPoint.LeadInAngle;
             double leadInLength = leadPoint.LeadInLength;
-            double num4 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings))
             {
@@ -303,7 +303,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     if (!useManualLeadInLeadOutSettings)
                     {
-                        leadInRadius = 3.0 * num4;
+                        leadInRadius = 3.0 * cuttingOffset;
                         num = leadInRadius * 2.0 * 3.14 / 5.0;
                     }
                     double num5 = num / (Math.PI * 2.0 * leadInRadius) * 360.0;
@@ -336,7 +336,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (!useManualLeadInLeadOutSettings)
                 {
                     num8 = num7 + 180.0;
-                    leadInLength = 2.0 * num4;
+                    leadInLength = 2.0 * cuttingOffset;
                 }
                 else
                 {
@@ -425,7 +425,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double num;
             double leadInLength;
             int num3 = 0;
-            double num4 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             if (configuration.UseManualLeadInLeadOutSettings)
             {
                 leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle((circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
@@ -464,7 +464,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             else
             {
                 leadPoint.IsLeadInAsArcSelected = true;
-                num = 2.0 * num4;
+                num = 2.0 * cuttingOffset;
                 leadInLength = num * 2.0 * 3.14 / 2.0;
                 leadPoint.LiloPointOnShape = CircleHelper.PointOnCircle((circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint, circleTool.CircleParam.Radius, num3, bool0: true);
                 if (leadInLength != 0.0 && num != 0.0)

@@ -477,7 +477,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (!autoOrderedCommonCutLeadPoint.IsOuterLead)
             {
-                List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list2 = [];
+                List<Tuple<AutoOrderedCommonCutLeadPoint, int>> pairs = [];
                 for (int num = 0; num < autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Count; num++)
                 {
                     AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint2 = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[num];
@@ -487,18 +487,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                         closeShapeTool ??= autoOrderedCommonCutLeadPoint2.OriginalDrawObject as CloseShapeTool;
                         if (closeShapeTool != null && ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint2.OriginalDrawObject as CloseShapeTool))
                         {
-                            list2.Add(Tuple.Create(autoOrderedCommonCutLeadPoint2, num));
+                            pairs.Add(Tuple.Create(autoOrderedCommonCutLeadPoint2, num));
                         }
                     }
                 }
-                if (list2 != null && list2.Count > 0)
+                if (pairs != null && pairs.Count > 0)
                 {
-                    _ = ApplySliceLeadEdits(selectedLeadPoint.IsLeadOutSelected, selectedLeadPoint.LeadPointIndex, camCanvas, original, autoOrderedCommonCutCloseShapeLeadPoint, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, list2, toolPath, camShapes);
+                    _ = ApplySliceLeadEdits(selectedLeadPoint.IsLeadOutSelected, selectedLeadPoint.LeadPointIndex, camCanvas, original, autoOrderedCommonCutCloseShapeLeadPoint, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, pairs, toolPath, camShapes);
                 }
             }
-            for (int num2 = 0; num2 < list.Count; num2++)
+            for (int index = 0; index < list.Count; index++)
             {
-                List<AutoOrderedCommonCutCloseShapeLeadPoint> autoOrderedCommonCutCloseShapeLeadPoints = list[num2];
+                List<AutoOrderedCommonCutCloseShapeLeadPoint> autoOrderedCommonCutCloseShapeLeadPoints = list[index];
                 if (autoOrderedCommonCutCloseShapeLeadPoints == null || autoOrderedCommonCutCloseShapeLeadPoints.Count == 0)
                 {
                     continue;
@@ -1647,7 +1647,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (!autoOrderedCommonCutLeadPoint.IsOuterLead)
             {
-                List<Tuple<AutoOrderedCommonCutLeadPoint, int>> list2 = [];
+                List<Tuple<AutoOrderedCommonCutLeadPoint, int>> pairs = [];
                 for (int num = 0; num < autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Count; num++)
                 {
                     AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint2 = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[num];
@@ -1657,18 +1657,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                         closeShapeTool ??= autoOrderedCommonCutLeadPoint2.OriginalDrawObject as CloseShapeTool;
                         if (closeShapeTool != null && ShapeHelper.SharesAnyFamily(autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint2.OriginalDrawObject as CloseShapeTool))
                         {
-                            list2.Add(Tuple.Create(autoOrderedCommonCutLeadPoint2, num));
+                            pairs.Add(Tuple.Create(autoOrderedCommonCutLeadPoint2, num));
                         }
                     }
                 }
-                if (list2 != null && list2.Count > 0)
+                if (pairs != null && pairs.Count > 0)
                 {
-                    _ = ResizeChainedCommonCutLeads(selectedLeadPoint.IsLeadOutSelected, selectedLeadPoint.LeadPointIndex, camCanvas, original, autoOrderedCommonCutCloseShapeLeadPoint, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, list2, toolPath, camShapes, length);
+                    _ = ResizeChainedCommonCutLeads(selectedLeadPoint.IsLeadOutSelected, selectedLeadPoint.LeadPointIndex, camCanvas, original, autoOrderedCommonCutCloseShapeLeadPoint, selectedLeadPoint.OriginalChildLeadPoint, autoOrderedCommonCutLeadPoint, pairs, toolPath, camShapes, length);
                 }
             }
-            for (int num2 = 0; num2 < list.Count; num2++)
+            for (int index = 0; index < list.Count; index++)
             {
-                List<AutoOrderedCommonCutCloseShapeLeadPoint> autoOrderedCommonCutCloseShapeLeadPoints = list[num2];
+                List<AutoOrderedCommonCutCloseShapeLeadPoint> autoOrderedCommonCutCloseShapeLeadPoints = list[index];
                 if (autoOrderedCommonCutCloseShapeLeadPoints == null || autoOrderedCommonCutCloseShapeLeadPoints.Count == 0)
                 {
                     continue;

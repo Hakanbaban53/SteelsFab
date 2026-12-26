@@ -31,10 +31,10 @@ namespace SteelsFab.CadCam.Shared.Core
             ErrorType = errorToolType1;
         }
 
-        public ErrorTool(ErrorParameter errorParameter0, ErrorToolType errorToolType1, bool bool1)
+        public ErrorTool(ErrorParameter errorParameter0, ErrorToolType errorToolType1, bool isFullOverlap)
             : this(errorParameter0, errorToolType1)
         {
-            IsFullOverlap = bool1;
+            IsFullOverlap = isFullOverlap;
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()

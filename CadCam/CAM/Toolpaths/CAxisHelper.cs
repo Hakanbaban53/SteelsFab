@@ -1126,9 +1126,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     if (list4 != null)
                     {
                         List<IDrawObject> list6 = [];
-                        for (int num3 = 0; num3 < list4.Count; num3++)
+                        for (int index = 0; index < list4.Count; index++)
                         {
-                            IDrawObject thirdDrawObject = list4[num3];
+                            IDrawObject thirdDrawObject = list4[index];
                             if (thirdDrawObject != null)
                             {
                                 IDrawObject? fourthDrawObject = otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6.FamilyId == thirdDrawObject.FamilyId);
@@ -1288,9 +1288,9 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     if (list4 != null)
                     {
                         List<IDrawObject> list6 = [];
-                        for (int num3 = 0; num3 < list4.Count; num3++)
+                        for (int index = 0; index < list4.Count; index++)
                         {
-                            IDrawObject thirdDrawObject = list4[num3];
+                            IDrawObject thirdDrawObject = list4[index];
                             if (thirdDrawObject != null)
                             {
                                 IDrawObject? fourthDrawObject = reversed.FirstOrDefault(drawObject6 => drawObject6.FamilyId == thirdDrawObject.FamilyId);
@@ -1635,13 +1635,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 _ = otherDrawObjects.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
             }
-            for (int num2 = 0; num2 < otherDrawObjects.Count; num2++)
+            for (int index = 0; index < otherDrawObjects.Count; index++)
             {
-                IDrawObject drawObject2 = otherDrawObjects[num2];
+                IDrawObject drawObject2 = otherDrawObjects[index];
                 Tuple<int, IDrawObject>? tuple = ShapeHelper.FindWithIndex(drawObject2, drawObjects, IsSameEdge);
                 if (tuple != null)
                 {
-                    otherDrawObjects[num2] = tuple.Item2;
+                    otherDrawObjects[index] = tuple.Item2;
                     drawObjects.RemoveAt(tuple.Item1);
                 }
             }
@@ -1759,10 +1759,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 }
                 else if (list != null && list.Count > 0)
                 {
-                    int num2 = otherDrawObjects.FindIndex(drawObject2 => drawObject2.FamilyId == otherDrawObject.FamilyId);
-                    if (num2 != -1)
+                    int index = otherDrawObjects.FindIndex(drawObject2 => drawObject2.FamilyId == otherDrawObject.FamilyId);
+                    if (index != -1)
                     {
-                        int nextIndex = ShapeHelper.GetNextIndex(num2, otherDrawObjects.Count);
+                        int nextIndex = ShapeHelper.GetNextIndex(index, otherDrawObjects.Count);
                         if (nextIndex != -1)
                         {
                             otherDrawObjects.InsertRange(nextIndex, list);
@@ -1933,12 +1933,12 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     }
                 }
             }
-            for (int num3 = 0; num3 < otherDrawObjects.Count; num3++)
+            for (int index = 0; index < otherDrawObjects.Count; index++)
             {
-                List<IDrawObject> list6 = otherDrawObjects[num3];
+                List<IDrawObject> list6 = otherDrawObjects[index];
                 UnitPoint startPoint = ShapeHelper.GetStartPoint(list6.First());
                 UnitPoint endPoint = ShapeHelper.GetEndPoint(list6.Last());
-                for (int num4 = num3 + 1; num4 < otherDrawObjects.Count; num4++)
+                for (int num4 = index + 1; num4 < otherDrawObjects.Count; num4++)
                 {
                     List<IDrawObject> list7 = otherDrawObjects[num4];
                     UnitPoint startPoint2 = ShapeHelper.GetStartPoint(list7.First());
@@ -1949,20 +1949,20 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         {
                             list6.InsertRange(0, list7);
                             otherDrawObjects.RemoveAt(num4);
-                            num3--;
+                            index--;
                             break;
                         }
                         continue;
                     }
                     list6.AddRange(list7);
                     otherDrawObjects.RemoveAt(num4);
-                    num3--;
+                    index--;
                     break;
                 }
             }
-            foreach (List<IDrawObject> item4 in otherDrawObjects)
+            foreach (List<IDrawObject> otherDrawObject in otherDrawObjects)
             {
-                CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. item4])
+                CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. otherDrawObject])
                     ?? throw new InvalidOperationException("A connected cutting shape group must not be empty.");
                 closeShapes.Add(closeShape);
             }

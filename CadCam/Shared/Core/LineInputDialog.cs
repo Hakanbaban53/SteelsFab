@@ -21,9 +21,9 @@ namespace SteelsFab.CadCam.Shared.Core
         [LocalizedDisplayName("Length")]
         public double Length { get; set; }
 
-        public LineInputDialog(UnitPoint unitPoint1)
+        public LineInputDialog(UnitPoint startPoint)
         {
-            StartPoint = unitPoint1;
+            StartPoint = startPoint;
             Angle = 0.0;
             Length = 100.0;
         }

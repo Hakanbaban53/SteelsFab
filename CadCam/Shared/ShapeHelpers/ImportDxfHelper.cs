@@ -187,13 +187,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 List<CloseShapeTool> thirdCloseShapes = [closeShapeTool];
                 List<CloseShapeTool> fourthCloseShapes = thirdCloseShapes;
                 otherCloseShapes.RemoveAt(0);
-                List<CloseShapeTool> list5 = [];
+                List<CloseShapeTool> closeShapeTools = [];
                 for (int num = 0; num < otherCloseShapes.Count; num++)
                 {
                     CloseShapeTool closeShape = otherCloseShapes[num];
                     if (!closeShapeTool.IsPointInside(closeShape.CloseShapeParam.Points[0]))
                     {
-                        list5.Add(closeShape);
+                        closeShapeTools.Add(closeShape);
                         continue;
                     }
                     fourthCloseShapes.Add(closeShape);
@@ -204,7 +204,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         CloseShapeTool otherCloseShape = otherCloseShapes[num2];
                         if (closeShape.IsPointInside(otherCloseShape.CloseShapeParam.Points[0]))
                         {
-                            list5.Add(otherCloseShape);
+                            closeShapeTools.Add(otherCloseShape);
                         }
                         else
                         {
@@ -216,7 +216,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     num--;
                 }
                 list.Add(fourthCloseShapes);
-                otherCloseShapes = list5;
+                otherCloseShapes = closeShapeTools;
             }
             List<CAMShapeTool> camShapes = [];
             foreach (List<CloseShapeTool> item in list)

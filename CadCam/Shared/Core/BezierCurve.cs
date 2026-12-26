@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new BezierCurveParameter(bezierCurveparam);
         }
 
-        public BezierCurve(UnitPoint unitPoint0)
+        public BezierCurve(UnitPoint startPoint)
         {
-            ShapeParam = new BezierCurveParameter(unitPoint0, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty);
+            ShapeParam = new BezierCurveParameter(startPoint, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty);
         }
 
         public static BezierCurve GetBezierCurve(BezierCurveParameter bezierCurveParam)

@@ -371,7 +371,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             return File.Exists(bevelSummary) ? bevelSummary : null;
         }
 
-        private bool ConfirmOverwrite(SaveFileDialogWithPreview saveFileDialogWithPreview, int number7, string filePath, string symbolBetweenFileNameAndNumber)
+        private bool ConfirmOverwrite(SaveFileDialogWithPreview saveFileDialogWithPreview, int multiSheetFileNamesCount, string filePath, string symbolBetweenFileNameAndNumber)
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(filePath);
             string extension = Path.GetExtension(filePath);
@@ -383,9 +383,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             bool flag = false;
             PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
             int fileCounterV = pdfExportSettings.FileCounterV7;
-            bool flag2 = number7 > 1;
+            bool flag2 = multiSheetFileNamesCount > 1;
             string path = string.Empty;
-            for (int i = fileCounterV; i <= fileCounterV + number7; i++)
+            for (int i = fileCounterV; i <= fileCounterV + multiSheetFileNamesCount; i++)
             {
                 path = !flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting
                     ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}")

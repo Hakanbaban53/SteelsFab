@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.CAM.Reports
 {
     internal static class BarcodeHelper
     {
-        public static unsafe void GenerateBarcode(string string0, string string1)
+        public static unsafe void GenerateBarcode(string string0, string imagePath)
         {
             if (string.IsNullOrEmpty(string0))
             {
@@ -24,7 +24,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     using Bitmap bitmap = new(PixelFormat.Bgra8888, AlphaFormat.Opaque, (nint)address,
                         new PixelSize(pixels.Width, pixels.Height), new Vector(96, 96), pixels.Width * 4);
-                    bitmap.Save(string1, PngBitmapEncoderOptions.Default);
+                    bitmap.Save(imagePath, PngBitmapEncoderOptions.Default);
                 }
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))

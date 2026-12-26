@@ -608,11 +608,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
             DoInvalidate();
         }
 
-        public void Zoom(float float2, float float3, float percent = 40f)
+        public void Zoom(float positionX, float positionY, float percent = 40f)
         {
             if (CanvasRenderTarget is { IsReady: true } target)
             {
-                SetViewTransform(CanvasViewport.Zoom(target.Transform, new Vector2(float2, float3), percent));
+                SetViewTransform(CanvasViewport.Zoom(target.Transform, new Vector2(positionX, positionY), percent));
                 _ = UpdateViewPort();
             }
         }

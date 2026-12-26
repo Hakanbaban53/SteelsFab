@@ -342,7 +342,7 @@ namespace SteelsFab.CadCam.Shared.Core
             num6 = (num6 > num) ? num : num6;
             UnitPoint midPoint2 = GetMidPoint(arc);
             CurveTool? curveTool = null;
-            double num7 = 0.0;
+            double angle = 0.0;
             double num8 = 0.0;
             double num9;
             switch (ArrowDirection)
@@ -352,11 +352,11 @@ namespace SteelsFab.CadCam.Shared.Core
                         curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, midPoint2, arc.ArcParam.StartPoint, CommonEnums.EArc3PDirection.kCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
                         num8 = (curveTool.CurveParam.StartAngle - arcSweepAngle + 360.0) % 360.0;
-                        num7 = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
+                        angle = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
                         if (!ArcHelper.IsAngleOnCurve(curveTool, num8, 0.0))
                         {
                             num9 = num8;
-                            num7 = num9;
+                            angle = num9;
                             num8 = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
                             if (!ArcHelper.IsAngleOnCurve(curveTool, num8, 0.0))
                             {
@@ -370,11 +370,11 @@ namespace SteelsFab.CadCam.Shared.Core
                         curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, midPoint2, arc.ArcParam.EndPoint, CommonEnums.EArc3PDirection.kCCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
                         num8 = (curveTool.CurveParam.StartAngle - arcSweepAngle + 360.0) % 360.0;
-                        num7 = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
+                        angle = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
                         if (!ArcHelper.IsAngleOnCurve(curveTool, num8, 0.0))
                         {
                             num9 = num8;
-                            num7 = num9;
+                            angle = num9;
                             num8 = (curveTool.CurveParam.StartAngle + arcSweepAngle + 360.0) % 360.0;
                             if (!ArcHelper.IsAngleOnCurve(curveTool, num8, 0.0))
                             {
@@ -387,14 +387,14 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, arc.ArcParam.StartPoint, midPoint2, CommonEnums.EArc3PDirection.kCCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
-                        num7 = (curveTool.CurveParam.EndAngle - arcSweepAngle + 360.0) % 360.0;
+                        angle = (curveTool.CurveParam.EndAngle - arcSweepAngle + 360.0) % 360.0;
                         num8 = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
-                        if (!ArcHelper.IsAngleOnCurve(curveTool, num7, 0.0))
+                        if (!ArcHelper.IsAngleOnCurve(curveTool, angle, 0.0))
                         {
-                            num9 = num7;
+                            num9 = angle;
                             num8 = num9;
-                            num7 = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
-                            if (!ArcHelper.IsAngleOnCurve(curveTool, num7, 0.0))
+                            angle = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
+                            if (!ArcHelper.IsAngleOnCurve(curveTool, angle, 0.0))
                             {
                                 return null;
                             }
@@ -405,14 +405,14 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         curveTool = CurveTool.GetCurve(new CurveParameter(arc.ArcParam.CenterPoint, arc.ArcParam.Radius, arc.ArcParam.EndPoint, midPoint2, CommonEnums.EArc3PDirection.kCW));
                         double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool.CurveParam.Radius, num5 / 2.0);
-                        num7 = (curveTool.CurveParam.EndAngle - arcSweepAngle + 360.0) % 360.0;
+                        angle = (curveTool.CurveParam.EndAngle - arcSweepAngle + 360.0) % 360.0;
                         num8 = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
-                        if (!ArcHelper.IsAngleOnCurve(curveTool, num7, 0.0))
+                        if (!ArcHelper.IsAngleOnCurve(curveTool, angle, 0.0))
                         {
-                            num9 = num7;
+                            num9 = angle;
                             num8 = num9;
-                            num7 = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
-                            if (!ArcHelper.IsAngleOnCurve(curveTool, num7, 0.0))
+                            angle = (curveTool.CurveParam.EndAngle + arcSweepAngle + 360.0) % 360.0;
+                            if (!ArcHelper.IsAngleOnCurve(curveTool, angle, 0.0))
                             {
                                 return null;
                             }
@@ -427,7 +427,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 return null;
             }
 
-            UnitPoint unitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num7);
+            UnitPoint unitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, angle);
             if (unitPoint == UnitPoint.Empty)
             {
                 return null;

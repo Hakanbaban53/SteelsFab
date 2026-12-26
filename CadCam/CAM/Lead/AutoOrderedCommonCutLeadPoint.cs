@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UpdatePiercingHole(newLeadPointInput);
         }
 
-        internal AutoOrderedCommonCutLeadPoint(bool flag9, NewLeadPointInput newLeadPointInput, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, IDrawObject drawObject)
+        internal AutoOrderedCommonCutLeadPoint(bool isSliceCut, NewLeadPointInput newLeadPointInput, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, IDrawObject drawObject)
         {
             IsLiloPointOnShapeDifferent = true;
             CloseShapeTool closeShapeTool = newLeadPointInput.TargetShape as CloseShapeTool ?? throw new InvalidOperationException("An ordered common-cut lead requires a closed target shape.");
@@ -107,12 +107,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             double commonCutLeadLength = LeadFormulas.GetCommonCutLeadLength(newLeadPointInput.Configuration, isOuterLead: true);
             if (closeShapeTool.IsOuterShape)
             {
-                if (!TryPlaceSliceLeads(flag9, this, commonCutLeadLength))
+                if (!TryPlaceSliceLeads(isSliceCut, this, commonCutLeadLength))
                 {
                     throw new LeadPointFailedException();
                 }
             }
-            else if (!TryPlaceContourLead(flag9, newLeadPointInput, this))
+            else if (!TryPlaceContourLead(isSliceCut, newLeadPointInput, this))
             {
                 throw new LeadPointFailedException();
             }
@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             UpdatePiercingHole(newLeadPointInput);
         }
 
-        internal AutoOrderedCommonCutLeadPoint(CamCanvas camCanvas2, NewLeadPointInput newLeadPointInput, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, IDrawObject? drawObject2, UnitPoint point4, List<IDrawObject>? drawObjects7 = null)
+        internal AutoOrderedCommonCutLeadPoint(CamCanvas camCanvas2, NewLeadPointInput newLeadPointInput, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint, IDrawObject? drawObject2, UnitPoint point, List<IDrawObject>? drawObjects7 = null)
             : base(newLeadPointInput.GetLeadSettings(), drawObject2 is CloseShapeTool closeShape && !closeShape.IsOuterShape)
         {
             IsSliceCut = true;
@@ -167,22 +167,22 @@ namespace SteelsFab.CadCam.CAM.Lead
                 switch (item)
                 {
                     case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
-                        if (curve.PointInObject(camCanvas2, point4))
+                        if (curve.PointInObject(camCanvas2, point))
                         {
                             drawObject = item;
                             _ = item.ShapeParam.Points[0];
                             _ = item.ShapeParam.Points[1];
                             CurveTool? curveTool = curve;
-                            unitPoint = CircleHelper.NearestPointOnCircle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, point4, 0.0001);
+                            unitPoint = CircleHelper.NearestPointOnCircle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, point, 0.0001);
                         }
                         break;
                     case { ObjectType: CommonEnums.EShape.Line }:
-                        if (((LineTool)item).PointInObject(camCanvas2, point4))
+                        if (((LineTool)item).PointInObject(camCanvas2, point))
                         {
                             drawObject = item;
                             UnitPoint start = item.ShapeParam.Points[0];
                             UnitPoint end = item.ShapeParam.Points[1];
-                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref point4, bool0: false);
+                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref point, bool0: false);
                         }
                         break;
                     default:
@@ -443,7 +443,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static bool TryTrimLeadStart(LeadPoint leadPoint, double value6)
+        private static bool TryTrimLeadStart(LeadPoint leadPoint, double cuttingOffset)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> shapesToLinesAndCurves = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
@@ -458,7 +458,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             RemoveLoopsContaining(drawObject2, shapesToLinesAndCurves);
             RemoveLoopsContaining(otherDrawObject, shapesToLinesAndCurves);
             leadPoint.DrawObjects = shapesToLinesAndCurves;
-            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, value6, leadPoint.DrawObjects))
+            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, cuttingOffset, leadPoint.DrawObjects))
             {
                 return false;
             }
@@ -529,7 +529,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        private bool TryPlaceSliceLeads(bool flag9, LeadPoint leadPoint, double value6, List<IDrawObject>? drawObjects7 = null)
+        private bool TryPlaceSliceLeads(bool isSliceCut, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects7 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
@@ -543,7 +543,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool isConnectedToAnyShape = IsConnectedToAnyShape(flag9: false, leadPoint.DrawObjects.LastOrDefault(), drawObjects7);
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint.DrawObjects.FirstOrDefault());
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(leadPoint.DrawObjects.LastOrDefault());
-            if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, value6, leadPoint.DrawObjects))
+            if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, commonCutLeadLength, leadPoint.DrawObjects))
             {
                 return false;
             }
@@ -552,10 +552,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             bool flag10 = drawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && flag;
             bool flag11 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
-            return TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, flag9, flag, flag10) && TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, flag9, isConnectedToAnyShape, flag11);
+            return TryPlaceSliceLeadIn(BevelCuttingType.Side, drawObject, leadPoint, configuration, isSliceCut, flag, flag10) && TryPlaceSliceLeadOut(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, isSliceCut, isConnectedToAnyShape, flag11);
         }
 
-        private bool TryRestoreSliceLeads(bool flag9, LeadPoint leadPoint, double value6, List<IDrawObject>? drawObjects = null)
+        private bool TryRestoreSliceLeads(bool isSliceCut, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects = null)
         {
             List<IDrawObject> otherDrawObjects = leadPoint.DrawObjects.CloneWithSameId();
             List<IDrawObject> thirdDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherDrawObjects, bool0: true);
@@ -572,7 +572,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool isConnectedToAnyShape = IsConnectedToAnyShape(flag9: false, otherDrawObject, drawObjects);
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(otherDrawObject);
-            if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, value6, thirdDrawObjects))
+            if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, commonCutLeadLength, thirdDrawObjects))
             {
                 return false;
             }
@@ -581,7 +581,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             Configuration configuration = Configuration.GetConfiguration();
             bool flag10 = thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && flag;
             bool flag11 = fourthDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.CommonCutConsider && isConnectedToAnyShape;
-            return TryPlaceSliceLeadIn(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, flag9, flag, flag10) && TryPlaceSliceLeadOut(BevelCuttingType.Side, fourthDrawObject, leadPoint, configuration, flag9, isConnectedToAnyShape, flag11);
+            return TryPlaceSliceLeadIn(BevelCuttingType.Side, thirdDrawObject, leadPoint, configuration, isSliceCut, flag, flag10) && TryPlaceSliceLeadOut(BevelCuttingType.Side, fourthDrawObject, leadPoint, configuration, isSliceCut, isConnectedToAnyShape, flag11);
         }
 
         private bool TryMoveSliceLeads(bool flag9, bool flag10, LeadPoint leadPoint, List<IDrawObject>? drawObjects7 = null)
@@ -638,7 +638,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private bool TryReverseSliceLeads(bool flag9, bool flag10, LeadPoint leadPoint, double value6, List<IDrawObject>? drawObjects7 = null)
+        private bool TryReverseSliceLeads(bool flag9, bool flag10, LeadPoint leadPoint, double commonCutLeadLength, List<IDrawObject>? drawObjects7 = null)
         {
             List<IDrawObject> drawObjects = leadPoint.DrawObjects;
             List<IDrawObject> otherDrawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects, bool0: true);
@@ -662,7 +662,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint.DrawObjects.FirstOrDefault());
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(leadPoint.DrawObjects.LastOrDefault());
-            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, value6, leadPoint.DrawObjects))
+            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, commonCutLeadLength, leadPoint.DrawObjects))
             {
                 return false;
             }
@@ -1007,7 +1007,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInAngle = leadPoint.LeadInAngle;
             double leadInLength = leadPoint.LeadInLength;
             bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
-            double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useManualLeadInLeadOutSettings)
             {
                 leadPoint.IsLeadInAsArcSelected = true;
@@ -1019,7 +1019,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     if (!useManualLeadInLeadOutSettings)
                     {
-                        leadInRadius = 3.0 * num4;
+                        leadInRadius = 3.0 * cuttingOffset;
                         num = (leadInRadius * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                     }
                     double num5 = num / (Math.PI * 2.0 * leadInRadius) * 360.0;
@@ -1055,7 +1055,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (!useManualLeadInLeadOutSettings)
                 {
                     num8 = num7 + 180.0;
-                    leadInLength = (2.0 * num4) + extraOffsetDistance;
+                    leadInLength = (2.0 * cuttingOffset) + extraOffsetDistance;
                 }
                 else
                 {
@@ -1148,7 +1148,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInAngle = leadPoint.LeadInAngle;
             double leadInLength = leadPoint.LeadInLength;
             bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
-            double num4 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             if (!useManualLeadInLeadOutSettings)
             {
                 leadPoint.IsLeadInAsArcSelected = true;
@@ -1160,7 +1160,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     if (!useManualLeadInLeadOutSettings)
                     {
-                        leadInRadius = 3.0 * num4;
+                        leadInRadius = 3.0 * cuttingOffset;
                         num = (leadInRadius * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                     }
                     double num5 = num / (Math.PI * 2.0 * leadInRadius) * 360.0;
@@ -1204,7 +1204,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (!useManualLeadInLeadOutSettings)
                 {
                     num8 = num7 + 180.0;
-                    leadInLength = (2.0 * num4) + extraOffsetDistance;
+                    leadInLength = (2.0 * cuttingOffset) + extraOffsetDistance;
                 }
                 else
                 {
@@ -1304,7 +1304,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
             double num = LineHelper.LineAngle(curve.CurveParam.CenterPoint, leadPoint.LiPointOnShape);
             CloseShapeTool? contour = leadPoint.OriginalDrawObject as CloseShapeTool;
-            double num2 = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, isOuterLead: true);
             bool isModified = leadPoint.IsModified;
             double leadOutRadius = 0.0;
             double value6 = 0.0;
@@ -1361,7 +1361,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return;
             }
             leadPoint.IsLeadInAsArcSelected = true;
-            leadInRadius = 3.0 * num2;
+            leadInRadius = 3.0 * cuttingOffset;
             leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
             if (leadInLength != 0.0 && leadInRadius != 0.0)
             {
@@ -1608,21 +1608,21 @@ namespace SteelsFab.CadCam.CAM.Lead
             return autoOrderedCommonCutLeadPoint;
         }
 
-        private bool TryPlaceContourLead(bool flag9, NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, List<IDrawObject>? drawObjects = null)
+        private bool TryPlaceContourLead(bool isSliceCut, NewLeadPointInput newLeadPointInput, LeadPoint leadPoint, List<IDrawObject>? drawObjects = null)
         {
             bool flag = false;
             List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
-            bool flag2 = drawObjects != null && drawObjects.Count > 0;
+            bool isLiloPointOnShapeDifferent = drawObjects != null && drawObjects.Count > 0;
             leadPoint.IsOuterLead = false;
-            leadPoint.IsLiloPointOnShapeDifferent = flag2;
-            flag = flag2
+            leadPoint.IsLiloPointOnShapeDifferent = isLiloPointOnShapeDifferent;
+            flag = isLiloPointOnShapeDifferent
                 ? MicroJointLeadPoint.TryApplyLead(flag9: true, flag10: false, newLeadPointInput, this, newLeadPointInput.OriginalSideCloseShape)
                 : (!newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput.BevelType, leadPoint, nestedShapes, newLeadPointInput.Configuration, newLeadPointInput.WarnIntersectionAction, newLeadPointInput.IsAllowedToValidate, newLeadPointInput.CanUseAlternativeLeadSettings) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(leadPoint, nestedShapes, newLeadPointInput.IsAllowedToValidate, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction);
-            if (flag && !flag9)
+            if (flag && !isSliceCut)
             {
                 leadPoint.LeadInLength = 0.0;
                 leadPoint.LeadOutLength = 0.0;
-                if (flag2)
+                if (isLiloPointOnShapeDifferent)
                 {
                     leadPoint.LeadInPoint = leadPoint.LiPointOnShape;
                     leadPoint.LeadOutPoint = leadPoint.LoPointOnShape;

@@ -348,9 +348,9 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
             lineOffset /= 2.0;
-            double num2 = ConversionHelper.DegressToRadians(num + 90.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, num2, lineOffset, roundToWhole: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(secondUnitPoint, num2, lineOffset, roundToWhole: false);
+            double angle = ConversionHelper.DegressToRadians(num + 90.0);
+            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, angle, lineOffset, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(secondUnitPoint, angle, lineOffset, roundToWhole: false);
             double num3 = ConversionHelper.DegressToRadians(num - 90.0);
             UnitPoint p3 = HitUtil.LineEndpointFloating(secondUnitPoint, num3, lineOffset, roundToWhole: false);
             UnitPoint p4 = HitUtil.LineEndpointFloating(firstUnitPoint, num3, lineOffset, roundToWhole: false);
@@ -359,7 +359,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return [item, shape];
         }
 
-        public IReadOnlyList<LineTool>? GetConnectingLinesFromPointsV3(UnitPoint unitPoint5, UnitPoint unitPoint, double lineOffset,
+        public IReadOnlyList<LineTool>? GetConnectingLinesFromPointsV3(UnitPoint from, UnitPoint unitPoint, double lineOffset,
             UnitPoint firstStartPoint, UnitPoint firstEndPoint, UnitPoint secondEndPoint, UnitPoint secondStartPoint, double firstAngle, double secondAngle,
             IList<IDrawObject> firstCorner, IList<IDrawObject> secondCorner, IReadOnlyList<IDrawObject> firstOuterCloseShapeDrawObjects, IReadOnlyList<IDrawObject> secondOuterCloseShapeDrawObjects,
             out bool bool4)
@@ -370,7 +370,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             ArgumentNullException.ThrowIfNull(secondOuterCloseShapeDrawObjects);
             bool4 = true;
             if (firstCorner.Count < 2 || secondCorner.Count < 2 ||
-                CreateCornerGuides(unitPoint5, unitPoint, lineOffset, firstStartPoint, firstEndPoint, secondEndPoint, secondStartPoint, firstAngle, secondAngle)
+                CreateCornerGuides(from, unitPoint, lineOffset, firstStartPoint, firstEndPoint, secondEndPoint, secondStartPoint, firstAngle, secondAngle)
                     is not { } guides)
             {
                 return null;
@@ -382,7 +382,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
 
-            LineTool? second = TrimConnectingLine(guides.Second, secondContact.Edge, firstContact.Edge, unitPoint, unitPoint5);
+            LineTool? second = TrimConnectingLine(guides.Second, secondContact.Edge, firstContact.Edge, unitPoint, from);
             if (second == null || !AreDistinctConnectionLines(guides.First, second))
             {
                 return null;
@@ -1802,7 +1802,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                     {
                         EllipseTool ellipseTool = ellipse;
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool, LineTool.GetLine(lineParam), bool0: true, bool1: true);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool, LineTool.GetLine(lineParam), onEllipseOnly: true, onShapeOnly: true);
                         if (intersectionPoint.Count > 0)
                         {
                             UnitPoint item = intersectionPoint.OrderBy(unitPoint => PointHelper.Distance(lineParam.StartPoint, unitPoint)).First();

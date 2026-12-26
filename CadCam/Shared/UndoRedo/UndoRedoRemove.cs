@@ -26,20 +26,20 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private List<UndoRedoLeadPoint> _leadObjs = [];
 
-        public UndoRedoRemove(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
+        public UndoRedoRemove(ICanvasLayer icanvasLayer0, List<IDrawObject> drawObjects)
         {
-            _drawObjs.Add(icanvasLayer0, list0);
+            _drawObjs.Add(icanvasLayer0, drawObjects);
         }
 
-        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> dictionary0)
+        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> drawObjs)
         {
-            _drawObjs = dictionary0;
+            _drawObjs = drawObjs;
         }
 
-        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> dictionary0, List<UndoRedoLeadPoint> list0)
+        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> drawObjs, List<UndoRedoLeadPoint> leadObjs)
         {
-            _drawObjs = dictionary0;
-            _leadObjs = list0;
+            _drawObjs = drawObjs;
+            _leadObjs = leadObjs;
         }
 
         public UndoRedoRemove(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)

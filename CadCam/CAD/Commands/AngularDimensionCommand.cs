@@ -30,9 +30,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public AngularDimensionCommand(bool bool4, CompositeDimensionTool dimensionToolV71)
+        public AngularDimensionCommand(bool isEditMode, CompositeDimensionTool dimensionToolV71)
         {
-            IsEditMode = bool4;
+            IsEditMode = isEditMode;
             ExistingObject = dimensionToolV71;
             CaptureSnapPoint = true;
         }

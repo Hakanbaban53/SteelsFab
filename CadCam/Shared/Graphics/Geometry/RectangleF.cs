@@ -150,14 +150,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
-        public readonly bool FullyContains(RectangleF rectangleF0, double tolerance = 0.001)
+        public readonly bool FullyContains(RectangleF boundingBox, double tolerance = 0.001)
         {
-            return !rectangleF0.Left.LessOrEqualsInPrecision(Left, tolerance) && !rectangleF0.Right.GreaterOrEqualsInPrecision(Right, tolerance) && !rectangleF0.Top.LessOrEqualsInPrecision(Top, tolerance) && !rectangleF0.Bottom.GreaterOrEqualsInPrecision(Bottom, tolerance);
+            return !boundingBox.Left.LessOrEqualsInPrecision(Left, tolerance) && !boundingBox.Right.GreaterOrEqualsInPrecision(Right, tolerance) && !boundingBox.Top.LessOrEqualsInPrecision(Top, tolerance) && !boundingBox.Bottom.GreaterOrEqualsInPrecision(Bottom, tolerance);
         }
 
-        public readonly bool IsOverlapppingAtAnySide(RectangleF rectangleF0, double num = 0.01)
+        public readonly bool IsOverlapppingAtAnySide(RectangleF boundingBox, double num = 0.01)
         {
-            return rectangleF0.Left.EqualsInPrecision(Left, num) || rectangleF0.Left.EqualsInPrecision(Right, num) || rectangleF0.Right.EqualsInPrecision(Left, num) || rectangleF0.Right.EqualsInPrecision(Right, num) || rectangleF0.Top.EqualsInPrecision(Top, num) || rectangleF0.Top.EqualsInPrecision(Bottom, num) || rectangleF0.Bottom.EqualsInPrecision(Top, num) || rectangleF0.Bottom.EqualsInPrecision(Bottom, num);
+            return boundingBox.Left.EqualsInPrecision(Left, num) || boundingBox.Left.EqualsInPrecision(Right, num) || boundingBox.Right.EqualsInPrecision(Left, num) || boundingBox.Right.EqualsInPrecision(Right, num) || boundingBox.Top.EqualsInPrecision(Top, num) || boundingBox.Top.EqualsInPrecision(Bottom, num) || boundingBox.Bottom.EqualsInPrecision(Top, num) || boundingBox.Bottom.EqualsInPrecision(Bottom, num);
         }
 
         public static bool operator ==(RectangleF rectangleF, RectangleF rectangleF5)
@@ -195,10 +195,10 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return RectangleHelper.IntersectsWith(this, rectangleF0);
         }
 
-        public static RectangleF Intersect(RectangleF rectangleF0, RectangleF rectangleF1)
+        public static RectangleF Intersect(RectangleF rectangleF, RectangleF rectangleF1)
         {
-            return rectangleF0.IntersectsWith(rectangleF1)
-                ? FromLTRB(Math.Max(rectangleF0.Left, rectangleF1.Left), Math.Max(rectangleF0.Top, rectangleF1.Top), Math.Min(rectangleF0.Right, rectangleF1.Right), Math.Min(rectangleF0.Bottom, rectangleF1.Bottom))
+            return rectangleF.IntersectsWith(rectangleF1)
+                ? FromLTRB(Math.Max(rectangleF.Left, rectangleF1.Left), Math.Max(rectangleF.Top, rectangleF1.Top), Math.Min(rectangleF.Right, rectangleF1.Right), Math.Min(rectangleF.Bottom, rectangleF1.Bottom))
                 : Empty;
         }
 

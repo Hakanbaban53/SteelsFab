@@ -22,10 +22,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static UnitPoint GetRotatedPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double degree)
         {
             double num = ConversionHelper.DegressToRadians(degree);
-            double num2 = firstUnitPoint.XWhole - secondUnitPoint.XWhole;
-            double num3 = firstUnitPoint.YWhole - secondUnitPoint.YWhole;
-            double value6 = (Math.Cos(num) * num2) - (Math.Sin(num) * num3) + secondUnitPoint.XWhole;
-            double value7 = (Math.Sin(num) * num2) + (Math.Cos(num) * num3) + secondUnitPoint.YWhole;
+            double deltaX = firstUnitPoint.XWhole - secondUnitPoint.XWhole;
+            double deltaY = firstUnitPoint.YWhole - secondUnitPoint.YWhole;
+            double value6 = (Math.Cos(num) * deltaX) - (Math.Sin(num) * deltaY) + secondUnitPoint.XWhole;
+            double value7 = (Math.Sin(num) * deltaX) + (Math.Cos(num) * deltaY) + secondUnitPoint.YWhole;
             return new UnitPoint(value6, value7);
         }
 

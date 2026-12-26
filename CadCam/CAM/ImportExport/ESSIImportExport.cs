@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return drawObjects;
         }
 
-        public static bool Open(string fileName, ref CamCanvas wpfcamCanvas0, ref bool bool0)
+        public static bool Open(string fileName, ref CamCanvas wpfcamCanvas0, ref bool isAllowAddPartsToPanel)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             try
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     _ = new CCAImportExport().Save([item], partFile.Path);
                     wpfcamCanvas0.DataModel.AddObject(item);
                 }
-                bool0 = flag9;
+                isAllowAddPartsToPanel = flag9;
                 toolPath.AddRange(leadPoints);
                 foreach (LeadPoint leadPoint in toolPath)
                 {
@@ -164,7 +164,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return true;
         }
 
-        internal static IReadOnlyList<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(IReadOnlyList<EssiCloseShape> essiCloseShapes, bool bool0, out bool bool1)
+        internal static IReadOnlyList<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(IReadOnlyList<EssiCloseShape> essiCloseShapes, bool grouped, out bool bool1)
         {
             ArgumentNullException.ThrowIfNull(essiCloseShapes);
             List<CAMShapeTool> list = [];
@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             foreach (EssiCloseShape item in essiCloseShapes)
             {
                 empty = item.CamShapeId;
-                if (bool0)
+                if (grouped)
                 {
                     empty = item.CamShapeId.Split('|', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? string.Empty;
                 }
@@ -216,7 +216,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 {
                     if (!string.IsNullOrEmpty(item.CamShapeId))
                     {
-                        camShape.Id = bool0 ? empty : item.CamShapeId;
+                        camShape.Id = grouped ? empty : item.CamShapeId;
                         bool1 = true;
                     }
                     otherEssiCloseShapes.ForEach(essiCloseShape =>
@@ -495,11 +495,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return fileNameWithoutExtension.EndsWith("-Debug", StringComparison.OrdinalIgnoreCase);
         }
 
-        public static string GenerateFileNameWithoutDebug(string string3)
+        public static string GenerateFileNameWithoutDebug(string path)
         {
-            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string3);
-            fileNameWithoutExtension = fileNameWithoutExtension.Replace("-debug", string.Empty, StringComparison.OrdinalIgnoreCase) + Path.GetExtension(string3);
-            return Path.Combine(Path.GetDirectoryName(string3) ?? string.Empty, fileNameWithoutExtension);
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(path);
+            fileNameWithoutExtension = fileNameWithoutExtension.Replace("-debug", string.Empty, StringComparison.OrdinalIgnoreCase) + Path.GetExtension(path);
+            return Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, fileNameWithoutExtension);
         }
 
         internal static List<string> ProcessXAndYInterpolation(IReadOnlyList<string> resolvedLines)
@@ -607,10 +607,10 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return string.IsNullOrEmpty(angles.Trim()) ? $"{xText}{yText}" : $"{xText}{yText}#{angles}";
         }
 
-        public static string GetFormattedStringV1(double result, double double1, string empty)
+        public static string GetFormattedStringV1(double result, double tilt, string empty)
         {
             string arg = (result >= 0.0) ? ("+" + result) : result.ToString(System.Globalization.CultureInfo.CurrentCulture);
-            string arg2 = (double1 >= 0.0) ? ("+" + double1) : double1.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            string arg2 = (tilt >= 0.0) ? ("+" + tilt) : tilt.ToString(System.Globalization.CultureInfo.CurrentCulture);
             ArgumentNullException.ThrowIfNull(empty);
             return string.IsNullOrEmpty(empty.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{empty}";
         }
@@ -872,11 +872,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 leadPoint.LiloPointOnShape = otherUnitPoints[0];
                                 leadPoint.LeadInArcCenterPoint = otherUnitPoints[1];
                                 UnitPoint unitPoint2 = otherUnitPoints[0];
-                                UnitPoint unitPoint5 = otherUnitPoints[1];
+                                UnitPoint centerPoint = otherUnitPoints[1];
                                 UnitPoint startPoint = otherUnitPoints[0];
                                 UnitPoint endPoint = unitPoint;
                                 double num = PointHelper.Distance(otherUnitPoints[0], otherUnitPoints[1], bool0: true);
-                                unitPoint5 = otherUnitPoints[1];
+                                centerPoint = otherUnitPoints[1];
                                 startPoint = unitPoint;
                                 endPoint = otherUnitPoints[0];
                                 firstUnitPoint = endPoint;
@@ -890,19 +890,19 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 CommonEnums.EArc3PDirection eArc3PDirection2 = (text[index] == '+') ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 if (eArc3PDirection2 == CommonEnums.EArc3PDirection.kCCW)
                                 {
-                                    unitPoint5 = otherUnitPoints[1];
+                                    centerPoint = otherUnitPoints[1];
                                     startPoint = unitPoint;
                                     endPoint = otherUnitPoints[0];
                                 }
                                 if (unitPoint.IsEqual(unitPoint2))
                                 {
-                                    CircleParameter shapeParam = new(unitPoint5, num);
+                                    CircleParameter shapeParam = new(centerPoint, num);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam));
                                     eArc3PDirection = eArc3PDirection2;
                                 }
                                 else
                                 {
-                                    CurveParameter shapeParam2 = new(unitPoint5, num, startPoint, endPoint, eArc3PDirection2);
+                                    CurveParameter shapeParam2 = new(centerPoint, num, startPoint, endPoint, eArc3PDirection2);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2));
                                 }
                                 otherUnitPoint = unitPoint;
@@ -930,7 +930,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 UnitPoint unitPoint9 = thirdUnitPoints[1];
                                 UnitPoint otherStartPoint = thirdUnitPoints[0];
                                 UnitPoint unitPoint11 = unitPoint;
-                                double num2 = PointHelper.Distance(thirdUnitPoints[0], thirdUnitPoints[1], bool0: true);
+                                double radius = PointHelper.Distance(thirdUnitPoints[0], thirdUnitPoints[1], bool0: true);
                                 unitPoint9 = thirdUnitPoints[1];
                                 otherStartPoint = unitPoint;
                                 unitPoint11 = thirdUnitPoints[0];
@@ -951,13 +951,13 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 }
                                 if (otherStartPoint.IsEqual(unitPoint11))
                                 {
-                                    CircleParameter shapeParam3 = new(unitPoint9, num2);
+                                    CircleParameter shapeParam3 = new(unitPoint9, radius);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam3));
                                     eArc3PDirection = eArc3PDirection3;
                                 }
                                 else
                                 {
-                                    CurveParameter shapeParam4 = new(unitPoint9, num2, otherStartPoint, unitPoint11, eArc3PDirection3);
+                                    CurveParameter shapeParam4 = new(unitPoint9, radius, otherStartPoint, unitPoint11, eArc3PDirection3);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam4));
                                 }
                                 otherSecondUnitPoint = unitPoint8;
@@ -982,21 +982,21 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         }
 
                         bool flag = false;
-                        bool flag2 = false;
+                        bool isLeadOutPresent = false;
                         if (drawObjects.Count > 1)
                         {
                             flag = true;
                         }
                         if (drawObjects.Count > 2)
                         {
-                            flag2 = true;
+                            isLeadOutPresent = true;
                         }
                         IDrawObject drawObject = drawObjects.First();
                         IDrawObject otherDrawObject = drawObjects.Last();
                         if (otherUnitPoint.EqualsInPrecision4(otherSecondUnitPoint))
                         {
                             flag = false;
-                            flag2 = false;
+                            isLeadOutPresent = false;
                         }
                         if (otherUnitPoint.EqualsInPrecision4(thirdSecondUnitPoint) || otherUnitPoint.EqualsInPrecision4(secondUnitPoint))
                         {
@@ -1004,7 +1004,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         }
                         if (secondUnitPoint.EqualsInPrecision4(otherSecondUnitPoint) || otherSecondUnitPoint.EqualsInPrecision4(thirdSecondUnitPoint))
                         {
-                            flag2 = false;
+                            isLeadOutPresent = false;
                         }
                         if (flag)
                         {
@@ -1015,7 +1015,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         {
                             leadPoint.LiloPointOnShape = leadPoint.LeadInPoint;
                         }
-                        if (flag2)
+                        if (isLeadOutPresent)
                         {
                             otherDrawObjects.Add(otherDrawObject.Clone());
                             _ = drawObjects.Remove(otherDrawObject);
@@ -1059,13 +1059,13 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             {
                                 leadPoint.LeadInObject = otherDrawObjects.First();
                             }
-                            if (flag2)
+                            if (isLeadOutPresent)
                             {
                                 leadPoint.LeadOutObject = otherDrawObjects.Last();
                             }
                         }
                         essiCloseShape.IsLeadInPresent = flag;
-                        essiCloseShape.IsLeadOutPresent = flag2;
+                        essiCloseShape.IsLeadOutPresent = isLeadOutPresent;
                         essiCloseShape.CheckForCloseShape();
                         if (drawObjects.FindIndex(drawObject2 => drawObject2 is CircleTool) > -1)
                         {
@@ -1180,19 +1180,19 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         text = streamReader.ReadLine();
                         while (text != null && text.Trim() != "10")
                         {
-                            List<UnitPoint> list10 = ReadMove(text, ref firstUnitPoint, out thirdUnitPoint);
-                            if (list10.Count == 2)
+                            List<UnitPoint> move = ReadMove(text, ref firstUnitPoint, out thirdUnitPoint);
+                            if (move.Count == 2)
                             {
-                                leadPoint.LeadOutPoint = list10[0];
-                                leadPoint.LeadOutArcCenterPoint = list10[1];
-                                UnitPoint unitPoint17 = list10[0];
-                                UnitPoint unitPoint18 = list10[1];
-                                UnitPoint fourthStartPoint = list10[0];
+                                leadPoint.LeadOutPoint = move[0];
+                                leadPoint.LeadOutArcCenterPoint = move[1];
+                                UnitPoint unitPoint17 = move[0];
+                                UnitPoint unitPoint18 = move[1];
+                                UnitPoint fourthStartPoint = move[0];
                                 UnitPoint unitPoint20 = unitPoint;
-                                double num5 = PointHelper.Distance(list10[0], list10[1], bool0: true);
-                                unitPoint18 = list10[1];
+                                double num5 = PointHelper.Distance(move[0], move[1], bool0: true);
+                                unitPoint18 = move[1];
                                 fourthStartPoint = unitPoint;
-                                unitPoint20 = list10[0];
+                                unitPoint20 = move[0];
                                 firstUnitPoint = unitPoint20;
                                 int index4 = text.Length - 1;
                                 string[] array4 = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
@@ -1204,9 +1204,9 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 CommonEnums.EArc3PDirection eArc3PDirection5 = (text[index4] == '+') ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 if (eArc3PDirection5 == CommonEnums.EArc3PDirection.kCCW)
                                 {
-                                    unitPoint18 = list10[1];
+                                    unitPoint18 = move[1];
                                     fourthStartPoint = unitPoint;
-                                    unitPoint20 = list10[0];
+                                    unitPoint20 = move[0];
                                 }
                                 if (fourthStartPoint.IsEqual(unitPoint20))
                                 {
@@ -1224,11 +1224,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 }
                                 unitPoint = unitPoint17;
                             }
-                            else if (list10.Count > 0)
+                            else if (move.Count > 0)
                             {
-                                leadPoint.LeadOutPoint = list10[0];
+                                leadPoint.LeadOutPoint = move[0];
                                 leadPoint.LeadOutArcCenterPoint = new UnitPoint(0.0, 0.0);
-                                UnitPoint unitPoint21 = list10[0];
+                                UnitPoint unitPoint21 = move[0];
                                 IDrawObject drawObject8 = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, unitPoint21));
                                 drawObject8.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                 drawObjects.Add(drawObject8);

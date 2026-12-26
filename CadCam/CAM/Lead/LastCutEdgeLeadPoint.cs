@@ -60,11 +60,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             CuttingDirection = CommonEnums.ERotationDirection.CW;
         }
 
-        public LastCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0, bool bool0 = false)
+        public LastCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0, bool isNonTransitBevelEdgesCase = false)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
-            IsNonTransitBevelEdgesCase = bool0;
+            IsNonTransitBevelEdgesCase = isNonTransitBevelEdgesCase;
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             CamShape = targetCamShape;
             OriginalDrawObject = idrawObject0;
@@ -83,13 +83,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public LastCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0, LeadPoint leadPoint0, bool bool0 = false)
+        public LastCutEdgeLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0, LeadPoint leadPoint0, bool isNonTransitBevelEdgesCase = false)
             : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !newLeadPointInput0.RequireTargetCloseShape().IsOuterShape)
         {
             IsLiloPointOnShapeDifferent = true;
             if (newLeadPointInput0.BevelType != BevelCuttingType.Side)
             {
-                IsNonTransitBevelEdgesCase = bool0;
+                IsNonTransitBevelEdgesCase = isNonTransitBevelEdgesCase;
             }
             CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
             CamShape = targetCamShape;
@@ -409,7 +409,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInRadius = leadPoint.LeadInRadius;
             double leadInAngle = leadPoint.LeadInAngle;
             double leadInLength = leadPoint.LeadInLength;
-            double num4 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             bool useManualLeadInLeadOutSettings;
             if (!(useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings))
             {
@@ -422,7 +422,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     if (!useManualLeadInLeadOutSettings)
                     {
-                        leadInRadius = 3.0 * num4;
+                        leadInRadius = 3.0 * cuttingOffset;
                         num = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
                     }
                     double num5 = num / (Math.PI * 2.0 * leadInRadius) * 360.0;
@@ -453,7 +453,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (!useManualLeadInLeadOutSettings)
                 {
                     num8 = num7 + 180.0;
-                    leadInLength = (2.0 * num4) + MExtraOffsetDistance;
+                    leadInLength = (2.0 * cuttingOffset) + MExtraOffsetDistance;
                 }
                 else
                 {
@@ -473,7 +473,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInRadius = leadPoint.LeadInRadius;
             double leadInAngle = leadPoint.LeadInAngle;
             double leadInLength = leadPoint.LeadInLength;
-            double num4 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             bool useManualLeadInLeadOutSettings = configuration.UseManualLeadInLeadOutSettings;
             if (leadPoint.IsModified && leadPoint.LeadInObject is LineTool)
             {
@@ -490,7 +490,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     if (!useManualLeadInLeadOutSettings)
                     {
-                        leadInRadius = 3.0 * num4;
+                        leadInRadius = 3.0 * cuttingOffset;
                         num = (leadInRadius * 2.0 * 3.14 / 5.0) + MExtraOffsetDistance;
                     }
                     double num5 = num / (Math.PI * 2.0 * leadInRadius) * 360.0;
@@ -522,7 +522,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 num8 = num7 + 180.0;
                 if (!leadPoint.IsModified)
                 {
-                    leadInLength = (2.0 * num4) + MExtraOffsetDistance;
+                    leadInLength = (2.0 * cuttingOffset) + MExtraOffsetDistance;
                 }
             }
             else

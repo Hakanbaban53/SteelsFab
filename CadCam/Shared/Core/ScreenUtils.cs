@@ -11,9 +11,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             double value6 = Math.Min(firstUnitPoint.XWhole, secondUnitPoint.XWhole);
             double value7 = Math.Min(firstUnitPoint.YWhole, secondUnitPoint.YWhole);
-            double value8 = Math.Abs(firstUnitPoint.XWhole - secondUnitPoint.XWhole);
-            double value9 = Math.Abs(firstUnitPoint.YWhole - secondUnitPoint.YWhole);
-            return GetRect(value6, value7, value8, value9);
+            double absoluteDeltaX = Math.Abs(firstUnitPoint.XWhole - secondUnitPoint.XWhole);
+            double absoluteDeltaY = Math.Abs(firstUnitPoint.YWhole - secondUnitPoint.YWhole);
+            return GetRect(value6, value7, absoluteDeltaX, absoluteDeltaY);
         }
 
         public static RectangleF GetRect(double double0, double double1, double double2, double double3)
@@ -21,20 +21,20 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(double0, double1, double2, double3);
         }
 
-        public static Envelope GetEnvelope(double double0, double double1, double double2, double double3)
+        public static Envelope GetEnvelope(double xWhole, double yWhole, double double2, double double3)
         {
             double num = CommonConstants.MMScan / 2.0;
-            if ((double2 - double0).EqualsInPrecision4(0.0))
+            if ((double2 - xWhole).EqualsInPrecision4(0.0))
             {
-                double0 -= num;
+                xWhole -= num;
                 double2 += num;
             }
-            if ((double3 - double1).EqualsInPrecision4(0.0))
+            if ((double3 - yWhole).EqualsInPrecision4(0.0))
             {
-                double1 -= num;
+                yWhole -= num;
                 double3 += num;
             }
-            return new Envelope(double0, double1, double2, double3);
+            return new Envelope(xWhole, yWhole, double2, double3);
         }
 
         public static RectangleF GetRect(UnitPoint[] unitPoints)

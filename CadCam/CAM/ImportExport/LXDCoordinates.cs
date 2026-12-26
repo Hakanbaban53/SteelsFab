@@ -11,18 +11,18 @@ namespace SteelsFab.CadCam.CAM.ImportExport
 
         public double Bulge { get; set; }
 
-        public LXDCoordinates(UnitPoint unitPoint0)
+        public LXDCoordinates(UnitPoint unitPoint)
         {
-            X = unitPoint0.X;
-            Y = unitPoint0.Y;
+            X = unitPoint.X;
+            Y = unitPoint.Y;
             Bulge = double.NaN;
         }
 
-        public LXDCoordinates(UnitPoint unitPoint0, double double3)
+        public LXDCoordinates(UnitPoint unitPoint, double bulge)
         {
-            X = unitPoint0.X;
-            Y = unitPoint0.Y;
-            Bulge = double3;
+            X = unitPoint.X;
+            Y = unitPoint.Y;
+            Bulge = bulge;
         }
 
         public void Rotate(Matrix rotation)

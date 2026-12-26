@@ -107,8 +107,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 (otherLine, lineTool) = (lineTool, otherLine);
             }
             int num = GetQuadrant(lineTool);
-            int num2 = GetQuadrant(otherLine);
-            if (num != num2)
+            int quadrant = GetQuadrant(otherLine);
+            if (num != quadrant)
             {
                 otherLine.RotateShape(180.0, otherLine.LineParam.StartPoint);
             }
@@ -264,8 +264,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            double num2 = GetOutwardNormalAngle(secondCamShape, secondLine);
-            return num2 != -1.0 && Math.Abs(num - num2).Round() == 180.0;
+            double outwardNormalAngle = GetOutwardNormalAngle(secondCamShape, secondLine);
+            return outwardNormalAngle != -1.0 && Math.Abs(num - outwardNormalAngle).Round() == 180.0;
         }
 
         private static double GetOutwardNormalAngle(CAMShapeTool camShape, LineTool line)

@@ -579,8 +579,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         private static UnitPoint ChooseCurveIntersection(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            bool flag2 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            bool flag3 = flag && flag2;
+            bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
+            bool flag3 = flag && isPointOnCurve;
             bool flag4 = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
             bool flag5 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
             bool flag6 = flag4 && flag5;
@@ -590,7 +590,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 ? firstUnitPoint
                 : flag6
                 ? secondUnitPoint
-                : !flag && !flag2
+                : !flag && !isPointOnCurve
                 ? !flag4 && !flag5
                     ? (PointHelper.Distance(firstCurve.CurveParam.EndPoint, firstUnitPoint) < PointHelper.Distance(firstCurve.CurveParam.EndPoint, secondUnitPoint)) ? firstUnitPoint : secondUnitPoint
                     : secondUnitPoint

@@ -975,9 +975,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                     drawObject.ShapeParam.Bevel = null;
                     drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    bool flag3 = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
+                    bool containsPointOnEdge = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
                     bool flag4 = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
-                    if (flag3 && flag4)
+                    if (containsPointOnEdge && flag4)
                     {
                         firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
                         list.Add(firstLine);
@@ -1529,14 +1529,14 @@ namespace SteelsFab.CadCam.CAM.Bevel
         private static UnitPoint ChooseJoinPoint(CurveTool firstCurve, CurveTool secondCurve, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
             bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            bool flag2 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            bool flag3 = flag && flag2;
+            bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
+            bool flag3 = flag && isPointOnCurve;
             bool flag4 = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
             bool flag5 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
             bool flag6 = flag4 && flag5;
             return flag3 && flag6
                 ? (PointHelper.Distance(firstCurve.CurveParam.EndPoint, firstUnitPoint) < PointHelper.Distance(firstCurve.CurveParam.EndPoint, secondUnitPoint)) ? firstUnitPoint : secondUnitPoint
-                : flag3 ? firstUnitPoint : flag6 ? secondUnitPoint : !flag && !flag2 ? !flag4 && !flag5 ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
+                : flag3 ? firstUnitPoint : flag6 ? secondUnitPoint : !flag && !isPointOnCurve ? !flag4 && !flag5 ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
         }
 
         private static List<IDrawObject> MeetLinesInternal(LineTool firstLine, LineTool secondLine, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
@@ -1563,9 +1563,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                         drawObject.ShapeParam.Bevel = null;
                         drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        bool flag3 = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
+                        bool containsPointOnEdge = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
                         bool flag4 = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
-                        if (flag3 && flag4)
+                        if (containsPointOnEdge && flag4)
                         {
                             firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
                             list.Add(firstLine);

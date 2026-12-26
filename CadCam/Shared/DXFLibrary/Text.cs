@@ -57,45 +57,45 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(230, double21);
         }
 
-        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, string string6, short short3, string string7)
-            : this(string5, double11, double12, double13, double14, double15, double16, string6, short3)
+        public Text(string string5, double fourthPointX, double fourthPointY, double absoluteDeltaY, double xScaleFactor, double angle, double obliqueAngle, string string6, short short3, string styleName)
+            : this(string5, fourthPointX, fourthPointY, absoluteDeltaY, xScaleFactor, angle, obliqueAngle, string6, short3)
         {
-            StyleName = string7;
-            AddReplace(7, string7);
+            StyleName = styleName;
+            AddReplace(7, styleName);
         }
 
-        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, string string6, short short3)
+        public Text(string textString, double fourthPointX, double fourthPointY, double fontSize, double xScaleFactor, double angle, double obliqueAngle, string string6, short short3)
             : base(CommonEnums.EDXFSections.TEXT.ToString(), string6)
         {
-            TextString = string5;
+            TextString = textString;
             StyleName = string.Empty;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double11);
-            AddReplace(20, double12);
-            AddReplace(1, string5);
-            AddReplace(40, double13);
-            AddReplace(41, double14);
-            AddReplace(50, double15);
-            AddReplace(51, double16);
+            AddReplace(10, fourthPointX);
+            AddReplace(20, fourthPointY);
+            AddReplace(1, textString);
+            AddReplace(40, fontSize);
+            AddReplace(41, xScaleFactor);
+            AddReplace(50, angle);
+            AddReplace(51, obliqueAngle);
             AddReplace(62, short3);
         }
 
-        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17, double double18, short short3, string string6, double double19, double double20, double double21, short short4, short short5)
+        public Text(string textString, double double11, double double12, double secondAlignmentX, double secondAlignmentY, double height, double xScaleFactor, double angle, double obliqueAngle, short short3, string styleName, double extrusionX, double extrusionY, double extrusionZ, short short4, short short5)
         {
-            TextString = string5;
+            TextString = textString;
             X = double11;
             Y = double12;
-            SecondAlignmentX = double13;
-            SecondAlignmentY = double14;
-            Height = double15;
-            XScaleFactor = double16;
-            Angle = double17;
-            ObliqueAngle = double18;
+            SecondAlignmentX = secondAlignmentX;
+            SecondAlignmentY = secondAlignmentY;
+            Height = height;
+            XScaleFactor = xScaleFactor;
+            Angle = angle;
+            ObliqueAngle = obliqueAngle;
             Color = short3;
-            StyleName = string6;
-            ExtrusionX = double19;
-            ExtrusionY = double20;
-            ExtrusionZ = double21;
+            StyleName = styleName;
+            ExtrusionX = extrusionX;
+            ExtrusionY = extrusionY;
+            ExtrusionZ = extrusionZ;
             HorizontalAlignment = short4;
             VerticalAlignment = short5;
         }

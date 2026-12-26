@@ -10,11 +10,11 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.CAM.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary0) : IUndoRedoBase
+    internal class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> markingsByPart) : IUndoRedoBase
     {
 
         [ProtoMember(1)]
-        private readonly Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = dictionary0;
+        private readonly Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = markingsByPart;
 
         public bool DoUndo(ICanvas canvas)
         {

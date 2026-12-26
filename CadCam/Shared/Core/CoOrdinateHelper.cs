@@ -130,9 +130,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return new RectangleF(ToUnit(rectangleF3.Location).Point, new SizeF(ToUnitX(rectangleF3.Size.Width), 0.0 - ToUnitY(rectangleF3.Size.Height)));
         }
 
-        public void SetInitialRectangle(RectangleF rectangleF2)
+        public void SetInitialRectangle(RectangleF rectangleF)
         {
-            rectangleF3 = rectangleF2;
+            rectangleF3 = rectangleF;
         }
 
         public void SetUnitRectangle(RectangleF rectangleF2)

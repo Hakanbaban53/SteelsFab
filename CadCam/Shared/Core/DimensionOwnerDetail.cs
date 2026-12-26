@@ -4,10 +4,10 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class DimensionOwnerDetail(IDrawObject? idrawObject0, List<UnitPoint> list0)
+    internal class DimensionOwnerDetail(IDrawObject? idrawObject0, List<UnitPoint> targetPoints)
     {
         [ProtoMember(1)]
-        public List<UnitPoint> Points = list0;
+        public List<UnitPoint> Points = targetPoints;
 
         [ProtoMember(2, AsReference = true)]
         public IDrawObject? OwnerObject = idrawObject0;

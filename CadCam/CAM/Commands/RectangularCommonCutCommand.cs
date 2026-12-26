@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool flag5;
 
-        private RectangleF rectangleF4;
+        private RectangleF bounds;
 
         private int index2 = -1;
 
@@ -549,7 +549,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     double num2 = configuration.SheetHeight - configuration.SheetTopMargin - configuration.SheetBottomMargin;
                     double sheetLeftMargin = configuration.SheetLeftMargin;
                     double sheetTopMargin = configuration.SheetTopMargin;
-                    rectangleF4 = new RectangleF(sheetLeftMargin, sheetTopMargin, num, num2);
+                    bounds = new RectangleF(sheetLeftMargin, sheetTopMargin, num, num2);
                     rectangleF3 = RectangleF.Empty;
                     flag3 = true;
                     if (ManualCommonCutType == CommonEnums.ManualCommonCutType.MovementFirst)
@@ -614,7 +614,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     double num5 = configuration2.SheetHeight - configuration2.SheetTopMargin - configuration2.SheetBottomMargin;
                     double sheetLeftMargin2 = configuration2.SheetLeftMargin;
                     double sheetTopMargin2 = configuration2.SheetTopMargin;
-                    rectangleF4 = new RectangleF(sheetLeftMargin2, sheetTopMargin2, num4, num5);
+                    bounds = new RectangleF(sheetLeftMargin2, sheetTopMargin2, num4, num5);
                     rectangleF3 = RectangleF.Empty;
                     flag3 = true;
                     if (ManualCommonCutType == CommonEnums.ManualCommonCutType.MovementFirst)
@@ -756,7 +756,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool UpdatePreviewArea()
         {
-            UnitPoint point4 = CommonCutGeometry.ClampInside(rectangleF4, MousePoint);
+            UnitPoint point4 = CommonCutGeometry.ClampInside(bounds, MousePoint);
             RectangleF rectangleF = CommonCutGeometry.GridAreaTowards(BaseShape, point4);
             if (flag6)
             {
@@ -764,9 +764,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (!rectangleF.Equals(rectangleF3))
             {
-                if (!rectangleF4.ContainsIn4Precision(rectangleF))
+                if (!bounds.ContainsIn4Precision(rectangleF))
                 {
-                    rectangleF = CommonCutGeometry.ClampInside(rectangleF4, rectangleF);
+                    rectangleF = CommonCutGeometry.ClampInside(bounds, rectangleF);
                 }
                 rectangleF3 = rectangleF;
                 if (flag6)
@@ -938,9 +938,9 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void FillAreaWithGroup(int number7, List<CAMShapeTool> camShapes4, RectangleF rectangleF5)
         {
             int number8 = 0;
-            camShapesList.ForEach(list5 =>
+            camShapesList.ForEach(camShapeTools =>
             {
-                number8 += list5.Count;
+                number8 += camShapeTools.Count;
             });
             Configuration configurationSettings = CurrentCanvas.ConfigurationSettings;
             List<IDrawObject> list = [];
@@ -1319,11 +1319,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             LineTool otherLine = (LineTool)line.Clone();
             otherLine.Id = line.Id;
-            foreach (List<CAMShapeTool> item3 in GroupVariants(list4))
+            foreach (List<CAMShapeTool> camShapeTools in GroupVariants(list4))
             {
-                if (item3 != null)
+                if (camShapeTools != null)
                 {
-                    list.Insert(0, item3);
+                    list.Insert(0, camShapeTools);
                 }
             }
             return list;
@@ -1532,12 +1532,12 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             camShape ??= BaseShape;
             double num = MousePoint.XWhole - camShape.CurrentLocation.X;
-            double num2 = MousePoint.YWhole - camShape.CurrentLocation.Y;
-            return num > 0.0 && num2 > 0.0
+            double deltaY = MousePoint.YWhole - camShape.CurrentLocation.Y;
+            return num > 0.0 && deltaY > 0.0
                 ? new RectangleF(rectangleF3.Left, rectangleF3.Top + (number7 * camShape.BoundingBox.Height), rectangleF3.Width, camShape.BoundingBox.Height)
-                : num > 0.0 && num2 < 0.0
+                : num > 0.0 && deltaY < 0.0
                 ? new RectangleF(rectangleF3.Left, camShape.BoundingBox.Top - (number7 * camShape.BoundingBox.Height), rectangleF3.Width, camShape.BoundingBox.Height)
-                : num < 0.0 && num2 > 0.0
+                : num < 0.0 && deltaY > 0.0
                 ? new RectangleF(rectangleF3.Left, rectangleF3.Top + (number7 * camShape.BoundingBox.Height), rectangleF3.Width, camShape.BoundingBox.Height)
                 : new RectangleF(rectangleF3.Left, camShape.BoundingBox.Top - (number7 * camShape.BoundingBox.Height), rectangleF3.Width, camShape.BoundingBox.Height);
         }
@@ -1546,12 +1546,12 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(camShapes2);
             double num = MousePoint.XWhole - boundingRectangle.X;
-            double num2 = MousePoint.YWhole - boundingRectangle.Y;
-            return num > 0.0 && num2 > 0.0
+            double deltaY = MousePoint.YWhole - boundingRectangle.Y;
+            return num > 0.0 && deltaY > 0.0
                 ? new RectangleF(rectangleF3.Left, rectangleF3.Top + (number7 * boundingRectangle.Height), rectangleF3.Width, boundingRectangle.Height)
-                : num > 0.0 && num2 < 0.0
+                : num > 0.0 && deltaY < 0.0
                 ? new RectangleF(rectangleF3.Left, boundingRectangle.Top - (number7 * boundingRectangle.Height), rectangleF3.Width, boundingRectangle.Height)
-                : num < 0.0 && num2 > 0.0
+                : num < 0.0 && deltaY > 0.0
                 ? new RectangleF(rectangleF3.Left, rectangleF3.Top + (number7 * boundingRectangle.Height), rectangleF3.Width, boundingRectangle.Height)
                 : new RectangleF(rectangleF3.Left, boundingRectangle.Top - (number7 * boundingRectangle.Height), rectangleF3.Width, boundingRectangle.Height);
         }

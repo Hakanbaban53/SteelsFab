@@ -9,21 +9,21 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public List<RectangleF> Shapes { get; set; }
 
-        public SheetShapes(int int1)
+        public SheetShapes(int sheetID)
         {
-            SheetID = int1;
+            SheetID = sheetID;
             Shapes = [];
         }
 
-        public SheetShapes(int int1, List<RectangleF> list1)
+        public SheetShapes(int sheetID, List<RectangleF> shapes)
         {
-            SheetID = int1;
-            Shapes = list1;
+            SheetID = sheetID;
+            Shapes = shapes;
         }
 
-        public SheetShapes(int int1, RectangleF rectangleF0)
+        public SheetShapes(int sheetID, RectangleF rectangleF0)
         {
-            SheetID = int1;
+            SheetID = sheetID;
             Shapes = [rectangleF0];
         }
 

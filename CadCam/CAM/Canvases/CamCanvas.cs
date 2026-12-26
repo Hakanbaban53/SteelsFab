@@ -605,10 +605,10 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 int shapeIndex = num;
                 IDrawObject drawObject = list[num];
                 List<CloseShapeTool> closedShapeInnerObjects = ((CAMShapeTool)drawObject).CAMShapeParam.ClosedShapeInnerObjects;
-                for (int num2 = 0; num2 < closedShapeInnerObjects.Count; num2++)
+                for (int index = 0; index < closedShapeInnerObjects.Count; index++)
                 {
-                    int holeIndex = num2;
-                    CloseShapeTool closeShapeTool = closedShapeInnerObjects[num2];
+                    int holeIndex = index;
+                    CloseShapeTool closeShapeTool = closedShapeInnerObjects[index];
                     for (int num3 = 0; num3 < drawObjects.Count; num3++)
                     {
                         IDrawObject otherDrawObject = drawObjects[num3];

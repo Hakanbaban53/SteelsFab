@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public delegate UcDrawingInputControlBase? DelegateGetDrawingInputControl();
 
-        public delegate void DelegateShowDrawingInputControl(UnitPoint point0);
+        public delegate void DelegateShowDrawingInputControl(UnitPoint snapPoint);
 
         public delegate void DelegateHideDrawingInputControl();
 
@@ -1158,12 +1158,12 @@ namespace SteelsFab.CadCam.Shared.Canvases
                                                        EndPoint = drawObject.ShapeParam.Points[^1]
                                                    }];
             int num = objectForCorrectContours.Count - 1;
-            for (int num2 = 0; num2 <= num; num2++)
+            for (int index = 0; index <= num; index++)
             {
                 bool flag = false;
                 for (int num3 = 0; num3 <= num; num3++)
                 {
-                    if (num2 != num3 && (UnitPoint.IsConnected(objectForCorrectContours[num2].StartPoint, objectForCorrectContours[num3].StartPoint, correctionTolerance) || UnitPoint.IsConnected(objectForCorrectContours[num2].StartPoint, objectForCorrectContours[num3].EndPoint, correctionTolerance)))
+                    if (index != num3 && (UnitPoint.IsConnected(objectForCorrectContours[index].StartPoint, objectForCorrectContours[num3].StartPoint, correctionTolerance) || UnitPoint.IsConnected(objectForCorrectContours[index].StartPoint, objectForCorrectContours[num3].EndPoint, correctionTolerance)))
                     {
                         flag = true;
                         break;
@@ -1171,7 +1171,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 }
                 if (!flag)
                 {
-                    ObjectForCorrectContour objectForCorrectContour = objectForCorrectContours[num2];
+                    ObjectForCorrectContour objectForCorrectContour = objectForCorrectContours[index];
                     ObjectForCorrectContour objectForCorrectContour2 = new()
                     {
                         Shape = objectForCorrectContour.Shape,
@@ -2038,29 +2038,29 @@ namespace SteelsFab.CadCam.Shared.Canvases
             return false;
         }
 
-        public void ReadImageFile(string string4)
+        public void ReadImageFile(string filePath)
         {
-            if (string.IsNullOrEmpty(string4))
+            if (string.IsNullOrEmpty(filePath))
             {
                 _ = Common.ShowMessage("DIRECTORY_PATH_ERROR", "IMAGE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
-            if (!File.Exists(string4))
+            if (!File.Exists(filePath))
             {
                 _ = Common.ShowMessage("FILE_NOT_FOUND", "IMAGE", MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
-            Size size = ImageFileHelper.GetCadImageSize(string4);
+            Size size = ImageFileHelper.GetCadImageSize(filePath);
             SelectionRectangle imagePlacement = new(new UnitPoint(0.0, 0.0))
             {
                 EndPoint = MousePoint + new UnitPoint(size.Width, size.Height)
             };
             SelectionRectangle = imagePlacement;
-            if (File.Exists(string4))
+            if (File.Exists(filePath))
             {
-                if (ImageFileHelper.HasImageExtension(string4) && this is CadCanvas cadCanvas)
+                if (ImageFileHelper.HasImageExtension(filePath) && this is CadCanvas cadCanvas)
                 {
-                    cadCanvas.AddCadImage(string4, imagePlacement.Selection());
+                    cadCanvas.AddCadImage(filePath, imagePlacement.Selection());
                 }
                 SelectionRectangle?.Reset();
                 SetCommand(new NoneCommand());

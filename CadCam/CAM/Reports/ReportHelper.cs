@@ -152,10 +152,10 @@ namespace SteelsFab.CadCam.CAM.Reports
             return dataSet.Tables.Count > 0 && dataSet.Tables[0].Rows.Count > 0 ? dataSet.Tables[0].Rows[0] : null;
         }
 
-        public static bool CreateSheetReport(string name, string reportPath, CamCanvas wpfcamCanvas0, IReadOnlyList<string?> list0, PdfExportSettings pdfExportSettings0, PdfExportSettings pdfExportSettings1, bool bool0 = false, Func<int, string>? func44 = null)
+        public static bool CreateSheetReport(string name, string reportPath, CamCanvas wpfcamCanvas0, IReadOnlyList<string?> savedFiles, PdfExportSettings pdfExportSettings0, PdfExportSettings pdfExportSettings1, bool bool0 = false, Func<int, string>? func44 = null)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(savedFiles);
             ArgumentNullException.ThrowIfNull(pdfExportSettings0);
             ArgumentNullException.ThrowIfNull(pdfExportSettings1);
             if (wpfcamCanvas0.SelectedPanel is not { } selectedPanel)
@@ -254,7 +254,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             RapidSpeed = rapidSpeed,
                             TravelSpeed = travelSpeed
                         };
-                        string essiFileName = index3 < list0.Count ? Path.GetFileName(list0[index3]) ?? string.Empty : string.Empty;
+                        string essiFileName = index3 < savedFiles.Count ? Path.GetFileName(savedFiles[index3]) ?? string.Empty : string.Empty;
                         AddSheetReport(wPFCamCanvas, configuration, reportMaterialInfo, nestingReportSheets, ref totalPartsWeight, ref cuttingLength, wpfcamCanvas0.GetCurrentCamShapes(), shortIds, bool0 ? pdfExportSettings1 : pdfExportSettings0, sheet, essiFileName);
                         camShapes.AddRange(wpfcamCanvas0.GetCurrentCamShapes());
                     }
@@ -1057,9 +1057,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 {
                     continue;
                 }
-                for (int num2 = 0; num2 < otherCamShapes.Count; num2++)
+                for (int index = 0; index < otherCamShapes.Count; index++)
                 {
-                    CAMShapeTool cAMShapeTool = otherCamShapes[num2];
+                    CAMShapeTool cAMShapeTool = otherCamShapes[index];
                     if (cAMShapeTool == null)
                     {
                         continue;
@@ -1680,8 +1680,8 @@ namespace SteelsFab.CadCam.CAM.Reports
                         }
                         num += perimeter;
                         double sheetThicknessBasedOnCurrentCuttingSequence = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(bevel, item.Type, item.GetCuttingSequence());
-                        double num4 = bevelLeadPoint.Type == BevelCuttingType.Bottom ? bevel.BottomAngle : bevel.TopAngle;
-                        double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(num4, sheetThicknessBasedOnCurrentCuttingSequence);
+                        double angle = bevelLeadPoint.Type == BevelCuttingType.Bottom ? bevel.BottomAngle : bevel.TopAngle;
+                        double bevelCuttingSpeed = BevelOffset.GetBevelCuttingSpeed(angle, sheetThicknessBasedOnCurrentCuttingSequence);
                         double value4 = perimeter / bevelCuttingSpeed * 60.0;
                         TimeSpan ts4 = TimeSpan.FromSeconds(value4);
                         result = result.Add(ts4);

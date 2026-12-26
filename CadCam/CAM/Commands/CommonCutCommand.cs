@@ -37,7 +37,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool flag4;
 
-        private RectangleF rectangleF3;
+        private RectangleF bounds;
 
         private int index2 = -1;
 
@@ -385,7 +385,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double num2 = configuration.SheetHeight - configuration.SheetTopMargin - configuration.SheetBottomMargin;
                 double sheetLeftMargin = configuration.SheetLeftMargin;
                 double sheetTopMargin = configuration.SheetTopMargin;
-                rectangleF3 = new RectangleF(sheetLeftMargin, sheetTopMargin, num, num2);
+                bounds = new RectangleF(sheetLeftMargin, sheetTopMargin, num, num2);
                 rectangleF2 = RectangleF.Empty;
                 flag2 = true;
                 if (ManualCommonCutType == CommonEnums.ManualCommonCutType.MovementFirst)
@@ -513,13 +513,13 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool UpdatePreviewArea()
         {
-            UnitPoint point4 = CommonCutGeometry.ClampInside(rectangleF3, MousePoint);
+            UnitPoint point4 = CommonCutGeometry.ClampInside(bounds, MousePoint);
             RectangleF rectangleF = CommonCutGeometry.GridAreaTowards(BaseShape, point4);
             if (!rectangleF.Equals(rectangleF2))
             {
-                if (!rectangleF3.ContainsIn4Precision(rectangleF))
+                if (!bounds.ContainsIn4Precision(rectangleF))
                 {
-                    rectangleF = CommonCutGeometry.ClampInside(rectangleF3, rectangleF);
+                    rectangleF = CommonCutGeometry.ClampInside(bounds, rectangleF);
                 }
                 rectangleF2 = rectangleF;
                 return true;
@@ -1312,9 +1312,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ManualNestingCollisionResult manualNestingCollisionResult = CommonCutCollision.Collide(item, closeShape, sameSegmentIds, null);
                 if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
-                    foreach (string item2 in sameSegmentIds)
+                    foreach (string sameSegmentId in sameSegmentIds)
                     {
-                        _ = texts2.Add(item2);
+                        _ = texts2.Add(sameSegmentId);
                     }
                 }
                 else if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection)

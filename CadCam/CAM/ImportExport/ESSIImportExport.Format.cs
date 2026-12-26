@@ -59,22 +59,22 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return false;
         }
 
-        internal static List<string> ReadLine(string string3)
+        internal static List<string> ReadLine(string angles)
         {
             List<string> list = [];
-            ArgumentNullException.ThrowIfNull(string3);
-            if (string3.Length == 0)
+            ArgumentNullException.ThrowIfNull(angles);
+            if (angles.Length == 0)
             {
                 return list;
             }
-            int length = string3.Length;
+            int length = angles.Length;
             string text = string.Empty;
             for (int i = 0; i < length; i++)
             {
-                char c = string3[i];
+                char c = angles[i];
                 if (i < length - 1)
                 {
-                    char c2 = string3[i + 1];
+                    char c2 = angles[i + 1];
                     if (c2 is '+' or '-')
                     {
                         if (!string.IsNullOrEmpty(text))

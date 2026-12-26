@@ -454,9 +454,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
             return new Point(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y);
         }
 
-        public virtual void FitToWindow(List<IDrawObject> list0)
+        public virtual void FitToWindow(List<IDrawObject> objects)
         {
-            FitSurface(list0);
+            FitSurface(objects);
             UpdateViewPort();
             OnMeasurementChange?.Invoke();
         }
@@ -478,9 +478,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
             }
         }
 
-        public virtual void FitToWindow(Graphics.Geometry.RectangleF rectangleF0)
+        public virtual void FitToWindow(Graphics.Geometry.RectangleF rectangleF)
         {
-            CanvasD2D.SetFitToWindow(rectangleF0);
+            CanvasD2D.SetFitToWindow(rectangleF);
             UpdateViewPort();
             OnMeasurementChange?.Invoke();
         }
@@ -549,9 +549,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
             return CanvasD2D.ViewScale;
         }
 
-        public virtual void Zoom(float float0, float float1, float float2 = 40f)
+        public virtual void Zoom(float pointerX, float pointerY, float percent = 40f)
         {
-            CanvasD2D.Zoom(float0, float1, float2);
+            CanvasD2D.Zoom(pointerX, pointerY, percent);
             UpdateViewPort();
             OnMeasurementChange?.Invoke();
             DoInvalidate();
@@ -563,7 +563,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             Zoom(pointer.X, pointer.Y, zoomIn ? 40f : -40f);
         }
 
-        protected RectangleF CalculateViewportForPan(UnitPoint unitPoint, out RectangleF rectangleF0, bool allowRotation = true)
+        protected RectangleF CalculateViewportForPan(UnitPoint unitPoint, out RectangleF previewRect, bool allowRotation = true)
         {
             _ = CanvasD2D.UpdateViewPort();
             RectangleF viewPort = CanvasD2D.ViewPort;
@@ -578,7 +578,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
             float width = Math.Abs(screenPointFromCanvasPoint.X - screenPointFromCanvasPoint2.X);
             float height = Math.Abs(screenPointFromCanvasPoint.Y - screenPointFromCanvasPoint2.Y);
             RectangleF result = new(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y, width, height);
-            rectangleF0 = new RectangleF(num, 0f - num4, num3 - num, num4 - num2);
+            previewRect = new RectangleF(num, 0f - num4, num3 - num, num4 - num2);
             return result;
         }
 

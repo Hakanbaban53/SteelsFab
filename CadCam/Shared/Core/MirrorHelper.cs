@@ -18,9 +18,9 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static class MirrorHelper
     {
 
-        public static void MirrorWholeSheet(CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0, IReadOnlyList<UsedPortionTool> usedPortions, List<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0)
+        public static void MirrorWholeSheet(CommonEnums.EFlipType eFlipType0, RectangleF rectangle, IReadOnlyList<UsedPortionTool> usedPortions, List<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0)
         {
-            double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF0);
+            double axisForFlip = GetAxisForFlip(eFlipType0, rectangle);
             string fileName = SheetHelper.GetFileName();
             _ = SheetHelper.SaveSheet(wpfcamCanvas0, fileName);
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (!wpfcamCanvas0.RemanantMarkingTexts.IsNullOrEmpty())
                 {
                     List<TextMarkTool> textMarks = [.. wpfcamCanvas0.RemanantMarkingTexts];
-                    UnitPoint point4 = RectangleHelper.RectangleCenterPoint(rectangleF0);
+                    UnitPoint point4 = RectangleHelper.RectangleCenterPoint(rectangle);
                     MirrorRemnantMarkText(axisForFlip, eFlipType0, textMarks);
                 }
             });
@@ -318,9 +318,9 @@ namespace SteelsFab.CadCam.Shared.Core
             closeShape.ForceUpdate();
         }
 
-        public static void MirrorDrawingObjects(IReadOnlyList<IDrawObject> drawObjects, CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0)
+        public static void MirrorDrawingObjects(IReadOnlyList<IDrawObject> drawObjects, CommonEnums.EFlipType eFlipType0, RectangleF rectangleF)
         {
-            double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF0);
+            double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF);
             MirrorDrawingObjects(axisForFlip, drawObjects, eFlipType0);
         }
 
@@ -395,9 +395,9 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static List<UnitPoint> MirrorPoints(IReadOnlyList<UnitPoint> unitPoints, CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0)
+        public static List<UnitPoint> MirrorPoints(IReadOnlyList<UnitPoint> unitPoints, CommonEnums.EFlipType eFlipType0, RectangleF rectangleF)
         {
-            double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF0);
+            double axisForFlip = GetAxisForFlip(eFlipType0, rectangleF);
             ArgumentNullException.ThrowIfNull(unitPoints);
             UnitPoint[] array = new UnitPoint[unitPoints.Count];
             for (int i = 0; i < unitPoints.Count; i++)
@@ -414,12 +414,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return PointHelper.GetRotatedPoint(secondUnitPoint: (eFlipType0 != CommonEnums.EFlipType.XFlip) ? new UnitPoint(unitPoint.XWhole, axisForFlip) : new UnitPoint(axisForFlip, unitPoint.YWhole), firstUnitPoint: unitPoint, degree: 180.0);
         }
 
-        public static double GetAxisForFlip(CommonEnums.EFlipType eFlipType0, RectangleF rectangleF0)
+        public static double GetAxisForFlip(CommonEnums.EFlipType eFlipType0, RectangleF rectangleF)
         {
-            PointF location = rectangleF0.Location;
+            PointF location = rectangleF.Location;
             return eFlipType0 == CommonEnums.EFlipType.XFlip
-                ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF0.Width, location.Y)).X
-                : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF0.Height)).Y;
+                ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + rectangleF.Width, location.Y)).X
+                : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + rectangleF.Height)).Y;
         }
 
         public static Tuple<bool, Dictionary<int, LeadPoint>> GetMirroredLeadPoints(CommonEnums.EFlipType eFlipType0, CAMShapeTool camshapeTool0, List<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0, double axisForFlip = -1.0, bool bool0 = true)

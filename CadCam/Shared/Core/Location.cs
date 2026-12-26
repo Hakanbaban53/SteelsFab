@@ -5,11 +5,11 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract]
-    internal struct Location(double double0, double double1) : IEquatable<Location>
+    internal struct Location(double minValue, double double1) : IEquatable<Location>
     {
         [field: ProtoMember(1)]
         [LegacyName("dblX")]
-        public double X { readonly get; set; } = double0;
+        public double X { readonly get; set; } = minValue;
 
         [field: ProtoMember(2)]
         [LegacyName("dblY")]

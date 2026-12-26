@@ -64,13 +64,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         LineTool line = LineTool.GetLine(new LineParameter(otherUnitPoints[0], otherUnitPoints[1]));
                         bool flag = source.Cast<LineTool>().Any(lineTool4 => LineHelper.IsPointInLine(lineTool4.LineParam, otherUnitPoints[0], 0.001) && LineHelper.IsPointInLine(lineTool4.LineParam, otherUnitPoints[1], 0.001));
                         bool flag2;
-                        bool flag9 = (flag2 = source2.Cast<LineTool>().Any(lineTool5 => LineHelper.IsPointInLine(lineTool5.LineParam, otherUnitPoints[0], 0.001) && LineHelper.IsPointInLine(lineTool5.LineParam, otherUnitPoints[1], 0.001))) & flag;
+                        bool isShared = (flag2 = source2.Cast<LineTool>().Any(lineTool5 => LineHelper.IsPointInLine(lineTool5.LineParam, otherUnitPoints[0], 0.001) && LineHelper.IsPointInLine(lineTool5.LineParam, otherUnitPoints[1], 0.001))) & flag;
                         if (flag)
                         {
                             list.Add(new CommonCutLine
                             {
                                 Line = line,
-                                IsShared = flag9
+                                IsShared = isShared
                             });
                         }
                         if (flag2)
@@ -78,7 +78,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                             commonCutLines.Add(new CommonCutLine
                             {
                                 Line = line,
-                                IsShared = flag9
+                                IsShared = isShared
                             });
                         }
                         otherUnitPoints[0] = otherUnitPoint;
@@ -109,9 +109,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                foreach (string item6 in otherSameSegmentIds)
+                foreach (string otherSameSegmentId in otherSameSegmentIds)
                 {
-                    _ = intersectedIds.Add(item6);
+                    _ = intersectedIds.Add(otherSameSegmentId);
                 }
                 if (otherSameSegmentIds.Count == 1 && !markSingle)
                 {

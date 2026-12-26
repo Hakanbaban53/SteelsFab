@@ -116,10 +116,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new ConnectingLineDetails { Line = line, MidPoint = line.GetCenterPoint() };
         }
 
-        public static LineTool GetBrokenConnectingLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double4)
+        public static LineTool GetBrokenConnectingLine(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double offsetBy)
         {
             double num = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
-            UnitPoint p = HitUtil.LineEndpoint(firstUnitPoint, ConversionHelper.DegressToRadians(num), double4, bool0: false);
+            UnitPoint p = HitUtil.LineEndpoint(firstUnitPoint, ConversionHelper.DegressToRadians(num), offsetBy, bool0: false);
             return LineTool.GetLine(new LineParameter(secondUnitPoint, p));
         }
 

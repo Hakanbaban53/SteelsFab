@@ -299,12 +299,12 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (first is EllipseTool firstEllipse)
             {
-                return EllipseHelper.GetIntersectionPoint(firstEllipse, second, bool0: false, bool1: false);
+                return EllipseHelper.GetIntersectionPoint(firstEllipse, second, onEllipseOnly: false, onShapeOnly: false);
             }
 
             if (second is EllipseTool secondEllipse)
             {
-                return EllipseHelper.GetIntersectionPoint(secondEllipse, first, bool0: false, bool1: false);
+                return EllipseHelper.GetIntersectionPoint(secondEllipse, first, onEllipseOnly: false, onShapeOnly: false);
             }
 
             UnitPoint point = UnitPoint.Empty;

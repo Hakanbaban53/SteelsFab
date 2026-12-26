@@ -154,7 +154,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.EShape.Ellipse:
                     {
                         EllipseTool ellipseTool = ellipse;
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(ellipseTool, LineTool.GetLine(lineParam), bool0: true, bool1: true);
+                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(ellipseTool, LineTool.GetLine(lineParam), onEllipseOnly: true, onShapeOnly: true);
                         if (intersectionPoint2.Count > 0)
                         {
                             UnitPoint item = intersectionPoint2.OrderBy(secondUnitPoint => PointHelper.Distance(lineParam.StartPoint, secondUnitPoint)).First();
@@ -889,25 +889,25 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint centerPoint = arcTool.ArcParam.CenterPoint;
             double radius = arcTool.ArcParam.Radius;
             double num = LineHelper.LineAngle(centerPoint, empty);
-            double num2 = LineHelper.LineAngle(centerPoint, empty2);
+            double sAngle = LineHelper.LineAngle(centerPoint, empty2);
             double startAngle = arcTool.ArcParam.StartAngle;
             double endAngle = arcTool.ArcParam.EndAngle;
             if (num < startAngle % 360.0)
             {
                 num += 360.0;
             }
-            if (num2 > endAngle)
+            if (sAngle > endAngle)
             {
             }
             else if (startAngle > endAngle && arcTool.ArcParam.Direction == CommonEnums.EArc3PDirection.kCCW)
             {
             }
-            if (num2 < startAngle)
+            if (sAngle < startAngle)
             {
-                num2 += 360.0;
+                sAngle += 360.0;
             }
             ArcParameter arcParameter = new(centerPoint, radius, startAngle % 360.0, num);
-            ArcParameter arcParameter2 = new(centerPoint, radius, num2, arcTool.ArcParam.EndAngle % 360.0);
+            ArcParameter arcParameter2 = new(centerPoint, radius, sAngle, arcTool.ArcParam.EndAngle % 360.0);
             if (arcParameter.Direction != arcTool.ArcParam.Direction)
             {
                 arcParameter.SwapDirection();
@@ -918,7 +918,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (ArcHelper.IsPointOnArc(arcParameter, empty2, tolerance))
             {
-                arcParameter.EndAngle = num2;
+                arcParameter.EndAngle = sAngle;
                 arcParameter2.StartAngle = num;
                 if (arcParameter.Direction != arcTool.ArcParam.Direction)
                 {
@@ -1367,15 +1367,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             for (int num = 0; num < list.Count; num++)
             {
                 CAMShapeTool cAMShapeTool = list[num];
-                for (int num2 = 0; num2 < closeShapes.Count; num2++)
+                for (int index = 0; index < closeShapes.Count; index++)
                 {
-                    CloseShapeTool closeShapeTool = closeShapes[num2];
+                    CloseShapeTool closeShapeTool = closeShapes[index];
                     UnitPoint otherUnitPoint = closeShapeTool.PolylinePoints.First();
                     if (cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInsideExtended(otherUnitPoint))
                     {
                         cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShapeTool);
-                        closeShapes.RemoveAt(num2);
-                        num2--;
+                        closeShapes.RemoveAt(index);
+                        index--;
                     }
                 }
                 for (int num3 = 0; num3 < camShapes.Count; num3++)

@@ -64,11 +64,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Unloaded += (_, _) => SetPreviewBitmap(null);
         }
 
-        public UcSheetInfo(string string1, ref CamCanvas wpfcamCanvas1) : this()
+        public UcSheetInfo(string name, ref CamCanvas wpfcamCanvas1) : this()
         {
             camCanvas = wpfcamCanvas1;
-            Name = string1;
-            LoadSheetFile(string1);
+            Name = name;
+            LoadSheetFile(name);
         }
 
         public void SetDynamicSheetImage()

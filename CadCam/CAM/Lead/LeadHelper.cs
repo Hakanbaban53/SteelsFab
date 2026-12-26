@@ -196,7 +196,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public static bool SetLeadPointManuallyAsPerSequence(IDrawObject idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint, CamCanvas wpfcamCanvas1, bool bool2, bool bool3 = true)
+        public static bool SetLeadPointManuallyAsPerSequence(IDrawObject idrawObject0, CAMShapeTool camshapeTool0, UnitPoint unitPoint, CamCanvas wpfcamCanvas1, bool isInnerContour, bool bool3 = true)
         {
             ArgumentNullException.ThrowIfNull(idrawObject0);
             ArgumentNullException.ThrowIfNull(camshapeTool0);
@@ -264,12 +264,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<CAMShapeTool> list = [.. from cAMShapeTool in wpfcamCanvas1.GetCurrentCamShapes()
                                        where cAMShapeTool.UniqueID != camshapeTool0.UniqueID
                                        select cAMShapeTool];
-            int number7 = toolPath.Count;
+            int toolPathCount = toolPath.Count;
             if (flag)
             {
                 if (leadPoint == null)
                 {
-                    manualLeadPoint = CreateManualLeadPoint(idrawObject0, camshapeTool0, unitPoint, toolPath, out number7, num, bool2, list, configuration, leadPointValidityInput);
+                    manualLeadPoint = CreateManualLeadPoint(idrawObject0, camshapeTool0, unitPoint, toolPath, out toolPathCount, num, isInnerContour, list, configuration, leadPointValidityInput);
                     if (manualLeadPoint == null)
                     {
                         return false;
@@ -281,7 +281,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else
                 {
-                    movedLeadPoint = CreateMovedLeadPoint(leadPoint, camshapeTool0, unitPoint, toolPath, num, bool2, list, leadPointValidityInput);
+                    movedLeadPoint = CreateMovedLeadPoint(leadPoint, camshapeTool0, unitPoint, toolPath, num, isInnerContour, list, leadPointValidityInput);
                     if (movedLeadPoint == null)
                     {
                         return false;
@@ -391,7 +391,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         break;
                 }
             }
-            if (number7 >= toolPath.Count)
+            if (toolPathCount >= toolPath.Count)
             {
                 toolPath.AddRange(leadPoints);
             }
@@ -400,7 +400,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 leadPoints.Reverse();
                 foreach (LeadPoint fourthLeadPoint in leadPoints)
                 {
-                    toolPath.Insert(number7, fourthLeadPoint);
+                    toolPath.Insert(toolPathCount, fourthLeadPoint);
                 }
             }
             if (movedLeadPoint != null)
@@ -410,11 +410,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        internal static LeadPoint? CreateMovedLeadPoint(LeadPoint leadPoint4, CAMShapeTool camShape, UnitPoint secondUnitPoint, ToolPath toolPath, double value6, bool flag9, List<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
+        internal static LeadPoint? CreateMovedLeadPoint(LeadPoint leadPoint4, CAMShapeTool camShape, UnitPoint secondUnitPoint, ToolPath toolPath, double hitWidth, bool flag9, List<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
         {
-            if (value6 > 3.0)
+            if (hitWidth > 3.0)
             {
-                value6 = 3.0;
+                hitWidth = 3.0;
             }
             Configuration configuration = Configuration.GetConfiguration();
             IDrawObject originalDrawObject = leadPoint4.RequireOriginalDrawObject();
@@ -482,7 +482,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ? null
                 : leadPoint4 is CutEdgeNotCutEdgeCloseShapeLeadPoint
                 ? null
-                : LeadPointFactory.RecreateCloseShapeLeadAtAngle(updateLeadPointInput, value6, flag9);
+                : LeadPointFactory.RecreateCloseShapeLeadAtAngle(updateLeadPointInput, hitWidth, flag9);
         }
 
         internal static bool TryMoveLeadPoint(CamCanvas camCanvas, LeadPoint leadPoint4, CAMShapeTool camShape, UnitPoint unitPoint, ToolPath toolPath, double value6, List<CAMShapeTool> nestedShapes, LeadPointValidityInput leadPointValidityInput)
@@ -560,20 +560,20 @@ namespace SteelsFab.CadCam.CAM.Lead
                         dictionary.Add(number7, leadPoints.Count);
                     }
                 }
-                List<KeyValuePair<int, int>> list4 = [.. dictionary.OrderBy(entry2 => entry2.Key)];
+                List<KeyValuePair<int, int>> keyValuePairs = [.. dictionary.OrderBy(entry2 => entry2.Key)];
                 bool isCommandBunchStarted;
                 if (!(isCommandBunchStarted = camCanvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted))
                 {
                     camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 }
-                for (int num2 = list4.Count - 1; num2 > -1; num2--)
+                for (int index = keyValuePairs.Count - 1; index > -1; index--)
                 {
-                    int key = list4[num2].Key;
-                    if (list4[num2].Value > 1)
+                    int key = keyValuePairs[index].Key;
+                    if (keyValuePairs[index].Value > 1)
                     {
-                        key = key + list4[num2].Value - 1;
+                        key = key + keyValuePairs[index].Value - 1;
                     }
-                    for (int num4 = 0; num4 < list4[num2].Value; num4++)
+                    for (int num4 = 0; num4 < keyValuePairs[index].Value; num4++)
                     {
                         if (CheckIndexAccessible(key, toolPath.Count))
                         {
@@ -583,11 +583,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 int num5 = -1;
-                for (int num6 = 0; num6 < list4.Count; num6++)
+                for (int num6 = 0; num6 < keyValuePairs.Count; num6++)
                 {
                     if (num6 == 0)
                     {
-                        num5 = list4[num6].Key;
+                        num5 = keyValuePairs[num6].Key;
                     }
                     if (num5 >= toolPath.Count - 1)
                     {
@@ -685,20 +685,20 @@ namespace SteelsFab.CadCam.CAM.Lead
                     list.Add(leadPoints);
                     dictionary.Add(num2, leadPoints.Count);
                 }
-                List<KeyValuePair<int, int>> list4 = [.. dictionary.OrderBy(entry => entry.Key)];
+                List<KeyValuePair<int, int>> keyValuePairs = [.. dictionary.OrderBy(entry => entry.Key)];
                 bool isCommandBunchStarted;
                 if (!(isCommandBunchStarted = camCanvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted))
                 {
                     camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 }
-                for (int num3 = list4.Count - 1; num3 > -1; num3--)
+                for (int index = keyValuePairs.Count - 1; index > -1; index--)
                 {
-                    int key = list4[num3].Key;
-                    if (list4[num3].Value > 1)
+                    int key = keyValuePairs[index].Key;
+                    if (keyValuePairs[index].Value > 1)
                     {
-                        key = key + list4[num3].Value - 1;
+                        key = key + keyValuePairs[index].Value - 1;
                     }
-                    for (int num5 = 0; num5 < list4[num3].Value; num5++)
+                    for (int num5 = 0; num5 < keyValuePairs[index].Value; num5++)
                     {
                         if (CheckIndexAccessible(key, toolPath.Count))
                         {
@@ -708,11 +708,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                 }
                 int num6 = -1;
-                for (int num7 = 0; num7 < list4.Count; num7++)
+                for (int num7 = 0; num7 < keyValuePairs.Count; num7++)
                 {
                     if (num7 == 0)
                     {
-                        num6 = list4[num7].Key;
+                        num6 = keyValuePairs[num7].Key;
                     }
                     if (num6 >= toolPath.Count - 1)
                     {
@@ -738,9 +738,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        public static bool CheckIndexAccessible(int int0, int int1)
+        public static bool CheckIndexAccessible(int int0, int toolPathCount)
         {
-            return int0 >= 0 && int0 < int1;
+            return int0 >= 0 && int0 < toolPathCount;
         }
 
         private static bool TryUpdateBevelLeadPoint(CamCanvas camCanvas, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint, CAMShapeTool camShape, UnitPoint unitPoint, double num, int index3, List<CAMShapeTool> camShapes, LeadPointValidityInput leadPointValidityInput)
@@ -814,18 +814,18 @@ namespace SteelsFab.CadCam.CAM.Lead
                     return LeadPointFactory.CreateManualMicroJointCloseShapeLead(newLeadPointManuallyInput, hitWidth, flag9);
                 }
                 bool isOuterShape = closeShapeTool.IsOuterShape;
-                int num2 = toolPath.FindIndex(leadPoint4 => leadPoint4.CamShape == camShape && leadPoint4 is AutoCommonCutLeadPoint);
-                if (isOuterShape && num2 > -1)
+                int index = toolPath.FindIndex(leadPoint4 => leadPoint4.CamShape == camShape && leadPoint4 is AutoCommonCutLeadPoint);
+                if (isOuterShape && index > -1)
                 {
                     IDrawObject targetShape = camShape.CAMShapeParam.CommonCutObjects[0];
                     newLeadPointManuallyInput.TargetShape = targetShape;
                     LeadPoint? manualCommonCutLead = LeadPointFactory.CreateManualCommonCutLead(newLeadPointManuallyInput);
                     if (manualCommonCutLead != null)
                     {
-                        toolPath[num2] = manualCommonCutLead;
-                        if (toolPath.Count > num2 + 1)
+                        toolPath[index] = manualCommonCutLead;
+                        if (toolPath.Count > index + 1)
                         {
-                            number7 = num2 + 1;
+                            number7 = index + 1;
                         }
                     }
                 }
@@ -985,7 +985,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        public static void SetManualCuttingOrderWithIdenticalParts(IDrawObject drawObject, CAMShapeTool camshapeTool0, UnitPoint unitPoint0, CommonCanvas wpfcommonCanvas0, bool bool2)
+        public static void SetManualCuttingOrderWithIdenticalParts(IDrawObject drawObject, CAMShapeTool camshapeTool0, UnitPoint firstUnitPoint, CommonCanvas wpfcommonCanvas0, bool bool2)
         {
             ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             _ = wpfcommonCanvas0.CoOrdinateSys.GetHitWidth();
@@ -1006,10 +1006,10 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (camshapeTool0.RotationAngle != 0.0)
             {
                 num = camshapeTool0.RotationAngle;
-                unitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, (double)configuration.FirstRotation - num);
-                otherUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, (double)configuration.SecondRotation - num);
-                thirdUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, (double)configuration.ThirdRotation - num);
-                fourthUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, (double)configuration.FourthRotation - num);
+                unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.FirstRotation - num);
+                otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.SecondRotation - num);
+                thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.ThirdRotation - num);
+                fourthUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, (double)configuration.FourthRotation - num);
             }
             else
             {
@@ -1018,31 +1018,31 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case 0:
                     case 1:
                         num = configuration.FirstRotation;
-                        unitPoint = unitPoint0;
-                        otherUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.SecondRotation - configuration.FirstRotation);
-                        thirdUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.ThirdRotation - configuration.FirstRotation);
-                        fourthUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.FourthRotation - configuration.FirstRotation);
+                        unitPoint = firstUnitPoint;
+                        otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.FirstRotation);
+                        thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.FirstRotation);
+                        fourthUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.FirstRotation);
                         break;
                     case 2:
                         num = configuration.SecondRotation;
-                        unitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.FirstRotation - configuration.SecondRotation);
-                        otherUnitPoint = unitPoint0;
-                        thirdUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.ThirdRotation - configuration.SecondRotation);
-                        fourthUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.FourthRotation - configuration.SecondRotation);
+                        unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FirstRotation - configuration.SecondRotation);
+                        otherUnitPoint = firstUnitPoint;
+                        thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.SecondRotation);
+                        fourthUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.SecondRotation);
                         break;
                     case 3:
                         num = configuration.ThirdRotation;
-                        unitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.FirstRotation - configuration.ThirdRotation);
-                        otherUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.SecondRotation - configuration.ThirdRotation);
-                        thirdUnitPoint = unitPoint0;
-                        fourthUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.FourthRotation - configuration.ThirdRotation);
+                        unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FirstRotation - configuration.ThirdRotation);
+                        otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.ThirdRotation);
+                        thirdUnitPoint = firstUnitPoint;
+                        fourthUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FourthRotation - configuration.ThirdRotation);
                         break;
                     case 4:
                         num = configuration.FourthRotation;
-                        unitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.FirstRotation - configuration.FourthRotation);
-                        otherUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
-                        thirdUnitPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
-                        fourthUnitPoint = unitPoint0;
+                        unitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.FirstRotation - configuration.FourthRotation);
+                        otherUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
+                        thirdUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
+                        fourthUnitPoint = firstUnitPoint;
                         break;
                     default:
                         break;
@@ -1080,11 +1080,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 UnitPoint unitPoint2 = UnitPoint.Empty;
                 if (camshapeTool0 == otherLeadPoint.CamShape)
                 {
-                    unitPoint2 = unitPoint0;
+                    unitPoint2 = firstUnitPoint;
                 }
                 else if (otherLeadPoint.RequireCamShape().RotationAngle != 0.0)
                 {
-                    UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, otherLeadPoint.RequireCamShape().RotationAngle - num);
+                    UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, centerOfGravityPoint, otherLeadPoint.RequireCamShape().RotationAngle - num);
                     unitPoint2 = centerOfGravityPoint2 + (rotatedPoint - centerOfGravityPoint);
                 }
                 else
@@ -1226,9 +1226,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return;
             }
-            for (int num2 = 0; num2 < matchingPoints.Count; num2++)
+            for (int index = 0; index < matchingPoints.Count; index++)
             {
-                matchingPoints[num2] += unitPoint;
+                matchingPoints[index] += unitPoint;
             }
             for (int num3 = 0; num3 < matchingPoints.Count; num3++)
             {
@@ -1313,13 +1313,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list;
         }
 
-        public static bool MoveLeadPointManually(IDrawObject? drawObject, CAMShapeTool camshapeTool0, UnitPoint unitPoint, CamCanvas wpfcamCanvas1, bool bool2, ref bool isCheckIntersectionWithOtherShapes, ToolPath? toolPath0 = null)
+        public static bool MoveLeadPointManually(IDrawObject? drawObject, CAMShapeTool camshapeTool0, UnitPoint unitPoint, CamCanvas wpfcamCanvas1, bool isInner, ref bool isCheckIntersectionWithOtherShapes, ToolPath? toolPath0 = null)
         {
             ArgumentNullException.ThrowIfNull(drawObject);
             ArgumentNullException.ThrowIfNull(camshapeTool0);
             ArgumentNullException.ThrowIfNull(wpfcamCanvas1);
             LeadPointValidityInput leadPointValidityInput = new(isCheckIntersectionWithOtherShapes);
-            bool result = ApplyManualLeadMove(drawObject, camshapeTool0, unitPoint, wpfcamCanvas1, bool2, leadPointValidityInput, toolPath0);
+            bool result = ApplyManualLeadMove(drawObject, camshapeTool0, unitPoint, wpfcamCanvas1, isInner, leadPointValidityInput, toolPath0);
             isCheckIntersectionWithOtherShapes = leadPointValidityInput.IsCheckIntersectionWithOtherShapes;
             return result;
         }
@@ -2330,20 +2330,20 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadPoints.Add(leadPoint);
                     list.Add(leadPoints);
                     dictionary.Add(num, leadPoints.Count);
-                    List<KeyValuePair<int, int>> list4 = [.. dictionary];
+                    List<KeyValuePair<int, int>> keyValuePairs = [.. dictionary];
                     bool isCommandBunchStarted;
                     if (!(isCommandBunchStarted = camCanvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted))
                     {
                         camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                     }
-                    for (int num2 = list4.Count - 1; num2 > -1; num2--)
+                    for (int index = keyValuePairs.Count - 1; index > -1; index--)
                     {
-                        int key = list4[num2].Key;
-                        if (list4[num2].Value > 1)
+                        int key = keyValuePairs[index].Key;
+                        if (keyValuePairs[index].Value > 1)
                         {
-                            key = key + list4[num2].Value - 1;
+                            key = key + keyValuePairs[index].Value - 1;
                         }
-                        for (int num4 = 0; num4 < list4[num2].Value; num4++)
+                        for (int num4 = 0; num4 < keyValuePairs[index].Value; num4++)
                         {
                             if (CheckIndexAccessible(key, toolPath.Count))
                             {
@@ -2353,11 +2353,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                     }
                     int num5 = -1;
-                    for (int num6 = 0; num6 < list4.Count; num6++)
+                    for (int num6 = 0; num6 < keyValuePairs.Count; num6++)
                     {
                         if (num6 == 0)
                         {
-                            num5 = list4[num6].Key;
+                            num5 = keyValuePairs[num6].Key;
                         }
                         if (num5 >= toolPath.Count - 1)
                         {
@@ -2543,7 +2543,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateBevelLeadPoint(NewLeadPointInput newLeadPointInput, CloseShapeTool? closeShape, BevelCuttingType bevelType, bool flag9)
+        internal static LeadPoint? CreateBevelLeadPoint(NewLeadPointInput newLeadPointInput, CloseShapeTool? closeShape, BevelCuttingType bevelType, bool isInnerContour)
         {
             if (closeShape == null)
             {
@@ -2555,7 +2555,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 case BevelCuttingType.Side:
                     newLeadPointInput.TargetShape = closeShape;
-                    leadPoint = flag9 ? CreateLeadPoint<InnerCloseShapeLeadPoint>(newLeadPointInput) : CreateLeadPoint<OuterCloseShapeLeadPoint>(newLeadPointInput);
+                    leadPoint = isInnerContour ? CreateLeadPoint<InnerCloseShapeLeadPoint>(newLeadPointInput) : CreateLeadPoint<OuterCloseShapeLeadPoint>(newLeadPointInput);
                     break;
                 case BevelCuttingType.Top:
                     if (closeShape.TopBevelCloseShape == null)
@@ -3177,8 +3177,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                             }
                             else if (IsSlicingCommoncut(configurationSettings))
                             {
-                                List<CAMShapeTool> list10 = [.. camShapes.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == targetCamShape.CommoncutGroupId)];
-                                List<CloseShapeTool> closeShapes = [.. list10.Select(cAMShapeTool => cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer())];
+                                List<CAMShapeTool> camShapeTools = [.. camShapes.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == targetCamShape.CommoncutGroupId)];
+                                List<CloseShapeTool> closeShapes = [.. camShapeTools.Select(cAMShapeTool => cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer())];
                                 LeadPoint? leadPoint = CreateCommonCutLeadPointForContours(newLeadPointInput, closeShapes, UnitPoint.Empty);
                                 if (leadPoint != null)
                                 {
@@ -3186,7 +3186,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     {
                                         continue;
                                     }
-                                    Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(list10, camCanvas);
+                                    Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(camShapeTools, camCanvas);
                                     foreach (KeyValuePair<SinglePartInfo, int> item in singlePartInfosFromCamShapes)
                                     {
                                         if (item.Key != null)
@@ -3194,12 +3194,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails.Add(item.Key.RequirePart().Id, item.Value);
                                         }
                                     }
-                                    list10.ForEach(cAMShapeTool =>
+                                    camShapeTools.ForEach(cAMShapeTool =>
                                     {
                                         autoOrderedCommonCutCloseShapeLeadPoint.ParticipatedCamShapesUniqueIds.Add(cAMShapeTool.UniqueID);
                                     });
-                                    _ = list10.Remove(targetCamShape);
-                                    foreach (CAMShapeTool camShape in list10.ToList())
+                                    _ = camShapeTools.Remove(targetCamShape);
+                                    foreach (CAMShapeTool camShape in camShapeTools.ToList())
                                     {
                                         newLeadPointInput.TargetCamShape = camShape;
                                         List<LeadPoint>? otherInnerContourLeadPoints = CreateInnerContourLeadPoints(newLeadPointInput, camShape, camCanvas, camShapes);
@@ -5678,7 +5678,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             return leadPoint;
         }
 
-        internal static bool TryAddLeadPointAt(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, CamCanvas camCanvas, bool flag9)
+        internal static bool TryAddLeadPointAt(IDrawObject drawObject, CAMShapeTool camShape, UnitPoint unitPoint, CamCanvas camCanvas, bool isInside)
         {
             double num = camCanvas.CoOrdinateSys.GetHitWidth();
             if (num > 3.0)
@@ -5689,11 +5689,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = configuration.BevelSetting.BevelCuttingSequence;
             ToolPath toolPath = camCanvas.ToolPath;
             LeadPointValidityInput leadPointValidityInput = new(bool0: true);
-            int number7 = toolPath.Count;
+            int toolPathCount = toolPath.Count;
             List<CAMShapeTool> camShapes = [.. from cAMShapeTool in camCanvas.GetCurrentCamShapes()
                                         where cAMShapeTool.UniqueID != camShape.UniqueID
                                         select cAMShapeTool];
-            LeadPoint? leadPoint = CreateManualLeadPoint(drawObject, camShape, unitPoint, toolPath, out number7, num, flag9, camShapes, configuration, leadPointValidityInput);
+            LeadPoint? leadPoint = CreateManualLeadPoint(drawObject, camShape, unitPoint, toolPath, out toolPathCount, num, isInside, camShapes, configuration, leadPointValidityInput);
             if (leadPoint == null)
             {
                 return false;
@@ -5718,7 +5718,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     HasLeadGeneratedByFlyCut = true
                 };
             }
-            if (number7 >= toolPath.Count)
+            if (toolPathCount >= toolPath.Count)
             {
                 toolPath.Add(leadPoint);
             }

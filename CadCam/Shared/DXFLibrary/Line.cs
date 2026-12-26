@@ -25,14 +25,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = AddGroup(new DxfGroup(230, double10));
         }
 
-        public Line(string string3, double double4, double double5, double double6, double double7, short short1, string? string4 = "")
-            : base(CommonEnums.EDXFSections.LINE.ToString(), string3)
+        public Line(string layer, double startPointX, double startPointY, double endPointX, double endPointY, short short1, string? string4 = "")
+            : base(CommonEnums.EDXFSections.LINE.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double4);
-            AddReplace(20, double5);
-            AddReplace(11, double6);
-            AddReplace(21, double7);
+            AddReplace(10, startPointX);
+            AddReplace(20, startPointY);
+            AddReplace(11, endPointX);
+            AddReplace(21, endPointY);
             AddReplace(62, short1);
             if (!string.IsNullOrEmpty(string4))
             {
@@ -40,14 +40,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        public Line(double double4, double double5, double double6, double double7, short short1, string string3 = "")
+        public Line(double startX, double startY, double endX, double endY, short short1, string comment = "")
         {
-            StartX = double4;
-            StartY = double5;
-            EndX = double6;
-            EndY = double7;
+            StartX = startX;
+            StartY = startY;
+            EndX = endX;
+            EndY = endY;
             Color = short1;
-            Comment = string3;
+            Comment = comment;
         }
 
         public static Line DxfLineRead(Reader reader)

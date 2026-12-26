@@ -108,10 +108,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 IReadOnlyList<PointF> otherPointFs = LineToArcHelper.DouglasPeuckerReduction(points, accuracy);
                 List<IDrawObject> drawObjects = [];
                 int num = otherPointFs.Count - 1;
-                for (int num2 = 0; num2 < num; num2++)
+                for (int index = 0; index < num; index++)
                 {
-                    UnitPoint p = new(otherPointFs[num2].X, otherPointFs[num2].Y);
-                    UnitPoint p2 = new(otherPointFs[num2 + 1].X, otherPointFs[num2 + 1].Y);
+                    UnitPoint p = new(otherPointFs[index].X, otherPointFs[index].Y);
+                    UnitPoint p2 = new(otherPointFs[index + 1].X, otherPointFs[index + 1].Y);
                     short num3 = 0;
                     for (int num4 = 0; num4 < points.Count; num4++)
                     {

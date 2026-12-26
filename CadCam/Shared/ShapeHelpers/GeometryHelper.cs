@@ -44,19 +44,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new Point(x + Math.Round(Math.Cos(angle) * distance, 3), y + Math.Round(Math.Sin(angle) * distance, 3));
         }
 
-        private static Point Midpoint(double value6, double value7, double value8, double value9)
+        private static Point Midpoint(double value6, double value7, double pointX, double pointY)
         {
-            return new Point((value6 + value8) / 2.0, (value7 + value9) / 2.0);
+            return new Point((value6 + pointX) / 2.0, (value7 + pointY) / 2.0);
         }
 
-        private static double DirectionAngle(double value6, double value7, double value8, double value9, double value10)
+        private static double DirectionAngle(double value6, double value7, double pointX, double pointY, double value10)
         {
-            if (value6 == value8)
+            if (value6 == pointX)
             {
-                return !(value7 > value9) ? !(value7 < value9) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
+                return !(value7 > pointY) ? !(value7 < pointY) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
             }
-            double num = value8 - value6;
-            double num2 = value9 - value7;
+            double num = pointX - value6;
+            double num2 = pointY - value7;
             double num3 = Math.Atan(num2 / num);
             if (num < 0.0)
             {

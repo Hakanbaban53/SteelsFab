@@ -1224,11 +1224,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             UnitPoint centerPoint = (circleTool ?? throw new UnreachableException("circleTool has no value.")).CircleParam.CenterPoint;
             double angle = ConversionHelper.DegressToRadians(60.0);
             UnitPoint unitPoint = HitUtil.LineEndpointFloating(centerPoint, angle, circleTool.CircleParam.Radius * 2.0, roundToWhole: false);
-            double num5 = unitPoint.YWhole - centerPoint.YWhole;
-            double num6 = unitPoint.XWhole - centerPoint.XWhole;
+            double deltaY = unitPoint.YWhole - centerPoint.YWhole;
+            double deltaX = unitPoint.XWhole - centerPoint.XWhole;
             CAMShapeTool item = (CAMShapeTool)camShape.Clone();
             CAMShapeTool cAMShapeTool2 = (CAMShapeTool)camShape.Clone();
-            cAMShapeTool2.Move(new UnitPoint(num6, num5));
+            cAMShapeTool2.Move(new UnitPoint(deltaX, deltaY));
             List<CAMShapeTool> list = [item, cAMShapeTool2];
             List<CAMShapeTool> camShapes = list;
             NestingHelper.MoveShapesToZeroLocation(camShapes);
@@ -1650,9 +1650,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         shape.UpdateMeasurementsAndLocation();
                         if (index == 0 && possibleQuantity == 1 && @class.Cells.Count > 0 && list.Count > 1)
                         {
-                            RectangleF rectangleF3 = @class.Cells.Last().Bounds;
+                            RectangleF bounds = @class.Cells.Last().Bounds;
                             RectangleF boundingBox = shape.BoundingBox;
-                            NestingHelper.MoveShapeToAbsoluteLocation(shape, rectangleF3.Left, rectangleF3.Bottom + (halfShapeSpacing * 2.0));
+                            NestingHelper.MoveShapeToAbsoluteLocation(shape, bounds.Left, bounds.Bottom + (halfShapeSpacing * 2.0));
                             List<CAMShapeTool> source = placedShapes;
                             if (source.Any(camShape => ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(camShape.CAMShapeParam.RequireClosedShapeOuterLayer(), shape.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect))
                             {
@@ -1882,29 +1882,29 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 {
                     camShapes5.Add((CAMShapeTool)cAMShapeTool12.Clone());
                 });
-                int num2 = cAMShapeTool3.Rotation - camShapes4[0].Rotation;
+                int rotation = cAMShapeTool3.Rotation - camShapes4[0].Rotation;
                 int num3 = RotationsAllowed();
-                if (num2 < 0)
+                if (rotation < 0)
                 {
-                    num2 = num3 + num2;
+                    rotation = num3 + rotation;
                 }
-                if (num2 != 0)
+                if (rotation != 0)
                 {
                     RectangleLight boundingRectangleLightCached = RectangleHelper.GetBoundingRectangleLightCached(camShapes);
                     UnitPoint referencePoint = new(boundingRectangleLightCached.Left + (boundingRectangleLightCached.Width / 2.0), boundingRectangleLightCached.Top + (boundingRectangleLightCached.Height / 2.0));
                     int num4 = RotationAngleStep();
-                    for (int num5 = 0; num5 < camShapes4.Count; num5++)
+                    for (int index = 0; index < camShapes4.Count; index++)
                     {
-                        CAMShapeTool cAMShapeTool4 = camShapes4[num5];
-                        cAMShapeTool4.RotateShape(num2 * num4, referencePoint);
-                        cAMShapeTool4.Rotation += num2;
+                        CAMShapeTool cAMShapeTool4 = camShapes4[index];
+                        cAMShapeTool4.RotateShape(rotation * num4, referencePoint);
+                        cAMShapeTool4.Rotation += rotation;
                         if (cAMShapeTool4.Rotation > num3)
                         {
                             cAMShapeTool4.Rotation -= num3;
                         }
-                        CAMShapeTool cAMShapeTool5 = camShapes5[num5];
-                        cAMShapeTool5.RotateShape(num2 * num4, referencePoint);
-                        cAMShapeTool5.Rotation += num2;
+                        CAMShapeTool cAMShapeTool5 = camShapes5[index];
+                        cAMShapeTool5.RotateShape(rotation * num4, referencePoint);
+                        cAMShapeTool5.Rotation += rotation;
                         if (cAMShapeTool5.Rotation > num3)
                         {
                             cAMShapeTool5.Rotation -= num3;
@@ -2112,32 +2112,32 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 {
                     camShapes5.Add((CAMShapeTool)cAMShapeTool12.Clone());
                 });
-                int num2 = RotationsAllowed();
+                int rotation = RotationsAllowed();
                 int num3 = cAMShapeTool3.Rotation - camShapes4[0].Rotation;
                 if (num3 < 0)
                 {
-                    num3 = num2 + num3;
+                    num3 = rotation + num3;
                 }
                 if (num3 != 0)
                 {
                     RectangleLight boundingRectangleLightCached = RectangleHelper.GetBoundingRectangleLightCached(camShapes);
                     UnitPoint referencePoint = new(boundingRectangleLightCached.Left + (boundingRectangleLightCached.Width / 2.0), boundingRectangleLightCached.Top + (boundingRectangleLightCached.Height / 2.0));
-                    for (int num4 = 0; num4 < camShapes4.Count; num4++)
+                    for (int index = 0; index < camShapes4.Count; index++)
                     {
                         int num5 = RotationAngleStep();
-                        CAMShapeTool cAMShapeTool4 = camShapes4[num4];
+                        CAMShapeTool cAMShapeTool4 = camShapes4[index];
                         cAMShapeTool4.RotateShape(num3 * num5, referencePoint);
                         cAMShapeTool4.Rotation += num3;
-                        if (cAMShapeTool4.Rotation > num2)
+                        if (cAMShapeTool4.Rotation > rotation)
                         {
-                            cAMShapeTool4.Rotation -= num2;
+                            cAMShapeTool4.Rotation -= rotation;
                         }
-                        CAMShapeTool cAMShapeTool5 = camShapes5[num4];
+                        CAMShapeTool cAMShapeTool5 = camShapes5[index];
                         cAMShapeTool5.RotateShape(num3 * num5, referencePoint);
                         cAMShapeTool5.Rotation += num3;
-                        if (cAMShapeTool5.Rotation > num2)
+                        if (cAMShapeTool5.Rotation > rotation)
                         {
-                            cAMShapeTool5.Rotation -= num2;
+                            cAMShapeTool5.Rotation -= rotation;
                         }
                     }
                 }
@@ -2488,12 +2488,12 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             {
                 CAMShapeTool thirdCamShape = (CAMShapeTool)otherCamShape.Clone();
                 List<CAMShapeTool> camShapes5 = CloneAllRotations(thirdCamShape);
-                List<CAMShapeTool> list4 = CloneNestingRotations(thirdCamShape);
+                List<CAMShapeTool> camShapeTools = CloneNestingRotations(thirdCamShape);
                 camShapes5 = NestingHelper.CreateRotations(camShapes5[0], num);
-                list4 = NestingHelper.CreateRotations(list4[0], num);
+                camShapeTools = NestingHelper.CreateRotations(camShapeTools[0], num);
                 camShapes5 = NestingHelper.FilterRotations(camShapes5);
-                list4 = [.. list4.Where(cAMShapeTool2 => camShapes5.FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.Rotation == cAMShapeTool2.Rotation) != null)];
-                list4.ForEach(camShape5 =>
+                camShapeTools = [.. camShapeTools.Where(cAMShapeTool2 => camShapes5.FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.Rotation == cAMShapeTool2.Rotation) != null)];
+                camShapeTools.ForEach(camShape5 =>
                 {
                     NestingHelper.MoveShapeToAbsoluteLocation(camShape5, rectangleF.Left, rectangleF.Top);
                 });
@@ -2504,9 +2504,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 {
                     ThrowIfCancelled();
                     List<CAMShapeTool> list5 = [];
-                    for (int index = 0; index < list4.Count; index++)
+                    for (int index = 0; index < camShapeTools.Count; index++)
                     {
-                        CAMShapeTool cAMShapeTool = list4[index];
+                        CAMShapeTool cAMShapeTool = camShapeTools[index];
                         if (TryMoveClear(camShapes4, cAMShapeTool, 0, rectangleF, rectangleF5) && (!flag9 || !(cAMShapeTool.BoundingBox.Right > rectangleF.Right)))
                         {
                             if (list5.Count <= index)
@@ -2634,7 +2634,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     }
                     List<CAMShapeTool> collection = [.. @class.Shapes.Where(cAMShapeTool2 => !string.Equals(cAMShapeTool2.Id, id, StringComparison.Ordinal))];
                     List<CAMShapeTool> fourthCamShapes = [.. list];
-                    List<CAMShapeTool> list5 = [.. otherCamShapes ?? throw new UnreachableException("otherCamShapes has no value.")];
+                    List<CAMShapeTool> camShapeTools = [.. otherCamShapes ?? throw new UnreachableException("otherCamShapes has no value.")];
                     int num2 = -1;
                     List<CAMShapeTool> list6 = [.. fourthCamShapes.Distinct(new CAMShapeIDComparer())];
                     using (List<CAMShapeTool>.Enumerator enumerator = list6.GetEnumerator())
@@ -2679,7 +2679,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         {
                             CAMShapeTool cAMShapeTool = fourthCamShapes[num5];
                             CAMShapeTool otherCamShape = (CAMShapeTool)cAMShapeTool.Clone();
-                            CAMShapeTool thirdCamShape = (CAMShapeTool)list5[num5].Clone();
+                            CAMShapeTool thirdCamShape = (CAMShapeTool)camShapeTools[num5].Clone();
                             int index = camShapes.FindIndex(cAMShapeTool2 => cAMShapeTool2.Id == otherCamShape.Id);
                             if (index != -1)
                             {

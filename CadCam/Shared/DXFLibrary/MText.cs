@@ -44,45 +44,45 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = AddGroup(new DxfGroup(230, double13));
         }
 
-        public MText(string string4, double double7, double double8, double double9, short short2, double double10, string string5, short short3)
+        public MText(string textString, double firstPointX, double firstPointY, double fontSize, short short2, double angle, string string5, short short3)
             : base(CommonEnums.EDXFSections.MTEXT.ToString(), string5)
         {
-            TextString = string4;
+            TextString = textString;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double7);
-            AddReplace(20, double8);
-            AddReplace(1, string4);
-            AddReplace(40, double9);
-            AddReplace(50, double10);
+            AddReplace(10, firstPointX);
+            AddReplace(20, firstPointY);
+            AddReplace(1, textString);
+            AddReplace(40, fontSize);
+            AddReplace(50, angle);
             AddReplace(62, short3);
             AddReplace(71, short2);
         }
 
-        public MText(string string4, double double7, double double8, double double9, double double10, string string5, short short2)
+        public MText(string textString, double double7, double double8, double double9, double double10, string string5, short short2)
             : base(CommonEnums.EDXFSections.MTEXT.ToString(), string5)
         {
-            TextString = string4;
+            TextString = textString;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double7);
             AddReplace(20, double8);
-            AddReplace(1, string4);
+            AddReplace(1, textString);
             AddReplace(40, double9);
             AddReplace(50, double10);
             AddReplace(62, short2);
         }
 
-        public MText(string string4, double double7, double double8, double double9, short short2, double double10, short short3, double double11, double double12, double double13)
+        public MText(string textString, double double7, double double8, double height, short short2, double angle, short short3, double extrusionX, double extrusionY, double extrusionZ)
         {
             Color = short3;
             AttachmentPoint = short2;
-            TextString = string4;
+            TextString = textString;
             X = double7;
             Y = double8;
-            Height = double9;
-            Angle = double10;
-            ExtrusionX = double11;
-            ExtrusionY = double12;
-            ExtrusionZ = double13;
+            Height = height;
+            Angle = angle;
+            ExtrusionX = extrusionX;
+            ExtrusionY = extrusionY;
+            ExtrusionZ = extrusionZ;
         }
 
         internal static bool TryDecodePlainText(string raw, out string text)

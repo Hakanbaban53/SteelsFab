@@ -164,13 +164,13 @@ namespace SteelsFab.CadCam.Shared.Core
             num %= 360.0;
             endAngle %= 360.0;
             List<UnitPoint> list = [];
-            double num3 = Math.Abs(CurveParam.SweepAngle);
-            double num4 = num3 / 10.0;
-            if (num3 < 10.0)
+            double absoluteSweepAngle = Math.Abs(CurveParam.SweepAngle);
+            double num4 = absoluteSweepAngle / 10.0;
+            if (absoluteSweepAngle < 10.0)
             {
-                num4 = num3;
+                num4 = absoluteSweepAngle;
             }
-            double num5 = num3;
+            double num5 = absoluteSweepAngle;
             if (isAllPoints)
             {
                 num4 = (int)num5;

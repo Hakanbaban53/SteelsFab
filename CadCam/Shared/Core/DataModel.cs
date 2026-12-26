@@ -738,9 +738,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else
                 {
-                    foreach (IDrawObject object2 in BackgroundLayer.Objects)
+                    foreach (IDrawObject drawobject in BackgroundLayer.Objects)
                     {
-                        AddObjectToSelectedList(object2);
+                        AddObjectToSelectedList(drawobject);
                     }
                 }
                 if (ImageLayer.Objects.IsNullOrEmpty())

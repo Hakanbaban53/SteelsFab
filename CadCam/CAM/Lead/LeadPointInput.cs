@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    internal abstract class LeadPointInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? list1, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1)
+    internal abstract class LeadPointInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? camShapeTools, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1)
     {
         public BevelCutProcessType BevelCutProcess { get; set; }
 
@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public Func<bool>? WarnIntersectionAction { get; set; } = func1;
 
-        public List<CAMShapeTool>? NestedShapes { get; set; } = list1;
+        public List<CAMShapeTool>? NestedShapes { get; set; } = camShapeTools;
 
         public CAMShapeTool? TargetCamShape { get; set; } = camshapeTool1;
 

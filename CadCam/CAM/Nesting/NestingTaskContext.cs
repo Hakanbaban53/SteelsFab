@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
             public bool IsOutOfSheet { get; set; }
         }
 
-        public delegate void NestingProgressChangeHandler(double double0, string? string0, string? message);
+        public delegate void NestingProgressChangeHandler(double percent, string? title, string? message);
 
         public delegate void NestingCancellationHandler();
 

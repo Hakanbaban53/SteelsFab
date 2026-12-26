@@ -191,12 +191,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return rectangleF;
         }
 
-        public static bool IntersectsWithHavingZeroHeightOrWidth(RectangleF rectangleF0, RectangleF rectangleF1)
+        public static bool IntersectsWithHavingZeroHeightOrWidth(RectangleF boundingRect, RectangleF rectangleF1)
         {
-            bool flag = (!(rectangleF0.Width > 0.0)) ? (rectangleF1.X.EqualsInPrecision4(rectangleF0.X) || rectangleF1.Right.EqualsInPrecision4(rectangleF0.X)) : (IsClearlyLess(rectangleF1.X, rectangleF0.X + rectangleF0.Width) && rectangleF1.Right.GreaterThanInP4(rectangleF0.X));
-            bool flag2 = (!(rectangleF1.Width > 0.0)) ? (rectangleF0.X.EqualsInPrecision4(rectangleF1.X) || rectangleF0.Right.EqualsInPrecision4(rectangleF1.X)) : (IsClearlyLess(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && rectangleF0.Right.GreaterThanInP4(rectangleF1.X));
-            bool flag3 = (!(rectangleF0.Height > 0.0)) ? (rectangleF1.Y.EqualsInPrecision4(rectangleF0.Y) || rectangleF1.Bottom.EqualsInPrecision4(rectangleF0.Y)) : (IsClearlyLess(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && rectangleF1.Bottom.GreaterThanInP4(rectangleF0.Y));
-            bool result = (rectangleF1.Height > 0.0) ? IsClearlyLess(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height) : (rectangleF0.Y.EqualsInPrecision4(rectangleF1.Y) || rectangleF0.Bottom.EqualsInPrecision4(rectangleF1.Y));
+            bool flag = (!(boundingRect.Width > 0.0)) ? (rectangleF1.X.EqualsInPrecision4(boundingRect.X) || rectangleF1.Right.EqualsInPrecision4(boundingRect.X)) : (IsClearlyLess(rectangleF1.X, boundingRect.X + boundingRect.Width) && rectangleF1.Right.GreaterThanInP4(boundingRect.X));
+            bool flag2 = (!(rectangleF1.Width > 0.0)) ? (boundingRect.X.EqualsInPrecision4(rectangleF1.X) || boundingRect.Right.EqualsInPrecision4(rectangleF1.X)) : (IsClearlyLess(boundingRect.X, rectangleF1.X + rectangleF1.Width) && boundingRect.Right.GreaterThanInP4(rectangleF1.X));
+            bool flag3 = (!(boundingRect.Height > 0.0)) ? (rectangleF1.Y.EqualsInPrecision4(boundingRect.Y) || rectangleF1.Bottom.EqualsInPrecision4(boundingRect.Y)) : (IsClearlyLess(rectangleF1.Y, boundingRect.Y + boundingRect.Height) && rectangleF1.Bottom.GreaterThanInP4(boundingRect.Y));
+            bool result = (rectangleF1.Height > 0.0) ? IsClearlyLess(boundingRect.Y, rectangleF1.Y + rectangleF1.Height) : (boundingRect.Y.EqualsInPrecision4(rectangleF1.Y) || boundingRect.Bottom.EqualsInPrecision4(rectangleF1.Y));
             return flag && flag2 && flag3 && result;
         }
 
@@ -239,9 +239,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return unitPoint.X.GreaterOrEqualsInPrecision(rectangleF0.Left, num) && unitPoint.X.LessOrEqualsInPrecision(rectangleF0.Right, num) && unitPoint.Y.GreaterOrEqualsInPrecision(rectangleF0.Top, num) && unitPoint.Y.LessOrEqualsInPrecision(rectangleF0.Bottom, num);
         }
 
-        public static bool IsPointOnOrInsideRectangle(RectangleF rectangleF0, UnitPoint unitPoint, double num)
+        public static bool IsPointOnOrInsideRectangle(RectangleF quadrant, UnitPoint unitPoint, double num)
         {
-            return IsPointInsideRectangle(rectangleF0, unitPoint, num);
+            return IsPointInsideRectangle(quadrant, unitPoint, num);
         }
 
         public static IReadOnlyList<UnitPoint> GetBoundingBoxPoints(RectangleF rectangleF0)
@@ -266,19 +266,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new RectangleF(rotatedPoint.X, rotatedPoint.Y, rotatedPoint2.X - rotatedPoint.X, rotatedPoint3.Y - rotatedPoint.Y);
         }
 
-        public static List<UnitPoint> GetRectanglePoints(RectangleF rectangleF0)
+        public static List<UnitPoint> GetRectanglePoints(RectangleF rectangleF)
         {
-            UnitPoint item = new(rectangleF0.X, rectangleF0.Y);
-            UnitPoint unitPoint = new(rectangleF0.X, rectangleF0.Y + rectangleF0.Height);
-            UnitPoint otherUnitPoint = new(rectangleF0.X + rectangleF0.Width, rectangleF0.Y + rectangleF0.Height);
-            UnitPoint thirdUnitPoint = new(rectangleF0.X + rectangleF0.Width, rectangleF0.Y);
+            UnitPoint item = new(rectangleF.X, rectangleF.Y);
+            UnitPoint unitPoint = new(rectangleF.X, rectangleF.Y + rectangleF.Height);
+            UnitPoint otherUnitPoint = new(rectangleF.X + rectangleF.Width, rectangleF.Y + rectangleF.Height);
+            UnitPoint thirdUnitPoint = new(rectangleF.X + rectangleF.Width, rectangleF.Y);
             List<UnitPoint> list = [item, unitPoint, otherUnitPoint, thirdUnitPoint];
             return list;
         }
 
-        public static RectangleTool GetRectangleTool(RectangleF rectangleF0)
+        public static RectangleTool GetRectangleTool(RectangleF boundingBox)
         {
-            return RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(rectangleF0.Location), rectangleF0.Width, rectangleF0.Height));
+            return RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(boundingBox.Location), boundingBox.Width, boundingBox.Height));
         }
 
         public static RectangleF GetBoundingRectangleIncludingBevel(IReadOnlyList<CAMShapeTool> camShapes)

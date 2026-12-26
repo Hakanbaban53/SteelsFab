@@ -443,9 +443,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             _ = SaveSheet(sheetInfo2);
         }
 
-        public static double CalculateWeight(double double0, double double1, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double camCanvasWidth, double double1, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
-            return CalculateWeight(double0 * double1, materialThickness, materialDensity, eMeasurementUnit0);
+            return CalculateWeight(camCanvasWidth * double1, materialThickness, materialDensity, eMeasurementUnit0);
         }
 
         public static double CalculateWeight(double area, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)

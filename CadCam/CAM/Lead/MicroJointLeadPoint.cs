@@ -448,7 +448,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static void PlaceLeadIn(IDrawObject drawObject, LeadPoint leadPoint, bool flag9, Configuration configuration, bool canUseAlternativeLeadSettings)
         {
             double num = leadPoint.LeadInLength;
-            double num2 = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
+            double cuttingOffset = LeadFormulas.GetCuttingOffset(configuration, leadPoint.IsOuterLead);
             leadPoint.IsLeadInAsArcSelected = false;
             switch (drawObject)
             {
@@ -459,7 +459,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             if (flag9)
                             {
-                                double num5 = 3.0 * num2;
+                                double num5 = 3.0 * cuttingOffset;
                                 num = num5 * 2.0 * 3.14 / 5.0;
                                 double num6 = curveParam.Radius * 2.0;
                                 if (!canUseAlternativeLeadSettings && num6.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
@@ -470,7 +470,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             }
                             else
                             {
-                                double num7 = 3.0 * num2;
+                                double num7 = 3.0 * cuttingOffset;
                                 num = num7 * 2.0 * 3.14 / 5.0;
                             }
                             leadPoint.LeadInLength = num;
@@ -481,8 +481,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.LeadInArcCenterPoint = leadPoint.LiPointOnShape;
                             break;
                         }
-                        double num8 = BevelShapeHelper.GetTransitionBevelOffset(drawObject);
-                        num += num8;
+                        double transitionBevelOffset = BevelShapeHelper.GetTransitionBevelOffset(drawObject);
+                        num += transitionBevelOffset;
                         LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: true);
                         double shapeAngle = lineSegmentFragmentFromCurve.LineParam.Angle;
                         double value6 = shapeAngle + 90.0;
@@ -501,12 +501,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             if (flag9)
                             {
-                                double num3 = 3.0 * num2;
+                                double num3 = 3.0 * cuttingOffset;
                                 num = num3 * 2.0 * 3.14 / 5.0;
                             }
                             else
                             {
-                                num = 2.0 * num2;
+                                num = 2.0 * cuttingOffset;
                             }
                             leadPoint.LeadInLength = num;
                         }

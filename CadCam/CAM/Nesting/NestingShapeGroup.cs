@@ -37,9 +37,9 @@ namespace SteelsFab.CadCam.CAM.Nesting
             set => sizeF = value;
         }
 
-        public NestingShapeGroup(List<CAMShapeTool> list1)
+        public NestingShapeGroup(List<CAMShapeTool> shapes)
         {
-            Shapes = list1;
+            Shapes = shapes;
             value2 = TotalArea();
         }
 
@@ -53,21 +53,21 @@ namespace SteelsFab.CadCam.CAM.Nesting
             return area;
         }
 
-        public NestingShapeGroup(CAMShapeTool camshapeTool0, int int1)
+        public NestingShapeGroup(CAMShapeTool camshapeTool0, int possibleQuantity)
         {
             Shapes = [camshapeTool0];
             value2 = TotalArea();
-            PossibleQuantity = int1;
+            PossibleQuantity = possibleQuantity;
         }
 
-        public void CreatePair(double distanceBetweenShapes, RectangleF rectangleF0, CancellationToken cancellationToken0)
+        public void CreatePair(double distanceBetweenShapes, RectangleF sheet, CancellationToken cancellationToken0)
         {
             if (!IsPairCreated)
             {
                 IsPairCreated = true;
                 if (PossibleQuantity > 1)
                 {
-                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], distanceBetweenShapes, rectangleF0, PossibleQuantity, cancellationToken0);
+                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], distanceBetweenShapes, sheet, PossibleQuantity, cancellationToken0);
                     value2 = TotalArea();
                 }
             }

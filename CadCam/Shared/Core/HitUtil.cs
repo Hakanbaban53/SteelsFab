@@ -28,12 +28,12 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeClosed
         }
 
-        public static double Angle2D(double double0, double double1, double double2, double double3)
+        public static double Angle2D(double unitPointX, double unitPointY, double otherUnitPointX, double otherUnitPointY)
         {
-            double num = Math.Atan2(double1, double0);
-            double num2 = Math.Atan2(double3, double2);
+            double num = Math.Atan2(unitPointY, unitPointX);
+            double angleRadians = Math.Atan2(otherUnitPointY, otherUnitPointX);
             double twopi;
-            for (twopi = num2 - num; twopi > Math.PI; twopi -= Common.TWOPI)
+            for (twopi = angleRadians - num; twopi > Math.PI; twopi -= Common.TWOPI)
             {
             }
             for (; twopi < -Math.PI; twopi += Common.TWOPI)
@@ -54,9 +54,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
             double num2 = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
             double ratio = Math.Clamp(radius / num, -1.0, 1.0);
-            double num3 = Math.Asin(ratio);
+            double angleRadians = Math.Asin(ratio);
             double num4 = Math.Acos(ratio);
-            double angle = (Math.PI / 2.0) + (num2 - num3);
+            double angle = (Math.PI / 2.0) + (num2 - angleRadians);
             if (bool0)
             {
                 angle = num2 - num4;
@@ -64,16 +64,16 @@ namespace SteelsFab.CadCam.Shared.Core
             return LineEndpointFloating(firstUnitPoint, angle, radius, roundToWhole: false);
         }
 
-        public static UnitPoint LineEndpointFloatingNoRoundOff(double xWhole, double yWhole, double double2, double double3)
+        public static UnitPoint LineEndpointFloatingNoRoundOff(double xWhole, double yWhole, double angle, double segmentLength)
         {
-            double num = Math.Cos(double2) * double3;
-            double num2 = Math.Sin(double2) * double3;
+            double num = Math.Cos(angle) * segmentLength;
+            double num2 = Math.Sin(angle) * segmentLength;
             return new UnitPoint(xWhole + num, yWhole + num2);
         }
 
-        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double double0, double offsetBy)
+        public static UnitPoint LineEndpoint(UnitPoint unitPoint, double direction, double offsetBy)
         {
-            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, double0, offsetBy);
+            return LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, direction, offsetBy);
         }
 
         public static UnitPoint LineEndpoint(UnitPoint unitPoint, double num, double offsetBy, bool bool0)
@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return new UnitPoint(xWhole + num3, yWhole + num4);
         }
 
-        public static bool IsPointOnBezierCurve(UnitPoint startPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint endPoint, UnitPoint point, double double0)
+        public static bool IsPointOnBezierCurve(UnitPoint startPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint endPoint, UnitPoint point, double hitWidth)
         {
             double x = startPoint.X;
             double y = startPoint.Y;
@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     double value6 = (x * num2 * num2 * num2) + (x2 * 3.0 * num2 * num2 * num3) + (x3 * 3.0 * num2 * num3 * num3) + (x4 * num3 * num3 * num3);
                     double value7 = (y * num2 * num2 * num2) + (y2 * 3.0 * num2 * num2 * num3) + (num * 3.0 * num2 * num3 * num3) + (y3 * num3 * num3 * num3);
-                    if (CircleHelper.PointInPoint(new UnitPoint(value6, value7), point, double0))
+                    if (CircleHelper.PointInPoint(new UnitPoint(value6, value7), point, hitWidth))
                     {
                         break;
                     }

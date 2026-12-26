@@ -25,13 +25,13 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public short Color { get; set; }
 
-        public Arc(double double8, double double9, double double10, double double11, double double12, string string3, short short1, string? string4 = "")
-            : base(CommonEnums.EDXFSections.ARC.ToString(), string3)
+        public Arc(double double8, double double9, double radius, double double11, double double12, string layer, short short1, string? string4 = "")
+            : base(CommonEnums.EDXFSections.ARC.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double8);
             AddReplace(20, double9);
-            AddReplace(40, double10);
+            AddReplace(40, radius);
             AddReplace(50, double11);
             AddReplace(51, double12);
             AddReplace(62, short1);
@@ -41,15 +41,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        public Arc(double double8, double double9, double double10, double double11, double double12, short short1, string string3 = "")
+        public Arc(double double8, double double9, double radius, double startAngle, double endAngle, short short1, string comment = "")
         {
             X = double8;
             Y = double9;
-            Radius = double10;
-            StartAngle = double11;
-            EndAngle = double12;
+            Radius = radius;
+            StartAngle = startAngle;
+            EndAngle = endAngle;
             Color = short1;
-            Comment = string3;
+            Comment = comment;
         }
 
         public static Arc DxfArcRead(Reader reader)

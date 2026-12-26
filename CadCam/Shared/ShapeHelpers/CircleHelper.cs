@@ -104,16 +104,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint(firstUnitPoint.XWhole + num2, firstUnitPoint.YWhole + num3);
         }
 
-        public static int CircleCirlceIntersects(double double0, double double1, double firstRadius, double xWhole, double yWhole, double secondRadius, ref double double6, ref double double7, ref double double8, ref double double9)
+        public static int CircleCirlceIntersects(double centerPointX, double centerPointY, double firstRadius, double xWhole, double yWhole, double secondRadius, ref double double6, ref double double7, ref double double8, ref double double9)
         {
-            double0 = double0.RoundToSmallPrecision();
-            double1 = double1.RoundToSmallPrecision();
+            centerPointX = centerPointX.RoundToSmallPrecision();
+            centerPointY = centerPointY.RoundToSmallPrecision();
             firstRadius = firstRadius.RoundToSmallPrecision();
             xWhole = xWhole.RoundToSmallPrecision();
             yWhole = yWhole.RoundToSmallPrecision();
             secondRadius = secondRadius.RoundToSmallPrecision();
-            double num = xWhole - double0;
-            double num2 = yWhole - double1;
+            double num = xWhole - centerPointX;
+            double num2 = yWhole - centerPointY;
             double num3 = Math.Sqrt(Math.Pow(num2, 2.0) + Math.Pow(num, 2.0));
             if (num3 == 0.0)
             {
@@ -128,8 +128,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return -1;
             }
             double num4 = ((firstRadius * firstRadius) - (secondRadius * secondRadius) + (num3 * num3)) / (2.0 * num3);
-            double num5 = double0 + (num * num4 / num3);
-            double num6 = double1 + (num2 * num4 / num3);
+            double num5 = centerPointX + (num * num4 / num3);
+            double num6 = centerPointY + (num2 * num4 / num3);
             double num7 = Math.Sqrt(Math.Pow(firstRadius, 2.0) - Math.Pow(num4, 2.0));
             double num8 = (0.0 - num2) * (num7 / num3);
             double num9 = num * (num7 / num3);
@@ -140,7 +140,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return 1;
         }
 
-        public static int CircleLineIntersects(double xWhole, double yWhole, double radius, double double3, double double4, double double5, double double6, ref double double7, ref double double8, ref double double9, ref double double10)
+        public static int CircleLineIntersects(double xWhole, double yWhole, double radius, double double3, double double4, double double5, double double6, ref double double7, ref double double8, ref double secondX, ref double secondY)
         {
             double num = double5 - double3;
             double num2 = double6 - double4;
@@ -171,18 +171,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return 1;
             }
-            double9 = double3 + (num13 * num);
-            double10 = double4 + (num13 * num2);
+            secondX = double3 + (num13 * num);
+            secondY = double4 + (num13 * num2);
             return 2;
         }
 
-        public static int FindLineCircleIntersections(double double0, double double1, double radius, double double3, double double4, double double5, double double6, ref double double7, ref double firstY, ref double secondX, ref double secondY)
+        public static int FindLineCircleIntersections(double centerPointX, double centerPointY, double radius, double double3, double double4, double double5, double double6, ref double firstX, ref double firstY, ref double secondX, ref double secondY)
         {
             double num = double5 - double3;
             double num2 = double6 - double4;
             double num3 = (num * num) + (num2 * num2);
-            double num4 = 2.0 * ((num * (double3 - double0)) + (num2 * (double4 - double1)));
-            double num5 = ((double3 - double0) * (double3 - double0)) + ((double4 - double1) * (double4 - double1)) - (radius * radius);
+            double num4 = 2.0 * ((num * (double3 - centerPointX)) + (num2 * (double4 - centerPointY)));
+            double num5 = ((double3 - centerPointX) * (double3 - centerPointX)) + ((double4 - centerPointY) * (double4 - centerPointY)) - (radius * radius);
             double value = (num4 * num4) - (4.0 * num3 * num5);
             value = Math.Round(value, 6);
             if ((num3 <= 1E-07) | (value < 0.0))
@@ -193,12 +193,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             if (value == 0.0)
             {
                 num6 = (0.0 - num4) / (2.0 * num3);
-                double7 = double3 + (num6 * num);
+                firstX = double3 + (num6 * num);
                 firstY = double4 + (num6 * num2);
                 return 1;
             }
             num6 = (0.0 - num4 + Math.Sqrt(value)) / (2.0 * num3);
-            double7 = double3 + (num6 * num);
+            firstX = double3 + (num6 * num);
             firstY = double4 + (num6 * num2);
             num6 = (0.0 - num4 - Math.Sqrt(value)) / (2.0 * num3);
             secondX = double3 + (num6 * num);

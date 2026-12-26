@@ -282,9 +282,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
                 {
                     UnitPoint[] points = ShapeParam.Points;
-                    foreach (UnitPoint point4 in points)
+                    foreach (UnitPoint point in points)
                     {
-                        list.Add(new VertexSnapPoint(this, point4));
+                        list.Add(new VertexSnapPoint(this, point));
                     }
                 }
                 else
@@ -300,9 +300,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             List<ISnapPoint> list = [];
             UnitPoint[] points = ShapeParam.Points;
-            foreach (UnitPoint point4 in points)
+            foreach (UnitPoint point in points)
             {
-                list.Add(new VertexSnapPoint(this, point4));
+                list.Add(new VertexSnapPoint(this, point));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
         }

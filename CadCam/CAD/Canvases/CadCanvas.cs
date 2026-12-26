@@ -22,9 +22,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         public Collection<TemporaryTrackPointData> TemporaryTrackPointData { get; } = [];
 
-        public void AddCadImage(string filePath, RectangleF rectangleF2)
+        public void AddCadImage(string filePath, RectangleF boundingRectangle)
         {
-            ImageTool? pending = ImageTool.GetImageTool(new ImageParameter(filePath, rectangleF2));
+            ImageTool? pending = ImageTool.GetImageTool(new ImageParameter(filePath, boundingRectangle));
             try
             {
                 if (pending != null)
@@ -264,16 +264,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 : CommonEnums.SnapPointMode.Calculative;
         }
 
-        public void ShowTrackingObjectDetails(double double0, double num, string uIMessage)
+        public void ShowTrackingObjectDetails(double naN, double num, string uIMessage)
         {
             string text = string.Empty;
             if (num.GreaterThanInP4(0.0))
             {
                 text = $"{uIMessage}: {num.RoundToThreePrecision().ToString(CurrentUICulture)} {ConfigurationSettings.MeasurementUnit}";
             }
-            if (!double.IsNaN(double0))
+            if (!double.IsNaN(naN))
             {
-                string angle = double0.RoundToThreePrecision().ToString(CurrentUICulture);
+                string angle = naN.RoundToThreePrecision().ToString(CurrentUICulture);
                 text = (!string.IsNullOrEmpty(text)) ? string.Format(CurrentUICulture, "{0} | {1}: {2}{3}", text, CommonFunction.GetUIMessage("ANGLE"), angle, '°') : string.Format(CurrentUICulture, "{0}: {1}{2}", CommonFunction.GetUIMessage("ANGLE"), angle, '°');
             }
             if (!string.IsNullOrEmpty(text))

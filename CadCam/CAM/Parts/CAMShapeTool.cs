@@ -218,11 +218,11 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
         }
 
-        public void MoveShape(PointF pointF0, RectangleF rectangleF0)
+        public void MoveShape(PointF pointF0, RectangleF boundingBox)
         {
-            if (rectangleF0.Location.X != pointF0.X || rectangleF0.Location.Y != pointF0.Y)
+            if (boundingBox.Location.X != pointF0.X || boundingBox.Location.Y != pointF0.Y)
             {
-                UnitPoint offSet = new(0.0 - rectangleF0.Location.X, 0.0 - rectangleF0.Location.Y);
+                UnitPoint offSet = new(0.0 - boundingBox.Location.X, 0.0 - boundingBox.Location.Y);
                 offSet += new UnitPoint(pointF0.X, pointF0.Y);
                 Move(offSet);
             }
@@ -1451,17 +1451,17 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 fourthCloseShapes = [.. fourthCloseShapes.Select(inner => (CloseShapeTool)inner.Clone())];
             }
-            List<CloseShapeTool> list4 = CAMShapeParam.OpenShapes;
-            if (cloneShapes && !list4.IsNullOrEmpty())
+            List<CloseShapeTool> closeShapeTools = CAMShapeParam.OpenShapes;
+            if (cloneShapes && !closeShapeTools.IsNullOrEmpty())
             {
-                list4 = [.. list4.Select(inner => (CloseShapeTool)inner.Clone())];
+                closeShapeTools = [.. closeShapeTools.Select(inner => (CloseShapeTool)inner.Clone())];
             }
             List<IDrawObject> drawObjects = CAMShapeParam.CommonCutObjects;
             if (cloneShapes && !drawObjects.IsNullOrEmpty())
             {
                 drawObjects = [.. drawObjects.Select(drawObject => drawObject.Clone())];
             }
-            CAMShapeTool? cAMShapeTool = CreateCAMShape(otherCloseShapes, fourthCloseShapes, list4, drawObjects);
+            CAMShapeTool? cAMShapeTool = CreateCAMShape(otherCloseShapes, fourthCloseShapes, closeShapeTools, drawObjects);
             if (cAMShapeTool == null)
             {
                 return null;

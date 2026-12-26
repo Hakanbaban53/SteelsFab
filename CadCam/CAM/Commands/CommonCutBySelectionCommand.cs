@@ -563,13 +563,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            foreach (IDrawObject item2 in thirdDrawingObjects)
+            foreach (IDrawObject thirdDrawingObject in thirdDrawingObjects)
             {
-                if (item2.ShapeParam.IsGenerated)
+                if (thirdDrawingObject.ShapeParam.IsGenerated)
                 {
                     continue;
                 }
-                UnitPoint[] polylinePoints2 = item2.GetPolylinePoints(isAllPoints: false);
+                UnitPoint[] polylinePoints2 = thirdDrawingObject.GetPolylinePoints(isAllPoints: false);
                 UnitPoint[] unitPoints = polylinePoints2;
                 for (int num12 = 0; num12 < unitPoints.Length; num12++)
                 {
@@ -837,9 +837,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             for (int num = 0; num < firstCamShapes.Count; num++)
             {
                 CAMShapeTool cAMShapeTool = firstCamShapes[num];
-                for (int num2 = 0; num2 < secondCamShapes.Count; num2++)
+                for (int index = 0; index < secondCamShapes.Count; index++)
                 {
-                    CAMShapeTool cAMShapeTool2 = secondCamShapes[num2];
+                    CAMShapeTool cAMShapeTool2 = secondCamShapes[index];
                     UnitPoint centerOfGravityPoint = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CenterOfGravityPoint;
                     if (!cAMShapeTool.IsIntersectWith(cAMShapeTool2))
                     {
@@ -957,8 +957,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         _ = otherLines.Remove(lineTool6);
                     });
                     List<LineTool> fourthLines = [.. thirdLines];
-                    List<LineTool> list4 = [lineTool];
-                    List<LineTool> list5 = list4;
+                    List<LineTool> lineTools = [lineTool];
+                    List<LineTool> list5 = lineTools;
                     while (true)
                     {
                         bool flag = false;

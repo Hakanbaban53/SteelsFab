@@ -44,9 +44,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                     List<CloseShapeTool> closedShapeInnerObjects = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects;
                     if (closedShapeInnerObjects != null && closedShapeInnerObjects.Count != 0)
                     {
-                        for (int num2 = 0; num2 < closedShapeInnerObjects.Count; num2++)
+                        for (int index = 0; index < closedShapeInnerObjects.Count; index++)
                         {
-                            closedShapeInnerObjects[num2]?.Children.Clear();
+                            closedShapeInnerObjects[index]?.Children.Clear();
                         }
                     }
                 }
@@ -929,7 +929,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     drawObjects = [.. drawObjects.Where(drawObject2 => drawObject2.OperationMode.Mode != CommonEnums.EOperationMode.Loop)];
                 }
                 List<UnitPoint> list = [];
-                List<Tuple<IDrawObject, List<UnitPoint>>> list2 = [];
+                List<Tuple<IDrawObject, List<UnitPoint>>> tuples = [];
                 for (int num = 0; num < drawObjects.Count; num++)
                 {
                     IDrawObject drawObject = drawObjects[num];
@@ -939,7 +939,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         if (polylinePoints != null && polylinePoints.Length != 0)
                         {
                             list.AddRange([.. polylinePoints]);
-                            list2.Add(Tuple.Create(drawObject, polylinePoints.ToList()));
+                            tuples.Add(Tuple.Create(drawObject, polylinePoints.ToList()));
                         }
                     }
                 }
@@ -948,14 +948,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                     list = [.. list.Distinct()];
                     list = SortByCoordinates(leadLocationStrategy, list, 6);
                     List<IDrawObject> otherDrawObjects = [];
-                    for (int num2 = 0; num2 < list.Count; num2++)
+                    for (int index = 0; index < list.Count; index++)
                     {
-                        UnitPoint otherUnitPoint = list[num2];
+                        UnitPoint otherUnitPoint = list[index];
                         if (otherUnitPoint.IsEmpty || otherUnitPoint == UnitPoint.Empty)
                         {
                             continue;
                         }
-                        List<Tuple<IDrawObject, List<UnitPoint>>> list4 = [.. list2.Where(pair => pair.Item2.Exists(point4 => point4.EqualsInPrecision4(otherUnitPoint)))];
+                        List<Tuple<IDrawObject, List<UnitPoint>>> list4 = [.. tuples.Where(pair => pair.Item2.Exists(point4 => point4.EqualsInPrecision4(otherUnitPoint)))];
                         if (list4 == null || list4.Count == 0)
                         {
                             continue;
@@ -964,7 +964,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             Tuple<IDrawObject, List<UnitPoint>> tuple = list4.First();
                             otherDrawObjects.Add(tuple.Item1);
-                            _ = list2.Remove(tuple);
+                            _ = tuples.Remove(tuple);
                             continue;
                         }
                         RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(list4.Select(pair2 => pair2.Item1).ToList());
@@ -1007,7 +1007,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 Tuple<IDrawObject, List<UnitPoint>> tuple4 = list5.First();
                                 otherDrawObjects.Add(tuple4.Item1);
-                                _ = list2.Remove(tuple4);
+                                _ = tuples.Remove(tuple4);
                                 continue;
                             }
                             List<Tuple<Tuple<IDrawObject, List<UnitPoint>>, double>> list6 = [];
@@ -1021,14 +1021,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                             if (tuple6 != null)
                             {
                                 otherDrawObjects.Add(tuple6.Item1.Item1);
-                                _ = list2.Remove(tuple6.Item1);
+                                _ = tuples.Remove(tuple6.Item1);
                             }
                         }
                         else
                         {
                             Tuple<IDrawObject, List<UnitPoint>> tuple7 = list4.First();
                             otherDrawObjects.Add(tuple7.Item1);
-                            _ = list2.Remove(tuple7);
+                            _ = tuples.Remove(tuple7);
                         }
                     }
                     return otherDrawObjects != null && otherDrawObjects.Count != 0 ? otherDrawObjects : drawObjects;
@@ -1049,8 +1049,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy2:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double value6 = firstUnitPoint.Y - secondUnitPoint.Y;
-                            return value6.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.TopRight : CommonEnums.LeadLocationStrategy.BottomRight;
+                            double deltaY = firstUnitPoint.Y - secondUnitPoint.Y;
+                            return deltaY.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.TopRight : CommonEnums.LeadLocationStrategy.BottomRight;
                         }
                         return CommonEnums.LeadLocationStrategy.TopRight;
                     case CommonEnums.CuttingStrategy.Strategy3:
@@ -1058,8 +1058,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     case CommonEnums.CuttingStrategy.Strategy4:
                         if (!secondUnitPoint.IsEmpty && !(secondUnitPoint == UnitPoint.Empty))
                         {
-                            double value7 = firstUnitPoint.X - secondUnitPoint.X;
-                            return value7.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
+                            double deltaX = firstUnitPoint.X - secondUnitPoint.X;
+                            return deltaX.GreaterThanInP4(0.0) ? CommonEnums.LeadLocationStrategy.BottomRight : CommonEnums.LeadLocationStrategy.BottomLeft;
                         }
                         return CommonEnums.LeadLocationStrategy.BottomRight;
                     case CommonEnums.CuttingStrategy.Strategy5:

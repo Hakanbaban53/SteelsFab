@@ -71,15 +71,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             dialog.Close();
         }
 
-        protected virtual IDrawObject? GetDrawingObjectToMeasure(UnitPoint unitPoint1, CommonCanvas wpfcommonCanvas1)
+        protected virtual IDrawObject? GetDrawingObjectToMeasure(UnitPoint point, CommonCanvas wpfcommonCanvas1)
         {
-            if (!unitPoint1.IsEmpty && wpfcommonCanvas1 != null)
+            if (!point.IsEmpty && wpfcommonCanvas1 != null)
             {
                 if (wpfcommonCanvas1 is CadCanvas)
                 {
                     foreach (IDrawObject activeDrawingObject in wpfcommonCanvas1.DataModel.ActiveDrawingObjects)
                     {
-                        if (activeDrawingObject.PointInObject(wpfcommonCanvas1, unitPoint1))
+                        if (activeDrawingObject.PointInObject(wpfcommonCanvas1, point))
                         {
                             return activeDrawingObject;
                         }
@@ -87,7 +87,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else if (wpfcommonCanvas1 is CamCanvas camCanvas)
                 {
-                    return ShapeFinder.FindBorderHit(camCanvas, unitPoint1)?.CamShape;
+                    return ShapeFinder.FindBorderHit(camCanvas, point)?.CamShape;
                 }
             }
             return null;

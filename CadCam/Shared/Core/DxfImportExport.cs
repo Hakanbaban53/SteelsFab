@@ -898,7 +898,7 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(entity0);
             Text text = (Text)entity0;
             string textString = text.TextString;
-            UnitPoint point4 = new(text.X, text.Y);
+            UnitPoint point = new(text.X, text.Y);
             UnitPoint unitPoint = new(text.SecondAlignmentX, text.SecondAlignmentY);
             if (string.IsNullOrEmpty(textString))
             {
@@ -906,11 +906,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (text.HorizontalAlignment != 0 || text.VerticalAlignment != 0)
             {
-                point4 = unitPoint;
+                point = unitPoint;
             }
-            point4 = OCSToWCSUtil.ConvertOCSToWCS(point4, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
+            point = OCSToWCSUtil.ConvertOCSToWCS(point, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
             double x = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(text.Angle, 0.0), text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ).X;
-            TextParameter textParameter = new(point4)
+            TextParameter textParameter = new(point)
             {
                 Angle = x,
                 ObliqueAngle = text.ObliqueAngle,
@@ -1643,15 +1643,15 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 num *= 0.75;
             }
-            UnitPoint point4 = new(text.X, text.Y);
+            UnitPoint point = new(text.X, text.Y);
             UnitPoint unitPoint = new(text.SecondAlignmentX, text.SecondAlignmentY);
             if (text.HorizontalAlignment != 0 || text.VerticalAlignment != 0)
             {
-                point4 = unitPoint;
+                point = unitPoint;
             }
-            point4 = OCSToWCSUtil.ConvertOCSToWCS(point4, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
+            point = OCSToWCSUtil.ConvertOCSToWCS(point, text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ);
             double x = OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(text.Angle, 0.0), text.ExtrusionX, text.ExtrusionY, text.ExtrusionZ).X;
-            TextParameter textParameter = new(point4, Common.DecodeEncodedNonAsciiCharacters(textString))
+            TextParameter textParameter = new(point, Common.DecodeEncodedNonAsciiCharacters(textString))
             {
                 Angle = x,
                 FontSize = num
@@ -1659,10 +1659,10 @@ namespace SteelsFab.CadCam.Shared.Core
             TextParameter textParameter2 = textParameter;
             if (tables0 != null && !string.IsNullOrEmpty(text.StyleName))
             {
-                string text2 = GetStyleFontName(tables0, text.StyleName);
-                if (!string.IsNullOrEmpty(text2))
+                string styleFontName = GetStyleFontName(tables0, text.StyleName);
+                if (!string.IsNullOrEmpty(styleFontName))
                 {
-                    textParameter2.TextFont = new CadFont(text2.Replace(".ttf", string.Empty, StringComparison.Ordinal), (float)num);
+                    textParameter2.TextFont = new CadFont(styleFontName.Replace(".ttf", string.Empty, StringComparison.Ordinal), (float)num);
                 }
             }
             if (!bool0)

@@ -8,10 +8,10 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoCommonCut(UnitPoint unitPoint0, IEnumerable<IDrawObject> ienumerable0, IEnumerable<IDrawObject> ienumerable1, IEnumerable<IDrawObject> ienumerable2, int int0, int int1) : IUndoRedoBase
+    internal class UndoRedoCommonCut(UnitPoint offset, IEnumerable<IDrawObject> ienumerable0, IEnumerable<IDrawObject> ienumerable1, IEnumerable<IDrawObject> ienumerable2, int oldGroupId, int int1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly int _oldGroupId = int0;
+        private readonly int _oldGroupId = oldGroupId;
 
         [ProtoMember(2)]
         private readonly int _newGroupId = int1;
@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private readonly List<IDrawObject> _commonObjectsIgnore = [.. ienumerable2];
 
         [ProtoMember(6)]
-        private UnitPoint _offset = unitPoint0;
+        private UnitPoint _offset = offset;
 
         public bool DoUndo(ICanvas canvas)
         {

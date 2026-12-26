@@ -276,7 +276,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (firstLine != null && item.ObjectType == CommonEnums.EShape.Ellipse)
                     {
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, bool0: false, bool1: true);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: false, onShapeOnly: true);
                         if (intersectionPoint != null && intersectionPoint.Count != 0)
                         {
                             list.AddRange(intersectionPoint);
@@ -342,7 +342,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (drawObject.ObjectType == CommonEnums.EShape.Arc && item.ObjectType == CommonEnums.EShape.Ellipse)
                     {
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, bool0: true, bool1: true);
+                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: true, onShapeOnly: true);
                         if (intersectionPoint2 != null && intersectionPoint2.Count != 0)
                         {
                             list.AddRange(intersectionPoint2);
@@ -384,7 +384,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             if (firstArc != null && item.ObjectType == CommonEnums.EShape.Ellipse)
                             {
-                                List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, bool0: true, bool1: true);
+                                List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: true, onShapeOnly: true);
                                 if (intersectionPoint3 != null && intersectionPoint3.Count != 0)
                                 {
                                     list.AddRange(intersectionPoint3);
@@ -438,7 +438,7 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                             else if (drawObject.ObjectType == CommonEnums.EShape.Circle && item.ObjectType == CommonEnums.EShape.Ellipse)
                             {
-                                List<UnitPoint> intersectionPoint4 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, bool0: false, bool1: true);
+                                List<UnitPoint> intersectionPoint4 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: false, onShapeOnly: true);
                                 if (intersectionPoint4 != null && intersectionPoint4.Count != 0)
                                 {
                                     list.AddRange(intersectionPoint4);
@@ -486,7 +486,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && item.ObjectType == CommonEnums.EShape.Ellipse)
                                     {
-                                        List<UnitPoint> intersectionPoint5 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, bool0: true, bool1: true);
+                                        List<UnitPoint> intersectionPoint5 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: true);
                                         if (intersectionPoint5 != null && intersectionPoint5.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint5);
@@ -494,7 +494,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && secondLine != null)
                                     {
-                                        List<UnitPoint> intersectionPoint6 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, bool0: true, bool1: false);
+                                        List<UnitPoint> intersectionPoint6 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: false);
                                         if (intersectionPoint6 != null && intersectionPoint6.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint6);
@@ -502,7 +502,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && (item.ObjectType == CommonEnums.EShape.Arc || item.ObjectType == CommonEnums.EShape.Arc2 || item.ObjectType == CommonEnums.EShape.Arc3))
                                     {
-                                        List<UnitPoint> intersectionPoint7 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, bool0: true, bool1: true);
+                                        List<UnitPoint> intersectionPoint7 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: true);
                                         if (intersectionPoint7 != null && intersectionPoint7.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint7);
@@ -510,7 +510,7 @@ namespace SteelsFab.CadCam.Shared.Core
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && item.ObjectType == CommonEnums.EShape.Circle)
                                     {
-                                        List<UnitPoint> intersectionPoint8 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, bool0: true, bool1: false);
+                                        List<UnitPoint> intersectionPoint8 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: false);
                                         if (intersectionPoint8 != null && intersectionPoint8.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint8);

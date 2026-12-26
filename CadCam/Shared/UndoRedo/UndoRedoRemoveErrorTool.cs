@@ -14,10 +14,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private readonly ICanvasLayer _CanvasLayer;
 
-        public UndoRedoRemoveErrorTool(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> list0)
+        public UndoRedoRemoveErrorTool(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> drawObjects)
         {
             _CanvasLayer = icanvasLayer0;
-            _ErrorTools = [.. list0];
+            _ErrorTools = [.. drawObjects];
         }
 
         public UndoRedoRemoveErrorTool(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)

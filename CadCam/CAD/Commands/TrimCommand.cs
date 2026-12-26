@@ -370,12 +370,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             List<LineTool> lines = [.. list.Select(parameter => (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, parameter))];
             int num = -1;
-            for (int num2 = 0; num2 < lines.Count; num2++)
+            for (int index = 0; index < lines.Count; index++)
             {
-                LineTool otherLine = lines[num2];
+                LineTool otherLine = lines[index];
                 if (otherLine.GetPointInShape(CurrentCanvas, MousePoint))
                 {
-                    num = num2;
+                    num = index;
                     break;
                 }
             }
@@ -923,12 +923,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             double num2 = arcParameter.StartAngle.Round(2);
             double num3 = arcParameter.EndAngle.Round(2);
-            for (int num4 = 0; num4 < list3.Count; num4++)
+            for (int index = 0; index < list3.Count; index++)
             {
-                double num5 = list3[num4].Round(2);
+                double num5 = list3[index].Round(2);
                 if (num5 < num2 && num5 + 360.0 <= num3)
                 {
-                    list3[num4] += 360.0;
+                    list3[index] += 360.0;
                 }
             }
             List<double> list4 = [.. list3.OrderBy(value6 => value6)];

@@ -9,10 +9,10 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoShapeModify(string string0, string string1, List<IDrawObject> list0) : IUndoRedoBase
+    internal class UndoRedoShapeModify(string uniqueID, string string1, List<IDrawObject> drawObjects) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly string _camShapeUniqId = string0;
+        private readonly string _camShapeUniqId = uniqueID;
 
         [ProtoMember(2)]
         private readonly string _closeShapeId = string1;
@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private List<IDrawObject>? _modifiedShapes;
 
         [ProtoMember(4, AsReference = true)]
-        private List<IDrawObject> _originalShapes = list0;
+        private List<IDrawObject> _originalShapes = drawObjects;
 
         public bool DoUndo(ICanvas canvas)
         {

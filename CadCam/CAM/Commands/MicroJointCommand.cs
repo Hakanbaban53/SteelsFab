@@ -219,7 +219,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return result;
         }
 
-        private List<IDrawObject>? SplitForMicroJoint(ICanvas canvas, List<IDrawObject> drawingObjects, UnitPoint point4, double microJointLength)
+        private List<IDrawObject>? SplitForMicroJoint(ICanvas canvas, List<IDrawObject> drawingObjects, UnitPoint point, double microJointLength)
         {
             double num = microJointLength / 2.0;
             int num2 = -1;
@@ -245,7 +245,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             for (int j = 0; j < drawingObjects.Count; j++)
             {
                 IDrawObject otherDrawObject = drawingObjects[j];
-                if (CanTakeMicroJoint(otherDrawObject) && otherDrawObject.PointInObject(canvas, point4))
+                if (CanTakeMicroJoint(otherDrawObject) && otherDrawObject.PointInObject(canvas, point))
                 {
                     num2 = j;
                     break;
@@ -265,8 +265,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             int num4 = num3;
             IDrawObject drawObject2 = drawingObjects[num2];
-            point4 = MicroJointEndPoint(drawObject2, point4);
-            List<IDrawObject> drawObjects = SplitAtPoint(drawObject2, ref point4);
+            point = MicroJointEndPoint(drawObject2, point);
+            List<IDrawObject> drawObjects = SplitAtPoint(drawObject2, ref point);
             if (drawObjects.IsNullOrEmpty())
             {
                 return null;
@@ -279,14 +279,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (drawObjects.Count == 1)
             {
                 UnitPoint[] polylinePoints = drawingObjects[num4].GetPolylinePoints(isAllPoints: false);
-                if (IsAtHit(polylinePoints.First(), point4) || IsAtHit(polylinePoints.Last(), point4))
+                if (IsAtHit(polylinePoints.First(), point) || IsAtHit(polylinePoints.Last(), point))
                 {
                     num6 = num2;
                     num2 = num4;
                     num4 = (num2 == 0) ? (drawingObjects.Count - 1) : (num2 - 1);
                 }
             }
-            double num7 = num5;
+            double length = num5;
             int num8 = 0;
             List<IDrawObject> list = [];
             for (int k = num6; k < drawingObjects.Count; k++)
@@ -301,7 +301,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         break;
                     }
-                    num7 -= num9;
+                    length -= num9;
                     num6 = k;
                     list.Add(thirdDrawObject);
                     continue;
@@ -323,7 +323,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             break;
                         }
-                        num7 -= num10;
+                        length -= num10;
                         num6 = l;
                         list.Add(fourthDrawObject);
                         continue;
@@ -332,7 +332,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             IDrawObject drawObject5 = drawingObjects[num8];
-            UnitPoint unitPoint = point4;
+            UnitPoint unitPoint = point;
             if (num8 != num2 + 1)
             {
                 UnitPoint empty = UnitPoint.Empty;
@@ -342,7 +342,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     unitPoint = empty;
                 }
             }
-            UnitPoint otherUnitPoint = FindMicroJointStart(drawingObjects[num8], num7, unitPoint);
+            UnitPoint otherUnitPoint = FindMicroJointStart(drawingObjects[num8], length, unitPoint);
             List<IDrawObject> otherDrawObjects = SplitAtPoint(drawingObjects[num8], ref otherUnitPoint);
             num4 = (num8 == 0) ? (drawingObjects.Count - 1) : (num8 - 1);
             KeepContourDirection(drawingObjects[num4], ref otherDrawObjects);
@@ -415,7 +415,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             drawObject5 = drawingObjects[num12];
-            unitPoint = MicroJointEndPoint(drawObject5, point4);
+            unitPoint = MicroJointEndPoint(drawObject5, point);
             if (num12 != num2)
             {
                 UnitPoint empty2 = UnitPoint.Empty;
@@ -620,9 +620,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CircleParameter circleParameter = (CircleParameter)drawObject2.ShapeParam;
                         double lineAngle = LineHelper.LineAngle(circleParameter.CenterPoint, unitPoint);
-                        double num4 = lineAngle + 180.0;
-                        drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(circleParameter.CenterPoint, circleParameter.Radius, lineAngle, num4));
-                        shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(circleParameter.CenterPoint, circleParameter.Radius, num4, lineAngle));
+                        double eAngle = lineAngle + 180.0;
+                        drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(circleParameter.CenterPoint, circleParameter.Radius, lineAngle, eAngle));
+                        shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(circleParameter.CenterPoint, circleParameter.Radius, eAngle, lineAngle));
                         break;
                     }
                 case CommonEnums.EShape.Arc:
@@ -856,7 +856,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint[] polylinePoints = firstDrawObject.GetPolylinePoints(isAllPoints: false);
             UnitPoint[] polylinePoints2 = secondDrawObject.GetPolylinePoints(isAllPoints: false);
             UnitPoint result = polylinePoints.First();
-            UnitPoint result2 = polylinePoints.Last();
+            UnitPoint firstUnitPoint = polylinePoints.Last();
             UnitPoint secondUnitPoint = polylinePoints2.First();
             UnitPoint unitPoint = polylinePoints2.Last();
             double num = PointHelper.Distance(result, secondUnitPoint);
@@ -865,13 +865,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 num = num2;
             }
-            double num3 = PointHelper.Distance(result2, secondUnitPoint);
-            num2 = PointHelper.Distance(result2, unitPoint);
+            double num3 = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
+            num2 = PointHelper.Distance(firstUnitPoint, unitPoint);
             if (num3 > num2)
             {
                 num3 = num2;
             }
-            return !(num < num3) ? result2 : result;
+            return !(num < num3) ? firstUnitPoint : result;
         }
 
         private bool IsAtHit(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)

@@ -8,11 +8,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public object Value => GetGroupAt(1).Value;
 
-        public Variable(string string2, int int0, object object0)
+        public Variable(string currentLine, int code, object object0)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            _ = GroupValues.Add(new DxfGroup(9, string2));
-            _ = GroupValues.Add(new DxfGroup(int0, object0));
+            _ = GroupValues.Add(new DxfGroup(9, currentLine));
+            _ = GroupValues.Add(new DxfGroup(code, object0));
         }
     }
 }

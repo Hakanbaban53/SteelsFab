@@ -1297,11 +1297,11 @@ namespace SteelsFab.CadCam.Shared.Core
             ReduceNodesTolerance = mMUnitConverter.GetConvertedValue(ReduceNodesTolerance, 1, 3);
             ConvertToArcsTolerance = mMUnitConverter.GetConvertedValue(ConvertToArcsTolerance, 1, 3);
             ConnectPartOffset = mMUnitConverter.GetConvertedValue(ConnectPartOffset);
-            double value6 = SimulationCuttingOffset;
+            double simulationCuttingOffset = SimulationCuttingOffset;
             SimulationCuttingOffset = mMUnitConverter.GetConvertedValue(SimulationCuttingOffset);
             if (MeasurementUnit == CommonEnums.EMeasurementUnit.INCH && SimulationCuttingOffset.EqualsInPrecision4(0.0))
             {
-                SimulationCuttingOffset = ConfigMeasurementUnitConverter.MmToInch(value6, 3);
+                SimulationCuttingOffset = ConfigMeasurementUnitConverter.MmToInch(simulationCuttingOffset, 3);
             }
             DistanceBetweenShapes = mMUnitConverter.GetConvertedValue(DistanceBetweenShapes);
             HorizontalScanDistance = mMUnitConverter.GetConvertedValue(HorizontalScanDistance);

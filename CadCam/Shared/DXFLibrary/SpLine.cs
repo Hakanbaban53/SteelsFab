@@ -61,19 +61,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             ExtrusionZ = normalZ;
         }
 
-        public SpLine(double double5, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, IReadOnlyList<float>? weights = null)
+        public SpLine(double degree, IReadOnlyList<float> knotVector, IReadOnlyList<PointF> controlPoints, string string3, IReadOnlyList<float>? weights = null)
             : base(CommonEnums.EDXFSections.SPLINE.ToString(), string3)
         {
-            ArgumentNullException.ThrowIfNull(list2);
-            ArgumentNullException.ThrowIfNull(list3);
-            KnotPoints = [.. list2];
-            ControlPoints = [.. list3];
+            ArgumentNullException.ThrowIfNull(knotVector);
+            ArgumentNullException.ThrowIfNull(controlPoints);
+            KnotPoints = [.. knotVector];
+            ControlPoints = [.. controlPoints];
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             _ = GroupValues.Add(new DxfGroup(100, "AcDbSpline"));
             _ = GroupValues.Add(new DxfGroup(70, 4));
-            _ = GroupValues.Add(new DxfGroup(71, double5));
+            _ = GroupValues.Add(new DxfGroup(71, degree));
             Weights = weights == null ? [] : [.. weights];
-            if (Weights.Count != 0 && Weights.Count != list3.Count)
+            if (Weights.Count != 0 && Weights.Count != controlPoints.Count)
             {
                 throw new ArgumentException("A SPLINE weight must be provided for every control point.", nameof(weights));
             }
@@ -83,18 +83,18 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
             if (Weights.Count == 0)
             {
-                for (int i = 0; i < list3.Count; i++)
+                for (int i = 0; i < controlPoints.Count; i++)
                 {
                     Weights.Add(1f);
                 }
             }
-            for (int i = 0; i < list2.Count; i++)
+            for (int i = 0; i < knotVector.Count; i++)
             {
-                AddData(40, list2[i]);
+                AddData(40, knotVector[i]);
             }
-            for (int j = 0; j < list3.Count; j++)
+            for (int j = 0; j < controlPoints.Count; j++)
             {
-                PointF pointF = list3[j];
+                PointF pointF = controlPoints[j];
                 AddData(41, Weights[j]);
                 AddData(10, pointF.X);
                 AddData(20, pointF.Y);

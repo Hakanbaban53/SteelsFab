@@ -546,9 +546,9 @@ namespace SteelsFab.CadCam.CAM.Parts
                     continue;
                 }
                 Dictionary<SinglePartInfo, int> singleParts = GetSingleParts(item.Key, item.Value);
-                foreach (KeyValuePair<SinglePartInfo, int> item2 in singleParts)
+                foreach (KeyValuePair<SinglePartInfo, int> singlePart in singleParts)
                 {
-                    dictionary.AddToDictionaryToIncrease(item2.Key, item2.Value);
+                    dictionary.AddToDictionaryToIncrease(singlePart.Key, singlePart.Value);
                 }
             }
             return dictionary;

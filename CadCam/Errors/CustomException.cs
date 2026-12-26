@@ -10,10 +10,10 @@ namespace SteelsFab.CadCam.Errors
         /// <summary>The shapes the error is about.</summary>
         internal List<IDrawObject>? Shapes { get; set; }
 
-        internal CustomException(string string0, List<IDrawObject> list1)
+        internal CustomException(string string0, List<IDrawObject> shapes)
             : base(string0)
         {
-            Shapes = list1;
+            Shapes = shapes;
         }
 
         /// <summary>Creates the exception with a message.</summary>

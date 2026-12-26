@@ -24,19 +24,19 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _DrawingObjects = [];
         }
 
-        public UndoRedoRotateCAD(double double0, UnitPoint unitPoint0, IDrawObject idrawObject0)
-            : this(double0, unitPoint0)
+        public UndoRedoRotateCAD(double degree, UnitPoint referencePoint, IDrawObject idrawObject0)
+            : this(degree, referencePoint)
         {
-            _Degree = double0;
-            _ReferencePoint = unitPoint0;
+            _Degree = degree;
+            _ReferencePoint = referencePoint;
             _DrawingObjects.Add(idrawObject0);
         }
 
-        public UndoRedoRotateCAD(double double0, UnitPoint unitPoint0, List<IDrawObject> list0)
+        public UndoRedoRotateCAD(double degree, UnitPoint referencePoint, List<IDrawObject> drawingObjects)
         {
-            _Degree = double0;
-            _ReferencePoint = unitPoint0;
-            _DrawingObjects = list0;
+            _Degree = degree;
+            _ReferencePoint = referencePoint;
+            _DrawingObjects = drawingObjects;
         }
 
         public bool DoUndo(ICanvas canvas)

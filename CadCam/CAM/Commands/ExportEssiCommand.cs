@@ -2469,16 +2469,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    List<string> list2 = ESSIImportExport.ReadLine(array[0]);
-                    if (list2.Count < 2)
+                    List<string> line = ESSIImportExport.ReadLine(array[0]);
+                    if (line.Count < 2)
                     {
                         return lines;
                     }
-                    _ = double.TryParse(list2[0], out double result);
-                    _ = double.TryParse(list2[1], out double result2);
+                    _ = double.TryParse(line[0], out double result);
+                    _ = double.TryParse(line[1], out double result2);
                     if (result == 0.0 && result2 == 0.0)
                     {
-                        if (list2.Count > 2)
+                        if (line.Count > 2)
                         {
                             list.Add(text);
                         }
@@ -2555,13 +2555,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    List<string> list2 = ESSIImportExport.ReadLine(array[0]);
-                    if (list2.Count < 2)
+                    List<string> line = ESSIImportExport.ReadLine(array[0]);
+                    if (line.Count < 2)
                     {
                         return lines;
                     }
-                    _ = double.TryParse(list2[0], out double result);
-                    _ = double.TryParse(list2[1], out double result2);
+                    _ = double.TryParse(line[0], out double result);
+                    _ = double.TryParse(line[1], out double result2);
                     string empty = (array.Length > 1) ? array[1] : string.Empty;
                     bool flag = Math.Abs(result) > 0.0 && Math.Abs(result) < essiCodeXYTolerance;
                     bool flag2 = Math.Abs(result2) > 0.0 && Math.Abs(result2) < essiCodeXYTolerance;
@@ -2578,7 +2578,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         result = 0.0;
                     }
-                    if (list2.Count > 2)
+                    if (line.Count > 2)
                     {
                         list.Add(text);
                         continue;

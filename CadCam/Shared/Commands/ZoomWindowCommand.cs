@@ -86,9 +86,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DirectXCanvas.DoInvalidate();
         }
 
-        public void ZoomParticularBoundingArea(RectangleF rectangleF0)
+        public void ZoomParticularBoundingArea(RectangleF rectangleF)
         {
-            ZoomToRect(rectangleF0);
+            ZoomToRect(rectangleF);
         }
     }
 }

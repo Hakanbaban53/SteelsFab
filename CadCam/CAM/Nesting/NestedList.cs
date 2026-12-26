@@ -13,9 +13,9 @@ namespace SteelsFab.CadCam.CAM.Nesting
         {
         }
 
-        public NestedList(List<T> list0)
+        public NestedList(List<T> contour)
         {
-            List = list0;
+            List = contour;
         }
     }
 }

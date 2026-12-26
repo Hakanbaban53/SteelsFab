@@ -401,12 +401,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return LeadPointCloseShapeIntersectsOnly(closeShape, ishapeParameter0, ishapeParameter1, boundingRectangle);
         }
 
-        public static bool LeadPointCloseShapeIntersectsOnly(CloseShapeTool closeShape, IShapeParameter ishapeParameter0, IShapeParameter ishapeParameter1, RectangleF rectangleF0)
+        public static bool LeadPointCloseShapeIntersectsOnly(CloseShapeTool closeShape, IShapeParameter ishapeParameter0, IShapeParameter ishapeParameter1, RectangleF overlap)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
             ArgumentNullException.ThrowIfNull(ishapeParameter0);
             ArgumentNullException.ThrowIfNull(ishapeParameter1);
-            IReadOnlyList<IShapeParameter> list = GetBoundaryCandidates(rectangleF0, closeShape, GetSourceCircle(closeShape));
+            IReadOnlyList<IShapeParameter> list = GetBoundaryCandidates(overlap, closeShape, GetSourceCircle(closeShape));
             return LeadPointCloseShapeIntersectsOnly(list, ishapeParameter0) || LeadPointCloseShapeIntersectsOnly(list, ishapeParameter1);
         }
 

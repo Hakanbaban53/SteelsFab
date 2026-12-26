@@ -46,7 +46,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             double angle = 0.0;
             cuttingSpeed = 0.0;
             double mMScan = CommonConstants.MMScan;
-            double num5 = TopHeight + SideHeight + BottomHeight;
+            double thickness = TopHeight + SideHeight + BottomHeight;
             double num;
             double num2;
             double num3;
@@ -67,7 +67,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     }
                 case BevelCuttingType.Top:
                     {
-                        num = num3 = num5;
+                        num = num3 = thickness;
                         angle = TopAngle;
                         num4 = ConversionHelper.DegressToRadians(TopAngle);
                         double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, angle, config, mMScan, out cuttingSpeed);
@@ -94,8 +94,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         result += cuttingOffset;
                         result /= 2.0;
                         ArgumentNullException.ThrowIfNull(config);
-                        num5 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
-                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(TopAngle, num5);
+                        thickness = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
+                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(TopAngle, thickness);
                         break;
                     }
                 case BevelCuttingType.Bottom:
@@ -112,13 +112,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             result += 0.5 * mMScan;
                         }
                         calculatedOffset = result;
-                        double num6 = num5 / Math.Tan(ConversionHelper.DegressToRadians(90.0 - angle));
+                        double num6 = thickness / Math.Tan(ConversionHelper.DegressToRadians(90.0 - angle));
                         result += num6 / 2.0;
                         result = (result + (1.0 * mMScan)) * 2.0;
                         result -= cuttingOffset;
                         result /= 2.0;
-                        num5 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
-                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(BottomAngle, num5);
+                        thickness = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
+                        cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(BottomAngle, thickness);
                         break;
                     }
                 default:
@@ -127,17 +127,17 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return result;
         }
 
-        private static double GetGrooveOffset(double value6, double cuttingAmperage, double mMScan)
+        private static double GetGrooveOffset(double angle, double cuttingAmperage, double mMScan)
         {
             double result = 0.0;
-            double num = ConversionHelper.DegressToRadians(value6);
+            double num = ConversionHelper.DegressToRadians(angle);
             if (cuttingAmperage is 200.0 or 260.0)
             {
-                result = (!(value6 < 48.0)) ? ((Math.Cos(num) * (17.72 * mMScan)) - (Math.Sin(num) * (14.46 * mMScan))) : ((Math.Cos(num) * (5.5 * mMScan)) - (Math.Sin(num) * (3.5 * mMScan)));
+                result = (!(angle < 48.0)) ? ((Math.Cos(num) * (17.72 * mMScan)) - (Math.Sin(num) * (14.46 * mMScan))) : ((Math.Cos(num) * (5.5 * mMScan)) - (Math.Sin(num) * (3.5 * mMScan)));
             }
             else if (cuttingAmperage == 130.0)
             {
-                result = (!(value6 < 41.5)) ? ((Math.Cos(num) * (17.15 * mMScan)) - (Math.Sin(num) * (14.1 * mMScan))) : ((Math.Cos(num) * (10.0 * mMScan)) - (Math.Sin(num) * (6.0 * mMScan)));
+                result = (!(angle < 41.5)) ? ((Math.Cos(num) * (17.15 * mMScan)) - (Math.Sin(num) * (14.1 * mMScan))) : ((Math.Cos(num) * (10.0 * mMScan)) - (Math.Sin(num) * (6.0 * mMScan)));
             }
             return result;
         }

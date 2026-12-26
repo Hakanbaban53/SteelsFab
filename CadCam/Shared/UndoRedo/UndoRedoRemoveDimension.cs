@@ -14,10 +14,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private readonly ICanvasLayer _canvasLayer;
 
-        public UndoRedoRemoveDimension(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> list0)
+        public UndoRedoRemoveDimension(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> drawObjects)
         {
             _canvasLayer = icanvasLayer0;
-            _dimensionObjects = [.. list0];
+            _dimensionObjects = [.. drawObjects];
         }
 
         public UndoRedoRemoveDimension(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)

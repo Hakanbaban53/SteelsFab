@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             LeadCuttingDirection.SetDirection(CuttingDirection);
         }
 
-        protected CloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0, double double0)
+        protected CloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0, double hitWidth)
             : this((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).RequireOldLeadPoint())
         {
             CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             OriginalDrawObject = closeShapeTool;
             LeadCuttingDirection.SetDirection(CuttingDirection);
-            if (TryPlaceValidManualLead(this, closeShapeTool, ref mousePoint, bool0, double0, null, updateLeadPointInput0))
+            if (TryPlaceValidManualLead(this, closeShapeTool, ref mousePoint, bool0, hitWidth, null, updateLeadPointInput0))
             {
                 if ((updateLeadPointInput0.IsValid.HasValue && updateLeadPointInput0.IsValid.Value) || !updateLeadPointInput0.IsAllowedToValidate)
                 {
@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        protected CloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, bool bool0, double double0)
+        protected CloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, bool bool0, double hitWidth)
             : this((newLeadPointManuallyInput0 ?? throw new ArgumentNullException(nameof(newLeadPointManuallyInput0))).GetLeadSettings(), bool0)
         {
             CAMShapeTool targetCamShape = newLeadPointManuallyInput0.RequireTargetCamShape();
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             IsOuterLead = !bool0;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             OriginalDrawObject = closeShapeTool;
-            if (TryPlaceValidManualLead(this, closeShapeTool, ref mousePoint, bool0, double0, newLeadPointManuallyInput0))
+            if (TryPlaceValidManualLead(this, closeShapeTool, ref mousePoint, bool0, hitWidth, newLeadPointManuallyInput0))
             {
                 if ((newLeadPointManuallyInput0.IsValid.HasValue && newLeadPointManuallyInput0.IsValid.Value) || !newLeadPointManuallyInput0.IsAllowedToValidate)
                 {
@@ -174,10 +174,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 LineParameter? lineParameter = leadPoint4.RequireLeadInObject().ShapeParam as LineParameter;
                                 leadInLength = (lineParameter ?? throw new UnreachableException("lineParameter has no value.")).Length;
                                 IDrawObject? drawObject = null;
-                                for (int num5 = 0; num5 < shapesToLinesAndCurves.Count; num5++)
+                                for (int index = 0; index < shapesToLinesAndCurves.Count; index++)
                                 {
                                     bool flag11 = false;
-                                    IDrawObject otherDrawObject = shapesToLinesAndCurves[num5];
+                                    IDrawObject otherDrawObject = shapesToLinesAndCurves[index];
                                     UnitPoint[] polylinePoints = otherDrawObject.GetPolylinePoints(isAllPoints: true);
                                     for (int num6 = 0; num6 < polylinePoints.Length - 1; num6++)
                                     {
@@ -939,15 +939,15 @@ namespace SteelsFab.CadCam.CAM.Lead
                                             leadPoint4.LeadInRadius = leadInRadius;
                                             leadPoint4.LeadInLength = leadInLength2;
                                         }
-                                        bool flag20 = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool, curveTool);
+                                        bool isCurveCenterPointInsideShape = ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool, curveTool);
                                         if (leadInLength2 != 0.0 && leadInRadius != 0.0)
                                         {
                                             double num31 = leadInLength2 / (Math.PI * 2.0 * leadInRadius) * 360.0;
-                                            UnitPoint thirdLeadInArcCenterPoint = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(flag20 ? (num + 180.0) : num), leadInRadius, bool0: false);
-                                            double value12 = flag20 ? (num - num31) : (num + 180.0 - num31);
+                                            UnitPoint thirdLeadInArcCenterPoint = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(isCurveCenterPointInsideShape ? (num + 180.0) : num), leadInRadius, bool0: false);
+                                            double value12 = isCurveCenterPointInsideShape ? (num - num31) : (num + 180.0 - num31);
                                             if (leadPoint4.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                                             {
-                                                value12 = flag20 ? (num + num31) : (num + 180.0 + num31);
+                                                value12 = isCurveCenterPointInsideShape ? (num + num31) : (num + 180.0 + num31);
                                             }
                                             leadPoint4.LeadInPoint = CircleHelper.PointOnCircle(thirdLeadInArcCenterPoint, leadInRadius, value12, bool0: true);
                                             leadPoint4.LeadInArcCenterPoint = thirdLeadInArcCenterPoint;
@@ -1305,9 +1305,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 }
                                 if (isValidLeadInOutPoints)
                                 {
-                                    double num30 = num + 180.0;
+                                    double endAngle = num + 180.0;
                                     CommonEnums.EArc3PDirection direction2 = flag15 ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
-                                    CurveParameter fourthCurveParameter = new(circleParameter2.CenterPoint, circleParameter2.Radius, num, num30)
+                                    CurveParameter fourthCurveParameter = new(circleParameter2.CenterPoint, circleParameter2.Radius, num, endAngle)
                                     {
                                         Direction = direction2,
                                         IsGenerated = circleParameter2.IsGenerated,
@@ -1318,7 +1318,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     };
                                     CurveParameter shapeParam = fourthCurveParameter;
                                     list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam));
-                                    CurveParameter curveParameter3 = new(circleParameter2.CenterPoint, circleParameter2.Radius, num30, num)
+                                    CurveParameter curveParameter3 = new(circleParameter2.CenterPoint, circleParameter2.Radius, endAngle, num)
                                     {
                                         Direction = direction2,
                                         IsGenerated = circleParameter2.IsGenerated,
@@ -1635,9 +1635,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return true;
         }
 
-        private static UnitPoint PointAtOppositeAngle(UnitPoint unitPoint, double value6, double value7)
+        private static UnitPoint PointAtOppositeAngle(UnitPoint unitPoint, double leadOutLength, double value7)
         {
-            return CircleHelper.PointOnCircle(unitPoint, value6, 180.0 + value7, bool0: true);
+            return CircleHelper.PointOnCircle(unitPoint, leadOutLength, 180.0 + value7, bool0: true);
         }
 
     }

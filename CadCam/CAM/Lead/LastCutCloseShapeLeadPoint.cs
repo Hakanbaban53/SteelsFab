@@ -516,14 +516,14 @@ namespace SteelsFab.CadCam.CAM.Lead
                                     flag11 = HasSideAndBevelTransition(thirdCloseShape);
                                 }
                                 LastCutEdgeLeadPoint.SetLastCutCloseShapes(list);
-                                for (int num9 = 0; num9 < list.Count; num9++)
+                                for (int index = 0; index < list.Count; index++)
                                 {
-                                    CloseShapeTool fourthCloseShape = list[num9];
+                                    CloseShapeTool fourthCloseShape = list[index];
                                     bool flag15;
                                     if (flag11)
                                     {
-                                        bool flag12 = LastCutEdgeHelper.IsLastCutApplied(fourthCloseShape);
-                                        List<LastCutEdgeLeadPoint>? bevelTransitSplitLeads = CreateBevelTransitSplitLeads(BevelCuttingType.Side, sideCloseShape, fourthCloseShape, newLeadPointInput, flag9: false, flag12);
+                                        bool isLastCutApplied = LastCutEdgeHelper.IsLastCutApplied(fourthCloseShape);
+                                        List<LastCutEdgeLeadPoint>? bevelTransitSplitLeads = CreateBevelTransitSplitLeads(BevelCuttingType.Side, sideCloseShape, fourthCloseShape, newLeadPointInput, flag9: false, isLastCutApplied);
                                         if (bevelTransitSplitLeads == null)
                                         {
                                             return false;
@@ -532,7 +532,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                         {
                                             lastCutEdgeLeadPoint9.SetLeadObject();
                                         });
-                                        if (flag12)
+                                        if (isLastCutApplied)
                                         {
                                             otherLastCutEdgeLeadPoints.AddRange(bevelTransitSplitLeads);
                                         }
@@ -677,10 +677,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                             {
                                 break;
                             }
-                            bool flag6 = LastCutEdgeHelper.HasMultipleLastCutEdges(otherCloseShape ?? topBevelCloseShape);
+                            bool hasMultipleLastCutEdges = LastCutEdgeHelper.HasMultipleLastCutEdges(otherCloseShape ?? topBevelCloseShape);
                             if (flag2)
                             {
-                                if (flag6)
+                                if (hasMultipleLastCutEdges)
                                 {
                                     list = (otherCloseShape != null) ? ArrangeMultipleLastCutShapes(BevelCuttingType.Top, otherCloseShape) : ArrangeMultipleLastCutShapes(BevelCuttingType.Top, topBevelCloseShape);
                                     if ((list == null || list.Count == 0) && !TrySplitAtTransitions(otherCloseShape ?? topBevelCloseShape, ref list, flag9: true))
@@ -755,7 +755,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 }
                                 break;
                             }
-                            if (flag6)
+                            if (hasMultipleLastCutEdges)
                             {
                                 list = (otherCloseShape != null) ? ArrangeMultipleLastCutShapes(BevelCuttingType.Top, otherCloseShape) : ArrangeMultipleLastCutShapes(BevelCuttingType.Top, topBevelCloseShape);
                                 if ((list == null || list.Count == 0) && !TrySplitAtTransitions(otherCloseShape ?? topBevelCloseShape, ref list, flag9: true))
@@ -1852,9 +1852,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                                 flag9 = true;
                                 flag10 = false;
                             }
-                            for (int num2 = 0; num2 < 2; num2++)
+                            for (int index = 0; index < 2; index++)
                             {
-                                if (num2 > 0)
+                                if (index > 0)
                                 {
                                     flag = false;
                                 }

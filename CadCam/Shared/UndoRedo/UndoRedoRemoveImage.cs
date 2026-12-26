@@ -14,10 +14,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private readonly ICanvasLayer _CanvasLayer;
 
-        public UndoRedoRemoveImage(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> list0)
+        public UndoRedoRemoveImage(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> drawObjects)
         {
             _CanvasLayer = icanvasLayer0;
-            _ImageTools = [.. list0];
+            _ImageTools = [.. drawObjects];
         }
 
         public UndoRedoRemoveImage(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)

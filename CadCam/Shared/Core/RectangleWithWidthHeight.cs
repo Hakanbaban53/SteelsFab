@@ -33,12 +33,12 @@ namespace SteelsFab.CadCam.Shared.Core
             StartPoint = new UnitPoint(0.0, 0.0);
         }
 
-        public RectangleWithWidthHeight(UnitPoint unitPoint1)
+        public RectangleWithWidthHeight(UnitPoint startPoint)
         {
             Height = 100.0;
             Width = 100.0;
             Angle = 0.0;
-            StartPoint = unitPoint1;
+            StartPoint = startPoint;
         }
     }
 }

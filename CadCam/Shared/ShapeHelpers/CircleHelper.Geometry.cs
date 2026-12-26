@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return PointOnCircle(unitPoint, double0, double1);
         }
 
-        public static int CircleCirlceIntersection(double double0, double double1, double firstRadius, double double3, double double4, double secondRadius, ref double double6, ref double double7, ref double double8, ref double double9)
+        public static int CircleCirlceIntersection(double double0, double double1, double firstRadius, double double3, double double4, double secondRadius, ref double double6, ref double double7, ref double secondX, ref double secondY)
         {
             double num = double3 - double0;
             double num2 = double4 - double1;
@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             double num8 = (0.0 - num2) * (num7 / num3);
             double num9 = num * (num7 / num3);
             double6 = num5 + num8;
-            double8 = num5 - num8;
+            secondX = num5 - num8;
             double7 = num6 + num9;
-            double9 = num6 - num9;
+            secondY = num6 - num9;
             return 1;
         }
     }

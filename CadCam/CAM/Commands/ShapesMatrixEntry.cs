@@ -36,10 +36,10 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public List<IDrawObject> CommonDrawObjs { get; set; }
 
-        public ShapesMatrixEntry(UnitPoint unitPoint1, List<string> list3, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool1, CommonCutType commonCutType1, List<string>? list4)
+        public ShapesMatrixEntry(UnitPoint allotedCenterPoint, List<string> reflectedLineIds, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool1, CommonCutType commonCutType1, List<string>? intesectedEdgesIds)
         {
             ShapesMatrixEntry shapesMatrixEntry = this;
-            AllotedCenterPoint = unitPoint1;
+            AllotedCenterPoint = allotedCenterPoint;
             AssociatedCamShape = camshapeTool1;
             ArgumentNullException.ThrowIfNull(closeShapeTool1);
             CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool1.Clone();
@@ -50,15 +50,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             closeShapeTool.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects);
             AssociatedCloseShape = closeShapeTool;
-            ReflectedLineIds = list3;
+            ReflectedLineIds = reflectedLineIds;
             Id = Guid.NewGuid().ToString();
             AllEdges = [];
             List<IDrawObject> list = [.. closeShapeTool.CloseShapeParam.DrawingObjects];
             CommonDrawObjs = [];
-            if (list4 != null)
+            if (intesectedEdgesIds != null)
             {
-                list = [.. list.Where(drawObject => !list4.Contains(drawObject.Id))];
-                IntesectedEdgesIds = list4;
+                list = [.. list.Where(drawObject => !intesectedEdgesIds.Contains(drawObject.Id))];
+                IntesectedEdgesIds = intesectedEdgesIds;
             }
             list = [.. list.Where(drawObject2 => !ReflectedLineIds.Contains(drawObject2.Id))];
             AllEdges = [.. list.Select(drawObject3 => new Edge(drawObject3))];

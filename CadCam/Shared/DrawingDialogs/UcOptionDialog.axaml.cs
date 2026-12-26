@@ -105,11 +105,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private StockSheetInfo? stockSheetInfo;
 
-        private bool flag4;
+        private bool showBevelTopObjects;
 
-        private bool flag5;
+        private bool showBevelSideObjects;
 
-        private bool flag6;
+        private bool showBevelBottomObjects;
 
         private bool doNotShowUseManualLeadInLeadOutSettingsWarning;
 
@@ -519,14 +519,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return tabControl.Items[index] is TabItem { IsVisible: true, IsEnabled: true };
         }
 
-        public void LoadTabs(IReadOnlyList<CommonEnums.OptionDialogTabs>? list3)
+        public void LoadTabs(IReadOnlyList<CommonEnums.OptionDialogTabs>? optionDialogTabsList)
         {
-            if (list3 == null)
+            if (optionDialogTabsList == null)
             {
                 return;
             }
             SetOptionTabsVisible(false);
-            List<CommonEnums.OptionDialogTabs> collection = [.. list3.OrderBy(optionDialogTabs2 => optionDialogTabs2)];
+            List<CommonEnums.OptionDialogTabs> collection = [.. optionDialogTabsList.OrderBy(optionDialogTabs2 => optionDialogTabs2)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.OptionDialogTabs optionDialogTab in OptionDialogTabs)
             {
@@ -967,9 +967,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 configuration.SimulationKerf = flag ? result : configuration.CuttingOffset;
             }
             LeadSettings.Save(configuration.UseManualLeadInLeadOutSettings);
-            IsShowBevelTopChanged = flag4 != configuration.ShowBevelTopObjects;
-            IsShowBevelSideChanged = flag5 != configuration.ShowBevelSideObjects;
-            IsShowBevelBottomChanged = flag6 != configuration.ShowBevelBottomObjects;
+            IsShowBevelTopChanged = showBevelTopObjects != configuration.ShowBevelTopObjects;
+            IsShowBevelSideChanged = showBevelSideObjects != configuration.ShowBevelSideObjects;
+            IsShowBevelBottomChanged = showBevelBottomObjects != configuration.ShowBevelBottomObjects;
         }
 
         private void LoadConfigurationIntoControls()
@@ -1244,9 +1244,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 TxtPolarDistance.Text = configuration.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
             }
-            flag4 = configuration.ShowBevelTopObjects;
-            flag5 = configuration.ShowBevelSideObjects;
-            flag6 = configuration.ShowBevelBottomObjects;
+            showBevelTopObjects = configuration.ShowBevelTopObjects;
+            showBevelSideObjects = configuration.ShowBevelSideObjects;
+            showBevelBottomObjects = configuration.ShowBevelBottomObjects;
             TxtWorkDistance.Text = configuration.BevelSetting.WorkDistance.ToString(CultureInfo.CurrentCulture);
             ChkHeightControl.IsChecked = configuration.BevelSetting.HeightControl;
             ChkShowTopBevelObjects.IsChecked = configuration.ShowBevelTopObjects;

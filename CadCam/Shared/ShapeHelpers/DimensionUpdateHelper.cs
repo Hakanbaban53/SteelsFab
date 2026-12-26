@@ -156,9 +156,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             for (int num = 0; num < flippedDimensionStates.Count; num++)
             {
-                string text6 = flippedDimensionStates[num].CloneId;
+                string cloneId = flippedDimensionStates[num].CloneId;
                 string id = drawObjects[num].Id;
-                List<DimensionTool> dimensions = [.. list.Where(dimension => dimension.DimensionParam.AssociatedIDrawObjects.Any(text => text == text6))];
+                List<DimensionTool> dimensions = [.. list.Where(dimension => dimension.DimensionParam.AssociatedIDrawObjects.Any(text => text == cloneId))];
                 if (dimensions == null || dimensions.Count <= 0)
                 {
                     continue;
@@ -166,9 +166,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 for (int index = 0; index < dimensions.Count; index++)
                 {
                     DimensionTool dimensionTool = dimensions[index];
-                    if (dimensionTool != null && dimensionTool.DimensionParam.AssociatedIDrawObjects.Exists(text => text == text6))
+                    if (dimensionTool != null && dimensionTool.DimensionParam.AssociatedIDrawObjects.Exists(text => text == cloneId))
                     {
-                        _ = dimensionTool.DimensionParam.AssociatedIDrawObjects.Remove(text6);
+                        _ = dimensionTool.DimensionParam.AssociatedIDrawObjects.Remove(cloneId);
                         dimensionTool.DimensionParam.AssociatedIDrawObjects.Add(id);
                     }
                 }

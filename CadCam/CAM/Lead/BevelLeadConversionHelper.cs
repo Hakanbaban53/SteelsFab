@@ -227,8 +227,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     return true;
                 }
                 leadPoint.IsLeadOutAsArcSelected = false;
-                double num4 = LeadConversionHelper.MeasureLeadChord(drawObject);
-                if (num4 == 0.0)
+                double leadOutLength = LeadConversionHelper.MeasureLeadChord(drawObject);
+                if (leadOutLength == 0.0)
                 {
                     leadPoint.LeadOutPoint = leadPoint.LiloPointOnShape;
                     leadPoint.LeadOutArcCenterPoint = leadPoint.LiloPointOnShape;
@@ -241,8 +241,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         num5 = LineHelper.LineAngle(leadPoint.LiloPointOnShape, curve.CurveParam.CenterPoint);
                     }
                     double num6 = num5 - value2;
-                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, num4, num6, bool0: true);
-                    leadPoint.LeadOutLength = num4;
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, num6, bool0: true);
+                    leadPoint.LeadOutLength = leadOutLength;
                     leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
                 }
                 return true;
@@ -1672,17 +1672,17 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     lastCutEdgeLeadPoint.IsLeadInAsArcSelected = true;
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(line, lastCutEdgeLeadPoint.Type);
-                    double num2 = 3.0 * num;
-                    double num3 = (num2 * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
+                    double offsetBy = 3.0 * num;
+                    double leadInLength = (offsetBy * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                     double shapeAngle = ShapeHelper.GetShapeAngle(line);
-                    double num4 = num3 / (Math.PI * 2.0 * num2) * 360.0;
-                    UnitPoint unitPoint = HitUtil.LineEndpoint(lastCutEdgeLeadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), num2, bool0: false);
+                    double num4 = leadInLength / (Math.PI * 2.0 * offsetBy) * 360.0;
+                    UnitPoint unitPoint = HitUtil.LineEndpoint(lastCutEdgeLeadPoint.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), offsetBy, bool0: false);
                     double num5 = LineHelper.LineAngle(unitPoint, lastCutEdgeLeadPoint.LiPointOnShape);
                     double leadInAngle = num5 - num4;
-                    lastCutEdgeLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, num2, leadInAngle, bool0: true);
+                    lastCutEdgeLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, offsetBy, leadInAngle, bool0: true);
                     lastCutEdgeLeadPoint.LeadInArcCenterPoint = unitPoint;
-                    lastCutEdgeLeadPoint.LeadInLength = num3;
-                    lastCutEdgeLeadPoint.LeadInRadius = num2;
+                    lastCutEdgeLeadPoint.LeadInLength = leadInLength;
+                    lastCutEdgeLeadPoint.LeadInRadius = offsetBy;
                     lastCutEdgeLeadPoint.LeadInAngle = leadInAngle;
                     UpdatePiercingHole(lastCutEdgeLeadPoint, configuration);
                     return true;
@@ -1778,19 +1778,19 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static double LimitArcRadiusForSmallHole(double value6, IDrawObject? drawObject)
+        private static double LimitArcRadiusForSmallHole(double leadInRadius, IDrawObject? drawObject)
         {
             if (drawObject == null)
             {
-                return value6;
+                return leadInRadius;
             }
             double num = LeadFormulas.GetRadius(drawObject);
             double num2 = num * 2.0;
             if (num2.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
             {
-                value6 = num2 / 4.0;
+                leadInRadius = num2 / 4.0;
             }
-            return value6;
+            return leadInRadius;
         }
     }
 }

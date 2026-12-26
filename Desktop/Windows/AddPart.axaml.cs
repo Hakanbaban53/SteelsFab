@@ -746,7 +746,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 List<CAMShapeTool> list = [];
                 Dictionary<string, int> dictionary = [];
-                List<NestingShape> list2 = [];
+                List<NestingShape> lastNestingShapes = [];
                 int index2 = 0;
                 while (true)
                 {
@@ -770,7 +770,7 @@ namespace SteelsFab.Desktop.Windows
                             list.Add(cAMShapeTool);
                             int quantity = addPartDataGrids[index2].Quantity;
                             dictionary[cAMShapeTool.Id] = quantity;
-                            list2.Add(new NestingShape
+                            lastNestingShapes.Add(new NestingShape
                             {
                                 ShapeName = shapeName,
                                 ShapeFilePath = text,
@@ -797,7 +797,7 @@ namespace SteelsFab.Desktop.Windows
                         }
                     }
                     Configuration settings = CurrentConfiguration;
-                    settings.LastNestingShapes = list2;
+                    settings.LastNestingShapes = lastNestingShapes;
                     if (!string.IsNullOrEmpty(wPFExplorerTree1.FileExplorer.SelectedFilePath))
                     {
                         settings.OpenFileDialogFolderPath = Path.GetDirectoryName(wPFExplorerTree1.FileExplorer.SelectedFilePath)!;
@@ -980,32 +980,32 @@ namespace SteelsFab.Desktop.Windows
             List<CloseShapeTool> markingCloseShapes = MarkingHelper.GetMarkingCloseShapes(drawObjects2);
             closeShapes.AddRange(openCloseShapes);
             closeShapes.AddRange(markingCloseShapes);
-            List<CAMShapeTool> list2 = [];
-            List<CloseShapeTool> list3 = [.. closeShapes.OrderByDescending(contour => contour.BoundingArea)];
+            List<CAMShapeTool> camShapeTools = [];
+            List<CloseShapeTool> closeShapeTools = [.. closeShapes.OrderByDescending(contour => contour.BoundingArea)];
             int num;
-            for (num = 0; num < list3.Count; num++)
+            for (num = 0; num < closeShapeTools.Count; num++)
             {
-                CloseShapeTool closeShapeTool = list3[num];
+                CloseShapeTool closeShapeTool = closeShapeTools[num];
                 if (closeShapeTool.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.Circle && closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.EShape.PolyLine && !closeShapeTool.CloseShapeParam.DrawingObjects[0].IsCloseShape)
                 {
-                    list3.RemoveAt(num);
+                    closeShapeTools.RemoveAt(num);
                     num--;
                 }
                 else
                 {
                     List<CloseShapeTool> list4 = [closeShapeTool];
                     List<CloseShapeTool> list5 = list4;
-                    for (int num2 = num + 1; num2 < list3.Count; num2++)
+                    for (int index = num + 1; index < closeShapeTools.Count; index++)
                     {
-                        CloseShapeTool closeShapeTool2 = list3[num2];
+                        CloseShapeTool closeShapeTool2 = closeShapeTools[index];
                         if (closeShapeTool.CurrentLocation.IntersectsWith(closeShapeTool2.CurrentLocation) && (closeShapeTool2.OperationMode.Mode != CommonEnums.EOperationMode.Cutting || closeShapeTool.BoundingBox.Contains(closeShapeTool2.BoundingBox) || closeShapeTool2.BoundingBox.Contains(closeShapeTool.BoundingBox)))
                         {
                             list5.Add(closeShapeTool2);
-                            list3.RemoveAt(num2);
-                            num2--;
+                            closeShapeTools.RemoveAt(index);
+                            index--;
                         }
                     }
-                    list3.RemoveAt(num);
+                    closeShapeTools.RemoveAt(num);
                     num--;
                     if (!list5.IsNullOrEmpty())
                     {
@@ -1041,21 +1041,21 @@ namespace SteelsFab.Desktop.Windows
                                         item.CAMShapeParam.OpenShapes.Add(closeShapeTool4);
                                     }
                                 }
-                                list2.Add(item);
+                                camShapeTools.Add(item);
                             }
                             if (!markingCloseShapes.IsNullOrEmpty())
                             {
-                                list2.Last().CAMShapeParam.MarkingShapes.AddRange(markingCloseShapes);
+                                camShapeTools.Last().CAMShapeParam.MarkingShapes.AddRange(markingCloseShapes);
                             }
                             if (!openCloseShapes.IsNullOrEmpty())
                             {
-                                list2.Last().CAMShapeParam.OpenShapes.AddRange(openCloseShapes);
+                                camShapeTools.Last().CAMShapeParam.OpenShapes.AddRange(openCloseShapes);
                             }
                         }
                     }
                 }
             }
-            return drawObjects.Count > 0 ? [] : list2;
+            return drawObjects.Count > 0 ? [] : camShapeTools;
         }
 
         private static List<CAMShapeTool> GroupShapesByContainment(List<CloseShapeTool> closeShapes)
@@ -1065,28 +1065,28 @@ namespace SteelsFab.Desktop.Windows
                 return [];
             }
             List<List<CloseShapeTool>> list = [];
-            List<CloseShapeTool> list2 = [.. closeShapes.OrderByDescending(contour => contour.BoundingBox.Area())];
-            while (list2.Count > 0)
+            List<CloseShapeTool> closeShapeTools = [.. closeShapes.OrderByDescending(contour => contour.BoundingBox.Area())];
+            while (closeShapeTools.Count > 0)
             {
-                CloseShapeTool closeShapeTool = list2[0];
+                CloseShapeTool closeShapeTool = closeShapeTools[0];
                 List<CloseShapeTool> list3 = [closeShapeTool];
                 List<CloseShapeTool> list4 = list3;
                 List<CloseShapeTool> list5 = [];
-                list2.RemoveAt(0);
-                for (int num = 0; num < list2.Count; num++)
+                closeShapeTools.RemoveAt(0);
+                for (int num = 0; num < closeShapeTools.Count; num++)
                 {
-                    CloseShapeTool closeShapeTool2 = list2[num];
+                    CloseShapeTool closeShapeTool2 = closeShapeTools[num];
                     if (!closeShapeTool.IsPointInside(closeShapeTool2.CloseShapeParam.Points[0]))
                     {
                         list5.Add(closeShapeTool2);
                         continue;
                     }
                     list4.Add(closeShapeTool2);
-                    list2.RemoveAt(num);
+                    closeShapeTools.RemoveAt(num);
                     int num2;
-                    for (num2 = 0; num2 < list2.Count; num2++)
+                    for (num2 = 0; num2 < closeShapeTools.Count; num2++)
                     {
-                        CloseShapeTool closeShapeTool3 = list2[num2];
+                        CloseShapeTool closeShapeTool3 = closeShapeTools[num2];
                         if (closeShapeTool2.IsPointInside(closeShapeTool3.CloseShapeParam.Points[0]))
                         {
                             list5.Add(closeShapeTool3);
@@ -1095,26 +1095,26 @@ namespace SteelsFab.Desktop.Windows
                         {
                             list4.Add(closeShapeTool3);
                         }
-                        list2.RemoveAt(num2);
+                        closeShapeTools.RemoveAt(num2);
                         num2--;
                     }
                     num--;
                 }
                 list.Add(list4);
-                list2 = list5;
+                closeShapeTools = list5;
             }
-            List<CAMShapeTool> list6 = [];
+            List<CAMShapeTool> camShapeTools = [];
             foreach (List<CloseShapeTool> item in list)
             {
                 CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(contour2 => contour2.OperationMode.Mode == CommonEnums.EOperationMode.Cutting).SelectMany(contour3 => contour3.CloseShapeParam.DrawingObjects)]);
                 if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                 {
-                    list6.Add(cAMShapeTool);
+                    camShapeTools.Add(cAMShapeTool);
                     continue;
                 }
                 return [];
             }
-            return list6;
+            return camShapeTools;
         }
 
         private CAMShapeTool ReduceNodes(CAMShapeTool camShape)
@@ -1447,20 +1447,20 @@ namespace SteelsFab.Desktop.Windows
                     List<CAMShapeTool> list = BuildShapeFiles(pathOfFileToEdit, objects);
                     if (list.Count > 0)
                     {
-                        List<CAMShapeTool> list2 = [];
+                        List<CAMShapeTool> camShapeTools = [];
                         foreach (CAMShapeTool item in list)
                         {
                             RectangleF boundingBox = item.BoundingBox;
                             if (!(boundingBox.Height < CommonConstants.MMScan) && !(boundingBox.Width < CommonConstants.MMScan))
                             {
-                                list2.Add(item);
+                                camShapeTools.Add(item);
                             }
                         }
-                        if (list2.IsNullOrEmpty())
+                        if (camShapeTools.IsNullOrEmpty())
                         {
                             await AskToEditShortGeometry(pathOfFileToEdit).ConfigureAwait(true);
                         }
-                        else if (list2.Any(IsLargeEnoughShape) || await ConfirmShortGeometry(list.First().Data!.ToString()!).ConfigureAwait(true))
+                        else if (camShapeTools.Any(IsLargeEnoughShape) || await ConfirmShortGeometry(list.First().Data!.ToString()!).ConfigureAwait(true))
                         {
                             foreach (CAMShapeTool shape in list)
                             {

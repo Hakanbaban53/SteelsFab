@@ -65,12 +65,12 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static bool XmlSerialize<T>(T gparam0, string string0)
+        public static bool XmlSerialize<T>(T gparam0, string legacySheetStock)
         {
             try
             {
                 XmlSerializer xmlSerializer = new(typeof(T));
-                using FileStream stream = File.Create(string0);
+                using FileStream stream = File.Create(legacySheetStock);
                 xmlSerializer.Serialize(stream, gparam0);
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
@@ -81,12 +81,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return true;
         }
 
-        public static T? XmlDeserialize<T>(string string0) where T : class
+        public static T? XmlDeserialize<T>(string legacySheetStock) where T : class
         {
             try
             {
                 XmlSerializer xmlSerializer = new(typeof(T));
-                using FileStream stream = File.OpenRead(string0);
+                using FileStream stream = File.OpenRead(legacySheetStock);
                 using XmlReader reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
                 return (T?)xmlSerializer.Deserialize(reader);
             }

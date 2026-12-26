@@ -7,22 +7,22 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoMicroJoint(string string0, string string1, List<IDrawObject> list0, List<IDrawObject> list1) : IUndoRedoBase
+    internal class UndoRedoMicroJoint(string uniqueID, string string1, List<IDrawObject> drawObjects, List<IDrawObject> list1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly string _camShapeUniqeId = string0;
+        private readonly string _camShapeUniqeId = uniqueID;
 
         [ProtoMember(2)]
         internal readonly string _closeShapeId = string1;
 
         [ProtoMember(3, AsReference = true)]
-        private readonly List<IDrawObject> mWorking = list0;
+        private readonly List<IDrawObject> mWorking = drawObjects;
 
         [ProtoMember(4, AsReference = true)]
         private readonly List<IDrawObject> mClone = list1;
 
         [ProtoMember(5, AsReference = true)]
-        private readonly List<IDrawObject> mUpdated = list0.CloneWithSameId();
+        private readonly List<IDrawObject> mUpdated = drawObjects.CloneWithSameId();
 
         public bool DoUndo(ICanvas canvas)
         {

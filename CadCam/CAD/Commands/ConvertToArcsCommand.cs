@@ -784,11 +784,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private static void ShowMessageLater(string text6)
+        private static void ShowMessageLater(string uiMessage)
         {
             CommonCanvas.Dispatcher.Post(() =>
             {
-                _ = Common.ShowMessage(text6);
+                _ = Common.ShowMessage(uiMessage);
             });
         }
 

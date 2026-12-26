@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.CAM.CommonCut
             return drawObjects != null && drawObjects.Count != 0 && drawObjects.Any(drawObject => drawObject.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore);
         }
 
-        public static bool GetTrimmedShapes(bool bool0, double double0, IList<IDrawObject> drawObjects)
+        public static bool GetTrimmedShapes(bool bool0, double length, IList<IDrawObject> drawObjects)
         {
             do
             {
@@ -31,11 +31,11 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                         case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                             {
                                 CurveTool curveTool = curve;
-                                double num3 = Math.Abs(Utils.CalculatePerimeter(curveTool));
-                                double num4 = num3 - double0;
+                                double absolutePerimeter = Math.Abs(Utils.CalculatePerimeter(curveTool));
+                                double num4 = absolutePerimeter - length;
                                 if (num4 < 0.0)
                                 {
-                                    double0 = Math.Abs(num4);
+                                    length = Math.Abs(num4);
                                     _ = drawObjects.Remove(curveTool);
                                     break;
                                 }
@@ -61,30 +61,30 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                                     }
                                     curveTool.CurveParam.UpdateEndAngle(endAngle);
                                 }
-                                double0 = 0.0;
+                                length = 0.0;
                                 break;
                             }
                         case { ObjectType: CommonEnums.EShape.Line }:
                             {
                                 LineTool lineTool = (LineTool)drawObject;
                                 double num = Utils.CalculatePerimeter(lineTool);
-                                double num2 = num - double0;
+                                double num2 = num - length;
                                 if (num2 < 0.0)
                                 {
-                                    double0 = Math.Abs(num2);
+                                    length = Math.Abs(num2);
                                     _ = drawObjects.Remove(lineTool);
                                     break;
                                 }
                                 double angle = LineHelper.LineAngleR(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);
                                 if (bool0)
                                 {
-                                    lineTool.LineParam.StartPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, double0, roundToWhole: false);
+                                    lineTool.LineParam.StartPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, length, roundToWhole: false);
                                 }
                                 else
                                 {
                                     lineTool.LineParam.EndPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, num2, roundToWhole: false);
                                 }
-                                double0 = 0.0;
+                                length = 0.0;
                                 break;
                             }
                         default:
@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                 }
                 return false;
             }
-            while (double0 != 0.0);
+            while (length != 0.0);
             return true;
         }
 

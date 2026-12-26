@@ -45,28 +45,28 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = AddGroup(new DxfGroup(50, double17));
         }
 
-        public Insert(string string4, double double9, double double10, string string5)
+        public Insert(string block, double startX, double startY, string string5)
             : base(CommonEnums.EDXFSections.INSERT.ToString(), string5)
         {
-            Block = string4;
+            Block = block;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            _ = AddGroup(new DxfGroup(2, string4));
-            _ = AddGroup(new DxfGroup(10, double9));
-            _ = AddGroup(new DxfGroup(20, double10));
+            _ = AddGroup(new DxfGroup(2, block));
+            _ = AddGroup(new DxfGroup(10, startX));
+            _ = AddGroup(new DxfGroup(20, startY));
         }
 
-        public Insert(string string4, double double9, double double10, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
+        public Insert(string block, double double9, double double10, double extrusionX, double extrusionY, double extrusionZ, double xScale, double yScale, double zScale, double rotationAngle)
         {
-            Block = string4;
+            Block = block;
             X = double9;
             Y = double10;
-            ExtrusionX = double11;
-            ExtrusionY = double12;
-            ExtrusionZ = double13;
-            XScale = double14;
-            YScale = double15;
-            ZScale = double16;
-            RotationAngle = double17;
+            ExtrusionX = extrusionX;
+            ExtrusionY = extrusionY;
+            ExtrusionZ = extrusionZ;
+            XScale = xScale;
+            YScale = yScale;
+            ZScale = zScale;
+            RotationAngle = rotationAngle;
         }
 
         public static Insert DxfInsertRead(Reader reader)

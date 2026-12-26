@@ -35,20 +35,20 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 
         public bool IsNull => double.IsPositiveInfinity(Left) && double.IsPositiveInfinity(Top) && double.IsPositiveInfinity(Right) && double.IsPositiveInfinity(Bottom);
 
-        public RectangleLight(double double0, double double1, double double2, double double3)
+        public RectangleLight(double double0, double top, double double2, double double3)
         {
             Left = double0;
-            Top = double1;
+            Top = top;
             Right = double0 + double2;
-            Bottom = double1 + double3;
+            Bottom = top + double3;
         }
 
-        public RectangleLight(int _, double double0, double double1, double double2, double double3)
+        public RectangleLight(int _, double double0, double top, double double2, double bottom)
         {
             Left = double0;
-            Top = double1;
+            Top = top;
             Right = double2;
-            Bottom = double3;
+            Bottom = bottom;
         }
 
         public static RectangleLight New(double double0, double double1, double double2, double double3)
@@ -61,14 +61,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return new RectangleLight(rectangleF0.X, rectangleF0.Y, rectangleF0.Width, rectangleF0.Height);
         }
 
-        public static RectangleLight FromLTRB(double double0, double double1, double double2, double double3)
+        public static RectangleLight FromLTRB(double xWhole, double double1, double double2, double bottom)
         {
-            return new RectangleLight(1, double0, double1, double2, double3);
+            return new RectangleLight(1, xWhole, double1, double2, bottom);
         }
 
-        public bool Contains(double double0, double double1)
+        public bool Contains(double otherUnitPointX, double otherUnitPointY)
         {
-            return double0 >= Left && double1 >= Top && double0 <= Right && double1 <= Bottom;
+            return otherUnitPointX >= Left && otherUnitPointY >= Top && otherUnitPointX <= Right && otherUnitPointY <= Bottom;
         }
 
         public bool Contains(RectangleLight rectangleLight0)
@@ -119,20 +119,20 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 : Empty;
         }
 
-        public void Offset(double double0, double yWhole)
+        public void Offset(double unitPointX, double yWhole)
         {
-            Left += double0;
+            Left += unitPointX;
             Top += yWhole;
-            Right += double0;
+            Right += unitPointX;
             Bottom += yWhole;
         }
 
-        public void Offset(ref double double0, ref double double1)
+        public void Offset(ref double double0, ref double top)
         {
             Left += double0;
-            Top += double1;
+            Top += top;
             Right += double0;
-            Bottom += double1;
+            Bottom += top;
         }
 
         public static RectangleLight Union(RectangleLight rectangleLight0, RectangleLight rectangleLight1)

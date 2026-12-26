@@ -22,8 +22,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             num %= 360.0;
             endAngle %= 360.0;
             List<UnitPoint> list = [];
-            double num3 = Math.Abs(sweep);
-            double num4 = num3 / samplePoints * (Math.PI / 180.0);
+            double absoluteSweep = Math.Abs(sweep);
+            double num4 = absoluteSweep / samplePoints * (Math.PI / 180.0);
             if (num4 < 0.0)
             {
                 num4 = Math.PI / 180.0;

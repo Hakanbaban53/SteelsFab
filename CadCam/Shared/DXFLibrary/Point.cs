@@ -29,25 +29,25 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = AddGroup(new DxfGroup(230, double11));
         }
 
-        public Point(string string3, double double6, double double7, double double8, short short1)
+        public Point(string string3, double pointParamX, double pointParamY, double thickness, short short1)
             : base(CommonEnums.EDXFSections.POINT.ToString(), string3)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double6);
-            AddReplace(20, double7);
-            AddReplace(39, double8);
+            AddReplace(10, pointParamX);
+            AddReplace(20, pointParamY);
+            AddReplace(39, thickness);
             AddReplace(62, short1);
         }
 
-        public Point(double double6, double double7, double double8, short short1, double double9, double double10, double double11)
+        public Point(double double6, double double7, double thickness, short short1, double extrusionX, double extrusionY, double extrusionZ)
         {
             X = double6;
             Y = double7;
-            Thickness = double8;
+            Thickness = thickness;
             Color = short1;
-            ExtrusionX = double9;
-            ExtrusionY = double10;
-            ExtrusionZ = double11;
+            ExtrusionX = extrusionX;
+            ExtrusionY = extrusionY;
+            ExtrusionZ = extrusionZ;
         }
 
         public static Point DxfPointRead(Reader reader)

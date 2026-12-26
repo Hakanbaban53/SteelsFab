@@ -32,11 +32,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = AddGroup(new DxfGroup(230, double6));
         }
 
-        public LWPolyLine(string string3, short short1)
-            : base(CommonEnums.EDXFSections.LWPOLYLINE.ToString(), string3)
+        public LWPolyLine(string layer, short short1)
+            : base(CommonEnums.EDXFSections.LWPOLYLINE.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            _ = AddChild(new SeqEnd(string3));
+            _ = AddChild(new SeqEnd(layer));
             AddReplace(62, short1);
             AddReplace(66, (short)1);
         }

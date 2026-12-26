@@ -21,20 +21,20 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(20, double4);
         }
 
-        public Vertex(double double3, double double4, string string3, double double5)
-            : base(CommonEnums.EDXFSections.VERTEX.ToString(), string3)
+        public Vertex(double positionX, double positionY, string layer, double bulge)
+            : base(CommonEnums.EDXFSections.VERTEX.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double3);
-            AddReplace(20, double4);
-            AddReplace(42, double5);
+            AddReplace(10, positionX);
+            AddReplace(20, positionY);
+            AddReplace(42, bulge);
         }
 
-        public Vertex(double double3, double double4, double double5)
+        public Vertex(double vertexX, double vertexY, double bulge)
         {
-            X = double3;
-            Y = double4;
-            Bulge = double5;
+            X = vertexX;
+            Y = vertexY;
+            Bulge = bulge;
         }
 
         public Vertex(double double3, double double4)
