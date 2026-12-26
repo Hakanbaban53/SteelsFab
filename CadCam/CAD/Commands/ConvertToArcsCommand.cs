@@ -488,7 +488,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return;
             }
-            otherDrawObjects = ArcFitter.Smethod_3(otherDrawObjects);
+            otherDrawObjects = ArcFitter.MergeSegments(otherDrawObjects);
             foreach (IDrawObject otherDrawObject in otherDrawObjects)
             {
                 otherDrawObject.IsSelected = false;
@@ -514,7 +514,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             if (double_0 > 0.0)
             {
-                list = ArcFitter.Smethod2(bool_0: false, otherUnitPoints);
+                list = ArcFitter.FitPoints(merge: false, otherUnitPoints);
             }
             else
             {

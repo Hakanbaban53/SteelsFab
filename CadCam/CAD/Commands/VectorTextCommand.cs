@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     idrawObject_0.RotateShape(vectorTextParam1.FontAngle, referencePoint);
                 });
             }
-            List<IDrawObject> otherDrawObjects = ArcFitter.Smethod_0(list);
+            List<IDrawObject> otherDrawObjects = ArcFitter.FitShapes(list);
             AssignMarkGroupToText(otherDrawObjects);
             return otherDrawObjects;
         }

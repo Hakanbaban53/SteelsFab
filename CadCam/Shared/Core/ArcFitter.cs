@@ -6,7 +6,7 @@ using System.Linq;
 
 internal class ArcFitter
 {
-    internal static List<IDrawObject> Smethod_0(List<IDrawObject> drawObjects)
+    internal static List<IDrawObject> FitShapes(List<IDrawObject> drawObjects)
     {
         List<IDrawObject> list = [];
         List<UnitPoint> unitPoints = [];
@@ -22,33 +22,33 @@ internal class ArcFitter
                 otherDrawObjects.Add(item);
             }
         }
-        list.AddRange(Smethod1(unitPoints));
+        list.AddRange(FitPoints(unitPoints));
         foreach (IDrawObject drawObject in otherDrawObjects)
         {
             unitPoints = [.. drawObject.GetPolylinePoints(isAllPoints: false)];
-            list.AddRange(Smethod1(unitPoints));
+            list.AddRange(FitPoints(unitPoints));
         }
         return list;
     }
 
-    internal static List<IDrawObject> Smethod1(List<UnitPoint> unitPoints)
+    internal static List<IDrawObject> FitPoints(List<UnitPoint> unitPoints)
     {
-        List<IDrawObject> list = Smethod4(unitPoints);
-        return list.IsNullOrEmpty() ? list : Smethod5(list);
+        List<IDrawObject> list = FitSegments(unitPoints);
+        return list.IsNullOrEmpty() ? list : MergeAdjacentSegments(list);
     }
 
-    internal static List<IDrawObject> Smethod2(bool bool_0, List<UnitPoint> unitPoints)
+    internal static List<IDrawObject> FitPoints(bool merge, List<UnitPoint> unitPoints)
     {
-        List<IDrawObject> list = Smethod4(unitPoints);
-        return list.IsNullOrEmpty() ? list : !bool_0 ? list : Smethod5(list);
+        List<IDrawObject> list = FitSegments(unitPoints);
+        return list.IsNullOrEmpty() ? list : !merge ? list : MergeAdjacentSegments(list);
     }
 
-    internal static List<IDrawObject> Smethod_3(List<IDrawObject> drawObjects)
+    internal static List<IDrawObject> MergeSegments(List<IDrawObject> drawObjects)
     {
-        return Smethod5(drawObjects);
+        return MergeAdjacentSegments(drawObjects);
     }
 
-    private static List<IDrawObject> Smethod4(List<UnitPoint> unitPoints)
+    private static List<IDrawObject> FitSegments(List<UnitPoint> unitPoints)
     {
         List<IDrawObject> list = [];
         if (unitPoints.Count < 2)
@@ -142,7 +142,7 @@ internal class ArcFitter
         return list;
     }
 
-    private static List<IDrawObject> Smethod5(List<IDrawObject> drawObjects)
+    private static List<IDrawObject> MergeAdjacentSegments(List<IDrawObject> drawObjects)
     {
         List<IDrawObject> list = [];
         IDrawObject? drawObject = null;
@@ -213,15 +213,15 @@ internal class ArcFitter
 
     internal static ArcParameter? CreateArcParamFromThreePoints(UnitPoint p1, UnitPoint p2, UnitPoint p3)
     {
-        UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(p1, p2);
+        UnitPoint firstMidpoint = LineHelper.LineMidpointWhole(p1, p2);
         double num = LineHelper.LineAngle(p1, p2);
-        double double_ = ConversionHelper.DegressToRadians(num - 90.0);
-        UnitPoint secondUnitPoint = HitUtil.LineEndpointFloating(unitPoint_, double_, 1.0, roundToWhole: false);
+        double firstPerpendicular = ConversionHelper.DegressToRadians(num - 90.0);
+        UnitPoint secondUnitPoint = HitUtil.LineEndpointFloating(firstMidpoint, firstPerpendicular, 1.0, roundToWhole: false);
         UnitPoint unitPoint = LineHelper.LineMidpointWhole(p1, p3);
         double lineAngle = LineHelper.LineAngle(p1, p3);
         double angle = ConversionHelper.DegressToRadians(lineAngle - 90.0);
         UnitPoint endPoint = HitUtil.LineEndpointFloating(unitPoint, angle, 1.0, roundToWhole: false);
-        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(unitPoint_, secondUnitPoint, unitPoint, endPoint, bool0: true, bool1: true);
+        UnitPoint apparentIntersectPoint = LineHelper.FindApparentIntersectPoint(firstMidpoint, secondUnitPoint, unitPoint, endPoint, bool0: true, bool1: true);
         ArcParameter? result = null;
         if (apparentIntersectPoint.IsNaN)
         {
@@ -231,8 +231,8 @@ internal class ArcFitter
         double sAngle = LineHelper.LineAngle(apparentIntersectPoint, p1);
         double eAngle = LineHelper.LineAngle(apparentIntersectPoint, p3);
         List<UnitPoint> list = [p1, p2, p3, apparentIntersectPoint, p1];
-        List<UnitPoint> ienumerable_ = list;
-        if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.EArc3PDirection.kCW)
+        List<UnitPoint> closedPoints = list;
+        if (ShapeHelper.GetDirection(closedPoints) == CommonEnums.EArc3PDirection.kCW)
         {
             sAngle = LineHelper.LineAngle(apparentIntersectPoint, p3);
             eAngle = LineHelper.LineAngle(apparentIntersectPoint, p1);
@@ -240,7 +240,7 @@ internal class ArcFitter
         return new ArcParameter(apparentIntersectPoint, r, sAngle, eAngle);
     }
 
-    private static bool Smethod6(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+    private static bool IsNearlyAxisAligned(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
     {
         double num = 0.45;
         double num2 = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint) % 90.0;
@@ -256,7 +256,7 @@ internal class ArcFitter
         {
             return null;
         }
-        if ((checkStraightLine && Smethod6(p1, p2)) || Smethod6(p2, p3))
+        if ((checkStraightLine && IsNearlyAxisAligned(p1, p2)) || IsNearlyAxisAligned(p2, p3))
         {
             return null;
         }
@@ -276,12 +276,12 @@ internal class ArcFitter
         UnitPoint arcCenter = arcParameter.ArcCenter;
         UnitPoint centerPoint = arcParameter.CenterPoint;
         double radius = arcParameter.Radius;
-        UnitPoint unitPoint_ = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p2, p3, bool0: true, bool1: true);
-        if (PointHelper.Distance(unitPoint_, centerPoint).Round(3) > radius.Round(3))
+        UnitPoint intersection = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p2, p3, bool0: true, bool1: true);
+        if (PointHelper.Distance(intersection, centerPoint).Round(3) > radius.Round(3))
         {
-            unitPoint_ = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, bool0: true, bool1: true);
+            intersection = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, bool0: true, bool1: true);
         }
-        return !(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(unitPoint_, arcCenter).GreaterThanInP4(num3)
+        return !(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(intersection, arcCenter).GreaterThanInP4(num3)
             ? arcParameter
             : null;
     }
@@ -292,8 +292,8 @@ internal class ArcFitter
         if (validArcParamFromThreePoints != null && ArcHelper.IsPointOnArc(validArcParamFromThreePoints, p2))
         {
             List<UnitPoint> list = [p1, p2, p3, validArcParamFromThreePoints.CenterPoint, p1];
-            List<UnitPoint> ienumerable_ = list;
-            if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.EArc3PDirection.kCW)
+            List<UnitPoint> closedPoints = list;
+            if (ShapeHelper.GetDirection(closedPoints) == CommonEnums.EArc3PDirection.kCW)
             {
                 validArcParamFromThreePoints.EndPoint = p2;
             }
@@ -301,7 +301,7 @@ internal class ArcFitter
             {
                 validArcParamFromThreePoints.StartPoint = p2;
             }
-            if (!Smethod6(validArcParamFromThreePoints.StartPoint, validArcParamFromThreePoints.EndPoint))
+            if (!IsNearlyAxisAligned(validArcParamFromThreePoints.StartPoint, validArcParamFromThreePoints.EndPoint))
             {
                 return validArcParamFromThreePoints;
             }

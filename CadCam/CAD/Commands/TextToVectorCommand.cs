@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 drawObject.Move(unitPoint);
             });
-            List<IDrawObject> drawObjects = ArcFitter.Smethod_0(list);
+            List<IDrawObject> drawObjects = ArcFitter.FitShapes(list);
             foreach (IDrawObject item in drawObjects)
             {
                 item.IsSelected = false;
