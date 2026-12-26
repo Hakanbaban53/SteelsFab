@@ -4,98 +4,119 @@
   <UserControl.Styles>
     <StyleInclude Source="SimulationStyles.axaml" />
     <Style Selector="Button#btnPlayPause">
+      <Setter Property="Width" Value="56" />
+      <Setter Property="Height" Value="56" />
+      <Setter Property="Margin" Value="3,0" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}" />
       <Setter Property="Background" Value="{DynamicResource ThemeAccentFill}" />
-      <Setter Property="MinHeight" Value="36" />
-      <Setter Property="MinWidth" Value="110" />
-      <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Template">
         <ControlTemplate>
-          <Border Name="Fill" Background="{TemplateBinding Background}" Padding="12,4" CornerRadius="5">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-              <Path Name="PlayGlyph" Width="12" Height="12" Stretch="Uniform" Fill="{TemplateBinding Foreground}"
-                    Data="M 1,0 L 11,6 1,12 Z" Margin="0,0,7,0" />
-              <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" RecognizesAccessKey="True" />
-            </StackPanel>
+          <Border Name="Fill" Background="{TemplateBinding Background}" CornerRadius="28" BorderThickness="2" BorderBrush="Transparent">
+            <PathIcon Name="PlayGlyph" Width="20" Height="20" Margin="4,0,0,0" FlowDirection="LeftToRight"
+                      Data="{StaticResource SimIconPlay}" />
           </Border>
         </ControlTemplate>
       </Setter>
     </Style>
-    <Style Selector="Button#btnPlayPause.playing /template/ Path#PlayGlyph">
-      <Setter Property="Data" Value="M 1,0 H 4 V 12 H 1 Z M 7,0 H 10 V 12 H 7 Z" />
+    <Style Selector="Button#btnPlayPause.playing /template/ PathIcon#PlayGlyph">
+      <Setter Property="Data" Value="{StaticResource SimIconPause}" />
+      <Setter Property="Margin" Value="0" />
     </Style>
     <Style Selector="Button#btnPlayPause:pointerover /template/ Border#Fill">
       <Setter Property="Opacity" Value="0.88" />
     </Style>
     <Style Selector="Button#btnPlayPause:focus-visible /template/ Border#Fill">
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeText}" />
-      <Setter Property="BorderThickness" Value="1" />
     </Style>
     <Style Selector="Button#btnPlayPause:disabled /template/ Border#Fill">
       <Setter Property="Opacity" Value="0.45" />
     </Style>
-    <Style Selector="ComboBox#PlaybackRate, CheckBox#btnMute">
-      <Setter Property="MinHeight" Value="36" />
+    <Style Selector="Button.simulation-icon, CheckBox#btnMute">
+      <Setter Property="Margin" Value="3,0" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+    </Style>
+    <Style Selector="Button.simulation-icon.active, CheckBox#btnMute:checked">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="CheckBox#btnMute">
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="MinWidth" Value="44" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Round" CornerRadius="22" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent">
+            <PathIcon Name="MuteGlyph" Width="20" Height="20" FlowDirection="LeftToRight" Data="{StaticResource SimIconSound}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="CheckBox#btnMute:checked /template/ PathIcon#MuteGlyph">
+      <Setter Property="Data" Value="{StaticResource SimIconMuted}" />
+    </Style>
+    <Style Selector="CheckBox#btnMute:pointerover /template/ Border#Round">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="CheckBox#btnMute:focus-visible /template/ Border#Round">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
     </Style>
     <Style Selector="ComboBox#PlaybackRate">
+      <Setter Property="Width" Value="76" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="CornerRadius" Value="20" />
+      <Setter Property="Padding" Value="14,0,0,0" />
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
-    </Style>
-    <Style Selector=":is(UserControl).compact Button#btnPlayPause, :is(UserControl).compact Button.simulation-action,
-                     :is(UserControl).compact CheckBox#btnMute, :is(UserControl).compact ComboBox#PlaybackRate">
-      <Setter Property="MinHeight" Value="44" />
-    </Style>
-    <Style Selector=":is(UserControl).compact TextBlock#PlaybackPosition">
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="Border#PlaybackFrame">
-      <Setter Property="Padding" Value="13,5,13,9" />
+      <Setter Property="Padding" Value="12,8" />
     </Style>
     <Style Selector=":is(UserControl).short Border#PlaybackFrame">
-      <Setter Property="Padding" Value="10,2,10,3" />
-    </Style>
-    <Style Selector="DockPanel#Timeline">
-      <Setter Property="Margin" Value="0,0,0,5" />
-    </Style>
-    <Style Selector=":is(UserControl).short DockPanel#Timeline">
-      <Setter Property="Margin" Value="0" />
+      <Setter Property="Padding" Value="10,2" />
     </Style>
   </UserControl.Styles>
-  <Border Name="PlaybackFrame" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
-    <StackPanel>
-      <DockPanel Name="Timeline" FlowDirection="LeftToRight">
-        <TextBlock Name="PlaybackPosition" DockPanel.Dock="Right" Classes="simulation-caption" FontFamily="Consolas,monospace"
-                   MinWidth="86" Margin="8,0,0,0" TextAlignment="Right" FlowDirection="LeftToRight" />
-        <Slider Name="PlaybackProgress" Classes="simulation-slider" Minimum="0" Maximum="1" MinHeight="24" SmallChange="0.25" LargeChange="5" IsEnabled="False"
-                AutomationProperties.AutomationId="PlaybackProgress" AutomationProperties.Name="{DynamicResource SimProgress}" ToolTip.Tip="{DynamicResource SimProgress}" />
-      </DockPanel>
-      <DockPanel>
-        <TextBlock Name="PlaybackStatus" DockPanel.Dock="Right" Classes="simulation-caption" Margin="8,0,0,0" AutomationProperties.LiveSetting="Polite" />
-        <WrapPanel>
-          <StackPanel Orientation="Horizontal">
-            <Button Name="btnPlayPause" Margin="0,2,6,3" Content="{DynamicResource Play}" AutomationProperties.AutomationId="btnPlayPause" />
-            <Button Name="btnStop" Classes="application-dialog simulation-action" Margin="0,2,6,3" Content="{DynamicResource Stop}" AutomationProperties.AutomationId="btnStop" />
-          </StackPanel>
-          <StackPanel Orientation="Horizontal">
-            <StackPanel Orientation="Horizontal" Margin="3,2,6,3">
-              <TextBlock Classes="simulation-caption" Text="{DynamicResource SimRate}" Margin="0,0,5,0" />
-              <ComboBox Name="PlaybackRate" Width="67" SelectedIndex="1" AutomationProperties.AutomationId="PlaybackRate"
-                        AutomationProperties.Name="{DynamicResource SimRate}">
-                <ComboBoxItem Content="&#x200E;0.5×" />
-                <ComboBoxItem Content="&#x200E;1×" />
-                <ComboBoxItem Content="&#x200E;2×" />
-                <ComboBoxItem Content="&#x200E;4×" />
-              </ComboBox>
-            </StackPanel>
-            <CheckBox Name="btnMute" Content="{DynamicResource Mute}" Padding="5,0,6,0" Margin="0,2,6,3"
-                      VerticalContentAlignment="Center" AutomationProperties.AutomationId="btnMute" />
-          </StackPanel>
-          <Button Name="PanelToggle" Classes="application-dialog simulation-action" Margin="0,2,6,3" Content="{DynamicResource SimInspector}"
-                  AutomationProperties.AutomationId="PanelToggle" />
-          <CheckBox Name="chkAutoViewMode" IsVisible="False" />
-        </WrapPanel>
-      </DockPanel>
-    </StackPanel>
-  </Border>
+  <StackPanel>
+    <Border Name="PlaybackFrame" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+      <Grid Name="Transport" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" RowDefinitions="Auto,Auto">
+        <Button Name="btnPlayPause" Content="{DynamicResource Play}" ToolTip.Tip="{Binding $self.Content}" AutomationProperties.AutomationId="btnPlayPause" />
+        <Button Name="btnStop" Grid.Column="1" Classes="simulation-icon" ToolTip.Tip="{DynamicResource Stop}"
+                AutomationProperties.Name="{DynamicResource Stop}" AutomationProperties.AutomationId="btnStop">
+          <PathIcon Data="{StaticResource SimIconStop}" Width="16" Height="16" />
+        </Button>
+        <StackPanel Name="Timeline" Grid.Column="2" VerticalAlignment="Center" Margin="12,0">
+          <Slider Name="PlaybackProgress" Classes="simulation-slider" Minimum="0" Maximum="1" MinHeight="28" SmallChange="0.25" LargeChange="5" IsEnabled="False"
+                  FlowDirection="LeftToRight" AutomationProperties.AutomationId="PlaybackProgress"
+                  AutomationProperties.Name="{DynamicResource SimProgress}" ToolTip.Tip="{DynamicResource SimProgress}" />
+          <DockPanel Margin="8,0">
+            <TextBlock Name="PlaybackPosition" DockPanel.Dock="Right" FontSize="12" FontFamily="Consolas,monospace" FlowDirection="LeftToRight" />
+            <TextBlock Name="PlaybackStatus" Classes="simulation-caption" AutomationProperties.LiveSetting="Polite" />
+          </DockPanel>
+        </StackPanel>
+        <ComboBox Name="PlaybackRate" Grid.Column="3" SelectedIndex="1" HorizontalAlignment="Center" Margin="3,0"
+                  AutomationProperties.AutomationId="PlaybackRate" ToolTip.Tip="{DynamicResource SimRate}"
+                  AutomationProperties.Name="{DynamicResource SimRate}">
+          <ComboBoxItem Content="&#x200E;0.5×" />
+          <ComboBoxItem Content="&#x200E;1×" />
+          <ComboBoxItem Content="&#x200E;2×" />
+          <ComboBoxItem Content="&#x200E;4×" />
+        </ComboBox>
+        <CheckBox Name="btnMute" Grid.Column="4" ToolTip.Tip="{DynamicResource Mute}" AutomationProperties.Name="{DynamicResource Mute}"
+                  AutomationProperties.AutomationId="btnMute" />
+        <Button Name="PanelToggle" Grid.Column="5" Classes="simulation-icon" AutomationProperties.AutomationId="PanelToggle">
+          <PathIcon Data="{StaticResource SimIconList}" Width="20" Height="20" />
+        </Button>
+        <CheckBox Name="chkAutoViewMode" IsVisible="False" />
+      </Grid>
+    </Border>
+    <!-- Grabber of the narrow-screen inspector drawer; the workspace handles the drag. -->
+    <Border Name="DrawerHandle" Height="24" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}"
+            BorderThickness="0,1,0,0" Cursor="SizeNorthSouth" IsVisible="False" AutomationProperties.AutomationId="DrawerHandle">
+      <Border Width="44" Height="5" CornerRadius="3" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+              Background="{DynamicResource ThemeMuted}" Opacity="0.5" />
+    </Border>
+  </StackPanel>
 </UserControl>

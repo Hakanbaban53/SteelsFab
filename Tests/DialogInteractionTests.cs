@@ -2136,6 +2136,68 @@ namespace SteelsFab.Tests
         }
 
         [Fact]
+        public async Task SimulationDrawerFollowsItsHandleOnNarrowScreens()
+        {
+            HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await using ConfiguredAsyncDisposable sessionScope = session.ConfigureAwait(true);
+            _ = await session.Dispatch(async () =>
+            {
+                SimulationWorkspace workspace = new();
+                Window window = new() { Width = 390, Height = 800, Content = workspace };
+                window.Show();
+                try
+                {
+                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                    Border handle = workspace.PlaybackControls.DrawerHandle;
+                    Assert.True(handle.IsVisible);
+                    Assert.False(workspace.Inspector.IsVisible);
+
+                    Drag(-200);
+                    Assert.True(workspace.Inspector.IsVisible);
+                    double half = workspace.Inspector.Height;
+
+                    Drag(-200);
+                    Assert.True(workspace.Inspector.Height > half);
+
+                    Drag(100);
+                    Assert.Equal(half, workspace.Inspector.Height);
+
+                    Drag(0);
+                    Assert.False(workspace.Inspector.IsVisible);
+                    Drag(0);
+                    Assert.Equal(half, workspace.Inspector.Height);
+
+                    Drag(600);
+                    Assert.False(workspace.Inspector.IsVisible);
+
+                    window.Width = 820;
+                    window.Height = 1180;
+                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                    Assert.False(handle.IsVisible);
+
+                    void Drag(double distance)
+                    {
+                        window.UpdateLayout();
+                        Point start = handle.TranslatePoint(new Point(handle.Bounds.Width / 2, handle.Bounds.Height / 2), window)!.Value;
+                        PointerPointProperties held = new(RawInputModifiers.LeftMouseButton, PointerUpdateKind.LeftButtonPressed);
+                        using Pointer finger = new(Pointer.GetNextFreeId(), PointerType.Touch, true);
+                        handle.RaiseEvent(new PointerPressedEventArgs(handle, finger, window, start, 0, held, KeyModifiers.None));
+                        handle.RaiseEvent(new PointerEventArgs(InputElement.PointerMovedEvent, handle, finger, window,
+                            start.WithY(start.Y + distance), 1, held, KeyModifiers.None));
+                        finger.Capture(null);
+                        window.UpdateLayout();
+                    }
+                }
+                finally
+                {
+                    window.Close();
+                }
+
+                return true;
+            }, CancellationToken.None).ConfigureAwait(true);
+        }
+
+        [Fact]
         public async Task SimulationInspectorClosesAfterRotationAndReturnsFocusToTools()
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
