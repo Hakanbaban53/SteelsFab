@@ -625,7 +625,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
 
             Configuration settings = canvas.ConfigurationSettings;
-            ThemeColors colors = new(ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark);
+            ThemeColors colors = new(AppTheme.IsDark);
             Avalonia.Media.Color rulerBackground = Avalonia.Media.Color.FromUInt32(0xFF000000 | colors.Surface);
             Avalonia.Media.Color rulerForeground = Avalonia.Media.Color.FromUInt32(0xFF000000 | colors.Muted);
             Avalonia.Media.Typeface typeface = new(FontFamily);
