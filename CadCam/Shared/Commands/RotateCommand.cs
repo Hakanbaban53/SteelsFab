@@ -126,21 +126,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<CAMShapeTool> selected = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             List<IDrawObject> clones = [.. selected.Select(camShape => camShape.Clone())];
             previewShapes = [.. clones.Cast<CAMShapeTool>()];
-            UnitPoint center = UnitPoint.Empty;
-            if (referencePoint.IsNull)
-            {
-                List<UnitPoint> centers = [selected.ElementAt(0).CenterOfGravityPoint];
-                for (int i = 1; i < selected.Count; i++)
-                {
-                    centers.Add(selected.ElementAt(i).CenterOfGravityPoint);
-                }
-                center = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(centers)) is PolyLineTool polyLineTool) ? polyLineTool.Center : selected.ElementAt(0).CenterOfGravityPoint;
-                referencePoint = center;
-            }
-            else
-            {
-                center = referencePoint;
-            }
+            _ = GetReferencePoint(selected);
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, clones);
         }
 
@@ -151,20 +137,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return;
             }
             List<CAMShapeTool> shapes = previewShapes ?? throw new UnreachableException("list_1 has no value.");
-            UnitPoint center;
-            if (referencePoint.IsNull)
-            {
-                List<UnitPoint> centers = [shapes.ElementAt(0).CenterOfGravityPoint];
-                for (int i = 1; i < shapes.Count; i++)
-                {
-                    centers.Add(shapes.ElementAt(i).CenterOfGravityPoint);
-                }
-                center = referencePoint = (ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(centers)) is PolyLineTool polyLineTool) ? polyLineTool.Center : shapes.ElementAt(0).CenterOfGravityPoint;
-            }
-            else
-            {
-                center = referencePoint;
-            }
+            UnitPoint center = GetReferencePoint(shapes);
             double angle = LineHelper.LineAngle(center, MousePoint);
             CurrentCanvas.Other1 = angle;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = angle;
@@ -177,6 +150,19 @@ namespace SteelsFab.CadCam.Shared.Commands
                 UpdateGuideLine(bool3: false, MousePoint);
             }
             CurrentCanvas.DoInvalidate();
+        }
+
+        /// <summary>The point the shapes turn around: taken from their centers of gravity the first time, then kept.</summary>
+        private UnitPoint GetReferencePoint(List<CAMShapeTool> shapes)
+        {
+            if (referencePoint.IsNull)
+            {
+                List<UnitPoint> centers = [.. shapes.Select(shape => shape.CenterOfGravityPoint)];
+                referencePoint = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(centers)) is PolyLineTool polyLine
+                    ? polyLine.Center
+                    : shapes[0].CenterOfGravityPoint;
+            }
+            return referencePoint;
         }
 
         private void ApplyMouseRotation()
@@ -213,10 +199,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                     });
                 }
-                if (!RestoreRotatedLeads(camCanvas, camShape))
-                {
-                    continue;
-                }
+                RotateLeads(camCanvas, camShape);
                 List<CompositeDimensionTool> dimensions = DimensionHelper.FindAssociatedDimensions(camShape, compositeDimensions);
                 if (dimensions.IsNullOrEmpty())
                 {
@@ -236,30 +219,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private bool RestoreRotatedLeads(CamCanvas camCanvas, CAMShapeTool? camShape)
+        private void RotateLeads(CamCanvas camCanvas, CAMShapeTool camShape)
         {
-            if (camShape == null)
+            RotationState? state = rotationStates?.FirstOrDefault(candidate => candidate.CamShapeId == camShape.UniqueID);
+            if (state != null && !camCanvas.ToolPath.RotateLeadPoints(camCanvas, camShape, camShape.RotationAngle - state.Angle, pivot, true, true))
             {
-                return false;
+                camCanvas.ToolPath.DeleteAllLeadsOfCamShape(camShape);
             }
-            RotationState? state = null;
-            if (rotationStates != null)
-            {
-                state = rotationStates.FirstOrDefault(candidate => candidate.CamShapeId == camShape.UniqueID);
-            }
-            if (state == null)
-            {
-                return true;
-            }
-            double savedAngle = state.Angle;
-            double rotationAngle = camShape.RotationAngle;
-            double delta = rotationAngle - savedAngle;
-            if (camCanvas.ToolPath.RotateLeadPoints(camCanvas, camShape, delta, pivot, true, true))
-            {
-                return true;
-            }
-            camCanvas.ToolPath.DeleteAllLeadsOfCamShape(camShape);
-            return true;
         }
 
         private void RotateByConfiguredAngle()
@@ -292,31 +258,20 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 return;
             }
-            using List<CAMShapeTool>.Enumerator enumerator = camShapes.GetEnumerator();
-            while (enumerator.MoveNext())
+            foreach (CAMShapeTool camShape in camShapes)
             {
-                Func<LeadPoint, bool>? func = null;
-                CAMShapeTool camShape = enumerator.Current;
-                func = leadPoint => leadPoint.CamShape == camShape;
-                List<LeadPoint> leads = [.. toolPath.Where(func)];
-                if (leads == null || leads.Count == 0)
+                List<LeadPoint> leads = [.. toolPath.Where(leadPoint => leadPoint.CamShape == camShape)];
+                // A shape without leads ends the loop, so the shapes after it get no saved state.
+                if (leads.Count == 0)
                 {
                     break;
                 }
-                Dictionary<int, LeadPoint> leadsByIndex = [];
-                foreach (LeadPoint lead in leads)
-                {
-                    int index = toolPath.IndexOf(lead);
-                    leadsByIndex.Add(index, (LeadPoint)lead.Clone());
-                }
-                RotationState state = new()
+                rotationStates.Add(new RotationState
                 {
                     CamShapeId = camShape.UniqueID,
                     Angle = camShape.RotationAngle,
-                    LeadsByIndex = leadsByIndex
-                };
-                RotationState item = state;
-                rotationStates.Add(item);
+                    LeadsByIndex = leads.ToDictionary(toolPath.IndexOf, lead => (LeadPoint)lead.Clone())
+                });
             }
         }
 
