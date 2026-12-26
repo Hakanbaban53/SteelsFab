@@ -17,13 +17,11 @@ namespace SteelsFab.CadCam.Shared.Commands
     internal class MirrorCommand(CommonEnums.EFlipType flipDirection) : BaseCommand
     {
 
-        private readonly CommonEnums.EFlipType _flipDirection = flipDirection;
-
         public override void Execute()
         {
             if (CanExecute())
             {
-                Mirror(_flipDirection);
+                Mirror(flipDirection);
                 CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
             }
         }
@@ -47,44 +45,21 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
             if (CurrentCanvas is CamCanvas)
             {
-                if (CurrentCanvas.CurrentCommand is ManualNestingCommand)
+                switch (CurrentCanvas.CurrentCommand)
                 {
-                    MirrorNesting(eFlipType);
-                }
-                else if (CurrentCanvas.CurrentCommand is MoveCommand moveCommand)
-                {
-                    CommonEnums.ECommandType command = moveCommand.ParentCommandType;
-                    if (command == CommonEnums.ECommandType.ManualNesting)
-                    {
-                        MirrorNesting(eFlipType);
-                    }
-                    else if (command == CommonEnums.ECommandType.Move)
-                    {
-                        MirrorCopies(eFlipType);
+                    case ManualNestingCommand:
+                        MirrorNestedShape(eFlipType);
+                        break;
+                    case MoveCommand moveCommand:
+                        MirrorWhileMoving(moveCommand.ParentCommandType, eFlipType);
+                        break;
+                    case CopyAsArrayCommand:
                         MirrorSelection(eFlipType);
-                    }
-                    else if (command == CommonEnums.ECommandType.Copy)
-                    {
-                        MirrorCopies(eFlipType);
-                    }
-                    else if (command is CommonEnums.ECommandType.GroupObjects or CommonEnums.ECommandType.ConnectObjects)
-                    {
-                        MirrorGroupCopies(eFlipType);
-                    }
-                    else
-                    {
+                        Flip([.. CurrentCanvas.DataModel.TemporaryLayer.Objects.OfType<CAMShapeTool>()], eFlipType);
+                        break;
+                    default:
                         MirrorSelection(eFlipType);
-                    }
-                }
-                else if (CurrentCanvas.CurrentCommand is CopyAsArrayCommand)
-                {
-                    MirrorSelection(eFlipType);
-                    List<CAMShapeTool> temporaryShapes = [.. CurrentCanvas.DataModel.TemporaryLayer.Objects.OfType<CAMShapeTool>()];
-                    Flip(temporaryShapes, eFlipType);
-                }
-                else
-                {
-                    MirrorSelection(eFlipType);
+                        break;
                 }
                 (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).ForceUpdateGeometry();
                 CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Reset();
@@ -102,9 +77,29 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void MirrorNesting(CommonEnums.EFlipType eFlipType)
+        private void MirrorWhileMoving(CommonEnums.ECommandType parentCommand, CommonEnums.EFlipType eFlipType)
         {
-            MirrorNestedShape(eFlipType);
+            if (parentCommand == CommonEnums.ECommandType.ManualNesting)
+            {
+                MirrorNestedShape(eFlipType);
+            }
+            else if (parentCommand == CommonEnums.ECommandType.Move)
+            {
+                MirrorCopies(eFlipType);
+                MirrorSelection(eFlipType);
+            }
+            else if (parentCommand == CommonEnums.ECommandType.Copy)
+            {
+                MirrorCopies(eFlipType);
+            }
+            else if (parentCommand is CommonEnums.ECommandType.GroupObjects or CommonEnums.ECommandType.ConnectObjects)
+            {
+                MirrorGroupCopies(eFlipType);
+            }
+            else
+            {
+                MirrorSelection(eFlipType);
+            }
         }
 
         private void MirrorNestedShape(CommonEnums.EFlipType eFlipType)
@@ -127,19 +122,20 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private void MirrorCopies(CommonEnums.EFlipType eFlipType)
         {
-            CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(copy =>
-            {
-                CanvasCommandHelper.MoveExceptOuter(copy, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-            });
-            CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach(copy =>
-            {
-                CanvasCommandHelper.MoveExceptOuter(copy, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
-            });
+            ApplyMoveOffsetsToCopies();
             Flip(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType);
             Flip(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType);
         }
 
         private void MirrorGroupCopies(CommonEnums.EFlipType eFlipType)
+        {
+            ApplyMoveOffsetsToCopies();
+            Flip(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType);
+            Flip(CurrentCanvas.MCommandHelper.OriginalCAMShapes, eFlipType);
+            Flip(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType);
+        }
+
+        private void ApplyMoveOffsetsToCopies()
         {
             CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(copy =>
             {
@@ -149,9 +145,6 @@ namespace SteelsFab.CadCam.Shared.Commands
             {
                 CanvasCommandHelper.MoveExceptOuter(copy, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             });
-            Flip(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType);
-            Flip(CurrentCanvas.MCommandHelper.OriginalCAMShapes, eFlipType);
-            Flip(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType);
         }
 
         private void MirrorSelection(CommonEnums.EFlipType flipType)
@@ -206,13 +199,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         closeShape.UpdateMeasurementsAndLocation();
                         break;
                     case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.EShape.CAMShape:
-                        {
-                            CAMShapeTool cAMShapeTool = camShape;
-                            cAMShapeTool.UpdateMeasurementsAndLocation();
-                            cAMShapeTool.ResetDrawingGeometry();
-                            drawObject.UpdateInRTree();
-                            break;
-                        }
+                        camShape.UpdateMeasurementsAndLocation();
+                        camShape.ResetDrawingGeometry();
+                        drawObject.UpdateInRTree();
+                        break;
                     default:
                         break;
                 }
