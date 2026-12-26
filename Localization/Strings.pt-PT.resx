@@ -7654,4 +7654,5 @@ Aplicar a reparação apresentada no desenho?</value>
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Transferência cancelada</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Não foi possível transferir a atualização</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Não foi possível iniciar o instalador</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Tubos  ·  Simulador</value></data>
 </root>

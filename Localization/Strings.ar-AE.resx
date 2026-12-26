@@ -7663,4 +7663,5 @@ English to Arabic translation
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>تم إلغاء التنزيل</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>تعذر تنزيل التحديث</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>تعذر تشغيل المثبّت</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  الأنابيب  ·  المحاكاة</value></data>
 </root>

@@ -7900,4 +7900,5 @@ Alkalmazza a rajzon látható javítást?</value>
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>A letöltés megszakítva</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Nem sikerült letölteni a frissítést</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Nem sikerült elindítani a telepítőt</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Cső  ·  Szimuláció</value></data>
 </root>
