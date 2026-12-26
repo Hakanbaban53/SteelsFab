@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         protected CommonCutLeadPoint(LeadSettings leadSettings0)
-            : base(leadSettings0, bool0: false)
+            : base(leadSettings0, isInner: false)
         {
             CuttingDirection = CommonEnums.ERotationDirection.CW;
             OperationMode = CommonEnums.EOperationMode.Cutting;

@@ -89,9 +89,9 @@ namespace SteelsFab.CadCam.CAM.Lead
         [LegacyName("menmDefaultDirection")]
         public CommonEnums.ERotationDirection DefaultDirectionEnum { get; set; } = CommonEnums.ERotationDirection.CW;
 
-        public void InitializeSettingsFromDB(int materialThicknessId, bool bool0, bool isLaser)
+        public void InitializeSettingsFromDB(int materialThicknessId, bool useFormulas, bool isLaser)
         {
-            if (!bool0)
+            if (!useFormulas)
             {
                 MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider = MaterialLeadSettingsDataProvider.Instance;
                 MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingRow = materialLeadSettingsDataProvider.GetMaterialLeadSettingRow(materialThicknessId);

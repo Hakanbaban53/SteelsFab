@@ -1329,9 +1329,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     num = LineHelper.LineAngle(unitPoint, curveTool.CurveParam.CenterPoint);
                 }
-                double num2;
-                num2 = (!isOuterShape) ? (num - 90.0 - leadInAngle) : (num + 90.0 - leadInAngle);
-                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInLength, num2, bool0: true);
+                double leadDirectionAngle;
+                leadDirectionAngle = (!isOuterShape) ? (num - 90.0 - leadInAngle) : (num + 90.0 - leadInAngle);
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(unitPoint, leadInLength, leadDirectionAngle, bool0: true);
                 leadPoint.LeadInLength = leadInLength;
                 leadPoint.LeadInAngle = leadInAngle;
             }

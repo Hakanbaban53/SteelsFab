@@ -743,7 +743,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (!mirroredLeadPoints.Item2.IsNullOrEmpty())
                 {
-                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, this, mirroredLeadPoints.Item2, flag9: true);
+                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, this, mirroredLeadPoints.Item2, recordUndo: true);
                     UpdateToolPathDrawing();
                 }
                 return true;

@@ -1,8 +1,8 @@
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    internal class LeadPointValidityInput(bool bool0)
+    internal class LeadPointValidityInput(bool checkIntersection)
     {
-        public bool IsCheckIntersectionWithOtherShapes = bool0;
+        public bool IsCheckIntersectionWithOtherShapes = checkIntersection;
 
         public bool? IsValid;
 
@@ -10,12 +10,12 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public static LeadPointValidityInput DisableValidationConditions()
         {
-            return new LeadPointValidityInput(bool0: false);
+            return new LeadPointValidityInput(checkIntersection: false);
         }
 
         public static LeadPointValidityInput EnableValidationConditions()
         {
-            return new LeadPointValidityInput(bool0: true);
+            return new LeadPointValidityInput(checkIntersection: true);
         }
     }
 }

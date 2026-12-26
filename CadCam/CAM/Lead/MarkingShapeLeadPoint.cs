@@ -23,7 +23,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         }
 
         public MarkingShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: false)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), isInner: false)
         {
             BuildNew(newLeadPointInput0);
         }

@@ -332,13 +332,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateManualCloseShapeLead(NewLeadPointManuallyInput newLeadPointManuallyInput, double hitWidth, bool flag9)
+        internal static LeadPoint? CreateManualCloseShapeLead(NewLeadPointManuallyInput newLeadPointManuallyInput, double hitWidth, bool isInner)
         {
             try
             {
                 return CreateWithIntersectionWarning(newLeadPointManuallyInput2 =>
                 {
-                    LeadPoint leadPoint = (!flag9) ? new OuterCloseShapeLeadPoint(newLeadPointManuallyInput2, hitWidth) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(newLeadPointManuallyInput2, hitWidth));
+                    LeadPoint leadPoint = (!isInner) ? new OuterCloseShapeLeadPoint(newLeadPointManuallyInput2, hitWidth) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(newLeadPointManuallyInput2, hitWidth));
                     leadPoint.SetLeadObject();
                     return leadPoint;
                 }, newLeadPointManuallyInput);
@@ -441,11 +441,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? RecreateManualCommonCutLead(UpdateLeadPointInput updateLeadPointInput, bool flag9 = false)
+        internal static LeadPoint? RecreateManualCommonCutLead(UpdateLeadPointInput updateLeadPointInput, bool isInner = false)
         {
             try
             {
-                return RecreateWithIntersectionWarning(updateLeadPointInput2 => new ManualCommonCutLeadPoint(updateLeadPointInput2, flag9), updateLeadPointInput);
+                return RecreateWithIntersectionWarning(updateLeadPointInput2 => new ManualCommonCutLeadPoint(updateLeadPointInput2, isInner), updateLeadPointInput);
             }
             catch (LeadPointFailedException)
             {
@@ -603,8 +603,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    bool flag9 = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
-                    AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, flag9);
+                    bool isInner = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
+                    AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, isInner);
                     autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
                     return autoOrderedCommonCutCloseShapeLeadPoint;
                 }, newLeadPointInput2);
@@ -645,8 +645,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    bool flag9 = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
-                    AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, flag9, unitPoint);
+                    bool isInner = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
+                    AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, isInner, unitPoint);
                     autoOrderedCommonCutCloseShapeLeadPoint.SetLeadObject();
                     return autoOrderedCommonCutCloseShapeLeadPoint;
                 }, newLeadPointInput2);
@@ -738,11 +738,11 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? RecreateBevelLead(UpdateLeadPointInput otherUpdateLeadPointInput, IDrawObject drawObject, bool flag9)
+        internal static LeadPoint? RecreateBevelLead(UpdateLeadPointInput otherUpdateLeadPointInput, IDrawObject drawObject, bool isInner)
         {
             try
             {
-                return RecreateRequiringValidLead(updateLeadPointInput => new BevelLeadPoint(updateLeadPointInput, drawObject, flag9), otherUpdateLeadPointInput);
+                return RecreateRequiringValidLead(updateLeadPointInput => new BevelLeadPoint(updateLeadPointInput, drawObject, isInner), otherUpdateLeadPointInput);
             }
             catch (LeadPointFailedException)
             {
@@ -773,8 +773,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    bool flag9 = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
-                    LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = new(newLeadPointInput, flag9);
+                    bool isInner = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
+                    LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = new(newLeadPointInput, isInner);
                     lastCutCloseShapeLeadPoint.SetLeadObject();
                     return lastCutCloseShapeLeadPoint;
                 }, newLeadPointInput2);
@@ -825,8 +825,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    bool flag9 = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
-                    CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = new(newLeadPointInput, flag9);
+                    bool isInner = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
+                    CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = new(newLeadPointInput, isInner);
                     cutEdgeNotCutEdgeCloseShapeLeadPoint.SetLeadObject();
                     return cutEdgeNotCutEdgeCloseShapeLeadPoint;
                 }, newLeadPointManuallyInput);
@@ -904,8 +904,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
-                    bool flag9 = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
-                    MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = new(newLeadPointInput, flag9);
+                    bool isInner = !newLeadPointInput.RequireTargetCloseShape().IsOuterShape;
+                    MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = new(newLeadPointInput, isInner);
                     microJointCloseShapeLeadPoint.SetLeadObject();
                     return microJointCloseShapeLeadPoint;
                 }, newLeadPointInput2);
@@ -921,13 +921,13 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateManualMicroJointCloseShapeLead(NewLeadPointManuallyInput newLeadPointManuallyInput, double hitWidth, bool flag9)
+        internal static LeadPoint? CreateManualMicroJointCloseShapeLead(NewLeadPointManuallyInput newLeadPointManuallyInput, double hitWidth, bool isInner)
         {
             try
             {
                 return CreateWithIntersectionWarning(newLeadPointManuallyInput2 =>
                 {
-                    LeadPoint leadPoint = new MicroJointCloseShapeLeadPoint(newLeadPointManuallyInput2, flag9, hitWidth);
+                    LeadPoint leadPoint = new MicroJointCloseShapeLeadPoint(newLeadPointManuallyInput2, isInner, hitWidth);
                     leadPoint.SetLeadObject();
                     return leadPoint;
                 }, newLeadPointManuallyInput);
@@ -943,14 +943,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? CreateMicroJointLead(NewLeadPointInput newLeadPointManuallyInput, CloseShapeTool closeShape, bool flag9 = false)
+        internal static LeadPoint? CreateMicroJointLead(NewLeadPointInput newLeadPointManuallyInput, CloseShapeTool closeShape, bool isInner = false)
         {
             try
             {
                 return CreateWithIntersectionWarning(newLeadPointInput =>
                 {
                     bool flag10 = !closeShape.IsOuterShape;
-                    MicroJointLeadPoint microJointLeadPoint = new(newLeadPointInput, flag10, closeShape, flag9);
+                    MicroJointLeadPoint microJointLeadPoint = new(newLeadPointInput, flag10, closeShape, isInner);
                     microJointLeadPoint.SetLeadObject();
                     return microJointLeadPoint;
                 }, newLeadPointManuallyInput);
@@ -961,14 +961,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint? RecreateMicroJointLead(UpdateLeadPointInput updateLeadPointInput, CloseShapeTool closeShape, bool flag9 = false)
+        internal static LeadPoint? RecreateMicroJointLead(UpdateLeadPointInput updateLeadPointInput, CloseShapeTool closeShape, bool isInner = false)
         {
             try
             {
                 return RecreateRequiringValidLead(updateLeadPointInput2 =>
                 {
                     bool flag10 = !closeShape.IsOuterShape;
-                    MicroJointLeadPoint microJointLeadPoint = new(updateLeadPointInput2, flag10, closeShape, flag9);
+                    MicroJointLeadPoint microJointLeadPoint = new(updateLeadPointInput2, flag10, closeShape, isInner);
                     microJointLeadPoint.SetLeadObject();
                     return microJointLeadPoint;
                 }, updateLeadPointInput);

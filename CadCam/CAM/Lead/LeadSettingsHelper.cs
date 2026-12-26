@@ -9,27 +9,27 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             LeadValues leadValues = new();
             double num = (materialThicknessId > 0) ? MaterialThickness.GetOffSetValueforSelectedThicknessId(materialThicknessId).ConvertToDouble() : 1.0;
-            double value6 = num;
+            double offsetValue = num;
             double leadSize = num;
             if (isLaser)
             {
-                value6 = LeadFormulas.GetLaserCuttingOffset(isOuterLead: true);
+                offsetValue = LeadFormulas.GetLaserCuttingOffset(isOuterLead: true);
                 leadSize = LeadFormulas.GetLaserCuttingOffset(isOuterLead: false);
             }
-            LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadIn(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyLine, value6, 0.0, isOuter: true, isLaser));
+            LeadFormulaOutput? leadFormulaOutput = LeadFormulas.CreateLeadIn(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyLine, offsetValue, 0.0, isOuter: true, isLaser));
             if (leadFormulaOutput != null && leadFormulaOutput.LeadIn != null)
             {
-                LeadFormulaOutput? leadFormulaOutput2 = LeadFormulas.CreateLeadIn(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyArc, value6, 0.0, isOuter: true, isLaser));
+                LeadFormulaOutput? leadFormulaOutput2 = LeadFormulas.CreateLeadIn(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyArc, offsetValue, 0.0, isOuter: true, isLaser));
                 if (leadFormulaOutput2 != null && leadFormulaOutput2.LeadIn != null)
                 {
                     leadValues.OuterLeadInAngle = 0.0;
                     leadValues.OuterLeadInLength = leadFormulaOutput.LeadIn.Length;
                     leadValues.OuterLeadInArcRadius = leadFormulaOutput2.LeadIn.Radius;
                     leadValues.OuterLeadInArcLength = leadFormulaOutput2.LeadIn.Length;
-                    LeadFormulaOutput? leadFormulaOutput3 = LeadFormulas.CreateLeadOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyLine, value6, 0.0, isOuter: true, isLaser));
+                    LeadFormulaOutput? leadFormulaOutput3 = LeadFormulas.CreateLeadOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyLine, offsetValue, 0.0, isOuter: true, isLaser));
                     if (leadFormulaOutput3 != null && leadFormulaOutput3.LeadOut != null)
                     {
-                        LeadFormulaOutput? leadFormulaOutput4 = LeadFormulas.CreateLeadOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyArc, value6, 0.0, isOuter: true, isLaser));
+                        LeadFormulaOutput? leadFormulaOutput4 = LeadFormulas.CreateLeadOut(new LeadFormulaInput(CommonEnums.LeadFormulaType.OnlyArc, offsetValue, 0.0, isOuter: true, isLaser));
                         if (leadFormulaOutput4 != null && leadFormulaOutput4.LeadOut != null)
                         {
                             leadValues.OuterLeadOutAngle = 0.0;

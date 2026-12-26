@@ -702,7 +702,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<UnitPoint> source = [.. from point in closeShape.GetPolylinePoints(isAllPoints: true)
                                       where Math.Abs(point.Y - boundingRectangleCached.Top) < CommonConstants.MMScan
                                       select point];
-            List<UnitPoint> list = [.. source.OrderByDescending(point4 => point4.XWhole)];
+            List<UnitPoint> list = [.. source.OrderByDescending(sortedPoint => sortedPoint.XWhole)];
             List<IDrawObject> otherDrawObjects = [];
             foreach (UnitPoint item in list)
             {
@@ -758,7 +758,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 lookup3.Add(otherDrawObject.Id, otherDrawObject.GetPolylinePoints(isAllPoints: true));
             }
             otherDrawObjects = [.. from drawObject4 in otherDrawObjects
-                      orderby lookup3[drawObject4.Id].Min(point5 => point5.Y.RoundToThreePrecision()), lookup3[drawObject4.Id].Max(point6 => point6.X.RoundToThreePrecision()) descending
+                      orderby lookup3[drawObject4.Id].Min(minYPoint => minYPoint.Y.RoundToThreePrecision()), lookup3[drawObject4.Id].Max(minXPoint => minXPoint.X.RoundToThreePrecision()) descending
                       select drawObject4];
             if (!flag)
             {
@@ -1158,27 +1158,27 @@ namespace SteelsFab.CadCam.CAM.Lead
                 CommonEnums.LeadLocationStrategy.BottomRight => [.. from point in unitPoints
                                                                  orderby point.YWhole.Round(num), point.XWhole.Round(num) descending
                                                                  select point],
-                CommonEnums.LeadLocationStrategy.RightBottom => [.. from point2 in unitPoints
-                                                                 orderby point2.XWhole.Round(num) descending, point2.YWhole.Round(num)
-                                                                 select point2],
-                CommonEnums.LeadLocationStrategy.BottomLeft => [.. from point3 in unitPoints
-                                                                orderby point3.YWhole.Round(num), point3.XWhole.Round(num)
-                                                                select point3],
-                CommonEnums.LeadLocationStrategy.LeftBottom => [.. from point4 in unitPoints
-                                                                orderby point4.XWhole.Round(num), point4.YWhole.Round(num)
-                                                                select point4],
-                CommonEnums.LeadLocationStrategy.TopLeft => [.. from point5 in unitPoints
-                                                             orderby point5.YWhole.Round(num) descending, point5.XWhole.Round(num)
-                                                             select point5],
-                CommonEnums.LeadLocationStrategy.LeftTop => [.. from point6 in unitPoints
-                                                             orderby point6.XWhole.Round(num), point6.YWhole.Round(num) descending
-                                                             select point6],
-                CommonEnums.LeadLocationStrategy.TopRight => [.. from point7 in unitPoints
-                                                              orderby point7.YWhole.Round(num) descending, point7.XWhole.Round(num) descending
-                                                              select point7],
-                CommonEnums.LeadLocationStrategy.RightTop => [.. from point8 in unitPoints
-                                                              orderby point8.XWhole.Round(num) descending, point8.YWhole.Round(num) descending
-                                                              select point8],
+                CommonEnums.LeadLocationStrategy.RightBottom => [.. from rightBottomCandidate in unitPoints
+                                                                 orderby rightBottomCandidate.XWhole.Round(num) descending, rightBottomCandidate.YWhole.Round(num)
+                                                                 select rightBottomCandidate],
+                CommonEnums.LeadLocationStrategy.BottomLeft => [.. from bottomLeftCandidate in unitPoints
+                                                                orderby bottomLeftCandidate.YWhole.Round(num), bottomLeftCandidate.XWhole.Round(num)
+                                                                select bottomLeftCandidate],
+                CommonEnums.LeadLocationStrategy.LeftBottom => [.. from leftBottomCandidate in unitPoints
+                                                                orderby leftBottomCandidate.XWhole.Round(num), leftBottomCandidate.YWhole.Round(num)
+                                                                select leftBottomCandidate],
+                CommonEnums.LeadLocationStrategy.TopLeft => [.. from topLeftCandidate in unitPoints
+                                                             orderby topLeftCandidate.YWhole.Round(num) descending, topLeftCandidate.XWhole.Round(num)
+                                                             select topLeftCandidate],
+                CommonEnums.LeadLocationStrategy.LeftTop => [.. from leftTopCandidate in unitPoints
+                                                             orderby leftTopCandidate.XWhole.Round(num), leftTopCandidate.YWhole.Round(num) descending
+                                                             select leftTopCandidate],
+                CommonEnums.LeadLocationStrategy.TopRight => [.. from topRightCandidate in unitPoints
+                                                              orderby topRightCandidate.YWhole.Round(num) descending, topRightCandidate.XWhole.Round(num) descending
+                                                              select topRightCandidate],
+                CommonEnums.LeadLocationStrategy.RightTop => [.. from rightTopCandidate in unitPoints
+                                                              orderby rightTopCandidate.XWhole.Round(num) descending, rightTopCandidate.YWhole.Round(num) descending
+                                                              select rightTopCandidate],
                 _ => unitPoints,
             };
         }

@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CommonEnums.ERotationDirection manualCuttingDirection = selectedLeadPoint.OriginalLeadPoint.LeadCuttingDirection.ManualCuttingDirection;
             Configuration configurationSettings = camCanvas.ConfigurationSettings;
             ToolPath toolPath = camCanvas.ToolPath;
-            LeadPointValidityInput validity = new(bool0: true);
+            LeadPointValidityInput validity = new(checkIntersection: true);
             UpdateLeadPointInput input = new(drawObject, null, null, validity, LeadHelper.WarnLeadIntersectsWithNestedShapes, selectedLeadPoint.LeadPoint, unitPoint, configurationSettings)
             {
                 ForceChangeCuttingDirection = true,
@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     hitWidth = 3.0;
                 }
-                LeadPointValidityInput validity = new(bool0: true);
+                LeadPointValidityInput validity = new(checkIntersection: true);
                 List<CAMShapeTool> otherShapes = [.. from shape in camCanvas.GetCurrentCamShapes()
                                             where shape.UniqueID != camShape.UniqueID
                                             select shape];

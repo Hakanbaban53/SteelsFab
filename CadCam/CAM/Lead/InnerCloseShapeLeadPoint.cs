@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LiloPointOnShape = oldLeadPoint.LiloPointOnShape;
                 SetManualCuttingDirectionSettings(updateLeadPointInput0);
                 LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-                flag = LeadStrategyHelper.GetInnerCloseShapeLeadPointForObjects(updateLeadPointInput0, this, nestedShapes, updateLeadPointInput0.Configuration, updateLeadPointInput0.IsAllowedToValidate, bool1: false);
+                flag = LeadStrategyHelper.GetInnerCloseShapeLeadPointForObjects(updateLeadPointInput0, this, nestedShapes, updateLeadPointInput0.Configuration, updateLeadPointInput0.IsAllowedToValidate, isInner: false);
                 MOldLeadPoint = null;
             }
             updateLeadPointInput0.IsValid = flag;

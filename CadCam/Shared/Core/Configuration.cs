@@ -1386,8 +1386,8 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             if (UseLeadSettingsFromDatabase)
             {
-                DefaultLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, bool0: false, IsLaserMachine);
-                AlternativeLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, bool0: true, IsLaserMachine);
+                DefaultLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, useFormulas: false, IsLaserMachine);
+                AlternativeLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, useFormulas: true, IsLaserMachine);
             }
             if (!UseOffsetFromDatabase)
             {

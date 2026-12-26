@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                             _ = item.Value.Move(thirdUnitPoint);
                                         }
                                     }
-                                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints.Item2, flag9: false);
+                                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints.Item2, recordUndo: false);
                                 }
                             }
                             else
@@ -326,7 +326,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                             _ = item2.Value.Move(thirdUnitPoint);
                                         }
                                     }
-                                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints2.Item2, flag9: false);
+                                    LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints2.Item2, recordUndo: false);
                                 }
                             }
                             else
@@ -359,7 +359,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                         _ = item3.Value.Move(thirdUnitPoint);
                                     }
                                 }
-                                LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints3.Item2, flag9: false);
+                                LeadHelper.ReplaceLeadPointsWithUndo(wpfcamCanvas0, wpfcamCanvas0.ToolPath, rotatedLeadPoints3.Item2, recordUndo: false);
                             }
                         }
                     }

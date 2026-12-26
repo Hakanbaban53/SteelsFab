@@ -142,22 +142,22 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 case CommonEnums.CheckLeadPointValidation.LeadInOnly:
                     {
-                        IDrawObject? leadOutShape = LeadHelper.CreateLeadOutShape(leadPoint, flag9: true);
+                        IDrawObject? leadOutShape = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: true);
                         result = IsInsideValidationRegion(leadOutShape, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.LeadOutOnly:
                     {
-                        IDrawObject? leadOutShape2 = LeadHelper.CreateLeadOutShape(leadPoint, flag9: false);
+                        IDrawObject? leadOutShape2 = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: false);
                         result = IsInsideValidationRegion(leadOutShape2, wpfcamCanvas0);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.Both:
                     {
-                        IDrawObject? leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, flag9: true);
+                        IDrawObject? leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: true);
                         if (result = IsInsideValidationRegion(leadOutShape3, wpfcamCanvas0))
                         {
-                            leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, flag9: false);
+                            leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: false);
                             result = IsInsideValidationRegion(leadOutShape3, wpfcamCanvas0);
                         }
                         break;
