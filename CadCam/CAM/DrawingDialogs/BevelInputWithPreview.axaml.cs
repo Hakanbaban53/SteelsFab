@@ -144,38 +144,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 txtBottomHeight.TextChanging += OnBevelTextChanging;
                 if (partCanvas != null)
                 {
-                    Configuration configurationSettings = partCanvas.ConfigurationSettings;
-                    MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
-                    string materialName = MaterialMasterDataProvider.GetMaterialName(configurationSettings.MaterialId);
-                    MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.Instance;
-                    string materialTypeName = MaterialTypeDataProvider.GetMaterialTypeName(configurationSettings.MaterialTypeId);
-                    double num = 0.0;
-                    MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
-                    Dictionary<int, double> materialThicknessValue = materialThicknessDataProvider.GetMaterialThicknessValue(configurationSettings.MaterialThicknessId);
-                    if (materialThicknessValue.Count > 0)
-                    {
-                        num = materialThicknessValue.Values.First();
-                    }
-                    txtMetarialType.Text = materialName;
-                    txtAmperage.Text = materialTypeName;
-                    string empty = string.Empty;
-                    string empty2 = string.Empty;
-                    if (configurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM)
-                    {
-                        empty = $"{ConfigMeasurementUnitConverter.MmToInch(configurationSettings.SheetWidth)} {CommonEnums.EMeasurementUnit.INCH}";
-                        empty2 = $"{ConfigMeasurementUnitConverter.MmToInch(configurationSettings.SheetHeight)} {CommonEnums.EMeasurementUnit.INCH}";
-                    }
-                    else
-                    {
-                        empty = $"{ConfigMeasurementUnitConverter.InchToMm(configurationSettings.SheetWidth)} {CommonEnums.EMeasurementUnit.MM}";
-                        empty2 = $"{ConfigMeasurementUnitConverter.InchToMm(configurationSettings.SheetHeight)} {CommonEnums.EMeasurementUnit.MM}";
-                    }
-                    _ = $"{configurationSettings.SheetWidth} {CommonEnums.EMeasurementUnit.MM}";
-                    _ = $"{configurationSettings.SheetHeight} {CommonEnums.EMeasurementUnit.MM}";
-                    txtSheetSize.Text = $"{configurationSettings.SheetWidth} {configurationSettings.MeasurementUnit} X {configurationSettings.SheetHeight} {configurationSettings.MeasurementUnit.ToString() + Environment.NewLine}({empty} X {empty2})";
-                    string empty3 = string.Empty;
-                    empty3 = (configurationSettings.MeasurementUnit != CommonEnums.EMeasurementUnit.MM) ? $"{ConfigMeasurementUnitConverter.InchToMm(num)} {CommonEnums.EMeasurementUnit.MM}" : $"{ConfigMeasurementUnitConverter.MmToInch(num)} {CommonEnums.EMeasurementUnit.INCH}";
-                    txtSheetThicness.Text = $"{num} {configurationSettings.MeasurementUnit} ({empty3})";
+                    ShowSheetInfo(partCanvas.ConfigurationSettings);
                 }
                 _ = ValidateInputs();
                 StartPreviewRefresh(isInitialLoad: true);
@@ -185,6 +154,22 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 ExceptionHelper.LogError(ex);
             }
+        }
+
+        private void ShowSheetInfo(Configuration settings)
+        {
+            txtMetarialType.Text = MaterialMasterDataProvider.GetMaterialName(settings.MaterialId);
+            txtAmperage.Text = MaterialTypeDataProvider.GetMaterialTypeName(settings.MaterialTypeId);
+            double thickness = MaterialThicknessDataProvider.Instance.GetMaterialThicknessValue(settings.MaterialThicknessId)
+                .Values.FirstOrDefault();
+            bool isMillimeter = settings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM;
+            CommonEnums.EMeasurementUnit otherUnit = isMillimeter ? CommonEnums.EMeasurementUnit.INCH : CommonEnums.EMeasurementUnit.MM;
+            Func<double, double> toOtherUnit = isMillimeter
+                ? ConfigMeasurementUnitConverter.MmToInch
+                : ConfigMeasurementUnitConverter.InchToMm;
+            txtSheetSize.Text = $"{settings.SheetWidth} {settings.MeasurementUnit} X {settings.SheetHeight} {settings.MeasurementUnit.ToString() + Environment.NewLine}" +
+                $"({toOtherUnit(settings.SheetWidth)} {otherUnit} X {toOtherUnit(settings.SheetHeight)} {otherUnit})";
+            txtSheetThicness.Text = $"{thickness} {settings.MeasurementUnit} ({toOtherUnit(thickness)} {otherUnit})";
         }
 
         private void UpdatePreviewTheme()
