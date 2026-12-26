@@ -123,22 +123,27 @@ namespace SteelsFab.Desktop.Windows
             foreach (Uri asset in AssetLoader.GetAssets(root, null))
             {
                 string relativePath = Uri.UnescapeDataString(asset.AbsolutePath[root.AbsolutePath.Length..]);
-                string path = Path.Combine(ApplicationPaths.StandardPartsDirectory, relativePath);
-                if (File.Exists(path))
-                {
-                    continue;
-                }
-
-                _ = Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                string temporaryPath = path + ".tmp";
-                using (Stream source = AssetLoader.Open(asset))
-                using (FileStream destination = File.Create(temporaryPath))
-                {
-                    source.CopyTo(destination);
-                }
-
-                File.Move(temporaryPath, path);
+                InstallAsset(asset, Path.Combine(ApplicationPaths.StandardPartsDirectory, relativePath));
             }
+        }
+
+        /// <summary>Copies a bundled asset to a file once, for code that reads files by path on Android.</summary>
+        internal static void InstallAsset(Uri asset, string path)
+        {
+            if (File.Exists(path))
+            {
+                return;
+            }
+
+            _ = Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            string temporaryPath = path + ".tmp";
+            using (Stream source = AssetLoader.Open(asset))
+            using (FileStream destination = File.Create(temporaryPath))
+            {
+                source.CopyTo(destination);
+            }
+
+            File.Move(temporaryPath, path);
         }
 
         private static int GetPartNumber(string file)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -19,7 +20,7 @@ namespace SteelsFab.Desktop.Windows
         private bool phone;
         private bool desktop = true;
         private bool desktopCompact;
-        private bool tabletCompact = true;
+        private bool? tabletCompact;
         private bool applyingLayout;
 
         internal Func<CommandToolButton, bool>? RepeatedCommandHandler { get; set; }
@@ -182,7 +183,9 @@ namespace SteelsFab.Desktop.Windows
             try
             {
                 LeftToolsCompact.IsVisible = !phone;
-                LeftToolsCompact.IsChecked = !phone && (desktop ? desktopCompact : tabletCompact);
+                // Tooltips do not help fingers, so a wide Android screen starts with the labels showing.
+                bool roomForLabels = width >= 900 && Application.Current?.ApplicationLifetime is IActivityApplicationLifetime;
+                LeftToolsCompact.IsChecked = !phone && (desktop ? desktopCompact : tabletCompact ?? !roomForLabels);
             }
             finally
             {
