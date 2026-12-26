@@ -37,6 +37,11 @@ namespace SteelsFab.CadCam.Shared.Core
             AppTheme.ApplyResources(control);
         }
 
+        /// <summary>
+        /// Set on single-view platforms (Android), which cannot open a message window or block until it closes.
+        /// </summary>
+        internal static Action<string, string, CommonEnums.MessageBoxIcon>? PresentInline { get; set; }
+
         internal static CommonEnums.MessageBoxResult ShowMessage(Window? owner, string? text, string? title = null,
             CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
             CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None, bool noIsCancel = false)
@@ -44,6 +49,20 @@ namespace SteelsFab.CadCam.Shared.Core
             if (!Dispatcher.UIThread.CheckAccess())
             {
                 return Dispatcher.UIThread.Invoke(() => ShowMessage(owner, text, title, buttons, icon, noIsCancel));
+            }
+
+            if (PresentInline is { } present)
+            {
+                // A question cannot wait for its answer here, so it is only shown and nothing gets confirmed.
+                present(text ?? string.Empty, title ?? ProductIdentity.Name, icon);
+                return buttons switch
+                {
+                    CommonEnums.MessageBoxButtons.Ok or CommonEnums.MessageBoxButtons.DoNotShowAgainOk => CommonEnums.MessageBoxResult.Ok,
+                    CommonEnums.MessageBoxButtons.YesNo => CommonEnums.MessageBoxResult.No,
+                    CommonEnums.MessageBoxButtons.OkCancel or CommonEnums.MessageBoxButtons.ContinueCancel
+                        or CommonEnums.MessageBoxButtons.YesNoCancel => CommonEnums.MessageBoxResult.Cancel,
+                    _ => CommonEnums.MessageBoxResult.Cancel
+                };
             }
 
             MessageBoxWindow dialog = CreateMessage(text, title, buttons, icon, noIsCancel);

@@ -339,6 +339,7 @@ namespace SteelsFab.Desktop.Windows
                 camCanvas.PresentBevelInput = ShowBevelInput;
                 camCanvas.PresentLoopSettings = ShowLoopSettings;
                 camCanvas.PresentRemnantSavePreview = ShowRemnantSavePreview;
+                DialogHelper.PresentInline = (text, title, icon) => _ = ShowWorkspaceMessage(text, title, MessageBoxButtons.Ok, icon);
             }
             camCanvas.Initialize();
             sideTools = new MainWindowSideTools();
@@ -4830,7 +4831,8 @@ namespace SteelsFab.Desktop.Windows
                     case CommonEnums.EApplicationMode.CAM:
                     case CommonEnums.EApplicationMode.PipeCam:
                         {
-                            string text = Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
+                            // Android cannot write back to the opened file by path, so it always asks where to save.
+                            string text = OwnerWindow == null ? string.Empty : Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
                             if (text == camCanvas.GetUIMessage("ESSI_FILE_EXT"))
                             {
                                 camCanvas.SaveEssi();
@@ -4863,6 +4865,12 @@ namespace SteelsFab.Desktop.Windows
         {
             if (cadBeforeCorrection != null)
             {
+                return false;
+            }
+
+            if (OwnerWindow == null && CurrentAppMode != CommonEnums.EApplicationMode.CAD)
+            {
+                _ = SaveCamWithStorage();
                 return false;
             }
 
@@ -4916,37 +4924,10 @@ namespace SteelsFab.Desktop.Windows
                             {
                                 return false;
                             }
-                            if (camCanvas.RemnantShapes != null && camCanvas.RemnantShapes.Count > 0)
+                            if (IsRemnantToolPathMissing() && DialogHelper.ShowMessage(OwnerWindow, RemnantWithoutToolPathQuestion(),
+                                    CommonFunction.GetUIMessage("SAVE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != MessageBoxResult.Yes)
                             {
-                                List<RemnantTool> list = [.. camCanvas.RemnantShapes.Where(remnantTool => remnantTool.IsValidRemnant)];
-                                if (list != null && list.Count > 0)
-                                {
-                                    bool isToolPathMissing = false;
-                                    if (!Enumerable.Any(camCanvas.ToolPath, leadPoint => leadPoint is RemnantLeadPoint))
-                                    {
-                                        isToolPathMissing = true;
-                                    }
-                                    if (!isToolPathMissing)
-                                    {
-                                        foreach (RemnantTool item in list)
-                                        {
-                                            int num = camCanvas.ToolPath.FindLeadPointIndex(item);
-                                            if (num == -1)
-                                            {
-                                                isToolPathMissing = true;
-                                                break;
-                                            }
-                                        }
-                                    }
-                                    if (isToolPathMissing)
-                                    {
-                                        MessageBoxResult dialogResult = DialogHelper.ShowMessage(OwnerWindow, string.Format(CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("REMNANT_HAS_NO_TOOLPATH"), CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_IT")), CommonFunction.GetUIMessage("SAVE"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                                        if (dialogResult != MessageBoxResult.Yes)
-                                        {
-                                            return false;
-                                        }
-                                    }
-                                }
+                                return false;
                             }
                             flag = SaveCamWorkspace(CurrentAppMode, closing: false);
                             break;
@@ -4962,6 +4943,19 @@ namespace SteelsFab.Desktop.Windows
                 ExceptionHelper.LogError(exception);
             }
             return flag;
+        }
+
+        private bool IsRemnantToolPathMissing()
+        {
+            List<RemnantTool> remnants = [.. camCanvas.RemnantShapes?.Where(remnant => remnant.IsValidRemnant) ?? []];
+            return remnants.Count > 0 && (!camCanvas.ToolPath.Any(leadPoint => leadPoint is RemnantLeadPoint) ||
+                remnants.Any(remnant => camCanvas.ToolPath.FindLeadPointIndex(remnant) == -1));
+        }
+
+        private static string RemnantWithoutToolPathQuestion()
+        {
+            return string.Format(CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("REMNANT_HAS_NO_TOOLPATH"),
+                CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_IT"));
         }
 
         private void ResetCadDocument()
