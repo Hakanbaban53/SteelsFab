@@ -357,8 +357,8 @@ namespace SteelsFab.CadCam.Shared.Rendering
             ArgumentNullException.ThrowIfNull(e);
             if (e.Pointer.Type == PointerType.Touch)
             {
-                bool claimed = touchGesture.IsClaimed;
-                bool longPressTriggered = touchLongPressTriggered;
+                // Releasing the capture below raises OnPointerCaptureLost, which forgets the pending tap.
+                bool tapped = !touchGesture.IsClaimed && !touchLongPressTriggered && pendingTouchPointer == e.Pointer;
                 CancelTouchLongPress();
                 touchGesture.Release(e.Pointer);
                 if (e.Pointer.Captured == this)
@@ -366,7 +366,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
                     e.Pointer.Capture(null);
                 }
 
-                if (!claimed && !longPressTriggered && pendingTouchPointer == e.Pointer)
+                if (tapped)
                 {
                     PointerPressedEventArgs? previousPress = CurrentPointerPress;
                     CurrentPointerPress = null;
