@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             NestingHelper.MoveShapeToResolveIntersection(camshapeTool0, verticalDistance, verticalScanDistance);
                             if (!NestingHelper.IsShapeInsideSheet(ref currentLocation, camshapeTool0))
                             {
-                                NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + horizontalScanDistance, currentLocation.Location.Y);
+                                NestingHelper.MoveShapeToAbsoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + horizontalScanDistance, currentLocation.Location.Y);
                             }
                             if (camshapeTool0.CurrentLocation.Right > currentLocation.Right)
                             {
@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                                 NestingHelper.MoveShapeToResolveIntersection(camshapeTool0, shapeIntersectionResult2.VerticalDistance, verticalScanDistance);
                                 if (!NestingHelper.IsShapeInsideSheet(ref currentLocation, camshapeTool0))
                                 {
-                                    NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + horizontalScanDistance, currentLocation.Location.Y);
+                                    NestingHelper.MoveShapeToAbsoluteLocation(camshapeTool0, camshapeTool0.CurrentLocation.Left + horizontalScanDistance, currentLocation.Location.Y);
                                 }
                                 if (camshapeTool0.CurrentLocation.Right <= currentLocation.Right)
                                 {
@@ -173,7 +173,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             {
                 list = NestFromScratch(canvas, lstNestingShapeGroup, lstCloseShapes, nestingTaskContext);
             }
-            NestingHelper.ResetClass();
+            NestingHelper.ClearRotationCache();
             return list;
         }
 
@@ -278,7 +278,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     ReportPlaced(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
                     List<CAMShapeTool> thirdCamShapes = SeedNextSheet(camCanvas, lstNestingShapeGroup, ref lstCloseShapes, out List<NestingStrip> nestingStrips, out List<CAMShapeTool> fourthCamShapes);
-                    NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: false);
+                    NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, applyInformers: false);
                     camCanvas.CurrentSheetName = SaveSheetToTemporaryFile(camCanvas);
                     sheetNumber++;
                     if (remainingGroups.Count > 0)
@@ -308,7 +308,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             continue;
                         }
                         camCanvas.DataModel.DeselectedAllShapes();
-                        NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: false);
+                        NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, applyInformers: false);
                         camCanvas.CurrentSheetName = SaveSheetToTemporaryFile(camCanvas);
                         sheetNumber++;
                     }
@@ -540,7 +540,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 }
                 if (camCanvas.DataModel.ActiveDrawingObjects.Count > 0)
                 {
-                    NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: true);
+                    NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, applyInformers: true);
                     camCanvas.CurrentSheetReplicateCount = FillRemainingSpace(camCanvas, ref lstCloseShapes);
                     ReportPlaced(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
@@ -592,7 +592,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     placedGroups.Clear();
                     if (lstCloseShapes.Count == 0)
                     {
-                        NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: true);
+                        NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, applyInformers: true);
                         camCanvas.DataModel.DeselectedAllShapes();
                         camCanvas.CurrentSheetName = SaveSheetToTemporaryFile(camCanvas);
                         sheetNumber++;

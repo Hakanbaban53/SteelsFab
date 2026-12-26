@@ -756,7 +756,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 while (!flag)
                 {
                     unitPoint = new UnitPoint(otherCamShape.BoundingBox.Left - num4, otherCamShape.BoundingBox.Top);
-                    NestingHelper.MoveShapeToAbosoluteLocation(otherCamShape, unitPoint.XWhole, unitPoint.YWhole);
+                    NestingHelper.MoveShapeToAbsoluteLocation(otherCamShape, unitPoint.XWhole, unitPoint.YWhole);
                     otherCamShape.UpdateMeasurementsAndLocation();
                     if (!NestingHelper.IsShapeInsideSheet(ref rectangleF, otherCamShape))
                     {
@@ -765,7 +765,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     flag = camShapes.Any(cAMShapeTool => ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), otherCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection);
                 }
                 unitPoint = new UnitPoint(otherCamShape.BoundingBox.Left + num4, otherCamShape.BoundingBox.Top);
-                NestingHelper.MoveShapeToAbosoluteLocation(otherCamShape, unitPoint.XWhole, unitPoint.YWhole);
+                NestingHelper.MoveShapeToAbsoluteLocation(otherCamShape, unitPoint.XWhole, unitPoint.YWhole);
                 otherCamShape.UpdateMeasurementsAndLocation();
                 flag = camShapes.Any(cAMShapeTool => ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), otherCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult == IntersectionDetectionHelper.IntersectionResult.Intersection);
             }
@@ -919,7 +919,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             {
                 return false;
             }
-            NestingHelper.MoveShapeToAbosoluteLocation(camShape, unitPoint.XWhole, unitPoint.YWhole);
+            NestingHelper.MoveShapeToAbsoluteLocation(camShape, unitPoint.XWhole, unitPoint.YWhole);
             double num7 = horizontalScanDistance;
             camShape.CAMShapeParam.RequireClosedShapeOuterLayer().ForceUpdate();
             int num8 = placedCount;
@@ -945,7 +945,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                                 if (!NestingHelper.IsShapeInsideSheet(ref rectangleF, camShape))
                                 {
                                     double num9 = camShape.CurrentLocation.Left + num7;
-                                    NestingHelper.MoveShapeToAbosoluteLocation(camShape, num9, rectangleF_.Location.Y);
+                                    NestingHelper.MoveShapeToAbsoluteLocation(camShape, num9, rectangleF_.Location.Y);
                                 }
                                 if (camShape.CurrentLocation.Right <= rectangleF.Right)
                                 {
@@ -962,7 +962,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             if (!NestingHelper.IsShapeInsideSheet(ref rectangleF, camShape))
                             {
                                 double num10 = camShape.CurrentLocation.Left + num7;
-                                NestingHelper.MoveShapeToAbosoluteLocation(camShape, num10, rectangleF_.Location.Y);
+                                NestingHelper.MoveShapeToAbsoluteLocation(camShape, num10, rectangleF_.Location.Y);
                                 num8 = -1;
                             }
                             if (!(camShape.CurrentLocation.Right <= rectangleF.Right))
@@ -1017,7 +1017,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             if (rectangleF2.Bottom < cAMShapeTool.CurrentLocation.Bottom)
                             {
                                 double num4 = cAMShapeTool.CurrentLocation.Left + num2;
-                                NestingHelper.MoveShapeToAbosoluteLocation(cAMShapeTool, num4, rectangleF2.Location.Y);
+                                NestingHelper.MoveShapeToAbsoluteLocation(cAMShapeTool, num4, rectangleF2.Location.Y);
                             }
                             if (cAMShapeTool.CurrentLocation.Right.RoundToThreePrecision() <= sheetArea.Right.RoundToThreePrecision())
                             {
@@ -1039,7 +1039,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     break;
                 }
                 UnitPoint unitPoint = new(cAMShapeTool.BoundingBox.Left - num2, rectangleF2.Top);
-                NestingHelper.MoveShapeToAbosoluteLocation(cAMShapeTool, unitPoint.XWhole, unitPoint.YWhole);
+                NestingHelper.MoveShapeToAbsoluteLocation(cAMShapeTool, unitPoint.XWhole, unitPoint.YWhole);
                 cAMShapeTool.UpdateMeasurementsAndLocation();
                 num2 *= 0.2;
             }
@@ -1097,7 +1097,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 List<CAMShapeTool> list = NestingHelper.CreateRotations(camshapeTool_);
                 list.ForEach(camshapeTool_2 =>
                 {
-                    NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool_2, 0.0 - offsetBy, 0.0 - offsetBy);
+                    NestingHelper.MoveShapeToAbsoluteLocation(camshapeTool_2, 0.0 - offsetBy, 0.0 - offsetBy);
                 });
                 offsetRotations.Add(list);
                 List<CAMShapeTool> rotations = NestingHelper.CreateRotations((CAMShapeTool)item.Clone());
@@ -1164,7 +1164,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                                 if (!(camShape.CurrentLocation.Top < firstRectangleF.Bottom) || !(camShape.CurrentLocation.Bottom < secondRectangleF.Bottom))
                                 {
                                     double num2 = camShape.CurrentLocation.Left + mMScan;
-                                    NestingHelper.MoveShapeToAbosoluteLocation(camShape, num2, firstRectangleF.Location.Y);
+                                    NestingHelper.MoveShapeToAbsoluteLocation(camShape, num2, firstRectangleF.Location.Y);
                                 }
                                 if (!(camShape.CurrentLocation.Left > firstRectangleF.Right) && camShape.CurrentLocation.Right <= secondRectangleF.Right)
                                 {
@@ -1192,7 +1192,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     return false;
                 }
                 UnitPoint unitPoint = FindFreePosition(camShapes, camShape);
-                NestingHelper.MoveShapeToAbosoluteLocation(camShape, unitPoint.XWhole, unitPoint.YWhole);
+                NestingHelper.MoveShapeToAbsoluteLocation(camShape, unitPoint.XWhole, unitPoint.YWhole);
                 camShape.UpdateMeasurementsAndLocation();
                 return true;
             }
@@ -1652,11 +1652,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         {
                             RectangleF rectangleF3 = @class.Cells.Last().Bounds;
                             RectangleF boundingBox = shape.BoundingBox;
-                            NestingHelper.MoveShapeToAbosoluteLocation(shape, rectangleF3.Left, rectangleF3.Bottom + (halfShapeSpacing * 2.0));
+                            NestingHelper.MoveShapeToAbsoluteLocation(shape, rectangleF3.Left, rectangleF3.Bottom + (halfShapeSpacing * 2.0));
                             List<CAMShapeTool> source = placedShapes;
                             if (source.Any(camshapeTool_0 => ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(camshapeTool_0.CAMShapeParam.RequireClosedShapeOuterLayer(), shape.CAMShapeParam.RequireClosedShapeOuterLayer()).IntersectionResult != CommonEnums.EIntersectionResult.NotIntersect))
                             {
-                                NestingHelper.MoveShapeToAbosoluteLocation(shape, boundingBox.Left, boundingBox.Top);
+                                NestingHelper.MoveShapeToAbsoluteLocation(shape, boundingBox.Left, boundingBox.Top);
                             }
                         }
                         if (rectangleF_2.Bottom < shape.CurrentLocation.Bottom)
@@ -1845,7 +1845,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             _ = new CAMShapeTool();
             thirdCamShapes.ForEach(camShape =>
             {
-                NestingHelper.MoveShapeToAbosoluteLocation(camShape, 0.0 - double_0, 0.0 - double_0);
+                NestingHelper.MoveShapeToAbsoluteLocation(camShape, 0.0 - double_0, 0.0 - double_0);
             });
             RectangleF rectangleF = default;
             while (flag)
@@ -2069,11 +2069,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     {
                         if (rectangleF == RectangleF.Null)
                         {
-                            NestingHelper.MoveShapeToAbosoluteLocation(otherCamShape, 0.0 - num, 0.0 - num);
+                            NestingHelper.MoveShapeToAbsoluteLocation(otherCamShape, 0.0 - num, 0.0 - num);
                         }
                         else
                         {
-                            NestingHelper.MoveShapeToAbosoluteLocation(otherCamShape, rectangleF.Right, rectangleF.Top);
+                            NestingHelper.MoveShapeToAbsoluteLocation(otherCamShape, rectangleF.Right, rectangleF.Top);
                         }
                     }
                     else if (array[j] != null)
@@ -2495,7 +2495,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 list4 = [.. list4.Where(cAMShapeTool2 => list_15.FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.Rotation == cAMShapeTool2.Rotation) != null)];
                 list4.ForEach(camshapeTool_4 =>
                 {
-                    NestingHelper.MoveShapeToAbosoluteLocation(camshapeTool_4, rectangleF.Left, rectangleF.Top);
+                    NestingHelper.MoveShapeToAbsoluteLocation(camshapeTool_4, rectangleF.Left, rectangleF.Top);
                 });
                 bool flag = true;
                 int num4 = Enumerable.Count(secondCamShapes, cAMShapeTool2 => cAMShapeTool2.Id == otherCamShape.Id);
@@ -2574,7 +2574,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     if (!(camShape.CurrentLocation.Top < firstRectangleF.Bottom) || !(camShape.CurrentLocation.Bottom < secondRectangleF.Bottom))
                     {
                         double num4 = camShape.CurrentLocation.Left + num;
-                        NestingHelper.MoveShapeToAbosoluteLocation(camShape, num4, firstRectangleF.Location.Y);
+                        NestingHelper.MoveShapeToAbsoluteLocation(camShape, num4, firstRectangleF.Location.Y);
                     }
                     if (!(StopsAtSheetEdge && camShape.CurrentLocation.Left > firstRectangleF.Right) && camShape.CurrentLocation.Right <= secondRectangleF.Right)
                     {

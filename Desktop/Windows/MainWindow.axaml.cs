@@ -2931,7 +2931,7 @@ namespace SteelsFab.Desktop.Windows
                 this.list_1.Add(item);
             });
             CancelActiveCommand();
-            NestingHelper.ResetClass();
+            NestingHelper.ClearRotationCache();
             camCanvas.DisableMouseMove();
             SetInterfaceCulture(cadCanvas.ConfigurationSettings.CurrentLanguage);
             List<CAMShapeTool> list_0 = [];
