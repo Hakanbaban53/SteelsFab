@@ -260,6 +260,27 @@ namespace SteelsFab.Tests
             });
         }
 
+        [Fact]
+        public Task TheToolPathStaysCurrentAfterAutoRemnant()
+        {
+            return OnCamCanvas(canvas =>
+            {
+                canvas.Width = 1000;
+                canvas.Height = 500;
+                CAMShapeTool part = AddPart(canvas, Rectangle(10, 10, 100, 80));
+                part.UniqueID = IDrawObject.GenerateNewID("UID");
+                canvas.ToolPath.GenerateToolPathAsPerSequence();
+                RemnantCommand remnant = new(CommandEnums.CommandType.RemnantAuto);
+                canvas.SetCommand(remnant);
+
+                remnant.Execute();
+
+                Assert.NotEmpty(canvas.RemnantShapes!);
+                Assert.True(canvas.ToolPath.Count > 1);
+                Assert.True(canvas.IsToolPathCurrent);
+            });
+        }
+
         private static async Task OnCamCanvas(Action<CamCanvas> verify)
         {
             HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));

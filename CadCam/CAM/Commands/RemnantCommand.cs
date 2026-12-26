@@ -160,13 +160,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<RemnantTool>? remnants = CreateRemnants(camShapes, new RectangleF(0.0, 0.0, sheet.SheetSize.Width, sheet.SheetSize.Height));
             sheetCanvas.AddRemnants(remnants, bool12: true);
             sheet.AddRemnants(remnants);
-            if (sheetCanvas.RemnantShapes is { Count: > 0 })
+            bool regenerateToolPath = sheetCanvas.RemnantShapes is { Count: > 0 };
+            if (regenerateToolPath)
             {
                 LeadHelper.InitializeLeadValidationParameters(sheetCanvas);
                 LeadHelper.SetLeadValidationParameters();
                 sheetCanvas.ToolPath.GenerateToolPathAsPerSequence();
             }
             mainCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            // Completing the bunch records the new remnants as a model change, which the path above already covers.
+            if (regenerateToolPath)
+            {
+                sheetCanvas.MarkToolPathCurrent();
+            }
         }
 
         private List<RemnantTool>? CreateRemnants(List<CAMShapeTool> camShapes, RectangleF sheetBounds)
