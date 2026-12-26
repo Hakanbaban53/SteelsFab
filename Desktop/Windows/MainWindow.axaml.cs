@@ -1503,16 +1503,16 @@ namespace SteelsFab.Desktop.Windows
                         TaskScheduler taskScheduler2 = TaskScheduler.FromCurrentSynchronizationContext();
                         ReleaseNestingResult();
                         nestingTaskContext = new NestingTaskContext();
-                        nestingTaskContext.NestingProgressChanged += (progressValue, text6, text7) =>
+                        nestingTaskContext.NestingProgressChanged += (progressValue, sheetMessage, sheetTitle) =>
                         {
                             busyIndicatorManager!.SetProgress((int)progressValue);
-                            if (!string.IsNullOrEmpty(text6))
+                            if (!string.IsNullOrEmpty(sheetMessage))
                             {
-                                busyIndicatorManager.SetMessage(text6);
+                                busyIndicatorManager.SetMessage(sheetMessage);
                             }
-                            if (!string.IsNullOrEmpty(text7))
+                            if (!string.IsNullOrEmpty(sheetTitle))
                             {
-                                busyIndicatorManager.SetTitle(text7);
+                                busyIndicatorManager.SetTitle(sheetTitle);
                             }
                         };
                         nestingTaskContext.NestingCompleted += nestingCompletedEventArgument2 =>
@@ -5830,9 +5830,9 @@ namespace SteelsFab.Desktop.Windows
                     List<CAMShapeTool> list = [.. from camShape in camCanvas.GetCamShapes()
                                                where camShape.Data != null && camShape.Data.Equals(partInfo.Data)
                                                select camShape];
-                    foreach (CAMShapeTool item2 in list)
+                    foreach (CAMShapeTool loadedShape in list)
                     {
-                        item2.Data = item.Data;
+                        loadedShape.Data = item.Data;
                     }
                     partInfo.Data = item.Data;
                 }
