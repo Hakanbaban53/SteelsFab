@@ -4,14 +4,14 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class RTreeHelper
     {
-        public static List<IDrawObject> ExtractIDrawObjects(IEnumerable<RTreeNode> ienumerable0)
+        public static List<IDrawObject> ExtractIDrawObjects(IEnumerable<RTreeNode> items)
         {
             List<IDrawObject> list = [];
-            if (ienumerable0.IsNullOrEmpty())
+            if (items.IsNullOrEmpty())
             {
                 return list;
             }
-            foreach (RTreeNode item in ienumerable0)
+            foreach (RTreeNode item in items)
             {
                 if (item.Data is { } data)
                 {

@@ -124,27 +124,27 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return;
             }
             MaterialAlternativeLeadSettingsDataProvider materialAlternativeLeadSettingsDataProvider = MaterialAlternativeLeadSettingsDataProvider.Instance;
-            MaterialDataSet.MaterialAlternativeLeadSettingsRow materialLeadSettingRow2 = materialAlternativeLeadSettingsDataProvider.GetMaterialLeadSettingRow(materialThicknessId);
-            if (materialLeadSettingRow2 != null)
+            MaterialDataSet.MaterialAlternativeLeadSettingsRow otherMaterialLeadSettingRow = materialAlternativeLeadSettingsDataProvider.GetMaterialLeadSettingRow(materialThicknessId);
+            if (otherMaterialLeadSettingRow != null)
             {
-                if (materialLeadSettingRow2.IsCalculatedUsingFormulas)
+                if (otherMaterialLeadSettingRow.IsCalculatedUsingFormulas)
                 {
-                    OuterLeadInAngle = materialLeadSettingRow2.OuterLeadInLineAngle;
-                    OuterLeadInLength = materialLeadSettingRow2.OuterLeadInLineLength;
-                    OuterLeadInArcRadius = materialLeadSettingRow2.OuterLeadInArcRadius;
-                    OuterLeadInArcLength = materialLeadSettingRow2.OuterLeadInArcLength;
-                    OuterLeadOutAngle = materialLeadSettingRow2.OuterLeadOutLineAngle;
-                    OuterLeadOutLength = materialLeadSettingRow2.OuterLeadOutLineLength;
-                    OuterLeadOutArcRadius = materialLeadSettingRow2.OuterLeadOutArcRadius;
-                    OuterLeadOutArcLength = materialLeadSettingRow2.OuterLeadOutArcLength;
-                    InnerLeadInAngle = materialLeadSettingRow2.InnerLeadInLineAngle;
-                    InnerLeadInLength = materialLeadSettingRow2.InnerLeadInLineLength;
-                    InnerLeadInArcRadius = materialLeadSettingRow2.InnerLeadInArcRadius;
-                    InnerLeadInArcLength = materialLeadSettingRow2.InnerLeadInArcLength;
-                    InnerLeadOutAngle = materialLeadSettingRow2.InnerLeadOutLineAngle;
-                    InnerLeadOutLength = materialLeadSettingRow2.InnerLeadOutLineLength;
-                    InnerLeadOutArcRadius = materialLeadSettingRow2.InnerLeadOutArcRadius;
-                    InnerLeadOutArcLength = materialLeadSettingRow2.InnerLeadOutArcLength;
+                    OuterLeadInAngle = otherMaterialLeadSettingRow.OuterLeadInLineAngle;
+                    OuterLeadInLength = otherMaterialLeadSettingRow.OuterLeadInLineLength;
+                    OuterLeadInArcRadius = otherMaterialLeadSettingRow.OuterLeadInArcRadius;
+                    OuterLeadInArcLength = otherMaterialLeadSettingRow.OuterLeadInArcLength;
+                    OuterLeadOutAngle = otherMaterialLeadSettingRow.OuterLeadOutLineAngle;
+                    OuterLeadOutLength = otherMaterialLeadSettingRow.OuterLeadOutLineLength;
+                    OuterLeadOutArcRadius = otherMaterialLeadSettingRow.OuterLeadOutArcRadius;
+                    OuterLeadOutArcLength = otherMaterialLeadSettingRow.OuterLeadOutArcLength;
+                    InnerLeadInAngle = otherMaterialLeadSettingRow.InnerLeadInLineAngle;
+                    InnerLeadInLength = otherMaterialLeadSettingRow.InnerLeadInLineLength;
+                    InnerLeadInArcRadius = otherMaterialLeadSettingRow.InnerLeadInArcRadius;
+                    InnerLeadInArcLength = otherMaterialLeadSettingRow.InnerLeadInArcLength;
+                    InnerLeadOutAngle = otherMaterialLeadSettingRow.InnerLeadOutLineAngle;
+                    InnerLeadOutLength = otherMaterialLeadSettingRow.InnerLeadOutLineLength;
+                    InnerLeadOutArcRadius = otherMaterialLeadSettingRow.InnerLeadOutArcRadius;
+                    InnerLeadOutArcLength = otherMaterialLeadSettingRow.InnerLeadOutArcLength;
                 }
                 else
                 {

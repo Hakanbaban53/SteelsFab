@@ -17,8 +17,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             ChangeOrigin(unitPoint);
         }
 
-        public OriginLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public OriginLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 

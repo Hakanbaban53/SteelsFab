@@ -43,8 +43,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
                 {
                     ArcTool arcTool = (ArcTool)secondDrawObject;
-                    double angle2 = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, unitPoint);
-                    UnitPoint nearestRadialPoint = FindNearestRadialPoint(angle2, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
+                    double otherAngle = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, unitPoint);
+                    UnitPoint nearestRadialPoint = FindNearestRadialPoint(otherAngle, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
                     return !arcTool.PointInObject(canvas, nearestRadialPoint) ? UnitPoint.Empty : nearestRadialPoint;
                 }
                 if (secondDrawObject is not Arc3Tool arc3Tool)
@@ -158,8 +158,8 @@ namespace SteelsFab.CadCam.Shared.Core
             if (secondDrawObject.ObjectType == CommonEnums.EShape.Arc)
             {
                 ArcTool arcTool = (ArcTool)secondDrawObject;
-                double angle2 = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, endPoint);
-                UnitPoint nearestRadialPoint = FindNearestRadialPoint(angle2, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
+                double otherAngle = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, endPoint);
+                UnitPoint nearestRadialPoint = FindNearestRadialPoint(otherAngle, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
                 return !arcTool.PointInObject(canvas, nearestRadialPoint) ? UnitPoint.Empty : nearestRadialPoint;
             }
             if (secondDrawObject is not Arc3Tool arc3Tool)
@@ -342,10 +342,10 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (drawObject.ObjectType == CommonEnums.EShape.Arc && item.ObjectType == CommonEnums.EShape.Ellipse)
                     {
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: true, onShapeOnly: true);
-                        if (intersectionPoint2 != null && intersectionPoint2.Count != 0)
+                        List<UnitPoint> otherIntersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: true, onShapeOnly: true);
+                        if (otherIntersectionPoint != null && otherIntersectionPoint.Count != 0)
                         {
-                            list.AddRange(intersectionPoint2);
+                            list.AddRange(otherIntersectionPoint);
                         }
                     }
                     else if (firstArc == null || secondArc == null)
@@ -384,10 +384,10 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             if (firstArc != null && item.ObjectType == CommonEnums.EShape.Ellipse)
                             {
-                                List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: true, onShapeOnly: true);
-                                if (intersectionPoint3 != null && intersectionPoint3.Count != 0)
+                                List<UnitPoint> secondIntersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: true, onShapeOnly: true);
+                                if (secondIntersectionPoint != null && secondIntersectionPoint.Count != 0)
                                 {
-                                    list.AddRange(intersectionPoint3);
+                                    list.AddRange(secondIntersectionPoint);
                                 }
                             }
                             else if (drawObject.ObjectType == CommonEnums.EShape.Circle && item.ObjectType == CommonEnums.EShape.Circle)
@@ -438,10 +438,10 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                             else if (drawObject.ObjectType == CommonEnums.EShape.Circle && item.ObjectType == CommonEnums.EShape.Ellipse)
                             {
-                                List<UnitPoint> intersectionPoint4 = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: false, onShapeOnly: true);
-                                if (intersectionPoint4 != null && intersectionPoint4.Count != 0)
+                                List<UnitPoint> thirdIntersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)item, drawObject, onEllipseOnly: false, onShapeOnly: true);
+                                if (thirdIntersectionPoint != null && thirdIntersectionPoint.Count != 0)
                                 {
-                                    list.AddRange(intersectionPoint4);
+                                    list.AddRange(thirdIntersectionPoint);
                                 }
                             }
                             else if ((drawObject.ObjectType != CommonEnums.EShape.Rectangle && drawObject.ObjectType != CommonEnums.EShape.Polygon && drawObject.ObjectType != CommonEnums.EShape.PolyLine) || (item.ObjectType != CommonEnums.EShape.Rectangle && item.ObjectType != CommonEnums.EShape.Polygon && item.ObjectType != CommonEnums.EShape.PolyLine))
@@ -486,34 +486,34 @@ namespace SteelsFab.CadCam.Shared.Core
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && item.ObjectType == CommonEnums.EShape.Ellipse)
                                     {
-                                        List<UnitPoint> intersectionPoint5 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: true);
-                                        if (intersectionPoint5 != null && intersectionPoint5.Count != 0)
+                                        List<UnitPoint> fourthIntersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: true);
+                                        if (fourthIntersectionPoint != null && fourthIntersectionPoint.Count != 0)
                                         {
-                                            list.AddRange(intersectionPoint5);
+                                            list.AddRange(fourthIntersectionPoint);
                                         }
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && secondLine != null)
                                     {
-                                        List<UnitPoint> intersectionPoint6 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: false);
-                                        if (intersectionPoint6 != null && intersectionPoint6.Count != 0)
+                                        List<UnitPoint> fifthIntersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: false);
+                                        if (fifthIntersectionPoint != null && fifthIntersectionPoint.Count != 0)
                                         {
-                                            list.AddRange(intersectionPoint6);
+                                            list.AddRange(fifthIntersectionPoint);
                                         }
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && (item.ObjectType == CommonEnums.EShape.Arc || item.ObjectType == CommonEnums.EShape.Arc2 || item.ObjectType == CommonEnums.EShape.Arc3))
                                     {
-                                        List<UnitPoint> intersectionPoint7 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: true);
-                                        if (intersectionPoint7 != null && intersectionPoint7.Count != 0)
+                                        List<UnitPoint> sixthIntersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: true);
+                                        if (sixthIntersectionPoint != null && sixthIntersectionPoint.Count != 0)
                                         {
-                                            list.AddRange(intersectionPoint7);
+                                            list.AddRange(sixthIntersectionPoint);
                                         }
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && item.ObjectType == CommonEnums.EShape.Circle)
                                     {
-                                        List<UnitPoint> intersectionPoint8 = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: false);
-                                        if (intersectionPoint8 != null && intersectionPoint8.Count != 0)
+                                        List<UnitPoint> seventhIntersectionPoint = EllipseHelper.GetIntersectionPoint((EllipseTool)drawObject, item, onEllipseOnly: true, onShapeOnly: false);
+                                        if (seventhIntersectionPoint != null && seventhIntersectionPoint.Count != 0)
                                         {
-                                            list.AddRange(intersectionPoint8);
+                                            list.AddRange(seventhIntersectionPoint);
                                         }
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && (item.ObjectType == CommonEnums.EShape.Rectangle || item.ObjectType == CommonEnums.EShape.Polygon || item.ObjectType == CommonEnums.EShape.PolyLine))
@@ -586,14 +586,14 @@ namespace SteelsFab.CadCam.Shared.Core
             double num = PointHelper.Distance(snapPoint.SnapPoint, unitPoint);
             for (int i = 1; i < snapPoints.Count; i++)
             {
-                ISnapPoint? snapPoint2 = snapPoints[i];
-                if (snapPoint2 != null)
+                ISnapPoint? otherSnapPoint = snapPoints[i];
+                if (otherSnapPoint != null)
                 {
-                    double distance = PointHelper.Distance(snapPoint2.SnapPoint, unitPoint);
+                    double distance = PointHelper.Distance(otherSnapPoint.SnapPoint, unitPoint);
                     if (distance < num)
                     {
                         num = distance;
-                        snapPoint = snapPoint2;
+                        snapPoint = otherSnapPoint;
                     }
                 }
             }
@@ -709,12 +709,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<UnitPoint>? LineArc3Points(LineParameter firstLine, Arc3Tool arc3)
+        private static List<UnitPoint>? LineArc3Points(LineParameter firstLine, Arc3Tool arc)
         {
             List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
-            ArcParameter arcParameter = arc3.Arc3Param.GetArcParameter();
+            ArcParameter arcParameter = arc.Arc3Param.GetArcParameter();
             if (IntersectionHelper.ArcLineIntersection(arcParameter, firstLine, ref iP, ref iP2) == 0)
             {
                 return null;
@@ -773,13 +773,13 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<UnitPoint>? ArcArc3Points(ArcTool arc, Arc3Tool arc3)
+        private static List<UnitPoint>? ArcArc3Points(ArcTool arc, Arc3Tool otherArc)
         {
             List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             ArcParameter arcParam = arc.ArcParam;
-            ArcParameter arcParameter = arc3.Arc3Param.GetArcParameter();
+            ArcParameter arcParameter = otherArc.Arc3Param.GetArcParameter();
             if (IntersectionHelper.ArcArcIntersection(arcParam, arcParameter, ref iP, ref iP2) == 0)
             {
                 return null;
@@ -789,14 +789,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<UnitPoint>? Arc3Arc3Points(Arc3Tool arc3, Arc3Tool secondArc3)
+        private static List<UnitPoint>? Arc3Arc3Points(Arc3Tool arc, Arc3Tool secondArc)
         {
             List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
-            ArcParameter arcParameter = arc3.Arc3Param.GetArcParameter();
-            ArcParameter arcParameter2 = secondArc3.Arc3Param.GetArcParameter();
-            if (IntersectionHelper.ArcArcIntersection(arcParameter, arcParameter2, ref iP, ref iP2) == 0)
+            ArcParameter arcParameter = arc.Arc3Param.GetArcParameter();
+            ArcParameter otherArcParameter = secondArc.Arc3Param.GetArcParameter();
+            if (IntersectionHelper.ArcArcIntersection(arcParameter, otherArcParameter, ref iP, ref iP2) == 0)
             {
                 return null;
             }
@@ -819,12 +819,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<UnitPoint>? Arc3CirclePoints(Arc3Tool arc3, CircleTool circle)
+        private static List<UnitPoint>? Arc3CirclePoints(Arc3Tool arc, CircleTool circle)
         {
             List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
-            if (IntersectionHelper.CurveCircleIntersection(arc3.Arc3Param.GetArcParameter().GetCurveParameter(), circle.CircleParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2) == 0)
+            if (IntersectionHelper.CurveCircleIntersection(arc.Arc3Param.GetArcParameter().GetCurveParameter(), circle.CircleParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2) == 0)
             {
                 return null;
             }
@@ -850,7 +850,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        private static List<UnitPoint> Arc3PolyLinePoints(Arc3Tool arc3, PolyLineTool polyLine)
+        private static List<UnitPoint> Arc3PolyLinePoints(Arc3Tool arc, PolyLineTool polyLine)
         {
             List<UnitPoint> list = [];
             List<LineTool> lines = PolylineHelper.DividePolyLineToLines(polyLine);
@@ -858,7 +858,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 UnitPoint iP = UnitPoint.Empty;
                 UnitPoint iP2 = UnitPoint.Empty;
-                if (IntersectionHelper.ArcLineIntersection(arc3.Arc3Param.GetArcParameter(), item.LineParam, ref iP, ref iP2) != 0)
+                if (IntersectionHelper.ArcLineIntersection(arc.Arc3Param.GetArcParameter(), item.LineParam, ref iP, ref iP2) != 0)
                 {
                     list.Add(iP);
                     list.Add(iP2);

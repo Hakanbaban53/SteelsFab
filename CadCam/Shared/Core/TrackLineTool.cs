@@ -141,13 +141,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 IsSelected = isSelected,
                 TrackingType = trackingType
             };
-            TrackLineTool trackLineTool2 = trackLineTool;
+            TrackLineTool otherTrackLineTool = trackLineTool;
             if (!isCrossHair)
             {
-                trackLineTool2.SetMouseHover(isTrue: false);
+                otherTrackLineTool.SetMouseHover(isTrue: false);
             }
-            lineParameter.CloneExtraPropertiesTo(trackLineTool2.LineParam);
-            return trackLineTool2;
+            lineParameter.CloneExtraPropertiesTo(otherTrackLineTool.LineParam);
+            return otherTrackLineTool;
         }
 
         private void DrawTemporaryTracking(CadCanvas? cadCanvas, Action<CommonEnums.EDrawingColorType> draw)
@@ -231,12 +231,12 @@ namespace SteelsFab.CadCam.Shared.Core
                 ISnapPoint? snapPoint = null;
                 for (int i = 0; i < temporaryTrackPointData.TemporaryTrackPoints.Count; i++)
                 {
-                    ISnapPoint snapPoint2 = temporaryTrackPointData.TemporaryTrackPoints[i];
-                    if (!snapPoint2.SnapPoint.EqualsInPrecision4(cadCanvas.MousePoint))
+                    ISnapPoint otherSnapPoint = temporaryTrackPointData.TemporaryTrackPoints[i];
+                    if (!otherSnapPoint.SnapPoint.EqualsInPrecision4(cadCanvas.MousePoint))
                     {
-                        if (RectangleHelper.IsPointInsideRectangle(cadCanvas.ViewPort, snapPoint2.SnapPoint))
+                        if (RectangleHelper.IsPointInsideRectangle(cadCanvas.ViewPort, otherSnapPoint.SnapPoint))
                         {
-                            snapPoint = snapPoint2;
+                            snapPoint = otherSnapPoint;
                             flag = true;
                             break;
                         }

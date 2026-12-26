@@ -12,9 +12,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public static MultipleParentErrorTool GetErrorTool(MultipleParentErrorParameter multipleParentErrorParameter0)
+        public static MultipleParentErrorTool GetErrorTool(MultipleParentErrorParameter multipleParentErrorParameter)
         {
-            return new MultipleParentErrorTool(multipleParentErrorParameter0);
+            return new MultipleParentErrorTool(multipleParentErrorParameter);
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle? strokeStyle, float strokeWidth)

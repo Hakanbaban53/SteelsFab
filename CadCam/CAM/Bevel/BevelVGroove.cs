@@ -61,8 +61,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         {
                             num = _ = TopHeight + SideHeight;
                         }
-                        double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, angle, config, mMScan, out cuttingSpeed);
-                        result = calculatedOffset = cuttingOffset2 / 2.0;
+                        double otherCuttingOffset = BevelOffset.GetCuttingOffset(num, angle, config, mMScan, out cuttingSpeed);
+                        result = calculatedOffset = otherCuttingOffset / 2.0;
                         break;
                     }
                 case BevelCuttingType.Top:
@@ -70,9 +70,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         num = effectiveThickness = thickness;
                         angle = TopAngle;
                         topAngleRadians = ConversionHelper.DegressToRadians(TopAngle);
-                        double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, angle, config, mMScan, out cuttingSpeed);
+                        double otherCuttingOffset = BevelOffset.GetCuttingOffset(num, angle, config, mMScan, out cuttingSpeed);
                         grooveOffset = GetGrooveOffset(angle, cuttingAmperage, mMScan);
-                        result = (Math.Tan(topAngleRadians) * (effectiveThickness + (workDistance - grooveOffset + (cuttingOffset2 / 2.0 * (Math.Cos(topAngleRadians) - (1.0 * mMScan)) / Math.Cos(topAngleRadians))))) - (cuttingOffset2 / 2.0) + (1.0 * mMScan);
+                        result = (Math.Tan(topAngleRadians) * (effectiveThickness + (workDistance - grooveOffset + (otherCuttingOffset / 2.0 * (Math.Cos(topAngleRadians) - (1.0 * mMScan)) / Math.Cos(topAngleRadians))))) - (otherCuttingOffset / 2.0) + (1.0 * mMScan);
                         double topAngle = TopAngle;
                         if (topAngle >= 40.0 && cuttingAmperage < 260.0)
                         {
@@ -104,9 +104,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         num = effectiveThickness + BottomHeight;
                         angle = BottomAngle;
                         topAngleRadians = ConversionHelper.DegressToRadians(BottomAngle);
-                        double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, angle, config, mMScan, out cuttingSpeed);
+                        double otherCuttingOffset = BevelOffset.GetCuttingOffset(num, angle, config, mMScan, out cuttingSpeed);
                         grooveOffset = GetGrooveOffset(angle, cuttingAmperage, mMScan);
-                        result = (Math.Tan(topAngleRadians) * (workDistance - grooveOffset)) + (cuttingOffset2 / 2.0 / Math.Cos(topAngleRadians)) + (1.0 * mMScan);
+                        result = (Math.Tan(topAngleRadians) * (workDistance - grooveOffset)) + (otherCuttingOffset / 2.0 / Math.Cos(topAngleRadians)) + (1.0 * mMScan);
                         if (angle > 40.0)
                         {
                             result += 0.5 * mMScan;

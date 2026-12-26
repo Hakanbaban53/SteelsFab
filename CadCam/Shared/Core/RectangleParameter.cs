@@ -330,26 +330,26 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         /// <summary>Moves one corner, keeping the two beside it on their lines through the fixed one.</summary>
-        internal static void DragCorner(ref UnitPoint dragged, ref UnitPoint fixedCorner, ref UnitPoint side1, ref UnitPoint side2, ref UnitPoint previous1, ref UnitPoint previous2, UnitPoint target)
+        internal static void DragCorner(ref UnitPoint dragged, ref UnitPoint fixedCorner, ref UnitPoint side, ref UnitPoint otherSide, ref UnitPoint previous, ref UnitPoint otherPrevious, UnitPoint target)
         {
-            if (fixedCorner == side2 && previous2 != UnitPoint.Empty)
+            if (fixedCorner == otherSide && otherPrevious != UnitPoint.Empty)
             {
-                side2 = new UnitPoint(previous2.Point);
+                otherSide = new UnitPoint(otherPrevious.Point);
             }
-            if (fixedCorner == side1 && previous1 != UnitPoint.Empty)
+            if (fixedCorner == side && previous != UnitPoint.Empty)
             {
-                side1 = new UnitPoint(previous1.Point);
+                side = new UnitPoint(previous.Point);
             }
-            side1 = LineHelper.NearestPointOnLine(fixedCorner, side1, target, isUnbounded: true);
-            side2 = LineHelper.NearestPointOnLine(fixedCorner, side2, target, isUnbounded: true);
+            side = LineHelper.NearestPointOnLine(fixedCorner, side, target, isUnbounded: true);
+            otherSide = LineHelper.NearestPointOnLine(fixedCorner, otherSide, target, isUnbounded: true);
             dragged = target;
-            if (fixedCorner != side2)
+            if (fixedCorner != otherSide)
             {
-                previous2 = new UnitPoint(side2.Point);
+                otherPrevious = new UnitPoint(otherSide.Point);
             }
-            if (fixedCorner != side1)
+            if (fixedCorner != side)
             {
-                previous1 = new UnitPoint(side1.Point);
+                previous = new UnitPoint(side.Point);
             }
         }
     }

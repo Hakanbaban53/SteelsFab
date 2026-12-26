@@ -108,9 +108,9 @@ namespace SteelsFab.CadCam.Shared.Commands
         {
         }
 
-        public virtual void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended1)
+        public virtual void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended)
         {
-            CurrentCommandStatusExtended = commandStatusExtended1;
+            CurrentCommandStatusExtended = commandStatusExtended;
             ShowCommandStatus();
         }
 
@@ -129,11 +129,11 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.SetStatusBarMessage(title, message);
         }
 
-        protected static void IsCancellationRequested(NestingTaskContext nestingTaskContext0)
+        protected static void IsCancellationRequested(NestingTaskContext nestingTaskContext)
         {
-            if (nestingTaskContext0 != null && nestingTaskContext0.CancellationToken.IsCancellationRequested && (nestingTaskContext0.NestingTask ?? throw new UnreachableException("NestingTask has no value.")).Status != TaskStatus.Canceled)
+            if (nestingTaskContext != null && nestingTaskContext.CancellationToken.IsCancellationRequested && (nestingTaskContext.NestingTask ?? throw new UnreachableException("NestingTask has no value.")).Status != TaskStatus.Canceled)
             {
-                nestingTaskContext0.CancellationToken.ThrowIfCancellationRequested();
+                nestingTaskContext.CancellationToken.ThrowIfCancellationRequested();
             }
         }
 

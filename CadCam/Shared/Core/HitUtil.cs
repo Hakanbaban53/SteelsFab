@@ -236,16 +236,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 IShapeParameter shapeParameter = firstShapeParameters[i - 1];
                 for (int j = i; j < firstShapeParameters.Count; j++)
                 {
-                    IShapeParameter shapeParameter2 = firstShapeParameters[j];
+                    IShapeParameter otherShapeParameter = firstShapeParameters[j];
                     if (shapeParameter is LightLineParameter)
                     {
-                        if (shapeParameter2 is LightCurveParameter)
+                        if (otherShapeParameter is LightCurveParameter)
                         {
-                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)shapeParameter2, tolerance))
+                            if (!ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter, (LightCurveParameter)otherShapeParameter, tolerance))
                             {
-                                if (!secondShapeParameters.Contains(shapeParameter2))
+                                if (!secondShapeParameters.Contains(otherShapeParameter))
                                 {
-                                    secondShapeParameters.Add(shapeParameter2);
+                                    secondShapeParameters.Add(otherShapeParameter);
                                 }
                                 if (!secondShapeParameters.Contains(shapeParameter))
                                 {
@@ -253,11 +253,11 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended((LightLineParameter)shapeParameter, (LightLineParameter)shapeParameter2, tolerance))
+                        else if (otherShapeParameter is LightLineParameter && !ShapeIntersectionHelper.IsValidLineLineIntersectionExtended((LightLineParameter)shapeParameter, (LightLineParameter)otherShapeParameter, tolerance))
                         {
-                            if (!secondShapeParameters.Contains(shapeParameter2))
+                            if (!secondShapeParameters.Contains(otherShapeParameter))
                             {
-                                secondShapeParameters.Add(shapeParameter2);
+                                secondShapeParameters.Add(otherShapeParameter);
                             }
                             if (!secondShapeParameters.Contains(shapeParameter))
                             {
@@ -271,13 +271,13 @@ namespace SteelsFab.CadCam.Shared.Core
                         {
                             continue;
                         }
-                        if (shapeParameter2 is LightCurveParameter)
+                        if (otherShapeParameter is LightCurveParameter)
                         {
-                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended((LightCurveParameter)shapeParameter, (LightCurveParameter)shapeParameter2, tolerance))
+                            if (!ShapeIntersectionHelper.IsValidCurveCurveIntersectionExtended((LightCurveParameter)shapeParameter, (LightCurveParameter)otherShapeParameter, tolerance))
                             {
-                                if (!secondShapeParameters.Contains(shapeParameter2))
+                                if (!secondShapeParameters.Contains(otherShapeParameter))
                                 {
-                                    secondShapeParameters.Add(shapeParameter2);
+                                    secondShapeParameters.Add(otherShapeParameter);
                                 }
                                 if (!secondShapeParameters.Contains(shapeParameter))
                                 {
@@ -285,11 +285,11 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                             }
                         }
-                        else if (shapeParameter2 is LightLineParameter && !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)shapeParameter2, (LightCurveParameter)shapeParameter, tolerance))
+                        else if (otherShapeParameter is LightLineParameter && !ShapeIntersectionHelper.IsValidLineCurveIntersetionExtended((LightLineParameter)otherShapeParameter, (LightCurveParameter)shapeParameter, tolerance))
                         {
-                            if (!secondShapeParameters.Contains(shapeParameter2))
+                            if (!secondShapeParameters.Contains(otherShapeParameter))
                             {
-                                secondShapeParameters.Add(shapeParameter2);
+                                secondShapeParameters.Add(otherShapeParameter);
                             }
                             if (!secondShapeParameters.Contains(shapeParameter))
                             {

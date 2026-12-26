@@ -14,9 +14,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             LoadText();
         }
 
-        public UcOffsetInputDialog(OffsetShapeCadParam offsetShapeCadParam1) : this()
+        public UcOffsetInputDialog(OffsetShapeCadParam offsetShapeCadParam) : this()
         {
-            OffsetShapeCadParam = offsetShapeCadParam1;
+            OffsetShapeCadParam = offsetShapeCadParam;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)

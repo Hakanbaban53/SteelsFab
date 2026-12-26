@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 Predicate<IDrawObject>? predicate = null;
                 ParameterPair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = model.DrawingObjects;
-                predicate = drawObject2 => drawObject2.Id.Equals(pair.ShapeId, StringComparison.Ordinal);
+                predicate = otherDrawObject => otherDrawObject.Id.Equals(pair.ShapeId, StringComparison.Ordinal);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
@@ -74,7 +74,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 }
                 else if (!model.DimensionLayer.Objects.IsNullOrEmpty())
                 {
-                    drawObject = model.DimensionLayer.Objects.FirstOrDefault(drawObject3 => drawObject3.Id.Equals(pair.ShapeId, StringComparison.Ordinal));
+                    drawObject = model.DimensionLayer.Objects.FirstOrDefault(secondDrawObject => secondDrawObject.Id.Equals(pair.ShapeId, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         drawObject.ShapeParam = pair.OldShapeParam;
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 Predicate<IDrawObject>? predicate = null;
                 ParameterPair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = model.DrawingObjects;
-                predicate = drawObject2 => drawObject2.Id.Equals(pair.ShapeId, StringComparison.Ordinal);
+                predicate = otherDrawObject => otherDrawObject.Id.Equals(pair.ShapeId, StringComparison.Ordinal);
                 IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
@@ -102,7 +102,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 }
                 else if (!model.DimensionLayer.Objects.IsNullOrEmpty())
                 {
-                    drawObject = model.DimensionLayer.Objects.FirstOrDefault(drawObject3 => drawObject3.Id.Equals(pair.ShapeId, StringComparison.Ordinal));
+                    drawObject = model.DimensionLayer.Objects.FirstOrDefault(secondDrawObject => secondDrawObject.Id.Equals(pair.ShapeId, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         drawObject.ShapeParam = pair.NewShapeParam;

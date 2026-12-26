@@ -7,14 +7,14 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoMirror(IEnumerable<string> ienumerable0, CommonEnums.EFlipType eFlipType0) : IUndoRedoBase
+    internal class UndoRedoMirror(IEnumerable<string> items, CommonEnums.EFlipType flipType) : IUndoRedoBase
     {
 
         [ProtoMember(1, AsReference = true)]
-        private readonly List<string> _drawObjectsIds = [.. ienumerable0];
+        private readonly List<string> _drawObjectsIds = [.. items];
 
         [ProtoMember(2)]
-        private readonly CommonEnums.EFlipType _flipType = eFlipType0;
+        private readonly CommonEnums.EFlipType _flipType = flipType;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 List<IDrawObject> drawObjects = [];
                 _drawObjectsIds.ForEach(objectId =>
                 {
-                    IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(objectId, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(objectId, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = model.DrawingObjects.Find(otherDrawObject => (otherDrawObject is not CAMShapeTool camShape) ? otherDrawObject.Id.Equals(objectId, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(objectId, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         drawObjects.Add(drawObject);
@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     if (drawObjects[0] is CAMShapeTool)
                     {
                         CanvasCommandHelper.FlipSelectedCAMShapes(drawObjects, _flipType);
-                        drawObjects.ForEach(drawObject3 =>
+                        drawObjects.ForEach(secondDrawObject =>
                         {
-                            drawObject3.UpdateInRTree();
+                            secondDrawObject.UpdateInRTree();
                         });
                         model.UpdateRTree();
                     }
@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 List<IDrawObject> drawObjects = [];
                 _drawObjectsIds.ForEach(objectId =>
                 {
-                    IDrawObject? drawObject = model.DrawingObjects.Find(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? drawObject2.Id.Equals(objectId, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(objectId, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = model.DrawingObjects.Find(otherDrawObject => (otherDrawObject is not CAMShapeTool camShape) ? otherDrawObject.Id.Equals(objectId, StringComparison.OrdinalIgnoreCase) : camShape.UniqueID.Equals(objectId, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         drawObjects.Add(drawObject);
@@ -80,9 +80,9 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     if (drawObjects[0] is CAMShapeTool)
                     {
                         CanvasCommandHelper.FlipSelectedCAMShapes(drawObjects, _flipType);
-                        drawObjects.ForEach(drawObject3 =>
+                        drawObjects.ForEach(secondDrawObject =>
                         {
-                            drawObject3.UpdateInRTree();
+                            secondDrawObject.UpdateInRTree();
                         });
                         model.UpdateRTree();
                     }

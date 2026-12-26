@@ -51,9 +51,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             return text;
         }
 
-        public static bool IsNullOrEmpty([NotNullWhen(false)] CloseShapeCuttingSequence? closeShapeCuttingSequence0)
+        public static bool IsNullOrEmpty([NotNullWhen(false)] CloseShapeCuttingSequence? closeShapeCuttingSequence)
         {
-            return closeShapeCuttingSequence0 == null || closeShapeCuttingSequence0.BevelCuttingSequence == null || !closeShapeCuttingSequence0.BevelCuttingSequence.Any();
+            return closeShapeCuttingSequence == null || closeShapeCuttingSequence.BevelCuttingSequence == null || !closeShapeCuttingSequence.BevelCuttingSequence.Any();
         }
 
         public static List<BevelCuttingType> GetDefaultBevelCuttingSequence()
@@ -61,36 +61,36 @@ namespace SteelsFab.CadCam.CAM.Lead
             return [.. defaultCuttingDequence];
         }
 
-        public static List<BevelCuttingType> GetBevelCuttingSequence(CloseShapeCuttingSequence? closeShapeCuttingSequence0)
+        public static List<BevelCuttingType> GetBevelCuttingSequence(CloseShapeCuttingSequence? closeShapeCuttingSequence)
         {
-            return IsNullOrEmpty(closeShapeCuttingSequence0)
+            return IsNullOrEmpty(closeShapeCuttingSequence)
                 ? GetDefaultBevelCuttingSequence()
-                : [.. closeShapeCuttingSequence0.BevelCuttingSequence];
+                : [.. closeShapeCuttingSequence.BevelCuttingSequence];
         }
 
-        public static void SetCloseShapeCuttingSequence(CloseShapeTool? closeShape, IEnumerable<BevelCuttingType> ienumerable0)
+        public static void SetCloseShapeCuttingSequence(CloseShapeTool? closeShape, IEnumerable<BevelCuttingType> items)
         {
             if (closeShape != null)
             {
                 if (closeShape.CloseShapeCuttingSequence == null)
                 {
-                    closeShape.CloseShapeCuttingSequence = new CloseShapeCuttingSequence(ienumerable0);
+                    closeShape.CloseShapeCuttingSequence = new CloseShapeCuttingSequence(items);
                 }
                 else
                 {
-                    closeShape.CloseShapeCuttingSequence.SetBevelCuttingSequence(ienumerable0);
+                    closeShape.CloseShapeCuttingSequence.SetBevelCuttingSequence(items);
                 }
             }
         }
 
-        public static void SetCloseShapeCuttingSequence(CAMShapeTool? camshapeTool0, IEnumerable<BevelCuttingType> ienumerable0)
+        public static void SetCloseShapeCuttingSequence(CAMShapeTool? camShapeTool, IEnumerable<BevelCuttingType> items)
         {
-            if (camshapeTool0 != null)
+            if (camShapeTool != null)
             {
-                SetCloseShapeCuttingSequence(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, ienumerable0);
-                camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShape =>
+                SetCloseShapeCuttingSequence(camShapeTool.CAMShapeParam.ClosedShapeOuterLayer, items);
+                camShapeTool.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShape =>
                 {
-                    SetCloseShapeCuttingSequence(closeShape, ienumerable0);
+                    SetCloseShapeCuttingSequence(closeShape, items);
                 });
             }
         }

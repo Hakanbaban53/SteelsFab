@@ -18,8 +18,8 @@ namespace SteelsFab.CadCam.CAM.Parts
                     continue;
                 }
                 Envelope envelope = new(rectangleF.X, rectangleF.Y, rectangleF.Right, rectangleF.Bottom);
-                Envelope envelope2 = otherDrawObject.GetEnvelope();
-                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope(otherDrawObject, envelope) || envelope.Contains(envelope2))
+                Envelope otherEnvelope = otherDrawObject.GetEnvelope();
+                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope(otherDrawObject, envelope) || envelope.Contains(otherEnvelope))
                 {
                     System.ArgumentNullException.ThrowIfNull(secondDrawObjects);
                     if (!secondDrawObjects.Any(drawObject => drawObject.Id == otherDrawObject.Id))

@@ -19,24 +19,24 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         /// <summary>Spacing of an array whose parts keep the full part distance from their neighbours' outlines.</summary>
-        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable0, Action? action0 = null)
+        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> items, Action? action = null)
         {
             double distance = Configuration.GetConfiguration().DistanceBetweenShapes;
-            return MeasureArray(ienumerable0, action0, distance, offsetBothRows: false, singleTurnedRow: false, refreshAfterTurn: false, margin: 0.0);
+            return MeasureArray(items, action, distance, offsetBothRows: false, singleTurnedRow: false, refreshAfterTurn: false, margin: 0.0);
         }
 
         /// <summary>Spacing where the two compared copies are both grown by half of the part distance.</summary>
-        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> ienumerable0, Action? action0 = null)
+        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> items, Action? action = null)
         {
             double offset = (Configuration.GetConfiguration().DistanceBetweenShapes / 2.0) - (0.1 * CommonConstants.MMScan);
-            return MeasureArray(ienumerable0, action0, offset, offsetBothRows: true, singleTurnedRow: false, refreshAfterTurn: true, margin: 0.2);
+            return MeasureArray(items, action, offset, offsetBothRows: true, singleTurnedRow: false, refreshAfterTurn: true, margin: 0.2);
         }
 
         /// <summary>Spacing measured with a single turned part instead of a column of them.</summary>
-        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> ienumerable0, Action? action0 = null)
+        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> items, Action? action = null)
         {
             double offset = Configuration.GetConfiguration().DistanceBetweenShapes - (0.1 * CommonConstants.MMScan);
-            return MeasureArray(ienumerable0, action0, offset, offsetBothRows: false, singleTurnedRow: true, refreshAfterTurn: true, margin: 0.2);
+            return MeasureArray(items, action, offset, offsetBothRows: false, singleTurnedRow: true, refreshAfterTurn: true, margin: 0.2);
         }
 
         /// <summary>

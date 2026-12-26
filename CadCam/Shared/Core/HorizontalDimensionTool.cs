@@ -17,15 +17,15 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public HorizontalDimensionParameter HorizontalDimensionParameter => (HorizontalDimensionParameter)ShapeParam;
 
-        public HorizontalDimensionTool(HorizontalDimensionParameter horizontalDimensionParameter0)
+        public HorizontalDimensionTool(HorizontalDimensionParameter horizontalDimensionParameter)
         {
-            ShapeParam = horizontalDimensionParameter0;
+            ShapeParam = horizontalDimensionParameter;
             SetDimensionType(CommonEnums.DimensionType.Horizontal);
         }
 
-        public static CompositeDimensionTool GetDimesion(HorizontalDimensionParameter horizontalDimensionParameter0)
+        public static CompositeDimensionTool GetDimesion(HorizontalDimensionParameter horizontalDimensionParameter)
         {
-            return new HorizontalDimensionTool(horizontalDimensionParameter0);
+            return new HorizontalDimensionTool(horizontalDimensionParameter);
         }
 
         protected override IDrawObject CloneMembers()
@@ -40,9 +40,9 @@ namespace SteelsFab.CadCam.Shared.Core
             if (!HorizontalDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 UnitPoint roundToThreePrecisionUnitPoint = PointHelper.GetRoundToThreePrecisionUnitPoint(HorizontalDimensionParameter.Step1point);
-                UnitPoint roundToThreePrecisionUnitPoint2 = PointHelper.GetRoundToThreePrecisionUnitPoint(HorizontalDimensionParameter.Step2point);
+                UnitPoint otherRoundToThreePrecisionUnitPoint = PointHelper.GetRoundToThreePrecisionUnitPoint(HorizontalDimensionParameter.Step2point);
                 _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
-                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
+                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Second Point={otherRoundToThreePrecisionUnitPoint.X} : {otherRoundToThreePrecisionUnitPoint.Y} |");
             }
             _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Dimension Value= {HorizontalDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
@@ -90,25 +90,25 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             HorizontalDimensionParameter? horizontalDimensionParameter = DimensionParameter as HorizontalDimensionParameter;
             UnitPoint empty;
-            UnitPoint empty2;
-            UnitPoint empty3;
+            UnitPoint otherEmpty;
+            UnitPoint secondEmpty;
             if (DimensionParameter.DimensionOwnerType is not CommonEnums.DimensionOwnerType.NoOwner and not CommonEnums.DimensionOwnerType.SingleOwner)
             {
                 DimensionOwnerDetail? dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                 if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
-                    if (dimensionOwnerDetail2 != null && !dimensionOwnerDetail2.Points.IsNullOrEmpty())
+                    DimensionOwnerDetail? otherDimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
+                    if (otherDimensionOwnerDetail != null && !otherDimensionOwnerDetail.Points.IsNullOrEmpty())
                     {
                         empty = dimensionOwnerDetail.Points.First();
-                        empty2 = dimensionOwnerDetail2.Points.First();
-                        empty3 = DimensionParameter.MousePoint;
+                        otherEmpty = otherDimensionOwnerDetail.Points.First();
+                        secondEmpty = DimensionParameter.MousePoint;
                         LinearDimension linearDimension = new()
                         {
                             FirstReferencePoint = new Vector2(empty.XWhole, empty.YWhole),
-                            SecondReferencePoint = new Vector2(empty2.XWhole, empty2.YWhole)
+                            SecondReferencePoint = new Vector2(otherEmpty.XWhole, otherEmpty.YWhole)
                         };
-                        linearDimension.SetDxfDefinitionPoint(new Vector3(empty3.XWhole, empty3.YWhole, 0.0));
+                        linearDimension.SetDxfDefinitionPoint(new Vector3(secondEmpty.XWhole, secondEmpty.YWhole, 0.0));
                         linearDimension.Rotation = 0.0;
                         linearDimension.Block = dimensionBlock;
                         linearDimension.SetDxfStep(1, new Vector3((horizontalDimensionParameter ?? throw new UnreachableException("horizontalDimensionParameter has no value.")).Step1point.XWhole, horizontalDimensionParameter.Step1point.YWhole, 0.0));
@@ -120,24 +120,24 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 return null;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
-            if (dimensionOwnerDetail3 != null && !dimensionOwnerDetail3.Points.IsNullOrEmpty())
+            DimensionOwnerDetail? secondDimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+            if (secondDimensionOwnerDetail != null && !secondDimensionOwnerDetail.Points.IsNullOrEmpty())
             {
-                empty = dimensionOwnerDetail3.Points.First();
-                empty2 = dimensionOwnerDetail3.Points.Last();
-                empty3 = DimensionParameter.MousePoint;
-                LinearDimension linearDimension2 = new()
+                empty = secondDimensionOwnerDetail.Points.First();
+                otherEmpty = secondDimensionOwnerDetail.Points.Last();
+                secondEmpty = DimensionParameter.MousePoint;
+                LinearDimension otherLinearDimension = new()
                 {
                     FirstReferencePoint = new Vector2(empty.XWhole, empty.YWhole),
-                    SecondReferencePoint = new Vector2(empty2.XWhole, empty2.YWhole)
+                    SecondReferencePoint = new Vector2(otherEmpty.XWhole, otherEmpty.YWhole)
                 };
-                linearDimension2.SetDxfDefinitionPoint(new Vector3(empty3.XWhole, empty3.YWhole, 0.0));
-                linearDimension2.Rotation = 0.0;
-                linearDimension2.Block = dimensionBlock;
-                linearDimension2.SetDxfStep(1, new Vector3((horizontalDimensionParameter ?? throw new UnreachableException("horizontalDimensionParameter has no value.")).Step1point.XWhole, horizontalDimensionParameter.Step1point.YWhole, 0.0));
-                linearDimension2.SetDxfStep(2, new Vector3(horizontalDimensionParameter.Step2point.XWhole, horizontalDimensionParameter.Step2point.YWhole, 0.0));
-                linearDimension2.SetDxfStep(3, new Vector3(horizontalDimensionParameter.Step3point.XWhole, horizontalDimensionParameter.Step3point.YWhole, 0.0));
-                return linearDimension2;
+                otherLinearDimension.SetDxfDefinitionPoint(new Vector3(secondEmpty.XWhole, secondEmpty.YWhole, 0.0));
+                otherLinearDimension.Rotation = 0.0;
+                otherLinearDimension.Block = dimensionBlock;
+                otherLinearDimension.SetDxfStep(1, new Vector3((horizontalDimensionParameter ?? throw new UnreachableException("horizontalDimensionParameter has no value.")).Step1point.XWhole, horizontalDimensionParameter.Step1point.YWhole, 0.0));
+                otherLinearDimension.SetDxfStep(2, new Vector3(horizontalDimensionParameter.Step2point.XWhole, horizontalDimensionParameter.Step2point.YWhole, 0.0));
+                otherLinearDimension.SetDxfStep(3, new Vector3(horizontalDimensionParameter.Step3point.XWhole, horizontalDimensionParameter.Step3point.YWhole, 0.0));
+                return otherLinearDimension;
             }
             return null;
         }
@@ -147,8 +147,8 @@ namespace SteelsFab.CadCam.Shared.Core
             try
             {
                 IDrawObject? drawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(HorizontalDimensionParameter.Step1point, objectList);
-                IDrawObject? drawingObjectToMeasure2 = ShapeHelper.GetDrawingObjectToMeasure(HorizontalDimensionParameter.Step2point, objectList);
-                HorizontalDimensionParameter.UpdatedParameterForImportedDimension(drawingObjectToMeasure, drawingObjectToMeasure2);
+                IDrawObject? otherDrawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(HorizontalDimensionParameter.Step2point, objectList);
+                HorizontalDimensionParameter.UpdatedParameterForImportedDimension(drawingObjectToMeasure, otherDrawingObjectToMeasure);
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {

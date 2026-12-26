@@ -30,19 +30,19 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public int ExistingCounter { get; set; }
 
-        public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func1)
+        public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func)
         {
-            callback = func1;
+            callback = func;
         }
 
-        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string? stem, int sheetIndex, bool isMultiple, string currentFileExtension, SheetInfo sheetInfo0)
+        protected string GenerateFileNameToSave(CamCanvas camCanvas, string? stem, int sheetIndex, bool isMultiple, string currentFileExtension, SheetInfo sheetInfo)
         {
             string empty = string.Empty;
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && callback != null)
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            if (camCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && callback != null)
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
-                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", GetExportFileName(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, isMultiple), currentFileExtension.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value."), string.Format(CultureInfo.CurrentCulture, "{0}.{1}", GetExportFileName(camCanvas.ConfigurationSettings.PdfExportSettings, stem, sheetIndex, isMultiple), currentFileExtension.Trim(".".ToCharArray())));
             }
             else if (sheetIndex == 0)
             {
@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             else
             {
                 ArgumentNullException.ThrowIfNull(currentFileExtension);
-                empty = (callback ?? throw new UnreachableException("callback has no value."))(wpfcamCanvas0, ParseFileExtension(currentFileExtension), sheetInfo0);
+                empty = (callback ?? throw new UnreachableException("callback has no value."))(camCanvas, ParseFileExtension(currentFileExtension), sheetInfo);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;
@@ -93,20 +93,20 @@ namespace SteelsFab.CadCam.Shared.Commands
                 : stem + settings.SymbolBetweenFileNameAndNumber + suffix;
         }
 
-        protected static void UpdateFileCounterV7(string filePath, int savedCount, Configuration configuration0, bool isSheetExport)
+        protected static void UpdateFileCounterV7(string filePath, int savedCount, Configuration configuration, bool isSheetExport)
         {
-            ArgumentNullException.ThrowIfNull(configuration0);
-            PdfExportSettings pdfExportSettings = configuration0.PdfExportSettings;
+            ArgumentNullException.ThrowIfNull(configuration);
+            PdfExportSettings pdfExportSettings = configuration.PdfExportSettings;
             if (pdfExportSettings.IsAddNumberCounterForFileName)
             {
                 if (pdfExportSettings.IsExcludeFirstFileFromCounting || (savedCount == 1 && !Path.GetFileNameWithoutExtension(filePath).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal)))
                 {
                     savedCount--;
                 }
-                configuration0.PdfExportSettings.FileCounterV7 += savedCount;
+                configuration.PdfExportSettings.FileCounterV7 += savedCount;
                 if (isSheetExport)
                 {
-                    Configuration.Save(configuration0);
+                    Configuration.Save(configuration);
                     Configuration.ReadAndUpdateLastJobConfig();
                 }
             }

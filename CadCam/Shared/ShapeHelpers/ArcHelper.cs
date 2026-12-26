@@ -320,29 +320,29 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return arcLength * 360.0 / (Math.PI * 2.0 * radius);
         }
 
-        public static void ConnectCurvesToIntersectPoint(CurveParameter curvePara1, CurveParameter curvePara2, UnitPoint ip)
+        public static void ConnectCurvesToIntersectPoint(CurveParameter curvePara, CurveParameter otherCurvePara, UnitPoint ip)
         {
-            ArgumentNullException.ThrowIfNull(curvePara1);
-            double num = Math.Abs(GetCurveLenght(new CurveParameter(curvePara1.CenterPoint, curvePara1.Radius, curvePara1.StartPoint, ip, curvePara1.Direction)));
-            double absoluteCurveLenght = Math.Abs(GetCurveLenght(new CurveParameter(curvePara1.CenterPoint, curvePara1.Radius, ip, curvePara1.EndPoint, curvePara1.Direction)));
-            ArgumentNullException.ThrowIfNull(curvePara2);
-            double firstLength = Math.Abs(GetCurveLenght(new CurveParameter(curvePara2.CenterPoint, curvePara2.Radius, curvePara2.StartPoint, ip, curvePara2.Direction)));
-            double secondLength = Math.Abs(GetCurveLenght(new CurveParameter(curvePara2.CenterPoint, curvePara2.Radius, ip, curvePara2.EndPoint, curvePara2.Direction)));
+            ArgumentNullException.ThrowIfNull(curvePara);
+            double num = Math.Abs(GetCurveLenght(new CurveParameter(curvePara.CenterPoint, curvePara.Radius, curvePara.StartPoint, ip, curvePara.Direction)));
+            double absoluteCurveLenght = Math.Abs(GetCurveLenght(new CurveParameter(curvePara.CenterPoint, curvePara.Radius, ip, curvePara.EndPoint, curvePara.Direction)));
+            ArgumentNullException.ThrowIfNull(otherCurvePara);
+            double firstLength = Math.Abs(GetCurveLenght(new CurveParameter(otherCurvePara.CenterPoint, otherCurvePara.Radius, otherCurvePara.StartPoint, ip, otherCurvePara.Direction)));
+            double secondLength = Math.Abs(GetCurveLenght(new CurveParameter(otherCurvePara.CenterPoint, otherCurvePara.Radius, ip, otherCurvePara.EndPoint, otherCurvePara.Direction)));
             if (num < absoluteCurveLenght)
             {
-                curvePara1.StartPoint = ip;
+                curvePara.StartPoint = ip;
             }
             else
             {
-                curvePara1.EndPoint = ip;
+                curvePara.EndPoint = ip;
             }
             if (firstLength < secondLength)
             {
-                curvePara2.StartPoint = ip;
+                otherCurvePara.StartPoint = ip;
             }
             else
             {
-                curvePara2.EndPoint = ip;
+                otherCurvePara.EndPoint = ip;
             }
         }
 
@@ -358,28 +358,28 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return ArcTool.GetArc(GetArcParameter(center, radius, startPoint, endPoint));
         }
 
-        public static CurveTool ConvertArcToCurve(ArcTool? arcTool0)
+        public static CurveTool ConvertArcToCurve(ArcTool? arcTool)
         {
-            ArgumentNullException.ThrowIfNull(arcTool0);
-            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius, arcTool0.ArcParam.StartPoint, arcTool0.ArcParam.EndPoint, arcTool0.ArcParam.Direction));
-            ShapeHelper.AssignExistingFamilyId(arcTool0, curveTool);
-            curveTool.SetProperties(arcTool0);
-            curveTool.CurveParam.SpExtendedDistance = arcTool0.ArcParam.SpExtendedDistance;
-            curveTool.CurveParam.EpExtendedDistance = arcTool0.ArcParam.EpExtendedDistance;
-            curveTool.BevelObjects = arcTool0.BevelObjects;
-            curveTool.LoopId = arcTool0.LoopId;
-            curveTool.ObjectIndex = arcTool0.ObjectIndex;
+            ArgumentNullException.ThrowIfNull(arcTool);
+            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.EShape.Curve, new CurveParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction));
+            ShapeHelper.AssignExistingFamilyId(arcTool, curveTool);
+            curveTool.SetProperties(arcTool);
+            curveTool.CurveParam.SpExtendedDistance = arcTool.ArcParam.SpExtendedDistance;
+            curveTool.CurveParam.EpExtendedDistance = arcTool.ArcParam.EpExtendedDistance;
+            curveTool.BevelObjects = arcTool.BevelObjects;
+            curveTool.LoopId = arcTool.LoopId;
+            curveTool.ObjectIndex = arcTool.ObjectIndex;
             return curveTool;
         }
 
-        public static CurveTool ConvertArcToCurve(ArcTool arcTool0, bool keepId)
+        public static CurveTool ConvertArcToCurve(ArcTool arcTool, bool keepId)
         {
             if (!keepId)
             {
-                return ConvertArcToCurve(arcTool0);
+                return ConvertArcToCurve(arcTool);
             }
-            CurveTool curveTool = ConvertArcToCurve(arcTool0);
-            ShapeHelper.AssignExistingObjectId(arcTool0, curveTool);
+            CurveTool curveTool = ConvertArcToCurve(arcTool);
+            ShapeHelper.AssignExistingObjectId(arcTool, curveTool);
             return curveTool;
         }
 
@@ -397,17 +397,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return curveTool;
         }
 
-        public static CircleTool? ConvertArcToCircle(ArcTool? arcTool0)
+        public static CircleTool? ConvertArcToCircle(ArcTool? arcTool)
         {
-            ArgumentNullException.ThrowIfNull(arcTool0);
-            if (!arcTool0.ArcParam.StartPoint.EqualsInPrecision4(arcTool0.ArcParam.EndPoint) && !(arcTool0.ArcParam.SweepAngle % 360.0).EqualsInPrecision(360.0, 0.1))
+            ArgumentNullException.ThrowIfNull(arcTool);
+            if (!arcTool.ArcParam.StartPoint.EqualsInPrecision4(arcTool.ArcParam.EndPoint) && !(arcTool.ArcParam.SweepAngle % 360.0).EqualsInPrecision(360.0, 0.1))
             {
                 return null;
             }
-            CircleTool circleTool = (CircleTool)ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius));
-            ShapeHelper.AssignExistingFamilyId(arcTool0, circleTool);
-            circleTool.SetProperties(arcTool0);
-            circleTool.BevelObjects = arcTool0.BevelObjects;
+            CircleTool circleTool = (CircleTool)ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
+            ShapeHelper.AssignExistingFamilyId(arcTool, circleTool);
+            circleTool.SetProperties(arcTool);
+            circleTool.BevelObjects = arcTool.BevelObjects;
             return circleTool;
         }
 
@@ -462,9 +462,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static bool IsConvexArc(ArcTool? arcTool0, CloseShapeTool? closeShape)
+        public static bool IsConvexArc(ArcTool? arcTool, CloseShapeTool? closeShape)
         {
-            return arcTool0 != null && closeShape != null && !IsArcCenterPointInsideShape(closeShape, arcTool0);
+            return arcTool != null && closeShape != null && !IsArcCenterPointInsideShape(closeShape, arcTool);
         }
 
         public static bool IsConvexCurve(CurveTool? curve, CloseShapeTool? closeShape)
@@ -472,93 +472,93 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return curve != null && closeShape != null && !IsCurveCenterPointInsideShape(closeShape, curve);
         }
 
-        public static bool IsArcCenterPointInsideShape(CloseShapeTool? closeShape, ArcTool? arcTool0, double tolerance = -1.0)
+        public static bool IsArcCenterPointInsideShape(CloseShapeTool? closeShape, ArcTool? arcTool, double tolerance = -1.0)
         {
-            if (closeShape != null && arcTool0 != null)
+            if (closeShape != null && arcTool != null)
             {
-                double arcBisectorAngle = arcTool0.ArcParam.GetArcBisectorAngle();
-                double num = arcTool0.ArcParam.Radius + CommonConstants.MMScan;
+                double arcBisectorAngle = arcTool.ArcParam.GetArcBisectorAngle();
+                double num = arcTool.ArcParam.Radius + CommonConstants.MMScan;
                 if (tolerance != -1.0)
                 {
                     num += tolerance;
                 }
-                UnitPoint unitPoint = CircleHelper.PointOnCircle(arcTool0.ArcParam.CenterPoint, num, arcBisectorAngle, isDegrees: true);
+                UnitPoint unitPoint = CircleHelper.PointOnCircle(arcTool.ArcParam.CenterPoint, num, arcBisectorAngle, isDegrees: true);
                 return !closeShape.IsPointInside(unitPoint);
             }
             return false;
         }
 
-        public static UnitPoint[] GetPolylinePoints(CurveTool curveTool0, int samplePoints)
+        public static UnitPoint[] GetPolylinePoints(CurveTool curveTool, int samplePoints)
         {
-            ArgumentNullException.ThrowIfNull(curveTool0);
-            CurveParameter curve = curveTool0.CurveParam;
+            ArgumentNullException.ThrowIfNull(curveTool);
+            CurveParameter curve = curveTool.CurveParam;
             return SampleCurve(curve.CenterPoint, curve.Radius, curve.StartPoint, curve.EndPoint,
                 curve.StartAngle, curve.EndAngle, curve.SweepAngle, curve.Direction == CommonEnums.EArc3PDirection.kCW, samplePoints);
         }
 
-        [return: NotNullIfNotNull(nameof(arcTool0))]
-        public static IReadOnlyList<ArcTool>? BreakArcAtBisectionalAngle(ArcTool? arcTool0)
+        [return: NotNullIfNotNull(nameof(arcTool))]
+        public static IReadOnlyList<ArcTool>? BreakArcAtBisectionalAngle(ArcTool? arcTool)
         {
-            if (arcTool0 == null)
+            if (arcTool == null)
             {
                 return null;
             }
-            double num = arcTool0.ArcParam.StartAngle + (arcTool0.ArcParam.SweepAngle / 2.0);
-            ArcParameter arcParameter = new(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius, arcTool0.ArcParam.StartAngle, num)
+            double num = arcTool.ArcParam.StartAngle + (arcTool.ArcParam.SweepAngle / 2.0);
+            ArcParameter arcParameter = new(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle, num)
             {
-                Bevel = BevelShapeHelper.CloneBevelParameters(arcTool0.ArcParam.Bevel),
-                Direction = arcTool0.ArcParam.Direction,
-                IsLastCut = arcTool0.ArcParam.IsLastCut,
-                CutEdgeNotCutEdgeInfo = arcTool0.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
+                Bevel = BevelShapeHelper.CloneBevelParameters(arcTool.ArcParam.Bevel),
+                Direction = arcTool.ArcParam.Direction,
+                IsLastCut = arcTool.ArcParam.IsLastCut,
+                CutEdgeNotCutEdgeInfo = arcTool.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
             };
             ArcTool arc = ArcTool.GetArc(arcParameter);
-            ArcParameter arcParameter2 = new(arcTool0.ArcParam.CenterPoint, arcTool0.ArcParam.Radius, num, arcTool0.ArcParam.EndAngle)
+            ArcParameter otherArcParameter = new(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, num, arcTool.ArcParam.EndAngle)
             {
-                Bevel = BevelShapeHelper.CloneBevelParameters(arcTool0.ArcParam.Bevel),
-                Direction = arcTool0.ArcParam.Direction,
-                IsLastCut = arcTool0.ArcParam.IsLastCut,
-                CutEdgeNotCutEdgeInfo = arcTool0.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
+                Bevel = BevelShapeHelper.CloneBevelParameters(arcTool.ArcParam.Bevel),
+                Direction = arcTool.ArcParam.Direction,
+                IsLastCut = arcTool.ArcParam.IsLastCut,
+                CutEdgeNotCutEdgeInfo = arcTool.ArcParam.CutEdgeNotCutEdgeInfo.Clone()
             };
-            ArcTool arc2 = ArcTool.GetArc(arcParameter2);
-            ShapeHelper.CopyFamilyId(arcTool0, arc);
-            ShapeHelper.CopyFamilyId(arcTool0, arc2);
-            List<ArcTool> list = [arc, arc2];
+            ArcTool otherArc = ArcTool.GetArc(otherArcParameter);
+            ShapeHelper.CopyFamilyId(arcTool, arc);
+            ShapeHelper.CopyFamilyId(arcTool, otherArc);
+            List<ArcTool> list = [arc, otherArc];
             return list;
         }
 
-        public static List<CurveTool>? BreakCurveAtBisectionalAngle(CurveTool? curveTool0)
+        public static List<CurveTool>? BreakCurveAtBisectionalAngle(CurveTool? curveTool)
         {
-            if (curveTool0 == null)
+            if (curveTool == null)
             {
                 return null;
             }
-            double num = curveTool0.CurveParam.StartAngle + (curveTool0.CurveParam.SweepAngle / 2.0);
-            CurveParameter curveParameter = new(curveTool0.CurveParam.CenterPoint, curveTool0.CurveParam.Radius, curveTool0.CurveParam.StartAngle, num)
+            double num = curveTool.CurveParam.StartAngle + (curveTool.CurveParam.SweepAngle / 2.0);
+            CurveParameter curveParameter = new(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, num)
             {
-                Bevel = BevelShapeHelper.CloneBevelParameters(curveTool0.CurveParam.Bevel),
-                Direction = curveTool0.CurveParam.Direction,
-                IsLastCut = curveTool0.CurveParam.IsLastCut,
-                CutEdgeNotCutEdgeInfo = curveTool0.CurveParam.CutEdgeNotCutEdgeInfo.Clone()
+                Bevel = BevelShapeHelper.CloneBevelParameters(curveTool.CurveParam.Bevel),
+                Direction = curveTool.CurveParam.Direction,
+                IsLastCut = curveTool.CurveParam.IsLastCut,
+                CutEdgeNotCutEdgeInfo = curveTool.CurveParam.CutEdgeNotCutEdgeInfo.Clone()
             };
             CurveTool curve = CurveTool.GetCurve(curveParameter);
-            CurveParameter otherCurveParameter = new(curveTool0.CurveParam.CenterPoint, curveTool0.CurveParam.Radius, num, curveTool0.CurveParam.EndAngle)
+            CurveParameter otherCurveParameter = new(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num, curveTool.CurveParam.EndAngle)
             {
-                Bevel = BevelShapeHelper.CloneBevelParameters(curveTool0.CurveParam.Bevel),
-                Direction = curveTool0.CurveParam.Direction,
-                IsLastCut = curveTool0.CurveParam.IsLastCut,
-                CutEdgeNotCutEdgeInfo = curveTool0.CurveParam.CutEdgeNotCutEdgeInfo.Clone()
+                Bevel = BevelShapeHelper.CloneBevelParameters(curveTool.CurveParam.Bevel),
+                Direction = curveTool.CurveParam.Direction,
+                IsLastCut = curveTool.CurveParam.IsLastCut,
+                CutEdgeNotCutEdgeInfo = curveTool.CurveParam.CutEdgeNotCutEdgeInfo.Clone()
             };
-            CurveTool curve2 = CurveTool.GetCurve(otherCurveParameter);
-            ShapeHelper.CopyFamilyId(curveTool0, curve);
-            ShapeHelper.CopyFamilyId(curveTool0, curve2);
-            List<CurveTool> list = [curve, curve2];
+            CurveTool otherCurve = CurveTool.GetCurve(otherCurveParameter);
+            ShapeHelper.CopyFamilyId(curveTool, curve);
+            ShapeHelper.CopyFamilyId(curveTool, otherCurve);
+            List<CurveTool> list = [curve, otherCurve];
             return list;
         }
 
-        public static bool IsArcBecomeCircle(ArcTool arcTool0, double tolerance = 0.01)
+        public static bool IsArcBecomeCircle(ArcTool arcTool, double tolerance = 0.01)
         {
-            ArgumentNullException.ThrowIfNull(arcTool0);
-            return arcTool0.ArcParam.StartPoint.EqualsInPrecision(arcTool0.ArcParam.EndPoint, tolerance) && (Math.Abs(arcTool0.ArcParam.SweepAngle) % 360.0).EqualsInPrecision(360.0, 0.1);
+            ArgumentNullException.ThrowIfNull(arcTool);
+            return arcTool.ArcParam.StartPoint.EqualsInPrecision(arcTool.ArcParam.EndPoint, tolerance) && (Math.Abs(arcTool.ArcParam.SweepAngle) % 360.0).EqualsInPrecision(360.0, 0.1);
         }
 
         public static bool IsCurveBecomeCircle(CurveTool curve, double tolerance = 0.01)
@@ -576,8 +576,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint p = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle + 90.0), length, roundToWhole: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(arcCenter, ConversionHelper.DegressToRadians(curveBisectorAngle - 90.0), length, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
-            LineTool line2 = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint));
-            ShapeHelper.OrderShape(line2, line);
+            LineTool otherLine = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint));
+            ShapeHelper.OrderShape(otherLine, line);
             return line;
         }
 
@@ -589,8 +589,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint p = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(angle + 90.0), length, roundToWhole: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(angle - 90.0), length, roundToWhole: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
-            LineTool line2 = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint));
-            ShapeHelper.OrderShape(line2, line);
+            LineTool otherLine = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, curve.CurveParam.EndPoint));
+            ShapeHelper.OrderShape(otherLine, line);
             return line;
         }
 

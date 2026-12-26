@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             public required CAMShapeTool CamShape { get; set; }
         }
 
-        private readonly double currentHitWidth2 = 0.01;
+        private readonly double otherCurrentHitWidth = 0.01;
 
         public MicroJointCommand()
         {
@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             List<CAMShapeTool> camShapes = [];
-            if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore))
+            if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(otherDrawObject => otherDrawObject.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore))
             {
                 if (!AddMicroJointToSimilarShapes(wPFCamCanvas, @class.CamShape, unitPoint, wPFCamCanvas.ConfigurationSettings.MicroJointLength, out camShapes))
                 {
@@ -143,7 +143,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CAMShapeTool> source = [.. from CAMShapeTool cAMShapeTool in camCanvas.DataModel.DrawingObjects.Where(drawObject => drawObject is CAMShapeTool)
                                          where cAMShapeTool.CommoncutGroupId == camShape.CommoncutGroupId
                                          select cAMShapeTool];
-            camShapes = [.. source.Where(cAMShapeTool => cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject2 => drawObject2.PointInObject(camCanvas, unitPoint)))];
+            camShapes = [.. source.Where(cAMShapeTool => cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(otherDrawObject => otherDrawObject.PointInObject(camCanvas, unitPoint)))];
             bool flag = false;
             List<MicroJointShapes> list = [];
             foreach (CAMShapeTool item in camShapes)
@@ -264,9 +264,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     break;
             }
             int backIndex = previousIndex;
-            IDrawObject drawObject2 = drawingObjects[splitIndex];
-            point = MicroJointEndPoint(drawObject2, point);
-            List<IDrawObject> drawObjects = SplitAtPoint(drawObject2, ref point);
+            IDrawObject secondDrawObject = drawingObjects[splitIndex];
+            point = MicroJointEndPoint(secondDrawObject, point);
+            List<IDrawObject> drawObjects = SplitAtPoint(secondDrawObject, ref point);
             if (drawObjects.IsNullOrEmpty())
             {
                 return null;
@@ -331,7 +331,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return null;
                 }
             }
-            IDrawObject drawObject5 = drawingObjects[stopIndex];
+            IDrawObject fifthDrawObject = drawingObjects[stopIndex];
             UnitPoint unitPoint = point;
             if (stopIndex != splitIndex + 1)
             {
@@ -348,8 +348,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             KeepContourDirection(drawingObjects[backIndex], ref otherDrawObjects);
             if (otherDrawObjects.Count > 1)
             {
-                UnitPoint[] polylinePoints2 = otherDrawObjects[0].GetPolylinePoints(isAllPoints: false);
-                if (!IsAtHit(polylinePoints2.First(), unitPoint) && !IsAtHit(polylinePoints2.Last(), unitPoint))
+                UnitPoint[] otherPolylinePoints = otherDrawObjects[0].GetPolylinePoints(isAllPoints: false);
+                if (!IsAtHit(otherPolylinePoints.First(), unitPoint) && !IsAtHit(otherPolylinePoints.Last(), unitPoint))
                 {
                     otherDrawObjects[1].OperationMode = AsMicroJoint(otherDrawObjects[1].OperationMode);
                 }
@@ -372,10 +372,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             while (walkBackIndex > -1)
             {
                 lastVisitedIndex = walkBackIndex;
-                IDrawObject drawObject6 = drawingObjects[walkBackIndex];
-                if (CanTakeMicroJoint(drawObject6))
+                IDrawObject sixthDrawObject = drawingObjects[walkBackIndex];
+                if (CanTakeMicroJoint(sixthDrawObject))
                 {
-                    double walkBackLength = LengthOf(drawObject6);
+                    double walkBackLength = LengthOf(sixthDrawObject);
                     remainingLength -= walkBackLength;
                     if (remainingLength <= 0.0)
                     {
@@ -383,7 +383,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     backRemaining -= walkBackLength;
                     nextIndex = walkBackIndex;
-                    list.Add(drawObject6);
+                    list.Add(sixthDrawObject);
                     walkBackIndex--;
                     continue;
                 }
@@ -396,10 +396,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 while (walkForwardIndex > -1)
                 {
                     lastVisitedIndex = walkForwardIndex;
-                    IDrawObject drawObject7 = drawingObjects[walkForwardIndex];
-                    if (CanTakeMicroJoint(drawObject7))
+                    IDrawObject seventhDrawObject = drawingObjects[walkForwardIndex];
+                    if (CanTakeMicroJoint(seventhDrawObject))
                     {
-                        double walkForwardLength = LengthOf(drawObject7);
+                        double walkForwardLength = LengthOf(seventhDrawObject);
                         remainingLength -= walkForwardLength;
                         if (remainingLength <= 0.0)
                         {
@@ -407,22 +407,22 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         backRemaining -= walkForwardLength;
                         nextIndex = walkForwardIndex;
-                        list.Add(drawObject7);
+                        list.Add(seventhDrawObject);
                         walkForwardIndex--;
                         continue;
                     }
                     return null;
                 }
             }
-            drawObject5 = drawingObjects[lastVisitedIndex];
-            unitPoint = MicroJointEndPoint(drawObject5, point);
+            fifthDrawObject = drawingObjects[lastVisitedIndex];
+            unitPoint = MicroJointEndPoint(fifthDrawObject, point);
             if (lastVisitedIndex != splitIndex)
             {
-                UnitPoint empty2 = UnitPoint.Empty;
-                empty2 = (lastVisitedIndex != drawingObjects.Count - 1) ? SharedPoint(drawingObjects[lastVisitedIndex], drawingObjects[lastVisitedIndex + 1]) : SharedPoint(drawingObjects[lastVisitedIndex], drawingObjects[0]);
-                if (!empty2.IsEmpty && !empty2.IsNaN && !empty2.IsNull)
+                UnitPoint otherEmpty = UnitPoint.Empty;
+                otherEmpty = (lastVisitedIndex != drawingObjects.Count - 1) ? SharedPoint(drawingObjects[lastVisitedIndex], drawingObjects[lastVisitedIndex + 1]) : SharedPoint(drawingObjects[lastVisitedIndex], drawingObjects[0]);
+                if (!otherEmpty.IsEmpty && !otherEmpty.IsNaN && !otherEmpty.IsNull)
                 {
-                    unitPoint = empty2;
+                    unitPoint = otherEmpty;
                 }
             }
             otherUnitPoint = FindMicroJointStart(drawingObjects[lastVisitedIndex], backRemaining, unitPoint);
@@ -431,8 +431,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             KeepContourDirection(drawingObjects[backIndex], ref otherDrawObjects);
             if (otherDrawObjects.Count > 1)
             {
-                UnitPoint[] polylinePoints3 = otherDrawObjects[0].GetPolylinePoints(isAllPoints: false);
-                if (!IsAtHit(polylinePoints3.First(), unitPoint) && !IsAtHit(polylinePoints3.Last(), unitPoint))
+                UnitPoint[] secondPolylinePoints = otherDrawObjects[0].GetPolylinePoints(isAllPoints: false);
+                if (!IsAtHit(secondPolylinePoints.First(), unitPoint) && !IsAtHit(secondPolylinePoints.Last(), unitPoint))
                 {
                     otherDrawObjects[1].OperationMode = AsMicroJoint(otherDrawObjects[1].OperationMode);
                 }
@@ -443,9 +443,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             drawingObjects.RemoveAt(lastVisitedIndex);
             drawingObjects.InsertRange(lastVisitedIndex, otherDrawObjects);
-            list.ForEach(drawObject8 =>
+            list.ForEach(eighthDrawObject =>
             {
-                drawObject8.OperationMode = AsMicroJoint(drawObject8.OperationMode);
+                eighthDrawObject.OperationMode = AsMicroJoint(eighthDrawObject.OperationMode);
             });
             return drawingObjects;
         }
@@ -479,13 +479,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         else
                         {
-                            double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(curveParameter.Radius, length);
-                            double angle2 = curveParameter.EndAngle - arcSweepAngle2;
-                            if (!curveParameter.IsAngleOnCurve(angle2, 0.1))
+                            double otherArcSweepAngle = ArcHelper.GetArcSweepAngle(curveParameter.Radius, length);
+                            double otherAngle = curveParameter.EndAngle - otherArcSweepAngle;
+                            if (!curveParameter.IsAngleOnCurve(otherAngle, 0.1))
                             {
-                                angle2 = curveParameter.EndAngle + arcSweepAngle2;
+                                otherAngle = curveParameter.EndAngle + otherArcSweepAngle;
                             }
-                            double num = ConversionHelper.DegressToRadians(angle2);
+                            double num = ConversionHelper.DegressToRadians(otherAngle);
                             result = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, num, curveParameter.Radius, roundToWhole: false);
                         }
                         break;
@@ -510,14 +510,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                         ArcParameter arcParameter = (ArcParameter)drawObject.ShapeParam;
                         if (AreWithinHitWidth(arcParameter.StartPoint, unitPoint, currentHitWidth))
                         {
-                            double arcSweepAngle3 = ArcHelper.GetArcSweepAngle(arcParameter.Radius, length);
-                            double num = ConversionHelper.DegressToRadians(arcSweepAngle3 + arcParameter.StartAngle);
+                            double secondArcSweepAngle = ArcHelper.GetArcSweepAngle(arcParameter.Radius, length);
+                            double num = ConversionHelper.DegressToRadians(secondArcSweepAngle + arcParameter.StartAngle);
                             result = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, num, arcParameter.Radius, roundToWhole: false);
                         }
                         else
                         {
-                            double arcSweepAngle4 = ArcHelper.GetArcSweepAngle(arcParameter.Radius, length);
-                            double num = ConversionHelper.DegressToRadians(arcParameter.EndAngle - arcSweepAngle4);
+                            double thirdArcSweepAngle = ArcHelper.GetArcSweepAngle(arcParameter.Radius, length);
+                            double num = ConversionHelper.DegressToRadians(arcParameter.EndAngle - thirdArcSweepAngle);
                             result = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, num, arcParameter.Radius, roundToWhole: false);
                         }
                         break;
@@ -570,16 +570,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             return result;
         }
 
-        private List<IDrawObject> SplitAtPoint(IDrawObject drawObject2, ref UnitPoint unitPoint)
+        private List<IDrawObject> SplitAtPoint(IDrawObject otherDrawObject, ref UnitPoint unitPoint)
         {
             List<IDrawObject> list = [];
             IDrawObject? drawObject = null;
             IDrawObject? shape = null;
-            switch (drawObject2.ObjectType)
+            switch (otherDrawObject.ObjectType)
             {
                 case CommonEnums.EShape.Curve:
                     {
-                        CurveParameter curveParameter = (CurveParameter)drawObject2.ShapeParam;
+                        CurveParameter curveParameter = (CurveParameter)otherDrawObject.ShapeParam;
                         double angle = LineHelper.LineAngle(curveParameter.CenterPoint, unitPoint);
                         unitPoint = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), curveParameter.Radius, roundToWhole: false);
                         if (!IsAtHit(unitPoint, curveParameter.StartPoint) && !IsAtHit(unitPoint, curveParameter.EndPoint))
@@ -601,7 +601,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 case CommonEnums.EShape.Line:
                     {
-                        LineParameter lineParameter = (LineParameter)drawObject2.ShapeParam;
+                        LineParameter lineParameter = (LineParameter)otherDrawObject.ShapeParam;
                         UnitPoint startPoint = lineParameter.StartPoint;
                         UnitPoint endPoint = lineParameter.EndPoint;
                         unitPoint = LineHelper.NearestPointOnLineShortExtended(startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, unitPoint.XWhole, unitPoint.YWhole, isUnbounded: false);
@@ -618,7 +618,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 case CommonEnums.EShape.Circle:
                     {
-                        CircleParameter circleParameter = (CircleParameter)drawObject2.ShapeParam;
+                        CircleParameter circleParameter = (CircleParameter)otherDrawObject.ShapeParam;
                         double lineAngle = LineHelper.LineAngle(circleParameter.CenterPoint, unitPoint);
                         double eAngle = lineAngle + 180.0;
                         drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(circleParameter.CenterPoint, circleParameter.Radius, lineAngle, eAngle));
@@ -627,7 +627,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 case CommonEnums.EShape.Arc:
                     {
-                        ArcParameter arcParameter = (ArcParameter)drawObject2.ShapeParam;
+                        ArcParameter arcParameter = (ArcParameter)otherDrawObject.ShapeParam;
                         double angle = LineHelper.LineAngle(arcParameter.CenterPoint, unitPoint);
                         unitPoint = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), arcParameter.Radius, roundToWhole: false);
                         if (!IsAtHit(unitPoint, arcParameter.StartPoint) && !IsAtHit(unitPoint, arcParameter.EndPoint))
@@ -646,7 +646,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 case CommonEnums.EShape.PolyLine:
                     {
-                        PolyLineParameter polyLineParameter = (PolyLineParameter)drawObject2.ShapeParam;
+                        PolyLineParameter polyLineParameter = (PolyLineParameter)otherDrawObject.ShapeParam;
                         List<UnitPoint> polylinePoints = polyLineParameter.PolylinePoints;
                         double num = CurrentCanvas.CoOrdinateSys.GetHitWidth();
                         if (num > 3.0)
@@ -701,22 +701,22 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (drawObject != null)
             {
-                drawObject.OperationMode = new OperationInfo(drawObject2.OperationMode.Mode);
-                if (drawObject2.ShapeParam.Bevel != null)
+                drawObject.OperationMode = new OperationInfo(otherDrawObject.OperationMode.Mode);
+                if (otherDrawObject.ShapeParam.Bevel != null)
                 {
-                    drawObject.ShapeParam.Bevel = drawObject2.ShapeParam.Bevel.Clone();
+                    drawObject.ShapeParam.Bevel = otherDrawObject.ShapeParam.Bevel.Clone();
                 }
-                drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
+                drawObject.ShapeParam.CutEdgeNotCutEdgeInfo = otherDrawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
                 list.Add(drawObject);
             }
             if (shape != null)
             {
-                shape.OperationMode = new OperationInfo(drawObject2.OperationMode.Mode);
-                if (drawObject2.ShapeParam.Bevel != null)
+                shape.OperationMode = new OperationInfo(otherDrawObject.OperationMode.Mode);
+                if (otherDrawObject.ShapeParam.Bevel != null)
                 {
-                    shape.ShapeParam.Bevel = drawObject2.ShapeParam.Bevel.Clone();
+                    shape.ShapeParam.Bevel = otherDrawObject.ShapeParam.Bevel.Clone();
                 }
-                shape.ShapeParam.CutEdgeNotCutEdgeInfo = drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
+                shape.ShapeParam.CutEdgeNotCutEdgeInfo = otherDrawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
                 list.Add(shape);
             }
             return list;
@@ -854,11 +854,11 @@ namespace SteelsFab.CadCam.CAM.Commands
         private static UnitPoint SharedPoint(IDrawObject firstDrawObject, IDrawObject secondDrawObject)
         {
             UnitPoint[] polylinePoints = firstDrawObject.GetPolylinePoints(isAllPoints: false);
-            UnitPoint[] polylinePoints2 = secondDrawObject.GetPolylinePoints(isAllPoints: false);
+            UnitPoint[] otherPolylinePoints = secondDrawObject.GetPolylinePoints(isAllPoints: false);
             UnitPoint result = polylinePoints.First();
             UnitPoint firstUnitPoint = polylinePoints.Last();
-            UnitPoint secondUnitPoint = polylinePoints2.First();
-            UnitPoint unitPoint = polylinePoints2.Last();
+            UnitPoint secondUnitPoint = otherPolylinePoints.First();
+            UnitPoint unitPoint = otherPolylinePoints.Last();
             double num = PointHelper.Distance(result, secondUnitPoint);
             double distance = PointHelper.Distance(result, unitPoint);
             if (num > distance)
@@ -876,7 +876,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool IsAtHit(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            return AreWithinHitWidth(firstUnitPoint, secondUnitPoint, currentHitWidth2);
+            return AreWithinHitWidth(firstUnitPoint, secondUnitPoint, otherCurrentHitWidth);
         }
 
         private static bool AreWithinHitWidth(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double currentHitWidth)

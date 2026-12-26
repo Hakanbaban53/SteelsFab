@@ -8,7 +8,7 @@ using Avalonia.Media;
 
 namespace SteelsFab.CadCam.CAM.Rendering
 {
-    internal class InformerCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
+    internal class InformerCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer otherCanvasLayer) : CamLayerGeometryBase(target, canvas, otherCanvasLayer)
     {
         public override void Draw()
         {

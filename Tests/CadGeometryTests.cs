@@ -831,7 +831,7 @@ namespace SteelsFab.Tests
             RectangleLight candidate = new(2, 3, 4, 5);
 
             Assert.True(bounds.Contains(candidate));
-            _ = Assert.Throws<ArgumentNullException>("rectangleLight0", () => bounds.Contains(null!));
+            _ = Assert.Throws<ArgumentNullException>("rectangleLight", () => bounds.Contains(null!));
         }
 
         [Fact]

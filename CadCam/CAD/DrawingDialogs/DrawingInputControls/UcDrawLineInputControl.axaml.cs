@@ -63,14 +63,14 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs.DrawingInputControls
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null)
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement != null)
                         {
-                            if (focusedElement2.Equals(txtLength))
+                            if (otherFocusedElement.Equals(txtLength))
                             {
                                 MoveFocus(txtLength, txtAngle, CanMoveFocusFromAngle(txtAngle));
                             }
-                            else if (focusedElement2.Equals(txtAngle))
+                            else if (otherFocusedElement.Equals(txtAngle))
                             {
                                 MoveFocus(txtAngle, null);
                             }

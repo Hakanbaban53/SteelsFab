@@ -32,26 +32,26 @@ namespace SteelsFab.CadCam.Shared.Core
             DimensionObjects = GetDimensionObjects();
         }
 
-        public AlignDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, IDrawObject? targetObject1, IDrawObject? targetObject2)
+        public AlignDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint, UnitPoint otherTargetPoint, IDrawObject? targetObject, IDrawObject? otherTargetObject)
         {
             DimensionOwnerDetails =
             [
-                new(targetObject1, [targetPoint1]),
-                new(targetObject2, [targetPoint2])
+                new(targetObject, [targetPoint]),
+                new(otherTargetObject, [otherTargetPoint])
             ];
-            SetDimensionOwnerType(targetObject1);
-            SetDimensionOwnerType(targetObject2);
+            SetDimensionOwnerType(targetObject);
+            SetDimensionOwnerType(otherTargetObject);
             MousePoint = mousePoint;
             DimensionObjects = GetDimensionObjects();
         }
 
-        public AlignDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, List<IDrawObject> dimensionObjects)
+        public AlignDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint, UnitPoint otherTargetPoint, List<IDrawObject> dimensionObjects)
         {
             MousePoint = mousePoint;
             DimensionOwnerType = CommonEnums.DimensionOwnerType.NoOwner;
             DimensionOwnerDetails =
             [
-                new(null, [targetPoint1, targetPoint2])
+                new(null, [targetPoint, otherTargetPoint])
             ];
             DimensionObjects = dimensionObjects;
             SetDimensionTextAndFillMode();
@@ -76,15 +76,15 @@ namespace SteelsFab.CadCam.Shared.Core
                 DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
                 if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionOwnerDetails.LastOrDefault();
-                    if (dimensionOwnerDetail2 != null && !dimensionOwnerDetail2.Points.IsNullOrEmpty())
+                    DimensionOwnerDetail? otherDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+                    if (otherDimensionOwnerDetail != null && !otherDimensionOwnerDetail.Points.IsNullOrEmpty())
                     {
                         UnitPoint startPoint = dimensionOwnerDetail.Points.First();
                         if (startPoint.IsEmpty)
                         {
                             return [];
                         }
-                        UnitPoint endPoint = dimensionOwnerDetail2.Points.First();
+                        UnitPoint endPoint = otherDimensionOwnerDetail.Points.First();
                         return endPoint.IsEmpty ? [] : GetAlignDimensionObjects(startPoint, endPoint);
                     }
                     return [];
@@ -93,64 +93,64 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                UnitPoint startPoint2 = UnitPoint.Empty;
-                UnitPoint endPoint2 = UnitPoint.Empty;
+                UnitPoint otherStartPoint = UnitPoint.Empty;
+                UnitPoint otherEndPoint = UnitPoint.Empty;
                 if (DimensionOwnerDetails.Count == 1)
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
-                    if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
+                    DimensionOwnerDetail? secondDimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                    if (secondDimensionOwnerDetail == null || secondDimensionOwnerDetail.Points.IsNullOrEmpty())
                     {
                         return [];
                     }
-                    startPoint2 = dimensionOwnerDetail3.Points.First();
-                    if (startPoint2.IsEmpty)
+                    otherStartPoint = secondDimensionOwnerDetail.Points.First();
+                    if (otherStartPoint.IsEmpty)
                     {
                         return [];
                     }
-                    endPoint2 = dimensionOwnerDetail3.Points.Last();
-                    if (endPoint2.IsEmpty)
+                    otherEndPoint = secondDimensionOwnerDetail.Points.Last();
+                    if (otherEndPoint.IsEmpty)
                     {
                         return [];
                     }
                 }
                 else if (DimensionOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail4 = DimensionOwnerDetails.FirstOrDefault();
-                    if (dimensionOwnerDetail4 == null || dimensionOwnerDetail4.Points.IsNullOrEmpty())
+                    DimensionOwnerDetail? thirdDimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                    if (thirdDimensionOwnerDetail == null || thirdDimensionOwnerDetail.Points.IsNullOrEmpty())
                     {
                         return [];
                     }
-                    DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
-                    if (dimensionOwnerDetail5 == null || dimensionOwnerDetail5.Points.IsNullOrEmpty())
+                    DimensionOwnerDetail? fourthDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+                    if (fourthDimensionOwnerDetail == null || fourthDimensionOwnerDetail.Points.IsNullOrEmpty())
                     {
                         return [];
                     }
-                    startPoint2 = dimensionOwnerDetail4.Points.First();
-                    if (startPoint2.IsEmpty)
+                    otherStartPoint = thirdDimensionOwnerDetail.Points.First();
+                    if (otherStartPoint.IsEmpty)
                     {
                         return [];
                     }
-                    endPoint2 = dimensionOwnerDetail5.Points.First();
-                    if (endPoint2.IsEmpty)
+                    otherEndPoint = fourthDimensionOwnerDetail.Points.First();
+                    if (otherEndPoint.IsEmpty)
                     {
                         return [];
                     }
                 }
-                return GetAlignDimensionObjects(startPoint2, endPoint2);
+                return GetAlignDimensionObjects(otherStartPoint, otherEndPoint);
             }
-            DimensionOwnerDetail? dimensionOwnerDetail6 = DimensionOwnerDetails.FirstOrDefault();
-            if (dimensionOwnerDetail6 != null && !dimensionOwnerDetail6.Points.IsNullOrEmpty())
+            DimensionOwnerDetail? fifthDimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            if (fifthDimensionOwnerDetail != null && !fifthDimensionOwnerDetail.Points.IsNullOrEmpty())
             {
-                DimensionOwnerDetail? dimensionOwnerDetail7 = DimensionOwnerDetails.LastOrDefault();
-                if (dimensionOwnerDetail7 != null && !dimensionOwnerDetail7.Points.IsNullOrEmpty())
+                DimensionOwnerDetail? sixthDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+                if (sixthDimensionOwnerDetail != null && !sixthDimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
-                    UnitPoint startPoint3 = dimensionOwnerDetail6.Points.First();
-                    if (startPoint3.IsEmpty)
+                    UnitPoint secondStartPoint = fifthDimensionOwnerDetail.Points.First();
+                    if (secondStartPoint.IsEmpty)
                     {
                         return [];
                     }
-                    UnitPoint endPoint3 = dimensionOwnerDetail7.Points.First();
-                    return endPoint3.IsEmpty ? [] : GetAlignDimensionObjects(startPoint3, endPoint3);
+                    UnitPoint secondEndPoint = sixthDimensionOwnerDetail.Points.First();
+                    return secondEndPoint.IsEmpty ? [] : GetAlignDimensionObjects(secondStartPoint, secondEndPoint);
                 }
                 return [];
             }
@@ -187,7 +187,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
 
             UnitPoint empty;
-            UnitPoint empty2;
+            UnitPoint otherEmpty;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
             {
                 DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
@@ -198,44 +198,44 @@ namespace SteelsFab.CadCam.Shared.Core
                 empty = dimensionOwnerDetail.Points.First();
                 if (!empty.IsEmpty)
                 {
-                    empty2 = dimensionOwnerDetail.Points.Last();
-                    if (!empty2.IsEmpty)
+                    otherEmpty = dimensionOwnerDetail.Points.Last();
+                    if (!otherEmpty.IsEmpty)
                     {
                         empty += offset;
                         dimensionOwnerDetail.Points[0] = empty;
-                        empty2 += offset;
-                        dimensionOwnerDetail.Points[^1] = empty2;
+                        otherEmpty += offset;
+                        dimensionOwnerDetail.Points[^1] = otherEmpty;
                         MousePoint += offset;
                         Step1point += offset;
                         Step2point += offset;
                         Step3point += offset;
-                        DimensionObjects = GetAlignDimensionObjects(empty, empty2);
+                        DimensionObjects = GetAlignDimensionObjects(empty, otherEmpty);
                     }
                 }
                 return;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionOwnerDetails.FirstOrDefault();
-            if (dimensionOwnerDetail2 == null || dimensionOwnerDetail2.Points.IsNullOrEmpty())
+            DimensionOwnerDetail? otherDimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            if (otherDimensionOwnerDetail == null || otherDimensionOwnerDetail.Points.IsNullOrEmpty())
             {
                 return;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.LastOrDefault();
-            if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
+            DimensionOwnerDetail? secondDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+            if (secondDimensionOwnerDetail == null || secondDimensionOwnerDetail.Points.IsNullOrEmpty())
             {
                 return;
             }
-            empty = dimensionOwnerDetail2.Points.First();
+            empty = otherDimensionOwnerDetail.Points.First();
             if (empty.IsEmpty)
             {
                 return;
             }
-            empty2 = dimensionOwnerDetail3.Points.First();
-            if (empty2.IsEmpty)
+            otherEmpty = secondDimensionOwnerDetail.Points.First();
+            if (otherEmpty.IsEmpty)
             {
                 return;
             }
-            bool flag = dimensionOwnerDetail2.OwnerObject != null && dimensionOwnerDetail2.OwnerObject.IsSelected;
-            bool isEndOwned = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
+            bool flag = otherDimensionOwnerDetail.OwnerObject != null && otherDimensionOwnerDetail.OwnerObject.IsSelected;
+            bool isEndOwned = secondDimensionOwnerDetail.OwnerObject != null && secondDimensionOwnerDetail.OwnerObject.IsSelected;
             if (!flag && !isEndOwned)
             {
                 if (!moveForcefully)
@@ -248,18 +248,18 @@ namespace SteelsFab.CadCam.Shared.Core
             if (flag)
             {
                 empty += offset;
-                dimensionOwnerDetail2.Points[0] = empty;
+                otherDimensionOwnerDetail.Points[0] = empty;
             }
             if (isEndOwned)
             {
-                empty2 += offset;
-                dimensionOwnerDetail3.Points[0] = empty2;
+                otherEmpty += offset;
+                secondDimensionOwnerDetail.Points[0] = otherEmpty;
             }
             MousePoint += offset;
             Step1point += offset;
             Step2point += offset;
             Step3point += offset;
-            DimensionObjects = GetAlignDimensionObjects(empty, empty2);
+            DimensionObjects = GetAlignDimensionObjects(empty, otherEmpty);
         }
 
         public override void MoveDimensionParameter(UnitPoint offset, List<DimensionOwnerDetail> participatedOwnerDetails)
@@ -275,25 +275,25 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (participatedOwnerDetails.Count == 1)
                 {
                     DimensionOwnerDetail? dimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
-                    DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
-                    if (IsNullOrEmpty(dimensionOwnerDetail2))
+                    DimensionOwnerDetail? otherDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+                    if (IsNullOrEmpty(otherDimensionOwnerDetail))
                     {
                         return;
                     }
-                    unitPoint = dimensionOwnerDetail2.Points.First();
+                    unitPoint = otherDimensionOwnerDetail.Points.First();
                     if (unitPoint.IsEmpty)
                     {
                         return;
                     }
-                    endPoint = dimensionOwnerDetail2.Points.Last();
+                    endPoint = otherDimensionOwnerDetail.Points.Last();
                     if (endPoint.IsEmpty)
                     {
                         return;
                     }
                     unitPoint += offset;
-                    dimensionOwnerDetail2.Points[0] = unitPoint;
+                    otherDimensionOwnerDetail.Points[0] = unitPoint;
                     endPoint += offset;
-                    dimensionOwnerDetail2.Points[^1] = endPoint;
+                    otherDimensionOwnerDetail.Points[^1] = endPoint;
                     if (!IsNullOrEmpty(dimensionOwnerDetail))
                     {
                         dimensionOwnerDetail.Points[0] = unitPoint;
@@ -302,16 +302,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else if (participatedOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail3 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
-                    DimensionOwnerDetail? dimensionOwnerDetail4 = participatedOwnerDetails.FirstOrDefault();
-                    if (IsNullOrEmpty(dimensionOwnerDetail4))
+                    DimensionOwnerDetail? secondDimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
+                    DimensionOwnerDetail? thirdDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+                    if (IsNullOrEmpty(thirdDimensionOwnerDetail))
                     {
-                        dimensionOwnerDetail4 = dimensionOwnerDetail3;
-                        if (IsNullOrEmpty(dimensionOwnerDetail4))
+                        thirdDimensionOwnerDetail = secondDimensionOwnerDetail;
+                        if (IsNullOrEmpty(thirdDimensionOwnerDetail))
                         {
                             return;
                         }
-                        unitPoint = dimensionOwnerDetail4.Points.First();
+                        unitPoint = thirdDimensionOwnerDetail.Points.First();
                         if (unitPoint.IsEmpty)
                         {
                             return;
@@ -319,28 +319,28 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        unitPoint = dimensionOwnerDetail4.Points.First();
+                        unitPoint = thirdDimensionOwnerDetail.Points.First();
                         if (unitPoint.IsEmpty)
                         {
                             return;
                         }
                         unitPoint += offset;
-                        dimensionOwnerDetail4.Points[0] = unitPoint;
-                        if (!IsNullOrEmpty(dimensionOwnerDetail3))
+                        thirdDimensionOwnerDetail.Points[0] = unitPoint;
+                        if (!IsNullOrEmpty(secondDimensionOwnerDetail))
                         {
-                            dimensionOwnerDetail3.Points[0] = unitPoint;
+                            secondDimensionOwnerDetail.Points[0] = unitPoint;
                         }
                     }
-                    DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
-                    DimensionOwnerDetail? dimensionOwnerDetail6 = participatedOwnerDetails.LastOrDefault();
-                    if (IsNullOrEmpty(dimensionOwnerDetail6))
+                    DimensionOwnerDetail? fourthDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? fifthDimensionOwnerDetail = participatedOwnerDetails.LastOrDefault();
+                    if (IsNullOrEmpty(fifthDimensionOwnerDetail))
                     {
-                        dimensionOwnerDetail6 = dimensionOwnerDetail5;
-                        if (IsNullOrEmpty(dimensionOwnerDetail6))
+                        fifthDimensionOwnerDetail = fourthDimensionOwnerDetail;
+                        if (IsNullOrEmpty(fifthDimensionOwnerDetail))
                         {
                             return;
                         }
-                        endPoint = dimensionOwnerDetail6.Points.First();
+                        endPoint = fifthDimensionOwnerDetail.Points.First();
                         if (endPoint.IsEmpty)
                         {
                             return;
@@ -348,16 +348,16 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        endPoint = dimensionOwnerDetail6.Points.First();
+                        endPoint = fifthDimensionOwnerDetail.Points.First();
                         if (endPoint.IsEmpty)
                         {
                             return;
                         }
                         endPoint += offset;
-                        dimensionOwnerDetail6.Points[0] = endPoint;
-                        if (!IsNullOrEmpty(dimensionOwnerDetail5))
+                        fifthDimensionOwnerDetail.Points[0] = endPoint;
+                        if (!IsNullOrEmpty(fourthDimensionOwnerDetail))
                         {
-                            dimensionOwnerDetail5.Points[0] = endPoint;
+                            fourthDimensionOwnerDetail.Points[0] = endPoint;
                         }
                     }
                 }
@@ -370,16 +370,16 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             bool flag = false;
             bool isEndShared = false;
-            DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
-            DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
-            if (IsNullOrEmpty(dimensionOwnerDetail8))
+            DimensionOwnerDetail? sixthDimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
+            DimensionOwnerDetail? seventhDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+            if (IsNullOrEmpty(seventhDimensionOwnerDetail))
             {
-                dimensionOwnerDetail8 = dimensionOwnerDetail7;
-                if (IsNullOrEmpty(dimensionOwnerDetail8))
+                seventhDimensionOwnerDetail = sixthDimensionOwnerDetail;
+                if (IsNullOrEmpty(seventhDimensionOwnerDetail))
                 {
                     return;
                 }
-                unitPoint = dimensionOwnerDetail8.Points.First();
+                unitPoint = seventhDimensionOwnerDetail.Points.First();
                 if (unitPoint.IsEmpty)
                 {
                     return;
@@ -387,23 +387,23 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else
             {
-                unitPoint = dimensionOwnerDetail8.Points.First();
+                unitPoint = seventhDimensionOwnerDetail.Points.First();
                 if (unitPoint.IsEmpty)
                 {
                     return;
                 }
                 flag = true;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail9 = DimensionOwnerDetails.LastOrDefault();
-            DimensionOwnerDetail? dimensionOwnerDetail10 = participatedOwnerDetails.LastOrDefault();
-            if (IsNullOrEmpty(dimensionOwnerDetail10))
+            DimensionOwnerDetail? eighthDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? ninthDimensionOwnerDetail = participatedOwnerDetails.LastOrDefault();
+            if (IsNullOrEmpty(ninthDimensionOwnerDetail))
             {
-                dimensionOwnerDetail10 = dimensionOwnerDetail9;
-                if (IsNullOrEmpty(dimensionOwnerDetail10))
+                ninthDimensionOwnerDetail = eighthDimensionOwnerDetail;
+                if (IsNullOrEmpty(ninthDimensionOwnerDetail))
                 {
                     return;
                 }
-                endPoint = dimensionOwnerDetail10.Points.First();
+                endPoint = ninthDimensionOwnerDetail.Points.First();
                 if (endPoint.IsEmpty)
                 {
                     return;
@@ -411,7 +411,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else
             {
-                endPoint = dimensionOwnerDetail10.Points.First();
+                endPoint = ninthDimensionOwnerDetail.Points.First();
                 if (endPoint.IsEmpty)
                 {
                     return;
@@ -425,19 +425,19 @@ namespace SteelsFab.CadCam.Shared.Core
             if (flag)
             {
                 unitPoint += offset;
-                dimensionOwnerDetail8.Points[0] = unitPoint;
-                if (!IsNullOrEmpty(dimensionOwnerDetail7))
+                seventhDimensionOwnerDetail.Points[0] = unitPoint;
+                if (!IsNullOrEmpty(sixthDimensionOwnerDetail))
                 {
-                    dimensionOwnerDetail7.Points[0] = unitPoint;
+                    sixthDimensionOwnerDetail.Points[0] = unitPoint;
                 }
             }
             if (isEndShared)
             {
                 endPoint += offset;
-                dimensionOwnerDetail10.Points[0] = endPoint;
-                if (!IsNullOrEmpty(dimensionOwnerDetail9))
+                ninthDimensionOwnerDetail.Points[0] = endPoint;
+                if (!IsNullOrEmpty(eighthDimensionOwnerDetail))
                 {
-                    dimensionOwnerDetail9.Points[0] = endPoint;
+                    eighthDimensionOwnerDetail.Points[0] = endPoint;
                 }
             }
             MousePoint += offset;
@@ -455,7 +455,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
 
             UnitPoint empty;
-            UnitPoint empty2;
+            UnitPoint otherEmpty;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
             {
                 DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
@@ -466,61 +466,61 @@ namespace SteelsFab.CadCam.Shared.Core
                 empty = dimensionOwnerDetail.Points.First();
                 if (!empty.IsEmpty)
                 {
-                    empty2 = dimensionOwnerDetail.Points.Last();
-                    if (!empty2.IsEmpty)
+                    otherEmpty = dimensionOwnerDetail.Points.Last();
+                    if (!otherEmpty.IsEmpty)
                     {
                         empty = PointHelper.GetRotatedPoint(empty, referencePoint, degree);
                         dimensionOwnerDetail.Points[0] = empty;
-                        empty2 = PointHelper.GetRotatedPoint(empty2, referencePoint, degree);
-                        dimensionOwnerDetail.Points[^1] = empty2;
+                        otherEmpty = PointHelper.GetRotatedPoint(otherEmpty, referencePoint, degree);
+                        dimensionOwnerDetail.Points[^1] = otherEmpty;
                         MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                         Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                         Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
                         Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                        DimensionObjects = GetAlignDimensionObjects(empty, empty2);
+                        DimensionObjects = GetAlignDimensionObjects(empty, otherEmpty);
                     }
                 }
                 return;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionOwnerDetails.FirstOrDefault();
-            if (dimensionOwnerDetail2 == null || dimensionOwnerDetail2.Points.IsNullOrEmpty())
+            DimensionOwnerDetail? otherDimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            if (otherDimensionOwnerDetail == null || otherDimensionOwnerDetail.Points.IsNullOrEmpty())
             {
                 return;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.LastOrDefault();
-            if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
+            DimensionOwnerDetail? secondDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+            if (secondDimensionOwnerDetail == null || secondDimensionOwnerDetail.Points.IsNullOrEmpty())
             {
                 return;
             }
-            empty = dimensionOwnerDetail2.Points.First();
+            empty = otherDimensionOwnerDetail.Points.First();
             if (empty.IsEmpty)
             {
                 return;
             }
-            empty2 = dimensionOwnerDetail3.Points.First();
-            if (empty2.IsEmpty)
+            otherEmpty = secondDimensionOwnerDetail.Points.First();
+            if (otherEmpty.IsEmpty)
             {
                 return;
             }
-            bool flag = dimensionOwnerDetail2.OwnerObject != null && dimensionOwnerDetail2.OwnerObject.IsSelected;
-            bool isEndOwned = dimensionOwnerDetail3.OwnerObject != null && dimensionOwnerDetail3.OwnerObject.IsSelected;
+            bool flag = otherDimensionOwnerDetail.OwnerObject != null && otherDimensionOwnerDetail.OwnerObject.IsSelected;
+            bool isEndOwned = secondDimensionOwnerDetail.OwnerObject != null && secondDimensionOwnerDetail.OwnerObject.IsSelected;
             if (flag || isEndOwned)
             {
                 if (flag)
                 {
                     empty = PointHelper.GetRotatedPoint(empty, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[0] = empty;
+                    otherDimensionOwnerDetail.Points[0] = empty;
                 }
                 if (isEndOwned)
                 {
-                    empty2 = PointHelper.GetRotatedPoint(empty2, referencePoint, degree);
-                    dimensionOwnerDetail3.Points[0] = empty2;
+                    otherEmpty = PointHelper.GetRotatedPoint(otherEmpty, referencePoint, degree);
+                    secondDimensionOwnerDetail.Points[0] = otherEmpty;
                 }
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                DimensionObjects = GetAlignDimensionObjects(empty, empty2);
+                DimensionObjects = GetAlignDimensionObjects(empty, otherEmpty);
             }
         }
 
@@ -537,43 +537,43 @@ namespace SteelsFab.CadCam.Shared.Core
                 if ((DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).Count == 1)
                 {
                     DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
-                    DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
-                    if (IsNullOrEmpty(dimensionOwnerDetail2))
+                    DimensionOwnerDetail? otherDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+                    if (IsNullOrEmpty(otherDimensionOwnerDetail))
                     {
                         return;
                     }
-                    unitPoint = dimensionOwnerDetail2.Points.First();
+                    unitPoint = otherDimensionOwnerDetail.Points.First();
                     if (unitPoint.IsEmpty)
                     {
                         return;
                     }
-                    otherUnitPoint = dimensionOwnerDetail2.Points.Last();
+                    otherUnitPoint = otherDimensionOwnerDetail.Points.Last();
                     if (otherUnitPoint.IsEmpty)
                     {
                         return;
                     }
                     unitPoint = PointHelper.GetRotatedPoint(unitPoint, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[0] = unitPoint;
+                    otherDimensionOwnerDetail.Points[0] = unitPoint;
                     otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[^1] = otherUnitPoint;
+                    otherDimensionOwnerDetail.Points[^1] = otherUnitPoint;
                     if (!IsNullOrEmpty(dimensionOwnerDetail))
                     {
                         dimensionOwnerDetail.Points[0] = unitPoint;
-                        dimensionOwnerDetail.Points[dimensionOwnerDetail2.Points.Count - 1] = otherUnitPoint;
+                        dimensionOwnerDetail.Points[otherDimensionOwnerDetail.Points.Count - 1] = otherUnitPoint;
                     }
                 }
                 else if (DimensionOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
-                    DimensionOwnerDetail? dimensionOwnerDetail4 = participatedOwnerDetails.FirstOrDefault();
-                    if (IsNullOrEmpty(dimensionOwnerDetail4))
+                    DimensionOwnerDetail? secondDimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? thirdDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+                    if (IsNullOrEmpty(thirdDimensionOwnerDetail))
                     {
-                        dimensionOwnerDetail4 = dimensionOwnerDetail3;
-                        if (IsNullOrEmpty(dimensionOwnerDetail4))
+                        thirdDimensionOwnerDetail = secondDimensionOwnerDetail;
+                        if (IsNullOrEmpty(thirdDimensionOwnerDetail))
                         {
                             return;
                         }
-                        unitPoint = dimensionOwnerDetail4.Points.First();
+                        unitPoint = thirdDimensionOwnerDetail.Points.First();
                         if (unitPoint.IsEmpty)
                         {
                             return;
@@ -581,28 +581,28 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        unitPoint = dimensionOwnerDetail4.Points.First();
+                        unitPoint = thirdDimensionOwnerDetail.Points.First();
                         if (unitPoint.IsEmpty)
                         {
                             return;
                         }
                         unitPoint = PointHelper.GetRotatedPoint(unitPoint, referencePoint, degree);
-                        dimensionOwnerDetail4.Points[0] = unitPoint;
-                        if (!IsNullOrEmpty(dimensionOwnerDetail3))
+                        thirdDimensionOwnerDetail.Points[0] = unitPoint;
+                        if (!IsNullOrEmpty(secondDimensionOwnerDetail))
                         {
-                            dimensionOwnerDetail3.Points[0] = unitPoint;
+                            secondDimensionOwnerDetail.Points[0] = unitPoint;
                         }
                     }
-                    DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
-                    DimensionOwnerDetail? dimensionOwnerDetail6 = participatedOwnerDetails.LastOrDefault();
-                    if (IsNullOrEmpty(dimensionOwnerDetail6))
+                    DimensionOwnerDetail? fourthDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? fifthDimensionOwnerDetail = participatedOwnerDetails.LastOrDefault();
+                    if (IsNullOrEmpty(fifthDimensionOwnerDetail))
                     {
-                        dimensionOwnerDetail6 = dimensionOwnerDetail5;
-                        if (IsNullOrEmpty(dimensionOwnerDetail6))
+                        fifthDimensionOwnerDetail = fourthDimensionOwnerDetail;
+                        if (IsNullOrEmpty(fifthDimensionOwnerDetail))
                         {
                             return;
                         }
-                        otherUnitPoint = dimensionOwnerDetail6.Points.First();
+                        otherUnitPoint = fifthDimensionOwnerDetail.Points.First();
                         if (otherUnitPoint.IsEmpty)
                         {
                             return;
@@ -610,16 +610,16 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else
                     {
-                        otherUnitPoint = dimensionOwnerDetail6.Points.First();
+                        otherUnitPoint = fifthDimensionOwnerDetail.Points.First();
                         if (otherUnitPoint.IsEmpty)
                         {
                             return;
                         }
                         otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
-                        dimensionOwnerDetail6.Points[0] = otherUnitPoint;
-                        if (!IsNullOrEmpty(dimensionOwnerDetail5))
+                        fifthDimensionOwnerDetail.Points[0] = otherUnitPoint;
+                        if (!IsNullOrEmpty(fourthDimensionOwnerDetail))
                         {
-                            dimensionOwnerDetail5.Points[0] = otherUnitPoint;
+                            fourthDimensionOwnerDetail.Points[0] = otherUnitPoint;
                         }
                     }
                 }
@@ -632,16 +632,16 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             bool flag = false;
             bool isEndShared = false;
-            DimensionOwnerDetail? dimensionOwnerDetail7 = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
-            DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
-            if (IsNullOrEmpty(dimensionOwnerDetail8))
+            DimensionOwnerDetail? sixthDimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
+            DimensionOwnerDetail? seventhDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+            if (IsNullOrEmpty(seventhDimensionOwnerDetail))
             {
-                dimensionOwnerDetail8 = dimensionOwnerDetail7;
-                if (IsNullOrEmpty(dimensionOwnerDetail8))
+                seventhDimensionOwnerDetail = sixthDimensionOwnerDetail;
+                if (IsNullOrEmpty(seventhDimensionOwnerDetail))
                 {
                     return;
                 }
-                unitPoint = dimensionOwnerDetail8.Points.First();
+                unitPoint = seventhDimensionOwnerDetail.Points.First();
                 if (unitPoint.IsEmpty)
                 {
                     return;
@@ -649,23 +649,23 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else
             {
-                unitPoint = dimensionOwnerDetail8.Points.First();
+                unitPoint = seventhDimensionOwnerDetail.Points.First();
                 if (unitPoint.IsEmpty)
                 {
                     return;
                 }
                 flag = true;
             }
-            DimensionOwnerDetail? dimensionOwnerDetail9 = DimensionOwnerDetails.LastOrDefault();
-            DimensionOwnerDetail? dimensionOwnerDetail10 = participatedOwnerDetails.LastOrDefault();
-            if (IsNullOrEmpty(dimensionOwnerDetail10))
+            DimensionOwnerDetail? eighthDimensionOwnerDetail = DimensionOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? ninthDimensionOwnerDetail = participatedOwnerDetails.LastOrDefault();
+            if (IsNullOrEmpty(ninthDimensionOwnerDetail))
             {
-                dimensionOwnerDetail10 = dimensionOwnerDetail9;
-                if (IsNullOrEmpty(dimensionOwnerDetail10))
+                ninthDimensionOwnerDetail = eighthDimensionOwnerDetail;
+                if (IsNullOrEmpty(ninthDimensionOwnerDetail))
                 {
                     return;
                 }
-                otherUnitPoint = dimensionOwnerDetail10.Points.First();
+                otherUnitPoint = ninthDimensionOwnerDetail.Points.First();
                 if (otherUnitPoint.IsEmpty)
                 {
                     return;
@@ -673,7 +673,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else
             {
-                otherUnitPoint = dimensionOwnerDetail10.Points.First();
+                otherUnitPoint = ninthDimensionOwnerDetail.Points.First();
                 if (otherUnitPoint.IsEmpty)
                 {
                     return;
@@ -687,19 +687,19 @@ namespace SteelsFab.CadCam.Shared.Core
             if (flag)
             {
                 unitPoint = PointHelper.GetRotatedPoint(unitPoint, referencePoint, degree);
-                dimensionOwnerDetail8.Points[0] = unitPoint;
-                if (!IsNullOrEmpty(dimensionOwnerDetail7))
+                seventhDimensionOwnerDetail.Points[0] = unitPoint;
+                if (!IsNullOrEmpty(sixthDimensionOwnerDetail))
                 {
-                    dimensionOwnerDetail7.Points[0] = unitPoint;
+                    sixthDimensionOwnerDetail.Points[0] = unitPoint;
                 }
             }
             if (isEndShared)
             {
                 otherUnitPoint = PointHelper.GetRotatedPoint(otherUnitPoint, referencePoint, degree);
-                dimensionOwnerDetail10.Points[0] = otherUnitPoint;
-                if (!IsNullOrEmpty(dimensionOwnerDetail9))
+                ninthDimensionOwnerDetail.Points[0] = otherUnitPoint;
+                if (!IsNullOrEmpty(eighthDimensionOwnerDetail))
                 {
-                    dimensionOwnerDetail9.Points[0] = otherUnitPoint;
+                    eighthDimensionOwnerDetail.Points[0] = otherUnitPoint;
                 }
             }
             MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
@@ -723,7 +723,7 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint textCenter = LineHelper.LineMidpoint(unitPoint, otherUnitPoint);
             string dimensionText = GetDimensionText(startPoint, endPoint);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint2 = new(textCenter.X - (dimensionTextBoundingBox.Width / 2.0), textCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
+            UnitPoint otherStartPoint = new(textCenter.X - (dimensionTextBoundingBox.Width / 2.0), textCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
             double offsetBy = (dimensionTextBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
             UnitPoint thirdUnitPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle + 180.0), offsetBy, isRounded: false);
             UnitPoint anotherPoint = HitUtil.LineEndpoint(textCenter, ConversionHelper.DegressToRadians(dimensionAngle), offsetBy, isRounded: false);
@@ -757,31 +757,31 @@ namespace SteelsFab.CadCam.Shared.Core
                 list.Add(LineTool.GetLine(new LineParameter(thirdUnitPoint, p)));
                 if (textRotation == 0.0)
                 {
-                    startPoint2 = new UnitPoint(p.X + (dimensionTextBoundingBox.Height / 2.0), p.Y + (dimensionTextBoundingBox.Height / 2.0));
+                    otherStartPoint = new UnitPoint(p.X + (dimensionTextBoundingBox.Height / 2.0), p.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
                 else if (textRotation == 180.0)
                 {
-                    startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), p.Y + (dimensionTextBoundingBox.Height / 2.0));
+                    otherStartPoint = new UnitPoint(p.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), p.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
                 else if (textRotation == 90.0)
                 {
-                    startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width / 2.0), p.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
+                    otherStartPoint = new UnitPoint(p.X - (dimensionTextBoundingBox.Width / 2.0), p.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
                 }
             }
             List<UnitPoint> points = [startPoint, unitPoint, thirdUnitPoint];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(points));
             List<UnitPoint> unitPoints = [endPoint, otherUnitPoint, anotherPoint];
-            PolyLineTool polyLine2 = PolyLineTool.GetPolyLine(new PolyLineParameter(unitPoints));
+            PolyLineTool otherPolyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(unitPoints));
             list.Add(polyLine);
-            list.Add(polyLine2);
+            list.Add(otherPolyLine);
             IDrawObject arrow = GetArrow(unitPoint, thirdUnitPoint);
-            IDrawObject arrow2 = GetArrow(otherUnitPoint, anotherPoint);
+            IDrawObject otherArrow = GetArrow(otherUnitPoint, anotherPoint);
             list.Add(arrow);
-            list.Add(arrow2);
-            IDrawObject dimensionText2 = GetDimensionText(startPoint2, dimensionText);
-            if (dimensionText2 != null)
+            list.Add(otherArrow);
+            IDrawObject otherDimensionText = GetDimensionText(otherStartPoint, dimensionText);
+            if (otherDimensionText != null)
             {
-                list.Add(dimensionText2);
+                list.Add(otherDimensionText);
             }
             DimensionText = dimensionText;
             return list;
@@ -795,15 +795,15 @@ namespace SteelsFab.CadCam.Shared.Core
             Step3point += offset;
         }
 
-        public void UpdatedParameterForImportedDimension(IDrawObject? targetObject1, IDrawObject? targetObject2)
+        public void UpdatedParameterForImportedDimension(IDrawObject? targetObject, IDrawObject? otherTargetObject)
         {
             DimensionOwnerDetails =
             [
-                new(targetObject1, [Step1point]),
-                new(targetObject2, [Step2point])
+                new(targetObject, [Step1point]),
+                new(otherTargetObject, [Step2point])
             ];
-            SetDimensionOwnerType(targetObject1);
-            SetDimensionOwnerType(targetObject2);
+            SetDimensionOwnerType(targetObject);
+            SetDimensionOwnerType(otherTargetObject);
             MousePoint = Step3point;
             DimensionObjects = GetDimensionObjects();
         }

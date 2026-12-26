@@ -248,7 +248,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 }
                 if (CurrentCanvas.DataModel.TemporaryLayer != null)
                 {
-                    Matrix3x2 transform2 = renderTarget.Transform;
+                    Matrix3x2 otherTransform = renderTarget.Transform;
                     ICommand currentCommand = CurrentCanvas.CurrentCommand;
                     if (_previewFitsInViewport)
                     {
@@ -287,7 +287,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     }
                     else if (CurrentCanvas.DataModel.TemporaryLayer.Objects.Any() || CurrentCanvas.DataModel.TemporaryLayer.GuideObjects.Count != 0)
                     {
-                        renderTarget.Transform = transform2;
+                        renderTarget.Transform = otherTransform;
                         (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).Draw();
                     }
                 }

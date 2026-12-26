@@ -12,17 +12,17 @@ namespace SteelsFab.CadCam.CAM.Lead
     [ProtoContract(SkipConstructor = true)]
     internal class AutoCommonCutLeadPoint : CommonCutLeadPoint
     {
-        public AutoCommonCutLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public AutoCommonCutLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        public AutoCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings())
+        public AutoCommonCutLeadPoint(NewLeadPointInput newLeadPointInput)
+            : base((newLeadPointInput ?? throw new ArgumentNullException(nameof(newLeadPointInput))).GetLeadSettings())
         {
-            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
-            IDrawObject targetShape = newLeadPointInput0.RequireTargetShape();
-            Configuration configuration = newLeadPointInput0.Configuration;
+            CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
+            IDrawObject targetShape = newLeadPointInput.RequireTargetShape();
+            Configuration configuration = newLeadPointInput.Configuration;
             CamShape = targetCamShape;
             CloseShapeTool closeShapeTool = (CloseShapeTool)targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Clone();
             closeShapeTool.Id = targetCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id;
@@ -36,10 +36,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            if (newLeadPointInput0.IsAllowedToValidate)
+            if (newLeadPointInput.IsAllowedToValidate)
             {
                 LeadPoint leadPoint = this;
-                newLeadPointInput0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint, allowIntersection: false);
+                newLeadPointInput.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint, allowIntersection: false);
             }
         }
 
@@ -239,11 +239,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 {
                     otherDrawObjects.Reverse();
                 }
-                IDrawObject drawObject5 = (!drawObjects[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
-                drawObjects.Add(drawObject5);
+                IDrawObject secondDrawObject = (!drawObjects[0].ShapeParam.Points.First().IsEqual(lineParameter.EndPoint)) ? ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.EShape.Line, lineParameter);
+                drawObjects.Add(secondDrawObject);
                 drawObjects.AddRange(otherDrawObjects);
-                leadPoint.LiPointOnShape = drawObject5.ShapeParam.Points.Last();
-                leadPoint.LoPointOnShape = drawObject5.ShapeParam.Points[0];
+                leadPoint.LiPointOnShape = secondDrawObject.ShapeParam.Points.Last();
+                leadPoint.LoPointOnShape = secondDrawObject.ShapeParam.Points[0];
             }
             leadPoint.DrawObjects.Clear();
             leadPoint.DrawObjects.AddRange(drawObjects);

@@ -222,7 +222,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CloseShapeTool? bottomBevelCloseShape = closeShape.BottomBevelCloseShape;
                     ArrangeContour(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."));
                     _ = (class2 ?? throw new UnreachableException("class2 has no value.")).SegmentIndex;
-                    CAMShapeTool camShape5 = class2.CamShape;
+                    CAMShapeTool otherCamShape = class2.CamShape;
                     List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
                     if (loops != null && loops.Count > 0)
                     {
@@ -234,7 +234,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
                                 BevelShapeHelper.ConvertToNormal(closeShapeTool);
                             }
-                            camShape5.UpdateMeasurementsAndLocation();
+                            otherCamShape.UpdateMeasurementsAndLocation();
                         }
                     }
                     ShapeHelper.ConvertCurveToArc(closeShapeTool.CloseShapeParam.DrawingObjects, keepIds: true);
@@ -243,13 +243,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         if (@class.BevelType == BevelCuttingType.Side)
                         {
-                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(camShape5.UniqueID, closeShapeTool.Id, drawingObjects));
+                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(otherCamShape.UniqueID, closeShapeTool.Id, drawingObjects));
                         }
                         else
                         {
-                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camShape5.UniqueID, camShape5.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects, leadPointBasedOnLeadDrawingObjects.LeadPoint));
+                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(otherCamShape.UniqueID, otherCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects, leadPointBasedOnLeadDrawingObjects.LeadPoint));
                         }
-                        camShape5.InvalidateOverlayGeometry();
+                        otherCamShape.InvalidateOverlayGeometry();
                     }
                     if (leadLoopDeleted)
                     {
@@ -271,14 +271,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                         CAMShapeTool? camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
                         CloseShapeTool closedShapeOuterLayer = (camShape ?? throw new UnreachableException("camShape has no value.")).CAMShapeParam.RequireClosedShapeOuterLayer();
                         CloseShapeTool otherCloseShape = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, includeBevels: true);
-                        List<IDrawObject> drawingObjects2 = otherCloseShape.CloseShapeParam.DrawingObjects;
+                        List<IDrawObject> otherDrawingObjects = otherCloseShape.CloseShapeParam.DrawingObjects;
                         string uniqueID = camShape.UniqueID;
                         string id = closedShapeOuterLayer.Id;
                         foreach (IDrawObject item in drawObjects)
                         {
                             _ = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Remove(item);
                         }
-                        wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(uniqueID, id, drawingObjects2));
+                        wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(uniqueID, id, otherDrawingObjects));
                     }
                     if (removedLeadLoop)
                     {
@@ -341,8 +341,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                             CloseShapeTool closeShape = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, includeBevels: true);
                             _ = closeShape.CloseShapeParam.DrawingObjects;
                             List<IDrawObject> list = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
-                            IDrawObject? otherDrawObject = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == previousNonLoopShape.FamilyId);
-                            IDrawObject? drawObject = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == nextNonLoopShape.FamilyId);
+                            IDrawObject? otherDrawObject = list.FirstOrDefault(secondDrawObject => secondDrawObject.FamilyId == previousNonLoopShape.FamilyId);
+                            IDrawObject? drawObject = list.FirstOrDefault(secondDrawObject => secondDrawObject.FamilyId == nextNonLoopShape.FamilyId);
                             drawObjects = [];
                             if (otherDrawObject != null)
                             {

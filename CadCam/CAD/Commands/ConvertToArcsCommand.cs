@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private double tolerance;
 
-        private readonly double tolerance2;
+        private readonly double otherTolerance;
 
         private int contourCount;
 
@@ -50,25 +50,25 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private NestingTaskContext nestingTaskContext;
 
-        private List<IDrawObject>? drawObjects2;
+        private List<IDrawObject>? secondDrawObjects;
 
         private Dictionary<CommonEnums.EOperationMode, List<List<IDrawObject>>>? lookup;
 
         private readonly string uiMessage = CommonFunction.GetUIMessage("CONVERT_TO_ARCS");
 
-        private readonly string uiMessage2 = CommonFunction.GetUIMessage("COUNTING_NODES_AND_CONTOURS");
+        private readonly string otherUiMessage = CommonFunction.GetUIMessage("COUNTING_NODES_AND_CONTOURS");
 
-        private readonly string uiMessage3 = CommonFunction.GetUIMessage("CONVERSION_IN_PROGRESS");
+        private readonly string secondUiMessage = CommonFunction.GetUIMessage("CONVERSION_IN_PROGRESS");
 
-        private readonly string uiMessage4 = CommonFunction.GetUIMessage("THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION");
+        private readonly string thirdUiMessage = CommonFunction.GetUIMessage("THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION");
 
-        private Dictionary<CommonEnums.EShape, int>? lookup2;
+        private Dictionary<CommonEnums.EShape, int>? otherLookup;
 
-        public ConvertToArcsCommand(double conversionTolerance, IBusyIndicator ibusyIndicator1)
+        public ConvertToArcsCommand(double conversionTolerance, IBusyIndicator otherBusyIndicator)
         {
             tolerance = conversionTolerance;
-            tolerance2 = 0.1 * CommonConstants.MMScan;
-            busyIndicator = ibusyIndicator1;
+            otherTolerance = 0.1 * CommonConstants.MMScan;
+            busyIndicator = otherBusyIndicator;
             ResetTaskContext();
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
@@ -169,7 +169,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             List<IDrawObject> list = SplitConvertible(CurrentCanvas.DataModel.SelectedObjects);
             if (list.IsNullOrEmpty())
             {
-                await CurrentCanvas.ShowCommandMessage(uiMessage4, uiMessage, MessageBoxIcon.Information).ConfigureAwait(true);
+                await CurrentCanvas.ShowCommandMessage(thirdUiMessage, uiMessage, MessageBoxIcon.Information).ConfigureAwait(true);
                 CurrentCanvas.SetCommand(new NoneCommand());
             }
             else
@@ -181,7 +181,7 @@ namespace SteelsFab.CadCam.CAD.Commands
         private void StartConversion(List<IDrawObject> drawObjects)
         {
             busyIndicator.IsBusy = true;
-            nestingTaskContext.ReportProgress(0.0, uiMessage2, uiMessage);
+            nestingTaskContext.ReportProgress(0.0, otherUiMessage, uiMessage);
             nestingTaskContext.StartNestingTaskAsync(async () =>
             {
                 CountShapesByType(drawObjects);
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }).ConfigureAwait(true);
             if (apply)
             {
-                nestingTaskContext.ReportProgress(0.0, uiMessage2, uiMessage);
+                nestingTaskContext.ReportProgress(0.0, otherUiMessage, uiMessage);
                 ShowBusy();
                 ConvertToArcs();
             }
@@ -294,7 +294,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         return;
                     }
 
-                    List<List<IDrawObject>>? contours = ContourChainBuilder.GetContours(keepOpenChains: true, tolerance2, quadrantMatrix, nestingTaskContext.CancellationToken);
+                    List<List<IDrawObject>>? contours = ContourChainBuilder.GetContours(keepOpenChains: true, otherTolerance, quadrantMatrix, nestingTaskContext.CancellationToken);
                     switch (entry.Key)
                     {
                         case CommonEnums.EOperationMode.Cutting:
@@ -341,7 +341,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return;
             }
-            drawObjects2 = [];
+            secondDrawObjects = [];
             totalContourCount = CountConvertedContours();
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DateTime now = DateTime.Now;
@@ -352,7 +352,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     if (HasElapsed(now, progressIntervalMs))
                     {
-                        nestingTaskContext.ReportProgressUsingDispatcher(convertedCount * 100 / totalContourCount, uiMessage3, uiMessage);
+                        nestingTaskContext.ReportProgressUsingDispatcher(convertedCount * 100 / totalContourCount, secondUiMessage, uiMessage);
                         now = DateTime.Now;
                     }
                     Thread.Sleep(100);
@@ -366,8 +366,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             flag = false;
             lookup = null;
             CurrentCanvas.DataModel.DeleteSelectedObjects();
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects2);
-            foreach (IDrawObject item in drawObjects2)
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, secondDrawObjects);
+            foreach (IDrawObject item in secondDrawObjects)
             {
                 IsCancellationRequested(nestingTaskContext);
                 switch (item.ObjectType)
@@ -403,8 +403,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                         break;
                 }
             }
-            number = CountNodes(drawObjects2);
-            drawObjects2 = null;
+            number = CountNodes(secondDrawObjects);
+            secondDrawObjects = null;
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
@@ -496,7 +496,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             lock (data)
             {
-                (drawObjects2 ?? throw new UnreachableException("drawObjects2 has no value.")).AddRange(otherDrawObjects);
+                (secondDrawObjects ?? throw new UnreachableException("drawObjects2 has no value.")).AddRange(otherDrawObjects);
             }
         }
 
@@ -542,19 +542,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             IDrawObject[]? otherDrawObjects = new IDrawObject[drawObjects.Count];
             IDrawObject[]? thirdDrawObjects = new IDrawObject[drawObjects.Count];
             IDrawObject[]? fourthDrawObjects = new IDrawObject[drawObjects.Count];
-            _ = Parallel.For(0, drawObjects.Count, index3 =>
+            _ = Parallel.For(0, drawObjects.Count, index =>
             {
-                IDrawObject drawObject = drawObjects[index3];
+                IDrawObject drawObject = drawObjects[index];
                 switch (drawObject.OperationMode.Mode)
                 {
                     case CommonEnums.EOperationMode.Cutting:
-                        otherDrawObjects[index3] = drawObject;
+                        otherDrawObjects[index] = drawObject;
                         break;
                     case CommonEnums.EOperationMode.Marking:
-                        fourthDrawObjects[index3] = drawObject;
+                        fourthDrawObjects[index] = drawObject;
                         break;
                     case CommonEnums.EOperationMode.OpenShape:
-                        thirdDrawObjects[index3] = drawObject;
+                        thirdDrawObjects[index] = drawObject;
                         break;
                     case CommonEnums.EOperationMode.Loop:
                     case CommonEnums.EOperationMode.MicroJoint:
@@ -671,29 +671,29 @@ namespace SteelsFab.CadCam.CAD.Commands
             while (drawObjects.Count > 0)
             {
                 IDrawObject otherDrawObject = drawObjects[0];
-                StartPointEndPointPair startPointEndPointPair2 = ShapeHelper.GetStartPointEndPointPair(otherDrawObject)
+                StartPointEndPointPair otherStartPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(otherDrawObject)
                     ?? throw new InvalidOperationException();
-                if (startPointEndPointPair.EndPoint.IsConnected(startPointEndPointPair2.StartPoint, tolerance2))
+                if (startPointEndPointPair.EndPoint.IsConnected(otherStartPointEndPointPair.StartPoint, otherTolerance))
                 {
                     list.Add(otherDrawObject);
-                    startPointEndPointPair.EndPoint = startPointEndPointPair2.EndPoint;
+                    startPointEndPointPair.EndPoint = otherStartPointEndPointPair.EndPoint;
                 }
-                else if (startPointEndPointPair.StartPoint.IsConnected(startPointEndPointPair2.EndPoint, tolerance2))
+                else if (startPointEndPointPair.StartPoint.IsConnected(otherStartPointEndPointPair.EndPoint, otherTolerance))
                 {
                     list.Insert(0, otherDrawObject);
-                    startPointEndPointPair.StartPoint = startPointEndPointPair2.StartPoint;
+                    startPointEndPointPair.StartPoint = otherStartPointEndPointPair.StartPoint;
                 }
-                else if (startPointEndPointPair.StartPoint.IsConnected(startPointEndPointPair2.StartPoint, tolerance2))
+                else if (startPointEndPointPair.StartPoint.IsConnected(otherStartPointEndPointPair.StartPoint, otherTolerance))
                 {
                     otherDrawObject.ShapeParam.ChangeParameterOrder();
                     list.Insert(0, otherDrawObject);
-                    startPointEndPointPair.StartPoint = startPointEndPointPair2.EndPoint;
+                    startPointEndPointPair.StartPoint = otherStartPointEndPointPair.EndPoint;
                 }
                 else
                 {
                     otherDrawObject.ShapeParam.ChangeParameterOrder();
                     list.Add(otherDrawObject);
-                    startPointEndPointPair.EndPoint = startPointEndPointPair2.StartPoint;
+                    startPointEndPointPair.EndPoint = otherStartPointEndPointPair.StartPoint;
                 }
                 drawObjects.RemoveAt(0);
             }
@@ -764,7 +764,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void ClearResults()
         {
-            drawObjects2 = null;
+            secondDrawObjects = null;
             lookup = null;
         }
 
@@ -799,19 +799,19 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void CountShapesByType(List<IDrawObject> drawObjects)
         {
-            lookup2 = [];
+            otherLookup = [];
             foreach (IDrawObject item in drawObjects)
             {
                 try
                 {
                     CommonEnums.EShape key = (item.ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Arc3 or CommonEnums.EShape.Arc2) ? CommonEnums.EShape.Arc : item.ObjectType;
-                    if (lookup2.TryAdd(key, 1))
+                    if (otherLookup.TryAdd(key, 1))
                     {
                         continue;
                     }
-                    _ = lookup2.TryGetValue(key, out int value);
+                    _ = otherLookup.TryGetValue(key, out int value);
                     value++;
-                    lookup2[key] = value;
+                    otherLookup[key] = value;
                 }
                 catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
                 {
@@ -822,7 +822,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void FillShapeCounts(ConvertToArcsInputParam convertToArcsInputParam)
         {
-            Dictionary<CommonEnums.EShape, int> shapeCounts = lookup2 ?? throw new UnreachableException("lookup2 has no value.");
+            Dictionary<CommonEnums.EShape, int> shapeCounts = otherLookup ?? throw new UnreachableException("lookup2 has no value.");
             convertToArcsInputParam.LinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.Line, out int value) ? value : 0;
             convertToArcsInputParam.ArcCount = shapeCounts.TryGetValue(CommonEnums.EShape.Arc, out int arcCount) ? arcCount : 0;
             convertToArcsInputParam.PolyLinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.PolyLine, out int polylineCount) ? polylineCount : 0;

@@ -59,23 +59,23 @@ namespace SteelsFab.CadCam.CAM.Nesting
 
         public static double DistanceBetweenShapes { get; set; }
 
-        public static void SetCommand(CommonCanvas wpfcommonCanvas1)
+        public static void SetCommand(CommonCanvas otherCommonCanvas)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
-            if (wpfcommonCanvas1.CommandType != CommonEnums.ECommandType.ManualNesting)
+            ArgumentNullException.ThrowIfNull(otherCommonCanvas);
+            if (otherCommonCanvas.CommandType != CommonEnums.ECommandType.ManualNesting)
             {
-                wpfcommonCanvas1.SetCommand(CommonEnums.ECommandType.ManualNesting);
+                otherCommonCanvas.SetCommand(CommonEnums.ECommandType.ManualNesting);
             }
-            commonCanvas = wpfcommonCanvas1;
+            commonCanvas = otherCommonCanvas;
         }
 
-        public static void SetSheetRectange(CommonCanvas wpfcommonCanvas1)
+        public static void SetSheetRectange(CommonCanvas commonCanvas)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
-            double num = wpfcommonCanvas1.CanvasRect.X + wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin;
-            double top = wpfcommonCanvas1.CanvasRect.Y + wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
-            double usableWidth = wpfcommonCanvas1.CanvasRect.Width - wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin - wpfcommonCanvas1.ConfigurationSettings.SheetRightMargin;
-            double usableHeight = wpfcommonCanvas1.CanvasRect.Height - wpfcommonCanvas1.ConfigurationSettings.SheetBottomMargin - wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
+            ArgumentNullException.ThrowIfNull(commonCanvas);
+            double num = commonCanvas.CanvasRect.X + commonCanvas.ConfigurationSettings.SheetLeftMargin;
+            double top = commonCanvas.CanvasRect.Y + commonCanvas.ConfigurationSettings.SheetTopMargin;
+            double usableWidth = commonCanvas.CanvasRect.Width - commonCanvas.ConfigurationSettings.SheetLeftMargin - commonCanvas.ConfigurationSettings.SheetRightMargin;
+            double usableHeight = commonCanvas.CanvasRect.Height - commonCanvas.ConfigurationSettings.SheetBottomMargin - commonCanvas.ConfigurationSettings.SheetTopMargin;
             rectangleLight = RectangleLight.New(num, top, usableWidth, usableHeight);
         }
 

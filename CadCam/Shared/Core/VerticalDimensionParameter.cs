@@ -25,14 +25,14 @@ namespace SteelsFab.CadCam.Shared.Core
             AttachToObject(mousePoint, targetParentObject, targetChildObject);
         }
 
-        public VerticalDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, IDrawObject? targetObject1, IDrawObject? targetObject2)
+        public VerticalDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint, UnitPoint otherTargetPoint, IDrawObject? targetObject, IDrawObject? otherTargetObject)
         {
-            AttachToPoints(mousePoint, targetPoint1, targetPoint2, targetObject1, targetObject2);
+            AttachToPoints(mousePoint, targetPoint, otherTargetPoint, targetObject, otherTargetObject);
         }
 
-        public VerticalDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, List<IDrawObject> dimensionObjects)
+        public VerticalDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint, UnitPoint otherTargetPoint, List<IDrawObject> dimensionObjects)
         {
-            UsePoints(mousePoint, targetPoint1, targetPoint2, dimensionObjects);
+            UsePoints(mousePoint, targetPoint, otherTargetPoint, dimensionObjects);
         }
 
         private VerticalDimensionParameter(CommonEnums.DimensionOwnerType dimensionOwnerType, UnitPoint mousePoint, List<DimensionOwnerDetail>? dimensionData)

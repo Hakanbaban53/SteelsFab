@@ -63,11 +63,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             int degree = 5;
             while (degree < 360)
             {
-                CAMShapeTool cAMShapeTool2 = CAMShapeTool.NewRotation(camShape, degree, unitPoint, num);
-                if (cAMShapeTool.CurrentLocation.Width.Round(3) > cAMShapeTool2.CurrentLocation.Width.Round(3))
+                CAMShapeTool camShapeTool = CAMShapeTool.NewRotation(camShape, degree, unitPoint, num);
+                if (cAMShapeTool.CurrentLocation.Width.Round(3) > camShapeTool.CurrentLocation.Width.Round(3))
                 {
                     angle = degree;
-                    cAMShapeTool = cAMShapeTool2;
+                    cAMShapeTool = camShapeTool;
                     cAMShapeTool.Rotation = 1;
                     cAMShapeTool.RotationAngle = 0.0;
                     cAMShapeTool.UpdateMeasurements();

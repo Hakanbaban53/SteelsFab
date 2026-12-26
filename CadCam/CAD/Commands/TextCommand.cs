@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private TextToolInputData? InputParam { get; set; }
 
-        public TextCommand(TextToolsCommandType textToolsCommandType1)
+        public TextCommand(TextToolsCommandType textToolsCommandType)
         {
-            CommandType = textToolsCommandType1;
+            CommandType = textToolsCommandType;
             CaptureSnapPoint = true;
         }
 

@@ -116,16 +116,16 @@ namespace SteelsFab.CadCam.Shared.Core
             double sAngle = StartAngle + cornerAngle;
             double eAngle = EndAngle - cornerAngle;
             ArcTool arc = ArcTool.GetArc(new ArcParameter(CenterPoint, OuterRadius, sAngle, eAngle));
-            ArcTool arc2 = ArcTool.GetArc(new ArcParameter(CenterPoint, InnerRadius, sAngle, eAngle));
-            UnitPoint unitPoint = LineHelper.LineMidpoint(arc.ArcParam.StartPoint, arc2.ArcParam.StartPoint);
-            ArcTool arc3 = ArcTool.GetArc(new ArcParameter(unitPoint, num, LineHelper.LineAngle(unitPoint, arc2.ArcParam.StartPoint), LineHelper.LineAngle(unitPoint, arc.ArcParam.StartPoint)));
-            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(arc.ArcParam.EndPoint, arc2.ArcParam.EndPoint);
-            ArcTool arc4 = ArcTool.GetArc(new ArcParameter(firstUnitPoint, num, LineHelper.LineAngle(firstUnitPoint, arc.ArcParam.EndPoint), LineHelper.LineAngle(firstUnitPoint, arc2.ArcParam.EndPoint)));
+            ArcTool otherArc = ArcTool.GetArc(new ArcParameter(CenterPoint, InnerRadius, sAngle, eAngle));
+            UnitPoint unitPoint = LineHelper.LineMidpoint(arc.ArcParam.StartPoint, otherArc.ArcParam.StartPoint);
+            ArcTool secondArc = ArcTool.GetArc(new ArcParameter(unitPoint, num, LineHelper.LineAngle(unitPoint, otherArc.ArcParam.StartPoint), LineHelper.LineAngle(unitPoint, arc.ArcParam.StartPoint)));
+            UnitPoint firstUnitPoint = LineHelper.LineMidpoint(arc.ArcParam.EndPoint, otherArc.ArcParam.EndPoint);
+            ArcTool thirdArc = ArcTool.GetArc(new ArcParameter(firstUnitPoint, num, LineHelper.LineAngle(firstUnitPoint, arc.ArcParam.EndPoint), LineHelper.LineAngle(firstUnitPoint, otherArc.ArcParam.EndPoint)));
             mDrawingObjects.Clear();
             mDrawingObjects.Add(arc);
-            mDrawingObjects.Add(arc2);
-            mDrawingObjects.Add(arc3);
-            mDrawingObjects.Add(arc4);
+            mDrawingObjects.Add(otherArc);
+            mDrawingObjects.Add(secondArc);
+            mDrawingObjects.Add(thirdArc);
         }
     }
 }

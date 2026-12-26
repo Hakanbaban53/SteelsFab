@@ -10,7 +10,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
 
         private double value;
 
-        private List<UnitPoint>? points2;
+        private List<UnitPoint>? otherPoints;
 
         private readonly int number = 15;
 
@@ -27,12 +27,12 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
         {
             value = double.MaxValue;
             points = [];
-            points2 = [];
+            otherPoints = [];
             ArgumentNullException.ThrowIfNull(unitPoints);
             for (int i = 0; i < unitPoints.Count; i++)
             {
-                points2.Add(unitPoints[(i + 1) % unitPoints.Count].Difference(unitPoints[i]));
-                points2[i] = points2[i].Normalize();
+                otherPoints.Add(unitPoints[(i + 1) % unitPoints.Count].Difference(unitPoints[i]));
+                otherPoints[i] = otherPoints[i].Normalize();
             }
             UnitPoint unitPoint = new(double.PositiveInfinity, double.PositiveInfinity);
             UnitPoint otherUnitPoint = new(double.NegativeInfinity, double.NegativeInfinity);
@@ -71,10 +71,10 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             double[] array = new double[4];
             for (int k = 0; k < unitPoints.Count; k++)
             {
-                UnitPoint leftmostVertex = points2[num];
-                UnitPoint rightmostVertex = points2[bottomIndex];
-                UnitPoint lowestVertex = points2[rightIndex];
-                UnitPoint highestVertex = points2[topIndex];
+                UnitPoint leftmostVertex = otherPoints[num];
+                UnitPoint rightmostVertex = otherPoints[bottomIndex];
+                UnitPoint lowestVertex = otherPoints[rightIndex];
+                UnitPoint highestVertex = otherPoints[topIndex];
                 array[0] = Math.Acos(Math.Round((downDirection.XWhole * leftmostVertex.XWhole) + (downDirection.YWhole * leftmostVertex.YWhole), number));
                 array[1] = Math.Acos(Math.Round((upDirection.XWhole * rightmostVertex.XWhole) + (upDirection.YWhole * rightmostVertex.YWhole), number));
                 array[2] = Math.Acos(Math.Round((fourthUnitPoint.XWhole * lowestVertex.XWhole) + (fourthUnitPoint.YWhole * lowestVertex.YWhole), number));
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                     switch (smallestSide)
                     {
                         case 0:
-                            downDirection = points2[num].Clone();
+                            downDirection = otherPoints[num].Clone();
                             upDirection = downDirection.Clone();
                             upDirection.Negate();
                             fourthUnitPoint = downDirection.Orthogonal();
@@ -117,7 +117,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                             num = (num + 1) % unitPoints.Count;
                             break;
                         case 1:
-                            upDirection = points2[bottomIndex].Clone();
+                            upDirection = otherPoints[bottomIndex].Clone();
                             downDirection = upDirection.Clone();
                             downDirection.Negate();
                             fourthUnitPoint = downDirection.Orthogonal();
@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                             bottomIndex = (bottomIndex + 1) % unitPoints.Count;
                             break;
                         case 2:
-                            fourthUnitPoint = points2[rightIndex].Clone();
+                            fourthUnitPoint = otherPoints[rightIndex].Clone();
                             secondUnitPoint = fourthUnitPoint.Clone();
                             secondUnitPoint.Negate();
                             downDirection = secondUnitPoint.Orthogonal();
@@ -135,7 +135,7 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                             rightIndex = (rightIndex + 1) % unitPoints.Count;
                             break;
                         case 3:
-                            secondUnitPoint = points2[topIndex].Clone();
+                            secondUnitPoint = otherPoints[topIndex].Clone();
                             fourthUnitPoint = secondUnitPoint.Clone();
                             fourthUnitPoint.Negate();
                             downDirection = secondUnitPoint.Orthogonal();
@@ -153,12 +153,12 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             return points;
         }
 
-        private void AddBoundingBoxCandidate(UnitPoint firstUnitPoint2, UnitPoint secondUnitPoint2, UnitPoint firstUnitPoint3, UnitPoint secondUnitPoint3, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
+        private void AddBoundingBoxCandidate(UnitPoint otherFirstUnitPoint, UnitPoint otherSecondUnitPoint, UnitPoint secondFirstUnitPoint, UnitPoint secondSecondUnitPoint, UnitPoint thirdUnitPoint, UnitPoint fourthUnitPoint, UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
         {
-            UnitPoint item = IntersectLines(firstUnitPoint2, secondUnitPoint2, thirdUnitPoint, fourthUnitPoint);
-            UnitPoint unitPoint = IntersectLines(firstUnitPoint3, secondUnitPoint3, thirdUnitPoint, fourthUnitPoint);
-            UnitPoint otherUnitPoint = IntersectLines(firstUnitPoint, secondUnitPoint, firstUnitPoint2, secondUnitPoint2);
-            UnitPoint thirdCorner = IntersectLines(firstUnitPoint, secondUnitPoint, firstUnitPoint3, secondUnitPoint3);
+            UnitPoint item = IntersectLines(otherFirstUnitPoint, otherSecondUnitPoint, thirdUnitPoint, fourthUnitPoint);
+            UnitPoint unitPoint = IntersectLines(secondFirstUnitPoint, secondSecondUnitPoint, thirdUnitPoint, fourthUnitPoint);
+            UnitPoint otherUnitPoint = IntersectLines(firstUnitPoint, secondUnitPoint, otherFirstUnitPoint, otherSecondUnitPoint);
+            UnitPoint thirdCorner = IntersectLines(firstUnitPoint, secondUnitPoint, secondFirstUnitPoint, secondSecondUnitPoint);
             double num = item.Distance(unitPoint);
             double distance = item.Distance(otherUnitPoint);
             double candidateArea = num * distance;

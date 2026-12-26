@@ -14,9 +14,9 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs
             LoadText();
         }
 
-        public UcChamferInputDialog(DistanceInputParam distanceInputParam1) : this()
+        public UcChamferInputDialog(DistanceInputParam distanceInputParam) : this()
         {
-            DistanceInputParam = distanceInputParam1;
+            DistanceInputParam = distanceInputParam;
         }
 
         private void UserControlBase_Loaded(object sender, RoutedEventArgs e)

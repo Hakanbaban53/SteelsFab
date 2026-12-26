@@ -168,14 +168,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 firstHit = hits[0].IntersectingPoint;
                 secondHit = hits[^1].IntersectingPoint;
             }
-            IDrawObject firstUpdate1 = keepFirstEdge ? connection.ShapeData1.EffectiveObject2 : connection.ShapeData1.EffectiveObject1;
-            IDrawObject secondUpdate1 = keepFirstEdge ? connection.ShapeData1.EffectiveObject1 : connection.ShapeData1.EffectiveObject2;
-            firstEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(firstEdges, firstUpdate1, secondUpdate1, firstLine, secondLine, 0.01, keepFirstEdge, isCorner: true, forward, backward, firstHit, ref connection);
-            if (connection.ShapeData1.RevertConnectionType is not Meet meeting1)
+            IDrawObject firstUpdate = keepFirstEdge ? connection.ShapeData1.EffectiveObject2 : connection.ShapeData1.EffectiveObject1;
+            IDrawObject secondUpdate = keepFirstEdge ? connection.ShapeData1.EffectiveObject1 : connection.ShapeData1.EffectiveObject2;
+            firstEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(firstEdges, firstUpdate, secondUpdate, firstLine, secondLine, 0.01, keepFirstEdge, isCorner: true, forward, backward, firstHit, ref connection);
+            if (connection.ShapeData1.RevertConnectionType is not Meet meeting)
             {
                 return null;
             }
-            UpdateMeetingPoints(connection.ShapeData1, meeting1, originalPrevious, originalNext);
+            UpdateMeetingPoints(connection.ShapeData1, meeting, originalPrevious, originalNext);
             RemoveDegenerateEdges(firstEdges);
             IDrawObject? secondGenerated = null;
             fromIndex = secondEdges.FindIndex(edge => edge.Id.Equals(connection.ShapeData2.RequireEffectiveObject1().Id, StringComparison.Ordinal));
@@ -197,22 +197,22 @@ namespace SteelsFab.CadCam.CAM.Commands
                     connection.ShapeData2.RequireRemovedObjects().AddRange(backward.CloneWithSameId());
                 }
             }
-            int nextIndex2 = secondEdges.FindIndex(edge => edge.Id.Equals(secondNext.Id, StringComparison.Ordinal));
-            IDrawObject originalSecondNext = secondEdges[nextIndex2];
-            secondEdges.RemoveAt(nextIndex2);
-            secondEdges.Insert(nextIndex2, secondNext);
-            int previousIndex2 = secondEdges.FindIndex(edge => edge.Id.Equals(secondPrevious.Id, StringComparison.Ordinal));
-            IDrawObject originalSecondPrevious = secondEdges[previousIndex2];
-            secondEdges.RemoveAt(previousIndex2);
-            secondEdges.Insert(previousIndex2, secondPrevious);
-            IDrawObject firstUpdate2 = keepFirstEdge ? connection.ShapeData2.RequireEffectiveObject1() : connection.ShapeData2.RequireEffectiveObject2();
-            IDrawObject secondUpdate2 = keepFirstEdge ? connection.ShapeData2.RequireEffectiveObject2() : connection.ShapeData2.RequireEffectiveObject1();
-            secondEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(secondEdges, firstUpdate2, secondUpdate2, firstLine, secondLine, 0.01, !keepFirstEdge, isCorner: false, forward, backward, secondHit, ref connection);
-            if (connection.ShapeData2.RevertConnectionType is not Meet meeting2)
+            int otherNextIndex = secondEdges.FindIndex(edge => edge.Id.Equals(secondNext.Id, StringComparison.Ordinal));
+            IDrawObject originalSecondNext = secondEdges[otherNextIndex];
+            secondEdges.RemoveAt(otherNextIndex);
+            secondEdges.Insert(otherNextIndex, secondNext);
+            int otherPreviousIndex = secondEdges.FindIndex(edge => edge.Id.Equals(secondPrevious.Id, StringComparison.Ordinal));
+            IDrawObject originalSecondPrevious = secondEdges[otherPreviousIndex];
+            secondEdges.RemoveAt(otherPreviousIndex);
+            secondEdges.Insert(otherPreviousIndex, secondPrevious);
+            IDrawObject otherFirstUpdate = keepFirstEdge ? connection.ShapeData2.RequireEffectiveObject1() : connection.ShapeData2.RequireEffectiveObject2();
+            IDrawObject otherSecondUpdate = keepFirstEdge ? connection.ShapeData2.RequireEffectiveObject2() : connection.ShapeData2.RequireEffectiveObject1();
+            secondEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(secondEdges, otherFirstUpdate, otherSecondUpdate, firstLine, secondLine, 0.01, !keepFirstEdge, isCorner: false, forward, backward, secondHit, ref connection);
+            if (connection.ShapeData2.RevertConnectionType is not Meet otherMeeting)
             {
                 return null;
             }
-            UpdateMeetingPoints(connection.ShapeData2, meeting2, originalSecondPrevious, originalSecondNext);
+            UpdateMeetingPoints(connection.ShapeData2, otherMeeting, originalSecondPrevious, originalSecondNext);
             RemoveDegenerateEdges(secondEdges);
             firstEdges.AddRange(secondEdges);
             firstEdges.Add(firstLine);

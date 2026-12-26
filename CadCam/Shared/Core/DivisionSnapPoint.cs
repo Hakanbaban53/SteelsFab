@@ -2,8 +2,8 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal class DivisionSnapPoint : SnapPointBase
     {
-        public DivisionSnapPoint(IDrawObject idrawObject0, UnitPoint snapPoint)
-            : base(idrawObject0, snapPoint)
+        public DivisionSnapPoint(IDrawObject drawObject, UnitPoint snapPoint)
+            : base(drawObject, snapPoint)
         {
             Type = CommonEnums.SnapPointType.DivisionSnapPoint;
             SetText("DivisionSnapPoint");

@@ -10,9 +10,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         private static bool AlignStartSegment(ref List<IDrawObject> shapes, IShapeParameter firstShapeParam)
         {
             UnitPoint[] unitPoints = firstShapeParam.Points;
-            IDrawObject? drawObject = shapes.FirstOrDefault(drawObject2 =>
+            IDrawObject? drawObject = shapes.FirstOrDefault(otherDrawObject =>
             {
-                if (drawObject2.ShapeParam.Points.Length == unitPoints.Length)
+                if (otherDrawObject.ShapeParam.Points.Length == unitPoints.Length)
                 {
                     int pointIndex = 0;
                     while (true)
@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         {
                             return true;
                         }
-                        if (!unitPoints[pointIndex].IsConnected(drawObject2.ShapeParam.Points[pointIndex], 0.09))
+                        if (!unitPoints[pointIndex].IsConnected(otherDrawObject.ShapeParam.Points[pointIndex], 0.09))
                         {
                             break;
                         }
@@ -64,18 +64,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
             List<IDrawObject> list = [closeShape];
             CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.YFlip);
-            List<IDrawObject> drawingObjects3 = closeShape.CloseShapeParam.DrawingObjects;
-            ReverseLineParameters(drawingObjects3);
-            drawingObjects3.Reverse();
+            List<IDrawObject> otherDrawingObjects = closeShape.CloseShapeParam.DrawingObjects;
+            ReverseLineParameters(otherDrawingObjects);
+            otherDrawingObjects.Reverse();
             IShapeParameter shapeParam = closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam;
-            if (AlignStartSegment(ref drawingObjects3, shapeParam))
+            if (AlignStartSegment(ref otherDrawingObjects, shapeParam))
             {
-                closeShape.CloseShapeParam.DrawingObjects = drawingObjects3;
+                closeShape.CloseShapeParam.DrawingObjects = otherDrawingObjects;
             }
             closeShape.UpdateMeasurementsAndLocation();
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> drawingObjects2 = closeShapeTool.CloseShapeParam.DrawingObjects;
-            if (drawingObjects.Count != drawingObjects2.Count)
+            List<IDrawObject> secondDrawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
+            if (drawingObjects.Count != secondDrawingObjects.Count)
             {
                 return false;
             }
@@ -85,17 +85,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (num < drawingObjects.Count)
                 {
                     IDrawObject drawObject = drawingObjects[num];
-                    IDrawObject otherDrawObject = drawingObjects2[num];
+                    IDrawObject otherDrawObject = secondDrawingObjects[num];
                     UnitPoint[] points = drawObject.ShapeParam.Points;
-                    UnitPoint[] points2 = otherDrawObject.ShapeParam.Points;
-                    if (points.Length != points2.Length)
+                    UnitPoint[] otherPoints = otherDrawObject.ShapeParam.Points;
+                    if (points.Length != otherPoints.Length)
                     {
                         break;
                     }
                     for (int i = 0; i < points.Length; i++)
                     {
                         UnitPoint unitPoint = points[i];
-                        UnitPoint otherUnitPoint = points2[i];
+                        UnitPoint otherUnitPoint = otherPoints[i];
                         if (!(Math.Abs(unitPoint.YWhole - otherUnitPoint.YWhole) <= tolerance) || Math.Abs(unitPoint.XWhole - otherUnitPoint.XWhole) > tolerance)
                         {
                             return false;
@@ -116,18 +116,18 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             CloseShapeTool closeShape = (CloseShapeTool)closeShapeTool.Clone();
             List<IDrawObject> list = [closeShape];
             CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.EFlipType.XFlip);
-            List<IDrawObject> drawingObjects3 = closeShape.CloseShapeParam.DrawingObjects;
-            ReverseLineParameters(drawingObjects3);
-            drawingObjects3.Reverse();
+            List<IDrawObject> otherDrawingObjects = closeShape.CloseShapeParam.DrawingObjects;
+            ReverseLineParameters(otherDrawingObjects);
+            otherDrawingObjects.Reverse();
             IShapeParameter shapeParam = closeShapeTool.CloseShapeParam.DrawingObjects.First().ShapeParam;
-            if (AlignStartSegment(ref drawingObjects3, shapeParam))
+            if (AlignStartSegment(ref otherDrawingObjects, shapeParam))
             {
-                closeShape.CloseShapeParam.DrawingObjects = drawingObjects3;
+                closeShape.CloseShapeParam.DrawingObjects = otherDrawingObjects;
             }
             closeShape.UpdateMeasurementsAndLocation();
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> drawingObjects2 = closeShapeTool.CloseShapeParam.DrawingObjects;
-            if (drawingObjects.Count != drawingObjects2.Count)
+            List<IDrawObject> secondDrawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
+            if (drawingObjects.Count != secondDrawingObjects.Count)
             {
                 return false;
             }
@@ -137,17 +137,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (num < drawingObjects.Count)
                 {
                     IDrawObject drawObject = drawingObjects[num];
-                    IDrawObject otherDrawObject = drawingObjects2[num];
+                    IDrawObject otherDrawObject = secondDrawingObjects[num];
                     UnitPoint[] points = drawObject.ShapeParam.Points;
-                    UnitPoint[] points2 = otherDrawObject.ShapeParam.Points;
-                    if (points.Length != points2.Length)
+                    UnitPoint[] otherPoints = otherDrawObject.ShapeParam.Points;
+                    if (points.Length != otherPoints.Length)
                     {
                         break;
                     }
                     for (int i = 0; i < points.Length; i++)
                     {
                         UnitPoint unitPoint = points[i];
-                        UnitPoint otherUnitPoint = points2[i];
+                        UnitPoint otherUnitPoint = otherPoints[i];
                         if (!(Math.Abs(unitPoint.XWhole - otherUnitPoint.XWhole) <= tolerance) || Math.Abs(unitPoint.YWhole - otherUnitPoint.YWhole) > tolerance)
                         {
                             return false;

@@ -33,9 +33,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new InsertParameter(insertParameter);
         }
 
-        public static InsertTool GetInsert(InsertParameter insertParameter0)
+        public static InsertTool GetInsert(InsertParameter insertParameter)
         {
-            return new InsertTool(insertParameter0);
+            return new InsertTool(insertParameter);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -196,7 +196,7 @@ namespace SteelsFab.CadCam.Shared.Core
             try
             {
                 double minimumX = InsertParam.InsertObjects.Min(drawObject => drawObject.Minimum().XWhole);
-                double minimumY = InsertParam.InsertObjects.Min(drawObject2 => drawObject2.Minimum().YWhole);
+                double minimumY = InsertParam.InsertObjects.Min(otherDrawObject => otherDrawObject.Minimum().YWhole);
                 return new UnitPoint(minimumX, minimumY);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.Shared.Core
             try
             {
                 double maximumX = InsertParam.InsertObjects.Max(drawObject => drawObject.Maximum().XWhole);
-                double maximumY = InsertParam.InsertObjects.Max(drawObject2 => drawObject2.Maximum().YWhole);
+                double maximumY = InsertParam.InsertObjects.Max(otherDrawObject => otherDrawObject.Maximum().YWhole);
                 return new UnitPoint(maximumX, maximumY);
             }
             catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))

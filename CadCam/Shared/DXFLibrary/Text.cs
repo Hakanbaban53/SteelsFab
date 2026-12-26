@@ -100,9 +100,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             VerticalAlignment = short5;
         }
 
-        public static Text DxfTextRead(Reader reader0)
+        public static Text DxfTextRead(Reader reader)
         {
-            ArgumentNullException.ThrowIfNull(reader0);
+            ArgumentNullException.ThrowIfNull(reader);
             string textString = string.Empty;
             string empty = string.Empty;
             double angle = 0.0;
@@ -121,112 +121,112 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             short verticalAlignment = 0;
             while (true)
             {
-                string current = reader0.ReadCurrentLine();
+                string current = reader.ReadCurrentLine();
                 int groupCode = Expressions.NumericRegex.IsMatch(current) ? Convert.ToInt32(current, CultureInfo.InvariantCulture) : -1;
                 if (!Enum.IsDefined((CommonEnums.EDXFCodes)groupCode))
                 {
-                    if (reader0.IsExtendedData())
+                    if (reader.IsExtendedData())
                     {
-                        reader0.IncreaseCurrentLineNumberBy2();
+                        reader.IncreaseCurrentLineNumberBy2();
                         continue;
                     }
-                    if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
+                    if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                     {
                         break;
                     }
-                    reader0.IncreaseCurrentLineNumberBy1();
+                    reader.IncreaseCurrentLineNumberBy1();
                     continue;
                 }
                 switch (groupCode)
                 {
                     case (int)CommonEnums.EDXFCodes.Y20:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        insertY = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        insertY = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.Y21:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        secondAlignmentY = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        secondAlignmentY = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.DEFAULTTEXT1:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        textString = reader0.ReadCurrentLineUntrimmed();
+                        reader.IncreaseCurrentLineNumberBy1();
+                        textString = reader.ReadCurrentLineUntrimmed();
                         break;
                     case (int)CommonEnums.EDXFCodes.TEXTSTYLENAME7:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        empty = reader0.ReadCurrentLine();
+                        reader.IncreaseCurrentLineNumberBy1();
+                        empty = reader.ReadCurrentLine();
                         break;
                     case (int)CommonEnums.EDXFCodes.LAYER8:
-                        reader0.IncreaseCurrentLineNumberBy1();
+                        reader.IncreaseCurrentLineNumberBy1();
                         break;
                     case (int)CommonEnums.EDXFCodes.X10:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        insertX = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        insertX = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.X11:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        secondAlignmentX = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        secondAlignmentX = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.COLOR62:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        colorNumber = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        reader.IncreaseCurrentLineNumberBy1();
+                        colorNumber = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTANGLE50:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        angle = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        angle = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.ENDANGLE51:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        obliqueAngle = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        obliqueAngle = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.RADIUS40:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        height = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        height = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTPARAM:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        xScaleFactor = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        xScaleFactor = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.HZTEXTJUST72:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        horizontalAlignment = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        reader.IncreaseCurrentLineNumberBy1();
+                        horizontalAlignment = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.VTTEXTJUST73:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        verticalAlignment = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        reader.IncreaseCurrentLineNumberBy1();
+                        verticalAlignment = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.HANDLE5:
                     case (int)CommonEnums.EDXFCodes.THICKNESS39:
                     case (int)CommonEnums.EDXFCodes.OPTIONAL66:
                     case (int)CommonEnums.EDXFCodes.TEXTFLAG71:
                     case (int)CommonEnums.EDXFCodes.SUBCLASSMARKER100:
-                        reader0.IncreaseCurrentLineNumberBy1();
+                        reader.IncreaseCurrentLineNumberBy1();
                         break;
                     default:
-                        reader0.IncreaseCurrentLineNumberBy1();
+                        reader.IncreaseCurrentLineNumberBy1();
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONZ230:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        extrusionZ = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        extrusionZ = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONY220:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        extrusionY = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        extrusionY = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.EXTRUSIONDIRECTIONX210:
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        extrusionX = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        reader.IncreaseCurrentLineNumberBy1();
+                        extrusionX = Reader.ReadSingle(reader.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTELEMENT0:
                         return new Text(textString, insertX, insertY, secondAlignmentX, secondAlignmentY, height, xScaleFactor, angle, obliqueAngle, colorNumber, empty, extrusionX, extrusionY, extrusionZ, horizontalAlignment, verticalAlignment);
                 }
-                if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
+                if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                 {
                     break;
                 }
-                reader0.ThrowExceptionIfEOFBeforeExpected();
-                reader0.IncreaseCurrentLineNumberBy1();
+                reader.ThrowExceptionIfEOFBeforeExpected();
+                reader.IncreaseCurrentLineNumberBy1();
             }
-            throw new InvalidDataException(reader0.ReadCurrentLine() + " is not implemented in Text shape...");
+            throw new InvalidDataException(reader.ReadCurrentLine() + " is not implemented in Text shape...");
         }
     }
 }

@@ -51,72 +51,72 @@ namespace SteelsFab.CadCam.Shared.Commands
             });
         }
 
-        public static void HandleSelection(ICollection<IDrawObject> icollection0, CommonCanvas wpfcommonCanvas0)
+        public static void HandleSelection(ICollection<IDrawObject> entries, CommonCanvas commonCanvas)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            bool flag = wpfcommonCanvas0.InputModifiers == KeyModifiers.Shift;
-            bool isControlPressed = wpfcommonCanvas0.InputModifiers == KeyModifiers.Control;
+            ArgumentNullException.ThrowIfNull(commonCanvas);
+            bool flag = commonCanvas.InputModifiers == KeyModifiers.Shift;
+            bool isControlPressed = commonCanvas.InputModifiers == KeyModifiers.Control;
             bool hasChanged = false;
             int num = 0;
-            if (icollection0 != null)
+            if (entries != null)
             {
-                num = icollection0.Count;
+                num = entries.Count;
             }
-            bool hadSelection = wpfcommonCanvas0.DataModel.SelectedObjects.Any();
+            bool hadSelection = commonCanvas.DataModel.SelectedObjects.Any();
             if (isControlPressed && num > 0)
             {
                 hasChanged = true;
-                ArgumentNullException.ThrowIfNull(icollection0);
-                foreach (IDrawObject item in icollection0)
+                ArgumentNullException.ThrowIfNull(entries);
+                foreach (IDrawObject item in entries)
                 {
-                    if (((DataModel)wpfcommonCanvas0.DataModel).IsObjectSelected(item))
+                    if (((DataModel)commonCanvas.DataModel).IsObjectSelected(item))
                     {
-                        wpfcommonCanvas0.DataModel.RemoveFromSelectedObjectList(item);
+                        commonCanvas.DataModel.RemoveFromSelectedObjectList(item);
                     }
                     else
                     {
-                        wpfcommonCanvas0.DataModel.AddObjectToSelectedList(item);
+                        commonCanvas.DataModel.AddObjectToSelectedList(item);
                     }
                 }
             }
             if (flag && num > 0)
             {
                 hasChanged = true;
-                ArgumentNullException.ThrowIfNull(icollection0);
-                foreach (IDrawObject drawobject in icollection0)
+                ArgumentNullException.ThrowIfNull(entries);
+                foreach (IDrawObject drawobject in entries)
                 {
-                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(drawobject);
+                    commonCanvas.DataModel.AddObjectToSelectedList(drawobject);
                 }
             }
             if (!flag && !isControlPressed && num > 0)
             {
                 hasChanged = true;
-                ArgumentNullException.ThrowIfNull(icollection0);
-                wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
-                foreach (IDrawObject drawObject in icollection0)
+                ArgumentNullException.ThrowIfNull(entries);
+                commonCanvas.DataModel.RemoveSelectedObjects();
+                foreach (IDrawObject drawObject in entries)
                 {
-                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(drawObject);
+                    commonCanvas.DataModel.AddObjectToSelectedList(drawObject);
                 }
             }
             if (!flag && !isControlPressed && num == 0 && hadSelection)
             {
                 hasChanged = true;
-                wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
+                commonCanvas.DataModel.RemoveSelectedObjects();
             }
             if (hasChanged)
             {
-                wpfcommonCanvas0.DoInvalidate();
+                commonCanvas.DoInvalidate();
             }
         }
 
-        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string exportDirectoryPath, ref string outputDirectory, ref string? outputFilePrefix)
+        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType, string exportDirectoryPath, ref string outputDirectory, ref string? outputFilePrefix)
         {
-            CommonEnums.FileExtension extension = outputFileType0 switch
+            CommonEnums.FileExtension extension = outputFileType switch
             {
                 CommandEnums.OutputFileType.DXF => CommonEnums.FileExtension.DXF,
                 CommandEnums.OutputFileType.ESSI => CommonEnums.FileExtension.ESSI,
                 CommandEnums.OutputFileType.GCode => CommonEnums.FileExtension.GCODE,
-                _ => throw new ArgumentOutOfRangeException(nameof(outputFileType0))
+                _ => throw new ArgumentOutOfRangeException(nameof(outputFileType))
             };
             string? fileName = FileManager.SelectSaveFile(exportDirectoryPath, string.Empty, extension);
             if (fileName == null)
@@ -129,12 +129,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        public static string GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string empty)
+        public static string GetOutputDirectory(CommandEnums.OutputFileType outputFileType, string empty)
         {
             string text = string.Empty;
             try
             {
-                text = outputFileType0 switch
+                text = outputFileType switch
                 {
                     CommandEnums.OutputFileType.DXF => string.IsNullOrEmpty(empty) ? DefaultDXFOutputDirectory : empty,
                     CommandEnums.OutputFileType.ESSI => string.IsNullOrEmpty(empty) ? DefaultESSIOutputDirectory : empty,

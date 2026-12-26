@@ -71,7 +71,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return false;
             }
             List<IDrawObject> list = closeShape.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> drawObjects7 = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            List<IDrawObject> otherDrawObjects = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             int num = list.IndexOf(list.First(LeadHelper.HasMicroJoint));
             int stopIndex = num;
             bool foundNeighbour = false;
@@ -126,10 +126,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (drawObjects != null && drawObjects.Count > 0)
                 {
-                    int nextIndex2 = ShapeHelper.GetNextIndex(list.IndexOf(drawObjects.Last()), list.Count);
-                    if (nextIndex2 != -1)
+                    int otherNextIndex = ShapeHelper.GetNextIndex(list.IndexOf(drawObjects.Last()), list.Count);
+                    if (otherNextIndex != -1)
                     {
-                        IDrawObject otherDrawObject = list[nextIndex2];
+                        IDrawObject otherDrawObject = list[otherNextIndex];
                         if (MicroJointHelper.IsValidObjectToGenerateMicroJoint(otherDrawObject))
                         {
                             drawObjects.Add(otherDrawObject);
@@ -143,10 +143,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 foreach (IDrawObject item in drawObjects)
                 {
-                    int index3 = list.IndexOf(item);
-                    if (list.Count >= 3 || !list.All(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Arc) || LeadHelper.HasMicroJoint(item))
+                    int index = list.IndexOf(item);
+                    if (list.Count >= 3 || !list.All(secondDrawObject => secondDrawObject.ObjectType == CommonEnums.EShape.Arc) || LeadHelper.HasMicroJoint(item))
                     {
-                        list = MicroJointHelper.DeleteMicroJoints(list, closeShape.IsOuterShape, index3);
+                        list = MicroJointHelper.DeleteMicroJoints(list, closeShape.IsOuterShape, index);
                         foundNeighbour = true;
                         continue;
                     }
@@ -164,8 +164,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (flag = MicroJointHelper.HasMicroJoint(list))
                 {
-                    List<IDrawObject> source = [.. list.Where(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
-                    if (!source.Any(drawObject4 => !MicroJointHelper.IsMicroJointUsedForBevel(drawObject4)))
+                    List<IDrawObject> source = [.. list.Where(thirdDrawObject => thirdDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.MicroJoint)];
+                    if (!source.Any(fourthDrawObject => !MicroJointHelper.IsMicroJointUsedForBevel(fourthDrawObject)))
                     {
                         flag = false;
                     }
@@ -180,7 +180,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return foundNeighbour;
             }
             MicroJointHelper.RemoveLeadPoints(closeShape, camCanvas.ToolPath);
-            UndoRedoMicroJoint undoRedoMicroJoint = new(camShape.UniqueID, closeShape.Id, list, drawObjects7);
+            UndoRedoMicroJoint undoRedoMicroJoint = new(camShape.UniqueID, closeShape.Id, list, otherDrawObjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoMicroJoint);
             return foundNeighbour;
         }

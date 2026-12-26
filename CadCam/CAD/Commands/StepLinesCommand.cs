@@ -25,26 +25,26 @@ namespace SteelsFab.CadCam.CAD.Commands
         protected override async Task<List<LineTool>?> JoinEdges(LineParameter first, LineParameter second)
         {
             // Work on copies: the edges only change if the step can be made.
-            LineParameter copy1 = (LineParameter)first.CloneParameter();
-            LineParameter copy2 = (LineParameter)second.CloneParameter();
-            LineTool turned1 = LineTool.GetLine((LineParameter)copy1.CloneParameter());
-            LineTool turned2 = LineTool.GetLine((LineParameter)copy2.CloneParameter());
-            UnitPoint start1 = new(copy1.StartPoint);
-            UnitPoint end1 = new(copy1.EndPoint);
-            UnitPoint start2 = new(copy2.StartPoint);
-            UnitPoint end2 = new(copy2.EndPoint);
+            LineParameter copy = (LineParameter)first.CloneParameter();
+            LineParameter otherCopy = (LineParameter)second.CloneParameter();
+            LineTool turned = LineTool.GetLine((LineParameter)copy.CloneParameter());
+            LineTool otherTurned = LineTool.GetLine((LineParameter)otherCopy.CloneParameter());
+            UnitPoint start = new(copy.StartPoint);
+            UnitPoint end = new(copy.EndPoint);
+            UnitPoint otherStart = new(otherCopy.StartPoint);
+            UnitPoint otherEnd = new(otherCopy.EndPoint);
             UnitPoint corner;
-            if (start1.IsEqual(start2) || start1.IsEqual(end2))
+            if (start.IsEqual(otherStart) || start.IsEqual(otherEnd))
             {
-                corner = start1;
+                corner = start;
             }
-            else if (end1.IsEqual(start2) || end1.IsEqual(end2))
+            else if (end.IsEqual(otherStart) || end.IsEqual(otherEnd))
             {
-                corner = end1;
+                corner = end;
             }
-            else if (start1.EqualsInPrecision(start2, 0.001) || end1.EqualsInPrecision(start2, 0.001) || end2.EqualsInPrecision(start1, 0.001) || end2.EqualsInPrecision(end1, 0.001))
+            else if (start.EqualsInPrecision(otherStart, 0.001) || end.EqualsInPrecision(otherStart, 0.001) || otherEnd.EqualsInPrecision(start, 0.001) || otherEnd.EqualsInPrecision(end, 0.001))
             {
-                corner = LineHelper.LinesIntersectPoint(start1, end1, start2, end2, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
+                corner = LineHelper.LinesIntersectPoint(start, end, otherStart, otherEnd, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             }
             else
             {
@@ -55,33 +55,33 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return null;
             }
 
-            double length1 = Length(copy1) - cut.First;
-            double length2 = Length(copy2) - cut.Second;
-            if (length1 < 0.0 || !(length2 >= 0.0))
+            double length = Length(copy) - cut.First;
+            double otherLength = Length(otherCopy) - cut.Second;
+            if (length < 0.0 || !(otherLength >= 0.0))
             {
                 await ShowTooLarge().ConfigureAwait(true);
                 return null;
             }
 
             // Each new line leaves its shortened edge at a right angle; the two meet at the step.
-            UnitPoint cut1 = Shorten(copy1, PointHelper.Distance(end1, corner) > PointHelper.Distance(start1, corner), length1);
-            turned1.RotateShape(90.0, cut1);
-            UnitPoint cut2 = Shorten(copy2, !(PointHelper.Distance(start2, corner) > PointHelper.Distance(end2, corner)), length2);
-            turned2.RotateShape(90.0, cut2);
-            UnitPoint step = LineHelper.FindApparentIntersectPoint(turned1.LineParam.StartPoint, turned1.LineParam.EndPoint, turned2.LineParam.StartPoint, turned2.LineParam.EndPoint, requireOnFirst: true, requireOnSecond: true);
+            UnitPoint otherCut = Shorten(copy, PointHelper.Distance(end, corner) > PointHelper.Distance(start, corner), length);
+            turned.RotateShape(90.0, otherCut);
+            UnitPoint secondCut = Shorten(otherCopy, !(PointHelper.Distance(otherStart, corner) > PointHelper.Distance(otherEnd, corner)), otherLength);
+            otherTurned.RotateShape(90.0, secondCut);
+            UnitPoint step = LineHelper.FindApparentIntersectPoint(turned.LineParam.StartPoint, turned.LineParam.EndPoint, otherTurned.LineParam.StartPoint, otherTurned.LineParam.EndPoint, requireOnFirst: true, requireOnSecond: true);
             if (step == UnitPoint.Empty)
             {
                 return null;
             }
 
-            first.StartPoint = copy1.StartPoint;
-            first.EndPoint = copy1.EndPoint;
-            second.StartPoint = copy2.StartPoint;
-            second.EndPoint = copy2.EndPoint;
+            first.StartPoint = copy.StartPoint;
+            first.EndPoint = copy.EndPoint;
+            second.StartPoint = otherCopy.StartPoint;
+            second.EndPoint = otherCopy.EndPoint;
             return
             [
-                (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(cut1, step)),
-                (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(cut2, step)),
+                (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(otherCut, step)),
+                (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(secondCut, step)),
             ];
         }
     }

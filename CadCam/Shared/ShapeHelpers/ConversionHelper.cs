@@ -15,9 +15,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return degrees * (Math.PI / 180.0);
         }
 
-        public static double GetFactorForMeasurementUnitConversion(CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static double GetFactorForMeasurementUnitConversion(CommonEnums.EMeasurementUnit measurementUnit)
         {
-            return eMeasurementUnit0 == CommonEnums.EMeasurementUnit.MM ? 0.03937 : 25.4;
+            return measurementUnit == CommonEnums.EMeasurementUnit.MM ? 0.03937 : 25.4;
         }
 
         public static double CalculateBulge(bool isClockwise, double startAngle, double endAngle)

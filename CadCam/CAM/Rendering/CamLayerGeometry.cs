@@ -11,7 +11,7 @@ using Avalonia.Media;
 
 namespace SteelsFab.CadCam.CAM.Rendering
 {
-    internal class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
+    internal class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer otherCanvasLayer) : CamLayerGeometryBase(target, canvas, otherCanvasLayer)
     {
         private HashSet<IDrawObject> drawObjects = [];
 

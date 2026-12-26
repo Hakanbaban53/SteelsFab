@@ -138,8 +138,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                     case { ObjectType: CommonEnums.EShape.Curve or CommonEnums.EShape.Line or CommonEnums.EShape.Ellipse }:
                         edges.Add(drawObject);
                         continue;
-                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
-                        edges.Add(CurveTool.GetCurve(arc3.Arc3Param.GetCurveParameter()));
+                    case Arc3Tool otherArc when otherArc.ObjectType == CommonEnums.EShape.Arc3:
+                        edges.Add(CurveTool.GetCurve(otherArc.Arc3Param.GetCurveParameter()));
                         continue;
                     case { ObjectType: CommonEnums.EShape.Circle }:
                         edges.Add(CircleTool.GetCircle((CircleParameter)drawObject.ShapeParam));
@@ -572,9 +572,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return 2;
         }
 
-        private static int WillLineLineIntersect(LineParameter line1, LineParameter lineToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
+        private static int WillLineLineIntersect(LineParameter line, LineParameter lineToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
         {
-            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(line1.StartPoint, line1.EndPoint, lineToExtend.StartPoint, lineToExtend.EndPoint, requireOnFirst: true, requireOnSecond: true);
+            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(line.StartPoint, line.EndPoint, lineToExtend.StartPoint, lineToExtend.EndPoint, requireOnFirst: true, requireOnSecond: true);
             if (unitPoint == UnitPoint.Empty)
             {
                 return 0;
@@ -584,24 +584,24 @@ namespace SteelsFab.CadCam.CAD.Commands
             return 1;
         }
 
-        private static int WillCurveCurveIntersect(CurveParameter curve1, CurveParameter curveToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
+        private static int WillCurveCurveIntersect(CurveParameter curve, CurveParameter curveToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
         {
             int count = 0;
             double x1 = 0.0;
             double y1 = 0.0;
             double x2 = 0.0;
             double y2 = 0.0;
-            if (CircleHelper.CircleCirlceIntersection(curve1.CenterPoint.XWhole, curve1.CenterPoint.YWhole, curve1.Radius, curveToExtend.CenterPoint.XWhole, curveToExtend.CenterPoint.YWhole, curveToExtend.Radius, ref x1, ref y1, ref x2, ref y2) == 0)
+            if (CircleHelper.CircleCirlceIntersection(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, curveToExtend.CenterPoint.XWhole, curveToExtend.CenterPoint.YWhole, curveToExtend.Radius, ref x1, ref y1, ref x2, ref y2) == 0)
             {
                 return count;
             }
             iP1 = new UnitPoint(x1, y1);
             iP2 = new UnitPoint(x2, y2);
-            if (ArcHelper.IsPointOnCurve(curve1, iP1))
+            if (ArcHelper.IsPointOnCurve(curve, iP1))
             {
                 count++;
             }
-            if (ArcHelper.IsPointOnCurve(curve1, iP2))
+            if (ArcHelper.IsPointOnCurve(curve, iP2))
             {
                 count++;
             }

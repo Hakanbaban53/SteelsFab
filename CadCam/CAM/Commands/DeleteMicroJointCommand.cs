@@ -13,7 +13,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class DeleteMicroJointCommand : BaseCommand
     {
-        private class MicroJointDeletion(CAMShapeTool camShape, CloseShapeTool contour, List<IDrawObject> drawObjects, List<IDrawObject> drawObjects7)
+        private class MicroJointDeletion(CAMShapeTool camShape, CloseShapeTool contour, List<IDrawObject> drawObjects, List<IDrawObject> otherDrawObjects)
         {
             public CAMShapeTool CamShape = camShape;
 
@@ -21,7 +21,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
             public List<IDrawObject> DrawObjects = drawObjects;
 
-            public List<IDrawObject> DrawObjects2 = drawObjects7;
+            public List<IDrawObject> DrawObjects2 = otherDrawObjects;
         }
 
         public override void Execute()
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 CloseShapeTool closeShape = segmentHit.Contour;
                 int num = segmentHit.SegmentIndex;
-                List<IDrawObject> drawObjects7 = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                List<IDrawObject> secondDrawObjects = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
                 List<IDrawObject> drawObjects = closeShape.CloseShapeParam.DrawingObjects;
                 if (!MicroJointHelper.HasMicroJoint(drawObjects))
                 {
@@ -143,10 +143,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 foreach (IDrawObject thirdDrawObject in otherDrawObjects)
                 {
-                    int index3 = drawObjects.IndexOf(thirdDrawObject);
-                    drawObjects = MicroJointHelper.DeleteMicroJoints(drawObjects, closeShape.IsOuterShape, index3);
+                    int index = drawObjects.IndexOf(thirdDrawObject);
+                    drawObjects = MicroJointHelper.DeleteMicroJoints(drawObjects, closeShape.IsOuterShape, index);
                 }
-                microJointDeletions.Add(new MicroJointDeletion(item, closeShape, drawObjects, drawObjects7));
+                microJointDeletions.Add(new MicroJointDeletion(item, closeShape, drawObjects, secondDrawObjects));
                 if (otherDrawObjects.Count != 0)
                 {
                     item.InvalidateOverlayGeometry();

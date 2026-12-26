@@ -31,7 +31,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
 
         private IModel? renderedModel;
 
-        private readonly float strokeWidth2 = 1f;
+        private readonly float otherStrokeWidth = 1f;
 
         public UcImageOpacity ImageOpacityControl => ucImageOpacity;
         internal UcDrawingInputControlBase? DrawingInputControl => drawingInputHost.Content as UcDrawingInputControlBase;
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         renderTarget.Transform = transform;
                     }
                 }
-                DrawTemporaryLayer(canvasRenderTarget, strokeWidth2);
+                DrawTemporaryLayer(canvasRenderTarget, otherStrokeWidth);
                 if (CurrentCanvas.DataModel.CrossHairLinesLayer != null)
                 {
                     DrawLayerObjects(CurrentCanvas.DataModel.CrossHairLinesLayer);
@@ -345,9 +345,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
             preview.DrawGuideObjects();
         }
 
-        private static bool AreDifferent(Vector2 vector24, Vector2 vector25)
+        private static bool AreDifferent(Vector2 vector, Vector2 otherVector)
         {
-            return vector24.X != vector25.X || vector24.Y != vector25.Y;
+            return vector.X != otherVector.X || vector.Y != otherVector.Y;
         }
 
         private void BuildLayerGeometries(List<ICanvasLayer> canvasLayers)

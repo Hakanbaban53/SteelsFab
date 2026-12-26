@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcEditEllipseInputControl(CommandEnums.CommandStatusExtended commandStatusExtended1)
+        public UcEditEllipseInputControl(CommandEnums.CommandStatusExtended commandStatusExtended)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended1);
+            InitializeDrawingInputControl(commandStatusExtended);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -76,8 +76,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null && focusedElement2.Equals(txtYRadius))
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement != null && otherFocusedElement.Equals(txtYRadius))
                         {
                             MoveFocus(txtYRadius, txtXRadius, CanMoveFocusFromYRadius(txtYRadius));
                         }
@@ -119,7 +119,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (drawingObject.ShapeParam is not EllipseParameter ellipseParameter2)
+                    if (drawingObject.ShapeParam is not EllipseParameter otherEllipseParameter)
                     {
                         return mousePoint;
                     }
@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        YRadius.SetValue(GetDiameter(ellipseParameter2.YRadius));
+                        YRadius.SetValue(GetDiameter(otherEllipseParameter.YRadius));
                     }
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            SetInputsEnabled(isEnabled2: true);
+            SetInputsEnabled(isEnabled: true);
             SetInputsVisible(false);
             switch (commandStatus)
             {
@@ -205,12 +205,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void SetInputsEnabled(bool isEnabled2)
+        private void SetInputsEnabled(bool isEnabled)
         {
-            txtCenterPointX.IsEnabled = isEnabled2;
-            txtCenterPointY.IsEnabled = isEnabled2;
-            txtXRadius.IsEnabled = isEnabled2;
-            txtYRadius.IsEnabled = isEnabled2;
+            txtCenterPointX.IsEnabled = isEnabled;
+            txtCenterPointY.IsEnabled = isEnabled;
+            txtXRadius.IsEnabled = isEnabled;
+            txtYRadius.IsEnabled = isEnabled;
         }
     }
 }

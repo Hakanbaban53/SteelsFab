@@ -67,12 +67,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement3 = GetFocusedElement();
-                        if (focusedElement3 == null)
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement == null)
                         {
                             break;
                         }
-                        if (focusedElement3.Equals(txtCenterPointX))
+                        if (otherFocusedElement.Equals(txtCenterPointX))
                         {
                             MoveFocus(txtCenterPointX, txtCenterPointY, CanMoveFocusFromCenterPointX(txtCenterPointX));
                             if (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                                 CenterPoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
                             }
                         }
-                        else if (focusedElement3.Equals(txtCenterPointY))
+                        else if (otherFocusedElement.Equals(txtCenterPointY))
                         {
                             MoveFocus(txtCenterPointY, txtRadius, CanMoveFocusFromCenterPointY(txtCenterPointY));
                             if (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
@@ -93,8 +93,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null && focusedElement2.Equals(txtRadius))
+                        Control? secondFocusedElement = GetFocusedElement();
+                        if (secondFocusedElement != null && secondFocusedElement.Equals(txtRadius))
                         {
                             OnRadiusLostFocus(txtRadius);
                         }

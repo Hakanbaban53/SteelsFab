@@ -11,9 +11,9 @@ namespace SteelsFab.CadCam.CAM.Nesting
             IntersectionResult = IntersectionDetectionHelper.IntersectionResult.Intersection;
         }
 
-        public ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult intersectionResult0)
+        public ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult intersectionResult)
         {
-            IntersectionResult = intersectionResult0;
+            IntersectionResult = intersectionResult;
         }
     }
 }

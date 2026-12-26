@@ -75,10 +75,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static DimensionTool GetDimesion(DimensionParameter dimensionParameter0)
+        public static DimensionTool GetDimesion(DimensionParameter dimensionParameter)
         {
-            ArgumentNullException.ThrowIfNull(dimensionParameter0);
-            return new DimensionTool(dimensionParameter0);
+            ArgumentNullException.ThrowIfNull(dimensionParameter);
+            return new DimensionTool(dimensionParameter);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -163,12 +163,12 @@ namespace SteelsFab.CadCam.Shared.Core
         internal override Entity? GetDXFEntity()
         {
             blockID++;
-            System.Drawing.PointF pointF10 = new((float)DimensionParam.DimensionReferencePoint1.XWhole, (float)DimensionParam.DimensionReferencePoint1.YWhole);
+            System.Drawing.PointF secondPointF = new((float)DimensionParam.DimensionReferencePoint1.XWhole, (float)DimensionParam.DimensionReferencePoint1.YWhole);
             System.Drawing.PointF pointF = new((float)DimensionParam.DimensionReferencePoint2.XWhole, (float)DimensionParam.DimensionReferencePoint2.YWhole);
             System.Drawing.PointF otherPointF = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
             System.Drawing.PointF thirdPointF = new(0f, 0f);
             string blockName = "*D" + blockID;
-            DXFLibrary.Dimension dimension = new("Dimensions", blockName, pointF10, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), suppressText: false);
+            DXFLibrary.Dimension dimension = new("Dimensions", blockName, secondPointF, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), suppressText: false);
             if (DimensionParam.DimensionType == CommonEnums.DimensionType.Angular)
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)

@@ -203,7 +203,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 (movingPointY, startPointY) = (startPointY, movingPointY);
             }
-            UnitPoint startPoint2 = new(num, startPointY);
+            UnitPoint otherStartPoint = new(num, startPointY);
             double width = xWhole - num;
             double height = movingPointY - startPointY;
             if (width < height)
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             Width = width;
             Height = height;
-            GenerateDrawingObjects(width, height, startPoint2);
+            GenerateDrawingObjects(width, height, otherStartPoint);
         }
 
         private void GenerateDrawingObjects(double width, double height, UnitPoint startPoint)
@@ -221,15 +221,15 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint c = new(startPoint.XWhole + num, startPoint.YWhole + num);
             UnitPoint c2 = new(startPoint.XWhole + (width - num), startPoint.YWhole + num);
             ArcParameter arcParameter = new(c, num, 90.0, 270.0);
-            ArcParameter arcParameter2 = new(c2, num, 270.0, 450.0);
-            LineParameter shapeParam = new(arcParameter2.StartPoint, arcParameter.EndPoint);
-            LineParameter shapeParam2 = new(arcParameter.StartPoint, arcParameter2.EndPoint);
+            ArcParameter otherArcParameter = new(c2, num, 270.0, 450.0);
+            LineParameter shapeParam = new(otherArcParameter.StartPoint, arcParameter.EndPoint);
+            LineParameter otherShapeParam = new(arcParameter.StartPoint, otherArcParameter.EndPoint);
             List<IDrawObject> list =
             [
-                ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam2),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Line, otherShapeParam),
                 ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcParameter),
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam),
-                ShapeFactory.CreateShape(CommonEnums.EShape.Arc, arcParameter2),
+                ShapeFactory.CreateShape(CommonEnums.EShape.Arc, otherArcParameter),
             ];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             UnitPoint refPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);

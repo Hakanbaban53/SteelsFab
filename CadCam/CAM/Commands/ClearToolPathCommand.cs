@@ -7,10 +7,10 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class ClearToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode1) : BaseCommand
+    internal class ClearToolPathCommand(CommonEnums.SheetOperationMode otherSheetOperationMode) : BaseCommand
     {
 
-        private readonly CommonEnums.SheetOperationMode sheetOperationMode = sheetOperationMode1;
+        private readonly CommonEnums.SheetOperationMode sheetOperationMode = otherSheetOperationMode;
 
         public override void Execute()
         {
@@ -54,17 +54,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 wPFCamCanvas.ToolPath.Clear();
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
-            }, (wPFCamCanvas, sheetInfo2, completedSheetNumber) =>
+            }, (wPFCamCanvas, otherSheetInfo, completedSheetNumber) =>
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     wPFCamCanvas.ClearAll();
-                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo2.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
-                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo2.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
-                    wPFCamCanvas.ToolPath = sheetInfo2.ToolPath;
-                    wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo2);
-                    wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo2.ReplicationCount;
+                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (otherSheetInfo.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (otherSheetInfo.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
+                    wPFCamCanvas.ToolPath = otherSheetInfo.ToolPath;
+                    wPFCamCanvas.LoadRemnantFromSheetInfo(otherSheetInfo);
+                    wPFCamCanvas.CurrentSheetReplicateCount = otherSheetInfo.ReplicationCount;
                 });
                 wPFCamCanvas.ToolPath.Clear();
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);

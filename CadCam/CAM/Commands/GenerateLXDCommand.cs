@@ -154,9 +154,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (item.IsLeadOutAsArcSelected)
                     {
-                        if (item.LeadOutObject is ArcTool arcTool2)
+                        if (item.LeadOutObject is ArcTool otherArcTool)
                         {
-                            AddArc(otherLxdEntities, arcTool2.ArcParam);
+                            AddArc(otherLxdEntities, otherArcTool.ArcParam);
                         }
                     }
                     else
@@ -179,8 +179,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (item.ShapeType == CommonEnums.EShape.Curve)
                 {
-                    if (list.LastOrDefault() is { } lXDCordinates && item.CordinateList.FirstOrDefault() is { } lXDCordinates2
-                        && lXDCordinates.X == lXDCordinates2.X && lXDCordinates.Y == lXDCordinates2.Y && double.IsNaN(lXDCordinates.Bulge))
+                    if (list.LastOrDefault() is { } lXDCordinates && item.CordinateList.FirstOrDefault() is { } otherLXDCordinates
+                        && lXDCordinates.X == otherLXDCordinates.X && lXDCordinates.Y == otherLXDCordinates.Y && double.IsNaN(lXDCordinates.Bulge))
                     {
                         list.RemoveAt(list.Count - 1);
                     }

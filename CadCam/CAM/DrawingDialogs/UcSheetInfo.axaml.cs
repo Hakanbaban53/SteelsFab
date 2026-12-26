@@ -64,9 +64,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             Unloaded += (_, _) => SetPreviewBitmap(null);
         }
 
-        public UcSheetInfo(string name, ref CamCanvas wpfcamCanvas1) : this()
+        public UcSheetInfo(string name, ref CamCanvas otherCamCanvas) : this()
         {
-            camCanvas = wpfcamCanvas1;
+            camCanvas = otherCamCanvas;
             Name = name;
             LoadSheetFile(name);
         }
@@ -118,9 +118,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             tbNoDataMessage.IsVisible = bitmap == null;
         }
 
-        public void UpdateSheetSize(System.Drawing.SizeF sizeF1)
+        public void UpdateSheetSize(System.Drawing.SizeF sizeF)
         {
-            SheetSize = new SizeF(sizeF1.Width, sizeF1.Height);
+            SheetSize = new SizeF(sizeF.Width, sizeF.Height);
         }
 
         private void OnPnlCanvasMouseLeftButtonDown(object sender, PointerPressedEventArgs e)

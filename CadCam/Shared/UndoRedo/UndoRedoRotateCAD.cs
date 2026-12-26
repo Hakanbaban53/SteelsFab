@@ -17,19 +17,19 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(3, AsReference = true)]
         private readonly List<IDrawObject> _DrawingObjects;
 
-        private UndoRedoRotateCAD(double degree, UnitPoint referencePoint4)
+        private UndoRedoRotateCAD(double degree, UnitPoint referencePoint)
         {
             _Degree = degree;
-            _ReferencePoint = referencePoint4;
+            _ReferencePoint = referencePoint;
             _DrawingObjects = [];
         }
 
-        public UndoRedoRotateCAD(double degree, UnitPoint referencePoint, IDrawObject idrawObject0)
+        public UndoRedoRotateCAD(double degree, UnitPoint referencePoint, IDrawObject drawObject)
             : this(degree, referencePoint)
         {
             _Degree = degree;
             _ReferencePoint = referencePoint;
-            _DrawingObjects.Add(idrawObject0);
+            _DrawingObjects.Add(drawObject);
         }
 
         public UndoRedoRotateCAD(double degree, UnitPoint referencePoint, List<IDrawObject> drawingObjects)

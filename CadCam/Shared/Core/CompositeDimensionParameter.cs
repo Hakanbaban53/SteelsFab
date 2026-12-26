@@ -187,11 +187,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        protected static void OrderPointsAccordingToYValues(ref UnitPoint targetPoint1, ref UnitPoint targetPoint2)
+        protected static void OrderPointsAccordingToYValues(ref UnitPoint targetPoint, ref UnitPoint otherTargetPoint)
         {
-            if (targetPoint1.YWhole > targetPoint2.YWhole)
+            if (targetPoint.YWhole > otherTargetPoint.YWhole)
             {
-                (targetPoint2, targetPoint1) = (targetPoint1, targetPoint2);
+                (otherTargetPoint, targetPoint) = (targetPoint, otherTargetPoint);
             }
         }
 

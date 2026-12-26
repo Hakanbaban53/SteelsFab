@@ -71,10 +71,10 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return otherUnitPointX >= Left && otherUnitPointY >= Top && otherUnitPointX <= Right && otherUnitPointY <= Bottom;
         }
 
-        public bool Contains(RectangleLight rectangleLight0)
+        public bool Contains(RectangleLight rectangleLight)
         {
-            ArgumentNullException.ThrowIfNull(rectangleLight0);
-            return Contains(rectangleLight0.Left, rectangleLight0.Top) && Contains(rectangleLight0.Right, rectangleLight0.Bottom);
+            ArgumentNullException.ThrowIfNull(rectangleLight);
+            return Contains(rectangleLight.Left, rectangleLight.Top) && Contains(rectangleLight.Right, rectangleLight.Bottom);
         }
 
         public bool Contains(ref double x, ref double y)
@@ -82,10 +82,10 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return x >= Left && y >= Top && x <= Right && y <= Bottom;
         }
 
-        public bool Contains(ref RectangleLight rectangleLight0)
+        public bool Contains(ref RectangleLight rectangleLight)
         {
-            ArgumentNullException.ThrowIfNull(rectangleLight0);
-            return Contains(ref rectangleLight0.Left, ref rectangleLight0.Top) && Contains(ref rectangleLight0.Right, ref rectangleLight0.Bottom);
+            ArgumentNullException.ThrowIfNull(rectangleLight);
+            return Contains(ref rectangleLight.Left, ref rectangleLight.Top) && Contains(ref rectangleLight.Right, ref rectangleLight.Bottom);
         }
 
         public bool ContainsIn4Precision(ref double x, ref double y)
@@ -99,23 +99,23 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return roundedY >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && roundedY <= Math.Round(Bottom, 4);
         }
 
-        public bool ContainsIn4Precision(ref RectangleLight rectangleLight0)
+        public bool ContainsIn4Precision(ref RectangleLight rectangleLight)
         {
-            ArgumentNullException.ThrowIfNull(rectangleLight0);
-            return ContainsIn4Precision(ref rectangleLight0.Left, ref rectangleLight0.Top) && ContainsIn4Precision(ref rectangleLight0.Right, ref rectangleLight0.Bottom);
+            ArgumentNullException.ThrowIfNull(rectangleLight);
+            return ContainsIn4Precision(ref rectangleLight.Left, ref rectangleLight.Top) && ContainsIn4Precision(ref rectangleLight.Right, ref rectangleLight.Bottom);
         }
 
-        public bool IntersectsWith(RectangleLight rectangleLight0)
+        public bool IntersectsWith(RectangleLight rectangleLight)
         {
-            ArgumentNullException.ThrowIfNull(rectangleLight0);
-            return rectangleLight0.Left < Right && Left < rectangleLight0.Right && rectangleLight0.Top < Bottom && Top < rectangleLight0.Bottom;
+            ArgumentNullException.ThrowIfNull(rectangleLight);
+            return rectangleLight.Left < Right && Left < rectangleLight.Right && rectangleLight.Top < Bottom && Top < rectangleLight.Bottom;
         }
 
-        public static RectangleLight Intersect(RectangleLight rectangleLight0, RectangleLight rectangleLight1)
+        public static RectangleLight Intersect(RectangleLight rectangleLight, RectangleLight otherRectangleLight)
         {
-            ArgumentNullException.ThrowIfNull(rectangleLight0);
-            return rectangleLight0.IntersectsWith(rectangleLight1)
-                ? FromLTRB(Math.Max(rectangleLight0.Left, rectangleLight1.Left), Math.Max(rectangleLight0.Top, rectangleLight1.Top), Math.Min(rectangleLight0.Right, rectangleLight1.Right), Math.Min(rectangleLight0.Bottom, rectangleLight1.Bottom))
+            ArgumentNullException.ThrowIfNull(rectangleLight);
+            return rectangleLight.IntersectsWith(otherRectangleLight)
+                ? FromLTRB(Math.Max(rectangleLight.Left, otherRectangleLight.Left), Math.Max(rectangleLight.Top, otherRectangleLight.Top), Math.Min(rectangleLight.Right, otherRectangleLight.Right), Math.Min(rectangleLight.Bottom, otherRectangleLight.Bottom))
                 : Empty;
         }
 
@@ -135,14 +135,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             Bottom += top;
         }
 
-        public static RectangleLight Union(RectangleLight rectangleLight0, RectangleLight rectangleLight1)
+        public static RectangleLight Union(RectangleLight rectangleLight, RectangleLight otherRectangleLight)
         {
-            ArgumentNullException.ThrowIfNull(rectangleLight0);
-            ArgumentNullException.ThrowIfNull(rectangleLight1);
-            double xWhole = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
-            double right = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
-            double top = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
-            double bottom = Math.Max(rectangleLight0.Bottom, rectangleLight1.Bottom);
+            ArgumentNullException.ThrowIfNull(rectangleLight);
+            ArgumentNullException.ThrowIfNull(otherRectangleLight);
+            double xWhole = Math.Min(rectangleLight.Left, otherRectangleLight.Left);
+            double right = Math.Max(rectangleLight.Right, otherRectangleLight.Right);
+            double top = Math.Min(rectangleLight.Top, otherRectangleLight.Top);
+            double bottom = Math.Max(rectangleLight.Bottom, otherRectangleLight.Bottom);
             return FromLTRB(xWhole, top, right, bottom);
         }
 

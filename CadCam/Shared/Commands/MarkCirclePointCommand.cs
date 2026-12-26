@@ -11,7 +11,7 @@ using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal class MarkCirclePointCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
+    internal class MarkCirclePointCommand(MarkingCommandArgs markingCommandArgs) : MarkingCommand(markingCommandArgs)
     {
         public override void Execute()
         {
@@ -86,10 +86,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             markedCloseShape.SetOperationMode(CommonEnums.EOperationMode.Marking);
                             markedCloseShape.IsMarkingCommandApplied = true;
-                            markedCloseShape.CloseShapeParam.DrawingObjects.ForEach(drawObject2 =>
+                            markedCloseShape.CloseShapeParam.DrawingObjects.ForEach(secondDrawObject =>
                             {
-                                drawObject2.SetOperationMode(CommonEnums.EOperationMode.Marking);
-                                drawObject2.IsMarkingCommandApplied = markedCloseShape.IsMarkingCommandApplied;
+                                secondDrawObject.SetOperationMode(CommonEnums.EOperationMode.Marking);
+                                secondDrawObject.IsMarkingCommandApplied = markedCloseShape.IsMarkingCommandApplied;
                             });
                             _ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Remove(markedCloseShape);
                             cAMShapeTool.CAMShapeParam.MarkingShapes.Add(markedCloseShape);

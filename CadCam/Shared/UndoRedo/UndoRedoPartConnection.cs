@@ -8,16 +8,16 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoPartConnection(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, CAMShapeTool camshapeTool2, Dictionary<string, UndoRedoPartConnectionData>? connectionData) : IUndoRedoBase
+    internal class UndoRedoPartConnection(CAMShapeTool camShapeTool, CAMShapeTool otherCamShapeTool, CAMShapeTool secondCamShapeTool, Dictionary<string, UndoRedoPartConnectionData>? connectionData) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly CAMShapeTool _shape1 = camshapeTool0;
+        private readonly CAMShapeTool _shape1 = camShapeTool;
 
         [ProtoMember(2, AsReference = true)]
-        private readonly CAMShapeTool _shape2 = camshapeTool1;
+        private readonly CAMShapeTool _shape2 = otherCamShapeTool;
 
         [ProtoMember(3, AsReference = true)]
-        private readonly CAMShapeTool _newConnectedShape = camshapeTool2;
+        private readonly CAMShapeTool _newConnectedShape = secondCamShapeTool;
 
         [ProtoMember(4)]
         private readonly Dictionary<string, UndoRedoPartConnectionData>? _dicShapeWithCommonCutGroupId = connectionData;

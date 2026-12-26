@@ -425,31 +425,31 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             switch (LineLineIntersectionExtended(movingLine, fixedLine, CommonConstants.IntersectionTestTolerance, ref iP))
             {
                 case 0:
-                    return collisionStatus2;
+                    return otherCollisionStatus;
                 case 2:
                     if (fixedLine.X1.AbsoluteEqualsInPrecision(fixedLine.X2, CommonConstants.IntersectionTestTolerance))
                     {
                         double movingBottom = (movingLine.Y1 < movingLine.Y2) ? movingLine.Y1 : movingLine.Y2;
                         double fixedTop = (fixedLine.Y1 > fixedLine.Y2) ? fixedLine.Y1 : fixedLine.Y2;
                         double gap = fixedTop - movingBottom;
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                        collisionStatus2.CollisionRemovalDistanceY = gap + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.CollisionRemovalDistanceY = gap + extraDistance;
+                        return otherCollisionStatus;
                     }
-                    collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                    collisionStatus2.CollisionRemovalDistanceY = extraDistance;
-                    return collisionStatus2;
+                    otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                    otherCollisionStatus.CollisionRemovalDistanceY = extraDistance;
+                    return otherCollisionStatus;
                 default:
                     {
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                         double num = LineLineIntersectionRemovalVerticalDistanceExtended(fixedLine, movingLine);
-                        collisionStatus2.CollisionRemovalDistanceY = num + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.CollisionRemovalDistanceY = num + extraDistance;
+                        return otherCollisionStatus;
                     }
             }
         }
@@ -510,14 +510,14 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             if (LineLineIntersectionExtended(movingLine, fixedLine, CommonConstants.LineIntersectionTestTolerance, ref iP) == 0)
             {
-                return collisionStatus2;
+                return otherCollisionStatus;
             }
-            collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-            return collisionStatus2;
+            otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+            return otherCollisionStatus;
         }
 
         public static CollisionStatus CurveCurveIntersectionExtended(LightCurveParameter fixedCurve, LightCurveParameter movingCurve, double extraDistance)
@@ -526,7 +526,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             UnitPoint ciP = UnitPoint.Empty;
@@ -535,26 +535,26 @@ namespace SteelsFab.CadCam.Shared.Core
             switch (num)
             {
                 case 0:
-                    return collisionStatus2;
+                    return otherCollisionStatus;
                 case -1:
                     {
-                        CollisionStatus collisionStatus3 = new()
+                        CollisionStatus secondCollisionStatus = new()
                         {
                             Intersection = CollisionStatus.IntersectionStatus.IsInside
                         };
-                        return collisionStatus3;
+                        return secondCollisionStatus;
                     }
                 default:
                     {
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                         if (num == 3)
                         {
-                            collisionStatus2.CollisionRemovalDistanceY = extraDistance;
-                            return collisionStatus2;
+                            otherCollisionStatus.CollisionRemovalDistanceY = extraDistance;
+                            return otherCollisionStatus;
                         }
                         double removalDistance = CurveCurveIntersectionRemovalVerticalDistanceExtended(fixedCurve, movingCurve, ref ciP, ref ciP2, extraDistance);
-                        collisionStatus2.CollisionRemovalDistanceY = removalDistance + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.CollisionRemovalDistanceY = removalDistance + extraDistance;
+                        return otherCollisionStatus;
                     }
             }
         }
@@ -725,7 +725,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             UnitPoint ciP = UnitPoint.Empty;
@@ -733,18 +733,18 @@ namespace SteelsFab.CadCam.Shared.Core
             switch (CurveCurveIntersectionExtended(fixedCurve, movingCurve, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2))
             {
                 case 0:
-                    return collisionStatus2;
+                    return otherCollisionStatus;
                 case -1:
                     {
-                        CollisionStatus collisionStatus3 = new()
+                        CollisionStatus secondCollisionStatus = new()
                         {
                             Intersection = CollisionStatus.IntersectionStatus.IsInside
                         };
-                        return collisionStatus3;
+                        return secondCollisionStatus;
                     }
                 default:
-                    collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                    return collisionStatus2;
+                    otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                    return otherCollisionStatus;
             }
         }
 
@@ -754,7 +754,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             UnitPoint ciP = UnitPoint.Empty;
@@ -763,26 +763,26 @@ namespace SteelsFab.CadCam.Shared.Core
             switch (num)
             {
                 case 0:
-                    return collisionStatus2;
+                    return otherCollisionStatus;
                 case -1:
                     {
-                        CollisionStatus collisionStatus3 = new()
+                        CollisionStatus secondCollisionStatus = new()
                         {
                             Intersection = CollisionStatus.IntersectionStatus.IsInside
                         };
-                        return collisionStatus3;
+                        return secondCollisionStatus;
                     }
                 default:
                     {
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                         if (num == 3)
                         {
-                            collisionStatus2.CollisionRemovalDistanceY = extraDistance;
-                            return collisionStatus2;
+                            otherCollisionStatus.CollisionRemovalDistanceY = extraDistance;
+                            return otherCollisionStatus;
                         }
                         double removalDistance = CurveCurveInsideIntersectionRemovalVerticalDistanceExtended(fixedCurve, movingCurve, ref ciP, ref ciP2, extraDistance);
-                        collisionStatus2.CollisionRemovalDistanceY = removalDistance + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.CollisionRemovalDistanceY = removalDistance + extraDistance;
+                        return otherCollisionStatus;
                     }
             }
         }
@@ -1277,19 +1277,19 @@ namespace SteelsFab.CadCam.Shared.Core
             HitUtil.LineEndpoint(ref midX, ref midY, num + (Math.PI / 2.0), 1.0, isRounded: false, ref perpendicularX, ref perpendicularY);
             double thirdXWhole = 0.0;
             double thirdYWhole = 0.0;
-            double thirdXWhole2 = 0.0;
-            double thirdYWhole2 = 0.0;
+            double otherThirdXWhole = 0.0;
+            double otherThirdYWhole = 0.0;
             ArgumentNullException.ThrowIfNull(circle);
-            _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, midX, midY, perpendicularX, perpendicularY, ref thirdXWhole, ref thirdYWhole, ref thirdXWhole2, ref thirdYWhole2);
-            if (thirdYWhole > thirdYWhole2)
+            _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, midX, midY, perpendicularX, perpendicularY, ref thirdXWhole, ref thirdYWhole, ref otherThirdXWhole, ref otherThirdYWhole);
+            if (thirdYWhole > otherThirdYWhole)
             {
                 double fourthYWhole = ((line.Y1 < line.Y2) ? line.Y1 : line.Y2) - 1.0;
                 UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, thirdXWhole, thirdYWhole, thirdXWhole, fourthYWhole);
                 return !unitPoint.IsEmpty ? thirdYWhole - unitPoint.YWhole : 0.0;
             }
-            double fourthYWhole2 = ((line.Y1 < line.Y2) ? line.Y1 : line.Y2) - 1.0;
-            UnitPoint otherUnitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, thirdXWhole2, thirdYWhole2, thirdXWhole2, fourthYWhole2);
-            return !otherUnitPoint.IsEmpty ? thirdYWhole2 - otherUnitPoint.YWhole : 0.0;
+            double otherFourthYWhole = ((line.Y1 < line.Y2) ? line.Y1 : line.Y2) - 1.0;
+            UnitPoint otherUnitPoint = LineHelper.LinesIntersectPoint(line.X1, line.Y1, line.X2, line.Y2, otherThirdXWhole, otherThirdYWhole, otherThirdXWhole, otherFourthYWhole);
+            return !otherUnitPoint.IsEmpty ? otherThirdYWhole - otherUnitPoint.YWhole : 0.0;
         }
 
         public static CollisionStatus CircleLineIntersectionOnly(CircleParameter fixedCircle, LightLineParameter movingLine)
@@ -1657,11 +1657,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return IntersectionResult.NoIntersection;
         }
 
-        public static IntersectionResult LineSegmentsIntersectExtended(LightLineParameter line1, LightLineParameter line2, ref double ix, ref double iy)
+        public static IntersectionResult LineSegmentsIntersectExtended(LightLineParameter line, LightLineParameter otherLine, ref double ix, ref double iy)
         {
-            ArgumentNullException.ThrowIfNull(line1);
-            ArgumentNullException.ThrowIfNull(line2);
-            return LineSegmentsIntersectExtended(ref line1.X1, ref line1.Y1, ref line1.X2, ref line1.Y2, ref line2.X1, ref line2.Y1, ref line2.X2, ref line2.Y2, ref ix, ref iy);
+            ArgumentNullException.ThrowIfNull(line);
+            ArgumentNullException.ThrowIfNull(otherLine);
+            return LineSegmentsIntersectExtended(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, ref otherLine.X1, ref otherLine.Y1, ref otherLine.X2, ref otherLine.Y2, ref ix, ref iy);
         }
 
         public static int LineLineIntersectionExtended(LightLineParameter fixedLine, LightLineParameter movingLine, double tolerance, ref UnitPoint iP1)
@@ -1873,12 +1873,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return first.YWhole > last.YWhole ? last : first;
         }
 
-        public static double LineCurveLineCurveInsideRemovalVerticalDistanceExtended(IEnumerable<IShapeParameter> ienumerable0, IEnumerable<IShapeParameter> ienumerable1, double bottom, double clearance)
+        public static double LineCurveLineCurveInsideRemovalVerticalDistanceExtended(IEnumerable<IShapeParameter> items, IEnumerable<IShapeParameter> otherItems, double bottom, double clearance)
         {
-            ArgumentNullException.ThrowIfNull(ienumerable0);
-            ArgumentNullException.ThrowIfNull(ienumerable1);
+            ArgumentNullException.ThrowIfNull(items);
+            ArgumentNullException.ThrowIfNull(otherItems);
             UnitPoint lowest = UnitPoint.Empty;
-            foreach (IShapeParameter shape in ienumerable1)
+            foreach (IShapeParameter shape in otherItems)
             {
                 UnitPoint point = CalculateLowestPointOfObjectExtended(shape);
                 if (!point.IsEmpty && (lowest.IsEmpty || point.YWhole < lowest.YWhole))
@@ -1893,7 +1893,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
             List<double> distances = [];
             LightLineParameter movingLine = new(lowest.XWhole, lowest.YWhole, lowest.XWhole, bottom + 1.0);
-            foreach (IShapeParameter shape in ienumerable0)
+            foreach (IShapeParameter shape in items)
             {
                 CollisionStatus? collision = shape switch
                 {
@@ -1997,17 +1997,17 @@ namespace SteelsFab.CadCam.Shared.Core
                         UnitPoint ciP4 = UnitPoint.Empty;
                         CircleParameter circle = new(new UnitPoint(first.CX, first.CY), first.Radius);
                         _ = CircleLineIntersectionExtended(circle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-                        UnitPoint firstUnitPoint2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+                        UnitPoint secondFirstUnitPoint = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
                         ArgumentNullException.ThrowIfNull(second);
-                        CircleParameter circle2 = new(new UnitPoint(second.CX, second.CY), second.Radius);
-                        _ = CircleLineIntersectionExtended(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
+                        CircleParameter otherCircle = new(new UnitPoint(second.CX, second.CY), second.Radius);
+                        _ = CircleLineIntersectionExtended(otherCircle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
                         UnitPoint firstUnitPoint = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
                         UnitPoint otherFirstUnitPoint = (PointHelper.Distance(first.X1, first.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(first.X2, first.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(first.X1, first.Y1) : new UnitPoint(first.X2, first.Y2);
                         UnitPoint otherUnitPoint = (PointHelper.Distance(second.X1, second.Y1, iP.XWhole, iP.YWhole) < PointHelper.Distance(second.X2, second.Y2, iP.XWhole, iP.YWhole)) ? new UnitPoint(second.X1, second.Y1) : new UnitPoint(second.X2, second.Y2);
                         double chordLength = PointHelper.Distance(otherFirstUnitPoint, otherUnitPoint);
                         double firstStartDistance = PointHelper.Distance(otherFirstUnitPoint, iP);
                         double secondStartDistance = PointHelper.Distance(otherUnitPoint, iP);
-                        double firstEndDistance = PointHelper.Distance(firstUnitPoint2, iP);
+                        double firstEndDistance = PointHelper.Distance(secondFirstUnitPoint, iP);
                         double secondEndDistance = PointHelper.Distance(firstUnitPoint, iP);
                         if (firstEndDistance < firstStartDistance && secondEndDistance < secondStartDistance)
                         {
@@ -2055,8 +2055,8 @@ namespace SteelsFab.CadCam.Shared.Core
                         ArgumentNullException.ThrowIfNull(first);
                         LineParameter line = new(new UnitPoint(first.X1, first.Y1), new UnitPoint(first.X2, first.Y2));
                         ArgumentNullException.ThrowIfNull(second);
-                        LineParameter line2 = new(new UnitPoint(second.X1, second.Y1), new UnitPoint(second.X2, second.Y2));
-                        return LineHelper.IsLinesOverlapping(line, line2) == CommonEnums.LineOverLapType.NoOverlap;
+                        LineParameter otherLine = new(new UnitPoint(second.X1, second.Y1), new UnitPoint(second.X2, second.Y2));
+                        return LineHelper.IsLinesOverlapping(line, otherLine) == CommonEnums.LineOverLapType.NoOverlap;
                     }
                 default:
                     if (!(PointHelper.Distance(first.X1, first.Y1, second.X1, second.Y1) <= tolerance) && !(PointHelper.Distance(first.X1, first.Y1, second.X2, second.Y2) <= tolerance) && !(PointHelper.Distance(first.X2, first.Y2, second.X1, second.Y1) <= tolerance))
@@ -2112,11 +2112,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return IntersectionResult.NoIntersection;
         }
 
-        public static IntersectionResult CloseShapeLineSegmentsIntersectExtended(LightLineParameter line1, LightLineParameter line2, ref double ix, ref double iy)
+        public static IntersectionResult CloseShapeLineSegmentsIntersectExtended(LightLineParameter line, LightLineParameter otherLine, ref double ix, ref double iy)
         {
-            ArgumentNullException.ThrowIfNull(line1);
-            ArgumentNullException.ThrowIfNull(line2);
-            return CloseShapeLineSegmentsIntersectExtended(ref line1.X1, ref line1.Y1, ref line1.X2, ref line1.Y2, ref line2.X1, ref line2.Y1, ref line2.X2, ref line2.Y2, ref ix, ref iy);
+            ArgumentNullException.ThrowIfNull(line);
+            ArgumentNullException.ThrowIfNull(otherLine);
+            return CloseShapeLineSegmentsIntersectExtended(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, ref otherLine.X1, ref otherLine.Y1, ref otherLine.X2, ref otherLine.Y2, ref ix, ref iy);
         }
 
         public static int CloseShapeLineLineIntersectionExtended(LightLineParameter fixedLine, LightLineParameter movingLine, double tolerance, ref UnitPoint iP1)
@@ -2146,19 +2146,19 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             UnitPoint ciP = UnitPoint.Empty;
             UnitPoint ciP2 = UnitPoint.Empty;
             if (CurveLineIntersection(movingCurve, fixedLine, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2) == 0)
             {
-                return collisionStatus2;
+                return otherCollisionStatus;
             }
-            collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+            otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
             double num = LineCurveIntersectionRemovalVerticalDistance(fixedLine, movingCurve, ciP, ciP2, extraDistance);
-            collisionStatus2.CollisionRemovalDistanceY = num + extraDistance;
-            return collisionStatus2;
+            otherCollisionStatus.CollisionRemovalDistanceY = num + extraDistance;
+            return otherCollisionStatus;
         }
 
         private static double LineCurveIntersectionRemovalVerticalDistance(LineParameter fixedLine, CurveParameter movingCurve, UnitPoint p1, UnitPoint p2, double extraDistance)
@@ -2291,7 +2291,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             UnitPoint ciP = UnitPoint.Empty;
@@ -2301,14 +2301,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 ArgumentNullException.ThrowIfNull(fixedLine);
                 if (CircleHelper.IsPointInsideCircle(movingCircle, fixedLine.StartPoint))
                 {
-                    collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.IsInside;
+                    otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.IsInside;
                 }
-                return collisionStatus2;
+                return otherCollisionStatus;
             }
-            collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+            otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
             double num = LineCircleIntersectionRemovalVerticalDistance(fixedLine, movingCircle, ciP, ciP2, extraDistance);
-            collisionStatus2.CollisionRemovalDistanceY = num + extraDistance;
-            return collisionStatus2;
+            otherCollisionStatus.CollisionRemovalDistanceY = num + extraDistance;
+            return otherCollisionStatus;
         }
 
         private static double LineCircleIntersectionRemovalVerticalDistance(LineParameter fixedLine, CircleParameter movingCircle, UnitPoint p1, UnitPoint p2, double extraDistance)
@@ -2421,31 +2421,31 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint iP = UnitPoint.Empty;
             switch (LineLineIntersection(movingLine, fixedLine, CommonConstants.IntersectionTestTolerance, ref iP))
             {
                 case 0:
-                    return collisionStatus2;
+                    return otherCollisionStatus;
                 case 2:
                     if (fixedLine.StartPoint.XWhole.AbsoluteEqualsInPrecision(fixedLine.EndPoint.XWhole, CommonConstants.IntersectionTestTolerance))
                     {
                         double movingBottom = (movingLine.StartPoint.YWhole < movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
                         double fixedTop = (fixedLine.StartPoint.YWhole > fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
                         double gap = fixedTop - movingBottom;
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                        collisionStatus2.CollisionRemovalDistanceY = gap + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.CollisionRemovalDistanceY = gap + extraDistance;
+                        return otherCollisionStatus;
                     }
-                    collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                    collisionStatus2.CollisionRemovalDistanceY = extraDistance;
-                    return collisionStatus2;
+                    otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                    otherCollisionStatus.CollisionRemovalDistanceY = extraDistance;
+                    return otherCollisionStatus;
                 default:
                     {
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                         double num = LineLineIntersectionRemovalVerticalDistance(fixedLine, movingLine);
-                        collisionStatus2.CollisionRemovalDistanceY = num + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.CollisionRemovalDistanceY = num + extraDistance;
+                        return otherCollisionStatus;
                     }
             }
         }
@@ -2506,27 +2506,27 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint p = UnitPoint.Empty;
             UnitPoint p2 = UnitPoint.Empty;
             switch (CircleCircleIntersection(fixedCircle, movingCircle, ref p, ref p2))
             {
                 case 0:
-                    return collisionStatus2;
+                    return otherCollisionStatus;
                 case -1:
                     {
-                        CollisionStatus collisionStatus3 = new()
+                        CollisionStatus secondCollisionStatus = new()
                         {
                             Intersection = CollisionStatus.IntersectionStatus.IsInside
                         };
-                        return collisionStatus3;
+                        return secondCollisionStatus;
                     }
                 default:
                     {
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                         double num = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, movingCircle, p, p2, extraDistance);
-                        collisionStatus2.CollisionRemovalDistanceY = num + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.CollisionRemovalDistanceY = num + extraDistance;
+                        return otherCollisionStatus;
                     }
             }
         }
@@ -2540,12 +2540,12 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     double shiftDistance = num + extraDistance;
                     UnitPoint p3 = new(movingCircle.CenterPoint.XWhole, movingCircle.CenterPoint.YWhole + shiftDistance);
-                    CircleParameter movingCircle2 = new(p3, movingCircle.Radius);
-                    if (CircleCircleIntersection(fixedCircle, movingCircle2, ref p1, ref p2) == 0)
+                    CircleParameter otherMovingCircle = new(p3, movingCircle.Radius);
+                    if (CircleCircleIntersection(fixedCircle, otherMovingCircle, ref p1, ref p2) == 0)
                     {
                         break;
                     }
-                    double distance = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, movingCircle2);
+                    double distance = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, otherMovingCircle);
                     if (distance > 0.0)
                     {
                         num += distance;
@@ -2607,27 +2607,27 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
             };
-            CollisionStatus collisionStatus2 = collisionStatus;
+            CollisionStatus otherCollisionStatus = collisionStatus;
             UnitPoint p = UnitPoint.Empty;
             UnitPoint p2 = UnitPoint.Empty;
             switch (CircleCircleIntersection(fixedCircle, movingCircle, ref p, ref p2))
             {
                 case 0:
-                    return collisionStatus2;
+                    return otherCollisionStatus;
                 case -1:
                     {
-                        CollisionStatus collisionStatus3 = new()
+                        CollisionStatus secondCollisionStatus = new()
                         {
                             Intersection = CollisionStatus.IntersectionStatus.IsInside
                         };
-                        return collisionStatus3;
+                        return secondCollisionStatus;
                     }
                 default:
                     {
-                        collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
+                        otherCollisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
                         double num = CircleCircleInsideIntersectionRemovalVerticalDistance(fixedCircle, movingCircle, p, p2, extraDistance);
-                        collisionStatus2.CollisionRemovalDistanceY = num + extraDistance;
-                        return collisionStatus2;
+                        otherCollisionStatus.CollisionRemovalDistanceY = num + extraDistance;
+                        return otherCollisionStatus;
                     }
             }
         }
@@ -2641,13 +2641,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     double shiftDistance = num + extraDistance;
                     UnitPoint p3 = new(movingCircle.CenterPoint.XWhole, movingCircle.CenterPoint.YWhole + shiftDistance);
-                    CircleParameter movingCircle2 = new(p3, movingCircle.Radius);
-                    int hitCount = CircleCircleIntersection(fixedCircle, movingCircle2, ref p1, ref p2);
+                    CircleParameter otherMovingCircle = new(p3, movingCircle.Radius);
+                    int hitCount = CircleCircleIntersection(fixedCircle, otherMovingCircle, ref p1, ref p2);
                     if (hitCount < 1)
                     {
                         break;
                     }
-                    double distance = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, movingCircle2);
+                    double distance = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, otherMovingCircle);
                     if (distance > 0.0)
                     {
                         num += distance;
@@ -2694,11 +2694,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return IntersectionResult.NoIntersection;
         }
 
-        public static IntersectionResult LineSegmentsIntersect(LineParameter line1, LineParameter line2, ref double ix, ref double iy)
+        public static IntersectionResult LineSegmentsIntersect(LineParameter line, LineParameter otherLine, ref double ix, ref double iy)
         {
-            ArgumentNullException.ThrowIfNull(line1);
-            ArgumentNullException.ThrowIfNull(line2);
-            return LineSegmentsIntersect(line1.StartPoint.XWhole, line1.StartPoint.YWhole, line1.EndPoint.XWhole, line1.EndPoint.YWhole, line2.StartPoint.XWhole, line2.StartPoint.YWhole, line2.EndPoint.XWhole, line2.EndPoint.YWhole, ref ix, ref iy);
+            ArgumentNullException.ThrowIfNull(line);
+            ArgumentNullException.ThrowIfNull(otherLine);
+            return LineSegmentsIntersect(line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, otherLine.StartPoint.XWhole, otherLine.StartPoint.YWhole, otherLine.EndPoint.XWhole, otherLine.EndPoint.YWhole, ref ix, ref iy);
         }
 
         public static int LineLineIntersection(LineParameter fixedLine, LineParameter movingLine, double tolerance, ref UnitPoint iP1)
@@ -2951,14 +2951,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     double shiftDistance = num + extraDistance;
                     UnitPoint p = new(movingCircle.CenterPoint.XWhole, movingCircle.CenterPoint.YWhole + shiftDistance);
-                    CircleParameter movingCircle2 = new(p, movingCircle.Radius);
+                    CircleParameter otherMovingCircle = new(p, movingCircle.Radius);
                     UnitPoint p2 = UnitPoint.Empty;
                     UnitPoint p3 = UnitPoint.Empty;
-                    if (CircleCircleIntersection(fixedCircle, movingCircle2, ref p2, ref p3) == 0)
+                    if (CircleCircleIntersection(fixedCircle, otherMovingCircle, ref p2, ref p3) == 0)
                     {
                         break;
                     }
-                    double distance = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, movingCircle2);
+                    double distance = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, otherMovingCircle);
                     if (distance > 0.0)
                     {
                         num += distance;
@@ -3013,17 +3013,17 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(first);
             CircleParameter circle = new(first.CenterPoint, first.Radius);
             _ = CircleLineIntersection(circle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
-            UnitPoint firstUnitPoint2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+            UnitPoint secondFirstUnitPoint = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
             ArgumentNullException.ThrowIfNull(second);
-            CircleParameter circle2 = new(second.CenterPoint, second.Radius);
-            _ = CircleLineIntersection(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
+            CircleParameter otherCircle = new(second.CenterPoint, second.Radius);
+            _ = CircleLineIntersection(otherCircle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
             UnitPoint firstUnitPoint = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
             UnitPoint otherFirstUnitPoint = (PointHelper.Distance(first.StartPoint, iP) < PointHelper.Distance(first.EndPoint, iP)) ? first.StartPoint : first.EndPoint;
             UnitPoint otherUnitPoint = (PointHelper.Distance(second.StartPoint, iP) < PointHelper.Distance(second.EndPoint, iP)) ? second.StartPoint : second.EndPoint;
             double chordLength = PointHelper.Distance(otherFirstUnitPoint, otherUnitPoint);
             double firstStartDistance = PointHelper.Distance(otherFirstUnitPoint, iP);
             double secondStartDistance = PointHelper.Distance(otherUnitPoint, iP);
-            double firstEndDistance = PointHelper.Distance(firstUnitPoint2, iP);
+            double firstEndDistance = PointHelper.Distance(secondFirstUnitPoint, iP);
             double secondEndDistance = PointHelper.Distance(firstUnitPoint, iP);
             if (firstEndDistance < firstStartDistance && secondEndDistance < secondStartDistance)
             {

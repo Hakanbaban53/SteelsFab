@@ -49,15 +49,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        public ExportCamReportCommand(CommonEnums.EApplicationMode eApplicationMode1)
+        public ExportCamReportCommand(CommonEnums.EApplicationMode applicationMode)
         {
-            ApplicationMode = eApplicationMode1;
+            ApplicationMode = applicationMode;
         }
 
-        public ExportCamReportCommand(CommonEnums.EApplicationMode eApplicationMode1, bool exportToExcel)
+        public ExportCamReportCommand(CommonEnums.EApplicationMode applicationMode, bool exportToExcel)
         {
             ExportToExcel = exportToExcel;
-            ApplicationMode = eApplicationMode1;
+            ApplicationMode = applicationMode;
         }
 
         private void ExportReport()
@@ -92,7 +92,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 list.Add(text);
             }
-            List<string> texts2 = list;
+            List<string> texts = list;
             ExecutingCanvas.DataModel.RemoveSelectedObjects();
             CamCanvas.SetFitToScreen();
             if (ExecutingCanvas.SelectedPanel is not { } selectedPanel)
@@ -101,15 +101,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
 
             string name = selectedPanel.Name;
-            Func<int, string>? callback2 = null;
+            Func<int, string>? callback = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
             {
-                callback2 = GetReportFilePath;
+                callback = GetReportFilePath;
             }
             bool flag;
             using (new OverrideCursor(ExecutingCanvas))
             {
-                flag = ReportHelper.CreateSheetReport(name, text, ExecutingCanvas, texts2, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, callback2);
+                flag = ReportHelper.CreateSheetReport(name, text, ExecutingCanvas, texts, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, callback);
             }
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             if (flag)
@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private string GetReportFilePath(int index3)
+        private string GetReportFilePath(int index)
         {
             if (CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
             {
@@ -139,15 +139,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 FileName = "",
                 InitialDirectory = exportDirectory
             };
-            using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
+            using (SaveFileDialogWithPreview otherSaveFileDialogWithPreview = saveFileDialogWithPreview)
             {
-                SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(ExecutingCanvas.MultiSheetFileNames[index3])
+                SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(ExecutingCanvas.MultiSheetFileNames[index])
                     ?? throw new InvalidDataException("The sheet to export could not be read.");
-                saveFileDialogWithPreview2.SetOutputPreview(sheet);
-                saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;
-                if (saveFileDialogWithPreview2.ShowForSave())
+                otherSaveFileDialogWithPreview.SetOutputPreview(sheet);
+                otherSaveFileDialogWithPreview.cmbFileTypes.IsEnabled = false;
+                if (otherSaveFileDialogWithPreview.ShowForSave())
                 {
-                    text = saveFileDialogWithPreview2.GetFilePath();
+                    text = otherSaveFileDialogWithPreview.GetFilePath();
                     text = Path.ChangeExtension(text, Path.GetExtension(text).ToLower(System.Globalization.CultureInfo.CurrentCulture));
                 }
             }

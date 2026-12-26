@@ -29,15 +29,15 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => 1;
 
-        public PointTool(PointParameter pointParameter0)
+        public PointTool(PointParameter pointParameter)
         {
             isPointAsLine = pointRadius <= CommonConstants.MMScan * 0.3;
-            ShapeParam = new PointParameter(pointParameter0);
+            ShapeParam = new PointParameter(pointParameter);
         }
 
-        public static PointTool GetPoint(PointParameter pointParameter0)
+        public static PointTool GetPoint(PointParameter pointParameter)
         {
-            return new PointTool(pointParameter0);
+            return new PointTool(pointParameter);
         }
 
         public IDrawObject GetIDrawForCAM()

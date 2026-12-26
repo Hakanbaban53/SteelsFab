@@ -3,7 +3,7 @@ using SteelsFab.CadCam.Shared.Rendering;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class TemporaryTrackingPointLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : LayerGeometryBase(target, canvas, icanvasLayer0)
+    internal class TemporaryTrackingPointLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer canvasLayer) : LayerGeometryBase(target, canvas, canvasLayer)
     {
         public override void Draw()
         {

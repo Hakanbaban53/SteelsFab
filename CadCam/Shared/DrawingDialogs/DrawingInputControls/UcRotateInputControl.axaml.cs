@@ -87,8 +87,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null && focusedElement2.Equals(txtAngle))
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement != null && otherFocusedElement.Equals(txtAngle))
                         {
                             OnAngleLostFocus(txtAngle);
                         }
@@ -186,7 +186,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            SetInputsEnabled(isEnabled2: true);
+            SetInputsEnabled(isEnabled: true);
             SetInputsVisible(false);
             switch (commandStatus)
             {
@@ -227,11 +227,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             IsVisible = visible;
         }
 
-        private void SetInputsEnabled(bool isEnabled2)
+        private void SetInputsEnabled(bool isEnabled)
         {
-            txtReferencePointX.IsEnabled = isEnabled2;
-            txtReferencePointY.IsEnabled = isEnabled2;
-            txtAngle.IsEnabled = isEnabled2;
+            txtReferencePointX.IsEnabled = isEnabled;
+            txtReferencePointY.IsEnabled = isEnabled;
+            txtAngle.IsEnabled = isEnabled;
         }
     }
 }

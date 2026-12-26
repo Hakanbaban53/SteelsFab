@@ -32,7 +32,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         private int blockNumber;
 
-        private Stream? stream2;
+        private Stream? otherStream;
 
         private TextReader? textReader;
         private bool leaveOpen;
@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
             readCancellation = cancellationToken;
             readCancellation.ThrowIfCancellationRequested();
-            stream2 = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            otherStream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             _ = ReadLines();
         }
 
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
             ArgumentNullException.ThrowIfNull(stream);
 
-            using Reader reader = new() { stream2 = stream, leaveOpen = true, readCancellation = cancellationToken };
+            using Reader reader = new() { otherStream = stream, leaveOpen = true, readCancellation = cancellationToken };
             _ = reader.ReadLines();
             bool valid = reader.ReadDrawing();
             cancellationToken.ThrowIfCancellationRequested();
@@ -122,7 +122,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             {
                 return false;
             }
-            textReader ??= OpenGroupReader(stream2 ?? throw new InvalidOperationException());
+            textReader ??= OpenGroupReader(otherStream ?? throw new InvalidOperationException());
             texts.Clear();
             entityAttributes.Clear();
             entityAttributeOffset = 0;
@@ -348,9 +348,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
             isFinished = true;
             TextReader? groupReader = textReader;
-            Stream? input = stream2;
+            Stream? input = otherStream;
             textReader = null;
-            stream2 = null;
+            otherStream = null;
             try
             {
                 groupReader?.Dispose();
@@ -471,21 +471,21 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             return ReadCurrentLine() == "999";
         }
 
-        public bool IsSectionByNextLine(CommonEnums.EDXFSections eDXFSections0)
+        public bool IsSectionByNextLine(CommonEnums.EDXFSections dxfSections)
         {
-            return ReadNextLine() == eDXFSections0.ToString();
+            return ReadNextLine() == dxfSections.ToString();
         }
 
-        public bool IsSectionByCurrentLine(CommonEnums.EDXFSections eDXFSections0)
+        public bool IsSectionByCurrentLine(CommonEnums.EDXFSections dxfSections)
         {
-            string text = eDXFSections0.ToString();
+            string text = dxfSections.ToString();
             return ReadCurrentLine().Length == text.Length && ReadCurrentLine() == text;
         }
 
-        public bool IsElementNumberOnCurrentLine(CommonEnums.EDXFSections eDXFSections0)
+        public bool IsElementNumberOnCurrentLine(CommonEnums.EDXFSections dxfSections)
         {
             string currentLineString = ReadCurrentLine();
-            int num = (int)eDXFSections0;
+            int num = (int)dxfSections;
             return currentLineString == num.ToString(CultureInfo.InvariantCulture);
         }
 
@@ -533,9 +533,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             CurrentLineNumber++;
         }
 
-        internal static void GetPointsFromComment(string? comment, out PointF pointF0, out PointF pointF1, out PointF pointF2)
+        internal static void GetPointsFromComment(string? comment, out PointF pointF, out PointF otherPointF, out PointF secondPointF)
         {
-            pointF0 = pointF1 = pointF2 = PointF.Empty;
+            pointF = otherPointF = secondPointF = PointF.Empty;
             if (string.IsNullOrEmpty(comment))
             {
                 return;
@@ -555,7 +555,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     {
                         float x = ReadSingle(firstParts[1]);
                         float y = ReadSingle(firstParts[2]);
-                        pointF0 = new PointF(x, y);
+                        pointF = new PointF(x, y);
                     }
                 }
                 if (array.Length > 1)
@@ -565,7 +565,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     {
                         float x2 = ReadSingle(secondParts[1]);
                         float y2 = ReadSingle(secondParts[2]);
-                        pointF1 = new PointF(x2, y2);
+                        otherPointF = new PointF(x2, y2);
                     }
                 }
                 if (array.Length > 2)
@@ -575,7 +575,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     {
                         float x3 = ReadSingle(thirdParts[1]);
                         float y3 = ReadSingle(thirdParts[2]);
-                        pointF2 = new PointF(x3, y3);
+                        secondPointF = new PointF(x3, y3);
                     }
                 }
             }

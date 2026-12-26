@@ -63,7 +63,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public SaveFileDialogWithPreview(CommonEnums.EApplicationMode eApplicationMode1, params CommonEnums.FileExtension[] fileExtension1)
+        public SaveFileDialogWithPreview(CommonEnums.EApplicationMode applicationMode, params CommonEnums.FileExtension[] fileExtension)
         {
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -72,8 +72,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             txtFileName.TextChanged += (_, _) => UpdateSaveAvailability();
             AppTheme.Changed += ThemeChanged;
             Closed += (_, _) => AppTheme.Changed -= ThemeChanged;
-            ApplicationMode = eApplicationMode1;
-            FileFilter = FileManager.GetFilters(fileExtension1) ?? throw new UnreachableException("FileFilter has no value.");
+            ApplicationMode = applicationMode;
+            FileFilter = FileManager.GetFilters(fileExtension) ?? throw new UnreachableException("FileFilter has no value.");
             if (FileFilter.ContainsKey(CommonEnums.FileExtension.ESSIPDF))
             {
                 FileFilter[CommonEnums.FileExtension.ESSIPDF] = "ESSI + PDF (*.MPG, *.PDF)";

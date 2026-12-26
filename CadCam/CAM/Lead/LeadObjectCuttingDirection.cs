@@ -4,14 +4,14 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.CAM.Lead
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class LeadObjectCuttingDirection(CommonEnums.ERotationDirection eRotationDirection0)
+    internal class LeadObjectCuttingDirection(CommonEnums.ERotationDirection rotationDirection)
     {
         [ProtoMember(1)]
-        public CommonEnums.ERotationDirection ManualCuttingDirection { get; set; } = eRotationDirection0;
+        public CommonEnums.ERotationDirection ManualCuttingDirection { get; set; } = rotationDirection;
 
-        public void SetDirection(CommonEnums.ERotationDirection eRotationDirection0)
+        public void SetDirection(CommonEnums.ERotationDirection rotationDirection)
         {
-            ManualCuttingDirection = eRotationDirection0;
+            ManualCuttingDirection = rotationDirection;
         }
     }
 }

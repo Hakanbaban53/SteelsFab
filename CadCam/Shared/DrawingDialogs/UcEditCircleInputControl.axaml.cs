@@ -13,11 +13,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcEditCircleInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcEditCircleInputControl(CommandEnums.CommandStatusExtended commandStatusExtended)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatusExtended);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

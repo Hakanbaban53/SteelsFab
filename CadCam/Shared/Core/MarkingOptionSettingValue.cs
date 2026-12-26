@@ -26,15 +26,15 @@ namespace SteelsFab.CadCam.Shared.Core
             MarkCenterCross = configMeasurementUnitConverter.GetConvertedValue(MarkCenterCross);
         }
 
-        public static MarkingOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter0)
+        public static MarkingOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter)
         {
-            ArgumentNullException.ThrowIfNull(configMeasurementUnitConverter0);
+            ArgumentNullException.ThrowIfNull(configMeasurementUnitConverter);
             MarkingOptionSettingValue markingOptionSettingValue = new()
             {
-                MarkDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter0.GetConvertedValue(30.0),
-                PierceDrillingPoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
-                MarkCirclePoint = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0),
-                MarkCenterCross = (configMeasurementUnitConverter0.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter0.GetConvertedValue(20.0)
+                MarkDrillingPoint = (configMeasurementUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter.GetConvertedValue(30.0),
+                PierceDrillingPoint = (configMeasurementUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter.GetConvertedValue(20.0),
+                MarkCirclePoint = (configMeasurementUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter.GetConvertedValue(20.0),
+                MarkCenterCross = (configMeasurementUnitConverter.CurrentMeasurementUnit == CommonEnums.EMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter.GetConvertedValue(20.0)
             };
             return markingOptionSettingValue;
         }

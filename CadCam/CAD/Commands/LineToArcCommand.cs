@@ -91,10 +91,10 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public void DrawArcFromLines(double accuracy)
         {
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Line)];
-            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(drawObject3 => drawObject3.ObjectType == CommonEnums.EShape.PolyLine);
-            foreach (List<IDrawObject> item in from drawObject4 in source
-                                               select PolyLineTool.GetLines(drawObject4.ShapeParam.Points) into linePoints
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(otherDrawObject => otherDrawObject.ObjectType == CommonEnums.EShape.Line)];
+            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(secondDrawObject => secondDrawObject.ObjectType == CommonEnums.EShape.PolyLine);
+            foreach (List<IDrawObject> item in from thirdDrawObject in source
+                                               select PolyLineTool.GetLines(thirdDrawObject.ShapeParam.Points) into linePoints
                                                where linePoints.Count > 0
                                                select linePoints)
             {
@@ -134,7 +134,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     }
                 }
                 int segmentStart = 0;
-                PointF pointF2 = default;
+                PointF otherPointF = default;
                 List<IDrawObject> drawobjects = [];
                 for (int sampleIndex = 0; sampleIndex < num; sampleIndex++)
                 {
@@ -147,14 +147,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                             if (perpendicularDistance > maxDistance)
                             {
                                 maxDistance = perpendicularDistance;
-                                pointF2 = points[searchIndex];
+                                otherPointF = points[searchIndex];
                             }
                             continue;
                         }
                         segmentStart = searchIndex++;
                         if (maxDistance != 0.0)
                         {
-                            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(otherPointFs[sampleIndex].X, otherPointFs[sampleIndex].Y), new UnitPoint(pointF2.X, pointF2.Y), new UnitPoint(otherPointFs[sampleIndex + 1].X, otherPointFs[sampleIndex + 1].Y)));
+                            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, new ArcParameter(new UnitPoint(otherPointFs[sampleIndex].X, otherPointFs[sampleIndex].Y), new UnitPoint(otherPointF.X, otherPointF.Y), new UnitPoint(otherPointFs[sampleIndex + 1].X, otherPointFs[sampleIndex + 1].Y)));
                             shape.IsSelected = false;
                             drawobjects.Add(shape);
                         }

@@ -15,9 +15,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             LoadText();
         }
 
-        public UcPipeMarginInputDialog(SheetMargins sheetMargins1) : this()
+        public UcPipeMarginInputDialog(SheetMargins sheetMargins) : this()
         {
-            SheetMargins = sheetMargins1;
+            SheetMargins = sheetMargins;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)

@@ -36,17 +36,17 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public List<IDrawObject> CommonDrawObjs { get; set; }
 
-        public ShapesMatrixEntry(UnitPoint allotedCenterPoint, List<string> reflectedLineIds, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool1, CommonCutType commonCutType1, List<string>? intesectedEdgesIds)
+        public ShapesMatrixEntry(UnitPoint allotedCenterPoint, List<string> reflectedLineIds, CloseShapeTool otherCloseShapeTool, CAMShapeTool camShapeTool, CommonCutType commonCutType, List<string>? intesectedEdgesIds)
         {
             ShapesMatrixEntry shapesMatrixEntry = this;
             AllotedCenterPoint = allotedCenterPoint;
-            AssociatedCamShape = camshapeTool1;
-            ArgumentNullException.ThrowIfNull(closeShapeTool1);
-            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool1.Clone();
-            closeShapeTool.Id = closeShapeTool1.Id;
-            for (int i = 0; i < closeShapeTool1.CloseShapeParam.DrawingObjects.Count; i++)
+            AssociatedCamShape = camShapeTool;
+            ArgumentNullException.ThrowIfNull(otherCloseShapeTool);
+            CloseShapeTool closeShapeTool = (CloseShapeTool)otherCloseShapeTool.Clone();
+            closeShapeTool.Id = otherCloseShapeTool.Id;
+            for (int i = 0; i < otherCloseShapeTool.CloseShapeParam.DrawingObjects.Count; i++)
             {
-                closeShapeTool.CloseShapeParam.DrawingObjects[i].Id = closeShapeTool1.CloseShapeParam.DrawingObjects[i].Id;
+                closeShapeTool.CloseShapeParam.DrawingObjects[i].Id = otherCloseShapeTool.CloseShapeParam.DrawingObjects[i].Id;
             }
             closeShapeTool.CloseShapeParam.DrawingObjects = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects);
             AssociatedCloseShape = closeShapeTool;
@@ -60,11 +60,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 list = [.. list.Where(drawObject => !intesectedEdgesIds.Contains(drawObject.Id))];
                 IntesectedEdgesIds = intesectedEdgesIds;
             }
-            list = [.. list.Where(drawObject2 => !ReflectedLineIds.Contains(drawObject2.Id))];
-            AllEdges = [.. list.Select(drawObject3 => new Edge(drawObject3))];
-            ArgumentNullException.ThrowIfNull(camshapeTool1);
-            CommonDrawObjs.AddRange(camshapeTool1.CAMShapeParam.CommonCutObjects);
-            CommonCutType = commonCutType1;
+            list = [.. list.Where(otherDrawObject => !ReflectedLineIds.Contains(otherDrawObject.Id))];
+            AllEdges = [.. list.Select(secondDrawObject => new Edge(secondDrawObject))];
+            ArgumentNullException.ThrowIfNull(camShapeTool);
+            CommonDrawObjs.AddRange(camShapeTool.CAMShapeParam.CommonCutObjects);
+            CommonCutType = commonCutType;
         }
 
         public void AddCommonDrawObjId(string drawObjectId)

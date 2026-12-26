@@ -265,7 +265,7 @@ namespace SteelsFab.Desktop.Windows
         private static CAMShapeTool ReadPartShape(string path)
         {
             List<IDrawObject> list = StaticCanvas.OpenFile(path);
-            _ = list.RemoveAll(drawObject2 => drawObject2.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension);
+            _ = list.RemoveAll(otherDrawObject => otherDrawObject.ObjectType is CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension);
             for (int num = 0; num < list.Count; num++)
             {
                 IDrawObject drawObject = list[num];

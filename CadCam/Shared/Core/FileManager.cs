@@ -66,15 +66,15 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static Dictionary<CommonEnums.FileExtension, string>? GetFilters(params CommonEnums.FileExtension[]? fileExtension0)
+        public static Dictionary<CommonEnums.FileExtension, string>? GetFilters(params CommonEnums.FileExtension[]? fileExtension)
         {
-            if (fileExtension0 == null)
+            if (fileExtension == null)
             {
                 return null;
             }
-            _ = fileExtension0.Select(result => result).ToList();
+            _ = fileExtension.Select(result => result).ToList();
             Dictionary<CommonEnums.FileExtension, string> dictionary = [];
-            foreach (CommonEnums.FileExtension item in fileExtension0.ToList())
+            foreach (CommonEnums.FileExtension item in fileExtension.ToList())
             {
                 switch (item)
                 {
@@ -139,9 +139,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return dictionary;
         }
 
-        public static string GetFileExtension(CommonEnums.FileExtension fileExtension0)
+        public static string GetFileExtension(CommonEnums.FileExtension fileExtension)
         {
-            return fileExtension0 switch
+            return fileExtension switch
             {
                 CommonEnums.FileExtension.DXF => ".DXF",
                 CommonEnums.FileExtension.ESSI => ".MPG",
@@ -204,9 +204,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 : fileName;
         }
 
-        public static string GetSearchPattern(CommonEnums.FileExtension fileExtension0)
+        public static string GetSearchPattern(CommonEnums.FileExtension otherFileExtension)
         {
-            string fileExtension = GetFileExtension(fileExtension0);
+            string fileExtension = GetFileExtension(otherFileExtension);
             return $"*{fileExtension}";
         }
 
@@ -258,15 +258,15 @@ namespace SteelsFab.CadCam.Shared.Core
                 .Any(pattern => string.Equals(pattern.TrimStart('*'), extension, StringComparison.OrdinalIgnoreCase)));
         }
 
-        public static string GetFileNameSuggestion(Configuration configuration0, CommonEnums.FileExtension fileExtension0)
+        public static string GetFileNameSuggestion(Configuration configuration, CommonEnums.FileExtension fileExtension)
         {
-            if (fileExtension0 is not CommonEnums.FileExtension.ESSIPDF and not CommonEnums.FileExtension.ESSI and not CommonEnums.FileExtension.PDF and not CommonEnums.FileExtension.NC)
+            if (fileExtension is not CommonEnums.FileExtension.ESSIPDF and not CommonEnums.FileExtension.ESSI and not CommonEnums.FileExtension.PDF and not CommonEnums.FileExtension.NC)
             {
                 return string.Empty;
             }
 
-            ArgumentNullException.ThrowIfNull(configuration0);
-            return BuildNumberedFileName(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
+            ArgumentNullException.ThrowIfNull(configuration);
+            return BuildNumberedFileName(configuration.PdfExportSettings.FileNamePrefix, configuration.PdfExportSettings.FileCounter);
         }
 
         private static string BuildNumberedFileName(string fileNamePrefix, int fileCounter)

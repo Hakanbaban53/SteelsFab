@@ -16,13 +16,13 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public bool CanUseAlternativeLeadSettings { get; set; }
 
-        public NewLeadPointInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? camShapeTools, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1, Configuration configuration1)
-            : base(idrawObject1, camshapeTool1, camShapeTools, leadPointValidityInput1, func1)
+        public NewLeadPointInput(IDrawObject? drawObject, CAMShapeTool? camShapeTool, List<CAMShapeTool>? camShapeTools, LeadPointValidityInput leadPointValidityInput, Func<bool>? func, Configuration configuration)
+            : base(drawObject, camShapeTool, camShapeTools, leadPointValidityInput, func)
         {
-            Configuration = configuration1;
+            Configuration = configuration;
             BevelType = BevelCuttingType.Side;
-            ArgumentNullException.ThrowIfNull(configuration1);
-            CanGenerateLeadOppositeToCuttingStrategy = configuration1.IsLaserMachine && configuration1.GenerateLeadOppositeToCuttingStrategy;
+            ArgumentNullException.ThrowIfNull(configuration);
+            CanGenerateLeadOppositeToCuttingStrategy = configuration.IsLaserMachine && configuration.GenerateLeadOppositeToCuttingStrategy;
             LeadLocationStrategy = CuttingOrderHelper.GetDefaultLeadLocation();
         }
 

@@ -72,16 +72,16 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public CuttingTool(CAMShapeTool camshapeTool0)
+        public CuttingTool(CAMShapeTool camShapeTool)
         {
-            CuttingToolParam.CAMShape = camshapeTool0;
+            CuttingToolParam.CAMShape = camShapeTool;
             FillColor = IdleColor;
         }
 
-        public static CuttingTool GetCuttingTool(CuttingToolParameter cuttingToolParameter0)
+        public static CuttingTool GetCuttingTool(CuttingToolParameter cuttingToolParameter)
         {
-            ArgumentNullException.ThrowIfNull(cuttingToolParameter0);
-            return new CuttingTool(cuttingToolParameter0.CAMShape);
+            ArgumentNullException.ThrowIfNull(cuttingToolParameter);
+            return new CuttingTool(cuttingToolParameter.CAMShape);
         }
 
         protected override IDrawObject CloneMembers()

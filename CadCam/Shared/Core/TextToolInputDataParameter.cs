@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         vectorTextParam.Text = (textParameter ?? throw new UnreachableException("textParameter has no value.")).Text;
                     }
-                    UnitPoint referencePoint4 = new(item.GetBoundingRect().Location);
+                    UnitPoint referencePoint = new(item.GetBoundingRect().Location);
                     if (iCurrentCanvas != null)
                     {
                         CommonCanvas? wPFCommonCanvas = iCurrentCanvas as CommonCanvas;
@@ -135,7 +135,7 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                         wPFCommonCanvas.DataModel.DeleteObject(item);
                         wPFCommonCanvas.DataModel.RemoveSelectedObjects();
-                        wPFCommonCanvas.DataModel.AddObjects(wPFCommonCanvas.DataModel.ActiveLayer, VectorTextCommand.GetVectorTextDrawObjs(referencePoint4, vectorTextParam));
+                        wPFCommonCanvas.DataModel.AddObjects(wPFCommonCanvas.DataModel.ActiveLayer, VectorTextCommand.GetVectorTextDrawObjs(referencePoint, vectorTextParam));
                         if (!isCommandBunchStarted)
                         {
                             iCurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();

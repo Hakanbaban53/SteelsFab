@@ -337,8 +337,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     foreach (CAMShapeTool parent in ownParents)
                     {
-                        ToolPath toolPath2 = camCanvas.ToolPath;
-                        List<LeadPoint> placedLeads = [.. toolPath2.Where(leadPoint => leadPoint is not OriginLeadPoint && leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == placedShape.UniqueID)];
+                        ToolPath otherToolPath = camCanvas.ToolPath;
+                        List<LeadPoint> placedLeads = [.. otherToolPath.Where(leadPoint => leadPoint is not OriginLeadPoint && leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == placedShape.UniqueID)];
                         CAMShapeTool? realPart = ((camCanvas.PartsCollection.First(partInfo => partInfo is SinglePartInfo && partInfo.RequirePart().FamilyId.ToString().Equals(camShape.FamilyId.ToString(), StringComparison.Ordinal)) as SinglePartInfo) ?? throw new UnreachableException("Ordinal has no value.")).RealPart as CAMShapeTool;
                         List<CloseShapeTool> realContours =
                         [

@@ -52,43 +52,43 @@ namespace SteelsFab.CadCam.Shared.Rendering
         public Color NodePointBorderColor { get; private set; }
         public Color OriginPointColor { get; private set; }
 
-        public DisplayColors(Configuration configuration0, bool screen = false)
+        public DisplayColors(Configuration configuration, bool screen = false)
         {
-            SetColor(configuration0, screen);
+            SetColor(configuration, screen);
         }
 
-        public void SetColor(Configuration configuration0, bool screen = false)
+        public void SetColor(Configuration configuration, bool screen = false)
         {
             brushes.Clear();
             UsesScreenColors = screen;
-            ArgumentNullException.ThrowIfNull(configuration0);
-            Color configuredBackground = configuration0.BackgroundColor;
+            ArgumentNullException.ThrowIfNull(configuration);
+            Color configuredBackground = configuration.BackgroundColor;
             BackgroundColor = screen ? CanvasTheme.Background(configuredBackground, AppTheme.IsDark) : configuredBackground;
             SheetColor = screen ? CanvasTheme.Sheet(BackgroundColor) : BackgroundColor;
             GridColor = screen ? CanvasTheme.Grid(BackgroundColor) : Colors.Transparent;
-            DrawingColor = ResolveInk(configuration0.DrawingColor);
-            SelectedObjectColor = ResolveInk(configuration0.SelectedObjectColor);
+            DrawingColor = ResolveInk(configuration.DrawingColor);
+            SelectedObjectColor = ResolveInk(configuration.SelectedObjectColor);
             SelectedPartFill = new ImmutableSolidColorBrush(SelectedObjectColor, 0.28);
-            MarkingColor = ResolveInk(configuration0.MarkingColor);
-            OpenShapeColor = ResolveInk(configuration0.OpenShapeColor);
-            ToolPathColor = ResolveInk(configuration0.ToolPathColor);
-            RemnantColor = ResolveInk(configuration0.RemnantColor);
-            InvalidRemnantColor = ResolveInk(configuration0.InvalidRemnantColor);
-            DimensionColor = ResolveInk(configuration0.DimensionColor);
-            GuideLineColor = ResolveInk(configuration0.GuideLineColor);
-            PiercingHoleColor = ResolveInk(configuration0.PiercingHoleColor);
-            BevelPiercingHoleColor = ResolveInk(configuration0.BevelPiercingHoleColor);
-            ZeroPiercingHoleColor = ResolveInk(configuration0.ZeroPiercingHoleColor);
-            CrossHairLinesColor = ResolveInk(configuration0.CrossHairLinesColor);
-            TopBevelColor = ResolveInk(configuration0.TopBevelColor);
-            BottomBevelColor = ResolveInk(configuration0.BottomBevelColor);
-            CutEdgeColor = ResolveInk(configuration0.CutEdgeColor);
-            NotCutEdgeColor = ResolveInk(configuration0.NotCutEdgeColor);
-            SnapPointColor = ResolveInk(configuration0.SnapPointColor);
-            AcquiredSnapPointColor = ResolveInk(configuration0.AcquiredSnapPointColor);
-            TrackLineColor = ResolveInk(configuration0.TrackLineColor);
-            LeadInColor = ResolveInk(configuration0.LeadInColor);
-            LeadOutColor = ResolveInk(configuration0.LeadOutColor);
+            MarkingColor = ResolveInk(configuration.MarkingColor);
+            OpenShapeColor = ResolveInk(configuration.OpenShapeColor);
+            ToolPathColor = ResolveInk(configuration.ToolPathColor);
+            RemnantColor = ResolveInk(configuration.RemnantColor);
+            InvalidRemnantColor = ResolveInk(configuration.InvalidRemnantColor);
+            DimensionColor = ResolveInk(configuration.DimensionColor);
+            GuideLineColor = ResolveInk(configuration.GuideLineColor);
+            PiercingHoleColor = ResolveInk(configuration.PiercingHoleColor);
+            BevelPiercingHoleColor = ResolveInk(configuration.BevelPiercingHoleColor);
+            ZeroPiercingHoleColor = ResolveInk(configuration.ZeroPiercingHoleColor);
+            CrossHairLinesColor = ResolveInk(configuration.CrossHairLinesColor);
+            TopBevelColor = ResolveInk(configuration.TopBevelColor);
+            BottomBevelColor = ResolveInk(configuration.BottomBevelColor);
+            CutEdgeColor = ResolveInk(configuration.CutEdgeColor);
+            NotCutEdgeColor = ResolveInk(configuration.NotCutEdgeColor);
+            SnapPointColor = ResolveInk(configuration.SnapPointColor);
+            AcquiredSnapPointColor = ResolveInk(configuration.AcquiredSnapPointColor);
+            TrackLineColor = ResolveInk(configuration.TrackLineColor);
+            LeadInColor = ResolveInk(configuration.LeadInColor);
+            LeadOutColor = ResolveInk(configuration.LeadOutColor);
             ShadowShapeColor = ResolveInk(DefaultShadowShapeColor);
             CommonCutColor = ResolveInk(DefaultCommonCutColor);
             NodePointBorderColor = ResolveInk(DefaultNodePointBorderColor);

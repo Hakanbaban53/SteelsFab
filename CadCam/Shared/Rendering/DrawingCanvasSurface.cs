@@ -647,10 +647,10 @@ namespace SteelsFab.CadCam.Shared.Rendering
             SetDefaultTransform(new Vector2(50f, 50f));
         }
 
-        public void SetDefaultTransform(Vector2 vector23)
+        public void SetDefaultTransform(Vector2 vector)
         {
             pendingFit = null;
-            SetViewTransform(Matrix3x2.CreateTranslation(vector23.X, ClientSize.Height - vector23.Y));
+            SetViewTransform(Matrix3x2.CreateTranslation(vector.X, ClientSize.Height - vector.Y));
         }
 
         private void SetViewTransform(Matrix3x2 transform)
@@ -661,21 +661,21 @@ namespace SteelsFab.CadCam.Shared.Rendering
             CanvasRenderTarget.Transform = transform;
         }
 
-        public Vector2 GetCanvasPointFromScreenPoint(Vector2 vector23)
+        public Vector2 GetCanvasPointFromScreenPoint(Vector2 vector)
         {
             if (CanvasRenderTarget is { IsReady: true } target)
             {
-                Vector2 point = CanvasViewport.ToDrawingPoint(target.Transform, new Vector2(vector23.X, vector23.Y));
+                Vector2 point = CanvasViewport.ToDrawingPoint(target.Transform, new Vector2(vector.X, vector.Y));
                 return new Vector2(point.X, point.Y);
             }
             return Vector2.Zero;
         }
 
-        public Vector2 GetScreenPointFromCanvasPoint(Vector2 vector23)
+        public Vector2 GetScreenPointFromCanvasPoint(Vector2 vector)
         {
             if (CanvasRenderTarget is { IsReady: true } target)
             {
-                Vector2 point = CanvasViewport.ToScreenPoint(target.Transform, new Vector2(vector23.X, vector23.Y));
+                Vector2 point = CanvasViewport.ToScreenPoint(target.Transform, new Vector2(vector.X, vector.Y));
                 return new Vector2(point.X, point.Y);
             }
             return Vector2.Zero;

@@ -9,9 +9,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public static IntersectionErrorTool GetErrorTool(IntersectionErrorParameter intersectionErrorParameter0)
+        public static IntersectionErrorTool GetErrorTool(IntersectionErrorParameter intersectionErrorParameter)
         {
-            return new IntersectionErrorTool(intersectionErrorParameter0);
+            return new IntersectionErrorTool(intersectionErrorParameter);
         }
 
         protected override IDrawObject CloneMembers()

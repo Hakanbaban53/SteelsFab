@@ -26,10 +26,10 @@ namespace SteelsFab.CadCam.Shared.Core
 
         protected static double Opacity => 0.2;
 
-        protected ContourErrorTool(ErrorToolType errorToolType1, ContourErrorParameter errorParameterV70)
+        protected ContourErrorTool(ErrorToolType errorToolType, ContourErrorParameter errorParameterV)
         {
-            ErrorToolType = errorToolType1;
-            ShapeParam = errorParameterV70;
+            ErrorToolType = errorToolType;
+            ShapeParam = errorParameterV;
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()

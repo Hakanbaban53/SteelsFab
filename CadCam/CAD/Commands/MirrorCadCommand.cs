@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.CAD.Commands
     {
         private List<IDrawObject> drawObjects = [];
 
-        private List<IDrawObject> drawObjects2 = [];
+        private List<IDrawObject> sourceDrawObjects = [];
 
         private bool previewAdded;
 
@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.CAD.Commands
         private readonly CommonEnums.EFlipType eFlipType;
 
 
-        public MirrorCadCommand(CommonEnums.EFlipType eFlipType1)
+        public MirrorCadCommand(CommonEnums.EFlipType flipType)
         {
-            eFlipType = eFlipType1;
+            eFlipType = flipType;
             CaptureSnapPoint = true;
         }
 
@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
 
             drawObjects = [];
-            drawObjects2 = [];
+            sourceDrawObjects = [];
         }
 
         public override void ShowCommandStatus()
@@ -119,10 +119,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             foreach (IDrawObject item in list)
             {
                 drawObjects.Add(item);
-                drawObjects2.Add(item.Clone());
+                sourceDrawObjects.Add(item.Clone());
             }
-            List<IDrawObject> drawObjects7 = [.. drawObjects2.Where(drawObject => string.IsNullOrEmpty(drawObject.MarkingGroupId))];
-            CanvasCommandHelper.HandleFlipForCAD(drawObjects7, eFlipType);
+            List<IDrawObject> otherDrawObjects = [.. sourceDrawObjects.Where(drawObject => string.IsNullOrEmpty(drawObject.MarkingGroupId))];
+            CanvasCommandHelper.HandleFlipForCAD(otherDrawObjects, eFlipType);
             FlipMarkingGroups();
             flag = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
             if (flag)
@@ -130,7 +130,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 DimensionUpdateHelper.AxisForFlip = -1.0;
                 DimensionUpdateHelper.FlipType = eFlipType;
                 DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
-                DimensionUpdateHelper.MapOriginalCloneObject(drawObjects, drawObjects2);
+                DimensionUpdateHelper.MapOriginalCloneObject(drawObjects, sourceDrawObjects);
             }
             list.Clear();
             list = [];
@@ -138,26 +138,26 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void FlipMarkingGroups()
         {
-            IEnumerable<IGrouping<string, IDrawObject>> enumerable = from drawObject2 in drawObjects2
-                                                                     where !string.IsNullOrEmpty(drawObject2.MarkingGroupId)
-                                                                     group drawObject2 by drawObject2.MarkingGroupId;
+            IEnumerable<IGrouping<string, IDrawObject>> enumerable = from otherDrawObject in sourceDrawObjects
+                                                                     where !string.IsNullOrEmpty(otherDrawObject.MarkingGroupId)
+                                                                     group otherDrawObject by otherDrawObject.MarkingGroupId;
             if (enumerable.IsNullOrEmpty())
             {
                 return;
             }
-            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects2);
+            RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(sourceDrawObjects);
             foreach (IGrouping<string, IDrawObject> item in enumerable)
             {
                 List<IDrawObject> list = [.. item];
                 if (!list.IsNullOrEmpty())
                 {
-                    List<IDrawObject> drawObjects7 = list.CloneWithSameId();
-                    CanvasCommandHelper.HandleFlipForCAD(drawObjects7, eFlipType, boundingRectangle);
-                    RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list);
-                    UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
+                    List<IDrawObject> otherDrawObjects = list.CloneWithSameId();
+                    CanvasCommandHelper.HandleFlipForCAD(otherDrawObjects, eFlipType, boundingRectangle);
+                    RectangleF otherBoundingRectangle = RectangleHelper.GetBoundingRectangle(list);
+                    UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(otherBoundingRectangle);
                     CanvasCommandHelper.HandleFlipForCADV2(list, unitPoint);
-                    RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(drawObjects7);
-                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
+                    RectangleF secondBoundingRectangle = RectangleHelper.GetBoundingRectangle(otherDrawObjects);
+                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(secondBoundingRectangle);
                     UnitPoint offSet = otherUnitPoint - unitPoint;
                     list.ForEach(drawObject =>
                     {
@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 if (UpdateMirrorAxis() && !previewAdded)
                 {
                     previewAdded = true;
-                    CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, drawObjects2);
+                    CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, sourceDrawObjects);
                 }
                 CurrentCanvas.DoInvalidate();
             }
@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 double num = MousePoint.Y - boundingRectangle.Bottom;
                 double axisHeight = boundingRectangle.Height + (num * 2.0);
                 UnitPoint unitPoint = new(0.0, axisHeight);
-                foreach (IDrawObject item in drawObjects2)
+                foreach (IDrawObject item in sourceDrawObjects)
                 {
                     item.Move(unitPoint);
                 }
@@ -282,14 +282,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 CurrentCanvas.DataModel.DeleteSelectedObjects();
             }
-            foreach (IDrawObject item in drawObjects2)
+            foreach (IDrawObject item in sourceDrawObjects)
             {
                 item.RotateShape(rotation, axisStart);
                 item.IsMirrorObject = false;
                 item.IsMirrorObjectOriginal = false;
                 item.IsSelected = false;
             }
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, drawObjects2);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, sourceDrawObjects);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 

@@ -27,9 +27,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new PolyBezierCurveParameter(shapeParam);
         }
 
-        private PolyBezierCurve(UnitPoint[] points3)
+        private PolyBezierCurve(UnitPoint[] points)
         {
-            ShapeParam = new PolyBezierCurveParameter(points3);
+            ShapeParam = new PolyBezierCurveParameter(points);
         }
 
         public static PolyBezierCurve GetPolyBezierCurve(PolyBezierCurveParameter shapeParam)

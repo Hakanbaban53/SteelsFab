@@ -216,16 +216,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return false;
         }
 
-        public static HitUtil.ResolveIntersectionStatus GetParallelLinesIntersectionType(LineParameter line1, LineParameter line2, double tolerance, ref UnitPoint iP1)
+        public static HitUtil.ResolveIntersectionStatus GetParallelLinesIntersectionType(LineParameter line, LineParameter otherLine, double tolerance, ref UnitPoint iP1)
         {
-            ArgumentNullException.ThrowIfNull(line1);
-            ArgumentNullException.ThrowIfNull(line2);
-            if ((!line1.StartPoint.IsEqual(line2.StartPoint) && !line1.StartPoint.IsConnected(line2.StartPoint, tolerance)) || (!line1.EndPoint.IsEqual(line2.EndPoint) && !line1.EndPoint.IsConnected(line2.EndPoint, tolerance)))
+            ArgumentNullException.ThrowIfNull(line);
+            ArgumentNullException.ThrowIfNull(otherLine);
+            if ((!line.StartPoint.IsEqual(otherLine.StartPoint) && !line.StartPoint.IsConnected(otherLine.StartPoint, tolerance)) || (!line.EndPoint.IsEqual(otherLine.EndPoint) && !line.EndPoint.IsConnected(otherLine.EndPoint, tolerance)))
             {
-                bool flag = IsPointInLine(line2, line1.StartPoint, 0.0);
-                bool isPointInLine = IsPointInLine(line2, line1.EndPoint, 0.0);
-                bool isStartOnFirst = IsPointInLine(line1, line2.StartPoint, 0.0);
-                bool isEndOnFirst = IsPointInLine(line1, line2.EndPoint, 0.0);
+                bool flag = IsPointInLine(otherLine, line.StartPoint, 0.0);
+                bool isPointInLine = IsPointInLine(otherLine, line.EndPoint, 0.0);
+                bool isStartOnFirst = IsPointInLine(line, otherLine.StartPoint, 0.0);
+                bool isEndOnFirst = IsPointInLine(line, otherLine.EndPoint, 0.0);
                 if (flag && isPointInLine)
                 {
                     return HitUtil.ResolveIntersectionStatus.Shape1InsideShape2;
@@ -234,13 +234,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     return HitUtil.ResolveIntersectionStatus.Shape2InsideShape1;
                 }
-                if (!line1.StartPoint.IsEqual(line2.EndPoint) && !line1.StartPoint.IsConnected(line2.EndPoint, tolerance) && !line2.StartPoint.IsEqual(line1.EndPoint) && !line2.StartPoint.IsConnected(line1.EndPoint, tolerance))
+                if (!line.StartPoint.IsEqual(otherLine.EndPoint) && !line.StartPoint.IsConnected(otherLine.EndPoint, tolerance) && !otherLine.StartPoint.IsEqual(line.EndPoint) && !otherLine.StartPoint.IsConnected(line.EndPoint, tolerance))
                 {
                     if (!flag && !isPointInLine && !isStartOnFirst && !isEndOnFirst)
                     {
                         return HitUtil.ResolveIntersectionStatus.NonIntersecting;
                     }
-                    iP1 = isPointInLine ? line1.EndPoint : isStartOnFirst ? line2.StartPoint : isEndOnFirst ? line2.EndPoint : line1.StartPoint;
+                    iP1 = isPointInLine ? line.EndPoint : isStartOnFirst ? otherLine.StartPoint : isEndOnFirst ? otherLine.EndPoint : line.StartPoint;
                     return HitUtil.ResolveIntersectionStatus.Overlaps;
                 }
                 return HitUtil.ResolveIntersectionStatus.NonIntersecting;
@@ -436,27 +436,27 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             double xWhole = firstSecondUnitPoint.XWhole;
             double yWhole = firstSecondUnitPoint.YWhole;
-            double xWhole2 = secondSecondUnitPoint.XWhole;
-            double yWhole2 = secondSecondUnitPoint.YWhole;
-            double xWhole3 = meetPoint.XWhole;
-            double yWhole3 = meetPoint.YWhole;
-            if (xWhole == xWhole2)
+            double otherXWhole = secondSecondUnitPoint.XWhole;
+            double otherYWhole = secondSecondUnitPoint.YWhole;
+            double secondXWhole = meetPoint.XWhole;
+            double secondYWhole = meetPoint.YWhole;
+            if (xWhole == otherXWhole)
             {
-                return !isUnbounded && yWhole < yWhole3 && yWhole2 < yWhole3
-                    ? new UnitPoint(xWhole, Math.Max(yWhole, yWhole2))
-                    : !isUnbounded && yWhole > yWhole3 && yWhole2 > yWhole3
-                    ? new UnitPoint(xWhole, Math.Min(yWhole, yWhole2))
-                    : new UnitPoint(xWhole, yWhole3);
+                return !isUnbounded && yWhole < secondYWhole && otherYWhole < secondYWhole
+                    ? new UnitPoint(xWhole, Math.Max(yWhole, otherYWhole))
+                    : !isUnbounded && yWhole > secondYWhole && otherYWhole > secondYWhole
+                    ? new UnitPoint(xWhole, Math.Min(yWhole, otherYWhole))
+                    : new UnitPoint(xWhole, secondYWhole);
             }
-            if (yWhole == yWhole2)
+            if (yWhole == otherYWhole)
             {
-                return !isUnbounded && xWhole < xWhole3 && xWhole2 < xWhole3
-                    ? new UnitPoint(Math.Max(xWhole, xWhole2), yWhole)
-                    : !isUnbounded && xWhole > xWhole3 && xWhole2 > xWhole3
-                    ? new UnitPoint(Math.Min(xWhole, xWhole2), yWhole)
-                    : new UnitPoint(xWhole3, yWhole);
+                return !isUnbounded && xWhole < secondXWhole && otherXWhole < secondXWhole
+                    ? new UnitPoint(Math.Max(xWhole, otherXWhole), yWhole)
+                    : !isUnbounded && xWhole > secondXWhole && otherXWhole > secondXWhole
+                    ? new UnitPoint(Math.Min(xWhole, otherXWhole), yWhole)
+                    : new UnitPoint(secondXWhole, yWhole);
             }
-            UnitPoint unitPoint = ProjectAtAngle(xWhole, yWhole, xWhole2, yWhole2, xWhole3, yWhole3, 0.0);
+            UnitPoint unitPoint = ProjectAtAngle(xWhole, yWhole, otherXWhole, otherYWhole, secondXWhole, secondYWhole, 0.0);
             if (!IsFloatingPointInLineWithoutCastingToFloat(firstSecondUnitPoint, secondSecondUnitPoint, unitPoint, CommonConstants.PointTolerance))
             {
                 double num = PointHelper.Distance(unitPoint, firstSecondUnitPoint);
@@ -555,28 +555,28 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return FindApparentIntersectPoint(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint, requireOnFirst, requireOnSecond);
         }
 
-        public static List<LineTool> GetLines(IEnumerable<IDrawObject> ienumerable0)
+        public static List<LineTool> GetLines(IEnumerable<IDrawObject> items)
         {
-            return [.. ienumerable0.OfType<LineTool>()];
+            return [.. items.OfType<LineTool>()];
         }
 
-        public static CommonEnums.LineOverLapType IsLinesOverlapping(LineParameter line1, LineParameter line2)
+        public static CommonEnums.LineOverLapType IsLinesOverlapping(LineParameter line, LineParameter otherLine)
         {
-            if (!CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(LineTool.GetLine(line1), LineTool.GetLine(line2)))
+            if (!CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(LineTool.GetLine(line), LineTool.GetLine(otherLine)))
             {
                 return CommonEnums.LineOverLapType.NoOverlap;
             }
             double num = 0.001;
-            ArgumentNullException.ThrowIfNull(line1);
-            UnitPoint startPoint = line1.StartPoint;
-            UnitPoint endPoint = line1.EndPoint;
-            ArgumentNullException.ThrowIfNull(line2);
-            UnitPoint startPoint2 = line2.StartPoint;
-            UnitPoint endPoint2 = line2.EndPoint;
-            bool flag = IsFloatingPointInLine(line1, startPoint2, num);
-            bool isFloatingPointInLine = IsFloatingPointInLine(line1, endPoint2, num);
-            bool isStartInside = IsFloatingPointInLine(line2, startPoint, num);
-            bool isEndInside = IsFloatingPointInLine(line2, endPoint, num);
+            ArgumentNullException.ThrowIfNull(line);
+            UnitPoint startPoint = line.StartPoint;
+            UnitPoint endPoint = line.EndPoint;
+            ArgumentNullException.ThrowIfNull(otherLine);
+            UnitPoint otherStartPoint = otherLine.StartPoint;
+            UnitPoint otherEndPoint = otherLine.EndPoint;
+            bool flag = IsFloatingPointInLine(line, otherStartPoint, num);
+            bool isFloatingPointInLine = IsFloatingPointInLine(line, otherEndPoint, num);
+            bool isStartInside = IsFloatingPointInLine(otherLine, startPoint, num);
+            bool isEndInside = IsFloatingPointInLine(otherLine, endPoint, num);
             return flag && isFloatingPointInLine && isStartInside && isEndInside
                 ? CommonEnums.LineOverLapType.FullOverlap
                 : flag && isFloatingPointInLine && (!isStartInside || !isEndInside)
@@ -585,7 +585,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 ? CommonEnums.LineOverLapType.Line1FullyInsideLine2
                 : (!flag && !isFloatingPointInLine) || (!isStartInside && !isEndInside)
                 ? CommonEnums.LineOverLapType.NoOverlap
-                : !line1.StartPoint.IsConnected(line2.StartPoint, num) && !line1.StartPoint.IsConnected(line2.EndPoint, num) && !line1.EndPoint.IsConnected(line2.StartPoint, num) && !line1.EndPoint.IsConnected(line2.EndPoint, num)
+                : !line.StartPoint.IsConnected(otherLine.StartPoint, num) && !line.StartPoint.IsConnected(otherLine.EndPoint, num) && !line.EndPoint.IsConnected(otherLine.StartPoint, num) && !line.EndPoint.IsConnected(otherLine.EndPoint, num)
                 ? CommonEnums.LineOverLapType.PartialOverlap
                 : CommonEnums.LineOverLapType.NoOverlap;
         }

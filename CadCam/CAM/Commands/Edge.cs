@@ -73,13 +73,13 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public IDrawObject DrawObject { get; set; }
 
-        public Edge(IDrawObject idrawObject1)
+        public Edge(IDrawObject drawObject)
         {
             Id = Guid.NewGuid().ToString();
             IsAdded = false;
-            ArgumentNullException.ThrowIfNull(idrawObject1);
-            BoundingRectangle = idrawObject1.GetBoundingRect();
-            DrawObject = idrawObject1;
+            ArgumentNullException.ThrowIfNull(drawObject);
+            BoundingRectangle = drawObject.GetBoundingRect();
+            DrawObject = drawObject;
         }
 
         public void SwapDirection()

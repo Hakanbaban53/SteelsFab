@@ -105,9 +105,9 @@ namespace SteelsFab.CadCam.Shared.Core
         public static CircleParameter NewCircle(CircleParameter circleParameter)
         {
             ArgumentNullException.ThrowIfNull(circleParameter);
-            CircleParameter circleParameter2 = new(new UnitPoint(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole), circleParameter.Radius);
-            circleParameter.CloneExtraPropertiesTo(circleParameter2);
-            return circleParameter2;
+            CircleParameter otherCircleParameter = new(new UnitPoint(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole), circleParameter.Radius);
+            circleParameter.CloneExtraPropertiesTo(otherCircleParameter);
+            return otherCircleParameter;
         }
     }
 }

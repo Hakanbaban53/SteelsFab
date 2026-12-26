@@ -26,11 +26,11 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "ucstocksheetsavedialog");
         }
 
-        public void UpdateStockUsedSheetInfo(StockUsedSheetInfo stockUsedSheetInfo1)
+        public void UpdateStockUsedSheetInfo(StockUsedSheetInfo stockUsedSheetInfo)
         {
-            _SelectedStockSheetInfo = stockUsedSheetInfo1;
-            DataContext = stockUsedSheetInfo1;
-            imgPrev.SheetInfo = stockUsedSheetInfo1;
+            _SelectedStockSheetInfo = stockUsedSheetInfo;
+            DataContext = stockUsedSheetInfo;
+            imgPrev.SheetInfo = stockUsedSheetInfo;
         }
 
         private void OnFrmMainLoaded(object sender, RoutedEventArgs e)
@@ -190,23 +190,23 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         MirrorHelper.MirrorCloseShape(axisForFlip, otherCloseShape, eFlipType);
                         otherCloseShape.UpdateMeasurementsAndLocation();
                     }
-                    RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(closeShapes.Cast<IDrawObject>().ToList());
-                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
+                    RectangleF otherBoundingRectangle = RectangleHelper.GetBoundingRectangle(closeShapes.Cast<IDrawObject>().ToList());
+                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(otherBoundingRectangle);
                     UnitPoint offSet = otherUnitPoint - unitPoint;
-                    foreach (CloseShapeTool textMarkCloseShape2 in item.TextMarkToolParam.TextMarkCloseShapes)
+                    foreach (CloseShapeTool otherTextMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
                     {
-                        MirrorHelper.MirrorCloseShapeForHorizontal(textMarkCloseShape2, unitPoint);
-                        textMarkCloseShape2.Move(offSet);
-                        textMarkCloseShape2.UpdateMeasurementsAndLocation();
+                        MirrorHelper.MirrorCloseShapeForHorizontal(otherTextMarkCloseShape, unitPoint);
+                        otherTextMarkCloseShape.Move(offSet);
+                        otherTextMarkCloseShape.UpdateMeasurementsAndLocation();
                     }
-                    RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
-                    _ = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
+                    RectangleF secondBoundingRectangle = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
+                    _ = RectangleHelper.RectangleCenterPoint(secondBoundingRectangle);
                     continue;
                 }
-                foreach (CloseShapeTool textMarkCloseShape3 in item.TextMarkToolParam.TextMarkCloseShapes)
+                foreach (CloseShapeTool secondTextMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
                 {
-                    MirrorHelper.MirrorCloseShape(axisForFlip, textMarkCloseShape3, eFlipType);
-                    textMarkCloseShape3.UpdateMeasurementsAndLocation();
+                    MirrorHelper.MirrorCloseShape(axisForFlip, secondTextMarkCloseShape, eFlipType);
+                    secondTextMarkCloseShape.UpdateMeasurementsAndLocation();
                 }
             }
             imgPrev.RemnantTextTools = list;

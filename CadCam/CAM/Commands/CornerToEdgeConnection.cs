@@ -56,13 +56,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 LineParameter nextParam = secondLine.LineParam;
                 LineParameter previousParam = firstLine.LineParam;
-                List<LineTool>? lines1 = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, nextParam.StartPoint, nextParam.EndPoint, previousParam.EndPoint, previousParam.StartPoint, nextParam.Angle, previousParam.Angle, cornerShapes, out edgeHits, firstResult.OuterCloseShapeDrawObjects, secondResult.OuterCloseShapeDrawObjects, out keepFirstEdge);
-                if (lines1.IsNullOrEmpty())
+                List<LineTool>? lines = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, nextParam.StartPoint, nextParam.EndPoint, previousParam.EndPoint, previousParam.StartPoint, nextParam.Angle, previousParam.Angle, cornerShapes, out edgeHits, firstResult.OuterCloseShapeDrawObjects, secondResult.OuterCloseShapeDrawObjects, out keepFirstEdge);
+                if (lines.IsNullOrEmpty())
                 {
                     return null;
                 }
-                firstGuide = lines1[0];
-                secondGuide = lines1[1];
+                firstGuide = lines[0];
+                secondGuide = lines[1];
             }
             else if (previous is CurveTool && next is LineTool)
             {
@@ -75,13 +75,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 LineParameter straightParam = straight.LineParam;
                 CurveParameter curveParam = previousCurve.CurveParam;
                 LineTool radius = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(curveParam.ArcCenter, corner));
-                List<LineTool>? lines2 = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, straightParam.StartPoint, straightParam.EndPoint, radius.LineParam.EndPoint, radius.LineParam.StartPoint, straightParam.Angle, radius.LineParam.Angle, cornerShapes, out edgeHits, firstResult.OuterCloseShapeDrawObjects, secondResult.OuterCloseShapeDrawObjects, out keepFirstEdge);
-                if (lines2.IsNullOrEmpty())
+                List<LineTool>? otherLines = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, straightParam.StartPoint, straightParam.EndPoint, radius.LineParam.EndPoint, radius.LineParam.StartPoint, straightParam.Angle, radius.LineParam.Angle, cornerShapes, out edgeHits, firstResult.OuterCloseShapeDrawObjects, secondResult.OuterCloseShapeDrawObjects, out keepFirstEdge);
+                if (otherLines.IsNullOrEmpty())
                 {
                     return null;
                 }
-                firstGuide = lines2[0];
-                secondGuide = lines2[1];
+                firstGuide = otherLines[0];
+                secondGuide = otherLines[1];
             }
             else if (next is CurveTool && previous is LineTool)
             {
@@ -93,14 +93,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 CurveParameter nextCurveParam = nextCurve.CurveParam;
                 LineParameter previousStraightParam = previousStraight.LineParam;
-                LineTool radius2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(nextCurveParam.ArcCenter, corner));
-                List<LineTool>? lines3 = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, radius2.LineParam.EndPoint, radius2.LineParam.StartPoint, previousStraightParam.EndPoint, previousStraightParam.StartPoint, previousStraightParam.Angle, radius2.LineParam.Angle, cornerShapes, out edgeHits, firstResult.OuterCloseShapeDrawObjects, secondResult.OuterCloseShapeDrawObjects, out keepFirstEdge);
-                if (lines3.IsNullOrEmpty())
+                LineTool otherRadius = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(nextCurveParam.ArcCenter, corner));
+                List<LineTool>? secondLines = BuildConnectingLines(cornerConnectingPoint, point, lineOffset, otherRadius.LineParam.EndPoint, otherRadius.LineParam.StartPoint, previousStraightParam.EndPoint, previousStraightParam.StartPoint, previousStraightParam.Angle, otherRadius.LineParam.Angle, cornerShapes, out edgeHits, firstResult.OuterCloseShapeDrawObjects, secondResult.OuterCloseShapeDrawObjects, out keepFirstEdge);
+                if (secondLines.IsNullOrEmpty())
                 {
                     return null;
                 }
-                firstGuide = lines3[0];
-                secondGuide = lines3[1];
+                firstGuide = secondLines[0];
+                secondGuide = secondLines[1];
             }
             if (firstGuide is { } leading && secondGuide is { } trailing && edgeHits.Count != 0)
             {
@@ -284,12 +284,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     edgeHits.Add(nearest.DrawObject);
                     edgeHits.Add(lastContact.DrawObject);
                     cornerShapes[1] = edge;
-                    IReadOnlyList<LineTool>? trimmed2 = CreateConnectionLines(guide, edgeHits.Last(), edge, point, cornerConnectingPoint);
-                    if (trimmed2 == null)
+                    IReadOnlyList<LineTool>? otherTrimmed = CreateConnectionLines(guide, edgeHits.Last(), edge, point, cornerConnectingPoint);
+                    if (otherTrimmed == null)
                     {
                         return null;
                     }
-                    guide = trimmed2[0];
+                    guide = otherTrimmed[0];
                     keepFirstEdge = true;
                 }
                 else if (angleToNext.EqualsInPrecision4(angleToPrevious))
@@ -298,12 +298,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     edgeHits.Add(nearest.DrawObject);
                     edgeHits.Add(lastContact.DrawObject);
                     cornerShapes[1] = edge;
-                    IReadOnlyList<LineTool>? trimmed3 = CreateConnectionLines(guide, edgeHits.First(), edge, point, cornerConnectingPoint);
-                    if (trimmed3 == null)
+                    IReadOnlyList<LineTool>? secondTrimmed = CreateConnectionLines(guide, edgeHits.First(), edge, point, cornerConnectingPoint);
+                    if (secondTrimmed == null)
                     {
                         return null;
                     }
-                    guide = trimmed3[0];
+                    guide = secondTrimmed[0];
                     keepFirstEdge = true;
                 }
                 firstLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstParam));

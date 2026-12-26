@@ -89,7 +89,7 @@ namespace SteelsFab.Tests
                 typeof(MainWorkspace).GetField("startupDrawingTipHandled", Hidden)!.SetValue(workspace, true);
                 window.Show();
                 CamCanvas canvas = (CamCanvas)typeof(MainWorkspace).GetField("camCanvas", Hidden)!.GetValue(workspace)!;
-                MainWindowRibbon ribbon = (MainWindowRibbon)typeof(MainWorkspace).GetField("ribbonMain1", Hidden)!.GetValue(workspace)!;
+                MainWindowRibbon ribbon = (MainWindowRibbon)typeof(MainWorkspace).GetField("ribbonMain", Hidden)!.GetValue(workspace)!;
                 ribbon.SelectedTabIndex = 1;
                 canvas.SelectedPanel!.SheetSize = new(500, 300);
 

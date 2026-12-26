@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.CAM.Parts
         {
         }
 
-        public CommonCutPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> parentParts)
+        public CommonCutPartInfo(CAMShapeTool camShapeTool, Dictionary<IPartInfo, int> parentParts)
         {
             base.ParentParts = parentParts;
             ArgumentNullException.ThrowIfNull(parentParts);
@@ -27,11 +27,11 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 _ = item.Key.DependentParts.Add(this);
             }
-            ArgumentNullException.ThrowIfNull(camshapeTool0);
-            string? data = camshapeTool0.Data as string;
-            base.Title = camshapeTool0.ShapeName;
+            ArgumentNullException.ThrowIfNull(camShapeTool);
+            string? data = camShapeTool.Data as string;
+            base.Title = camShapeTool.ShapeName;
             base.Data = data;
-            base.Part = camshapeTool0;
+            base.Part = camShapeTool;
         }
 
         internal List<CommonCutType> RequireCommonCutTypes()

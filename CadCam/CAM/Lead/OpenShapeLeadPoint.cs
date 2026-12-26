@@ -12,36 +12,36 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public OpenShapeLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public OpenShapeLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        public OpenShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base(newLeadPointInput0)
+        public OpenShapeLeadPoint(NewLeadPointInput newLeadPointInput)
+            : base(newLeadPointInput)
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.EOperationMode.OpenShape;
-            ArgumentNullException.ThrowIfNull(newLeadPointInput0);
-            UpdatePiercingHole(newLeadPointInput0.Configuration);
+            ArgumentNullException.ThrowIfNull(newLeadPointInput);
+            UpdatePiercingHole(newLeadPointInput.Configuration);
         }
 
-        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0)
-            : base(updateLeadPointInput0)
+        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput)
+            : base(updateLeadPointInput)
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.EOperationMode.OpenShape;
-            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            UpdatePiercingHole(updateLeadPointInput0.Configuration);
+            ArgumentNullException.ThrowIfNull(updateLeadPointInput);
+            UpdatePiercingHole(updateLeadPointInput.Configuration);
         }
 
-        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool isInner)
-            : base(updateLeadPointInput0, isInner)
+        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput, bool isInner)
+            : base(updateLeadPointInput, isInner)
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.EOperationMode.OpenShape;
-            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            UpdatePiercingHole(updateLeadPointInput0.Configuration);
+            ArgumentNullException.ThrowIfNull(updateLeadPointInput);
+            UpdatePiercingHole(updateLeadPointInput.Configuration);
         }
 
         private void UpdatePiercingHole(Configuration configuration)

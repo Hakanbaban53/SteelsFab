@@ -11,14 +11,14 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal partial class TrackArcTool : ArcTool
     {
-        public TrackArcTool(ArcParameter arcParameter0)
+        public TrackArcTool(ArcParameter arcParameter)
         {
-            ShapeParam = new ArcParameter(arcParameter0);
+            ShapeParam = new ArcParameter(arcParameter);
         }
 
-        public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter0)
+        public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter)
         {
-            return CreateTrackArc(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, isExtension: true);
+            return CreateTrackArc(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter, isSelected: false, isExtension: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -94,13 +94,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 IsSelected = isSelected,
                 TrackingType = trackingType
             };
-            TrackArcTool trackArcTool2 = trackArcTool;
+            TrackArcTool otherTrackArcTool = trackArcTool;
             if (!isExtension)
             {
-                trackArcTool2.SetMouseHover(isTrue: false);
+                otherTrackArcTool.SetMouseHover(isTrue: false);
             }
-            arcParameter.CloneExtraPropertiesTo(trackArcTool2.ArcParam);
-            return trackArcTool2;
+            arcParameter.CloneExtraPropertiesTo(otherTrackArcTool.ArcParam);
+            return otherTrackArcTool;
         }
 
         private void DrawTracking(CadCanvas? wPFCadCanvas, Action draw)

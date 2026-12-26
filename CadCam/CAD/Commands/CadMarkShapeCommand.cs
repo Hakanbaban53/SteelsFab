@@ -7,7 +7,7 @@ using SteelsFab.CadCam.Shared.Commands;
 namespace SteelsFab.CadCam.CAD.Commands
 {
     // Marking that draws new shapes at the centres of the circles.
-    internal abstract class CadMarkShapeCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
+    internal abstract class CadMarkShapeCommand(MarkingCommandArgs markingCommandArgs) : CadMarkingCommand(markingCommandArgs)
     {
         protected abstract List<IDrawObject> CreateMarks(IReadOnlyList<CircleTool> circles);
 

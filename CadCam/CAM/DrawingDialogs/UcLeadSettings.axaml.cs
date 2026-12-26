@@ -109,10 +109,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             }
         }
 
-        public void Load(LeadSettings leadSettings2, LeadSettings leadSettings3, int materialThicknessId)
+        public void Load(LeadSettings leadSettings, LeadSettings otherLeadSettings, int materialThicknessId)
         {
-            DefaultLeadSettings = leadSettings2;
-            AlternativeLeadSettings = leadSettings3;
+            DefaultLeadSettings = leadSettings;
+            AlternativeLeadSettings = otherLeadSettings;
             MaterialThicknessId = materialThicknessId;
             standardRow = null;
             alternativeRow = null;

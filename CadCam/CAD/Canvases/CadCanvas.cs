@@ -40,16 +40,16 @@ namespace SteelsFab.CadCam.CAD.Canvases
             }
         }
 
-        public void DrawSnapPoints(Action<ISnapPoint> action0)
+        public void DrawSnapPoints(Action<ISnapPoint> action)
         {
-            ArgumentNullException.ThrowIfNull(action0);
+            ArgumentNullException.ThrowIfNull(action);
             if (SnapPoint != null)
             {
-                action0(SnapPoint);
+                action(SnapPoint);
             }
             if (SuggestedSnapPoint != null)
             {
-                action0(SuggestedSnapPoint);
+                action(SuggestedSnapPoint);
             }
             List<ISnapPoint> list = [];
             for (int i = 0; i < TemporaryTrackPointData.Count; i++)
@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         {
                             otherSnapPoint.IsAcquired = SnapPoint.IsAcquired;
                         }
-                        action0(otherSnapPoint);
+                        action(otherSnapPoint);
                         list.Add(otherSnapPoint);
                     }
                 }
@@ -167,7 +167,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
             list ??= [];
             bool flag = IsDrawingOrEditingNodes();
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
-            if (flag && !list.Exists(drawObject2 => drawObject2 == NewDrawingObject))
+            if (flag && !list.Exists(otherDrawObject => otherDrawObject == NewDrawingObject))
             {
                 if (NewDrawingObject is { } newDrawingObject)
                 {
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 if (flag && newDrawingObject?.Id == drawObject.Id)
                 {
-                    ISnapPoint? snapPoint = snapPoints.FirstOrDefault(snapPoint3 => snapPoint3.SnapPoint.EqualsInPrecision4(MousePoint));
+                    ISnapPoint? snapPoint = snapPoints.FirstOrDefault(otherSnapPoint => otherSnapPoint.SnapPoint.EqualsInPrecision4(MousePoint));
                     if (snapPoint == null)
                     {
                         continue;
@@ -223,13 +223,13 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 for (int index = 0; index < snapPoints.Count; index++)
                 {
-                    ISnapPoint snapPoint2 = snapPoints[index];
-                    if (snapPoint2 != null)
+                    ISnapPoint secondSnapPoint = snapPoints[index];
+                    if (secondSnapPoint != null)
                     {
                         snapPointDatas.Add(new SnapPointData
                         {
                             Mode = snapPointMode,
-                            SnapPoint = snapPoint2
+                            SnapPoint = secondSnapPoint
                         });
                     }
                 }

@@ -45,7 +45,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             ConfigurationOverrides.Save(path, prices, new ConsumableCostInfo());
         }
 
-        public static double GetCuttingCost(NestingReportSheet nestingReportSheet0, CamCanvas wpfcamCanvas0)
+        public static double GetCuttingCost(NestingReportSheet nestingReportSheet, CamCanvas camCanvas)
         {
             Configuration configuration = Configuration.GetConfiguration();
             _ = MaterialMasterDataProvider.Instance;
@@ -56,20 +56,20 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 return -1.0;
             }
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            int num = wpfcamCanvas0.ToolPath.Count - 1 - Enumerable.Count(wpfcamCanvas0.ToolPath, leadPoint => leadPoint.OperationMode == CommonEnums.EOperationMode.Marking);
-            ArgumentNullException.ThrowIfNull(nestingReportSheet0);
-            TimeSpan timeSpan = TimeSpan.FromMinutes(nestingReportSheet0.CuttingLength / nestingReportSheet0.CuttingSpeed);
-            TimeSpan timeSpan2 = timeSpan.Add(nestingReportSheet0.RapidTraversingTime);
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            int num = camCanvas.ToolPath.Count - 1 - Enumerable.Count(camCanvas.ToolPath, leadPoint => leadPoint.OperationMode == CommonEnums.EOperationMode.Marking);
+            ArgumentNullException.ThrowIfNull(nestingReportSheet);
+            TimeSpan timeSpan = TimeSpan.FromMinutes(nestingReportSheet.CuttingLength / nestingReportSheet.CuttingSpeed);
+            TimeSpan otherTimeSpan = timeSpan.Add(nestingReportSheet.RapidTraversingTime);
             double totalHours = timeSpan.TotalHours;
-            double totalHours2 = timeSpan2.TotalHours;
+            double otherTotalHours = otherTimeSpan.TotalHours;
             if (string.Equals(materialTypeRow.CuttingType, nameof(MaterialTypeDataProvider.MaterialTypeCuttingType.Oxy), StringComparison.OrdinalIgnoreCase))
             {
                 double oxygen = MaterialThicknessDataProvider.GetOxygen(configuration.MaterialThicknessId);
                 double propane = MaterialThicknessDataProvider.GetPropane(configuration.MaterialThicknessId);
                 _ = MaterialThicknessDataProvider.GetCuttingSpeed(configuration.MaterialThicknessId);
-                double oxygenVolume = oxygen * totalHours2;
-                double propaneVolume = propane * totalHours2;
+                double oxygenVolume = oxygen * otherTotalHours;
+                double propaneVolume = propane * otherTotalHours;
                 return (oxygenVolume + propaneVolume) / 2000.0;
             }
             int current = ExtractNumber(MaterialTypeDataProvider.GetMaterialTypeName(configuration.MaterialTypeId));
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             double swirlRingUsage = num / 25000.0;
             double torchUsage = ((num / 900.0) + totalHours) / 1500.0;
             double gasRingUsage = num / 25000.0;
-            double gasVolume = materialGasFlow * (nestingReportSheet0.CuttingLength / nestingReportSheet0.CuttingSpeed);
+            double gasVolume = materialGasFlow * (nestingReportSheet.CuttingLength / nestingReportSheet.CuttingSpeed);
             double operatorHours = (num * 4.0 / 3600.0) + totalHours;
             ConsumableCostInfo consumableCostInfo = GetConsumableCostInfo();
             double nozzleCost = nozzleUsage * consumableCostInfo.NozzlePrice;
@@ -99,13 +99,13 @@ namespace SteelsFab.CadCam.CAM.Reports
             return electricCost + nozzleCost + electrodeCost + shieldCost + shieldCapCost + swirlRingCost + torchCost + gasRingCost + gasCost + operatorCost;
         }
 
-        public static double GetMetalCost(NestingReportSheet? nestingReportSheet0)
+        public static double GetMetalCost(NestingReportSheet? nestingReportSheet)
         {
-            if (nestingReportSheet0 == null)
+            if (nestingReportSheet == null)
             {
                 return 0.0;
             }
-            IReadOnlyList<PartInfo> parts = nestingReportSheet0.Parts;
+            IReadOnlyList<PartInfo> parts = nestingReportSheet.Parts;
             if (parts == null)
             {
                 return 0.0;

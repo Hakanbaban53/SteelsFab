@@ -19,9 +19,9 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        public PropertyCommand(CommonCanvas wpfcommonCanvas1)
+        public PropertyCommand(CommonCanvas commonCanvas)
         {
-            CurrentCanvas = wpfcommonCanvas1;
+            CurrentCanvas = commonCanvas;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.EditProperty;
         }
 
@@ -158,16 +158,16 @@ namespace SteelsFab.CadCam.Shared.Commands
             cadCanvas.Focus();
         }
 
-        public bool ShowPropertyDialog(PropertyGridWindow? frmPropertyDialogV20)
+        public bool ShowPropertyDialog(PropertyGridWindow? frmPropertyDialogV)
         {
-            if (frmPropertyDialogV20 == null)
+            if (frmPropertyDialogV == null)
             {
                 return false;
             }
             bool value;
-            if (!(value = frmPropertyDialogV20.ShowModal()))
+            if (!(value = frmPropertyDialogV.ShowModal()))
             {
-                if (!frmPropertyDialogV20.IsHidden)
+                if (!frmPropertyDialogV.IsHidden)
                 {
                     ReturnToSelect();
                 }

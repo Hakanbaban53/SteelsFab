@@ -197,9 +197,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.EMeasurementUnit.MM ? 984.25 : 25000.0;
         }
 
-        public static void SetMMScan(CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static void SetMMScan(CommonEnums.EMeasurementUnit measurementUnit)
         {
-            MMScan = (eMeasurementUnit0 == CommonEnums.EMeasurementUnit.MM) ? 1.0 : 0.03937;
+            MMScan = (measurementUnit == CommonEnums.EMeasurementUnit.MM) ? 1.0 : 0.03937;
         }
 
         public static void Initialize()
@@ -207,9 +207,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             IsRulerVisibleOnStartup = Configuration.GetConfiguration().IsRulerVisible;
         }
 
-        public static void Update(CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static void Update(CommonEnums.EMeasurementUnit measurementUnit)
         {
-            if (eMeasurementUnit0 == CommonEnums.EMeasurementUnit.INCH)
+            if (measurementUnit == CommonEnums.EMeasurementUnit.INCH)
             {
                 UseInchTolerances();
             }

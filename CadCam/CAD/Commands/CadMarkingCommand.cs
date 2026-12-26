@@ -7,7 +7,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
-    internal abstract class CadMarkingCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
+    internal abstract class CadMarkingCommand(MarkingCommandArgs markingCommandArgs) : MarkingCommand(markingCommandArgs)
     {
         public override void Execute()
         {

@@ -387,11 +387,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 }
                 else
                 {
-                    GenerateESSICommand generateESSICommand2 = new()
+                    GenerateESSICommand otherGenerateESSICommand = new()
                     {
                         CurrentCanvas = this
                     };
-                    generateESSICommand2.GenerateEssiCodeAsPerV6OrV7(FileName);
+                    otherGenerateESSICommand.GenerateEssiCodeAsPerV6OrV7(FileName);
                 }
             }
             catch (Exception ex) when (ErrorPolicy.IsRecoverable(ex))
@@ -598,8 +598,8 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         public void SetShapeAndHoleIndex()
         {
-            List<IDrawObject> list = [.. DataModel.ActiveDrawingObjects.Where(drawObject2 => ((CAMShapeTool)drawObject2).HasHoles)];
-            List<IDrawObject> drawObjects = [.. DataModel.ActiveDrawingObjects.Where(drawObject3 => drawObject3.IsCopyAsArrayObject)];
+            List<IDrawObject> list = [.. DataModel.ActiveDrawingObjects.Where(secondDrawObject => ((CAMShapeTool)secondDrawObject).HasHoles)];
+            List<IDrawObject> drawObjects = [.. DataModel.ActiveDrawingObjects.Where(thirdDrawObject => thirdDrawObject.IsCopyAsArrayObject)];
             for (int num = 0; num < list.Count; num++)
             {
                 int shapeIndex = num;
@@ -639,14 +639,14 @@ namespace SteelsFab.CadCam.CAM.Canvases
         {
         }
 
-        public new void SetSizeOfCanvas(SizeF size0)
+        public new void SetSizeOfCanvas(SizeF size)
         {
-            base.SetSizeOfCanvas(size0);
-            Height = size0.Height;
-            Width = size0.Width;
+            base.SetSizeOfCanvas(size);
+            Height = size.Height;
+            Width = size.Width;
             Configuration configuration = Configuration.GetConfiguration();
-            configuration.SheetHeight = size0.Height;
-            configuration.SheetWidth = size0.Width;
+            configuration.SheetHeight = size.Height;
+            configuration.SheetWidth = size.Width;
             Configuration.Save(configuration);
             Configuration.ReadAndUpdateLastJobConfig();
             if (DirectXCanvas is CamCanvasControl surface)
@@ -805,13 +805,13 @@ namespace SteelsFab.CadCam.CAM.Canvases
             RotationHelper.RotateParts(this, camShapes, rotationAngle);
         }
 
-        public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0, bool isUndo)
+        public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool>? items, bool isUndo)
         {
-            if (ienumerable0 == null)
+            if (items == null)
             {
                 return;
             }
-            foreach (CAMShapeTool item in ienumerable0)
+            foreach (CAMShapeTool item in items)
             {
                 if (item.Data == null)
                 {
@@ -831,13 +831,13 @@ namespace SteelsFab.CadCam.CAM.Canvases
             UpdateShapesToMultiSheetDirectory();
         }
 
-        public void RaiseOnUndoRedoConnectedPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0)
+        public void RaiseOnUndoRedoConnectedPartsQuantityChanged(IEnumerable<CAMShapeTool>? items)
         {
-            if (ienumerable0 == null)
+            if (items == null)
             {
                 return;
             }
-            using (IEnumerator<CAMShapeTool> enumerator = ienumerable0.GetEnumerator())
+            using (IEnumerator<CAMShapeTool> enumerator = items.GetEnumerator())
             {
                 while (enumerator.MoveNext())
                 {
@@ -921,9 +921,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     {
                         CanvasCommandHelper.MoveExceptOuter(camShape, unitPoint);
                     });
-                    MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camShape5 =>
+                    MCommandHelper.ShadowCopyOfCAMShapes.ForEach(otherCamShape =>
                     {
-                        CanvasCommandHelper.MoveExceptOuter(camShape5, otherUnitPoint);
+                        CanvasCommandHelper.MoveExceptOuter(otherCamShape, otherUnitPoint);
                     });
                     if (command == CommonEnums.ECommandType.Copy)
                     {
@@ -983,20 +983,20 @@ namespace SteelsFab.CadCam.CAM.Canvases
             DataModel?.RemoveSelectedObjects();
         }
 
-        public void AddRemnant(RemnantTool? remnantTool0, bool captureUndo = false)
+        public void AddRemnant(RemnantTool? remnantTool, bool captureUndo = false)
         {
-            if (remnantTool0 == null)
+            if (remnantTool == null)
             {
                 return;
             }
             List<RemnantTool> remnantShapes = RemnantShapes ??= [];
-            if (!remnantShapes.Contains(remnantTool0))
+            if (!remnantShapes.Contains(remnantTool))
             {
-                remnantShapes.Add(remnantTool0);
+                remnantShapes.Add(remnantTool);
                 DataModel.ActiveLayer.IsDirty = true;
                 if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UndoRedoRemnantAdd undoRedoRemnantAdd = new(remnantTool0, remnantShapes.IndexOf(remnantTool0));
+                    UndoRedoRemnantAdd undoRedoRemnantAdd = new(remnantTool, remnantShapes.IndexOf(remnantTool));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoRemnantAdd);
                 }
             }
@@ -1021,17 +1021,17 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void DeleteRemnant(RemnantTool remnantTool0, bool captureUndo = false)
+        public void DeleteRemnant(RemnantTool remnantTool, bool captureUndo = false)
         {
-            if (remnantTool0 != null && RemnantShapes is { Count: > 0 } remnantShapes)
+            if (remnantTool != null && RemnantShapes is { Count: > 0 } remnantShapes)
             {
                 if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UndoRedoRemnantRemove undoRedoRemnantRemove = new(remnantTool0, remnantShapes.IndexOf(remnantTool0));
+                    UndoRedoRemnantRemove undoRedoRemnantRemove = new(remnantTool, remnantShapes.IndexOf(remnantTool));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoRemnantRemove);
                 }
                 RemnantShape = null;
-                _ = remnantShapes.Remove(remnantTool0);
+                _ = remnantShapes.Remove(remnantTool);
                 DataModel.ActiveLayer.IsDirty = true;
             }
         }
@@ -1059,18 +1059,18 @@ namespace SteelsFab.CadCam.CAM.Canvases
             RemnantShapes = null;
         }
 
-        public void LoadRemnantFromSheetInfo(SheetInfo sheetInfo0)
+        public void LoadRemnantFromSheetInfo(SheetInfo sheetInfo)
         {
-            ArgumentNullException.ThrowIfNull(sheetInfo0);
-            RemnantShape = sheetInfo0.RemnantTool;
-            RemnantShapes = sheetInfo0.RemnantTools;
+            ArgumentNullException.ThrowIfNull(sheetInfo);
+            RemnantShape = sheetInfo.RemnantTool;
+            RemnantShapes = sheetInfo.RemnantTools;
             if (RemnantShape is { } remnantShape)
             {
                 List<RemnantTool> remnantShapes = RemnantShapes ??= [];
                 remnantShapes.Add(remnantShape);
                 RemnantShape = null;
             }
-            RemanantMarkingTexts = sheetInfo0.RemnantTextMarkTools;
+            RemanantMarkingTexts = sheetInfo.RemnantTextMarkTools;
         }
 
         public void CalculateRemnantSheetArea()
@@ -1109,32 +1109,32 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void AddTextMark(TextMarkTool? textMarkTool0, bool captureUndo = false)
+        public void AddTextMark(TextMarkTool? textMarkTool, bool captureUndo = false)
         {
-            if (textMarkTool0 != null)
+            if (textMarkTool != null)
             {
                 List<TextMarkTool> remanantMarkingTexts = RemanantMarkingTexts ??= [];
-                remanantMarkingTexts.Add(textMarkTool0);
+                remanantMarkingTexts.Add(textMarkTool);
                 DataModel.ActiveLayer.IsDirty = true;
                 if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UndoRedoTextMarkAdd undoRedoTextMarkAdd = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
+                    UndoRedoTextMarkAdd undoRedoTextMarkAdd = new(textMarkTool, remanantMarkingTexts.IndexOf(textMarkTool));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoTextMarkAdd);
                 }
             }
         }
 
-        public void CreateRemnantMarkingTexts(StockSheetInfo? stockSheetInfo0 = null)
+        public void CreateRemnantMarkingTexts(StockSheetInfo? stockSheetInfo = null)
         {
             if (StockSheetId == -1)
             {
                 return;
             }
-            if (stockSheetInfo0 == null && StockSheetId != -1)
+            if (stockSheetInfo == null && StockSheetId != -1)
             {
-                stockSheetInfo0 = StockManager.GetStockSheetInfo();
+                stockSheetInfo = StockManager.GetStockSheetInfo();
             }
-            if (stockSheetInfo0 is StockUsedSheetInfo stockUsedSheetInfo)
+            if (stockSheetInfo is StockUsedSheetInfo stockUsedSheetInfo)
             {
                 List<RemnantTextMarkInfo>? remnantMarkingTexts = stockUsedSheetInfo.RemnantMarkingTexts;
                 if (!remnantMarkingTexts.IsNullOrEmpty())
@@ -1145,16 +1145,16 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void DeleteTextMarkShape(TextMarkTool textMarkTool0, bool captureUndo = false)
+        public void DeleteTextMarkShape(TextMarkTool textMarkTool, bool captureUndo = false)
         {
-            if (textMarkTool0 != null && RemanantMarkingTexts is { Count: > 0 } remanantMarkingTexts)
+            if (textMarkTool != null && RemanantMarkingTexts is { Count: > 0 } remanantMarkingTexts)
             {
                 if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
-                    UndoRedoTextMarkRemove undoRedoTextMarkRemove = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
+                    UndoRedoTextMarkRemove undoRedoTextMarkRemove = new(textMarkTool, remanantMarkingTexts.IndexOf(textMarkTool));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoTextMarkRemove);
                 }
-                _ = remanantMarkingTexts.Remove(textMarkTool0);
+                _ = remanantMarkingTexts.Remove(textMarkTool);
                 DataModel.ActiveLayer.IsDirty = true;
             }
         }
@@ -1260,9 +1260,9 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     if (newDrawingObject != null)
                     {
                         snapPoints = drawObject.GetSnapPoints(snapPointMode, this, snapPointSettings, mousePoint, newDrawingObject);
-                        if (snapPoints?.Any(snapPoint2 => snapPoint2 is PerpendicularSnapPoint) == true)
+                        if (snapPoints?.Any(otherSnapPoint => otherSnapPoint is PerpendicularSnapPoint) == true)
                         {
-                            _ = snapPoints.RemoveAll(snapPoint3 => snapPoint3 is not PerpendicularSnapPoint);
+                            _ = snapPoints.RemoveAll(secondSnapPoint => secondSnapPoint is not PerpendicularSnapPoint);
                         }
                     }
                 }

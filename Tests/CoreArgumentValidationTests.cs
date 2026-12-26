@@ -517,7 +517,7 @@ namespace SteelsFab.Tests
             toolPath.Add(new OuterCloseShapeLeadPoint { OriginalDrawObject = contour, CamShape = part });
             ArgumentNullException rotateError = Assert.Throws<ArgumentNullException>(() =>
                 toolPath.RotateLeadPoints(null!, null!, 0, default, false));
-            Assert.Equal("wpfcamCanvas0", rotateError.ParamName);
+            Assert.Equal("camCanvas", rotateError.ParamName);
             _ = Assert.Throws<ArgumentNullException>(() =>
                 toolPath.MirrorLeadPoints(null!, CommonEnums.EFlipType.XFlip, null!));
         }

@@ -158,8 +158,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (MaterialTypeId < 1)
             {
-                MaterialTypeDataProvider materialTypeDataProvider2 = MaterialTypeDataProvider.Instance;
-                DataView materialTypes = materialTypeDataProvider2.GetMaterialTypes(MaterialId);
+                MaterialTypeDataProvider otherMaterialTypeDataProvider = MaterialTypeDataProvider.Instance;
+                DataView materialTypes = otherMaterialTypeDataProvider.GetMaterialTypes(MaterialId);
                 if (materialTypes != null && materialTypes.Count > 0)
                 {
                     MaterialTypeId = materialTypes[0]["MaterialTypeId"].ConvertToInt32Safe();

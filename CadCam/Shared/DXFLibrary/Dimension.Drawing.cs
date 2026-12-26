@@ -8,9 +8,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public IDrawObject? Object2 { get; set; }
 
-        public void SetData(CommonEnums.DimensionType dimensionType1)
+        public void SetData(CommonEnums.DimensionType dimensionType)
         {
-            switch (dimensionType1)
+            switch (dimensionType)
             {
                 case CommonEnums.DimensionType.Angular:
                     {

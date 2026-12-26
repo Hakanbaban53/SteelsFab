@@ -293,21 +293,21 @@ namespace SteelsFab.CadCam.CAD.Commands
             };
         }
 
-        private bool RoundLineArc3Corner(LineTool line, Arc3Tool arc3, double radius)
+        private bool RoundLineArc3Corner(LineTool line, Arc3Tool otherArc, double radius)
         {
-            ArcTool arc = ArcTool.GetArc(arc3.Arc3Param.GetArcParameter());
+            ArcTool arc = ArcTool.GetArc(otherArc.Arc3Param.GetArcParameter());
             bool rounded;
             if (rounded = RoundLineArcCorner(line, arc, radius))
             {
-                if (arc3.Arc3Param.Direction == CommonEnums.EArc3PDirection.kCCW)
+                if (otherArc.Arc3Param.Direction == CommonEnums.EArc3PDirection.kCCW)
                 {
-                    arc3.Arc3Param.StartAngle = arc.ArcParam.StartAngle;
-                    arc3.Arc3Param.EndAngle = arc.ArcParam.EndAngle;
+                    otherArc.Arc3Param.StartAngle = arc.ArcParam.StartAngle;
+                    otherArc.Arc3Param.EndAngle = arc.ArcParam.EndAngle;
                 }
                 else
                 {
-                    arc3.Arc3Param.StartAngle = arc.ArcParam.EndAngle;
-                    arc3.Arc3Param.EndAngle = arc.ArcParam.StartAngle;
+                    otherArc.Arc3Param.StartAngle = arc.ArcParam.EndAngle;
+                    otherArc.Arc3Param.EndAngle = arc.ArcParam.StartAngle;
                 }
             }
             return rounded;

@@ -44,12 +44,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint fourthUnitPoint = secondLine.LineParam.StartPoint;
             UnitPoint endPoint = secondLine.LineParam.EndPoint;
             CommonDimensionHelper.DecideLineStartPointEndPoint(ref fourthUnitPoint, ref endPoint);
-            LineTool line2 = LineTool.GetLine(new LineParameter(fourthUnitPoint, endPoint));
-            if (Convert.ToInt32(line.LineParam.Angle) % 180 == Convert.ToInt32(line2.LineParam.Angle) % 180)
+            LineTool fifthLine = LineTool.GetLine(new LineParameter(fourthUnitPoint, endPoint));
+            if (Convert.ToInt32(line.LineParam.Angle) % 180 == Convert.ToInt32(fifthLine.LineParam.Angle) % 180)
             {
                 return list;
             }
-            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
+            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, fifthLine.LineParam.StartPoint, fifthLine.LineParam.EndPoint, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (unitPoint.IsEmpty)
             {
                 return list;
@@ -60,11 +60,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 line.RotateShape(180.0, line.GetCenterPoint());
             }
-            double secondStartDistance = PointHelper.Distance(unitPoint, line2.LineParam.StartPoint);
-            double secondEndDistance = PointHelper.Distance(unitPoint, line2.LineParam.EndPoint);
+            double secondStartDistance = PointHelper.Distance(unitPoint, fifthLine.LineParam.StartPoint);
+            double secondEndDistance = PointHelper.Distance(unitPoint, fifthLine.LineParam.EndPoint);
             if (!(secondStartDistance < secondEndDistance) && 0 == 0)
             {
-                line2.RotateShape(180.0, line2.GetCenterPoint());
+                fifthLine.RotateShape(180.0, fifthLine.GetCenterPoint());
             }
             LineTool? otherLine = null;
             bool flag = LineHelper.IsPointInLine(line.LineParam, unitPoint, 0.0);
@@ -75,12 +75,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 otherLine = LineTool.GetLine(new LineParameter(unitPoint, line.LineParam.StartPoint));
             }
             LineTool? thirdLine = null;
-            bool isPointInLine = LineHelper.IsPointInLine(line2.LineParam, unitPoint, 0.0);
-            LineTool fourthLine = (LineTool)line2.Clone();
-            fourthLine.RotateShape(180.0, isPointInLine ? line2.LineParam.StartPoint : unitPoint);
+            bool isPointInLine = LineHelper.IsPointInLine(fifthLine.LineParam, unitPoint, 0.0);
+            LineTool fourthLine = (LineTool)fifthLine.Clone();
+            fourthLine.RotateShape(180.0, isPointInLine ? fifthLine.LineParam.StartPoint : unitPoint);
             if (isPointInLine)
             {
-                thirdLine = LineTool.GetLine(new LineParameter(unitPoint, line2.LineParam.StartPoint));
+                thirdLine = LineTool.GetLine(new LineParameter(unitPoint, fifthLine.LineParam.StartPoint));
             }
             List<AngleLineInfo> angleLineInfos = [];
             AngleLineInfo @class = new()
@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             angleLineInfos.Add(item);
             AngleLineInfo class3 = new()
             {
-                Line = line2,
+                Line = fifthLine,
                 HasOppositeLine = false
             };
             item = class3;
@@ -121,8 +121,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 int followingIndex = (index + 1) % angleLineInfos.Count;
                 double angle = angleLineInfos[index].Line.LineParam.Angle;
-                double angle2 = angleLineInfos[followingIndex].Line.LineParam.Angle;
-                if (mouseAngle > angle && mouseAngle < angle2)
+                double otherAngle = angleLineInfos[followingIndex].Line.LineParam.Angle;
+                if (mouseAngle > angle && mouseAngle < otherAngle)
                 {
                     firstLineIndex = index;
                     secondLineIndex = followingIndex;
@@ -134,16 +134,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 secondLineIndex = 0;
             }
             double radius = PointHelper.Distance(unitPoint, mousePoint);
-            double angle3 = angleLineInfos[firstLineIndex].Line.LineParam.Angle;
-            double angle4 = angleLineInfos[secondLineIndex].Line.LineParam.Angle;
-            angle4 = (angle4 < angle3) ? (angle4 + 360.0) : angle4;
-            double angleDegrees = Math.Round(Math.Abs(angle3 - angle4), 0);
+            double secondAngle = angleLineInfos[firstLineIndex].Line.LineParam.Angle;
+            double thirdAngle = angleLineInfos[secondLineIndex].Line.LineParam.Angle;
+            thirdAngle = (thirdAngle < secondAngle) ? (thirdAngle + 360.0) : thirdAngle;
+            double angleDegrees = Math.Round(Math.Abs(secondAngle - thirdAngle), 0);
             CurveParameter curveParameter = new(unitPoint, radius, angleLineInfos[firstLineIndex].Line.LineParam.Angle, angleLineInfos[secondLineIndex].Line.LineParam.Angle)
             {
                 Direction = CommonEnums.EArc3PDirection.kCCW
             };
-            CurveParameter curveParameter2 = curveParameter;
-            CurveTool curve = CurveTool.GetCurve(curveParameter2);
+            CurveParameter secondCurveParameter = curveParameter;
+            CurveTool curve = CurveTool.GetCurve(secondCurveParameter);
             dimensionParameter.ArcCenterPoint = curve.CurveParam.ArcCenter;
             if (!angleLineInfos[firstLineIndex].HasOppositeLine)
             {
@@ -153,15 +153,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     double endRadius = PointHelper.Distance(unitPoint, angleLineInfos[firstLineIndex].Line.LineParam.EndPoint);
                     if (radius < startRadius)
                     {
-                        LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
-                        list.Add(line3);
-                        AddReferencedLine(dimensionParameter, line3);
+                        LineTool sixthLine = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
+                        list.Add(sixthLine);
+                        AddReferencedLine(dimensionParameter, sixthLine);
                     }
                     else if (radius > endRadius)
                     {
-                        LineTool line4 = LineTool.GetLine(new LineParameter(angleLineInfos[firstLineIndex].Line.LineParam.EndPoint, curve.CurveParam.StartPoint));
-                        list.Add(line4);
-                        AddReferencedLine(dimensionParameter, line4);
+                        LineTool seventhLine = LineTool.GetLine(new LineParameter(angleLineInfos[firstLineIndex].Line.LineParam.EndPoint, curve.CurveParam.StartPoint));
+                        list.Add(seventhLine);
+                        AddReferencedLine(dimensionParameter, seventhLine);
                     }
                 }
             }
@@ -169,16 +169,16 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 if (radius > startExtension.LineParam.Length)
                 {
-                    LineTool line5 = LineTool.GetLine(new LineParameter(angleLineInfos[firstLineIndex].Line.LineParam.StartPoint, curve.CurveParam.StartPoint));
-                    list.Add(line5);
-                    AddReferencedLine(dimensionParameter, line5);
+                    LineTool eighthLine = LineTool.GetLine(new LineParameter(angleLineInfos[firstLineIndex].Line.LineParam.StartPoint, curve.CurveParam.StartPoint));
+                    list.Add(eighthLine);
+                    AddReferencedLine(dimensionParameter, eighthLine);
                 }
             }
             else
             {
-                LineTool line6 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
-                list.Add(line6);
-                AddReferencedLine(dimensionParameter, line6);
+                LineTool ninthLine = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
+                list.Add(ninthLine);
+                AddReferencedLine(dimensionParameter, ninthLine);
             }
             if (!angleLineInfos[secondLineIndex].HasOppositeLine)
             {
@@ -188,15 +188,15 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     double secondEndRadius = PointHelper.Distance(unitPoint, angleLineInfos[secondLineIndex].Line.LineParam.EndPoint);
                     if (radius < secondStartRadius)
                     {
-                        LineTool line7 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
-                        list.Add(line7);
-                        AddReferencedLine(dimensionParameter, line7);
+                        LineTool tenthLine = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
+                        list.Add(tenthLine);
+                        AddReferencedLine(dimensionParameter, tenthLine);
                     }
                     else if (radius > secondEndRadius)
                     {
-                        LineTool line8 = LineTool.GetLine(new LineParameter(angleLineInfos[secondLineIndex].Line.LineParam.EndPoint, curve.CurveParam.EndPoint));
-                        list.Add(line8);
-                        AddReferencedLine(dimensionParameter, line8);
+                        LineTool eleventhLine = LineTool.GetLine(new LineParameter(angleLineInfos[secondLineIndex].Line.LineParam.EndPoint, curve.CurveParam.EndPoint));
+                        list.Add(eleventhLine);
+                        AddReferencedLine(dimensionParameter, eleventhLine);
                     }
                 }
             }
@@ -204,9 +204,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 if (radius > endExtension.LineParam.Length)
                 {
-                    LineTool line9 = LineTool.GetLine(new LineParameter(angleLineInfos[secondLineIndex].Line.LineParam.StartPoint, curve.CurveParam.EndPoint));
-                    list.Add(line9);
-                    AddReferencedLine(dimensionParameter, line9);
+                    LineTool twelfthLine = LineTool.GetLine(new LineParameter(angleLineInfos[secondLineIndex].Line.LineParam.StartPoint, curve.CurveParam.EndPoint));
+                    list.Add(twelfthLine);
+                    AddReferencedLine(dimensionParameter, twelfthLine);
                 }
             }
             else
@@ -216,9 +216,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 AddReferencedLine(dimensionParameter, line10);
             }
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
-            LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, CommonDimensionHelper.ArrowAngle, num);
-            LineTool arrowLine3 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, CommonDimensionHelper.ArrowAngle, num);
-            LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
+            LineTool otherArrowLine = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, CommonDimensionHelper.ArrowAngle, num);
+            LineTool secondArrowLine = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, CommonDimensionHelper.ArrowAngle, num);
+            LineTool thirdArrowLine = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
             string text = $"{angleDegrees} {'°'}";
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
             UnitPoint firstPoint = new(curve.CurveParam.ArcCenter.X - (textBoundingBox.Width / 2.0), curve.CurveParam.ArcCenter.Y + (textBoundingBox.Height / 2.0));
@@ -230,13 +230,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 Direction = CommonEnums.EArc3PDirection.kCCW
             };
-            CurveTool curve2 = CurveTool.GetCurve(otherCurveParameter);
-            double endAngle2 = centerAngle + (arcSweepAngle / 2.0);
-            CurveParameter thirdCurveParameter = new(unitPoint, radius, curve.CurveParam.EndAngle, endAngle2)
+            CurveTool otherCurve = CurveTool.GetCurve(otherCurveParameter);
+            double otherEndAngle = centerAngle + (arcSweepAngle / 2.0);
+            CurveParameter thirdCurveParameter = new(unitPoint, radius, curve.CurveParam.EndAngle, otherEndAngle)
             {
                 Direction = CommonEnums.EArc3PDirection.kCW
             };
-            CurveTool curve3 = CurveTool.GetCurve(thirdCurveParameter);
+            CurveTool secondCurve = CurveTool.GetCurve(thirdCurveParameter);
             double curveLenght = ArcHelper.GetCurveLenght(curve.CurveParam);
             if (curveLenght < textBoundingBox.Width + (2.0 * connectingLineMinLength))
             {
@@ -248,33 +248,33 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     num = halfRemaining / 4.0;
                     dimensionTextGuideLineLength = halfRemaining / 2.0;
                 }
-                double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(radius, connectingLineMinLength);
-                double startAngle = curve2.CurveParam.StartAngle - arcSweepAngle2;
-                CurveParameter fourthCurveParameter = new(unitPoint, radius, startAngle, curve2.CurveParam.StartAngle)
+                double otherArcSweepAngle = ArcHelper.GetArcSweepAngle(radius, connectingLineMinLength);
+                double startAngle = otherCurve.CurveParam.StartAngle - otherArcSweepAngle;
+                CurveParameter fourthCurveParameter = new(unitPoint, radius, startAngle, otherCurve.CurveParam.StartAngle)
                 {
                     Direction = CommonEnums.EArc3PDirection.kCCW
                 };
-                curve2 = CurveTool.GetCurve(fourthCurveParameter);
+                otherCurve = CurveTool.GetCurve(fourthCurveParameter);
                 arrowLine.RotateShape(180.0, curve.CurveParam.StartPoint);
                 arrowLine.LineParam.Length = num;
-                arrowLine2.RotateShape(180.0, curve.CurveParam.StartPoint);
-                arrowLine2.LineParam.Length = num;
-                double startAngle2 = curve3.CurveParam.StartAngle + arcSweepAngle2;
-                CurveParameter curveParameter5 = new(unitPoint, radius, startAngle2, curve3.CurveParam.StartAngle)
+                otherArrowLine.RotateShape(180.0, curve.CurveParam.StartPoint);
+                otherArrowLine.LineParam.Length = num;
+                double otherStartAngle = secondCurve.CurveParam.StartAngle + otherArcSweepAngle;
+                CurveParameter fifthCurveParameter = new(unitPoint, radius, otherStartAngle, secondCurve.CurveParam.StartAngle)
                 {
                     Direction = CommonEnums.EArc3PDirection.kCW
                 };
-                curve3 = CurveTool.GetCurve(curveParameter5);
-                arrowLine3.RotateShape(180.0, curve.CurveParam.EndPoint);
-                arrowLine3.LineParam.Length = num;
-                arrowLine4.RotateShape(180.0, curve.CurveParam.EndPoint);
-                arrowLine4.LineParam.Length = num;
+                secondCurve = CurveTool.GetCurve(fifthCurveParameter);
+                secondArrowLine.RotateShape(180.0, curve.CurveParam.EndPoint);
+                secondArrowLine.LineParam.Length = num;
+                thirdArrowLine.RotateShape(180.0, curve.CurveParam.EndPoint);
+                thirdArrowLine.LineParam.Length = num;
                 double textRotation = 0.0;
-                if (curve2.CurveParam.StartAngle is not 0.0 and not 180.0)
+                if (otherCurve.CurveParam.StartAngle is not 0.0 and not 180.0)
                 {
-                    if (curve2.CurveParam.StartAngle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
+                    if (otherCurve.CurveParam.StartAngle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
-                        if (curve2.CurveParam.StartAngle is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
+                        if (otherCurve.CurveParam.StartAngle is (> 90.0 and < 180.0) or (> 180.0 and < 270.0))
                         {
                             textRotation = 180.0;
                         }
@@ -288,8 +288,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     textRotation = 90.0;
                 }
-                UnitPoint p = HitUtil.LineEndpoint(curve2.CurveParam.StartPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTextGuideLineLength, isRounded: false);
-                LineParameter lineParameter = new(curve2.CurveParam.StartPoint, p);
+                UnitPoint p = HitUtil.LineEndpoint(otherCurve.CurveParam.StartPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTextGuideLineLength, isRounded: false);
+                LineParameter lineParameter = new(otherCurve.CurveParam.StartPoint, p);
                 LineTool line11 = LineTool.GetLine(lineParameter);
                 if (textRotation == 0.0)
                 {
@@ -306,12 +306,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 textParameter.FirstPoint = firstPoint;
                 list.Add(line11);
             }
-            list.Add(curve2);
-            list.Add(curve3);
+            list.Add(otherCurve);
+            list.Add(secondCurve);
             list.Add(arrowLine);
-            list.Add(arrowLine2);
-            list.Add(arrowLine3);
-            list.Add(arrowLine4);
+            list.Add(otherArrowLine);
+            list.Add(secondArrowLine);
+            list.Add(thirdArrowLine);
             list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter));
             return list;
         }

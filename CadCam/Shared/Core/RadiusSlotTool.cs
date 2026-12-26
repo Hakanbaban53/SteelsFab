@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     return PointToEdit;
                 }
             }
-            foreach (ArcTool arc in RadiusSlotParameter.DrawingObjects.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
+            foreach (ArcTool arc in RadiusSlotParameter.DrawingObjects.Where(otherDrawObject => otherDrawObject.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
             {
                 int hitIndex = arc.IsHitPoint(canvas, pointToCheck);
                 if (hitIndex > 0)
@@ -181,9 +181,9 @@ namespace SteelsFab.CadCam.Shared.Core
             });
         }
 
-        public static RadiusSlotTool GetRadiusSlot(RadiusSlotParameter radiusSlotParameter0)
+        public static RadiusSlotTool GetRadiusSlot(RadiusSlotParameter radiusSlotParameter)
         {
-            return new RadiusSlotTool(radiusSlotParameter0);
+            return new RadiusSlotTool(radiusSlotParameter);
         }
 
         private RadiusSlotTool(RadiusSlotParameter radiusSlotParameter)

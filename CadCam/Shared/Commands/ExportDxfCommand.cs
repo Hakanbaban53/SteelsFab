@@ -49,23 +49,23 @@ namespace SteelsFab.CadCam.Shared.Commands
                 outputDirectory = ExportDirectory ?? throw new UnreachableException("ExportDirectory has no value.");
                 outputFilePrefix = ExportFileNameOnly;
             }
-            SheetHelper.ExecuteOnSheets(camCanvas, (camCanvas2, sheetInfo, sheetIndex, flag) =>
+            SheetHelper.ExecuteOnSheets(camCanvas, (otherCamCanvas, sheetInfo, sheetIndex, flag) =>
             {
                 string filePath = Path.Combine(outputDirectory, $"{outputFilePrefix}.dxf");
                 if (flag)
                 {
-                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, camCanvas2);
+                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, otherCamCanvas);
                     camCanvas.RebuildCanvasGeometry();
-                    filePath = GenerateFileNameToSave(camCanvas2, outputFilePrefix, sheetIndex, flag, "dxf", sheetInfo);
+                    filePath = GenerateFileNameToSave(otherCamCanvas, outputFilePrefix, sheetIndex, flag, "dxf", sheetInfo);
                 }
-                WriteDxfFile(camCanvas2, filePath);
-            }, (camCanvas3, sheetInfo2, sheetIndex2) =>
+                WriteDxfFile(otherCamCanvas, filePath);
+            }, (secondCamCanvas, otherSheetInfo, otherSheetIndex) =>
             {
-                SheetHelper.LoadCanvasFromSheetInfo(sheetInfo2, camCanvas3);
+                SheetHelper.LoadCanvasFromSheetInfo(otherSheetInfo, secondCamCanvas);
                 camCanvas.RebuildCanvasGeometry();
-                bool isMultiple = camCanvas3.MultiSheetFileNames.Count > 1;
-                string fileNameToSave = GenerateFileNameToSave(camCanvas3, outputFilePrefix, sheetIndex2, isMultiple, "dxf", sheetInfo2);
-                WriteDxfFile(camCanvas3, fileNameToSave);
+                bool isMultiple = secondCamCanvas.MultiSheetFileNames.Count > 1;
+                string fileNameToSave = GenerateFileNameToSave(secondCamCanvas, outputFilePrefix, otherSheetIndex, isMultiple, "dxf", otherSheetInfo);
+                WriteDxfFile(secondCamCanvas, fileNameToSave);
             }, isSequential: true);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);

@@ -9,30 +9,30 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
         }
 
-        public void AddBlock(Block block0)
+        public void AddBlock(Block block)
         {
-            _ = ChildElements.Add(block0);
+            _ = ChildElements.Add(block);
         }
 
-        public static Blocks ReadBlocks(Reader reader0, Blocks blocks0)
+        public static Blocks ReadBlocks(Reader reader, Blocks blocks)
         {
-            System.ArgumentNullException.ThrowIfNull(reader0);
-            System.ArgumentNullException.ThrowIfNull(blocks0);
+            System.ArgumentNullException.ThrowIfNull(reader);
+            System.ArgumentNullException.ThrowIfNull(blocks);
             while (true)
             {
-                if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.EDXFSections.BLOCK))
+                if (reader.IsStartElement() && reader.IsSectionByNextLine(CommonEnums.EDXFSections.BLOCK))
                 {
-                    reader0.IncreaseCurrentLineNumberBy2();
-                    blocks0.AddBlock(Block.ReadBlock(reader0));
+                    reader.IncreaseCurrentLineNumberBy2();
+                    blocks.AddBlock(Block.ReadBlock(reader));
                 }
-                if (reader0.IsEndSection())
+                if (reader.IsEndSection())
                 {
                     break;
                 }
-                reader0.ThrowExceptionIfEOFBeforeExpected();
-                reader0.IncreaseCurrentLineNumberBy1();
+                reader.ThrowExceptionIfEOFBeforeExpected();
+                reader.IncreaseCurrentLineNumberBy1();
             }
-            return blocks0;
+            return blocks;
         }
     }
 }

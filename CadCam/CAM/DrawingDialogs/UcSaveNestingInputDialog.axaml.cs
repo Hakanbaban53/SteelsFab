@@ -15,9 +15,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             LoadText();
         }
 
-        public UcSaveNestingInputDialog(SheetFileName sheetFileName1) : this()
+        public UcSaveNestingInputDialog(SheetFileName sheetFileName) : this()
         {
-            SheetFileName = sheetFileName1;
+            SheetFileName = sheetFileName;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)

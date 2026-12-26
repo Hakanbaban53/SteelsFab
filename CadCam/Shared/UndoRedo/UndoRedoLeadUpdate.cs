@@ -6,10 +6,10 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoLeadUpdate(LeadPoint leadPoint0, int index) : IUndoRedoBase, IUndoRedoLeadBase
+    internal class UndoRedoLeadUpdate(LeadPoint leadPoint, int index) : IUndoRedoBase, IUndoRedoLeadBase
     {
         [ProtoMember(1, AsReference = true)]
-        private LeadPoint _oldLeadPoint = leadPoint0;
+        private LeadPoint _oldLeadPoint = leadPoint;
 
         [ProtoMember(2, AsReference = true)]
         private LeadPoint? _newLeadPoint;

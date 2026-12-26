@@ -148,8 +148,8 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         Units = item.TextInputParameter.Units,
                         VectorTextType = item.TextInputParameter.VectorTextType
                     };
-                    VectorTextParam vectorTextParam2 = vectorTextParam;
-                    drawObjects = CreateTextObjects(location, vectorTextParam2);
+                    VectorTextParam otherVectorTextParam = vectorTextParam;
+                    drawObjects = CreateTextObjects(location, otherVectorTextParam);
                     if (drawObjects.IsNullOrEmpty())
                     {
                         return null;

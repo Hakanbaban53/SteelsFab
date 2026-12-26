@@ -8,9 +8,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public List<IDrawObject> ShapesToCheck { get; protected set; }
 
-        protected ErrorToolData(ErrorToolType errorToolType1)
+        protected ErrorToolData(ErrorToolType errorToolType)
         {
-            Type = errorToolType1;
+            Type = errorToolType;
             ShapesToCheck = [];
         }
     }

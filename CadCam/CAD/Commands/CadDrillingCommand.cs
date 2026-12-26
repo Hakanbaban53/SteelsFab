@@ -6,7 +6,7 @@ using SteelsFab.CadCam.Shared.Commands;
 namespace SteelsFab.CadCam.CAD.Commands
 {
     // Marks each circle with a point: a marking point for drilling, an open shape point for piercing before drilling.
-    internal class CadDrillingCommand(MarkingCommandArgs markingCommandArgs0, CommonEnums.EOperationMode pointMode) : CadMarkShapeCommand(markingCommandArgs0)
+    internal class CadDrillingCommand(MarkingCommandArgs markingCommandArgs, CommonEnums.EOperationMode pointMode) : CadMarkShapeCommand(markingCommandArgs)
     {
         protected override List<IDrawObject> CreateMarks(IReadOnlyList<CircleTool> circles)
         {

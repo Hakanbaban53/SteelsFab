@@ -87,7 +87,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     return PointToEdit;
                 }
             }
-            foreach (ArcTool arc in OvalParam.DrawingObjects.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
+            foreach (ArcTool arc in OvalParam.DrawingObjects.Where(otherDrawObject => otherDrawObject.ObjectType == CommonEnums.EShape.Arc).Cast<ArcTool>())
             {
                 int hitIndex = arc.IsHitPoint(canvas, pointToCheck);
                 if (hitIndex > 0)
@@ -190,9 +190,9 @@ namespace SteelsFab.CadCam.Shared.Core
             OvalParam.Angle += degree;
         }
 
-        public static OvalTool GetOval(OvalParameter ovalParameter0)
+        public static OvalTool GetOval(OvalParameter ovalParameter)
         {
-            return new OvalTool(ovalParameter0);
+            return new OvalTool(ovalParameter);
         }
 
         private OvalTool(OvalParameter ovalParameter)

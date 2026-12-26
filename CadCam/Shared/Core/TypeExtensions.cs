@@ -164,18 +164,18 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static List<IDrawObject> CloneWithSameId(this IReadOnlyList<IDrawObject> drawObjects)
         {
-            return [.. drawObjects.Select(drawObject2 =>
+            return [.. drawObjects.Select(otherDrawObject =>
             {
-                IDrawObject drawObject = drawObject2.Clone();
-                drawObject.Id = drawObject2.Id;
+                IDrawObject drawObject = otherDrawObject.Clone();
+                drawObject.Id = otherDrawObject.Id;
                 return drawObject;
             })];
         }
 
-        public static void WriteGcodeLine(this StreamWriter streamWriter0, string line)
+        public static void WriteGcodeLine(this StreamWriter streamWriter, string line)
         {
-            ArgumentNullException.ThrowIfNull(streamWriter0);
-            streamWriter0.WriteLine(line);
+            ArgumentNullException.ThrowIfNull(streamWriter);
+            streamWriter.WriteLine(line);
         }
 
         public static bool IsNullOrEmpty([NotNullWhen(false)] this StringBuilder? stringBuilder)
@@ -188,15 +188,15 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Round(value * 100.0, decimals);
         }
 
-        [return: NotNullIfNotNull(nameof(idrawObject0))]
-        public static IDrawObject? CloneDrawingObjectWithSameId(this IDrawObject? idrawObject0)
+        [return: NotNullIfNotNull(nameof(otherDrawObject))]
+        public static IDrawObject? CloneDrawingObjectWithSameId(this IDrawObject? otherDrawObject)
         {
-            if (idrawObject0 == null)
+            if (otherDrawObject == null)
             {
                 return null;
             }
-            IDrawObject drawObject = idrawObject0.Clone();
-            drawObject.Id = idrawObject0.Id;
+            IDrawObject drawObject = otherDrawObject.Clone();
+            drawObject.Id = otherDrawObject.Id;
             return drawObject;
         }
 
@@ -288,21 +288,21 @@ namespace SteelsFab.CadCam.Shared.Core
             return closeShapeTool;
         }
 
-        [return: NotNullIfNotNull(nameof(camshapeTool0))]
-        public static CAMShapeTool? CloneWithSameId(this CAMShapeTool? camshapeTool0)
+        [return: NotNullIfNotNull(nameof(camShapeTool))]
+        public static CAMShapeTool? CloneWithSameId(this CAMShapeTool? camShapeTool)
         {
-            if (camshapeTool0 == null)
+            if (camShapeTool == null)
             {
                 return null;
             }
-            CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool0.Clone();
-            cAMShapeTool.Id = camshapeTool0.Id;
-            cAMShapeTool.UniqueID = camshapeTool0.UniqueID;
-            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloneWithSameId(includeBevels: true);
+            CAMShapeTool cAMShapeTool = (CAMShapeTool)camShapeTool.Clone();
+            cAMShapeTool.Id = camShapeTool.Id;
+            cAMShapeTool.UniqueID = camShapeTool.UniqueID;
+            CloseShapeTool closedShapeOuterLayer = camShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloneWithSameId(includeBevels: true);
             cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer = closedShapeOuterLayer;
-            for (int i = 0; i < camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
+            for (int i = 0; i < camShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
-                CloseShapeTool value = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects[i].CloneWithSameId(includeBevels: true);
+                CloseShapeTool value = camShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i].CloneWithSameId(includeBevels: true);
                 cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i] = value;
             }
             cAMShapeTool.UpdateMeasurementsAndLocation();
@@ -312,33 +312,33 @@ namespace SteelsFab.CadCam.Shared.Core
         [GeneratedRegex(@"\d+")]
         private static partial Regex DigitSequence();
 
-        public static IEnumerable<T> OrderByNatural<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
+        public static IEnumerable<T> OrderByNatural<T>(this IEnumerable<T> items, Func<T, string> func, StringComparer? stringComparer = null)
         {
-            int longestRun = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderBy(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(longestRun, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int longestRun = items.SelectMany(t => DigitSequence().Matches(func(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
+            return items.OrderBy(t2 => DigitSequence().Replace(func(t2), otherMatch => otherMatch.Value.PadLeft(longestRun, '0')), stringComparer ?? StringComparer.CurrentCulture);
         }
 
-        public static IEnumerable<T> OrderByNaturalDescending<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
+        public static IEnumerable<T> OrderByNaturalDescending<T>(this IEnumerable<T> items, Func<T, string> func, StringComparer? stringComparer = null)
         {
-            int longestRun = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderByDescending(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(longestRun, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int longestRun = items.SelectMany(t => DigitSequence().Matches(func(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
+            return items.OrderByDescending(t2 => DigitSequence().Replace(func(t2), otherMatch => otherMatch.Value.PadLeft(longestRun, '0')), stringComparer ?? StringComparer.CurrentCulture);
         }
 
-        public static bool IsNullOrEmpty([NotNullWhen(false)] this ConnectionDataContainer? connectionDataContainer0)
+        public static bool IsNullOrEmpty([NotNullWhen(false)] this ConnectionDataContainer? connectionDataContainer)
         {
-            return connectionDataContainer0?.ConnectionsList.IsNullOrEmpty() ?? true;
+            return connectionDataContainer?.ConnectionsList.IsNullOrEmpty() ?? true;
         }
 
-        public static bool IsNullOrEmpty<T>([NotNullWhen(false)] this IEnumerable<T>? ienumerable0)
+        public static bool IsNullOrEmpty<T>([NotNullWhen(false)] this IEnumerable<T>? items)
         {
-            return ienumerable0 == null || !ienumerable0.Any();
+            return items == null || !items.Any();
         }
 
-        public static List<T> ToList<T>(this T[] gparam0)
+        public static List<T> ToList<T>(this T[] gparam)
         {
             List<T> list = [];
-            ArgumentNullException.ThrowIfNull(gparam0);
-            foreach (T val in gparam0)
+            ArgumentNullException.ThrowIfNull(gparam);
+            foreach (T val in gparam)
             {
                 if (val != null)
                 {
@@ -348,30 +348,30 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static HashSet<T> ToHashSet<T>(this IEnumerable<T> ienumerable0)
+        public static HashSet<T> ToHashSet<T>(this IEnumerable<T> items)
         {
-            HashSet<T> hashSet = [.. ienumerable0];
+            HashSet<T> hashSet = [.. items];
             return hashSet;
         }
 
-        public static bool IsDefault<T>(this T gparam0) where T : struct
+        public static bool IsDefault<T>(this T gparam) where T : struct
         {
-            return gparam0.Equals(default(T));
+            return gparam.Equals(default(T));
         }
 
-        public static bool IsCancelled(this CancellationToken cancellationToken0)
+        public static bool IsCancelled(this CancellationToken cancellationToken)
         {
-            return cancellationToken0.CanBeCanceled && cancellationToken0.IsCancellationRequested;
+            return cancellationToken.CanBeCanceled && cancellationToken.IsCancellationRequested;
         }
 
-        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> drawObjects, params CommonEnums.EShape[] eShape0)
+        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> drawObjects, params CommonEnums.EShape[] shape)
         {
             List<IDrawObject> list = [];
             if (drawObjects.IsNullOrEmpty())
             {
                 return list;
             }
-            HashSet<CommonEnums.EShape> hashSet = [.. eShape0];
+            HashSet<CommonEnums.EShape> hashSet = [.. shape];
             foreach (IDrawObject item in drawObjects)
             {
                 if (!hashSet.Contains(item.ObjectType))
@@ -382,14 +382,14 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> drawObjects, params CommonEnums.EOperationMode[] eOperationMode0)
+        public static List<IDrawObject> ExcludeDrawingObjects(this IReadOnlyList<IDrawObject> drawObjects, params CommonEnums.EOperationMode[] operationMode)
         {
             List<IDrawObject> list = [];
             if (drawObjects.IsNullOrEmpty())
             {
                 return list;
             }
-            HashSet<CommonEnums.EOperationMode> hashSet = [.. eOperationMode0];
+            HashSet<CommonEnums.EOperationMode> hashSet = [.. operationMode];
             foreach (IDrawObject item in drawObjects)
             {
                 if (!hashSet.Contains(item.OperationMode.Mode))
@@ -457,9 +457,9 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static bool IsOnePiercing(this BevelCutProcessType bevelCutProcessType0)
+        public static bool IsOnePiercing(this BevelCutProcessType bevelCutProcessType)
         {
-            return bevelCutProcessType0 == BevelCutProcessType.OnePiercing;
+            return bevelCutProcessType == BevelCutProcessType.OnePiercing;
         }
 
         public static void UpdateParameterAsPerSide(this CloseShapeTool? closeShape, List<IDrawObject> drawObjects)
@@ -490,13 +490,13 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     else if (drawObject is ArcTool)
                     {
-                        if (drawObject.ShapeParam is ArcParameter arcParameter && otherDrawObject.ShapeParam is ArcParameter arcParameter2)
+                        if (drawObject.ShapeParam is ArcParameter arcParameter && otherDrawObject.ShapeParam is ArcParameter otherArcParameter)
                         {
-                            arcParameter2.Radius = arcParameter.Radius;
-                            arcParameter2.CenterPoint = arcParameter.CenterPoint;
-                            arcParameter2.StartAngle = arcParameter.StartAngle;
-                            arcParameter2.EndAngle = arcParameter.EndAngle;
-                            arcParameter2.Direction = arcParameter.Direction;
+                            otherArcParameter.Radius = arcParameter.Radius;
+                            otherArcParameter.CenterPoint = arcParameter.CenterPoint;
+                            otherArcParameter.StartAngle = arcParameter.StartAngle;
+                            otherArcParameter.EndAngle = arcParameter.EndAngle;
+                            otherArcParameter.Direction = arcParameter.Direction;
                         }
                     }
                     else if (drawObject is LineTool && drawObject.ShapeParam is LineParameter lineParameter && otherDrawObject.ShapeParam is LineParameter otherLineParameter)

@@ -566,21 +566,21 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                         MirrorHelper.MirrorCloseShape(axisForFlip, otherCloseShape, eFlipType);
                         otherCloseShape.UpdateMeasurementsAndLocation();
                     }
-                    RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(closeShapes.Cast<IDrawObject>().ToList());
-                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle2);
+                    RectangleF otherBoundingRectangle = RectangleHelper.GetBoundingRectangle(closeShapes.Cast<IDrawObject>().ToList());
+                    UnitPoint otherUnitPoint = RectangleHelper.RectangleCenterPoint(otherBoundingRectangle);
                     UnitPoint offSet = otherUnitPoint - unitPoint;
-                    foreach (CloseShapeTool textMarkCloseShape2 in item.TextMarkToolParam.TextMarkCloseShapes)
+                    foreach (CloseShapeTool otherTextMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
                     {
-                        MirrorHelper.MirrorCloseShapeForHorizontal(textMarkCloseShape2, unitPoint);
-                        textMarkCloseShape2.Move(offSet);
-                        textMarkCloseShape2.UpdateMeasurementsAndLocation();
+                        MirrorHelper.MirrorCloseShapeForHorizontal(otherTextMarkCloseShape, unitPoint);
+                        otherTextMarkCloseShape.Move(offSet);
+                        otherTextMarkCloseShape.UpdateMeasurementsAndLocation();
                     }
                     continue;
                 }
-                foreach (CloseShapeTool textMarkCloseShape3 in item.TextMarkToolParam.TextMarkCloseShapes)
+                foreach (CloseShapeTool secondTextMarkCloseShape in item.TextMarkToolParam.TextMarkCloseShapes)
                 {
-                    MirrorHelper.MirrorCloseShape(axisForFlip, textMarkCloseShape3, eFlipType);
-                    textMarkCloseShape3.UpdateMeasurementsAndLocation();
+                    MirrorHelper.MirrorCloseShape(axisForFlip, secondTextMarkCloseShape, eFlipType);
+                    secondTextMarkCloseShape.UpdateMeasurementsAndLocation();
                 }
             }
             preview.RemnantTextTools = list;

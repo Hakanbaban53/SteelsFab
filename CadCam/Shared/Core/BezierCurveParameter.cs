@@ -1,14 +1,14 @@
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal class BezierCurveParameter(UnitPoint startPoint, UnitPoint controlPoint1, UnitPoint controlPoint2, UnitPoint endPoint) : IShapeParameter
+    internal class BezierCurveParameter(UnitPoint startPoint, UnitPoint controlPoint, UnitPoint otherControlPoint, UnitPoint endPoint) : IShapeParameter
     {
         private UnitPoint mStartPoint = startPoint;
 
         private UnitPoint mEndPoint = endPoint;
 
-        private UnitPoint mCtrlPoint1 = controlPoint1;
+        private UnitPoint mCtrlPoint = controlPoint;
 
-        private UnitPoint mCtrlPoint2 = controlPoint2;
+        private UnitPoint otherMCtrlPoint = otherControlPoint;
 
         public UnitPoint StartPoint
         {
@@ -32,40 +32,40 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public UnitPoint ControlPoint1
         {
-            get => mCtrlPoint1;
+            get => mCtrlPoint;
             set
             {
-                mCtrlPoint1 = value;
+                mCtrlPoint = value;
                 SetDirty(isDirty: true);
             }
         }
 
         public UnitPoint ControlPoint2
         {
-            get => mCtrlPoint2;
+            get => otherMCtrlPoint;
             set
             {
-                mCtrlPoint2 = value;
+                otherMCtrlPoint = value;
                 SetDirty(isDirty: true);
             }
         }
 
         public override UnitPoint[] Points
         {
-            get => [mStartPoint, mCtrlPoint1, mCtrlPoint2, mEndPoint];
+            get => [mStartPoint, mCtrlPoint, otherMCtrlPoint, mEndPoint];
             set
             {
                 System.ArgumentNullException.ThrowIfNull(value);
                 mStartPoint = value[0];
-                mCtrlPoint1 = value[1];
-                mCtrlPoint2 = value[2];
+                mCtrlPoint = value[1];
+                otherMCtrlPoint = value[2];
                 mEndPoint = value[3];
                 SetDirty(isDirty: true);
             }
         }
 
         public BezierCurveParameter(BezierCurveParameter bezierCurveParam)
-            : this((bezierCurveParam ?? throw new System.ArgumentNullException(nameof(bezierCurveParam))).StartPoint, bezierCurveParam.mCtrlPoint1, bezierCurveParam.mCtrlPoint2, bezierCurveParam.mEndPoint)
+            : this((bezierCurveParam ?? throw new System.ArgumentNullException(nameof(bezierCurveParam))).StartPoint, bezierCurveParam.mCtrlPoint, bezierCurveParam.otherMCtrlPoint, bezierCurveParam.mEndPoint)
         {
         }
 
@@ -82,11 +82,11 @@ namespace SteelsFab.CadCam.Shared.Core
                     StartPoint = point;
                     break;
                 case 1:
-                    mCtrlPoint1 = point;
+                    mCtrlPoint = point;
                     SetDirty(isDirty: true);
                     break;
                 case 2:
-                    mCtrlPoint2 = point;
+                    otherMCtrlPoint = point;
                     SetDirty(isDirty: true);
                     break;
                 case 3:

@@ -230,10 +230,10 @@ namespace SteelsFab.CadCam.Shared.Core
             });
         }
 
-        public void SetUndoRedoBuffer(UndoRedoBuffer undoRedoBuffer0)
+        public void SetUndoRedoBuffer(UndoRedoBuffer undoRedoBuffer)
         {
-            ArgumentNullException.ThrowIfNull(undoRedoBuffer0);
-            UndoRedoBuffer = undoRedoBuffer0;
+            ArgumentNullException.ThrowIfNull(undoRedoBuffer);
+            UndoRedoBuffer = undoRedoBuffer;
         }
 
         public abstract void Insert(ICanvasLayer layer, int index, IDrawObject drawObject, bool isSilent = false);
@@ -338,7 +338,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public abstract void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.EFlipType flipType);
 
-        public abstract void SetUndoRedoConnectPart(CAMShapeTool shape1, CAMShapeTool shape2, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId);
+        public abstract void SetUndoRedoConnectPart(CAMShapeTool shape, CAMShapeTool otherShape, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId);
 
         public abstract void DeselectedAllShapes();
 
@@ -356,9 +356,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public abstract void UpdateRTree();
 
-        public ICanvasLayer? GetLayer(CommonEnums.CanvasLayers canvasLayers0)
+        public ICanvasLayer? GetLayer(CommonEnums.CanvasLayers canvasLayers)
         {
-            return canvasLayers0 switch
+            return canvasLayers switch
             {
                 CommonEnums.CanvasLayers.ActiveLayer => ActiveLayer,
                 CommonEnums.CanvasLayers.BackgroundLayer => BackgroundLayer,

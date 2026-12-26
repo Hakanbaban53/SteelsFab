@@ -36,55 +36,55 @@ namespace SteelsFab.CadCam.CAM.Lead
             return ConvertInnerLead(closeShapeFromShapes, leadPoint, geometry, drawObjects.First(), drawObjects.Last(), isLeadIn);
         }
 
-        public static bool ConvertBevelLead(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint0, BevelLeadPoint bevelLeadPoint0, IDrawObject drawObject, bool isLeadIn)
+        public static bool ConvertBevelLead(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint, BevelLeadPoint bevelLeadPoint, IDrawObject drawObject, bool isLeadIn)
         {
-            return BevelLeadConversionHelper.ConvertBevelLead(bevelCloseShapeLeadPoint0, bevelLeadPoint0, drawObject, isLeadIn);
+            return BevelLeadConversionHelper.ConvertBevelLead(bevelCloseShapeLeadPoint, bevelLeadPoint, drawObject, isLeadIn);
         }
 
-        public static bool ConvertLastCutLead(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint0, LastCutEdgeLeadPoint lastCutEdgeLeadPoint0, IDrawObject drawObject, bool isLeadIn)
+        public static bool ConvertLastCutLead(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint, LastCutEdgeLeadPoint lastCutEdgeLeadPoint, IDrawObject drawObject, bool isLeadIn)
         {
-            return BevelLeadConversionHelper.ConvertLastCutLead(lastCutCloseShapeLeadPoint0, lastCutEdgeLeadPoint0, drawObject, isLeadIn);
+            return BevelLeadConversionHelper.ConvertLastCutLead(lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, drawObject, isLeadIn);
         }
 
-        public static bool ConvertMicroJointLead(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint0, MicroJointLeadPoint microJointLeadPoint0, IDrawObject geometry, bool isLeadIn)
+        public static bool ConvertMicroJointLead(MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint, MicroJointLeadPoint microJointLeadPoint, IDrawObject geometry, bool isLeadIn)
         {
-            ArgumentNullException.ThrowIfNull(microJointCloseShapeLeadPoint0);
-            if (microJointCloseShapeLeadPoint0.OriginalDrawObject == null)
+            ArgumentNullException.ThrowIfNull(microJointCloseShapeLeadPoint);
+            if (microJointCloseShapeLeadPoint.OriginalDrawObject == null)
             {
                 return false;
             }
-            if (microJointCloseShapeLeadPoint0.OriginalDrawObject is not CloseShapeTool closeShapeTool)
+            if (microJointCloseShapeLeadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool)
             {
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            CloseShapeTool? closeShapeFromLeadPoints = MicroJointHelper.CreateCloseShapeFromLeadPoints(microJointCloseShapeLeadPoint0, keepMicroJoints: true);
-            ArgumentNullException.ThrowIfNull(microJointLeadPoint0);
-            if (geometry == null || closeShapeFromLeadPoints == null || microJointLeadPoint0.DrawObjects is not { Count: > 0 } drawObjects)
+            CloseShapeTool? closeShapeFromLeadPoints = MicroJointHelper.CreateCloseShapeFromLeadPoints(microJointCloseShapeLeadPoint, keepMicroJoints: true);
+            ArgumentNullException.ThrowIfNull(microJointLeadPoint);
+            if (geometry == null || closeShapeFromLeadPoints == null || microJointLeadPoint.DrawObjects is not { Count: > 0 } drawObjects)
             {
                 return false;
             }
             IDrawObject secondDrawObject = isLeadIn ? drawObjects[0] : drawObjects[^1];
             return closeShapeTool.IsOuterShape
-                ? ConvertOuterMicroJointLead(closeShapeFromLeadPoints, microJointLeadPoint0, geometry, secondDrawObject, configuration, isLeadIn)
-                : ConvertInnerMicroJointLead(closeShapeFromLeadPoints, microJointLeadPoint0, geometry, secondDrawObject, isLeadIn);
+                ? ConvertOuterMicroJointLead(closeShapeFromLeadPoints, microJointLeadPoint, geometry, secondDrawObject, configuration, isLeadIn)
+                : ConvertInnerMicroJointLead(closeShapeFromLeadPoints, microJointLeadPoint, geometry, secondDrawObject, isLeadIn);
         }
 
-        public static bool ConvertCutEdgeNotCutEdgeLead(CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint0, CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint0, IDrawObject geometry, bool isLeadIn)
+        public static bool ConvertCutEdgeNotCutEdgeLead(CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint, CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint, IDrawObject geometry, bool isLeadIn)
         {
-            ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
-            if (cutEdgeNotCutEdgeCloseShapeLeadPoint0.OriginalDrawObject == null)
+            ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeCloseShapeLeadPoint);
+            if (cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalDrawObject == null)
             {
                 return false;
             }
-            if (cutEdgeNotCutEdgeCloseShapeLeadPoint0.OriginalDrawObject is not CloseShapeTool closeShapeTool)
+            if (cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool)
             {
                 return false;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            CloseShapeTool? contour = CutEdgeNotCutEdgeHelper.ToCloseShape(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
-            ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeLeadPoint0);
-            if (geometry == null || contour == null || cutEdgeNotCutEdgeLeadPoint0.DrawObjects is not { Count: > 0 } drawObjects)
+            CloseShapeTool? contour = CutEdgeNotCutEdgeHelper.ToCloseShape(cutEdgeNotCutEdgeCloseShapeLeadPoint);
+            ArgumentNullException.ThrowIfNull(cutEdgeNotCutEdgeLeadPoint);
+            if (geometry == null || contour == null || cutEdgeNotCutEdgeLeadPoint.DrawObjects is not { Count: > 0 } drawObjects)
             {
                 return false;
             }
@@ -92,17 +92,17 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag = MicroJointHelper.HasMicroJoint(closeShapeTool);
             return closeShapeTool.IsOuterShape
                 ? flag
-                    ? ConvertOuterMicroJointLead(contour, cutEdgeNotCutEdgeLeadPoint0, geometry, secondDrawObject, configuration, isLeadIn)
-                    : ConvertOuterCutEdgeLead(cutEdgeNotCutEdgeLeadPoint0, geometry, secondDrawObject, isLeadIn)
+                    ? ConvertOuterMicroJointLead(contour, cutEdgeNotCutEdgeLeadPoint, geometry, secondDrawObject, configuration, isLeadIn)
+                    : ConvertOuterCutEdgeLead(cutEdgeNotCutEdgeLeadPoint, geometry, secondDrawObject, isLeadIn)
                 : flag
-                ? ConvertInnerMicroJointLead(contour, cutEdgeNotCutEdgeLeadPoint0, geometry, secondDrawObject, isLeadIn)
-                : ConvertInnerCutEdgeLead(cutEdgeNotCutEdgeLeadPoint0, geometry, secondDrawObject, isLeadIn);
+                ? ConvertInnerMicroJointLead(contour, cutEdgeNotCutEdgeLeadPoint, geometry, secondDrawObject, isLeadIn)
+                : ConvertInnerCutEdgeLead(cutEdgeNotCutEdgeLeadPoint, geometry, secondDrawObject, isLeadIn);
         }
 
-        public static bool ConvertCloseShapeLeadUsingManualSettings(LeadPoint leadPoint, IDrawObject geometry, LeadSettings leadSettings0, bool isLeadIn, bool isOuterShape, bool keepModified)
+        public static bool ConvertCloseShapeLeadUsingManualSettings(LeadPoint leadPoint, IDrawObject geometry, LeadSettings leadSettings, bool isLeadIn, bool isOuterShape, bool keepModified)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
-            ArgumentNullException.ThrowIfNull(leadSettings0);
+            ArgumentNullException.ThrowIfNull(leadSettings);
             if (leadPoint.OriginalDrawObject == null || geometry == null || leadPoint.DrawObjects is not { Count: > 0 } drawObjects)
             {
                 return false;
@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return false;
             }
             IDrawObject secondDrawObject = isLeadIn ? drawObjects.First() : drawObjects.Last();
-            return ConvertLeadWithSettings(closeShapeFromShapes, leadPoint, geometry, secondDrawObject, leadSettings0, isLeadIn, isOuterShape, keepModified);
+            return ConvertLeadWithSettings(closeShapeFromShapes, leadPoint, geometry, secondDrawObject, leadSettings, isLeadIn, isOuterShape, keepModified);
         }
 
         private static bool ConvertLeadByCorner(CloseShapeTool closeShape, LeadPoint leadPoint, IDrawObject firstDrawObject, IDrawObject secondDrawObject, IDrawObject thirdDrawObject, bool isLeadIn)
@@ -189,8 +189,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadOutCircumference = 6.28 * leadOutRadius;
             if (leadOutChord > leadOutCircumference)
             {
-                double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(secondLine, leadPoint.Type);
-                leadOutChord = num + extraOffsetDistance2;
+                double otherExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(secondLine, leadPoint.Type);
+                leadOutChord = num + otherExtraOffsetDistance;
             }
             double leadOutSweep = leadOutChord / (Math.PI * 2.0 * leadOutRadius) * 360.0;
             UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(outBaseLineAngle + 90.0), leadOutRadius, isRounded: false);
@@ -265,8 +265,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 double leadInCircumference = 6.28 * leadInRadius;
                 if (leadInChord > leadInCircumference)
                 {
-                    double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(line, leadPoint.Type);
-                    leadInChord = (2.0 * num) + extraOffsetDistance2;
+                    double otherExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(line, leadPoint.Type);
+                    leadInChord = (2.0 * num) + otherExtraOffsetDistance;
                 }
                 double leadInSweep = leadInChord / (Math.PI * 2.0 * leadInRadius) * 360.0;
                 UnitPoint leadInArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(inLineAngle + 90.0), leadInRadius, isRounded: false);
@@ -360,8 +360,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadOutCircumference = 6.28 * leadOutRadius;
             if (leadOutChord > leadOutCircumference)
             {
-                double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(line, leadPoint.Type);
-                leadOutChord = (1.5 * num) + extraOffsetDistance2;
+                double otherExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(line, leadPoint.Type);
+                leadOutChord = (1.5 * num) + otherExtraOffsetDistance;
             }
             double leadOutSweep = leadOutChord / (Math.PI * 2.0 * leadOutRadius) * 360.0;
             UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(leadPoint.LiloPointOnShape, ConversionHelper.DegressToRadians(outLineAngle + 90.0), leadOutRadius, isRounded: false);
@@ -528,10 +528,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     else if (secondDrawObject.ObjectType == CommonEnums.EShape.Curve)
                     {
-                        CurveParameter curveParam2 = ((CurveTool)secondDrawObject).CurveParam;
-                        double outRadialAngle = LineHelper.LineAngle(curveParam2.CenterPoint, leadPoint.LiloPointOnShape);
+                        CurveParameter otherCurveParam = ((CurveTool)secondDrawObject).CurveParam;
+                        double outRadialAngle = LineHelper.LineAngle(otherCurveParam.CenterPoint, leadPoint.LiloPointOnShape);
                         double transitionOffset = BevelShapeHelper.GetTransitionBevelOffset(secondDrawObject);
-                        UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(curveParam2.CenterPoint, ConversionHelper.DegressToRadians(outRadialAngle), curveParam2.Radius + transitionOffset + CommonConstants.MMScan, roundToWhole: false);
+                        UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(otherCurveParam.CenterPoint, ConversionHelper.DegressToRadians(outRadialAngle), otherCurveParam.Radius + transitionOffset + CommonConstants.MMScan, roundToWhole: false);
                         if (closeShape.IsPointInside(otherUnitPoint))
                         {
                             outRadialAngle += 180.0;
@@ -607,8 +607,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                             double leadInCircumference = 6.28 * leadInRadius;
                             if (leadInLength > leadInCircumference)
                             {
-                                double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(secondDrawObject, leadPoint.Type);
-                                leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + extraOffsetDistance2;
+                                double otherExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(secondDrawObject, leadPoint.Type);
+                                leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + otherExtraOffsetDistance;
                             }
                             double radialAngle = LineHelper.LineAngle(curveTool.CurveParam.CenterPoint, leadPoint.LiloPointOnShape);
                             if (!closeShape.IsPointInside(curveTool.CurveParam.CenterPoint))
@@ -840,8 +840,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else if (secondDrawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
-                    LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)secondDrawObject, atStart: false);
-                    outShapeAngle = lineSegmentFragmentFromCurve2.LineParam.Angle;
+                    LineTool otherLineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve((CurveTool)secondDrawObject, atStart: false);
+                    outShapeAngle = otherLineSegmentFragmentFromCurve.LineParam.Angle;
                 }
                 double outNormalAngle = outShapeAngle + 180.0 - 90.0;
                 double leadOutLength = MeasureLeadChord(firstDrawObject);
@@ -917,10 +917,10 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else if (secondDrawObject.ObjectType == CommonEnums.EShape.Curve)
                 {
-                    CurveParameter curveParam2 = ((CurveTool)secondDrawObject).CurveParam;
-                    double outRadialAngle = LineHelper.LineAngle(curveParam2.CenterPoint, leadPoint.LoPointOnShape);
+                    CurveParameter otherCurveParam = ((CurveTool)secondDrawObject).CurveParam;
+                    double outRadialAngle = LineHelper.LineAngle(otherCurveParam.CenterPoint, leadPoint.LoPointOnShape);
                     double transitionOffset = BevelShapeHelper.GetTransitionBevelOffset(secondDrawObject);
-                    UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(curveParam2.CenterPoint, ConversionHelper.DegressToRadians(outRadialAngle), curveParam2.Radius + transitionOffset + CommonConstants.MMScan, roundToWhole: false);
+                    UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(otherCurveParam.CenterPoint, ConversionHelper.DegressToRadians(outRadialAngle), otherCurveParam.Radius + transitionOffset + CommonConstants.MMScan, roundToWhole: false);
                     if (closeShape.IsPointInside(otherUnitPoint))
                     {
                         outRadialAngle += 180.0;
@@ -1229,17 +1229,17 @@ namespace SteelsFab.CadCam.CAM.Lead
                     if (keepModified)
                     {
                         double outCircumference = 6.28 * outerLeadOutArcRadius;
-                        double length2 = line.LineParam.Length;
-                        if (length2 < outCircumference)
+                        double otherLength = line.LineParam.Length;
+                        if (otherLength < outCircumference)
                         {
-                            outerLeadOutArcLength = length2;
+                            outerLeadOutArcLength = otherLength;
                         }
                     }
                     return PlaceArcLeadOut(closeShape, leadPoint, secondDrawObject, outerLeadOutArcLength, outerLeadOutArcRadius, isOuterShape);
                 }
                 if (firstDrawObject.ObjectType == CommonEnums.EShape.Arc)
                 {
-                    ArcTool arcTool2 = (ArcTool)firstDrawObject;
+                    ArcTool otherArcTool = (ArcTool)firstDrawObject;
                     double outerLeadOutLength = leadSettings.OuterLeadOutLength;
                     double outerLeadOutAngle = leadSettings.OuterLeadOutAngle;
                     if (!isOuterShape)
@@ -1249,7 +1249,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     if (keepModified)
                     {
-                        outerLeadOutLength = ArcHelper.GetArcLenght(arcTool2.ArcParam);
+                        outerLeadOutLength = ArcHelper.GetArcLenght(otherArcTool.ArcParam);
                     }
                     return PlaceLineLeadOut(closeShape, leadPoint, secondDrawObject, outerLeadOutLength, outerLeadOutAngle, isOuterShape);
                 }
@@ -1491,8 +1491,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadOutCircumference = 6.28 * leadOutRadius;
             if (leadOutChord > leadOutCircumference)
             {
-                double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(line, cutEdgeNotCutEdgeLeadPoint.Type);
-                leadOutChord = num + extraOffsetDistance2;
+                double otherExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(line, cutEdgeNotCutEdgeLeadPoint.Type);
+                leadOutChord = num + otherExtraOffsetDistance;
             }
             double leadOutSweep = leadOutChord / (Math.PI * 2.0 * leadOutRadius) * 360.0;
             UnitPoint leadOutArcCenterPoint = HitUtil.LineEndpoint(cutEdgeNotCutEdgeLeadPoint.LoPointOnShape, ConversionHelper.DegressToRadians(outBaseLineAngle + 90.0), leadOutRadius, isRounded: false);
@@ -1556,16 +1556,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                     leadOutLength = (1.5 * num) + extraOffsetDistance;
                 }
                 double outRadialAngle = LineHelper.LineAngle(curve.CurveParam.CenterPoint, cutEdgeNotCutEdgeLeadPoint.LoPointOnShape);
-                CloseShapeTool? originalSideCloseShape2 = cutEdgeNotCutEdgeLeadPoint.OriginalSideCloseShape;
-                IDrawObject originalSideObject2 = cutEdgeNotCutEdgeLeadPoint.GetOriginalSideObject(curve);
-                if (originalSideObject2.ObjectType == CommonEnums.EShape.Curve)
+                CloseShapeTool? otherOriginalSideCloseShape = cutEdgeNotCutEdgeLeadPoint.OriginalSideCloseShape;
+                IDrawObject otherOriginalSideObject = cutEdgeNotCutEdgeLeadPoint.GetOriginalSideObject(curve);
+                if (otherOriginalSideObject.ObjectType == CommonEnums.EShape.Curve)
                 {
-                    if (!ArcHelper.IsCurveCenterPointInsideShape(originalSideCloseShape2, (CurveTool)originalSideObject2))
+                    if (!ArcHelper.IsCurveCenterPointInsideShape(otherOriginalSideCloseShape, (CurveTool)otherOriginalSideObject))
                     {
                         outRadialAngle = LineHelper.LineAngle(cutEdgeNotCutEdgeLeadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                     }
                 }
-                else if (originalSideObject2.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(originalSideCloseShape2, originalSideObject2 as ArcTool))
+                else if (otherOriginalSideObject.ObjectType == CommonEnums.EShape.Arc && !ArcHelper.IsArcCenterPointInsideShape(otherOriginalSideCloseShape, otherOriginalSideObject as ArcTool))
                 {
                     outRadialAngle = LineHelper.LineAngle(cutEdgeNotCutEdgeLeadPoint.LoPointOnShape, curve.CurveParam.CenterPoint);
                 }

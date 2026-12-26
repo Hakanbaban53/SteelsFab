@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             Color = short1;
         }
 
-        public void AddVertex(Vertex vertex0)
+        public void AddVertex(Vertex vertex)
         {
-            InsertChild(GetChildCount() - 1, vertex0);
+            InsertChild(GetChildCount() - 1, vertex);
         }
 
         public void AddVertex(double xWhole, double yWhole)

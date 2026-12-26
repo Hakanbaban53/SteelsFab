@@ -58,14 +58,14 @@ namespace SteelsFab.CadCam.Shared.Core
                 .AddSubType(224, metaType.Type)
                 .AddSubType(225, runtimeTypeModel.Add<RadiusSlotParameter>().Type)
                 .AddSubType(226, runtimeTypeModel.Add<ImageParameter>().Type);
-            MetaType metaType2 = runtimeTypeModel.Add<IDrawObject>();
+            MetaType otherMetaType = runtimeTypeModel.Add<IDrawObject>();
             _ = runtimeTypeModel.Add<CAMShapeTool>().AddSubType(201, runtimeTypeModel.Add<UsedPortionTool>().Type);
-            MetaType metaType7 = runtimeTypeModel.Add<CompositeDimensionTool>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionTool>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionTool>().Type)
+            MetaType secondMetaType = runtimeTypeModel.Add<CompositeDimensionTool>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionTool>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionTool>().Type)
                 .AddSubType(203, runtimeTypeModel.Add<DiameterDimensionTool>().Type)
                 .AddSubType(204, runtimeTypeModel.Add<HorizontalDimensionTool>().Type)
                 .AddSubType(205, runtimeTypeModel.Add<RadiusDimensionTool>().Type)
                 .AddSubType(206, runtimeTypeModel.Add<VerticalDimensionTool>().Type);
-            _ = metaType2.AddSubType(205, runtimeTypeModel.Add<CurveTool>().Type)
+            _ = otherMetaType.AddSubType(205, runtimeTypeModel.Add<CurveTool>().Type)
                 .AddSubType(206, runtimeTypeModel.Add<CuttingTool>().Type)
                 .AddSubType(207, runtimeTypeModel.Add<DimensionTool>().Type)
                 .AddSubType(209, runtimeTypeModel.Add<GuideTool>().Type)
@@ -75,17 +75,17 @@ namespace SteelsFab.CadCam.Shared.Core
                 .AddSubType(216, runtimeTypeModel.Add<RemnantTool>().Type)
                 .AddSubType(217, runtimeTypeModel.Add<SplineTool>().Type)
                 .AddSubType(218, runtimeTypeModel.Add<TextTool>().Type)
-                .AddSubType(219, metaType7.Type)
+                .AddSubType(219, secondMetaType.Type)
                 .AddSubType(221, runtimeTypeModel.Add<ImageTool>().Type)
                 .AddSubType(222, runtimeTypeModel.Add<OvalTool>().Type);
             NativeDrawingModel.RegisterParts(runtimeTypeModel);
             NativeDrawingModel.RegisterSheetHistory(runtimeTypeModel);
             NativeDrawingModel.RegisterToolpaths(runtimeTypeModel);
-            MetaType metaType15 = runtimeTypeModel.Add<IUndoRedoLeadBase>().AddSubType(201, runtimeTypeModel.Add<UndoRedoLeadAdd>().Type).AddSubType(202, runtimeTypeModel.Add<UndoRedoLeadRemove>().Type)
+            MetaType thirdMetaType = runtimeTypeModel.Add<IUndoRedoLeadBase>().AddSubType(201, runtimeTypeModel.Add<UndoRedoLeadAdd>().Type).AddSubType(202, runtimeTypeModel.Add<UndoRedoLeadRemove>().Type)
                 .AddSubType(203, runtimeTypeModel.Add<UndoRedoLeadUpdate>().Type)
                 .AddSubType(204, runtimeTypeModel.Add<UndoRedoRemnantAdd>().Type)
                 .AddSubType(205, runtimeTypeModel.Add<UndoRedoRemnantRemove>().Type);
-            _ = runtimeTypeModel.Add<IUndoRedoBase>().AddSubType(201, metaType15.Type)
+            _ = runtimeTypeModel.Add<IUndoRedoBase>().AddSubType(201, thirdMetaType.Type)
                 .AddSubType(203, runtimeTypeModel.Add<UndoRedoBevelOffset>().Type)
                 .AddSubType(204, runtimeTypeModel.Add<UndoRedoBevelContourOffset>().Type)
                 .AddSubType(207, runtimeTypeModel.Add<UndoRedoCommonCut>().Type)

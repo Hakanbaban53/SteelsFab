@@ -21,11 +21,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _Dimensions = [];
         }
 
-        public UndoRedoMoveCompositeDimension(UnitPoint offset, CompositeDimensionTool dimensionToolV70)
+        public UndoRedoMoveCompositeDimension(UnitPoint offset, CompositeDimensionTool dimensionToolV)
             : this(offset)
         {
-            ArgumentNullException.ThrowIfNull(dimensionToolV70);
-            _Dimensions.Add(dimensionToolV70, CaptureOwnerDetails(dimensionToolV70));
+            ArgumentNullException.ThrowIfNull(dimensionToolV);
+            _Dimensions.Add(dimensionToolV, CaptureOwnerDetails(dimensionToolV));
         }
 
         public UndoRedoMoveCompositeDimension(UnitPoint offSet, IReadOnlyList<CompositeDimensionTool> compositeDimensions)

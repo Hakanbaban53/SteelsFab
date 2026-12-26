@@ -123,19 +123,19 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return empty;
         }
 
-        public SizeF(PointF pointF0)
+        public SizeF(PointF pointF)
         {
-            width = pointF0.X;
-            height = pointF0.Y;
+            width = pointF.X;
+            height = pointF.Y;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
         }
 
-        public SizeF(System.Drawing.SizeF sizeF0)
+        public SizeF(System.Drawing.SizeF sizeF)
         {
-            width = sizeF0.Width;
-            height = sizeF0.Height;
+            width = sizeF.Width;
+            height = sizeF.Height;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
@@ -150,14 +150,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             localisNull = null;
         }
 
-        public static bool operator ==(SizeF sizeF, SizeF sizeF2)
+        public static bool operator ==(SizeF sizeF, SizeF otherSizeF)
         {
-            return sizeF.Equals(sizeF2);
+            return sizeF.Equals(otherSizeF);
         }
 
-        public static bool operator !=(SizeF sizeF, SizeF sizeF2)
+        public static bool operator !=(SizeF sizeF, SizeF otherSizeF)
         {
-            return !sizeF.Equals(sizeF2);
+            return !sizeF.Equals(otherSizeF);
         }
 
         public override readonly string ToString()

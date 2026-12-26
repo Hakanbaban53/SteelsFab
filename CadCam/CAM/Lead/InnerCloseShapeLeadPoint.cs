@@ -16,120 +16,120 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public InnerCloseShapeLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public InnerCloseShapeLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), isInner: true)
+        public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput)
+            : base((newLeadPointInput ?? throw new ArgumentNullException(nameof(newLeadPointInput))).GetLeadSettings(), isInner: true)
         {
-            CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
-            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapesOrEmpty;
-            bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
+            CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
+            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool);
             bool hasSideAndBevelTransition = HasSideAndBevelTransition(closeShapeTool);
             CamShape = targetCamShape;
             IsOuterLead = false;
-            bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
-            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, nestedShapes, newLeadPointInput0.Configuration, newLeadPointInput0.WarnIntersectionAction, isAllowedToValidate, newLeadPointInput0.CanUseAlternativeLeadSettings, hasSideAndBevelTransition) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, newLeadPointInput0.CanUseAlternativeLeadSettings, newLeadPointInput0.WarnIntersectionAction, hasSideAndBevelTransition);
-            newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
-            if ((!newLeadPointInput0.IsValid) ?? false)
+            bool useManualLeadInLeadOutSettings = newLeadPointInput.Configuration.UseManualLeadInLeadOutSettings;
+            newLeadPointInput.IsValid = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput.BevelType, this, nestedShapes, newLeadPointInput.Configuration, newLeadPointInput.WarnIntersectionAction, isAllowedToValidate, newLeadPointInput.CanUseAlternativeLeadSettings, hasSideAndBevelTransition) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, newLeadPointInput.CanUseAlternativeLeadSettings, newLeadPointInput.WarnIntersectionAction, hasSideAndBevelTransition);
+            newLeadPointInput.IsAllowedToValidate = isAllowedToValidate;
+            if ((!newLeadPointInput.IsValid) ?? false)
             {
                 throw new LeadPointFailedException();
             }
         }
 
-        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool isInner = false)
+        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput, bool isInner = false)
         {
-            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
-            CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
-            bool isAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
+            ArgumentNullException.ThrowIfNull(updateLeadPointInput);
+            CloseShapeTool closeShapeTool = updateLeadPointInput.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
+            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             CamShape = targetCamShape;
             IsOuterLead = false;
-            bool useManualLeadInLeadOutSettings = updateLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
+            bool useManualLeadInLeadOutSettings = updateLeadPointInput.Configuration.UseManualLeadInLeadOutSettings;
             bool flag = false;
             if (!isInner)
             {
-                flag = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, nestedShapes, updateLeadPointInput0.Configuration, updateLeadPointInput0.WarnIntersectionAction, isAllowedToValidate, canUseAlternativeLeadSettings: false) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, canUseAlternativeLeadSettings: false, updateLeadPointInput0.WarnIntersectionAction);
+                flag = (!useManualLeadInLeadOutSettings) ? LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput.BevelType, this, nestedShapes, updateLeadPointInput.Configuration, updateLeadPointInput.WarnIntersectionAction, isAllowedToValidate, canUseAlternativeLeadSettings: false) : ManualLeadStrategyHelper.GetInnerCloseShapeLeadPoint(this, nestedShapes, isAllowedToValidate, canUseAlternativeLeadSettings: false, updateLeadPointInput.WarnIntersectionAction);
             }
             else
             {
-                LeadPoint oldLeadPoint = updateLeadPointInput0.RequireOldLeadPoint();
+                LeadPoint oldLeadPoint = updateLeadPointInput.RequireOldLeadPoint();
                 MOldLeadPoint = oldLeadPoint;
                 if (oldLeadPoint.IsModified)
                 {
                     CopyValuesFromLeadPoint(oldLeadPoint);
                 }
                 LiloPointOnShape = oldLeadPoint.LiloPointOnShape;
-                SetManualCuttingDirectionSettings(updateLeadPointInput0);
+                SetManualCuttingDirectionSettings(updateLeadPointInput);
                 LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-                flag = LeadStrategyHelper.GetInnerCloseShapeLeadPointForObjects(updateLeadPointInput0, this, nestedShapes, updateLeadPointInput0.Configuration, updateLeadPointInput0.IsAllowedToValidate, isInner: false);
+                flag = LeadStrategyHelper.GetInnerCloseShapeLeadPointForObjects(updateLeadPointInput, this, nestedShapes, updateLeadPointInput.Configuration, updateLeadPointInput.IsAllowedToValidate, isInner: false);
                 MOldLeadPoint = null;
             }
-            updateLeadPointInput0.IsValid = flag;
-            updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
-            if ((!updateLeadPointInput0.IsValid) ?? false)
+            updateLeadPointInput.IsValid = flag;
+            updateLeadPointInput.IsAllowedToValidate = isAllowedToValidate;
+            if ((!updateLeadPointInput.IsValid) ?? false)
             {
                 throw new LeadPointFailedException();
             }
         }
 
-        public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, int index, UnitPoint meetPoint)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), isInner: true)
+        public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput, int index, UnitPoint meetPoint)
+            : base((newLeadPointInput ?? throw new ArgumentNullException(nameof(newLeadPointInput))).GetLeadSettings(), isInner: true)
         {
-            CloseShapeTool closeShapeTool = newLeadPointInput0.RequireTargetCloseShape();
-            CAMShapeTool targetCamShape = newLeadPointInput0.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = newLeadPointInput0.NestedShapesOrEmpty;
-            bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
+            CloseShapeTool closeShapeTool = newLeadPointInput.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = newLeadPointInput.RequireTargetCamShape();
+            List<CAMShapeTool> nestedShapes = newLeadPointInput.NestedShapesOrEmpty;
+            bool isAllowedToValidate = newLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             CamShape = targetCamShape;
             IsOuterLead = false;
-            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, null, nestedShapes, index, meetPoint, newLeadPointInput0.Configuration, newLeadPointInput0.WarnIntersectionAction, isAllowedToValidate);
-            newLeadPointInput0.IsValid = innerCloseShapeLeadPoint;
-            newLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
-            if ((!newLeadPointInput0.IsValid) ?? false)
+            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(newLeadPointInput.BevelType, this, null, nestedShapes, index, meetPoint, newLeadPointInput.Configuration, newLeadPointInput.WarnIntersectionAction, isAllowedToValidate);
+            newLeadPointInput.IsValid = innerCloseShapeLeadPoint;
+            newLeadPointInput.IsAllowedToValidate = isAllowedToValidate;
+            if ((!newLeadPointInput.IsValid) ?? false)
             {
                 throw new LeadPointFailedException();
             }
         }
 
-        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, int index, UnitPoint meetPoint)
+        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput, int index, UnitPoint meetPoint)
         {
-            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            CloseShapeTool closeShapeTool = updateLeadPointInput0.RequireTargetCloseShape();
-            CAMShapeTool targetCamShape = updateLeadPointInput0.RequireTargetCamShape();
-            List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapesOrEmpty;
-            bool isAllowedToValidate = updateLeadPointInput0.IsAllowedToValidate;
+            ArgumentNullException.ThrowIfNull(updateLeadPointInput);
+            CloseShapeTool closeShapeTool = updateLeadPointInput.RequireTargetCloseShape();
+            CAMShapeTool targetCamShape = updateLeadPointInput.RequireTargetCamShape();
+            List<CAMShapeTool> nestedShapes = updateLeadPointInput.NestedShapesOrEmpty;
+            bool isAllowedToValidate = updateLeadPointInput.IsAllowedToValidate;
             OriginalDrawObject = closeShapeTool;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             CamShape = targetCamShape;
             IsOuterLead = false;
-            MOldLeadPoint = updateLeadPointInput0.OldLeadPoint;
-            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, index, meetPoint, updateLeadPointInput0.Configuration, updateLeadPointInput0.WarnIntersectionAction, isAllowedToValidate);
+            MOldLeadPoint = updateLeadPointInput.OldLeadPoint;
+            bool innerCloseShapeLeadPoint = LeadStrategyHelper.GetInnerCloseShapeLeadPoint(updateLeadPointInput.BevelType, this, MOldLeadPoint, nestedShapes, index, meetPoint, updateLeadPointInput.Configuration, updateLeadPointInput.WarnIntersectionAction, isAllowedToValidate);
             MOldLeadPoint = null;
-            updateLeadPointInput0.IsValid = innerCloseShapeLeadPoint;
-            updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
-            if ((!updateLeadPointInput0.IsValid) ?? false)
+            updateLeadPointInput.IsValid = innerCloseShapeLeadPoint;
+            updateLeadPointInput.IsAllowedToValidate = isAllowedToValidate;
+            if ((!updateLeadPointInput.IsValid) ?? false)
             {
                 throw new LeadPointFailedException();
             }
         }
 
-        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, double hitWidth)
-            : base(updateLeadPointInput0, isInner: true, hitWidth)
+        public InnerCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput, double hitWidth)
+            : base(updateLeadPointInput, isInner: true, hitWidth)
         {
         }
 
-        public InnerCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, double hitWidth)
-            : base(newLeadPointManuallyInput0, isInner: true, hitWidth)
+        public InnerCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput, double hitWidth)
+            : base(newLeadPointManuallyInput, isInner: true, hitWidth)
         {
         }
 

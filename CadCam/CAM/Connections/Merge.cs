@@ -27,22 +27,22 @@ namespace SteelsFab.CadCam.CAM.Connections
             RevertConnectionType = RevertConnectionTypes.Merge;
         }
 
-        public IDrawObject? PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
+        public IDrawObject? PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine, LineTool otherConnectionLine)
         {
             ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
-            List<IDrawObject> drawObjects7 = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
-            ShapeHelper.ConvertArcToCurve(drawObjects7, keepIds: true);
-            drawObjects7 = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects7, CommonEnums.EArc3PDirection.kCW);
-            ArgumentNullException.ThrowIfNull(connectionLine1);
-            UnitPoint midpoint = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
-            ArgumentNullException.ThrowIfNull(connectionLine2);
-            UnitPoint point = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
+            List<IDrawObject> secondDrawObjects = [.. selectedCamshapeToDisconnect.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
+            ShapeHelper.ConvertArcToCurve(secondDrawObjects, keepIds: true);
+            secondDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(secondDrawObjects, CommonEnums.EArc3PDirection.kCW);
+            ArgumentNullException.ThrowIfNull(connectionLine);
+            UnitPoint midpoint = LineHelper.LineMidpoint(connectionLine.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
+            ArgumentNullException.ThrowIfNull(otherConnectionLine);
+            UnitPoint point = LineHelper.LineMidpoint(otherConnectionLine.LineParam.StartPoint, otherConnectionLine.LineParam.EndPoint);
             List<IDrawObject> list = [];
             int num = -1;
             int secondIndex = -1;
-            for (int i = 0; i < drawObjects7.Count; i++)
+            for (int i = 0; i < secondDrawObjects.Count; i++)
             {
-                IDrawObject drawObject = drawObjects7[i];
+                IDrawObject drawObject = secondDrawObjects[i];
                 if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, midpoint, CommonConstants.MeetTolerance))
                 {
                     num = i;
@@ -62,9 +62,9 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 if (!num.Equals(-1) && !secondIndex.Equals(-1))
                 {
-                    List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num, secondIndex) ?? [];
-                    List<IDrawObject> objectsBetweenIndexes2 = ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, secondIndex, num) ?? [];
-                    if (!objectsBetweenIndexes.IsNullOrEmpty() && !objectsBetweenIndexes2.IsNullOrEmpty())
+                    List<IDrawObject> objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(secondDrawObjects, num, secondIndex) ?? [];
+                    List<IDrawObject> otherObjectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(secondDrawObjects, secondIndex, num) ?? [];
+                    if (!objectsBetweenIndexes.IsNullOrEmpty() && !otherObjectsBetweenIndexes.IsNullOrEmpty())
                     {
                         ArgumentNullException.ThrowIfNull(shapeData);
                         if (shapeData.EffectiveObject1 != null && shapeData.EffectiveObject2 == null)
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             }
                             if (!flag)
                             {
-                                foreach (IDrawObject shape in objectsBetweenIndexes2)
+                                foreach (IDrawObject shape in otherObjectsBetweenIndexes)
                                 {
                                     if (ShapeHelper.IsPointOnGeometry(shape, unitPoint, CommonConstants.MeetTolerance) || ShapeHelper.IsPointOnGeometry(shape, otherPoint, CommonConstants.MeetTolerance))
                                     {
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             }
                             if (flag)
                             {
-                                List<IDrawObject>? drawObjects = MergeLines(objectsBetweenIndexes, connectionLine1, connectionLine2);
+                                List<IDrawObject>? drawObjects = MergeLines(objectsBetweenIndexes, connectionLine, otherConnectionLine);
                                 if (drawObjects != null)
                                 {
                                     return CloseShapeTool.CreateCloseShapeFromShapes(drawObjects, isSilent: false)
@@ -102,7 +102,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                             }
                             else
                             {
-                                List<IDrawObject>? otherDrawObjects = MergeLines(objectsBetweenIndexes2, connectionLine1, connectionLine2);
+                                List<IDrawObject>? otherDrawObjects = MergeLines(otherObjectsBetweenIndexes, connectionLine, otherConnectionLine);
                                 if (otherDrawObjects != null)
                                 {
                                     return CloseShapeTool.CreateCloseShapeFromShapes(otherDrawObjects, isSilent: false)
@@ -169,19 +169,19 @@ namespace SteelsFab.CadCam.CAM.Connections
                 List<IDrawObject> drawObjects = [curve];
                 return drawObjects;
             }
-            if (firstDrawObject is ArcTool arcTool3 && secondDrawObject is ArcTool arcTool4)
+            if (firstDrawObject is ArcTool otherArcTool && secondDrawObject is ArcTool secondArcTool)
             {
-                ArcTool? arcTool = arcTool3;
-                ArcTool? arcTool2 = arcTool4;
-                double radius2 = arcTool.ArcParam.Radius;
-                UnitPoint centerPoint2 = arcTool.ArcParam.CenterPoint;
+                ArcTool? arcTool = otherArcTool;
+                ArcTool? thirdArcTool = secondArcTool;
+                double otherRadius = arcTool.ArcParam.Radius;
+                UnitPoint otherCenterPoint = arcTool.ArcParam.CenterPoint;
                 if (firstDrawObject == secondDrawObject)
                 {
-                    CircleTool circle2 = CircleTool.GetCircle(new CircleParameter(centerPoint2, radius2));
-                    List<IDrawObject> otherDrawObjects = [circle2];
+                    CircleTool otherCircle = CircleTool.GetCircle(new CircleParameter(otherCenterPoint, otherRadius));
+                    List<IDrawObject> otherDrawObjects = [otherCircle];
                     return otherDrawObjects;
                 }
-                ArcParameter arcParameter = new(centerPoint2, radius2, arcTool2.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction);
+                ArcParameter arcParameter = new(otherCenterPoint, otherRadius, thirdArcTool.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction);
                 ArcTool arc = ArcTool.GetArc(arcParameter);
                 List<IDrawObject> thirdDrawObjects = [arc];
                 return thirdDrawObjects;
@@ -211,33 +211,33 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
             if ((firstDrawObject is LineTool && secondDrawObject is CurveTool) || (secondDrawObject is LineTool && firstDrawObject is CurveTool))
             {
-                LineTool? lineTool3 = firstDrawObject as LineTool;
-                CurveTool? curveTool3 = secondDrawObject as CurveTool;
-                lineTool3 ??= secondDrawObject as LineTool;
-                curveTool3 ??= firstDrawObject as CurveTool;
+                LineTool? otherLineTool = firstDrawObject as LineTool;
+                CurveTool? otherCurveTool = secondDrawObject as CurveTool;
+                otherLineTool ??= secondDrawObject as LineTool;
+                otherCurveTool ??= firstDrawObject as CurveTool;
                 double firstX = 0.0;
                 double firstY = 0.0;
                 double secondX = 0.0;
                 double secondY = 0.0;
-                CurveParameter curveParam = (curveTool3 ?? throw new UnreachableException("curveTool3 has no value.")).CurveParam;
-                LineParameter lineParam = (lineTool3 ?? throw new UnreachableException("lineTool3 has no value.")).LineParam;
+                CurveParameter curveParam = (otherCurveTool ?? throw new UnreachableException("curveTool3 has no value.")).CurveParam;
+                LineParameter lineParam = (otherLineTool ?? throw new UnreachableException("lineTool3 has no value.")).LineParam;
                 if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
                 {
                     return null;
                 }
                 UnitPoint unitPoint = new(firstX, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
-                UnitPoint startPoint2 = ShapeHelper.GetStartPoint(secondDrawObject);
-                UnitPoint otherUnitPoint = (PointHelper.Distance(startPoint2, unitPoint) < PointHelper.Distance(startPoint2, secondUnitPoint)) ? unitPoint : secondUnitPoint;
+                UnitPoint otherStartPoint = ShapeHelper.GetStartPoint(secondDrawObject);
+                UnitPoint otherUnitPoint = (PointHelper.Distance(otherStartPoint, unitPoint) < PointHelper.Distance(otherStartPoint, secondUnitPoint)) ? unitPoint : secondUnitPoint;
                 if (firstDrawObject is LineTool && secondDrawObject is CurveTool)
                 {
-                    lineTool3.LineParam.EndPoint = otherUnitPoint;
-                    curveTool3.CurveParam.StartPoint = otherUnitPoint;
+                    otherLineTool.LineParam.EndPoint = otherUnitPoint;
+                    otherCurveTool.CurveParam.StartPoint = otherUnitPoint;
                 }
                 else
                 {
-                    curveTool3.CurveParam.EndPoint = otherUnitPoint;
-                    lineTool3.LineParam.StartPoint = otherUnitPoint;
+                    otherCurveTool.CurveParam.EndPoint = otherUnitPoint;
+                    otherLineTool.LineParam.StartPoint = otherUnitPoint;
                 }
             }
             return null;

@@ -20,8 +20,8 @@ namespace SteelsFab.CadCam.CAM.Parts
         {
         }
 
-        public ConnectedPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> dictionary, List<CAMShapeTool> realCamShapes, List<LineTool> lines)
-            : base(camshapeTool0, dictionary)
+        public ConnectedPartInfo(CAMShapeTool camShapeTool, Dictionary<IPartInfo, int> dictionary, List<CAMShapeTool> realCamShapes, List<LineTool> lines)
+            : base(camShapeTool, dictionary)
         {
             RealCamShapes = realCamShapes;
             Lines = lines;

@@ -24,15 +24,15 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => 0;
 
-        public ErrorTool(ErrorParameter errorParameter0, ErrorToolType errorToolType1)
+        public ErrorTool(ErrorParameter errorParameter, ErrorToolType errorToolType)
         {
-            ArgumentNullException.ThrowIfNull(errorParameter0);
-            ShapeParam = new ErrorParameter(errorParameter0.ShapesToDrawError, errorParameter0.ShapesToCheckError);
-            ErrorType = errorToolType1;
+            ArgumentNullException.ThrowIfNull(errorParameter);
+            ShapeParam = new ErrorParameter(errorParameter.ShapesToDrawError, errorParameter.ShapesToCheckError);
+            ErrorType = errorToolType;
         }
 
-        public ErrorTool(ErrorParameter errorParameter0, ErrorToolType errorToolType1, bool isFullOverlap)
-            : this(errorParameter0, errorToolType1)
+        public ErrorTool(ErrorParameter errorParameter, ErrorToolType errorToolType, bool isFullOverlap)
+            : this(errorParameter, errorToolType)
         {
             IsFullOverlap = isFullOverlap;
         }

@@ -50,13 +50,13 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 contour.CloseShapeParam.AddOffset(offset);
             });
-            MarkingShapes.ForEach(contour2 =>
+            MarkingShapes.ForEach(otherContour =>
             {
-                contour2.CloseShapeParam.AddOffset(offset);
+                otherContour.CloseShapeParam.AddOffset(offset);
             });
-            OpenShapes.ForEach(contour3 =>
+            OpenShapes.ForEach(secondContour =>
             {
-                contour3.CloseShapeParam.AddOffset(offset);
+                secondContour.CloseShapeParam.AddOffset(offset);
             });
         }
 
@@ -103,11 +103,11 @@ namespace SteelsFab.CadCam.CAM.Parts
                     CloseShapeTool otherCloseShape = closeShapeTool.CloseShapeParam.MarkingMappingShapes[index];
                     if (otherCloseShape.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)
                     {
-                        list.AddRange([.. cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(otherCloseShape.FamilyId, StringComparison.Ordinal))]);
+                        list.AddRange([.. cloneParameter.OpenShapes.Where(otherCloseShapeTool => otherCloseShapeTool.FamilyId.Equals(otherCloseShape.FamilyId, StringComparison.Ordinal))]);
                     }
                     else if (otherCloseShape.OperationMode.Mode == CommonEnums.EOperationMode.Marking)
                     {
-                        list.AddRange([.. cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(otherCloseShape.FamilyId, StringComparison.Ordinal))]);
+                        list.AddRange([.. cloneParameter.MarkingShapes.Where(otherCloseShapeTool => otherCloseShapeTool.FamilyId.Equals(otherCloseShape.FamilyId, StringComparison.Ordinal))]);
                     }
                 }
                 closeShape.CloseShapeParam.MarkingMappingShapes = list;

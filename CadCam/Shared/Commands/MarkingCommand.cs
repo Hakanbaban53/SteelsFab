@@ -2,29 +2,29 @@ using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.CAD.Commands;
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs0) : BaseCommand
+    internal abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs) : BaseCommand
     {
-        protected MarkingCommandArgs MarkingCommandArgs { get; set; } = markingCommandArgs0;
+        protected MarkingCommandArgs MarkingCommandArgs { get; set; } = markingCommandArgs;
 
-        public static MarkingCommand? CreateInstance(MarkingOptions markingOptions0, MarkingCommandArgs markingCommandArgs0)
+        public static MarkingCommand? CreateInstance(MarkingOptions markingOptions, MarkingCommandArgs markingCommandArgs)
         {
             MarkingCommand? result = null;
-            System.ArgumentNullException.ThrowIfNull(markingCommandArgs0);
-            if (markingCommandArgs0.IsCAD)
+            System.ArgumentNullException.ThrowIfNull(markingCommandArgs);
+            if (markingCommandArgs.IsCAD)
             {
-                switch (markingOptions0)
+                switch (markingOptions)
                 {
                     case MarkingOptions.MarkDrillingPoint:
-                        result = new CadDrillingCommand(markingCommandArgs0, CommonEnums.EOperationMode.Marking);
+                        result = new CadDrillingCommand(markingCommandArgs, CommonEnums.EOperationMode.Marking);
                         break;
                     case MarkingOptions.PierceDrillingPoint:
-                        result = new CadDrillingCommand(markingCommandArgs0, CommonEnums.EOperationMode.OpenShape);
+                        result = new CadDrillingCommand(markingCommandArgs, CommonEnums.EOperationMode.OpenShape);
                         break;
                     case MarkingOptions.MarkCirclePoint:
-                        result = new CadMarkCirclePointCommand(markingCommandArgs0);
+                        result = new CadMarkCirclePointCommand(markingCommandArgs);
                         break;
                     case MarkingOptions.MarkCenterCross:
-                        result = new CadMarkCenterCrossPointCommand(markingCommandArgs0);
+                        result = new CadMarkCenterCrossPointCommand(markingCommandArgs);
                         break;
                     default:
                         break;
@@ -32,19 +32,19 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             else
             {
-                switch (markingOptions0)
+                switch (markingOptions)
                 {
                     case MarkingOptions.MarkDrillingPoint:
-                        result = new MarkDrillingCommand(markingCommandArgs0);
+                        result = new MarkDrillingCommand(markingCommandArgs);
                         break;
                     case MarkingOptions.PierceDrillingPoint:
-                        result = new PierceDrillingCommand(markingCommandArgs0);
+                        result = new PierceDrillingCommand(markingCommandArgs);
                         break;
                     case MarkingOptions.MarkCirclePoint:
-                        result = new MarkCirclePointCommand(markingCommandArgs0);
+                        result = new MarkCirclePointCommand(markingCommandArgs);
                         break;
                     case MarkingOptions.MarkCenterCross:
-                        result = new MarkCenterCrossPointCommand(markingCommandArgs0);
+                        result = new MarkCenterCrossPointCommand(markingCommandArgs);
                         break;
                     default:
                         break;

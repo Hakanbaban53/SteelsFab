@@ -73,8 +73,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null && focusedElement2.Equals(txtRadius))
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement != null && otherFocusedElement.Equals(txtRadius))
                         {
                             MoveFocus(txtRadius, txtStartAngle, CanMoveFocusFromRadius(txtRadius));
                         }
@@ -82,8 +82,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control? focusedElement3 = GetFocusedElement();
-                        if (focusedElement3 != null && focusedElement3.Equals(txtStartAngle))
+                        Control? secondFocusedElement = GetFocusedElement();
+                        if (secondFocusedElement != null && secondFocusedElement.Equals(txtStartAngle))
                         {
                             MoveFocus(txtStartAngle, txtEndAngle, CanMoveFocusFromStartAngle(txtStartAngle));
                         }
@@ -91,8 +91,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step4:
                     {
-                        Control? focusedElement4 = GetFocusedElement();
-                        if (focusedElement4 != null && focusedElement4.Equals(txtEndAngle))
+                        Control? thirdFocusedElement = GetFocusedElement();
+                        if (thirdFocusedElement != null && thirdFocusedElement.Equals(txtEndAngle))
                         {
                             OnEndAngleLostFocus(txtEndAngle);
                         }
@@ -182,7 +182,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (drawingObject.ShapeParam is not ArcParameter arcParameter3)
+                    if (drawingObject.ShapeParam is not ArcParameter otherArcParameter)
                     {
                         return mousePoint;
                     }
@@ -192,7 +192,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        Radius.SetValue(arcParameter3.Radius);
+                        Radius.SetValue(otherArcParameter.Radius);
                     }
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
@@ -200,7 +200,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (drawingObject.ShapeParam is not ArcParameter arcParameter2)
+                    if (drawingObject.ShapeParam is not ArcParameter secondArcParameter)
                     {
                         return mousePoint;
                     }
@@ -210,7 +210,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        StartAngle.SetValue(arcParameter2.StartAngle);
+                        StartAngle.SetValue(secondArcParameter.StartAngle);
                     }
                     break;
                 case CommandEnums.CommandStatusExtended.Step4:

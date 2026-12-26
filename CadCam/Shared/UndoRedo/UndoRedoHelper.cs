@@ -133,15 +133,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 }
                 else if (firstDrawObjects[i] is ArcTool && secondDrawObjects[i] is ArcTool)
                 {
-                    if (firstDrawObjects[i] is ArcTool arcTool && secondDrawObjects[i] is ArcTool arcTool2)
+                    if (firstDrawObjects[i] is ArcTool arcTool && secondDrawObjects[i] is ArcTool otherArcTool)
                     {
-                        if (!arcTool.ArcParam.StartPoint.Equals(arcTool2.ArcParam.StartPoint))
+                        if (!arcTool.ArcParam.StartPoint.Equals(otherArcTool.ArcParam.StartPoint))
                         {
-                            list.Add(new UndoRedoNodeMove(arcTool.Id, 2, arcTool.ArcParam.StartPoint, arcTool2.ArcParam.StartPoint));
+                            list.Add(new UndoRedoNodeMove(arcTool.Id, 2, arcTool.ArcParam.StartPoint, otherArcTool.ArcParam.StartPoint));
                         }
-                        if (!arcTool.ArcParam.EndPoint.Equals(arcTool2.ArcParam.EndPoint))
+                        if (!arcTool.ArcParam.EndPoint.Equals(otherArcTool.ArcParam.EndPoint))
                         {
-                            list.Add(new UndoRedoNodeMove(arcTool.Id, 3, arcTool.ArcParam.EndPoint, arcTool2.ArcParam.EndPoint));
+                            list.Add(new UndoRedoNodeMove(arcTool.Id, 3, arcTool.ArcParam.EndPoint, otherArcTool.ArcParam.EndPoint));
                         }
                     }
                 }

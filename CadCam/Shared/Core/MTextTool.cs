@@ -32,9 +32,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new MTextParameter(mTextParameter);
         }
 
-        public static MTextTool GetMText(MTextParameter mtextParameter0)
+        public static MTextTool GetMText(MTextParameter mtextParameter)
         {
-            return new MTextTool(mtextParameter0);
+            return new MTextTool(mtextParameter);
         }
 
         public override string GetInfoAsString()

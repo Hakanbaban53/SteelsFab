@@ -6,7 +6,7 @@ using SteelsFab.CadCam.Shared.Commands;
 namespace SteelsFab.CadCam.CAD.Commands
 {
     // Marks each circle with two crossing lines through its centre.
-    internal class CadMarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkShapeCommand(markingCommandArgs0)
+    internal class CadMarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs) : CadMarkShapeCommand(markingCommandArgs)
     {
         protected override List<IDrawObject> CreateMarks(IReadOnlyList<CircleTool> circles)
         {

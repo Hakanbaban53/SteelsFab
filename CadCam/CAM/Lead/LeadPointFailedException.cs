@@ -8,8 +8,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public LeadPointFailedException(Exception exception0)
-            : base(exception0)
+        public LeadPointFailedException(Exception exception)
+            : base(exception)
         {
         }
 

@@ -6,17 +6,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     internal static class PolylineHelper
     {
 
-        public static List<LineTool> DividePolyLineToLines(PolyLineTool polyLineTool0)
+        public static List<LineTool> DividePolyLineToLines(PolyLineTool polyLineTool)
         {
             List<LineTool> list = [];
-            System.ArgumentNullException.ThrowIfNull(polyLineTool0);
-            UnitPoint[] points = polyLineTool0.PolyLineParam.Points;
+            System.ArgumentNullException.ThrowIfNull(polyLineTool);
+            UnitPoint[] points = polyLineTool.PolyLineParam.Points;
             for (int i = 1; i < points.Length; i++)
             {
                 UnitPoint p = points[i - 1];
                 UnitPoint p2 = points[i];
                 LineTool line = LineTool.GetLine(new LineParameter(p, p2));
-                line.OperationMode = polyLineTool0.OperationMode;
+                line.OperationMode = polyLineTool.OperationMode;
                 list.Add(line);
             }
             return list;

@@ -15,9 +15,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             LoadText();
         }
 
-        public UcSheetSizeInputDialog(NewSheetSize newSheetSize1) : this()
+        public UcSheetSizeInputDialog(NewSheetSize newSheetSize) : this()
         {
-            NewSheetSize = newSheetSize1;
+            NewSheetSize = newSheetSize;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)

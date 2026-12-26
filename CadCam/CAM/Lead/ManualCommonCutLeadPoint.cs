@@ -10,21 +10,21 @@ namespace SteelsFab.CadCam.CAM.Lead
     [ProtoContract(SkipConstructor = true)]
     internal class ManualCommonCutLeadPoint : CommonCutLeadPoint
     {
-        public ManualCommonCutLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public ManualCommonCutLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings())
+        public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput)
+            : base((newLeadPointInput ?? throw new ArgumentNullException(nameof(newLeadPointInput))).GetLeadSettings())
         {
-            BuildFromInput(newLeadPointInput0, isUpdate: false);
+            BuildFromInput(newLeadPointInput, isUpdate: false);
         }
 
-        public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool isInner)
-            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).RequireOldLeadPoint())
+        public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput, bool isInner)
+            : base((updateLeadPointInput ?? throw new ArgumentNullException(nameof(updateLeadPointInput))).RequireOldLeadPoint())
         {
-            BuildFromInput(updateLeadPointInput0, isInner);
+            BuildFromInput(updateLeadPointInput, isInner);
         }
 
         private void BuildFromInput(LeadPointInput leadPointInput, bool isUpdate)

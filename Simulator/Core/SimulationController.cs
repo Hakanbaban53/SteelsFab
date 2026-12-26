@@ -24,7 +24,7 @@ namespace SteelsFab.Simulator.Core
 
         private TorchRig torchRig = null!;
 
-        private double thickness2;
+        private double otherThickness;
 
         private double travelHeight;
 
@@ -32,7 +32,7 @@ namespace SteelsFab.Simulator.Core
 
         private double previewCuttingSpeed;
 
-        private double cuttingSpeed2;
+        private double otherCuttingSpeed;
 
         private double pierceSeconds;
 
@@ -46,7 +46,7 @@ namespace SteelsFab.Simulator.Core
         private bool sceneClosed;
         private readonly SimulationAudioMixer audioMixer;
 
-        private UnitPoint start2;
+        private UnitPoint otherStart;
 
         private double lastSmoothnessFactor;
 
@@ -61,9 +61,9 @@ namespace SteelsFab.Simulator.Core
 
         private PlaybackState playbackState;
 
-        private double unitScale2 = 1.0;
+        private double otherUnitScale = 1.0;
 
-        private static double width2 = 2.0;
+        private static double otherWidth = 2.0;
 
         public double TorchScale { get; set; } = 210.09 * simulationProfile.SimulationUnitScale;
         public double TorchBeamDiameter { get; set; } = .0045 * simulationProfile.SimulationUnitScale;
@@ -139,22 +139,22 @@ namespace SteelsFab.Simulator.Core
         private bool SheetExceedsViewport()
         {
             Rect rect = Get2DBoundingBox();
-            Rect rect2 = new(viewPort.ViewSize);
-            rect2 = rect2.Inflate(new Thickness(-Math.Min(86, rect2.Width * 0.07), -Math.Min(76, rect2.Height * 0.10)));
+            Rect otherRect = new(viewPort.ViewSize);
+            otherRect = otherRect.Inflate(new Thickness(-Math.Min(86, otherRect.Width * 0.07), -Math.Min(76, otherRect.Height * 0.10)));
             bool result = false;
-            if (rect.Left < rect2.Left)
+            if (rect.Left < otherRect.Left)
             {
                 result = true;
             }
-            else if (rect.Right > rect2.Right)
+            else if (rect.Right > otherRect.Right)
             {
                 result = true;
             }
-            else if (rect.Top < rect2.Top)
+            else if (rect.Top < otherRect.Top)
             {
                 result = true;
             }
-            else if (rect.Bottom > rect2.Bottom)
+            else if (rect.Bottom > otherRect.Bottom)
             {
                 result = true;
             }
@@ -217,10 +217,10 @@ namespace SteelsFab.Simulator.Core
         private bool IsSceneVisible => !sceneClosed && workspace.IsEffectivelyVisible
             && TopLevel.GetTopLevel(workspace) is { } topLevel && topLevel is not Window { WindowState: WindowState.Minimized };
 
-        private void CreateTorchRig(double width, double height, EssiHeaderDetail? essiHeaderDetail2)
+        private void CreateTorchRig(double width, double height, EssiHeaderDetail? essiHeaderDetail)
         {
-            thickness2 = essiHeaderDetail2?.MaterialThickness ?? (10.0 * UnitScale);
-            torchRig = new TorchRig(viewPort, width, height, thickness2, start2, simulationProfile);
+            otherThickness = essiHeaderDetail?.MaterialThickness ?? (10.0 * UnitScale);
+            torchRig = new TorchRig(viewPort, width, height, otherThickness, otherStart, simulationProfile);
         }
 
         private readonly SceneSurface viewPort = new();
@@ -276,7 +276,7 @@ namespace SteelsFab.Simulator.Core
 
         private Rect SheetTopBounds => new(-rectangleF.Width / 2, -rectangleF.Height / 2, rectangleF.Width, rectangleF.Height);
 
-        private double SheetTopZ => thickness2 / 2;
+        private double SheetTopZ => otherThickness / 2;
         // A small lift separates coplanar strokes from the sheet in model space.
         // A fixed clip-space bias can put the outline in front of the torch.
         private float SheetStrokeZ => (float)(SheetTopZ + (.01 * UnitScale));
@@ -287,14 +287,14 @@ namespace SteelsFab.Simulator.Core
         {
             essiHeaderDetail = document.Job.Header;
             rectangleF = document.Sheet;
-            start2 = essiHeaderDetail?.OriginPoint ?? default;
-            unitScale2 = essiHeaderDetail?.CuttingOffset is > 0 and var kerf ? kerf : simulationProfile.SimulationCuttingOffset;
-            if (unitScale2 == 0)
+            otherStart = essiHeaderDetail?.OriginPoint ?? default;
+            otherUnitScale = essiHeaderDetail?.CuttingOffset is > 0 and var kerf ? kerf : simulationProfile.SimulationCuttingOffset;
+            if (otherUnitScale == 0)
             {
-                unitScale2 = UnitScale;
+                otherUnitScale = UnitScale;
             }
 
-            width2 = unitScale2;
+            otherWidth = otherUnitScale;
             UpdateDefaultKerf(simulationProfile);
             if (MachineCodePreview.DataContext is SimulationMachineCodePreviewViewModel preview)
             {
@@ -408,7 +408,7 @@ namespace SteelsFab.Simulator.Core
                     HeaderView.txtSheetThicness.Text = $"{num:0.###} {configuration.SimulationMeasurementUnit}";
                     ToolTip.SetTip(HeaderView.txtSheetThicness, FormatAlternateUnit(num, includeUnit: true));
                 }
-                start2 = essiHeaderDetail.OriginPoint;
+                otherStart = essiHeaderDetail.OriginPoint;
             }
             InitializeProcessEffects();
             HeaderView.SheetMetadata.IsVisible = essiHeaderDetail?.SheetWidth.HasValue == true && essiHeaderDetail.SheetHeight.HasValue;
@@ -474,11 +474,11 @@ namespace SteelsFab.Simulator.Core
         {
             if (configuration.IsLaserMachine && configuration.SimulationKerf < 0.0)
             {
-                width2 = 3.0 * UnitScale;
+                otherWidth = 3.0 * UnitScale;
             }
             else if (configuration.SimulationKerf > 0.0)
             {
-                width2 = configuration.SimulationKerf;
+                otherWidth = configuration.SimulationKerf;
             }
         }
 
@@ -528,7 +528,7 @@ namespace SteelsFab.Simulator.Core
         {
             Configuration configuration = simulationProfile;
             double unitScale = configuration.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
-            cuttingSpeed2 = 3000.0 * unitScale;
+            otherCuttingSpeed = 3000.0 * unitScale;
             travelSpeed = 15000.0 * unitScale;
             markingSpeed = 6350.0 * unitScale;
             ConfigurePreviewCuttingSpeed();
@@ -537,21 +537,21 @@ namespace SteelsFab.Simulator.Core
             {
                 return;
             }
-            DataSet dataSet2 = MaterialType.FetchByMaterialTypeID(configuration.MaterialTypeId);
-            if (dataSet2 == null || dataSet2.Tables.Count == 0)
+            DataSet otherDataSet = MaterialType.FetchByMaterialTypeID(configuration.MaterialTypeId);
+            if (otherDataSet == null || otherDataSet.Tables.Count == 0)
             {
                 return;
             }
-            DataSet dataSet3 = MaterialThickness.FetchByMaterialThicknessID(configuration.MaterialThicknessId);
-            if (dataSet3 != null && dataSet3.Tables.Count != 0)
+            DataSet secondDataSet = MaterialThickness.FetchByMaterialThicknessID(configuration.MaterialThicknessId);
+            if (secondDataSet != null && secondDataSet.Tables.Count != 0)
             {
-                DataSet dataSet4 = MachineMaster.FetchByMachineID(configuration.MachineId);
-                string text = dataSet4.Tables[0].Rows[0]["MachineType"].ToString()!;
-                DataRow dataRow = dataSet3.Tables[0].Rows[0];
+                DataSet thirdDataSet = MachineMaster.FetchByMachineID(configuration.MachineId);
+                string text = thirdDataSet.Tables[0].Rows[0]["MachineType"].ToString()!;
+                DataRow dataRow = secondDataSet.Tables[0].Rows[0];
                 double cuttingSpeed = dataRow["CuttingSpeed"].ToString().ConvertToDoubleSafe();
                 if (cuttingSpeed > 0)
                 {
-                    cuttingSpeed2 = cuttingSpeed;
+                    otherCuttingSpeed = cuttingSpeed;
                 }
 
                 double piercingSeconds = dataRow["PeircingTime"].ToString().ConvertToDoubleSafe();
@@ -573,7 +573,7 @@ namespace SteelsFab.Simulator.Core
 
         private void ConfigurePreviewCuttingSpeed()
         {
-            previewCuttingSpeed = cuttingSpeed2;
+            previewCuttingSpeed = otherCuttingSpeed;
             Inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString(CultureInfo.CurrentCulture);
             Inspector.lblUnit.Content = workspace.Resources[simulationProfile.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
                 ? "SimMillimetresPerMinute" : "SimInchesPerMinute"];
@@ -594,7 +594,7 @@ namespace SteelsFab.Simulator.Core
         private void ApplyPreviewCuttingSpeed()
         {
             if (double.TryParse(Inspector.txtCurrentCuttingSpeed.Text, out double speed) && !double.IsInfinity(speed)
-                && speed >= cuttingSpeed2 && speed != previewCuttingSpeed)
+                && speed >= otherCuttingSpeed && speed != previewCuttingSpeed)
             {
                 previewCuttingSpeed = speed;
                 UpdatePlaybackSpeed();
@@ -650,9 +650,9 @@ namespace SteelsFab.Simulator.Core
                 {
                     cuttingOffset = UnitScale;
                 }
-                unitScale2 = cuttingOffset;
+                otherUnitScale = cuttingOffset;
                 StopPlayback();
-                width2 = cuttingOffset;
+                otherWidth = cuttingOffset;
                 UpdateDefaultKerf(simulationProfile);
                 BuildPlaybackGeometry();
                 RebuildPlannedTrace();

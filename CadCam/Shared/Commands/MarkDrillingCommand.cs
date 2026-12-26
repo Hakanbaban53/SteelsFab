@@ -12,7 +12,7 @@ using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal class MarkDrillingCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
+    internal class MarkDrillingCommand(MarkingCommandArgs markingCommandArgs) : MarkingCommand(markingCommandArgs)
     {
         public override void Execute()
         {

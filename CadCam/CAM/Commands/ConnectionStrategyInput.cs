@@ -12,13 +12,13 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private UnitPoint point;
 
-        private CAMShapeTool? camShape1;
+        private CAMShapeTool? camShape;
 
-        private CAMShapeTool? camShape2;
+        private CAMShapeTool? otherCamShape;
 
-        private ConnectingResult? connectingResult1;
+        private ConnectingResult? connectingResult;
 
-        private ConnectingResult? connectingResult2;
+        private ConnectingResult? otherConnectingResult;
 
         private CamCanvas? camCanvas;
 
@@ -26,12 +26,12 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public CAMShapeTool CamShape1
         {
-            get => camShape1 ?? throw new UnreachableException("CamShape1 has no value."); set => camShape1 = value;
+            get => camShape ?? throw new UnreachableException("CamShape1 has no value."); set => camShape = value;
         }
 
         public CAMShapeTool CamShape2
         {
-            get => camShape2 ?? throw new UnreachableException("CamShape2 has no value."); set => camShape2 = value;
+            get => otherCamShape ?? throw new UnreachableException("CamShape2 has no value."); set => otherCamShape = value;
         }
 
         public UnitPoint Point1
@@ -48,12 +48,12 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public ConnectingResult ConnectingResult1
         {
-            get => connectingResult1 ?? throw new UnreachableException("ConnectingResult1 has no value."); set => connectingResult1 = value;
+            get => connectingResult ?? throw new UnreachableException("ConnectingResult1 has no value."); set => connectingResult = value;
         }
 
         public ConnectingResult ConnectingResult2
         {
-            get => connectingResult2 ?? throw new UnreachableException("ConnectingResult2 has no value."); set => connectingResult2 = value;
+            get => otherConnectingResult ?? throw new UnreachableException("ConnectingResult2 has no value."); set => otherConnectingResult = value;
         }
 
         public double LineOffset { get; set; }

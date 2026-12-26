@@ -21,14 +21,14 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public RTreeNode(IDrawObject? idrawObject1, Envelope envelope1)
+        public RTreeNode(IDrawObject? drawObject, Envelope envelope)
         {
-            Data = idrawObject1;
+            Data = drawObject;
             if (Data != null)
             {
                 Data.RTreeNode = this;
             }
-            Envelope = envelope1;
+            Envelope = envelope;
             Children = [];
         }
     }

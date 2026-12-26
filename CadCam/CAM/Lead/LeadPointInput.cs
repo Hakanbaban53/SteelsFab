@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace SteelsFab.CadCam.CAM.Lead
 {
-    internal abstract class LeadPointInput(IDrawObject? idrawObject1, CAMShapeTool? camshapeTool1, List<CAMShapeTool>? camShapeTools, LeadPointValidityInput leadPointValidityInput1, Func<bool>? func1)
+    internal abstract class LeadPointInput(IDrawObject? drawObject, CAMShapeTool? camShapeTool, List<CAMShapeTool>? camShapeTools, LeadPointValidityInput leadPointValidityInput, Func<bool>? func)
     {
         public BevelCutProcessType BevelCutProcess { get; set; }
 
@@ -26,15 +26,15 @@ namespace SteelsFab.CadCam.CAM.Lead
             get => Validity.IsValid; set => Validity.IsValid = value;
         }
 
-        public LeadPointValidityInput Validity { get; set; } = leadPointValidityInput1;
+        public LeadPointValidityInput Validity { get; set; } = leadPointValidityInput;
 
-        public Func<bool>? WarnIntersectionAction { get; set; } = func1;
+        public Func<bool>? WarnIntersectionAction { get; set; } = func;
 
         public List<CAMShapeTool>? NestedShapes { get; set; } = camShapeTools;
 
-        public CAMShapeTool? TargetCamShape { get; set; } = camshapeTool1;
+        public CAMShapeTool? TargetCamShape { get; set; } = camShapeTool;
 
-        public IDrawObject? TargetShape { get; set; } = idrawObject1;
+        public IDrawObject? TargetShape { get; set; } = drawObject;
 
         public List<CAMShapeTool> NestedShapesOrEmpty => NestedShapes ?? [];
 

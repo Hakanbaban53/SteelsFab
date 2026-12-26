@@ -369,11 +369,11 @@ namespace SteelsFab.CadCam.Shared.Core
                 };
                 return arc;
             }
-            netDxf.Entities.Arc arc2 = new(new Vector2(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole), Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle)
+            netDxf.Entities.Arc otherArc = new(new Vector2(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole), Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle)
             {
                 Color = new AciColor(OperationMode.ToColorCode())
             };
-            return arc2;
+            return otherArc;
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas? canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject? newDrawingObject)
@@ -401,8 +401,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     int quadrantStep;
                     for (quadrantStep = 90; num < Arc3Param.EndAngle; num += quadrantStep)
                     {
-                        double angle2 = ConversionHelper.DegressToRadians(num);
-                        UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, angle2, Arc3Param.Radius, roundToWhole: false);
+                        double otherAngle = ConversionHelper.DegressToRadians(num);
+                        UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, otherAngle, Arc3Param.Radius, roundToWhole: false);
                         QuadrantSnapPoint quadrantSnapPoint = new(this, quadrantPoint);
                         list.Add(quadrantSnapPoint);
                     }
@@ -468,10 +468,10 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 list.Add(vertextSnapPoint);
             }
-            VertexSnapPoint vertextSnapPoint2 = new(this, Arc3Param.P3);
-            if (!vertextSnapPoint2.SnapPoint.IsNullOrEmpty())
+            VertexSnapPoint otherVertextSnapPoint = new(this, Arc3Param.P3);
+            if (!otherVertextSnapPoint.SnapPoint.IsNullOrEmpty())
             {
-                list.Add(vertextSnapPoint2);
+                list.Add(otherVertextSnapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
             list = [];
@@ -482,10 +482,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
             list = [];
-            VertexSnapPoint vertextSnapPoint3 = new(this, Arc3Param.ArcCenter);
-            if (!vertextSnapPoint3.SnapPoint.IsNullOrEmpty())
+            VertexSnapPoint secondVertextSnapPoint = new(this, Arc3Param.ArcCenter);
+            if (!secondVertextSnapPoint.SnapPoint.IsNullOrEmpty())
             {
-                list.Add(vertextSnapPoint3);
+                list.Add(secondVertextSnapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);
         }

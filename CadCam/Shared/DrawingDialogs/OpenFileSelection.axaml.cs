@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private sealed record FileTypeOption(string Value, string Pattern, bool IsStock = false, bool IsImage = false);
 
         private readonly CamCanvas? camCanvas;
-        private readonly UcDesktopFolderBrowser wPFExplorerTree1;
+        private readonly UcDesktopFolderBrowser explorerTree;
         private UcSheetStockHolding? ucSheetStockHolding;
         private bool closing;
         private readonly bool fileSystemOnly;
@@ -46,13 +46,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "openfiledialogwithpreview");
-            wPFExplorerTree1 = new UcDesktopFolderBrowser
+            explorerTree = new UcDesktopFolderBrowser
             {
                 ShowLegacySheetPreview = extensions.Contains(CommonEnums.FileExtension.CCA) &&
                     extensions.Contains(CommonEnums.FileExtension.LegacyCca)
             };
-            fileExplorerHost.Child = wPFExplorerTree1;
-            wPFExplorerTree1.CancelRequested += CancelSelection;
+            fileExplorerHost.Child = explorerTree;
+            explorerTree.CancelRequested += CancelSelection;
             camCanvas = canvas;
             List<FileTypeOption> filters = [.. (FileManager.GetFilters(extensions) ?? throw new UnreachableException("extensions has no value.")).Select(option => new FileTypeOption(option.Value,
                 FileManager.GetSearchPattern(option.Key), canvas != null && !fileSystemOnly && option.Key == CommonEnums.FileExtension.CCA,
@@ -65,19 +65,19 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             cmbFileTypes.ItemsSource = filters;
             cmbFileTypes.SelectedIndex = 0;
-            wPFExplorerTree1.SelectedItemChanged += RefreshFileList;
-            wPFExplorerTree1.FileExplorer.OnFileDoubleClick += ActivateSelection;
-            wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected += ActivateSelection;
+            explorerTree.SelectedItemChanged += RefreshFileList;
+            explorerTree.FileExplorer.OnFileDoubleClick += ActivateSelection;
+            explorerTree.FileExplorer.OnMultipleFilesSelected += ActivateSelection;
         }
 
         internal void OpenDirectory(string? directory, bool allowMultiple)
         {
             if (fileSystemOnly)
             {
-                wPFExplorerTree1.SetSelectionMode(allowMultiple ? SelectionMode.Multiple : SelectionMode.Single);
-                wPFExplorerTree1.OpenPath = OpenTypedFile;
+                explorerTree.SetSelectionMode(allowMultiple ? SelectionMode.Multiple : SelectionMode.Single);
+                explorerTree.OpenPath = OpenTypedFile;
             }
-            wPFExplorerTree1.SetSelectedFilePath(directory ?? Configuration.GetConfiguration().OpenFileDialogFolderPath);
+            explorerTree.SetSelectedFilePath(directory ?? Configuration.GetConfiguration().OpenFileDialogFolderPath);
         }
 
         internal void PreviewDocument(string path)
@@ -85,7 +85,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             selectedDocument = path;
             fileTypeLabel.IsVisible = cmbFileTypes.IsVisible = false;
             Classes.Add("touch");
-            wPFExplorerTree1.PreviewDocument(path);
+            explorerTree.PreviewDocument(path);
         }
 
         internal void FocusCancel()
@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             if (cmbFileTypes.SelectedItem is FileTypeOption { IsStock: false } item)
             {
-                wPFExplorerTree1.FileExplorer.BindFiles(wPFExplorerTree1.SelectedImagePath, item.Pattern);
+                explorerTree.FileExplorer.BindFiles(explorerTree.SelectedImagePath, item.Pattern);
             }
         }
 
@@ -131,7 +131,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             if (!Path.IsPathRooted(path))
             {
-                path = Path.Combine(wPFExplorerTree1.SelectedImagePath ?? string.Empty, path);
+                path = Path.Combine(explorerTree.SelectedImagePath ?? string.Empty, path);
             }
 
             if (!File.Exists(path))
@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             if (selectedDocument != null)
             {
-                await wPFExplorerTree1.PreviewCompletion.ConfigureAwait(true);
+                await explorerTree.PreviewCompletion.ConfigureAwait(true);
                 if (!closing)
                 {
                     AcceptSelection([selectedDocument], null);
@@ -185,7 +185,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             else
             {
-                selection = wPFExplorerTree1.FileExplorer.SelectedFilePaths;
+                selection = explorerTree.FileExplorer.SelectedFilePaths;
                 if (selection == null || selection.Count == 0)
                 {
                     return;
@@ -193,17 +193,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
                 if (!fileSystemOnly)
                 {
-                    Task preview = wPFExplorerTree1.PreviewCompletion;
+                    Task preview = explorerTree.PreviewCompletion;
                     await preview.ConfigureAwait(true);
-                    if (closing || !Equals(cmbFileTypes.SelectedItem, item) || preview != wPFExplorerTree1.PreviewCompletion
-                        || (!item.IsImage && !wPFExplorerTree1.PreviewHasDrawing))
+                    if (closing || !Equals(cmbFileTypes.SelectedItem, item) || preview != explorerTree.PreviewCompletion
+                        || (!item.IsImage && !explorerTree.PreviewHasDrawing))
                     {
                         return;
                     }
                 }
             }
 
-            AcceptSelection(selection, wPFExplorerTree1.SelectedImagePath);
+            AcceptSelection(selection, explorerTree.SelectedImagePath);
         }
 
         private void AcceptSelection(List<string> selection, string? directory)
@@ -273,7 +273,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             closing = true;
             AppTheme.Changed -= ThemeChanged;
-            wPFExplorerTree1.CancelTask();
+            explorerTree.CancelTask();
         }
 
         internal void Start()
@@ -290,12 +290,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
             Stop();
             ucSheetStockHolding?.Dispose();
-            wPFExplorerTree1.CancelRequested -= CancelSelection;
-            wPFExplorerTree1.OpenPath = null;
-            wPFExplorerTree1.SelectedItemChanged -= RefreshFileList;
-            wPFExplorerTree1.FileExplorer.OnFileDoubleClick -= ActivateSelection;
-            wPFExplorerTree1.FileExplorer.OnMultipleFilesSelected -= ActivateSelection;
-            wPFExplorerTree1.Dispose();
+            explorerTree.CancelRequested -= CancelSelection;
+            explorerTree.OpenPath = null;
+            explorerTree.SelectedItemChanged -= RefreshFileList;
+            explorerTree.FileExplorer.OnFileDoubleClick -= ActivateSelection;
+            explorerTree.FileExplorer.OnMultipleFilesSelected -= ActivateSelection;
+            explorerTree.Dispose();
         }
     }
 }

@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? _shapeId.Contains(drawObject2.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(otherDrawObject => (otherDrawObject is not CAMShapeTool camShape) ? _shapeId.Contains(otherDrawObject.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
@@ -29,8 +29,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             drawObject.Move(unitPoint);
             if (canvas is CamCanvas wPFCamCanvas)
             {
-                CAMShapeTool? camShape5 = drawObject as CAMShapeTool;
-                wPFCamCanvas.ToolPath.MoveLeadPoint(camShape5, unitPoint);
+                CAMShapeTool? otherCamShape = drawObject as CAMShapeTool;
+                wPFCamCanvas.ToolPath.MoveLeadPoint(otherCamShape, unitPoint);
             }
             drawObject.UpdateInRTreeDirect();
             return true;
@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? _shapeId.Contains(drawObject2.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(otherDrawObject => (otherDrawObject is not CAMShapeTool camShape) ? _shapeId.Contains(otherDrawObject.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
@@ -47,8 +47,8 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             drawObject.Move(_offset);
             if (canvas is CamCanvas wPFCamCanvas)
             {
-                CAMShapeTool? camShape5 = drawObject as CAMShapeTool;
-                wPFCamCanvas.ToolPath.MoveLeadPoint(camShape5, _offset);
+                CAMShapeTool? otherCamShape = drawObject as CAMShapeTool;
+                wPFCamCanvas.ToolPath.MoveLeadPoint(otherCamShape, _offset);
             }
             drawObject.UpdateInRTreeDirect();
             return true;

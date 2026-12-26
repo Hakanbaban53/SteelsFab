@@ -91,19 +91,19 @@ namespace SteelsFab.CadCam.CAD.Commands
             return list;
         }
 
-        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, IReadOnlyList<IDrawObject> drawObjects)
+        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas commonCanvas, IReadOnlyList<IDrawObject> drawObjects)
         {
             System.ArgumentNullException.ThrowIfNull(drawObjects);
             List<IDrawObject> list = ExplodeShapes(drawObjects);
             if (list.Count > 0)
             {
-                System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-                lock (wpfcommonCanvas0.DataModel.UndoRedoBuffer)
+                System.ArgumentNullException.ThrowIfNull(commonCanvas);
+                lock (commonCanvas.DataModel.UndoRedoBuffer)
                 {
-                    wpfcommonCanvas0.DataModel.UndoRedoBuffer.CanCapture = false;
-                    wpfcommonCanvas0.DataModel.DeleteObjects(drawObjects);
-                    list.ForEach(wpfcommonCanvas0.DataModel.AddObject);
-                    wpfcommonCanvas0.DataModel.UndoRedoBuffer.CanCapture = true;
+                    commonCanvas.DataModel.UndoRedoBuffer.CanCapture = false;
+                    commonCanvas.DataModel.DeleteObjects(drawObjects);
+                    list.ForEach(commonCanvas.DataModel.AddObject);
+                    commonCanvas.DataModel.UndoRedoBuffer.CanCapture = true;
                 }
             }
             return list;

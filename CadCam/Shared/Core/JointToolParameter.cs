@@ -25,9 +25,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public JointToolParameter(IDrawObject idrawObject0)
+        public JointToolParameter(IDrawObject drawObject)
         {
-            DrawingObjects.Add(idrawObject0);
+            DrawingObjects.Add(drawObject);
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)

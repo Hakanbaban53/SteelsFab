@@ -43,14 +43,14 @@ namespace SteelsFab.CadCam.Shared.Core
             if (unitPoints.Length > 0)
             {
                 double xWhole = unitPoints[0].XWhole;
-                double xWhole2 = unitPoints[0].XWhole;
+                double otherXWhole = unitPoints[0].XWhole;
                 double yWhole = unitPoints[0].YWhole;
-                double yWhole2 = unitPoints[0].YWhole;
+                double otherYWhole = unitPoints[0].YWhole;
                 for (int i = 1; i < unitPoints.Length; i++)
                 {
-                    if (xWhole2 < unitPoints[i].XWhole)
+                    if (otherXWhole < unitPoints[i].XWhole)
                     {
-                        xWhole2 = unitPoints[i].XWhole;
+                        otherXWhole = unitPoints[i].XWhole;
                     }
                     if (xWhole > unitPoints[i].XWhole)
                     {
@@ -60,12 +60,12 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         yWhole = unitPoints[i].YWhole;
                     }
-                    if (yWhole2 < unitPoints[i].YWhole)
+                    if (otherYWhole < unitPoints[i].YWhole)
                     {
-                        yWhole2 = unitPoints[i].YWhole;
+                        otherYWhole = unitPoints[i].YWhole;
                     }
                 }
-                return new RectangleF(xWhole, yWhole, xWhole2 - xWhole, yWhole2 - yWhole);
+                return new RectangleF(xWhole, yWhole, otherXWhole - xWhole, otherYWhole - yWhole);
             }
             return new RectangleF(0.0, 0.0, 0.0, 0.0);
         }
@@ -174,14 +174,14 @@ namespace SteelsFab.CadCam.Shared.Core
             if (unitPoints.Count > 0)
             {
                 double xWhole = unitPoints[0].XWhole;
-                double xWhole2 = unitPoints[0].XWhole;
+                double otherXWhole = unitPoints[0].XWhole;
                 double yWhole = unitPoints[0].YWhole;
-                double yWhole2 = unitPoints[0].YWhole;
+                double otherYWhole = unitPoints[0].YWhole;
                 for (int i = 1; i < unitPoints.Count; i++)
                 {
-                    if (xWhole2 < unitPoints[i].XWhole)
+                    if (otherXWhole < unitPoints[i].XWhole)
                     {
-                        xWhole2 = unitPoints[i].XWhole;
+                        otherXWhole = unitPoints[i].XWhole;
                     }
                     if (xWhole > unitPoints[i].XWhole)
                     {
@@ -191,12 +191,12 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         yWhole = unitPoints[i].YWhole;
                     }
-                    if (yWhole2 < unitPoints[i].YWhole)
+                    if (otherYWhole < unitPoints[i].YWhole)
                     {
-                        yWhole2 = unitPoints[i].YWhole;
+                        otherYWhole = unitPoints[i].YWhole;
                     }
                 }
-                return new RectangleF(xWhole, yWhole, xWhole2 - xWhole, yWhole2 - yWhole);
+                return new RectangleF(xWhole, yWhole, otherXWhole - xWhole, otherYWhole - yWhole);
             }
             return new RectangleF(0.0, 0.0, 0.0, 0.0);
         }
@@ -310,30 +310,30 @@ namespace SteelsFab.CadCam.Shared.Core
                 return new Envelope();
             }
             double xWhole = unitPoints[0].XWhole;
-            double xWhole2 = unitPoints[0].XWhole;
+            double otherXWhole = unitPoints[0].XWhole;
             double yWhole = unitPoints[0].YWhole;
-            double yWhole2 = unitPoints[0].YWhole;
+            double otherYWhole = unitPoints[0].YWhole;
             for (int i = 1; i < unitPoints.Count; i++)
             {
                 UnitPoint unitPoint = unitPoints[i];
-                if (xWhole2 < unitPoint.XWhole)
+                if (otherXWhole < unitPoint.XWhole)
                 {
-                    xWhole2 = unitPoint.XWhole;
+                    otherXWhole = unitPoint.XWhole;
                 }
                 else if (xWhole > unitPoint.XWhole)
                 {
                     xWhole = unitPoint.XWhole;
                 }
-                if (yWhole2 < unitPoint.YWhole)
+                if (otherYWhole < unitPoint.YWhole)
                 {
-                    yWhole2 = unitPoint.YWhole;
+                    otherYWhole = unitPoint.YWhole;
                 }
                 else if (yWhole > unitPoint.YWhole)
                 {
                     yWhole = unitPoint.YWhole;
                 }
             }
-            return GetEnvelope(xWhole, yWhole, xWhole2, yWhole2);
+            return GetEnvelope(xWhole, yWhole, otherXWhole, otherYWhole);
         }
 
         internal static Envelope GetObjectsEnvelope(List<IDrawObject>? drawObjects)
@@ -349,22 +349,22 @@ namespace SteelsFab.CadCam.Shared.Core
             double y2 = envelope.Y2;
             for (int i = 1; i < drawObjects.Count; i++)
             {
-                Envelope envelope2 = drawObjects[i].GetEnvelope();
-                if (x2 < envelope2.X2)
+                Envelope otherEnvelope = drawObjects[i].GetEnvelope();
+                if (x2 < otherEnvelope.X2)
                 {
-                    x2 = envelope2.X2;
+                    x2 = otherEnvelope.X2;
                 }
-                if (x > envelope2.X1)
+                if (x > otherEnvelope.X1)
                 {
-                    x = envelope2.X1;
+                    x = otherEnvelope.X1;
                 }
-                if (y > envelope2.Y1)
+                if (y > otherEnvelope.Y1)
                 {
-                    y = envelope2.Y1;
+                    y = otherEnvelope.Y1;
                 }
-                if (y2 < envelope2.Y2)
+                if (y2 < otherEnvelope.Y2)
                 {
-                    y2 = envelope2.Y2;
+                    y2 = otherEnvelope.Y2;
                 }
             }
             return GetEnvelope(x, y, x2, y2);

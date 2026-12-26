@@ -19,7 +19,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Rendering
 {
-    internal class TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0), ITempCamLayerGeometry
+    internal class TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer otherCanvasLayer) : CamLayerGeometryBase(target, canvas, otherCanvasLayer), ITempCamLayerGeometry
     {
         public override void Draw()
         {
@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 RebuildLayer(layerToDraw);
             }
             Matrix3x2 transform = renderTargetD2D.Transform;
-            Matrix3x2 transform2 = transform;
+            Matrix3x2 otherTransform = transform;
             if (DrawingCanvas is CommonCanvas canvas && canvas.CurrentCommand is ManualNestingCommand or MoveCommand)
             {
                 MovingCamShapeData manualNestingMovingCamShapeData = canvas.MCommandHelper.ManualNestingMovingCamShapeData;
@@ -88,9 +88,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 UnitPoint unitPoint = movingStartPoint + manualNestingMovingCamShapeData.ShadowOffset;
                 System.Numerics.Vector2 screenPoint = RenderTarget.ToScreenPoint(unitPoint.XWhole, unitPoint.YWhole);
                 Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation(screenPoint - point);
-                transform2 = transform * matrix3x2 * matrix3x;
+                otherTransform = transform * matrix3x2 * matrix3x;
             }
-            renderTargetD2D.Transform = transform2;
+            renderTargetD2D.Transform = otherTransform;
             try
             {
                 CamGeometry.DrawLayer(renderTargetD2D, GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape),

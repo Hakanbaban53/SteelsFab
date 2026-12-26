@@ -6,7 +6,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal sealed class StockManager
     {
-        private static StockManager? stockManager2;
+        private static StockManager? otherStockManager;
         public static bool IsStable { get; internal set; } = true;
 
         public Collection<StockSheetInfo> StockSheetInfos { get; } = [];
@@ -15,8 +15,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
             get
             {
-                stockManager2 ??= LoadOrCreate();
-                return stockManager2;
+                otherStockManager ??= LoadOrCreate();
+                return otherStockManager;
             }
         }
 
@@ -38,9 +38,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return stockManager;
         }
 
-        public void AddStockSheet(StockSheetInfo stockSheetInfo1)
+        public void AddStockSheet(StockSheetInfo stockSheetInfo)
         {
-            StockSheetInfos.Add(stockSheetInfo1);
+            StockSheetInfos.Add(stockSheetInfo);
         }
 
         public StockSheetInfo? FindStockSheetInfo(int stockSheetId)
@@ -82,7 +82,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public static void ReInit()
         {
-            stockManager2 = null;
+            otherStockManager = null;
         }
 
         internal void UpdateSheetInfo(List<SheetInfo> sheetInfos)
@@ -90,7 +90,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             System.ArgumentNullException.ThrowIfNull(sheetInfos);
             sheetInfos.ForEach(sheetInfo =>
             {
-                StockSheetInfo? stockSheetInfo = StockSheetInfos.FirstOrDefault(stockSheetInfo2 => stockSheetInfo2.StockSheetInfoId == sheetInfo.StockSheetId);
+                StockSheetInfo? stockSheetInfo = StockSheetInfos.FirstOrDefault(otherStockSheetInfo => otherStockSheetInfo.StockSheetInfoId == sheetInfo.StockSheetId);
                 if (stockSheetInfo != null)
                 {
                     stockSheetInfo.Quantity -= sheetInfo.ReplicationCount;

@@ -14,12 +14,12 @@ namespace SteelsFab.CadCam.CAD.DrawingDialogs
             LoadText();
         }
 
-        public UcConvertToArcsInputDialog(ConvertToArcsInputParam convertToArcsInputParam1) : this()
+        public UcConvertToArcsInputDialog(ConvertToArcsInputParam convertToArcsInputParam) : this()
         {
 
             Configuration configuration = Configuration.GetConfiguration();
             tbMeasurementUnit.Text = configuration.MeasurementUnit.ToString().ToUpper(System.Globalization.CultureInfo.CurrentCulture);
-            ConvertToArcsInputParam = convertToArcsInputParam1;
+            ConvertToArcsInputParam = convertToArcsInputParam;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)

@@ -133,32 +133,32 @@ namespace SteelsFab.CadCam.CAM.Lead
             return flag;
         }
 
-        public static bool CheckLeadPointInsideCanvas(LeadPoint leadPoint, CamCanvas wpfcamCanvas0, CommonEnums.CheckLeadPointValidation checkLeadPointValidation0 = CommonEnums.CheckLeadPointValidation.Both)
+        public static bool CheckLeadPointInsideCanvas(LeadPoint leadPoint, CamCanvas camCanvas, CommonEnums.CheckLeadPointValidation checkLeadPointValidation = CommonEnums.CheckLeadPointValidation.Both)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(camCanvas);
             bool result = true;
-            switch (checkLeadPointValidation0)
+            switch (checkLeadPointValidation)
             {
                 case CommonEnums.CheckLeadPointValidation.LeadInOnly:
                     {
                         IDrawObject? leadOutShape = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: true);
-                        result = IsInsideValidationRegion(leadOutShape, wpfcamCanvas0);
+                        result = IsInsideValidationRegion(leadOutShape, camCanvas);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.LeadOutOnly:
                     {
-                        IDrawObject? leadOutShape2 = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: false);
-                        result = IsInsideValidationRegion(leadOutShape2, wpfcamCanvas0);
+                        IDrawObject? otherLeadOutShape = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: false);
+                        result = IsInsideValidationRegion(otherLeadOutShape, camCanvas);
                         break;
                     }
                 case CommonEnums.CheckLeadPointValidation.Both:
                     {
-                        IDrawObject? leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: true);
-                        if (result = IsInsideValidationRegion(leadOutShape3, wpfcamCanvas0))
+                        IDrawObject? secondLeadOutShape = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: true);
+                        if (result = IsInsideValidationRegion(secondLeadOutShape, camCanvas))
                         {
-                            leadOutShape3 = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: false);
-                            result = IsInsideValidationRegion(leadOutShape3, wpfcamCanvas0);
+                            secondLeadOutShape = LeadHelper.CreateLeadOutShape(leadPoint, isLeadOut: false);
+                            result = IsInsideValidationRegion(secondLeadOutShape, camCanvas);
                         }
                         break;
                     }
@@ -316,26 +316,26 @@ namespace SteelsFab.CadCam.CAM.Lead
             return Check(leadPoint.LiloPointOnShape, leadPoint.LiloPointOnShape, bothArcs ? CommonEnums.EArc3PDirection.kCCW : turnedArc) == true;
         }
 
-        public static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint, IEnumerable<CAMShapeTool> ienumerable0)
+        public static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint, IEnumerable<CAMShapeTool> items)
         {
-            return CheckLeadPointCamShapeIntersection(leadPoint, ienumerable0, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW);
+            return CheckLeadPointCamShapeIntersection(leadPoint, items, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCCW);
         }
 
         /// <summary>As above, but the lead arcs turn according to the cutting direction of the lead point.</summary>
-        public static bool CheckLeadPointCamShapeIntersectionV2(LeadPoint leadPoint, IEnumerable<CAMShapeTool> ienumerable0)
+        public static bool CheckLeadPointCamShapeIntersectionV2(LeadPoint leadPoint, IEnumerable<CAMShapeTool> items)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
             bool clockwise = leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW;
             return clockwise
-                ? CheckLeadPointCamShapeIntersection(leadPoint, ienumerable0, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCW)
-                : CheckLeadPointCamShapeIntersection(leadPoint, ienumerable0, CommonEnums.EArc3PDirection.kCW, CommonEnums.EArc3PDirection.kCCW);
+                ? CheckLeadPointCamShapeIntersection(leadPoint, items, CommonEnums.EArc3PDirection.kCCW, CommonEnums.EArc3PDirection.kCW)
+                : CheckLeadPointCamShapeIntersection(leadPoint, items, CommonEnums.EArc3PDirection.kCW, CommonEnums.EArc3PDirection.kCCW);
         }
 
-        private static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint, IEnumerable<CAMShapeTool> ienumerable0, CommonEnums.EArc3PDirection arc, CommonEnums.EArc3PDirection turnedArc)
+        private static bool CheckLeadPointCamShapeIntersection(LeadPoint leadPoint, IEnumerable<CAMShapeTool> items, CommonEnums.EArc3PDirection arc, CommonEnums.EArc3PDirection turnedArc)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
-            ArgumentNullException.ThrowIfNull(ienumerable0);
-            IReadOnlyList<CAMShapeTool> nestedShapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? [.. ienumerable0];
+            ArgumentNullException.ThrowIfNull(items);
+            IReadOnlyList<CAMShapeTool> nestedShapes = items as IReadOnlyList<CAMShapeTool> ?? [.. items];
 
             // A lead outside its part must miss every other part, and the hole the part may be nested in.
             bool HitsOtherParts(UnitPoint inPoint, UnitPoint outPoint, CommonEnums.EArc3PDirection inArc, CommonEnums.EArc3PDirection outArc)
@@ -530,12 +530,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (leadShapeParameter is LineParameter)
             {
-                foreach (IShapeParameter lstShapeParameter2 in lstShapeParameters)
+                foreach (IShapeParameter otherLstShapeParameter in lstShapeParameters)
                 {
-                    if (lstShapeParameter2 is LightLineParameter)
+                    if (otherLstShapeParameter is LightLineParameter)
                     {
                         LineParameter lineParameter = (LineParameter)leadShapeParameter;
-                        LightLineParameter lightLineParameter = (LightLineParameter)lstShapeParameter2;
+                        LightLineParameter lightLineParameter = (LightLineParameter)otherLstShapeParameter;
                         UnitPoint firstUnitPoint = LineHelper.LinesIntersectPoint(lineParameter.StartPoint, lineParameter.EndPoint, new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1), new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2));
                         if (!firstUnitPoint.IsEmpty && !IsSamePointOrEmpty(firstUnitPoint, leadInOutPoint))
                         {
@@ -544,16 +544,16 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     else
                     {
-                        if (lstShapeParameter2 is not LightCurveParameter)
+                        if (otherLstShapeParameter is not LightCurveParameter)
                         {
                             continue;
                         }
                         LineParameter otherLineParameter = (LineParameter)leadShapeParameter;
-                        LightLineParameter line2 = new(otherLineParameter.StartPoint.XWhole, otherLineParameter.StartPoint.YWhole, otherLineParameter.EndPoint.XWhole, otherLineParameter.EndPoint.YWhole);
-                        LightCurveParameter curve2 = (LightCurveParameter)lstShapeParameter2;
+                        LightLineParameter otherLine = new(otherLineParameter.StartPoint.XWhole, otherLineParameter.StartPoint.YWhole, otherLineParameter.EndPoint.XWhole, otherLineParameter.EndPoint.YWhole);
+                        LightCurveParameter otherCurve = (LightCurveParameter)otherLstShapeParameter;
                         UnitPoint iP5 = UnitPoint.Null;
                         UnitPoint iP6 = UnitPoint.Null;
-                        switch (ShapeIntersectionHelper.CurveLineIntersectionExtended(curve2, line2, tolerance, ref iP5, ref iP6))
+                        switch (ShapeIntersectionHelper.CurveLineIntersectionExtended(otherCurve, otherLine, tolerance, ref iP5, ref iP6))
                         {
                             case 1:
                                 if (!IsSamePointOrEmpty(iP5, leadInOutPoint))

@@ -11,12 +11,12 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static class SerializationHelper
     {
 
-        public static bool ProtoSerialize<T>(T gparam0, string filePath)
+        public static bool ProtoSerialize<T>(T gparam, string filePath)
         {
             try
             {
                 using FileStream fileStream = new(filePath, FileMode.Create, FileAccess.Write, FileShare.Read);
-                ProtobufDrawingFile.Write(fileStream, gparam0);
+                ProtobufDrawingFile.Write(fileStream, gparam);
                 fileStream.Close();
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
@@ -27,12 +27,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return true;
         }
 
-        public static T? ProtoDeserialize<T>(string filePath, FileMode fileMode0 = FileMode.Open, FileAccess fileAccess0 = FileAccess.Read, FileShare fileShare0 = FileShare.Read)
+        public static T? ProtoDeserialize<T>(string filePath, FileMode fileMode = FileMode.Open, FileAccess fileAccess = FileAccess.Read, FileShare fileShare = FileShare.Read)
         {
             T? result = default;
             try
             {
-                using FileStream fileStream = File.Open(filePath, fileMode0, fileAccess0, fileShare0);
+                using FileStream fileStream = File.Open(filePath, fileMode, fileAccess, fileShare);
                 if (fileStream.Length == 0L)
                 {
                     fileStream.Close();
@@ -65,13 +65,13 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static bool XmlSerialize<T>(T gparam0, string legacySheetStock)
+        public static bool XmlSerialize<T>(T gparam, string legacySheetStock)
         {
             try
             {
                 XmlSerializer xmlSerializer = new(typeof(T));
                 using FileStream stream = File.Create(legacySheetStock);
-                xmlSerializer.Serialize(stream, gparam0);
+                xmlSerializer.Serialize(stream, gparam);
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {

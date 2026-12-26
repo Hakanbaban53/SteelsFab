@@ -44,12 +44,12 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new GuideParameter(guideParameter);
         }
 
-        public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.EShape eShape0)
+        public static bool IsExistOnCanvas(CommonCanvas commonCanvas, CommonEnums.EShape shape)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            ICanvasLayer layer = wpfcommonCanvas0.DataModel.TemporaryLayer;
-            return layer.GuideObjects.Exists(guide => guide.ObjectType == eShape0)
-                || layer.Objects.Any(guide => guide.ObjectType == eShape0);
+            ArgumentNullException.ThrowIfNull(commonCanvas);
+            ICanvasLayer layer = commonCanvas.DataModel.TemporaryLayer;
+            return layer.GuideObjects.Exists(guide => guide.ObjectType == shape)
+                || layer.Objects.Any(guide => guide.ObjectType == shape);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -213,24 +213,24 @@ namespace SteelsFab.CadCam.Shared.Core
                 : new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
         }
 
-        public static GuideTool GetGuide(GuideParameter guideParameter0)
+        public static GuideTool GetGuide(GuideParameter guideParameter)
         {
-            ArgumentNullException.ThrowIfNull(guideParameter0);
-            return new GuideTool(guideParameter0);
+            ArgumentNullException.ThrowIfNull(guideParameter);
+            return new GuideTool(guideParameter);
         }
 
-        public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.EShape eShape0)
+        public static void RemoveGuideFromCanvas(CommonCanvas commonCanvas, CommonEnums.EShape shape)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            wpfcommonCanvas0.DataModel.TemporaryLayer.GuideObjects.Where(drawObject => drawObject.ObjectType == eShape0 || drawObject is GuideLineTool).ToList().ForEach(wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject);
+            ArgumentNullException.ThrowIfNull(commonCanvas);
+            commonCanvas.DataModel.TemporaryLayer.GuideObjects.Where(drawObject => drawObject.ObjectType == shape || drawObject is GuideLineTool).ToList().ForEach(commonCanvas.DataModel.TemporaryLayer.DeleteGuideObject);
         }
 
-        public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, GuideTool? guideTool0)
+        public static void RemoveGuideFromCanvas(CommonCanvas commonCanvas, GuideTool? guideTool)
         {
-            if (guideTool0 != null)
+            if (guideTool != null)
             {
-                ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-                wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject(guideTool0);
+                ArgumentNullException.ThrowIfNull(commonCanvas);
+                commonCanvas.DataModel.TemporaryLayer.DeleteGuideObject(guideTool);
             }
         }
 

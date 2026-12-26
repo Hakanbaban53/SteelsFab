@@ -178,9 +178,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
         }
 
-        protected void SetDimensionType(CommonEnums.DimensionType dimensionType0)
+        protected void SetDimensionType(CommonEnums.DimensionType dimensionType)
         {
-            DimensionType = dimensionType0;
+            DimensionType = dimensionType;
         }
 
         public virtual void UpdateDimensionTool(UnitPoint mousePoint)
@@ -216,9 +216,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 List<DimensionOwnerDetail>? list = FindOwnerDetails(drawObject);
                 if (!list.IsNullOrEmpty())
                 {
-                    list.ForEach(dimensionOwnerDetail2 =>
+                    list.ForEach(otherDimensionOwnerDetail =>
                     {
-                        dimensionOwnerDetail2.OwnerObject = ownerObject;
+                        otherDimensionOwnerDetail.OwnerObject = ownerObject;
                     });
                 }
             }

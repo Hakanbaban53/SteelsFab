@@ -22,7 +22,7 @@ namespace SteelsFab.Simulator.Core
 
         private void BuildTimeline()
         {
-            PlaybackParameters parameters = new(cuttingSpeed2, travelSpeed, markingSpeed, simulationProfile.IsLaserMachine,
+            PlaybackParameters parameters = new(otherCuttingSpeed, travelSpeed, markingSpeed, simulationProfile.IsLaserMachine,
                 pierceSeconds, torchRig.CutHeight, torchRig.TravelHeight, torchRig.LiftDuration, torchRig.LowerDuration);
             SimulationTimeline schedule = document.BuildTimeline(parameters);
             timeline.Clear();

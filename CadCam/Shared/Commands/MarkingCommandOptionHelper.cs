@@ -19,26 +19,26 @@ namespace SteelsFab.CadCam.Shared.Commands
     internal static class MarkingCommandOptionHelper
     {
 
-        public static void PerformRevertCam(ICanvas icanvas0, MarkingOptions markingOptions0, Dictionary<string, List<MappedData>> mappedByShape, bool isCAD)
+        public static void PerformRevertCam(ICanvas canvas, MarkingOptions markingOptions, Dictionary<string, List<MappedData>> mappedByShape, bool isCAD)
         {
             if (isCAD)
             {
                 return;
             }
-            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(canvas);
             ArgumentNullException.ThrowIfNull(mappedByShape);
             Dictionary<string, List<MappedData>> dictionary = [];
             try
             {
-                switch (markingOptions0)
+                switch (markingOptions)
                 {
                     case MarkingOptions.MarkDrillingPoint:
                         {
-                            CamCanvas? wPFCamCanvas3 = icanvas0 as CamCanvas;
+                            CamCanvas? camCanvas = canvas as CamCanvas;
                             foreach (KeyValuePair<string, List<MappedData>> item in mappedByShape)
                             {
                                 string shapeId = item.Key;
-                                CAMShapeTool? camShape = (wPFCamCanvas3 ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(shapeId, StringComparison.Ordinal));
+                                CAMShapeTool? camShape = (camCanvas ?? throw new UnreachableException("wPFCamCanvas3 has no value.")).GetCamShapes().FirstOrDefault(camShapeTool => camShapeTool.UniqueID.Equals(shapeId, StringComparison.Ordinal));
                                 if (camShape == null)
                                 {
                                     continue;
@@ -67,17 +67,17 @@ namespace SteelsFab.CadCam.Shared.Commands
                             }
                             if (dictionary.Count != 0)
                             {
-                                icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkDrillingPoint, dictionary));
+                                canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkDrillingPoint, dictionary));
                             }
                             break;
                         }
                     case MarkingOptions.PierceDrillingPoint:
                         {
-                            CamCanvas? wPFCamCanvas2 = icanvas0 as CamCanvas;
+                            CamCanvas? otherCamCanvas = canvas as CamCanvas;
                             foreach (KeyValuePair<string, List<MappedData>> secondEntry in mappedByShape)
                             {
                                 string secondShapeId = secondEntry.Key;
-                                CAMShapeTool? otherCamShape = (wPFCamCanvas2 ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(secondShapeId, StringComparison.Ordinal));
+                                CAMShapeTool? otherCamShape = (otherCamCanvas ?? throw new UnreachableException("wPFCamCanvas2 has no value.")).GetCamShapes().FirstOrDefault(camShapeTool => camShapeTool.UniqueID.Equals(secondShapeId, StringComparison.Ordinal));
                                 if (otherCamShape == null)
                                 {
                                     continue;
@@ -106,19 +106,19 @@ namespace SteelsFab.CadCam.Shared.Commands
                             }
                             if (dictionary.Count != 0)
                             {
-                                icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.PierceDrillingPoint, dictionary));
+                                canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.PierceDrillingPoint, dictionary));
                             }
                             break;
                         }
                     case MarkingOptions.MarkCirclePoint:
                         {
-                            CamCanvas? wPFCamCanvas4 = icanvas0 as CamCanvas;
+                            CamCanvas? secondCamCanvas = canvas as CamCanvas;
                             foreach (KeyValuePair<string, List<MappedData>> thirdEntry in mappedByShape)
                             {
                                 string thirdShapeId = thirdEntry.Key;
                                 List<MappedData> otherMappedDatas = thirdEntry.Value;
-                                CAMShapeTool? cAMShapeTool2 = (wPFCamCanvas4 ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(thirdShapeId, StringComparison.Ordinal));
-                                if (cAMShapeTool2 == null)
+                                CAMShapeTool? otherCamShapeTool = (secondCamCanvas ?? throw new UnreachableException("wPFCamCanvas4 has no value.")).GetCamShapes().FirstOrDefault(camShapeTool => camShapeTool.UniqueID.Equals(thirdShapeId, StringComparison.Ordinal));
+                                if (otherCamShapeTool == null)
                                 {
                                     continue;
                                 }
@@ -128,9 +128,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                                     {
                                         Func<CloseShapeTool, bool>? func = null;
                                         MappedData otherMappedData = enumerator.Current;
-                                        List<CloseShapeTool> markingShapes2 = cAMShapeTool2.CAMShapeParam.MarkingShapes;
+                                        List<CloseShapeTool> otherMarkingShapes = otherCamShapeTool.CAMShapeParam.MarkingShapes;
                                         func = closeShapeTool => closeShapeTool.Id.Equals(otherMappedData.ParentCloseShapeId, StringComparison.Ordinal);
-                                        CloseShapeTool? closeShape = markingShapes2.FirstOrDefault(func);
+                                        CloseShapeTool? closeShape = otherMarkingShapes.FirstOrDefault(func);
                                         if (closeShape != null)
                                         {
                                             closeShape.SetOperationMode(CommonEnums.EOperationMode.Cutting);
@@ -140,28 +140,28 @@ namespace SteelsFab.CadCam.Shared.Commands
                                                 drawObject.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                                 drawObject.IsMarkingCommandApplied = closeShape.IsMarkingCommandApplied;
                                             });
-                                            cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShape);
-                                            _ = cAMShapeTool2.CAMShapeParam.MarkingShapes.Remove(closeShape);
+                                            otherCamShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Add(closeShape);
+                                            _ = otherCamShapeTool.CAMShapeParam.MarkingShapes.Remove(closeShape);
                                         }
                                     }
                                 }
                                 dictionary.Add(thirdShapeId, otherMappedDatas);
-                                cAMShapeTool2.SetDirtyFlagOn();
+                                otherCamShapeTool.SetDirtyFlagOn();
                             }
                             if (dictionary.Count != 0)
                             {
-                                icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCirclePoint, dictionary));
+                                canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCirclePoint, dictionary));
                             }
                             break;
                         }
                     case MarkingOptions.MarkCenterCross:
                         {
-                            CamCanvas? wPFCamCanvas = icanvas0 as CamCanvas;
+                            CamCanvas? wPFCamCanvas = canvas as CamCanvas;
                             foreach (KeyValuePair<string, List<MappedData>> fourthEntry in mappedByShape)
                             {
                                 string fourthShapeId = fourthEntry.Key;
                                 List<MappedData> list = [.. fourthEntry.Value];
-                                CAMShapeTool? cAMShapeTool = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).GetCamShapes().FirstOrDefault(cAMShapeTool3 => cAMShapeTool3.UniqueID.Equals(fourthShapeId, StringComparison.Ordinal));
+                                CAMShapeTool? cAMShapeTool = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).GetCamShapes().FirstOrDefault(camShapeTool => camShapeTool.UniqueID.Equals(fourthShapeId, StringComparison.Ordinal));
                                 if (cAMShapeTool == null)
                                 {
                                     continue;
@@ -182,11 +182,11 @@ namespace SteelsFab.CadCam.Shared.Commands
                                         Predicate<CloseShapeTool>? predicate = null;
                                         MappedData thirdMappedData = otherEnumerator.Current;
                                         List<CloseShapeTool> markingShapes = cAMShapeTool.CAMShapeParam.MarkingShapes;
-                                        predicate = closeShapeTool => thirdMappedData.CrossMarkedCloseShape.Any(closeShapeTool2 => closeShapeTool2.Id.Equals(closeShapeTool.Id, StringComparison.Ordinal));
+                                        predicate = closeShapeTool => thirdMappedData.CrossMarkedCloseShape.Any(otherCloseShapeTool => otherCloseShapeTool.Id.Equals(closeShapeTool.Id, StringComparison.Ordinal));
                                         _ = markingShapes.RemoveAll(predicate);
                                         cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool => closeShapeTool.CloseShapeParam.MarkingMappingShapes != null).ToList().ForEach(closeShapeTool =>
                                         {
-                                            if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(closeShapeTool2 => thirdMappedData.CrossMarkedCloseShape.Any(closeShapeTool3 => closeShapeTool3.Id.Equals(closeShapeTool2.Id, StringComparison.Ordinal))) > 0)
+                                            if (closeShapeTool.CloseShapeParam.RequireMarkingMappingShapes().RemoveAll(otherCloseShapeTool => thirdMappedData.CrossMarkedCloseShape.Any(secondCloseShapeTool => secondCloseShapeTool.Id.Equals(otherCloseShapeTool.Id, StringComparison.Ordinal))) > 0)
                                             {
                                                 CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdge(CutEdgeNotCutEdgeHelper.RemoveCutEdgeNotCutEdgeMode.NotCutEdge, closeShapeTool);
                                             }
@@ -198,7 +198,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             }
                             if (dictionary.Count != 0)
                             {
-                                icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCenterCross, dictionary));
+                                canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCenterCross, dictionary));
                             }
                             break;
                         }
@@ -212,19 +212,19 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        public static void PerformRevertCad(ICanvas icanvas0, UndoRedoAddMarkingOption undoRedoAddMarkingOption0, IReadOnlyList<IDrawObject> drawObjects, bool isNested)
+        public static void PerformRevertCad(ICanvas canvas, UndoRedoAddMarkingOption undoRedoAddMarkingOption, IReadOnlyList<IDrawObject> drawObjects, bool isNested)
         {
             if (!isNested)
             {
                 return;
             }
-            ArgumentNullException.ThrowIfNull(icanvas0);
-            ArgumentNullException.ThrowIfNull(undoRedoAddMarkingOption0);
+            ArgumentNullException.ThrowIfNull(canvas);
+            ArgumentNullException.ThrowIfNull(undoRedoAddMarkingOption);
             ArgumentNullException.ThrowIfNull(drawObjects);
             try
             {
                 Dictionary<string, List<IDrawObject>> dictionary = [];
-                switch (undoRedoAddMarkingOption0.MarkingOptionType)
+                switch (undoRedoAddMarkingOption.MarkingOptionType)
                 {
                     case MarkingOptions.MarkDrillingPoint:
                     case MarkingOptions.PierceDrillingPoint:
@@ -233,30 +233,30 @@ namespace SteelsFab.CadCam.Shared.Commands
                             {
                                 dictionary = [];
                                 string shapeId = item.Id;
-                                KeyValuePair<string, List<IDrawObject>> keyValuePair3 = undoRedoAddMarkingOption0.RequireDrawObjectsWithParentShapes().FirstOrDefault(entry => entry.Key.Equals(shapeId, StringComparison.Ordinal));
-                                if (keyValuePair3.Value == null)
+                                KeyValuePair<string, List<IDrawObject>> otherKeyValuePair = undoRedoAddMarkingOption.RequireDrawObjectsWithParentShapes().FirstOrDefault(entry => entry.Key.Equals(shapeId, StringComparison.Ordinal));
+                                if (otherKeyValuePair.Value == null)
                                 {
                                     continue;
                                 }
-                                using (List<IDrawObject>.Enumerator enumerator = keyValuePair3.Value.GetEnumerator())
+                                using (List<IDrawObject>.Enumerator enumerator = otherKeyValuePair.Value.GetEnumerator())
                                 {
                                     while (enumerator.MoveNext())
                                     {
-                                        Predicate<IDrawObject>? predicate2 = null;
+                                        Predicate<IDrawObject>? otherPredicate = null;
                                         IDrawObject otherDrawObject = enumerator.Current;
-                                        List<IDrawObject> activeDrawingObjects2 = icanvas0.DataModel.ActiveDrawingObjects;
-                                        predicate2 = drawObject => drawObject.Id.Equals(otherDrawObject.Id, StringComparison.Ordinal);
-                                        int index2 = activeDrawingObjects2.FindIndex(predicate2);
-                                        if (!index2.Equals(-1))
+                                        List<IDrawObject> otherActiveDrawingObjects = canvas.DataModel.ActiveDrawingObjects;
+                                        otherPredicate = drawObject => drawObject.Id.Equals(otherDrawObject.Id, StringComparison.Ordinal);
+                                        int otherIndex = otherActiveDrawingObjects.FindIndex(otherPredicate);
+                                        if (!otherIndex.Equals(-1))
                                         {
-                                            icanvas0.DataModel.RemoveAtSilently(index2);
+                                            canvas.DataModel.RemoveAtSilently(otherIndex);
                                         }
                                     }
                                 }
-                                dictionary.Add(keyValuePair3.Key, keyValuePair3.Value);
+                                dictionary.Add(otherKeyValuePair.Key, otherKeyValuePair.Value);
                                 if (dictionary.Count != 0)
                                 {
-                                    icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(undoRedoAddMarkingOption0.MarkingOptionType, dictionary));
+                                    canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(undoRedoAddMarkingOption.MarkingOptionType, dictionary));
                                 }
                             }
                             break;
@@ -267,19 +267,19 @@ namespace SteelsFab.CadCam.Shared.Commands
                             {
                                 dictionary = [];
                                 string secondShapeId = thirdDrawObject.Id;
-                                KeyValuePair<string, List<IDrawObject>> keyValuePair2 = undoRedoAddMarkingOption0.RequireDrawObjectsWithParentShapes().FirstOrDefault(entry2 => entry2.Key.Equals(secondShapeId, StringComparison.Ordinal));
-                                if (keyValuePair2.Value == null)
+                                KeyValuePair<string, List<IDrawObject>> secondKeyValuePair = undoRedoAddMarkingOption.RequireDrawObjectsWithParentShapes().FirstOrDefault(otherEntry => otherEntry.Key.Equals(secondShapeId, StringComparison.Ordinal));
+                                if (secondKeyValuePair.Value == null)
                                 {
                                     continue;
                                 }
-                                foreach (IDrawObject fourthDrawObject in keyValuePair2.Value)
+                                foreach (IDrawObject fourthDrawObject in secondKeyValuePair.Value)
                                 {
                                     fourthDrawObject.SetOperationMode(CommonEnums.EOperationMode.Cutting);
                                 }
-                                dictionary.Add(keyValuePair2.Key, keyValuePair2.Value);
+                                dictionary.Add(secondKeyValuePair.Key, secondKeyValuePair.Value);
                                 if (dictionary.Count != 0)
                                 {
-                                    icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCirclePoint, dictionary));
+                                    canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCirclePoint, dictionary));
                                 }
                             }
                             break;
@@ -290,7 +290,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             {
                                 dictionary = [];
                                 string markedId = markedObject.Id;
-                                KeyValuePair<string, List<IDrawObject>> keyValuePair = undoRedoAddMarkingOption0.RequireDrawObjectsWithParentShapes().FirstOrDefault(entry3 => entry3.Key.Equals(markedId, StringComparison.Ordinal));
+                                KeyValuePair<string, List<IDrawObject>> keyValuePair = undoRedoAddMarkingOption.RequireDrawObjectsWithParentShapes().FirstOrDefault(secondEntry => secondEntry.Key.Equals(markedId, StringComparison.Ordinal));
                                 if (keyValuePair.Value == null)
                                 {
                                     continue;
@@ -300,20 +300,20 @@ namespace SteelsFab.CadCam.Shared.Commands
                                     while (otherEnumerator.MoveNext())
                                     {
                                         Predicate<IDrawObject>? predicate = null;
-                                        IDrawObject drawObject2 = otherEnumerator.Current;
-                                        List<IDrawObject> activeDrawingObjects = icanvas0.DataModel.ActiveDrawingObjects;
-                                        predicate = drawObject => drawObject.Id.Equals(drawObject2.Id, StringComparison.Ordinal);
+                                        IDrawObject secondDrawObject = otherEnumerator.Current;
+                                        List<IDrawObject> activeDrawingObjects = canvas.DataModel.ActiveDrawingObjects;
+                                        predicate = drawObject => drawObject.Id.Equals(secondDrawObject.Id, StringComparison.Ordinal);
                                         int index = activeDrawingObjects.FindIndex(predicate);
                                         if (!index.Equals(-1))
                                         {
-                                            icanvas0.DataModel.RemoveAtSilently(index);
+                                            canvas.DataModel.RemoveAtSilently(index);
                                         }
                                     }
                                 }
                                 dictionary.Add(keyValuePair.Key, keyValuePair.Value);
                                 if (dictionary.Count != 0)
                                 {
-                                    icanvas0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCenterCross, dictionary));
+                                    canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoRemoveMarkingOption(MarkingOptions.MarkCenterCross, dictionary));
                                 }
                             }
                             break;
@@ -338,8 +338,8 @@ namespace SteelsFab.CadCam.Shared.Commands
             IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam);
             drawObject.SetOperationMode(CommonEnums.EOperationMode.Marking);
             drawObject.IsMarkingCommandApplied = true;
-            LineParameter shapeParam2 = new(p3, p4);
-            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam2);
+            LineParameter otherShapeParam = new(p3, p4);
+            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, otherShapeParam);
             shape.SetOperationMode(CommonEnums.EOperationMode.Marking);
             shape.IsMarkingCommandApplied = true;
             List<IDrawObject> list = [drawObject, shape];
@@ -390,14 +390,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                         if (isOverWrite)
                         {
-                            List<CloseShapeTool> thirdCloseShapes = [.. item.CAMShapeParam.MarkingShapes.Where(contour2 => contour2.IsCircle)];
+                            List<CloseShapeTool> thirdCloseShapes = [.. item.CAMShapeParam.MarkingShapes.Where(otherContour => otherContour.IsCircle)];
                             foreach (CloseShapeTool otherCloseShape in thirdCloseShapes)
                             {
-                                foreach (IDrawObject drawingObject2 in otherCloseShape.CloseShapeParam.DrawingObjects)
+                                foreach (IDrawObject otherDrawingObject in otherCloseShape.CloseShapeParam.DrawingObjects)
                                 {
-                                    if (drawingObject2.ObjectTypePresentingFor != CommonEnums.EShape.Point)
+                                    if (otherDrawingObject.ObjectTypePresentingFor != CommonEnums.EShape.Point)
                                     {
-                                        if (IsCircleDiameterSmallerThan(drawingObject2.ShapeParam, valueToCheck))
+                                        if (IsCircleDiameterSmallerThan(otherDrawingObject.ShapeParam, valueToCheck))
                                         {
                                             closeShapes.Add(otherCloseShape);
                                         }
@@ -406,14 +406,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                                     break;
                                 }
                             }
-                            List<CloseShapeTool> fourthCloseShapes = [.. item.CAMShapeParam.OpenShapes.Where(contour3 => contour3.IsCircle)];
+                            List<CloseShapeTool> fourthCloseShapes = [.. item.CAMShapeParam.OpenShapes.Where(secondContour => secondContour.IsCircle)];
                             foreach (CloseShapeTool thirdCloseShape in fourthCloseShapes)
                             {
-                                foreach (IDrawObject drawingObject3 in thirdCloseShape.CloseShapeParam.DrawingObjects)
+                                foreach (IDrawObject secondDrawingObject in thirdCloseShape.CloseShapeParam.DrawingObjects)
                                 {
-                                    if (drawingObject3.ObjectTypePresentingFor != CommonEnums.EShape.Point)
+                                    if (secondDrawingObject.ObjectTypePresentingFor != CommonEnums.EShape.Point)
                                     {
-                                        if (IsCircleDiameterSmallerThan(drawingObject3.ShapeParam, valueToCheck))
+                                        if (IsCircleDiameterSmallerThan(secondDrawingObject.ShapeParam, valueToCheck))
                                         {
                                             closeShapes.Add(thirdCloseShape);
                                         }
@@ -456,12 +456,12 @@ namespace SteelsFab.CadCam.Shared.Commands
             return otherDrawObjects;
         }
 
-        public static IDrawObject? CreateShapeWithOperationType(IDrawObject idrawObject0, CommonEnums.EOperationMode eOperationMode0, bool isCAD)
+        public static IDrawObject? CreateShapeWithOperationType(IDrawObject otherDrawObject, CommonEnums.EOperationMode operationMode, bool isCAD)
         {
-            ArgumentNullException.ThrowIfNull(idrawObject0);
-            CircleParameter? circleParameter = idrawObject0.ShapeParam as CircleParameter;
+            ArgumentNullException.ThrowIfNull(otherDrawObject);
+            CircleParameter? circleParameter = otherDrawObject.ShapeParam as CircleParameter;
             IDrawObject drawObject = ShapeFactory.CreateShapeAt(CommonEnums.EShape.Point, (circleParameter ?? throw new UnreachableException("circleParameter has no value.")).CenterPoint);
-            drawObject.SetOperationMode(eOperationMode0);
+            drawObject.SetOperationMode(operationMode);
             if (!isCAD)
             {
                 drawObject = ((PointTool)drawObject).GetIDrawForCAM();
@@ -484,10 +484,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             return ParameterHelper.IsValidValue(radius) && !radius.IsNull() ? (radius * 2.0).Round(4) : radius;
         }
 
-        public static void FindAndRevertPeformMarkingForCad(ICanvas icanvas0, bool isOverWrite, IList<IDrawObject> elligibleMarkingCadObjects, List<IDrawObject> drawObjects)
+        public static void FindAndRevertPeformMarkingForCad(ICanvas canvas, bool isOverWrite, IList<IDrawObject> elligibleMarkingCadObjects, List<IDrawObject> drawObjects)
         {
-            ArgumentNullException.ThrowIfNull(icanvas0);
-            IList<IUndoRedoBase> allMarkingCommandsFromUndoRedoBunch = icanvas0.DataModel.UndoRedoBuffer.GetAllMarkingCommandsFromUndoRedoBunch();
+            ArgumentNullException.ThrowIfNull(canvas);
+            IList<IUndoRedoBase> allMarkingCommandsFromUndoRedoBunch = canvas.DataModel.UndoRedoBuffer.GetAllMarkingCommandsFromUndoRedoBunch();
             Dictionary<UndoRedoAddMarkingOption, List<string>> dictionary = [];
             List<string> list = [];
             ArgumentNullException.ThrowIfNull(elligibleMarkingCadObjects);
@@ -504,9 +504,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         if (undoRedoAddMarkingOption.DrawObjectsWithParentShapes != null)
                         {
-                            List<string> matchedIds = [.. from keyValuePair2 in undoRedoAddMarkingOption.DrawObjectsWithParentShapes
-                                                  where keyValuePair2.Key.Equals(otherDrawObject.Id, StringComparison.Ordinal)
-                                                  select keyValuePair2.Key];
+                            List<string> matchedIds = [.. from otherKeyValuePair in undoRedoAddMarkingOption.DrawObjectsWithParentShapes
+                                                  where otherKeyValuePair.Key.Equals(otherDrawObject.Id, StringComparison.Ordinal)
+                                                  select otherKeyValuePair.Key];
                             if (matchedIds.Count != 0)
                             {
                                 if (dictionary.TryGetValue(undoRedoAddMarkingOption, out List<string>? existingIds))
@@ -528,9 +528,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                     UndoRedoRemoveMarkingOption undoRedoRemoveMarkingOption = (UndoRedoRemoveMarkingOption)item;
                     if (undoRedoRemoveMarkingOption.DrawObjectsWithParentShapes != null)
                     {
-                        List<string> removedIds = [.. from keyValuePair2 in undoRedoRemoveMarkingOption.DrawObjectsWithParentShapes
-                                              where keyValuePair2.Key.Equals(otherDrawObject.Id, StringComparison.Ordinal)
-                                              select keyValuePair2.Key];
+                        List<string> removedIds = [.. from otherKeyValuePair in undoRedoRemoveMarkingOption.DrawObjectsWithParentShapes
+                                              where otherKeyValuePair.Key.Equals(otherDrawObject.Id, StringComparison.Ordinal)
+                                              select otherKeyValuePair.Key];
                         if (removedIds.Count != 0)
                         {
                             list.AddRange(removedIds);
@@ -553,33 +553,33 @@ namespace SteelsFab.CadCam.Shared.Commands
                     List<IDrawObject> otherDrawObjects = drawObjects;
                     predicate = drawObject =>
                     {
-                        KeyValuePair<UndoRedoAddMarkingOption, List<string>> keyValuePair2 = current;
-                        return keyValuePair2.Value.Contains(drawObject.Id);
+                        KeyValuePair<UndoRedoAddMarkingOption, List<string>> otherKeyValuePair = current;
+                        return otherKeyValuePair.Value.Contains(drawObject.Id);
                     };
                     List<IDrawObject> all = otherDrawObjects.FindAll(predicate);
                     if (all.Count != 0)
                     {
                         KeyValuePair<UndoRedoAddMarkingOption, List<string>> keyValuePair = current;
-                        PerformRevertCad(icanvas0, keyValuePair.Key, all, isNested: true);
+                        PerformRevertCad(canvas, keyValuePair.Key, all, isNested: true);
                     }
                 }
                 return;
             }
-            foreach (IDrawObject thirdDrawObject in (from keyValuePair2 in dictionary
-                                                     select keyValuePair2.Value into markedIds
+            foreach (IDrawObject thirdDrawObject in (from otherKeyValuePair in dictionary
+                                                     select otherKeyValuePair.Value into markedIds
                                                      select drawObjects.FindAll(drawObject => markedIds.Contains(drawObject.Id))).SelectMany(result => result))
             {
                 _ = elligibleMarkingCadObjects.Remove(thirdDrawObject);
             }
         }
 
-        public static void FindAndPeformRevertMarkingForCam(ICanvas icanvas0, bool isOverWrite, IReadOnlyList<Tuple<string, List<IDrawObject>>> noHoles)
+        public static void FindAndPeformRevertMarkingForCam(ICanvas canvas, bool isOverWrite, IReadOnlyList<Tuple<string, List<IDrawObject>>> noHoles)
         {
             if (!HasAnyHoleFound(noHoles))
             {
                 return;
             }
-            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(canvas);
             try
             {
                 ArgumentNullException.ThrowIfNull(noHoles);
@@ -588,12 +588,12 @@ namespace SteelsFab.CadCam.Shared.Commands
                     string shapeId = noHole.Item1;
                     List<IDrawObject> drawObjects = [.. noHole.Item2];
                     Dictionary<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> dictionary = [];
-                    IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)icanvas0).GetCamShapes();
+                    IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)canvas).GetCamShapes();
                     CAMShapeTool? cAMShapeTool = camShapes.FirstOrDefault(camShape => camShape.UniqueID.Equals(shapeId, StringComparison.Ordinal));
                     if (cAMShapeTool != null)
                     {
-                        List<CloseShapeTool> first = [.. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Where(closeShapeTool2 => drawObjects.Any(drawObject => drawObject.Id.Equals(closeShapeTool2.Id, StringComparison.Ordinal)))];
-                        List<CloseShapeTool> second = [.. cAMShapeTool.CAMShapeParam.MarkingShapes.Where(closeShapeTool2 => drawObjects.Any(drawObject2 => drawObject2.Id.Equals(closeShapeTool2.Id, StringComparison.Ordinal)))];
+                        List<CloseShapeTool> first = [.. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Where(otherCloseShapeTool => drawObjects.Any(drawObject => drawObject.Id.Equals(otherCloseShapeTool.Id, StringComparison.Ordinal)))];
+                        List<CloseShapeTool> second = [.. cAMShapeTool.CAMShapeParam.MarkingShapes.Where(otherCloseShapeTool => drawObjects.Any(otherDrawObject => otherDrawObject.Id.Equals(otherCloseShapeTool.Id, StringComparison.Ordinal)))];
                         IEnumerable<CloseShapeTool> enumerable = first.Union(second);
                         foreach (CloseShapeTool closeShape in enumerable)
                         {
@@ -618,7 +618,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 }
                                 if (!isOverWrite)
                                 {
-                                    _ = noHole.Item2.RemoveAll(drawObject3 => drawObject3.Id.Equals(closeShape.Id, StringComparison.Ordinal));
+                                    _ = noHole.Item2.RemoveAll(secondDrawObject => secondDrawObject.Id.Equals(closeShape.Id, StringComparison.Ordinal));
                                     continue;
                                 }
                                 List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> list =
@@ -644,7 +644,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                 item = MarkingOptions.MarkCirclePoint;
                                 if (!isOverWrite)
                                 {
-                                    _ = noHole.Item2.RemoveAll(drawObject4 => drawObject4.Id.Equals(closeShape.Id, StringComparison.Ordinal));
+                                    _ = noHole.Item2.RemoveAll(thirdDrawObject => thirdDrawObject.Id.Equals(closeShape.Id, StringComparison.Ordinal));
                                     continue;
                                 }
                                 List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>> foundTuples =
@@ -672,10 +672,10 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     foreach (KeyValuePair<string, List<Tuple<string, MarkingOptions, List<CloseShapeTool>?>>> entry in dictionary)
                     {
-                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCirclePoint, entry);
-                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkDrillingPoint, entry);
-                        ApplyMappedMarking(icanvas0, MarkingOptions.PierceDrillingPoint, entry);
-                        ApplyMappedMarking(icanvas0, MarkingOptions.MarkCenterCross, entry);
+                        ApplyMappedMarking(canvas, MarkingOptions.MarkCirclePoint, entry);
+                        ApplyMappedMarking(canvas, MarkingOptions.MarkDrillingPoint, entry);
+                        ApplyMappedMarking(canvas, MarkingOptions.PierceDrillingPoint, entry);
+                        ApplyMappedMarking(canvas, MarkingOptions.MarkCenterCross, entry);
                     }
                 }
             }
@@ -701,31 +701,31 @@ namespace SteelsFab.CadCam.Shared.Commands
                 {
                     ParentCloseShapeId = item.Item1
                 };
-                MappedData mappedData2 = mappedData;
+                MappedData otherMappedData = mappedData;
                 if (markingOptions == MarkingOptions.MarkCenterCross)
                 {
-                    mappedData2.CrossMarkedCloseShape = item.Item3;
+                    otherMappedData.CrossMarkedCloseShape = item.Item3;
                 }
                 else if (markingOptions is MarkingOptions.MarkDrillingPoint or MarkingOptions.PierceDrillingPoint)
                 {
-                    mappedData2.MarkedCloseShape = (item.Item3 ?? throw new UnreachableException("MarkingMappingShapes has no value.")).First();
+                    otherMappedData.MarkedCloseShape = (item.Item3 ?? throw new UnreachableException("MarkingMappingShapes has no value.")).First();
                 }
-                mappedDatas.Add(mappedData2);
+                mappedDatas.Add(otherMappedData);
             }
             dictionary.Add(key, mappedDatas);
             PerformRevertCam(canvas, markingOptions, dictionary, isCAD: false);
         }
 
-        public static bool PerformRevertOperation(ICanvas icanvas0, MarkingOptions markingOptions0, IReadOnlyList<IDrawObject> shapesToPerformMarking, double selectedMarkingValue, bool isCAD, bool isSilent, out bool hasLeadShapes)
+        public static bool PerformRevertOperation(ICanvas canvas, MarkingOptions otherMarkingOptions, IReadOnlyList<IDrawObject> shapesToPerformMarking, double selectedMarkingValue, bool isCAD, bool isSilent, out bool hasLeadShapes)
         {
             hasLeadShapes = false;
-            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(canvas);
             try
             {
                 if (!isCAD)
                 {
                     List<CAMShapeTool> otherCamShapes = [.. shapesToPerformMarking.OfType<CAMShapeTool>()];
-                    List<Tuple<string, List<CloseShapeTool>>> list = FindElligibleMarkingCloseShapes(otherCamShapes, selectedMarkingValue, markingOptions0 == MarkingOptions.MarkCirclePoint && isSilent);
+                    List<Tuple<string, List<CloseShapeTool>>> list = FindElligibleMarkingCloseShapes(otherCamShapes, selectedMarkingValue, otherMarkingOptions == MarkingOptions.MarkCirclePoint && isSilent);
                     if (list.IsNullOrEmpty())
                     {
                         return false;
@@ -736,7 +736,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         noHoles.Add(new Tuple<string, List<IDrawObject>>(pair.Item1, pair.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(contour => contour))));
                     });
                     IgnoreAlreadyPredefineMarkingShapes(noHoles);
-                    _ = FilterLeadGeneratedShapesForRevert(icanvas0, noHoles, out hasLeadShapes);
+                    _ = FilterLeadGeneratedShapesForRevert(canvas, noHoles, out hasLeadShapes);
                     if (!HasAnyHoleFound(noHoles))
                     {
                         return false;
@@ -746,14 +746,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         string shapeId = noHole.Item1;
                         List<IDrawObject> drawObjects = [.. noHole.Item2];
-                        IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)icanvas0).GetCamShapes();
+                        IEnumerable<CAMShapeTool> camShapes = ((CamCanvas)canvas).GetCamShapes();
                         CAMShapeTool? cAMShapeTool = camShapes.FirstOrDefault(camShape => camShape.UniqueID.Equals(shapeId, StringComparison.Ordinal));
                         if (cAMShapeTool == null)
                         {
                             continue;
                         }
-                        List<CloseShapeTool> first = [.. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Where(contour2 => drawObjects.Any(drawObject => drawObject.Id.Equals(contour2.Id, StringComparison.Ordinal)))];
-                        List<CloseShapeTool> second = [.. cAMShapeTool.CAMShapeParam.MarkingShapes.Where(contour3 => drawObjects.Any(drawObject2 => drawObject2.Id.Equals(contour3.Id, StringComparison.Ordinal)))];
+                        List<CloseShapeTool> first = [.. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Where(otherContour => drawObjects.Any(drawObject => drawObject.Id.Equals(otherContour.Id, StringComparison.Ordinal)))];
+                        List<CloseShapeTool> second = [.. cAMShapeTool.CAMShapeParam.MarkingShapes.Where(secondContour => drawObjects.Any(otherDrawObject => otherDrawObject.Id.Equals(secondContour.Id, StringComparison.Ordinal)))];
                         IEnumerable<CloseShapeTool> enumerable = first.Union(second);
                         foreach (CloseShapeTool closeShape in enumerable)
                         {
@@ -772,7 +772,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                                     {
                                         markingOptions = MarkingOptions.MarkDrillingPoint;
                                     }
-                                    if (markingOptions0 != markingOptions)
+                                    if (otherMarkingOptions != markingOptions)
                                     {
                                         continue;
                                     }
@@ -797,16 +797,16 @@ namespace SteelsFab.CadCam.Shared.Commands
                                     continue;
                                 }
                                 markingOptions = MarkingOptions.MarkCenterCross;
-                                if (markingOptions0 != MarkingOptions.MarkCenterCross)
+                                if (otherMarkingOptions != MarkingOptions.MarkCenterCross)
                                 {
                                     continue;
                                 }
-                                MappedData mappedData2 = new()
+                                MappedData secondMappedData = new()
                                 {
                                     ParentCloseShapeId = closeShape.Id,
                                     CrossMarkedCloseShape = closeShape.CloseShapeParam.MarkingMappingShapes
                                 };
-                                MappedData otherMappedData = mappedData2;
+                                MappedData otherMappedData = secondMappedData;
                                 mappedDatas.Add(otherMappedData);
                                 if (!dictionary.TryGetValue(shapeId, out List<MappedData>? thirdMappedDatas))
                                 {
@@ -822,16 +822,16 @@ namespace SteelsFab.CadCam.Shared.Commands
                             }
                             else
                             {
-                                if (!closeShape.IsMarkingCommandApplied || markingOptions0 != MarkingOptions.MarkCirclePoint)
+                                if (!closeShape.IsMarkingCommandApplied || otherMarkingOptions != MarkingOptions.MarkCirclePoint)
                                 {
                                     continue;
                                 }
-                                MappedData mappedData3 = new()
+                                MappedData fourthMappedData = new()
                                 {
                                     ParentCloseShapeId = closeShape.Id,
                                     CrossMarkedCloseShape = closeShape.CloseShapeParam.MarkingMappingShapes
                                 };
-                                MappedData thirdMappedData = mappedData3;
+                                MappedData thirdMappedData = fourthMappedData;
                                 mappedDatas.Add(thirdMappedData);
                                 if (!dictionary.TryGetValue(shapeId, out List<MappedData>? fourthMappedDatas))
                                 {
@@ -851,7 +851,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         return false;
                     }
-                    PerformRevertCam(icanvas0, markingOptions0, dictionary, isCAD);
+                    PerformRevertCam(canvas, otherMarkingOptions, dictionary, isCAD);
                 }
                 else
                 {
@@ -863,14 +863,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                     }
                     if (!elligibleMarkingCadObjects.IsNullOrEmpty())
                     {
-                        IList<IUndoRedoBase> allMarkingCommandsFromUndoRedoBunch = icanvas0.DataModel.UndoRedoBuffer.GetAllMarkingCommandsFromUndoRedoBunch();
+                        IList<IUndoRedoBase> allMarkingCommandsFromUndoRedoBunch = canvas.DataModel.UndoRedoBuffer.GetAllMarkingCommandsFromUndoRedoBunch();
                         if (allMarkingCommandsFromUndoRedoBunch == null)
                         {
                             return false;
                         }
-                        List<UndoRedoAddMarkingOption> undoRedoAddMarkingOptions = [.. (from undoRedoAddMarkingOption2 in allMarkingCommandsFromUndoRedoBunch.OfType<UndoRedoAddMarkingOption>()
-                                                                where undoRedoAddMarkingOption2.MarkingOptionType == markingOptions0
-                                                                select undoRedoAddMarkingOption2).Reverse()];
+                        List<UndoRedoAddMarkingOption> undoRedoAddMarkingOptions = [.. (from otherUndoRedoAddMarkingOption in allMarkingCommandsFromUndoRedoBunch.OfType<UndoRedoAddMarkingOption>()
+                                                                where otherUndoRedoAddMarkingOption.MarkingOptionType == otherMarkingOptions
+                                                                select otherUndoRedoAddMarkingOption).Reverse()];
                         if (undoRedoAddMarkingOptions.Count == 0)
                         {
                             return false;
@@ -878,15 +878,15 @@ namespace SteelsFab.CadCam.Shared.Commands
                         List<string> handledIds = [];
                         foreach (UndoRedoAddMarkingOption undoRedoAddMarkingOption in undoRedoAddMarkingOptions)
                         {
-                            List<string> texts2 = [.. elligibleMarkingCadObjects.Select(drawObject3 => drawObject3.Id)];
-                            List<string> first2 = [.. from entry2 in undoRedoAddMarkingOption.RequireDrawObjectsWithParentShapes().Where(entry => texts2.Contains(entry.Key)).ToList()
-                                                   select entry2.Key];
-                            List<string> texts3 = [.. first2.Except(handledIds)];
-                            handledIds.AddRange(texts3);
-                            List<IDrawObject> thirdDrawObjects = [.. otherDrawObjects.Where(drawObject4 => texts3.Contains(drawObject4.Id))];
+                            List<string> texts = [.. elligibleMarkingCadObjects.Select(secondDrawObject => secondDrawObject.Id)];
+                            List<string> otherFirst = [.. from otherEntry in undoRedoAddMarkingOption.RequireDrawObjectsWithParentShapes().Where(entry => texts.Contains(entry.Key)).ToList()
+                                                   select otherEntry.Key];
+                            List<string> otherTexts = [.. otherFirst.Except(handledIds)];
+                            handledIds.AddRange(otherTexts);
+                            List<IDrawObject> thirdDrawObjects = [.. otherDrawObjects.Where(thirdDrawObject => otherTexts.Contains(thirdDrawObject.Id))];
                             if (thirdDrawObjects.Count != 0)
                             {
-                                PerformRevertCad(icanvas0, undoRedoAddMarkingOption, thirdDrawObjects, isNested: true);
+                                PerformRevertCad(canvas, undoRedoAddMarkingOption, thirdDrawObjects, isNested: true);
                             }
                         }
                     }
@@ -916,13 +916,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        public static bool FilterLeadGeneratedShapes(ICanvas icanvas0, IReadOnlyList<Tuple<string, List<IDrawObject>>> noHoles, out bool hasLeadShapes)
+        public static bool FilterLeadGeneratedShapes(ICanvas canvas, IReadOnlyList<Tuple<string, List<IDrawObject>>> noHoles, out bool hasLeadShapes)
         {
             hasLeadShapes = false;
-            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(canvas);
             bool flag = false;
             bool isSkipped = false;
-            CamCanvas wPFCamCanvas = (CamCanvas)icanvas0;
+            CamCanvas wPFCamCanvas = (CamCanvas)canvas;
             if (wPFCamCanvas.ToolPath.Count <= 1)
             {
                 return true;
@@ -960,8 +960,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                     IDrawObject drawObject = item.Item2[num];
                     if (flag && !isSkipped)
                     {
-                        MessageBoxResult dialogResult2 = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-                        if (dialogResult2 == MessageBoxResult.No)
+                        MessageBoxResult otherDialogResult = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_MARKING_ONLEAD"), string.Empty, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                        if (otherDialogResult == MessageBoxResult.No)
                         {
                             isSkipped = false;
                             return false;
@@ -982,13 +982,13 @@ namespace SteelsFab.CadCam.Shared.Commands
             return !flag || isSkipped;
         }
 
-        public static bool FilterLeadGeneratedShapesForRevert(ICanvas icanvas0, IReadOnlyList<Tuple<string, List<IDrawObject>>> noHoles, out bool hasLeadShapes)
+        public static bool FilterLeadGeneratedShapesForRevert(ICanvas canvas, IReadOnlyList<Tuple<string, List<IDrawObject>>> noHoles, out bool hasLeadShapes)
         {
             hasLeadShapes = false;
-            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(canvas);
             bool flag = false;
             bool isSkipped = false;
-            CamCanvas wPFCamCanvas = (CamCanvas)icanvas0;
+            CamCanvas wPFCamCanvas = (CamCanvas)canvas;
             if (wPFCamCanvas.ToolPath.Count <= 1)
             {
                 return true;

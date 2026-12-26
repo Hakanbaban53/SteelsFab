@@ -31,9 +31,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new PolygonParameter(polygonParameter);
         }
 
-        public static PolygonTool GetPolygon(PolygonParameter polygonParameter0)
+        public static PolygonTool GetPolygon(PolygonParameter polygonParameter)
         {
-            return new PolygonTool(polygonParameter0);
+            return new PolygonTool(polygonParameter);
         }
 
         protected override IDrawObject CloneMembers()

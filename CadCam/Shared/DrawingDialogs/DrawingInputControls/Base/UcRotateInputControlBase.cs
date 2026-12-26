@@ -51,40 +51,40 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
-        protected virtual bool CanMoveFocusFromReferencePointX(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromReferencePointX(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.X.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromReferencePointY(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromReferencePointY(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.Y.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromAngle(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromAngle(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual void OnReferencePointXLostFocus(TextBox textBox0)
+        protected virtual void OnReferencePointXLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 ReferencePoint.UpdatePointX();
             }
         }
 
-        protected virtual void OnReferencePointYLostFocus(TextBox textBox0)
+        protected virtual void OnReferencePointYLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 ReferencePoint.UpdatePointY();
             }
         }
 
-        protected virtual void OnAngleLostFocus(TextBox textBox0)
+        protected virtual void OnAngleLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 Angle.UpdateValue();
             }

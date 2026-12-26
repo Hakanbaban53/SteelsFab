@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 IDrawObject secondDrawObject = merged[i];
                 if (secondDrawObject != null)
                 {
-                    IDrawObject? drawObject = contourEdges.FirstOrDefault(drawObject2 => drawObject2.Id == secondDrawObject.Id);
+                    IDrawObject? drawObject = contourEdges.FirstOrDefault(otherDrawObject => otherDrawObject.Id == secondDrawObject.Id);
                     if (drawObject != null)
                     {
                         ShapeHelper.OrderShape(drawObject, secondDrawObject);
@@ -96,8 +96,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     if (secondDrawObject != null && (firstDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape || secondDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape) && (secondDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape || firstDrawObject.OperationMode.Mode != CommonEnums.EOperationMode.OpenShape) && !ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject))
                     {
                         CollisionStatus collisionStatus = CheckNeighbourIntersection(firstDrawObject, secondDrawObject);
-                        IDrawObject? otherFirstDrawObject = contourEdges.FirstOrDefault(drawObject4 => drawObject4.Id == firstDrawObject.Id || drawObject4.FamilyId == firstDrawObject.FamilyId);
-                        IDrawObject? otherSecondDrawObject = contourEdges.FirstOrDefault(drawObject4 => drawObject4.Id == secondDrawObject.Id || drawObject4.FamilyId == secondDrawObject.FamilyId);
+                        IDrawObject? otherFirstDrawObject = contourEdges.FirstOrDefault(otherDrawObject => otherDrawObject.Id == firstDrawObject.Id || otherDrawObject.FamilyId == firstDrawObject.FamilyId);
+                        IDrawObject? otherSecondDrawObject = contourEdges.FirstOrDefault(otherDrawObject => otherDrawObject.Id == secondDrawObject.Id || otherDrawObject.FamilyId == secondDrawObject.FamilyId);
                         if (otherFirstDrawObject != null && otherSecondDrawObject != null && (ShapeHelper.IsBetweenNeighbours(otherFirstDrawObject, otherSecondDrawObject, contourEdges) || collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection))
                         {
                             List<IDrawObject> neighbours = [otherFirstDrawObject, otherSecondDrawObject];
@@ -111,7 +111,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     ResolveOverlaps(ref merged);
                 }
-                _ = merged.RemoveAll(drawObject4 => drawObject4.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
+                _ = merged.RemoveAll(otherDrawObject => otherDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
                 return true;
             }
             return false;
@@ -367,7 +367,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(contourEdges);
             if (!loops.IsNullOrEmpty())
             {
-                _ = contourEdges.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
+                _ = contourEdges.RemoveAll(otherDrawObject => otherDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Loop);
             }
             for (int i = 0; i < bevelEdges.Count; i++)
             {
@@ -388,7 +388,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                     i--;
                 }
             }
-            IEnumerable<IDrawObject> generated = contourEdges.Where(drawObject3 => drawObject3.ShapeParam.IsGeneratedObject());
+            IEnumerable<IDrawObject> generated = contourEdges.Where(otherDrawObject => otherDrawObject.ShapeParam.IsGeneratedObject());
             if (!generated.IsNullOrEmpty())
             {
                 foreach (IDrawObject generatedEdge in generated)
@@ -584,8 +584,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 IDrawObject secondDrawObject = edges[nextIndex];
                 if (secondDrawObject.ObjectType == CommonEnums.EShape.Line)
                 {
-                    IDrawObject? drawObject = referenceEdges.FirstOrDefault(drawObject3 => drawObject3.Id == firstDrawObject.Id || drawObject3.FamilyId == firstDrawObject.FamilyId);
-                    IDrawObject? otherSecondDrawObject = referenceEdges.FirstOrDefault(drawObject3 => drawObject3.Id == secondDrawObject.Id || drawObject3.FamilyId == secondDrawObject.FamilyId);
+                    IDrawObject? drawObject = referenceEdges.FirstOrDefault(otherDrawObject => otherDrawObject.Id == firstDrawObject.Id || otherDrawObject.FamilyId == firstDrawObject.FamilyId);
+                    IDrawObject? otherSecondDrawObject = referenceEdges.FirstOrDefault(otherDrawObject => otherDrawObject.Id == secondDrawObject.Id || otherDrawObject.FamilyId == secondDrawObject.FamilyId);
                     if (drawObject != null && otherSecondDrawObject != null && ShapeHelper.IsBetweenNeighbours(drawObject, otherSecondDrawObject, referenceEdges) && !ShapeHelper.IsObjectsConnected(firstDrawObject, secondDrawObject))
                     {
                         List<IDrawObject> pair = [drawObject, otherSecondDrawObject];
@@ -600,7 +600,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
         {
             if (shape.ObjectType == CommonEnums.EShape.Line)
             {
-                IDrawObject? original = referenceEdges.FirstOrDefault(drawObject2 => drawObject2.Id == shape.Id || drawObject2.FamilyId == shape.FamilyId);
+                IDrawObject? original = referenceEdges.FirstOrDefault(drawObject => drawObject.Id == shape.Id || drawObject.FamilyId == shape.FamilyId);
                 if (original != null && original.ObjectType == CommonEnums.EShape.Line)
                 {
                     IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(original, referenceEdges);

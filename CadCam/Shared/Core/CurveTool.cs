@@ -127,10 +127,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 reference = PointHelper.GetRotatedPoint(unitPoints[i], referencePoint, degree);
             }
             ShapeParam.Points = array;
-            UnitPoint secondUnitPoint2 = array[0];
+            UnitPoint otherSecondUnitPoint = array[0];
             UnitPoint firstUnitPoint = array[1];
             UnitPoint secondUnitPoint = array[2];
-            CurveParam.StartAngle = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint2);
+            CurveParam.StartAngle = LineHelper.LineAngle(firstUnitPoint, otherSecondUnitPoint);
             CurveParam.EndAngle = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint);
         }
 
@@ -532,11 +532,11 @@ namespace SteelsFab.CadCam.Shared.Core
                 };
                 return arc;
             }
-            netDxf.Entities.Arc arc2 = new(new Vector2(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole), CurveParam.Radius, CurveParam.EndAngle, CurveParam.StartAngle)
+            netDxf.Entities.Arc otherArc = new(new Vector2(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole), CurveParam.Radius, CurveParam.EndAngle, CurveParam.StartAngle)
             {
                 Color = new AciColor(OperationMode.ToColorCode())
             };
-            return arc2;
+            return otherArc;
         }
     }
 }

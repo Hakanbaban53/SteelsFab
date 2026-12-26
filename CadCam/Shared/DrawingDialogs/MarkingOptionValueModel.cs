@@ -64,13 +64,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public MarkingOptionValueModel(MarkingOptionSettingValue markigOptionSettingValue0)
+        public MarkingOptionValueModel(MarkingOptionSettingValue markigOptionSettingValue)
         {
-            ArgumentNullException.ThrowIfNull(markigOptionSettingValue0);
-            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.MarkDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
-            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.PierceDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
-            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue0.MarkCirclePoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
-            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue0.MarkCenterCross.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
+            ArgumentNullException.ThrowIfNull(markigOptionSettingValue);
+            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue.MarkDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
+            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue.PierceDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
+            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue.MarkCirclePoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
+            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue.MarkCenterCross.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration.MeasurementUnit}";
         }
 
         public MarkingOptionSettingValue GetConfigurableValue()

@@ -15,9 +15,9 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             LoadText();
         }
 
-        public UcLeadLengthInputDialog(LeadLengthInputParam leadLengthInputParam1) : this()
+        public UcLeadLengthInputDialog(LeadLengthInputParam leadLengthInputParam) : this()
         {
-            LeadLengthInputParam = leadLengthInputParam1;
+            LeadLengthInputParam = leadLengthInputParam;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)

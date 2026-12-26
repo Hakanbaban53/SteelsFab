@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 list.Add(drawObject);
             }
             RunTrim(trimOperationArgs);
-            List<IDrawObject> drawObjects = [.. trimOperationArgs.Data.OriginalLines.Keys.Select(lineTool4 => lineTool4.Clone())];
+            List<IDrawObject> drawObjects = [.. trimOperationArgs.Data.OriginalLines.Keys.Select(otherLineTool => otherLineTool.Clone())];
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, drawObjects));
             CurrentCanvas.DeselectShapes();
             CurrentCanvas.SetCurrentOperationStatus(CommonEnums.EOperationStatus.TrimExtendStarted);

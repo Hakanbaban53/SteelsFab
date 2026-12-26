@@ -30,15 +30,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
         }
 
-        public void AddEntity(Entity entity0)
+        public void AddEntity(Entity entity)
         {
             if (GroupValues.Count == 0)
             {
-                _ = ChildElements.Add(entity0);
+                _ = ChildElements.Add(entity);
             }
             else
             {
-                ChildElements.Insert(ChildElements.Count - 1, entity0);
+                ChildElements.Insert(ChildElements.Count - 1, entity);
             }
         }
 

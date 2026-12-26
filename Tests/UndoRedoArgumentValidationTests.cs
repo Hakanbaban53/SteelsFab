@@ -60,8 +60,8 @@ namespace SteelsFab.Tests
             ArgumentNullException objectListException = Assert.Throws<ArgumentNullException>(() =>
                 new UndoRedoAdd(null!, (IReadOnlyList<IDrawObject>)null!));
 
-            Assert.Equal("icanvasLayer0", singleObjectException.ParamName);
-            Assert.Equal("icanvasLayer0", objectListException.ParamName);
+            Assert.Equal("canvasLayer", singleObjectException.ParamName);
+            Assert.Equal("canvasLayer", objectListException.ParamName);
         }
 
         /// <summary>Rejects a missing canvas in marking-option undo and redo commands.</summary>
@@ -110,7 +110,7 @@ namespace SteelsFab.Tests
             ArgumentNullException exception = Assert.Throws<ArgumentNullException>(() =>
                 MarkingCommandOptionHelper.PerformRevertCad(null!, null!, null!, true));
 
-            Assert.Equal("icanvas0", exception.ParamName);
+            Assert.Equal("canvas", exception.ParamName);
         }
 
         /// <summary>Validates marking-helper canvases while preserving disabled and empty no-op paths.</summary>

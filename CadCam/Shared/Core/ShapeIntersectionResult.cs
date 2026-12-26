@@ -12,15 +12,15 @@ namespace SteelsFab.CadCam.Shared.Core
             VerticalDistance = 0.0;
         }
 
-        public ShapeIntersectionResult(CommonEnums.EIntersectionResult eIntersectionResult1, double verticalDistance)
+        public ShapeIntersectionResult(CommonEnums.EIntersectionResult intersectionResult, double verticalDistance)
         {
-            IntersectionResult = eIntersectionResult1;
+            IntersectionResult = intersectionResult;
             VerticalDistance = verticalDistance;
         }
 
-        public ShapeIntersectionResult(CommonEnums.EIntersectionResult eIntersectionResult1)
+        public ShapeIntersectionResult(CommonEnums.EIntersectionResult intersectionResult)
         {
-            IntersectionResult = eIntersectionResult1;
+            IntersectionResult = intersectionResult;
             VerticalDistance = 0.0;
         }
     }

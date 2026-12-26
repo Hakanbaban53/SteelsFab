@@ -27,14 +27,14 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         protected bool IsEditMode { get; set; }
 
-        protected virtual void CompleteDimensionTool(CommonCanvas wpfcommonCanvas1)
+        protected virtual void CompleteDimensionTool(CommonCanvas commonCanvas)
         {
-            if (wpfcommonCanvas1 != null && wpfcommonCanvas1.NewDrawingObject != null)
+            if (commonCanvas != null && commonCanvas.NewDrawingObject != null)
             {
-                wpfcommonCanvas1.NewDrawingObject.CompleteDrawingOperation();
-                wpfcommonCanvas1.DataModel.AddObject(wpfcommonCanvas1.DataModel.DimensionLayer, wpfcommonCanvas1.NewDrawingObject);
-                wpfcommonCanvas1.NewDrawingObject = null;
-                wpfcommonCanvas1.DoInvalidate();
+                commonCanvas.NewDrawingObject.CompleteDrawingOperation();
+                commonCanvas.DataModel.AddObject(commonCanvas.DataModel.DimensionLayer, commonCanvas.NewDrawingObject);
+                commonCanvas.NewDrawingObject = null;
+                commonCanvas.DoInvalidate();
             }
         }
 
@@ -71,21 +71,21 @@ namespace SteelsFab.CadCam.CAD.Commands
             dialog.Close();
         }
 
-        protected virtual IDrawObject? GetDrawingObjectToMeasure(UnitPoint point, CommonCanvas wpfcommonCanvas1)
+        protected virtual IDrawObject? GetDrawingObjectToMeasure(UnitPoint point, CommonCanvas commonCanvas)
         {
-            if (!point.IsEmpty && wpfcommonCanvas1 != null)
+            if (!point.IsEmpty && commonCanvas != null)
             {
-                if (wpfcommonCanvas1 is CadCanvas)
+                if (commonCanvas is CadCanvas)
                 {
-                    foreach (IDrawObject activeDrawingObject in wpfcommonCanvas1.DataModel.ActiveDrawingObjects)
+                    foreach (IDrawObject activeDrawingObject in commonCanvas.DataModel.ActiveDrawingObjects)
                     {
-                        if (activeDrawingObject.PointInObject(wpfcommonCanvas1, point))
+                        if (activeDrawingObject.PointInObject(commonCanvas, point))
                         {
                             return activeDrawingObject;
                         }
                     }
                 }
-                else if (wpfcommonCanvas1 is CamCanvas camCanvas)
+                else if (commonCanvas is CamCanvas camCanvas)
                 {
                     return ShapeFinder.FindBorderHit(camCanvas, point)?.CamShape;
                 }
@@ -93,9 +93,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return null;
         }
 
-        protected static IDrawObject? GetChildDrawingObject(UnitPoint unitPoint, IDrawObject? drawObject, CommonCanvas wpfcommonCanvas1)
+        protected static IDrawObject? GetChildDrawingObject(UnitPoint unitPoint, IDrawObject? drawObject, CommonCanvas commonCanvas)
         {
-            if (drawObject == null || wpfcommonCanvas1 == null)
+            if (drawObject == null || commonCanvas == null)
             {
                 return null;
             }
@@ -103,15 +103,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             switch (drawObject)
             {
                 case JoinTool join when join.ObjectType == CommonEnums.EShape.JoinTool:
-                    IDrawObject? joined = FindHit(unitPoint, wpfcommonCanvas1, join.JointToolParameter.DrawingObjects);
+                    IDrawObject? joined = FindHit(unitPoint, commonCanvas, join.JointToolParameter.DrawingObjects);
                     return joined?.ObjectType is CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool
-                        ? GetChildDrawingObject(unitPoint, joined, wpfcommonCanvas1)
+                        ? GetChildDrawingObject(unitPoint, joined, commonCanvas)
                         : joined;
                 case CAMShapeTool camShape when camShape.ObjectType == CommonEnums.EShape.CAMShape:
                     CloseShapeTool?[] contours = [camShape.CAMShapeParam.ClosedShapeOuterLayer, .. camShape.CAMShapeParam.ClosedShapeInnerObjects];
-                    return contours.Select(contour => FindEdgeHit(unitPoint, contour, wpfcommonCanvas1)).FirstOrDefault(hit => hit != null);
+                    return contours.Select(contour => FindEdgeHit(unitPoint, contour, commonCanvas)).FirstOrDefault(hit => hit != null);
                 case { ObjectType: CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon }:
-                    return FindHit(unitPoint, wpfcommonCanvas1, PolyLineTool.GetLines(drawObject.GetPolylinePoints(isAllPoints: true)));
+                    return FindHit(unitPoint, commonCanvas, PolyLineTool.GetLines(drawObject.GetPolylinePoints(isAllPoints: true)));
                 default:
                     return null;
             }
@@ -331,12 +331,12 @@ namespace SteelsFab.CadCam.CAD.Commands
             return value;
         }
 
-        protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV71)
+        protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV)
         {
-            ArgumentNullException.ThrowIfNull(dimensionToolV71);
+            ArgumentNullException.ThrowIfNull(dimensionToolV);
             if (LocalDimensionInputParameter is { } input)
             {
-                input.UpdatedDimensionParameter = dimensionToolV71.ShapeParam;
+                input.UpdatedDimensionParameter = dimensionToolV.ShapeParam;
             }
         }
 

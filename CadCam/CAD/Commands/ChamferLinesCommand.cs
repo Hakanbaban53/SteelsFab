@@ -24,31 +24,31 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         protected override async Task<List<LineTool>?> JoinEdges(LineParameter first, LineParameter second)
         {
-            UnitPoint start1 = new(first.StartPoint);
-            UnitPoint end1 = new(first.EndPoint);
-            UnitPoint start2 = new(second.StartPoint);
-            UnitPoint end2 = new(second.EndPoint);
-            if (!start1.EqualsInPrecision(start2, 0.001) && !end1.EqualsInPrecision(start2, 0.001) && !end2.EqualsInPrecision(start1, 0.001) && !end2.EqualsInPrecision(end1, 0.001))
+            UnitPoint start = new(first.StartPoint);
+            UnitPoint end = new(first.EndPoint);
+            UnitPoint otherStart = new(second.StartPoint);
+            UnitPoint otherEnd = new(second.EndPoint);
+            if (!start.EqualsInPrecision(otherStart, 0.001) && !end.EqualsInPrecision(otherStart, 0.001) && !otherEnd.EqualsInPrecision(start, 0.001) && !otherEnd.EqualsInPrecision(end, 0.001))
             {
                 return null;
             }
-            UnitPoint corner = LineHelper.LinesIntersectPoint(start1, end1, start2, end2, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
+            UnitPoint corner = LineHelper.LinesIntersectPoint(start, end, otherStart, otherEnd, isFirstSegmentOnly: true, isSecondSegmentOnly: true);
             if (corner == UnitPoint.Empty || await AskDistances().ConfigureAwait(true) is not { } cut)
             {
                 return null;
             }
 
-            double length1 = Length(first) - cut.First;
-            double length2 = Length(second) - cut.Second;
-            if (length1 < 0.0 || !(length2 >= 0.0))
+            double length = Length(first) - cut.First;
+            double otherLength = Length(second) - cut.Second;
+            if (length < 0.0 || !(otherLength >= 0.0))
             {
                 await ShowTooLarge().ConfigureAwait(true);
                 return null;
             }
 
-            UnitPoint cut1 = Shorten(first, PointHelper.Distance(end1, corner) > PointHelper.Distance(start1, corner), length1);
-            UnitPoint cut2 = Shorten(second, !(PointHelper.Distance(start2, corner) > PointHelper.Distance(end2, corner)), length2);
-            return [(LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(cut1, cut2))];
+            UnitPoint otherCut = Shorten(first, PointHelper.Distance(end, corner) > PointHelper.Distance(start, corner), length);
+            UnitPoint secondCut = Shorten(second, !(PointHelper.Distance(otherStart, corner) > PointHelper.Distance(otherEnd, corner)), otherLength);
+            return [(LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(otherCut, secondCut))];
         }
     }
 }

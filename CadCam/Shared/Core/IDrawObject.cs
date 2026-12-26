@@ -325,20 +325,20 @@ namespace SteelsFab.CadCam.Shared.Core
                 {
                     return;
                 }
-                List<ISnapPoint> snapPoints2 = GetSnapPoints(CommonEnums.SnapPointMode.NonCalculative, canvas, canvas.ConfigurationSettings.SnapPointSettings, wPFCamCanvas.MousePoint, wPFCamCanvas.NewDrawingObject);
-                if (snapPoints2.IsNullOrEmpty())
+                List<ISnapPoint> otherSnapPoints = GetSnapPoints(CommonEnums.SnapPointMode.NonCalculative, canvas, canvas.ConfigurationSettings.SnapPointSettings, wPFCamCanvas.MousePoint, wPFCamCanvas.NewDrawingObject);
+                if (otherSnapPoints.IsNullOrEmpty())
                 {
                     return;
                 }
-                for (int j = 0; j < snapPoints2.Count; j++)
+                for (int j = 0; j < otherSnapPoints.Count; j++)
                 {
-                    if (snapPoints2[j] != null)
+                    if (otherSnapPoints[j] != null)
                     {
-                        if (wPFCamCanvas.SnapPoint != null && snapPoints2[j].SnapPoint.EqualsInPrecision4(wPFCamCanvas.SnapPoint.SnapPoint))
+                        if (wPFCamCanvas.SnapPoint != null && otherSnapPoints[j].SnapPoint.EqualsInPrecision4(wPFCamCanvas.SnapPoint.SnapPoint))
                         {
-                            snapPoints2[j].IsAcquired = wPFCamCanvas.SnapPoint.IsAcquired;
+                            otherSnapPoints[j].IsAcquired = wPFCamCanvas.SnapPoint.IsAcquired;
                         }
-                        Display.DrawSnapPoint(target, snapPoints2[j]);
+                        Display.DrawSnapPoint(target, otherSnapPoints[j]);
                     }
                 }
             }

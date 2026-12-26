@@ -29,11 +29,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return new UnitPoint(rotatedX, rotatedY);
         }
 
-        public static UnitPoint GetScallingOffset(UnitPoint firstUnitPoint, SizeF sizeF0, UnitPoint secondUnitPoint)
+        public static UnitPoint GetScallingOffset(UnitPoint firstUnitPoint, SizeF sizeF, UnitPoint secondUnitPoint)
         {
             UnitPoint unitPoint = firstUnitPoint;
             unitPoint -= secondUnitPoint;
-            unitPoint *= sizeF0;
+            unitPoint *= sizeF;
             return unitPoint + secondUnitPoint;
         }
 

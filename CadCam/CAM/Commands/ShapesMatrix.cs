@@ -45,9 +45,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             TempHoles = [];
         }
 
-        public void AddShapesMatrixEntry(UnitPoint unitPoint, List<string> sameLineIds, CloseShapeTool closeShape, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? intesectedEdgesIds = null)
+        public void AddShapesMatrixEntry(UnitPoint unitPoint, List<string> sameLineIds, CloseShapeTool closeShape, CAMShapeTool camShapeTool, CommonCutType commonCutType, List<string>? intesectedEdgesIds = null)
         {
-            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint, sameLineIds, closeShape, camshapeTool0, commonCutType0, intesectedEdgesIds));
+            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint, sameLineIds, closeShape, camShapeTool, commonCutType, intesectedEdgesIds));
         }
 
         public bool CheckIsAllotedCenterPoint(UnitPoint unitPoint)
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         public bool IsIntersectWithEntries(CloseShapeTool closeShape)
         {
             System.ArgumentNullException.ThrowIfNull(closeShape);
-            UnitPoint[] points3 = [.. closeShape.CloseShapeParam.DrawingObjects.Select(drawObject =>
+            UnitPoint[] points = [.. closeShape.CloseShapeParam.DrawingObjects.Select(drawObject =>
             {
                 if (drawObject is LineTool line)
                 {
@@ -76,12 +76,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     ? curveTool.CurveParam.ArcCenter
                     : (drawObject is ArcTool arcTool) ? arcTool.ArcParam.ArcCenter : drawObject.GetPolylinePoints(isAllPoints: false).Last();
             })];
-            return IsIntersectWithEntries(points3);
+            return IsIntersectWithEntries(points);
         }
 
-        public bool IsIntersectWithEntries(IEnumerable<UnitPoint> ienumerable0)
+        public bool IsIntersectWithEntries(IEnumerable<UnitPoint> items)
         {
-            return ShapesMatrixEntries.Select(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => ienumerable0.Any(unitPoint => !closeShape.IsPointOn(unitPoint, isAllPoints: false, 0.1) && closeShape.IsPointInside(unitPoint)));
+            return ShapesMatrixEntries.Select(shapesMatrixEntry => shapesMatrixEntry.AssociatedCamShape.CAMShapeParam.RequireClosedShapeOuterLayer()).Any(closeShape => items.Any(unitPoint => !closeShape.IsPointOn(unitPoint, isAllPoints: false, 0.1) && closeShape.IsPointInside(unitPoint)));
         }
 
     }

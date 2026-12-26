@@ -26,24 +26,24 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         internal bool UsesAutomaticText => string.IsNullOrEmpty(UserText) || UserText.Trim() == "<>";
         internal double LabelHorizontalAlignment { get; set; }
 
-        private System.Drawing.PointF pointF2;
+        private System.Drawing.PointF otherPointF;
 
-        private System.Drawing.PointF pointF3;
+        private System.Drawing.PointF thirdPointF;
 
-        private System.Drawing.PointF pointF4;
+        private System.Drawing.PointF fourthPointF;
 
-        private System.Drawing.PointF pointF5;
-        private System.Drawing.PointF pointF6;
+        private System.Drawing.PointF fifthPointF;
+        private System.Drawing.PointF sixthPointF;
 
-        private System.Drawing.PointF pointF7;
+        private System.Drawing.PointF seventhPointF;
 
-        private System.Drawing.PointF pointF8;
+        private System.Drawing.PointF eighthPointF;
 
-        private Graphics.Geometry.PointF pointF9;
+        private Graphics.Geometry.PointF ninthPointF;
 
-        private Graphics.Geometry.PointF pointF17;
+        private Graphics.Geometry.PointF tenthPointF;
 
-        private Graphics.Geometry.PointF pointF18;
+        private Graphics.Geometry.PointF eleventhPointF;
 
         public short Color { get; set; }
 
@@ -51,26 +51,26 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public System.Drawing.PointF DimensionReferencePoint1
         {
-            get => pointF2;
-            set => pointF2 = value;
+            get => otherPointF;
+            set => otherPointF = value;
         }
 
         public System.Drawing.PointF DimensionReferencePoint2
         {
-            get => pointF3;
-            set => pointF3 = value;
+            get => thirdPointF;
+            set => thirdPointF = value;
         }
 
         public System.Drawing.PointF DimensionLocationPoint
         {
-            get => pointF4;
-            set => pointF4 = value;
+            get => fourthPointF;
+            set => fourthPointF = value;
         }
 
         public System.Drawing.PointF DimensionTextMidPoint
         {
-            get => pointF5;
-            set => pointF5 = value;
+            get => fifthPointF;
+            set => fifthPointF = value;
         }
 
         public CommonEnums.DimensionType DimensionType { get; set; }
@@ -87,56 +87,56 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public System.Drawing.PointF Step1Point
         {
-            get => pointF6;
-            set => pointF6 = value;
+            get => sixthPointF;
+            set => sixthPointF = value;
         }
 
         public System.Drawing.PointF Step2Point
         {
-            get => pointF7;
-            set => pointF7 = value;
+            get => seventhPointF;
+            set => seventhPointF = value;
         }
 
         public System.Drawing.PointF Step3Point
         {
-            get => pointF8;
-            set => pointF8 = value;
+            get => eighthPointF;
+            set => eighthPointF = value;
         }
 
         public Graphics.Geometry.PointF ArcDefinitionPoint
         {
-            get => pointF9;
-            set => pointF9 = value;
+            get => ninthPointF;
+            set => ninthPointF = value;
         }
 
         public Graphics.Geometry.PointF CircumferencePoint
         {
-            get => pointF17;
-            set => pointF17 = value;
+            get => tenthPointF;
+            set => tenthPointF = value;
         }
 
         public Graphics.Geometry.PointF OppositeCircumferencePoint
         {
-            get => pointF18;
-            set => pointF18 = value;
+            get => eleventhPointF;
+            set => eleventhPointF = value;
         }
 
-        public Dimension(string sectionName, string blockName, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, CommonEnums.DimensionType dimensionType1, short short1, string dimensionText, bool suppressText)
+        public Dimension(string sectionName, string blockName, System.Drawing.PointF pointF, System.Drawing.PointF otherPointF, System.Drawing.PointF secondPointF, System.Drawing.PointF thirdPointF, CommonEnums.DimensionType dimensionType, short short1, string dimensionText, bool suppressText)
             : base(CommonEnums.EDXFSections.DIMENSION.ToString(), sectionName)
         {
             AcceptedGroupCodes.UnionWith(ExtendedGroupCodes);
             InsertGroup(0, new DxfGroup(5, "0"));
             AddReplace(8, "Dimensions");
             AddReplace(2, blockName);
-            AddReplace(10, pointF12.X);
-            AddReplace(20, pointF12.Y);
-            AddReplace(11, pointF13.X);
-            AddReplace(21, pointF13.Y);
-            AddReplace(13, pointF10.X);
-            AddReplace(23, pointF10.Y);
-            AddReplace(14, pointF11.X);
-            AddReplace(24, pointF11.Y);
-            switch (dimensionType1)
+            AddReplace(10, secondPointF.X);
+            AddReplace(20, secondPointF.Y);
+            AddReplace(11, thirdPointF.X);
+            AddReplace(21, thirdPointF.Y);
+            AddReplace(13, pointF.X);
+            AddReplace(23, pointF.Y);
+            AddReplace(14, otherPointF.X);
+            AddReplace(24, otherPointF.Y);
+            switch (dimensionType)
             {
                 case CommonEnums.DimensionType.Vertical:
                     AddReplace(50, 90.0);
@@ -165,28 +165,28 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(1, suppressText ? string.Empty : dimensionText);
         }
 
-        public Dimension(string blockName, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, System.Drawing.PointF pointF16, CommonEnums.DimensionType dimensionType1, short short1, string dimensionText, bool suppressText)
+        public Dimension(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF otherPointF, System.Drawing.PointF secondPointF, System.Drawing.PointF thirdPointF, System.Drawing.PointF fourthPointF, System.Drawing.PointF fifthPointF, System.Drawing.PointF sixthPointF, CommonEnums.DimensionType dimensionType, short short1, string dimensionText, bool suppressText)
         {
             BlockName = blockName;
-            DimensionReferencePoint1 = pointF10;
-            DimensionReferencePoint2 = pointF11;
-            DimensionLocationPoint = pointF12;
-            DimensionTextMidPoint = pointF13;
-            DimensionType = dimensionType1;
+            DimensionReferencePoint1 = pointF;
+            DimensionReferencePoint2 = otherPointF;
+            DimensionLocationPoint = secondPointF;
+            DimensionTextMidPoint = thirdPointF;
+            DimensionType = dimensionType;
             Color = short1;
             DimensionText = dimensionText;
             SuppressText = suppressText;
-            Step1Point = pointF14;
-            Step2Point = pointF15;
-            Step3Point = pointF16;
+            Step1Point = fourthPointF;
+            Step2Point = fifthPointF;
+            Step3Point = sixthPointF;
         }
 
-        public Dimension(string sectionName, string blockName, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, CommonEnums.DimensionType dimensionType1, short short1)
+        public Dimension(string sectionName, string blockName, System.Drawing.PointF otherPointF, System.Drawing.PointF secondPointF, System.Drawing.PointF thirdPointF, CommonEnums.DimensionType dimensionType, short short1)
             : base(CommonEnums.EDXFSections.DIMENSION.ToString(), sectionName)
         {
             System.Drawing.PointF pointF = default;
             double num = 0.0;
-            switch (dimensionType1)
+            switch (dimensionType)
             {
                 case CommonEnums.DimensionType.Vertical:
                     num = 90.0;
@@ -206,15 +206,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(8, "Dimensions");
             AddData(100, "AcDbDimension");
             AddReplace(2, blockName);
-            AddReplace(10, pointF12.X);
-            AddReplace(20, pointF12.Y);
+            AddReplace(10, thirdPointF.X);
+            AddReplace(20, thirdPointF.Y);
             AddReplace(11, pointF.X);
             AddReplace(21, pointF.Y);
             AddData(100, "AcDbAlignedDimension");
-            AddReplace(13, pointF10.X);
-            AddReplace(23, pointF10.Y);
-            AddReplace(14, pointF11.X);
-            AddReplace(24, pointF11.Y);
+            AddReplace(13, otherPointF.X);
+            AddReplace(23, otherPointF.Y);
+            AddReplace(14, secondPointF.X);
+            AddReplace(24, secondPointF.Y);
             AddReplace(50, num);
             AddReplace(62, short1);
         }
@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             short flags = 0;
             double rotation = 0;
             (double? X, double? Y, double? Z)[] coordinates = new (double?, double?, double?)[4];
-            System.Drawing.PointF step1 = default, step2 = default, step3 = default;
+            System.Drawing.PointF step = default, otherStep = default, secondStep = default;
             ArgumentNullException.ThrowIfNull(reader);
             while (!reader.IsStartElement())
             {
@@ -253,7 +253,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                             rotation = ReadCoordinate(value);
                             break;
                         case 999:
-                            Reader.GetPointsFromComment(value, out step1, out step2, out step3);
+                            Reader.GetPointsFromComment(value, out step, out otherStep, out secondStep);
                             break;
                         case 10 or 11 or 13 or 14 or 20 or 21 or 23 or 24 or 30 or 31 or 33 or 34:
                             int point = (group % 10) switch { 0 => 0, 1 => 1, 3 => 2, _ => 3 };
@@ -288,7 +288,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             UnitPoint first = PointAt(2);
             UnitPoint second = PointAt(3);
             Dimension dimension = CreateDimension(blockName, LegacyPoint(first), LegacyPoint(second), LegacyPoint(definition), LegacyPoint(textMidpoint),
-                step1, step2, step3, type, color, text);
+                step, otherStep, secondStep, type, color, text);
             dimension.DefinitionPoint = definition;
             dimension.FirstReferencePoint = first;
             dimension.SecondReferencePoint = second;
@@ -319,7 +319,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static Dimension CreateDimension(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, CommonEnums.DimensionType dimensionType, short color, string dimensionText)
+        private static Dimension CreateDimension(string blockName, System.Drawing.PointF pointF, System.Drawing.PointF otherPointF, System.Drawing.PointF secondPointF, System.Drawing.PointF thirdPointF, System.Drawing.PointF fourthPointF, System.Drawing.PointF fifthPointF, System.Drawing.PointF sixthPointF, CommonEnums.DimensionType dimensionType, short color, string dimensionText)
         {
             bool isTextSuppressed = false;
             if (dimensionText == " ")
@@ -329,9 +329,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             dimensionText = dimensionText.Trim();
             if (dimensionText.Equals("null", StringComparison.OrdinalIgnoreCase) || dimensionText == "<>")
             {
-                dimensionText = MeasureText(pointF, pointF10, dimensionType);
+                dimensionText = MeasureText(pointF, otherPointF, dimensionType);
             }
-            return new Dimension(blockName, pointF, pointF10, pointF11, pointF12, pointF13, pointF14, pointF15, dimensionType, color, dimensionText, isTextSuppressed);
+            return new Dimension(blockName, pointF, otherPointF, secondPointF, thirdPointF, fourthPointF, fifthPointF, sixthPointF, dimensionType, color, dimensionText, isTextSuppressed);
         }
 
         private static string MeasureText(System.Drawing.PointF firstPointF, System.Drawing.PointF secondPointF, CommonEnums.DimensionType dimensionType)

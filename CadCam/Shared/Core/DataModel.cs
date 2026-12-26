@@ -691,9 +691,9 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         continue;
                     }
-                    foreach (IDrawObject selectedObject2 in allCanvasLayer.SelectedObjects)
+                    foreach (IDrawObject otherSelectedObject in allCanvasLayer.SelectedObjects)
                     {
-                        selectedObject2.IsSelected = false;
+                        otherSelectedObject.IsSelected = false;
                     }
                     allCanvasLayer.ClearSelectedObjects();
                 }
@@ -1014,11 +1014,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             foreach (CloseShapeTool closedShapeInnerObject in part.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject otherDrawingObject in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
                 {
-                    if (IsSelectableBevelEdge(drawingObject2) && drawingObject2.PointInObject(camCanvas, mousePoint))
+                    if (IsSelectableBevelEdge(otherDrawingObject) && otherDrawingObject.PointInObject(camCanvas, mousePoint))
                     {
-                        return drawingObject2;
+                        return otherDrawingObject;
                     }
                 }
             }
@@ -1229,11 +1229,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public override void SetUndoRedoConnectPart(CAMShapeTool shape1, CAMShapeTool shape2, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId)
+        public override void SetUndoRedoConnectPart(CAMShapeTool shape, CAMShapeTool otherShape, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId)
         {
             if (UndoRedoBuffer.CanCapture)
             {
-                UndoRedoBuffer.AddCommand(new UndoRedoPartConnection(shape1, shape2, newConnectedShape, dicShapeWithCommonCutGroupId));
+                UndoRedoBuffer.AddCommand(new UndoRedoPartConnection(shape, otherShape, newConnectedShape, dicShapeWithCommonCutGroupId));
             }
         }
 

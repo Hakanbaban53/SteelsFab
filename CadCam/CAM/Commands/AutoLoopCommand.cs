@@ -83,15 +83,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             closeShape.CloseShapeParam.DrawingObjects.AddRange(collection);
             if (topContour != null)
             {
-                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
+                List<IDrawObject> otherCollection = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 topContour.CloseShapeParam.DrawingObjects.Clear();
-                topContour.CloseShapeParam.DrawingObjects.AddRange(collection2);
+                topContour.CloseShapeParam.DrawingObjects.AddRange(otherCollection);
             }
             if (bottomContour != null)
             {
-                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
+                List<IDrawObject> secondCollection = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 bottomContour.CloseShapeParam.DrawingObjects.Clear();
-                bottomContour.CloseShapeParam.DrawingObjects.AddRange(collection3);
+                bottomContour.CloseShapeParam.DrawingObjects.AddRange(secondCollection);
             }
             bool flag = LoopHelper.CreateLoopsAutomatic(closeShape, loopSetting, camShapes);
             if (topContour != null)
@@ -203,34 +203,34 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                CloseShapeTool? contour2 = null;
-                if (TryCreateLoopContour(otherLeadPoint, ref contour2, loopSetting, camShapes, isLeadIn: false))
+                CloseShapeTool? otherContour = null;
+                if (TryCreateLoopContour(otherLeadPoint, ref otherContour, loopSetting, camShapes, isLeadIn: false))
                 {
                     lastCutEdgeHandled = true;
-                    LoopHelper.UpdateLeadDrawing(otherLeadPoint, contour2, otherLeadPoint.Type);
+                    LoopHelper.UpdateLeadDrawing(otherLeadPoint, otherContour, otherLeadPoint.Type);
                 }
             }
             if (secondLeadPoint is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint && !flag)
             {
                 foreach (BevelLeadPoint bevelLeadPoint in bevelCloseShapeLeadPoint.BevelLeadPoints)
                 {
-                    CloseShapeTool? contour3 = null;
-                    if (TryCreateLoopContour(bevelLeadPoint, ref contour3, loopSetting, camShapes, isLeadIn: false))
+                    CloseShapeTool? secondContour = null;
+                    if (TryCreateLoopContour(bevelLeadPoint, ref secondContour, loopSetting, camShapes, isLeadIn: false))
                     {
                         microJointHandled = true;
-                        LoopHelper.UpdateLeadDrawing(bevelLeadPoint, contour3, bevelLeadPoint.Type);
+                        LoopHelper.UpdateLeadDrawing(bevelLeadPoint, secondContour, bevelLeadPoint.Type);
                     }
                 }
             }
-            if (otherSecondLeadPoint is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint2 && !flag)
+            if (otherSecondLeadPoint is BevelCloseShapeLeadPoint otherBevelCloseShapeLeadPoint && !flag)
             {
-                foreach (BevelLeadPoint bevelLeadPoint2 in bevelCloseShapeLeadPoint2.BevelLeadPoints)
+                foreach (BevelLeadPoint otherBevelLeadPoint in otherBevelCloseShapeLeadPoint.BevelLeadPoints)
                 {
-                    CloseShapeTool? contour4 = null;
-                    if (TryCreateLoopContour(bevelLeadPoint2, ref contour4, loopSetting, camShapes, isLeadIn: false))
+                    CloseShapeTool? thirdContour = null;
+                    if (TryCreateLoopContour(otherBevelLeadPoint, ref thirdContour, loopSetting, camShapes, isLeadIn: false))
                     {
                         loopCreated = true;
-                        LoopHelper.UpdateLeadDrawing(bevelLeadPoint2, contour4, bevelLeadPoint2.Type);
+                        LoopHelper.UpdateLeadDrawing(otherBevelLeadPoint, thirdContour, otherBevelLeadPoint.Type);
                     }
                 }
             }
@@ -274,15 +274,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             closeShape.CloseShapeParam.DrawingObjects.AddRange(collection);
             if (topContour != null)
             {
-                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
+                List<IDrawObject> otherCollection = ShapeHelper.ArrangeShapesInContinuousOrder(topContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 topContour.CloseShapeParam.DrawingObjects.Clear();
-                topContour.CloseShapeParam.DrawingObjects.AddRange(collection2);
+                topContour.CloseShapeParam.DrawingObjects.AddRange(otherCollection);
             }
             if (bottomContour != null)
             {
-                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
+                List<IDrawObject> secondCollection = ShapeHelper.ArrangeShapesInContinuousOrder(bottomContour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, keepIds: true);
                 bottomContour.CloseShapeParam.DrawingObjects.Clear();
-                bottomContour.CloseShapeParam.DrawingObjects.AddRange(collection3);
+                bottomContour.CloseShapeParam.DrawingObjects.AddRange(secondCollection);
             }
             bool loopsAutomatic = LoopHelper.CreateLoopsAutomatic(closeShape, loopSetting, camShapes);
             if (topContour != null && leadPoint?.LeadPointType != CommonEnums.LeadPointType.TransitBevelLeadpoint)

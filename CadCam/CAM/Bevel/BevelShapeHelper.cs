@@ -288,10 +288,10 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         return false;
                     }
-                    double sideHeight2 = drawingObject.ShapeParam.Bevel.SideHeight;
-                    if (!(sideHeight > 0.0) || sideHeight2 != 0.0)
+                    double otherSideHeight = drawingObject.ShapeParam.Bevel.SideHeight;
+                    if (!(sideHeight > 0.0) || otherSideHeight != 0.0)
                     {
-                        if (sideHeight != 0.0 || sideHeight2 <= 0.0)
+                        if (sideHeight != 0.0 || otherSideHeight <= 0.0)
                         {
                             double topHeight = 0.0;
                             switch (bevelType)
@@ -393,12 +393,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         default:
                             break;
                     }
-                    double sideHeight2 = nextBevel.SideHeight;
-                    if (sideHeight != 0.0 || !(sideHeight2 > 0.0) || num != 0.0)
+                    double otherSideHeight = nextBevel.SideHeight;
+                    if (sideHeight != 0.0 || !(otherSideHeight > 0.0) || num != 0.0)
                     {
-                        if (!(sideHeight > 0.0) || sideHeight2 != 0.0 || bottomHeight != 0.0)
+                        if (!(sideHeight > 0.0) || otherSideHeight != 0.0 || bottomHeight != 0.0)
                         {
-                            if (sideHeight == 0.0 && sideHeight2 == 0.0 && topHeight == 0.0 && (num != 0.0 || bottomHeight != 0.0))
+                            if (sideHeight == 0.0 && otherSideHeight == 0.0 && topHeight == 0.0 && (num != 0.0 || bottomHeight != 0.0))
                             {
                                 return false;
                             }
@@ -614,7 +614,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         Func<IDrawObject, bool>? func = null;
                         IDrawObject otherDrawObject = enumerator.Current;
-                        func = drawObject2 => drawObject2.FamilyId == otherDrawObject.FamilyId;
+                        func = secondDrawObject => secondDrawObject.FamilyId == otherDrawObject.FamilyId;
                         IDrawObject? drawObject = source.FirstOrDefault(func);
                         if (drawObject != null)
                         {
@@ -727,7 +727,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             CloseShapeTool bottomBevelCloseShape = closedShapeOuterLayer.BottomBevelCloseShape;
             RectangleLight rectangleLight = CanvasCommandHelper.SetSheetRectange(camCanvas);
             List<CloseShapeTool> list = [bottomBevelCloseShape];
-            RectangleLight rectangleLight2 = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(list);
+            RectangleLight otherRectangleLight = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(list);
             if (bottomBevelCloseShape.LeadPoint != null)
             {
                 List<IDrawObject> drawObjects = [];
@@ -754,30 +754,30 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 if (drawObjects.Count > 0)
                 {
                     RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(drawObjects);
-                    rectangleLight2 = RectangleLight.Union(rectangleLight2, boundingRectangleLight);
+                    otherRectangleLight = RectangleLight.Union(otherRectangleLight, boundingRectangleLight);
                 }
             }
-            if (Utils.IsInsideSheet(rectangleLight2, rectangleLight))
+            if (Utils.IsInsideSheet(otherRectangleLight, rectangleLight))
             {
                 return;
             }
             double num = 0.0;
             double verticalOffset = 0.0;
-            if (rectangleLight2.Left < rectangleLight.Left && !(rectangleLight2.Right > rectangleLight.Right))
+            if (otherRectangleLight.Left < rectangleLight.Left && !(otherRectangleLight.Right > rectangleLight.Right))
             {
-                num = rectangleLight.Left - rectangleLight2.Left;
+                num = rectangleLight.Left - otherRectangleLight.Left;
             }
-            else if (rectangleLight2.Right > rectangleLight.Right && !(rectangleLight2.Left < rectangleLight.Left))
+            else if (otherRectangleLight.Right > rectangleLight.Right && !(otherRectangleLight.Left < rectangleLight.Left))
             {
-                num = rectangleLight.Right - rectangleLight2.Right;
+                num = rectangleLight.Right - otherRectangleLight.Right;
             }
-            if (rectangleLight2.Top < rectangleLight.Top && !(rectangleLight2.Bottom > rectangleLight.Bottom))
+            if (otherRectangleLight.Top < rectangleLight.Top && !(otherRectangleLight.Bottom > rectangleLight.Bottom))
             {
-                verticalOffset = rectangleLight.Top - rectangleLight2.Top;
+                verticalOffset = rectangleLight.Top - otherRectangleLight.Top;
             }
-            else if (rectangleLight2.Bottom > rectangleLight.Bottom && !(rectangleLight2.Top < rectangleLight.Top))
+            else if (otherRectangleLight.Bottom > rectangleLight.Bottom && !(otherRectangleLight.Top < rectangleLight.Top))
             {
-                verticalOffset = rectangleLight.Bottom - rectangleLight2.Bottom;
+                verticalOffset = rectangleLight.Bottom - otherRectangleLight.Bottom;
             }
             if (num == 0.0 && verticalOffset == 0.0)
             {
@@ -921,7 +921,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 for (int i = 0; i < drawingObjects.Count - 1; i++)
                 {
                     IDrawObject firstDrawObject = drawingObjects[i];
-                    if (!otherDrawObjects.Exists(drawObject3 => drawObject3 == firstDrawObject))
+                    if (!otherDrawObjects.Exists(otherDrawObject => otherDrawObject == firstDrawObject))
                     {
                         otherDrawObjects.Add(firstDrawObject);
                     }
@@ -931,12 +931,12 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     {
                         drawObjects.Add([.. otherDrawObjects]);
                         otherDrawObjects.Clear();
-                        if (!otherDrawObjects.Exists(drawObject3 => drawObject3 == secondDrawObject))
+                        if (!otherDrawObjects.Exists(otherDrawObject => otherDrawObject == secondDrawObject))
                         {
                             otherDrawObjects.Add(secondDrawObject);
                         }
                     }
-                    else if (!otherDrawObjects.Exists(drawObject3 => drawObject3 == secondDrawObject))
+                    else if (!otherDrawObjects.Exists(otherDrawObject => otherDrawObject == secondDrawObject))
                     {
                         otherDrawObjects.Add(secondDrawObject);
                     }
@@ -948,11 +948,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 int num = drawObjects.Count - 1;
                 for (int index = 0; index < drawObjects.Count; index++)
                 {
-                    int nextIndex2 = ShapeHelper.GetNextIndex(num, drawObjects.Count);
-                    if (num != nextIndex2)
+                    int otherNextIndex = ShapeHelper.GetNextIndex(num, drawObjects.Count);
+                    if (num != otherNextIndex)
                     {
                         List<IDrawObject> thirdDrawObjects = drawObjects[num];
-                        List<IDrawObject> fourthDrawObjects = drawObjects[nextIndex2];
+                        List<IDrawObject> fourthDrawObjects = drawObjects[otherNextIndex];
                         IDrawObject? drawObject = thirdDrawObjects.LastOrDefault();
                         IDrawObject? otherSecondDrawObject = fourthDrawObjects.FirstOrDefault();
                         if (drawObject != null && otherSecondDrawObject != null && ShapeHelper.IsObjectsConnected(drawObject, otherSecondDrawObject, CommonConstants.MeetTolerance))
@@ -964,7 +964,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         }
                         else
                         {
-                            num = nextIndex2;
+                            num = otherNextIndex;
                         }
                     }
                 }
@@ -1223,9 +1223,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             foreach (CloseShapeTool closedShapeInnerObject in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                foreach (IDrawObject drawingObject2 in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
+                foreach (IDrawObject otherDrawingObject in closedShapeInnerObject.CloseShapeParam.DrawingObjects)
                 {
-                    SetBevelParameter(drawingObject2, sheetThickness);
+                    SetBevelParameter(otherDrawingObject, sheetThickness);
                 }
             }
         }

@@ -202,14 +202,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
-            CommonEnums.DimensionType dimensionType2 = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
-            if (dimensionType == dimensionType2)
+            CommonEnums.DimensionType otherDimensionType = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
+            if (dimensionType == otherDimensionType)
             {
                 dimensionToolV.UpdateDimensionTool(mousePoint);
             }
             else
             {
-                ShowNewDimension(dimensionType2, mousePoint);
+                ShowNewDimension(otherDimensionType, mousePoint);
             }
         }
 
@@ -217,13 +217,13 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             if (CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV)
             {
-                CommonEnums.DimensionType dimensionType2 = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
-                if (dimensionType == dimensionType2)
+                CommonEnums.DimensionType otherDimensionType = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
+                if (dimensionType == otherDimensionType)
                 {
                     dimensionToolV.UpdateDimensionTool(mousePoint);
                     return;
                 }
-                if (CreateDimensionOfType(dimensionType2, mousePoint) is CompositeDimensionTool newDrawingObject)
+                if (CreateDimensionOfType(otherDimensionType, mousePoint) is CompositeDimensionTool newDrawingObject)
                 {
                     CurrentCanvas.NewDrawingObject = newDrawingObject;
                     NewDimensionTool = newDrawingObject;

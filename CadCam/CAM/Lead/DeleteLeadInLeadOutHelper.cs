@@ -14,14 +14,14 @@ namespace SteelsFab.CadCam.CAM.Lead
             return false;
         }
 
-        public static bool DeleteLeadIn(ToolPath toolPath0, LeadPoint? leadPoint)
+        public static bool DeleteLeadIn(ToolPath toolPath, LeadPoint? leadPoint)
         {
             if (leadPoint == null)
             {
                 return false;
             }
-            System.ArgumentNullException.ThrowIfNull(toolPath0);
-            _ = toolPath0.Remove(leadPoint);
+            System.ArgumentNullException.ThrowIfNull(toolPath);
+            _ = toolPath.Remove(leadPoint);
             return true;
         }
 

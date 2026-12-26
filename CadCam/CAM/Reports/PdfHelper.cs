@@ -110,10 +110,10 @@ namespace SteelsFab.CadCam.CAM.Reports
 
         private static readonly ResourceManager resourceManager = CustomResourceManager.PDFResourceManager();
 
-        internal static bool SavePdfSheetBySheet(string reportPath, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0, bool isMultiSheet, Func<int, string>? func3)
+        internal static bool SavePdfSheetBySheet(string reportPath, NestingReport nestingReport, PdfExportSettings pdfExportSettings, bool isMultiSheet, Func<int, string>? func)
         {
-            ArgumentNullException.ThrowIfNull(nestingReport0);
-            if (nestingReport0.Content.Count == 0 || nestingReport0.Content.Count > nestingReport0.Headers.Count)
+            ArgumentNullException.ThrowIfNull(nestingReport);
+            if (nestingReport.Content.Count == 0 || nestingReport.Content.Count > nestingReport.Headers.Count)
             {
                 return false;
             }
@@ -121,28 +121,28 @@ namespace SteelsFab.CadCam.CAM.Reports
             {
                 string directoryName = Path.GetDirectoryName(reportPath) ?? string.Empty;
                 string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(reportPath);
-                int num = nestingReport0.Content.Select(nestingReportSheet2 => nestingReportSheet2.EssiFileName).Distinct().Count();
+                int num = nestingReport.Content.Select(otherNestingReportSheet => otherNestingReportSheet.EssiFileName).Distinct().Count();
                 bool flag = num == 1;
-                for (int index = 0; index < nestingReport0.Content.Count; index++)
+                for (int index = 0; index < nestingReport.Content.Count; index++)
                 {
                     Document document = new();
                     Section section = document.AddSection();
-                    NestingReportHeader nestingReportHeader = nestingReport0.Headers[index];
-                    NestingReportSheet nestingReportSheet = nestingReport0.Content[index];
+                    NestingReportHeader nestingReportHeader = nestingReport.Headers[index];
+                    NestingReportSheet nestingReportSheet = nestingReport.Content[index];
                     nestingReportHeader.FileName = nestingReportSheet.EssiFileName;
-                    string fileNameWithoutExtension2 = Path.GetFileNameWithoutExtension(nestingReportHeader.FileName);
+                    string otherFileNameWithoutExtension = Path.GetFileNameWithoutExtension(nestingReportHeader.FileName);
                     string empty = string.Empty;
                     if (flag)
                     {
-                        if (func3 == null)
+                        if (func == null)
                         {
-                            string text = $"{GenerateFileNameOnly(pdfExportSettings0, fileNameWithoutExtension2, index, isMultiSheet)}.pdf";
+                            string text = $"{GenerateFileNameOnly(pdfExportSettings, otherFileNameWithoutExtension, index, isMultiSheet)}.pdf";
                             empty = Path.Combine(directoryName, text);
                             nestingReportHeader.FileName = text;
                         }
                         else
                         {
-                            empty = (index != 0) ? func3(index) : reportPath;
+                            empty = (index != 0) ? func(index) : reportPath;
                             if (string.IsNullOrEmpty(empty))
                             {
                                 continue;
@@ -152,33 +152,33 @@ namespace SteelsFab.CadCam.CAM.Reports
                     }
                     else
                     {
-                        if (fileNameWithoutExtension2.IsNullOrEmpty())
+                        if (otherFileNameWithoutExtension.IsNullOrEmpty())
                         {
                             continue;
                         }
-                        empty = Path.Combine(directoryName, fileNameWithoutExtension2 + ".pdf");
+                        empty = Path.Combine(directoryName, otherFileNameWithoutExtension + ".pdf");
                     }
                     AddSheetHeader(nestingReportHeader, nestingReportSheet, section);
-                    AddSheetDetails(nestingReportSheet, pdfExportSettings0, section);
+                    AddSheetDetails(nestingReportSheet, pdfExportSettings, section);
                     ApplyPageSetup(section);
-                    AddNoteFooter(!pdfExportSettings0.SavePdfSeparately, section);
+                    AddNoteFooter(!pdfExportSettings.SavePdfSeparately, section);
                     WritePdf(document, empty);
                 }
-                if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
+                if (pdfExportSettings.ShowTotalCutList || pdfExportSettings.ShowTotalJobList)
                 {
-                    Document document2 = new();
-                    AddJobSummary(nestingReport0, nestingReport0.Headers[0].LogoPath, document2, pdfExportSettings0);
-                    string path = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings0.SymbolBetweenFileNameAndNumber}JobSummary.pdf");
-                    WritePdf(document2, path);
+                    Document otherDocument = new();
+                    AddJobSummary(nestingReport, nestingReport.Headers[0].LogoPath, otherDocument, pdfExportSettings);
+                    string path = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings.SymbolBetweenFileNameAndNumber}JobSummary.pdf");
+                    WritePdf(otherDocument, path);
                 }
-                if (HasAnyBevelPartInformation(nestingReport0))
+                if (HasAnyBevelPartInformation(nestingReport))
                 {
-                    Document document3 = new();
-                    AddBevelReport(nestingReport0, nestingReport0.Headers[0].LogoPath, document3, pdfExportSettings0);
-                    string path2 = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings0.SymbolBetweenFileNameAndNumber}BevelSummary.pdf");
-                    WritePdf(document3, path2);
+                    Document secondDocument = new();
+                    AddBevelReport(nestingReport, nestingReport.Headers[0].LogoPath, secondDocument, pdfExportSettings);
+                    string otherPath = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings.SymbolBetweenFileNameAndNumber}BevelSummary.pdf");
+                    WritePdf(secondDocument, otherPath);
                 }
-                nestingReport0.DeletePreviewFiles(includeSheetImage: true);
+                nestingReport.DeletePreviewFiles(includeSheetImage: true);
             }
             catch (IOException)
             {
@@ -193,49 +193,49 @@ namespace SteelsFab.CadCam.CAM.Reports
             return true;
         }
 
-        internal static string GenerateFileNameOnly(PdfExportSettings pdfExportSettings0, string stem, int index, bool isMultiSheet)
+        internal static string GenerateFileNameOnly(PdfExportSettings pdfExportSettings, string stem, int index, bool isMultiSheet)
         {
-            if (isMultiSheet && (index != 0 || !pdfExportSettings0.IsExcludeFirstFileFromCounting))
+            if (isMultiSheet && (index != 0 || !pdfExportSettings.IsExcludeFirstFileFromCounting))
             {
-                int num = pdfExportSettings0.FileCounterV7 + index;
-                return stem + pdfExportSettings0.SymbolBetweenFileNameAndNumber + num;
+                int num = pdfExportSettings.FileCounterV7 + index;
+                return stem + pdfExportSettings.SymbolBetweenFileNameAndNumber + num;
             }
             return stem;
         }
 
-        internal static bool CreateSheetPlan(string path, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0)
+        internal static bool CreateSheetPlan(string path, NestingReport nestingReport, PdfExportSettings pdfExportSettings)
         {
-            ArgumentNullException.ThrowIfNull(nestingReport0);
-            if (nestingReport0.Content.Count == 0 || nestingReport0.Content.Count > nestingReport0.Headers.Count)
+            ArgumentNullException.ThrowIfNull(nestingReport);
+            if (nestingReport.Content.Count == 0 || nestingReport.Content.Count > nestingReport.Headers.Count)
             {
                 return false;
             }
             try
             {
                 Document document = new();
-                ArgumentNullException.ThrowIfNull(pdfExportSettings0);
-                if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
+                ArgumentNullException.ThrowIfNull(pdfExportSettings);
+                if (pdfExportSettings.ShowTotalCutList || pdfExportSettings.ShowTotalJobList)
                 {
-                    AddJobSummary(nestingReport0, nestingReport0.Headers[0].LogoPath, document, pdfExportSettings0);
+                    AddJobSummary(nestingReport, nestingReport.Headers[0].LogoPath, document, pdfExportSettings);
                 }
-                for (int i = 0; i < nestingReport0.Content.Count; i++)
+                for (int i = 0; i < nestingReport.Content.Count; i++)
                 {
                     Section section = document.AddSection();
-                    nestingReport0.Headers[i].FileName = nestingReport0.Content[i].EssiFileName;
+                    nestingReport.Headers[i].FileName = nestingReport.Content[i].EssiFileName;
                     ApplyPageSetup(section);
-                    AddSheetHeader(nestingReport0.Headers[i], nestingReport0.Content[i], section);
-                    AddSheetDetails(nestingReport0.Content[i], pdfExportSettings0, section);
-                    if (i == 0 && !pdfExportSettings0.ShowTotalCutList && !pdfExportSettings0.ShowTotalJobList)
+                    AddSheetHeader(nestingReport.Headers[i], nestingReport.Content[i], section);
+                    AddSheetDetails(nestingReport.Content[i], pdfExportSettings, section);
+                    if (i == 0 && !pdfExportSettings.ShowTotalCutList && !pdfExportSettings.ShowTotalJobList)
                     {
-                        AddNoteFooter(pdfExportSettings0.SavePdfSeparately, section);
+                        AddNoteFooter(pdfExportSettings.SavePdfSeparately, section);
                         continue;
                     }
                     section.PageSetup.DifferentFirstPageHeaderFooter = false;
                     AddPageNumberFooter(section);
                 }
-                AddBevelReport(nestingReport0, nestingReport0.Headers[0].LogoPath, document, pdfExportSettings0);
+                AddBevelReport(nestingReport, nestingReport.Headers[0].LogoPath, document, pdfExportSettings);
                 WritePdf(document, path);
-                nestingReport0.DeletePreviewFiles(includeSheetImage: true);
+                nestingReport.DeletePreviewFiles(includeSheetImage: true);
             }
             catch (IOException)
             {
@@ -283,60 +283,60 @@ namespace SteelsFab.CadCam.CAM.Reports
                 Image image = paragraph.AddImage(GetReportLogo(nestingReportHeader.LogoPath));
                 image.Height = "13mm";
             }
-            Cell cell2 = table.Rows[0].Cells[1];
-            AddCenteredText(DateTime.Now.ToString(ReportDateFormat, CultureInfo.CurrentUICulture.DateTimeFormat), cell2, Colors.White);
-            cell2.Format.Alignment = ParagraphAlignment.Right;
-            cell2.Format.Borders.DistanceFromTop = 1;
-            Table table2 = section.AddTable();
-            table2.LeftPadding = 0;
-            table2.RightPadding = 0;
-            table2.TopPadding = 0;
-            _ = table2.AddColumn(60);
-            _ = table2.AddColumn(83);
-            _ = table2.AddColumn(76);
-            _ = table2.AddColumn(27);
-            _ = table2.AddColumn(52);
-            _ = table2.AddColumn(44);
-            _ = table2.AddColumn(61);
-            _ = table2.AddColumn(61);
-            _ = table2.AddColumn(61);
-            _ = table2.AddColumn(59);
-            Row row = table2.AddRow();
+            Cell otherCell = table.Rows[0].Cells[1];
+            AddCenteredText(DateTime.Now.ToString(ReportDateFormat, CultureInfo.CurrentUICulture.DateTimeFormat), otherCell, Colors.White);
+            otherCell.Format.Alignment = ParagraphAlignment.Right;
+            otherCell.Format.Borders.DistanceFromTop = 1;
+            Table otherTable = section.AddTable();
+            otherTable.LeftPadding = 0;
+            otherTable.RightPadding = 0;
+            otherTable.TopPadding = 0;
+            _ = otherTable.AddColumn(60);
+            _ = otherTable.AddColumn(83);
+            _ = otherTable.AddColumn(76);
+            _ = otherTable.AddColumn(27);
+            _ = otherTable.AddColumn(52);
+            _ = otherTable.AddColumn(44);
+            _ = otherTable.AddColumn(61);
+            _ = otherTable.AddColumn(61);
+            _ = otherTable.AddColumn(61);
+            _ = otherTable.AddColumn(59);
+            Row row = otherTable.AddRow();
             row.Height = 13;
             AddHeaderLabel(Localized("CUSTOMER_NAME"), row.Cells[0], isBold: true);
-            Cell cell3 = row.Cells[1];
-            AddValueText(nestingReportHeader.CustomerName, cell3);
-            cell3.MergeRight = 2;
+            Cell secondCell = row.Cells[1];
+            AddValueText(nestingReportHeader.CustomerName, secondCell);
+            secondCell.MergeRight = 2;
             AddHeaderLabel(Localized("MACHINE_TYPE"), row.Cells[4], isBold: true);
             AddValueText(nestingReportHeader.MachineName, row.Cells[5]);
             AddHeaderLabel(Localized("FILE_NAME"), row.Cells[6], isBold: true);
-            Cell cell4 = row.Cells[7];
-            AddValueText(nestingReportHeader.FileName, cell4);
-            cell4.MergeRight = 2;
-            Row row2 = table2.AddRow();
-            row2.Height = 13;
-            AddHeaderLabel(Localized("SHEET_SIZE"), row2.Cells[0], isBold: true);
-            AddValueText(ReportHelper.AppendUnit((nestingReportHeader.SheetWidth.ToString("#.##", CultureInfo.CurrentCulture).Replace(" ", "", StringComparison.Ordinal) + "X" + nestingReportHeader.SheetHeight.ToString("#.##", CultureInfo.CurrentCulture)).Replace(" ", "", StringComparison.Ordinal)), row2.Cells[1]);
-            AddHeaderLabel(Localized("REPEAT_SHEET_NO"), row2.Cells[2], isBold: true);
-            AddValueText(Convert.ToString(nestingReportHeader.Repeats, CultureInfo.CurrentCulture), row2.Cells[3]);
-            AddHeaderLabel(ReportHelper.AppendUnitV2(Localized("THICKNESS")), row2.Cells[4], isBold: true);
-            AddValueText(nestingReportHeader.SheetThickness, row2.Cells[5]);
-            AddHeaderLabel(Localized("AMPERAGE"), row2.Cells[6], isBold: true);
-            AddValueText(nestingReportHeader.SheetAmperage, row2.Cells[7]);
-            AddHeaderLabel(Localized("MATERIAL"), row2.Cells[8], isBold: true);
-            AddValueText(nestingReportHeader.SheetMaterial, row2.Cells[9]);
-            Row row3 = table2.AddRow();
-            row3.Height = 13;
-            AddHeaderLabel(Localized("LEFT_EDGE"), row3.Cells[0], isBold: true);
-            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.LeftMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[1]);
-            AddHeaderLabel(Localized("RIGHT_EDGE"), row3.Cells[2], isBold: true);
-            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.RightMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[3]);
-            AddHeaderLabel(Localized("BOTTOM_EDGE"), row3.Cells[4], isBold: true);
-            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.BottomMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[5]);
-            AddHeaderLabel(Localized("TOP_EDGE"), row3.Cells[6], isBold: true);
-            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.TopMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[7]);
-            AddHeaderLabel(Localized("PART_SPACING"), row3.Cells[8], isBold: true);
-            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture)), row3.Cells[9]);
+            Cell thirdCell = row.Cells[7];
+            AddValueText(nestingReportHeader.FileName, thirdCell);
+            thirdCell.MergeRight = 2;
+            Row otherRow = otherTable.AddRow();
+            otherRow.Height = 13;
+            AddHeaderLabel(Localized("SHEET_SIZE"), otherRow.Cells[0], isBold: true);
+            AddValueText(ReportHelper.AppendUnit((nestingReportHeader.SheetWidth.ToString("#.##", CultureInfo.CurrentCulture).Replace(" ", "", StringComparison.Ordinal) + "X" + nestingReportHeader.SheetHeight.ToString("#.##", CultureInfo.CurrentCulture)).Replace(" ", "", StringComparison.Ordinal)), otherRow.Cells[1]);
+            AddHeaderLabel(Localized("REPEAT_SHEET_NO"), otherRow.Cells[2], isBold: true);
+            AddValueText(Convert.ToString(nestingReportHeader.Repeats, CultureInfo.CurrentCulture), otherRow.Cells[3]);
+            AddHeaderLabel(ReportHelper.AppendUnitV2(Localized("THICKNESS")), otherRow.Cells[4], isBold: true);
+            AddValueText(nestingReportHeader.SheetThickness, otherRow.Cells[5]);
+            AddHeaderLabel(Localized("AMPERAGE"), otherRow.Cells[6], isBold: true);
+            AddValueText(nestingReportHeader.SheetAmperage, otherRow.Cells[7]);
+            AddHeaderLabel(Localized("MATERIAL"), otherRow.Cells[8], isBold: true);
+            AddValueText(nestingReportHeader.SheetMaterial, otherRow.Cells[9]);
+            Row secondRow = otherTable.AddRow();
+            secondRow.Height = 13;
+            AddHeaderLabel(Localized("LEFT_EDGE"), secondRow.Cells[0], isBold: true);
+            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.LeftMargin.ToString(CultureInfo.CurrentCulture)), secondRow.Cells[1]);
+            AddHeaderLabel(Localized("RIGHT_EDGE"), secondRow.Cells[2], isBold: true);
+            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.RightMargin.ToString(CultureInfo.CurrentCulture)), secondRow.Cells[3]);
+            AddHeaderLabel(Localized("BOTTOM_EDGE"), secondRow.Cells[4], isBold: true);
+            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.BottomMargin.ToString(CultureInfo.CurrentCulture)), secondRow.Cells[5]);
+            AddHeaderLabel(Localized("TOP_EDGE"), secondRow.Cells[6], isBold: true);
+            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.TopMargin.ToString(CultureInfo.CurrentCulture)), secondRow.Cells[7]);
+            AddHeaderLabel(Localized("PART_SPACING"), secondRow.Cells[8], isBold: true);
+            AddValueText(ReportHelper.AppendUnit(nestingReportSheet.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture)), secondRow.Cells[9]);
         }
 
         private static Table AddWideStatisticsTable(Section section)
@@ -403,17 +403,17 @@ namespace SteelsFab.CadCam.CAM.Reports
             AddVerticalSpace(section, 2);
             if (pdfExportSettings.ShowPartCuttingTime ?? true)
             {
-                Table table2 = AddWideStatisticsTable(section);
-                Row row2 = table2.AddRow();
-                row2.Height = height;
-                row2.Cells[0].Format.LeftIndent = "1mm";
-                row2.Cells[2].Format.LeftIndent = "1mm";
-                row2.Cells[4].Format.LeftIndent = "1mm";
-                row2.Cells[6].Format.LeftIndent = "1mm";
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("PART_CUTTING_TIME"), "="), row2.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalPartCuttingTime, isTotal: false), row2.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING"), "="), row2.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(nestingReportSheet.PiercingNo.ToString(CultureInfo.CurrentCulture), row2.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                Table otherTable = AddWideStatisticsTable(section);
+                Row otherRow = otherTable.AddRow();
+                otherRow.Height = height;
+                otherRow.Cells[0].Format.LeftIndent = "1mm";
+                otherRow.Cells[2].Format.LeftIndent = "1mm";
+                otherRow.Cells[4].Format.LeftIndent = "1mm";
+                otherRow.Cells[6].Format.LeftIndent = "1mm";
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("PART_CUTTING_TIME"), "="), otherRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalPartCuttingTime, isTotal: false), otherRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING"), "="), otherRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(nestingReportSheet.PiercingNo.ToString(CultureInfo.CurrentCulture), otherRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
             }
             AddVerticalSpace(section, 2);
             double roundedPartsWeight = nestingReportSheet.TotalPartsWeight.Round(2);
@@ -427,161 +427,161 @@ namespace SteelsFab.CadCam.CAM.Reports
             double wasteRatio = wasteWeight / sheetTotalWeight;
             NumberFormatInfo percentageFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
             percentageFormat.PercentDecimalSeparator = ".";
-            Table table3 = AddWideStatisticsTable(section);
-            Row row3 = table3.AddRow();
-            row3.Height = height;
-            row3.Cells[0].Format.LeftIndent = "1mm";
-            row3.Cells[2].Format.LeftIndent = "1mm";
-            row3.Cells[4].Format.LeftIndent = "1mm";
-            row3.Cells[6].Format.LeftIndent = "1mm";
-            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING_TIME"), "="), row3.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-            AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, isTotal: false), row3.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_PARTS_WEIGHT"), nestingReportSheet.MeasurementUnit), "="), row3.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", partsWeight.ToString("0.00", CultureInfo.CurrentCulture), partsRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+            Table secondTable = AddWideStatisticsTable(section);
+            Row secondRow = secondTable.AddRow();
+            secondRow.Height = height;
+            secondRow.Cells[0].Format.LeftIndent = "1mm";
+            secondRow.Cells[2].Format.LeftIndent = "1mm";
+            secondRow.Cells[4].Format.LeftIndent = "1mm";
+            secondRow.Cells[6].Format.LeftIndent = "1mm";
+            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING_TIME"), "="), secondRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+            AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, isTotal: false), secondRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_PARTS_WEIGHT"), nestingReportSheet.MeasurementUnit), "="), secondRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", partsWeight.ToString("0.00", CultureInfo.CurrentCulture), partsRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), secondRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
             AddVerticalSpace(section, 2);
             if (pdfExportSettings.ShowLeadInOutCuttingTime ?? true)
             {
-                Table table4 = AddWideStatisticsTable(section);
-                Row row4 = table4.AddRow();
-                row4.Height = height;
-                row4.Cells[0].Format.LeftIndent = "1mm";
-                row4.Cells[2].Format.LeftIndent = "1mm";
-                row4.Cells[4].Format.LeftIndent = "1mm";
-                row4.Cells[6].Format.LeftIndent = "1mm";
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("LEAD_IN_OUT_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, isTotal: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("REUSABLE"), nestingReportSheet.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", reusableWeight.ToString("0.00", CultureInfo.CurrentCulture), reusableRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                Table thirdTable = AddWideStatisticsTable(section);
+                Row thirdRow = thirdTable.AddRow();
+                thirdRow.Height = height;
+                thirdRow.Cells[0].Format.LeftIndent = "1mm";
+                thirdRow.Cells[2].Format.LeftIndent = "1mm";
+                thirdRow.Cells[4].Format.LeftIndent = "1mm";
+                thirdRow.Cells[6].Format.LeftIndent = "1mm";
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("LEAD_IN_OUT_TIME"), "="), thirdRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, isTotal: false), thirdRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("REUSABLE"), nestingReportSheet.MeasurementUnit), "="), thirdRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", reusableWeight.ToString("0.00", CultureInfo.CurrentCulture), reusableRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), thirdRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
             }
             AddVerticalSpace(section, 2);
             if (pdfExportSettings.ShowRapidTraverseTime ?? true)
             {
-                Table table5 = AddWideStatisticsTable(section);
-                Row row5 = table5.AddRow();
-                row5.Height = height;
-                row5.Cells[0].Format.LeftIndent = "1mm";
-                row5.Cells[2].Format.LeftIndent = "1mm";
-                row5.Cells[4].Format.LeftIndent = "1mm";
-                row5.Cells[6].Format.LeftIndent = "1mm";
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("RAPID_TRAVERSE_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, isTotal: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("SCRAP"), nestingReportSheet.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", wasteWeight.ToString("0.00", CultureInfo.CurrentCulture), wasteRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                Table fourthTable = AddWideStatisticsTable(section);
+                Row fourthRow = fourthTable.AddRow();
+                fourthRow.Height = height;
+                fourthRow.Cells[0].Format.LeftIndent = "1mm";
+                fourthRow.Cells[2].Format.LeftIndent = "1mm";
+                fourthRow.Cells[4].Format.LeftIndent = "1mm";
+                fourthRow.Cells[6].Format.LeftIndent = "1mm";
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("RAPID_TRAVERSE_TIME"), "="), fourthRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, isTotal: false), fourthRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("SCRAP"), nestingReportSheet.MeasurementUnit), "="), fourthRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", wasteWeight.ToString("0.00", CultureInfo.CurrentCulture), wasteRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), fourthRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
             }
             AddVerticalSpace(section, 2);
-            Table table6 = section.AddTable();
-            table6.LeftPadding = 0;
-            table6.TopPadding = 0;
+            Table fifthTable = section.AddTable();
+            fifthTable.LeftPadding = 0;
+            fifthTable.TopPadding = 0;
             string text = "0.75mm";
-            _ = table6.AddColumn("70.75mm");
-            _ = table6.AddColumn("55.7mm");
-            _ = table6.AddColumn("80.75mm");
-            Row row6 = table6.AddRow();
+            _ = fifthTable.AddColumn("70.75mm");
+            _ = fifthTable.AddColumn("55.7mm");
+            _ = fifthTable.AddColumn("80.75mm");
+            Row fifthRow = fifthTable.AddRow();
             if (pdfExportSettings.ShowExtraCutting)
             {
-                row6.Height = 51;
-                TextFrame textFrame = row6.Cells[0].AddTextFrame();
+                fifthRow.Height = 51;
+                TextFrame textFrame = fifthRow.Cells[0].AddTextFrame();
                 textFrame.Height = height * 4;
-                textFrame.Width = table6.Columns[0].Width;
-                Table table7 = textFrame.AddTable();
-                table7.LeftPadding = 0;
-                table7.TopPadding = 0;
-                _ = table7.AddColumn("12mm");
-                _ = table7.AddColumn("28mm");
-                _ = table7.AddColumn(text);
-                _ = table7.AddColumn("30mm");
-                Row row7 = table7.AddRow();
-                row7.Height = height;
-                row7.Cells[0].Format.LeftIndent = "1mm";
-                row7.Cells[1].Format.LeftIndent = "1mm";
-                row7.Cells[3].Format.LeftIndent = "1mm";
-                AddCellText(Localized("LOOPS"), row7.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalLoopsCuttingTime, isTotal: false), row7.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                Row row8 = table7.AddRow();
-                row8.Height = height;
-                row8.Cells[0].Format.LeftIndent = "1mm";
-                row8.Cells[1].Format.LeftIndent = "1mm";
-                row8.Cells[3].Format.LeftIndent = "1mm";
-                AddCellText(Localized("MICROJOINT"), row8.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalMicroJointCuttingTime, isTotal: false), row8.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                Row row9 = table7.AddRow();
-                row9.Height = height;
-                row9.Cells[0].Format.LeftIndent = "1mm";
-                row9.Cells[1].Format.LeftIndent = "1mm";
-                row9.Cells[3].Format.LeftIndent = "1mm";
-                AddCellText(Localized("COMMON_LINES"), row9.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalCommoncutLinesCuttingTime, isTotal: false), row9.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                Row row10 = table7.AddRow();
-                row10.Height = height;
-                row10.Cells[0].Format.LeftIndent = "1mm";
-                row10.Cells[1].Format.LeftIndent = "1mm";
-                row10.Cells[3].Format.LeftIndent = "1mm";
-                AddCellText(Localized("MARKING"), row10.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalMarkingTime, isTotal: false), row10.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                row7.Cells[0].MergeDown = 3;
-                AddTextFrameLabel(string.Format(CultureInfo.CurrentCulture, "{0} =", Localized("EXTRA_CUTTING_TIME")), row7.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, table7.Columns[0].Width, labelShadingColor, isBold: true);
+                textFrame.Width = fifthTable.Columns[0].Width;
+                Table sixthTable = textFrame.AddTable();
+                sixthTable.LeftPadding = 0;
+                sixthTable.TopPadding = 0;
+                _ = sixthTable.AddColumn("12mm");
+                _ = sixthTable.AddColumn("28mm");
+                _ = sixthTable.AddColumn(text);
+                _ = sixthTable.AddColumn("30mm");
+                Row sixthRow = sixthTable.AddRow();
+                sixthRow.Height = height;
+                sixthRow.Cells[0].Format.LeftIndent = "1mm";
+                sixthRow.Cells[1].Format.LeftIndent = "1mm";
+                sixthRow.Cells[3].Format.LeftIndent = "1mm";
+                AddCellText(Localized("LOOPS"), sixthRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalLoopsCuttingTime, isTotal: false), sixthRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                Row seventhRow = sixthTable.AddRow();
+                seventhRow.Height = height;
+                seventhRow.Cells[0].Format.LeftIndent = "1mm";
+                seventhRow.Cells[1].Format.LeftIndent = "1mm";
+                seventhRow.Cells[3].Format.LeftIndent = "1mm";
+                AddCellText(Localized("MICROJOINT"), seventhRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalMicroJointCuttingTime, isTotal: false), seventhRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                Row eighthRow = sixthTable.AddRow();
+                eighthRow.Height = height;
+                eighthRow.Cells[0].Format.LeftIndent = "1mm";
+                eighthRow.Cells[1].Format.LeftIndent = "1mm";
+                eighthRow.Cells[3].Format.LeftIndent = "1mm";
+                AddCellText(Localized("COMMON_LINES"), eighthRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalCommoncutLinesCuttingTime, isTotal: false), eighthRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                Row ninthRow = sixthTable.AddRow();
+                ninthRow.Height = height;
+                ninthRow.Cells[0].Format.LeftIndent = "1mm";
+                ninthRow.Cells[1].Format.LeftIndent = "1mm";
+                ninthRow.Cells[3].Format.LeftIndent = "1mm";
+                AddCellText(Localized("MARKING"), ninthRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalMarkingTime, isTotal: false), ninthRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                sixthRow.Cells[0].MergeDown = 3;
+                AddTextFrameLabel(string.Format(CultureInfo.CurrentCulture, "{0} =", Localized("EXTRA_CUTTING_TIME")), sixthRow.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, sixthTable.Columns[0].Width, labelShadingColor, isBold: true);
             }
             else
             {
-                row6.Height = height;
-                TextFrame textFrame2 = row6.Cells[0].AddTextFrame();
-                textFrame2.Height = height;
-                textFrame2.Width = table6.Columns[0].Width;
-                Table table8 = textFrame2.AddTable();
-                table8.LeftPadding = 0;
-                table8.TopPadding = 0;
-                _ = table8.AddColumn("40mm");
-                _ = table8.AddColumn(text);
-                _ = table8.AddColumn("30mm");
-                Row row11 = table8.AddRow();
-                row11.Height = height;
-                row11.Cells[0].Format.LeftIndent = "1mm";
-                row11.Cells[2].Format.LeftIndent = "1mm";
-                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_CUTTING_TIME"), "="), row11.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, isTotal: false), row11.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                fifthRow.Height = height;
+                TextFrame otherTextFrame = fifthRow.Cells[0].AddTextFrame();
+                otherTextFrame.Height = height;
+                otherTextFrame.Width = fifthTable.Columns[0].Width;
+                Table seventhTable = otherTextFrame.AddTable();
+                seventhTable.LeftPadding = 0;
+                seventhTable.TopPadding = 0;
+                _ = seventhTable.AddColumn("40mm");
+                _ = seventhTable.AddColumn(text);
+                _ = seventhTable.AddColumn("30mm");
+                Row tenthRow = seventhTable.AddRow();
+                tenthRow.Height = height;
+                tenthRow.Cells[0].Format.LeftIndent = "1mm";
+                tenthRow.Cells[2].Format.LeftIndent = "1mm";
+                AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_CUTTING_TIME"), "="), tenthRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                AddCellText(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, isTotal: false), tenthRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
             }
-            TextFrame textFrame3 = row6.Cells[2].AddTextFrame();
-            textFrame3.Height = row6.Height;
-            textFrame3.Width = table6.Columns[2].Width;
-            Table table9 = textFrame3.AddTable();
-            _ = table9.AddColumn("40mm");
-            _ = table9.AddColumn(text);
-            _ = table9.AddColumn("40mm");
-            Row row12 = table9.AddRow();
-            row12.Height = height;
-            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_SHEET_WEIGHT"), nestingReportSheet.MeasurementUnit), "="), row12.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-            AddCellText(sheetTotalWeight.ToString("0.00", CultureInfo.CurrentCulture), row12.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-            Table table10 = textFrame3.AddTable();
-            table10.Rows.HeightRule = RowHeightRule.Exactly;
-            _ = table10.AddColumn("40mm");
-            _ = table10.AddColumn(text);
-            _ = table10.AddColumn("40mm");
-            Row row13 = table10.AddRow();
-            row13.Height = 2;
-            AddCellText($"{string.Empty}", row13.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-            AddCellText(string.Empty, row13.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-            Table table11 = textFrame3.AddTable();
-            _ = table11.AddColumn("40mm");
-            _ = table11.AddColumn(text);
-            _ = table11.AddColumn("40mm");
-            Row row14 = table11.AddRow();
+            TextFrame secondTextFrame = fifthRow.Cells[2].AddTextFrame();
+            secondTextFrame.Height = fifthRow.Height;
+            secondTextFrame.Width = fifthTable.Columns[2].Width;
+            Table eighthTable = secondTextFrame.AddTable();
+            _ = eighthTable.AddColumn("40mm");
+            _ = eighthTable.AddColumn(text);
+            _ = eighthTable.AddColumn("40mm");
+            Row eleventhRow = eighthTable.AddRow();
+            eleventhRow.Height = height;
+            AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_SHEET_WEIGHT"), nestingReportSheet.MeasurementUnit), "="), eleventhRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+            AddCellText(sheetTotalWeight.ToString("0.00", CultureInfo.CurrentCulture), eleventhRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+            Table ninthTable = secondTextFrame.AddTable();
+            ninthTable.Rows.HeightRule = RowHeightRule.Exactly;
+            _ = ninthTable.AddColumn("40mm");
+            _ = ninthTable.AddColumn(text);
+            _ = ninthTable.AddColumn("40mm");
+            Row twelfthRow = ninthTable.AddRow();
+            twelfthRow.Height = 2;
+            AddCellText($"{string.Empty}", twelfthRow.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+            AddCellText(string.Empty, twelfthRow.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+            Table tenthTable = secondTextFrame.AddTable();
+            _ = tenthTable.AddColumn("40mm");
+            _ = tenthTable.AddColumn(text);
+            _ = tenthTable.AddColumn("40mm");
+            Row row14 = tenthTable.AddRow();
             row14.Height = height;
             AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Localized("CUTTING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "inch" : "mm", "="), row14.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
             AddCellText(nestingReportSheet.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row14.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-            Table table12 = textFrame3.AddTable();
-            table12.Rows.HeightRule = RowHeightRule.Exactly;
-            _ = table12.AddColumn("40mm");
-            _ = table12.AddColumn(text);
-            _ = table12.AddColumn("40mm");
-            Row row15 = table12.AddRow();
+            Table eleventhTable = secondTextFrame.AddTable();
+            eleventhTable.Rows.HeightRule = RowHeightRule.Exactly;
+            _ = eleventhTable.AddColumn("40mm");
+            _ = eleventhTable.AddColumn(text);
+            _ = eleventhTable.AddColumn("40mm");
+            Row row15 = eleventhTable.AddRow();
             row15.Height = 2;
             AddCellText($"{string.Empty}", row15.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
             AddCellText(string.Empty, row15.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-            Table table13 = textFrame3.AddTable();
-            _ = table13.AddColumn("40mm");
-            _ = table13.AddColumn(text);
-            _ = table13.AddColumn("40mm");
-            Row row16 = table13.AddRow();
+            Table twelfthTable = secondTextFrame.AddTable();
+            _ = twelfthTable.AddColumn("40mm");
+            _ = twelfthTable.AddColumn(text);
+            _ = twelfthTable.AddColumn("40mm");
+            Row row16 = twelfthTable.AddRow();
             row16.Height = height;
             AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Localized("MARKING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? "inch" : "mm", "="), row16.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
             AddCellText(nestingReportSheet.MarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row16.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
@@ -742,30 +742,30 @@ namespace SteelsFab.CadCam.CAM.Reports
             cell.VerticalAlignment = VerticalAlignment.Top;
             cell.Borders.Color = Colors.White;
             cell.Borders.Width = CellBorderWidth;
-            Cell cell2 = row.Cells[1];
-            cell2.VerticalAlignment = VerticalAlignment.Top;
-            cell2.Borders.Color = Colors.White;
-            cell2.Borders.Width = CellBorderWidth;
+            Cell otherCell = row.Cells[1];
+            otherCell.VerticalAlignment = VerticalAlignment.Top;
+            otherCell.Borders.Color = Colors.White;
+            otherCell.Borders.Width = CellBorderWidth;
             string noteLabel = Localized("PART_NOTE") + ":";
             string empty = Localized("PAGE_NOTE");
             AddCellText(noteLabel, cell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, isBold: true, 10.0);
-            AddCellText(empty, cell2, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, isBold: false, 10.0);
-            Row row2 = table.AddRow();
-            row2.Height = 13;
-            Cell cell3 = row2.Cells[2];
-            AddPageNumberCell(cell3, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White);
+            AddCellText(empty, otherCell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, isBold: false, 10.0);
+            Row otherRow = table.AddRow();
+            otherRow.Height = 13;
+            Cell secondCell = otherRow.Cells[2];
+            AddPageNumberCell(secondCell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White);
             return table;
         }
 
-        internal static bool HasAnyBevelPartInformation(NestingReport nestingReport0)
+        internal static bool HasAnyBevelPartInformation(NestingReport nestingReport)
         {
             int num = 0;
             while (true)
             {
-                ArgumentNullException.ThrowIfNull(nestingReport0);
-                if (num < nestingReport0.Content.Count)
+                ArgumentNullException.ThrowIfNull(nestingReport);
+                if (num < nestingReport.Content.Count)
                 {
-                    NestingReportSheet nestingReportSheet = nestingReport0.Content[num];
+                    NestingReportSheet nestingReportSheet = nestingReport.Content[num];
                     if (!nestingReportSheet.BevelSummary.IsNullOrEmpty() && nestingReportSheet.BevelSummary.Any(partInfo => !partInfo.BevelParts.IsNullOrEmpty() && partInfo.BevelParts.Count != 0))
                     {
                         break;
@@ -797,25 +797,25 @@ namespace SteelsFab.CadCam.CAM.Reports
             paragraph.Format.Alignment = ParagraphAlignment.Left;
             Image image = paragraph.AddImage(GetReportLogo(logoPath));
             image.Height = "13mm";
-            Cell cell2 = row.Cells[1];
-            AddCenteredText(Localized("Bevel_Operation_Report"), cell2, Colors.White);
-            cell2.Format.Alignment = ParagraphAlignment.Left;
-            Cell cell3 = row.Cells[2];
-            AddCenteredText(DateTime.Now.ToString(ReportDateFormat, CultureInfo.CurrentUICulture.DateTimeFormat), cell3, Colors.White);
-            cell3.Format.Alignment = ParagraphAlignment.Right;
-            cell3.Format.Borders.DistanceFromTop = 1;
-            Table table2 = section.AddTable();
-            table2.LeftPadding = 0;
-            _ = table2.AddColumn("35");
-            _ = table2.AddColumn("30");
-            _ = table2.AddColumn("100");
-            _ = table2.AddColumn("420");
-            Row row2 = table2.AddRow();
-            row2.Height = 13;
-            AddWrappedText(Localized("PART_NO"), wrap: true, 5, row2.Cells[0], Colors.Black, partListHeaderColor, isBold: true);
-            AddCenteredText(Localized("PART_NAME"), row2.Cells[1], Colors.Black, partListHeaderColor, isBold: true);
-            row2.Cells[1].MergeRight = 1;
-            AddCenteredText(Localized("PART_NOTE"), row2.Cells[3], Colors.Black, partListHeaderColor, isBold: true);
+            Cell otherCell = row.Cells[1];
+            AddCenteredText(Localized("Bevel_Operation_Report"), otherCell, Colors.White);
+            otherCell.Format.Alignment = ParagraphAlignment.Left;
+            Cell secondCell = row.Cells[2];
+            AddCenteredText(DateTime.Now.ToString(ReportDateFormat, CultureInfo.CurrentUICulture.DateTimeFormat), secondCell, Colors.White);
+            secondCell.Format.Alignment = ParagraphAlignment.Right;
+            secondCell.Format.Borders.DistanceFromTop = 1;
+            Table otherTable = section.AddTable();
+            otherTable.LeftPadding = 0;
+            _ = otherTable.AddColumn("35");
+            _ = otherTable.AddColumn("30");
+            _ = otherTable.AddColumn("100");
+            _ = otherTable.AddColumn("420");
+            Row otherRow = otherTable.AddRow();
+            otherRow.Height = 13;
+            AddWrappedText(Localized("PART_NO"), wrap: true, 5, otherRow.Cells[0], Colors.Black, partListHeaderColor, isBold: true);
+            AddCenteredText(Localized("PART_NAME"), otherRow.Cells[1], Colors.Black, partListHeaderColor, isBold: true);
+            otherRow.Cells[1].MergeRight = 1;
+            AddCenteredText(Localized("PART_NOTE"), otherRow.Cells[3], Colors.Black, partListHeaderColor, isBold: true);
             int num = 0;
             for (int i = 0; i < nestingReport.Content.Count; i++)
             {
@@ -835,21 +835,21 @@ namespace SteelsFab.CadCam.CAM.Reports
                     {
                         PartInfo partInfo = bevelParts[k];
                         num++;
-                        Row row3 = table2.AddRow();
-                        AddValueText(num.ToString(CultureInfo.CurrentCulture), row3.Cells[0]);
-                        AddPartPictureAndName(partInfo.Name, partInfo.ShapesImgFilePath, 17, row3.Cells[1], row3.Cells[2]);
-                        row3.Cells[1].Borders.Bottom.Color = Colors.Black;
-                        row3.Cells[1].Borders.Bottom.Width = CellBorderWidth;
+                        Row secondRow = otherTable.AddRow();
+                        AddValueText(num.ToString(CultureInfo.CurrentCulture), secondRow.Cells[0]);
+                        AddPartPictureAndName(partInfo.Name, partInfo.ShapesImgFilePath, 17, secondRow.Cells[1], secondRow.Cells[2]);
+                        secondRow.Cells[1].Borders.Bottom.Color = Colors.Black;
+                        secondRow.Cells[1].Borders.Bottom.Width = CellBorderWidth;
                         string empty = $"{partInfo.Note}";
                         if (!string.IsNullOrEmpty(partInfo.StrCirlceDiameters))
                         {
                             empty = $"{partInfo.StrCirlceDiameters}{Environment.NewLine}{partInfo.Note}";
                         }
-                        ParagraphFormat format = row3.Cells[3].Format;
-                        Unit rightIndent = row3.Cells[3].Format.LeftIndent = 2;
+                        ParagraphFormat format = secondRow.Cells[3].Format;
+                        Unit rightIndent = secondRow.Cells[3].Format.LeftIndent = 2;
                         format.RightIndent = rightIndent;
-                        AddCellText(empty, row3.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center);
-                        row3.Cells[2].Borders.Left.Color = Colors.White;
+                        AddCellText(empty, secondRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center);
+                        secondRow.Cells[2].Borders.Left.Color = Colors.White;
                     }
                 }
             }
@@ -888,40 +888,40 @@ namespace SteelsFab.CadCam.CAM.Reports
             paragraph.Format.Alignment = ParagraphAlignment.Left;
             Image image = paragraph.AddImage(GetReportLogo(logoPath));
             image.Height = "13mm";
-            Cell cell2 = row.Cells[2];
-            AddCenteredText(DateTime.Now.ToString(ReportDateFormat, CultureInfo.CurrentUICulture.DateTimeFormat), cell2, Colors.White);
-            cell2.Format.Alignment = ParagraphAlignment.Right;
-            cell2.Format.Borders.DistanceFromTop = 1;
+            Cell otherCell = row.Cells[2];
+            AddCenteredText(DateTime.Now.ToString(ReportDateFormat, CultureInfo.CurrentUICulture.DateTimeFormat), otherCell, Colors.White);
+            otherCell.Format.Alignment = ParagraphAlignment.Right;
+            otherCell.Format.Borders.DistanceFromTop = 1;
             if (pdfExportSettings.ShowTotalJobList)
             {
                 NestedSheetSummary jobSummary = ReportHelper.GetJobSummary(nestingReport);
                 if (jobSummary != null)
                 {
-                    Cell cell3 = row.Cells[1];
-                    AddCenteredText(Localized("TOTAL_JOB_LIST"), cell3, Colors.White);
-                    cell3.Format.Alignment = ParagraphAlignment.Right;
+                    Cell secondCell = row.Cells[1];
+                    AddCenteredText(Localized("TOTAL_JOB_LIST"), secondCell, Colors.White);
+                    secondCell.Format.Alignment = ParagraphAlignment.Right;
                     AddVerticalSpace(section, 2);
-                    Table table2 = AddWideStatisticsTable(section);
-                    Row row2 = table2.AddRow();
-                    row2.Height = num;
-                    row2.Cells[0].Format.LeftIndent = "1mm";
-                    row2.Cells[2].Format.LeftIndent = "1mm";
-                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_USED_SHEET"), "="), row2.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                    AddCellText(jobSummary.TotalUsedSheets.ToString(CultureInfo.CurrentCulture), row2.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                    Table otherTable = AddWideStatisticsTable(section);
+                    Row otherRow = otherTable.AddRow();
+                    otherRow.Height = num;
+                    otherRow.Cells[0].Format.LeftIndent = "1mm";
+                    otherRow.Cells[2].Format.LeftIndent = "1mm";
+                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_USED_SHEET"), "="), otherRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                    AddCellText(jobSummary.TotalUsedSheets.ToString(CultureInfo.CurrentCulture), otherRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
                     AddVerticalSpace(section, 2);
                     if (pdfExportSettings.ShowPartCuttingTime ?? true)
                     {
-                        Table table3 = AddStatisticsTable(section);
-                        Row row3 = table3.AddRow();
-                        row3.Height = num;
-                        row3.Cells[0].Format.LeftIndent = "1mm";
-                        row3.Cells[2].Format.LeftIndent = "1mm";
-                        row3.Cells[4].Format.LeftIndent = "1mm";
-                        row3.Cells[6].Format.LeftIndent = "1mm";
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), Localized("PART_CUTTING_TIME"), "="), row3.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, isTotal: false), row3.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING_QTY"), "="), row3.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(jobSummary.TotalSheetsPiericing.ToString(CultureInfo.CurrentCulture), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        Table secondTable = AddStatisticsTable(section);
+                        Row secondRow = secondTable.AddRow();
+                        secondRow.Height = num;
+                        secondRow.Cells[0].Format.LeftIndent = "1mm";
+                        secondRow.Cells[2].Format.LeftIndent = "1mm";
+                        secondRow.Cells[4].Format.LeftIndent = "1mm";
+                        secondRow.Cells[6].Format.LeftIndent = "1mm";
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), Localized("PART_CUTTING_TIME"), "="), secondRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, isTotal: false), secondRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING_QTY"), "="), secondRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(jobSummary.TotalSheetsPiericing.ToString(CultureInfo.CurrentCulture), secondRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
                     }
                     AddVerticalSpace(section, 2);
                     double partsRatio = jobSummary.TotalPartsWeight / jobSummary.TotalSheetsWeight;
@@ -929,157 +929,157 @@ namespace SteelsFab.CadCam.CAM.Reports
                     double wasteRatio = jobSummary.TotalWasteSheetsWeight / jobSummary.TotalSheetsWeight;
                     NumberFormatInfo percentageFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
                     percentageFormat.PercentDecimalSeparator = ".";
-                    Table table4 = AddStatisticsTable(section);
-                    Row row4 = table4.AddRow();
-                    row4.Height = num;
-                    row4.Cells[0].Format.LeftIndent = "1mm";
-                    row4.Cells[2].Format.LeftIndent = "1mm";
-                    row4.Cells[4].Format.LeftIndent = "1mm";
-                    row4.Cells[6].Format.LeftIndent = "1mm";
-                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                    AddCellText(ReportHelper.AppendTime(jobSummary.TotalPiercingTime, isTotal: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalPartsWeight.ToString("0.00", CultureInfo.CurrentCulture), partsRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                    Table thirdTable = AddStatisticsTable(section);
+                    Row thirdRow = thirdTable.AddRow();
+                    thirdRow.Height = num;
+                    thirdRow.Cells[0].Format.LeftIndent = "1mm";
+                    thirdRow.Cells[2].Format.LeftIndent = "1mm";
+                    thirdRow.Cells[4].Format.LeftIndent = "1mm";
+                    thirdRow.Cells[6].Format.LeftIndent = "1mm";
+                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_PIERCING_TIME"), "="), thirdRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                    AddCellText(ReportHelper.AppendTime(jobSummary.TotalPiercingTime, isTotal: false), thirdRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), thirdRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalPartsWeight.ToString("0.00", CultureInfo.CurrentCulture), partsRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), thirdRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
                     AddVerticalSpace(section, 2);
                     if (pdfExportSettings.ShowLeadInOutCuttingTime ?? true)
                     {
-                        Table table5 = AddStatisticsTable(section);
-                        Row row5 = table5.AddRow();
-                        row5.Height = num;
-                        row5.Cells[0].Format.LeftIndent = "1mm";
-                        row5.Cells[2].Format.LeftIndent = "1mm";
-                        row5.Cells[4].Format.LeftIndent = "1mm";
-                        row5.Cells[6].Format.LeftIndent = "1mm";
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), Localized("LEAD_IN_OUT_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalLeadInOutTime, isTotal: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), ReportHelper.AppendWeightV2(Localized("REUSABLE"), configuration.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalReusableSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), reusableRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        Table fourthTable = AddStatisticsTable(section);
+                        Row fourthRow = fourthTable.AddRow();
+                        fourthRow.Height = num;
+                        fourthRow.Cells[0].Format.LeftIndent = "1mm";
+                        fourthRow.Cells[2].Format.LeftIndent = "1mm";
+                        fourthRow.Cells[4].Format.LeftIndent = "1mm";
+                        fourthRow.Cells[6].Format.LeftIndent = "1mm";
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), Localized("LEAD_IN_OUT_TIME"), "="), fourthRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalLeadInOutTime, isTotal: false), fourthRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), ReportHelper.AppendWeightV2(Localized("REUSABLE"), configuration.MeasurementUnit), "="), fourthRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalReusableSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), reusableRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), fourthRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
                     }
                     AddVerticalSpace(section, 2);
                     if (pdfExportSettings.ShowRapidTraverseTime ?? true)
                     {
-                        Table table6 = AddStatisticsTable(section);
-                        Row row6 = table6.AddRow();
-                        row6.Height = num;
-                        row6.Cells[0].Format.LeftIndent = "1mm";
-                        row6.Cells[2].Format.LeftIndent = "1mm";
-                        row6.Cells[4].Format.LeftIndent = "1mm";
-                        row6.Cells[6].Format.LeftIndent = "1mm";
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), Localized("RAPID_TRAVERSE_TIME"), "="), row6.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalRapidTraverseTime, isTotal: false), row6.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), ReportHelper.AppendWeightV2(Localized("SCRAP"), configuration.MeasurementUnit), "="), row6.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalWasteSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), wasteRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), row6.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        Table fifthTable = AddStatisticsTable(section);
+                        Row fifthRow = fifthTable.AddRow();
+                        fifthRow.Height = num;
+                        fifthRow.Cells[0].Format.LeftIndent = "1mm";
+                        fifthRow.Cells[2].Format.LeftIndent = "1mm";
+                        fifthRow.Cells[4].Format.LeftIndent = "1mm";
+                        fifthRow.Cells[6].Format.LeftIndent = "1mm";
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), Localized("RAPID_TRAVERSE_TIME"), "="), fifthRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalRapidTraverseTime, isTotal: false), fifthRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), ReportHelper.AppendWeightV2(Localized("SCRAP"), configuration.MeasurementUnit), "="), fifthRow.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalWasteSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), wasteRatio.ToString("P", percentageFormat).Replace("%", string.Empty, StringComparison.Ordinal).Trim()), fifthRow.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
                     }
                     AddVerticalSpace(section, 2);
-                    Table table7 = section.AddTable();
-                    table7.LeftPadding = 0;
-                    table7.TopPadding = 0;
+                    Table sixthTable = section.AddTable();
+                    sixthTable.LeftPadding = 0;
+                    sixthTable.TopPadding = 0;
                     string text = "0.75mm";
-                    _ = table7.AddColumn("70.75mm");
-                    _ = table7.AddColumn("55.7mm");
-                    _ = table7.AddColumn("80.75mm");
-                    Row row7 = table7.AddRow();
+                    _ = sixthTable.AddColumn("70.75mm");
+                    _ = sixthTable.AddColumn("55.7mm");
+                    _ = sixthTable.AddColumn("80.75mm");
+                    Row sixthRow = sixthTable.AddRow();
                     if (pdfExportSettings.ShowExtraCutting)
                     {
-                        row7.Height = 51;
-                        TextFrame textFrame = row7.Cells[0].AddTextFrame();
+                        sixthRow.Height = 51;
+                        TextFrame textFrame = sixthRow.Cells[0].AddTextFrame();
                         textFrame.Height = num * 4;
-                        textFrame.Width = table7.Columns[0].Width;
-                        Table table8 = textFrame.AddTable();
-                        table8.LeftPadding = 0;
-                        table8.TopPadding = 0;
-                        _ = table8.AddColumn("12mm");
-                        _ = table8.AddColumn("28mm");
-                        _ = table8.AddColumn(text);
-                        _ = table8.AddColumn("30mm");
-                        Row row8 = table8.AddRow();
-                        row8.Height = num;
-                        row8.Cells[0].Format.LeftIndent = "1mm";
-                        row8.Cells[1].Format.LeftIndent = "1mm";
-                        row8.Cells[3].Format.LeftIndent = "1mm";
-                        AddCellText(Localized("LOOPS"), row8.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, isTotal: false), row8.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                        Row row9 = table8.AddRow();
-                        row9.Height = num;
-                        row9.Cells[0].Format.LeftIndent = "1mm";
-                        row9.Cells[1].Format.LeftIndent = "1mm";
-                        row9.Cells[3].Format.LeftIndent = "1mm";
-                        AddCellText(Localized("MICROJOINT"), row9.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, isTotal: false), row9.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                        Row row10 = table8.AddRow();
-                        row10.Height = num;
-                        row10.Cells[0].Format.LeftIndent = "1mm";
-                        row10.Cells[1].Format.LeftIndent = "1mm";
-                        row10.Cells[3].Format.LeftIndent = "1mm";
-                        AddCellText(Localized("COMMON_LINES"), row10.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, isTotal: false), row10.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                        Row row11 = table8.AddRow();
-                        row11.Height = num;
-                        row11.Cells[0].Format.LeftIndent = "1mm";
-                        row11.Cells[1].Format.LeftIndent = "1mm";
-                        row11.Cells[3].Format.LeftIndent = "1mm";
-                        AddCellText(Localized("MARKING"), row11.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, isTotal: false), row11.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                        row8.Cells[0].MergeDown = 3;
-                        AddTextFrameLabel(string.Format(CultureInfo.CurrentCulture, "{0} {1} =", Localized("TOTAL"), Localized("EXTRA_CUTTING_TIME")), row8.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, table8.Columns[0].Width, labelShadingColor, isBold: true);
+                        textFrame.Width = sixthTable.Columns[0].Width;
+                        Table seventhTable = textFrame.AddTable();
+                        seventhTable.LeftPadding = 0;
+                        seventhTable.TopPadding = 0;
+                        _ = seventhTable.AddColumn("12mm");
+                        _ = seventhTable.AddColumn("28mm");
+                        _ = seventhTable.AddColumn(text);
+                        _ = seventhTable.AddColumn("30mm");
+                        Row seventhRow = seventhTable.AddRow();
+                        seventhRow.Height = num;
+                        seventhRow.Cells[0].Format.LeftIndent = "1mm";
+                        seventhRow.Cells[1].Format.LeftIndent = "1mm";
+                        seventhRow.Cells[3].Format.LeftIndent = "1mm";
+                        AddCellText(Localized("LOOPS"), seventhRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, isTotal: false), seventhRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        Row eighthRow = seventhTable.AddRow();
+                        eighthRow.Height = num;
+                        eighthRow.Cells[0].Format.LeftIndent = "1mm";
+                        eighthRow.Cells[1].Format.LeftIndent = "1mm";
+                        eighthRow.Cells[3].Format.LeftIndent = "1mm";
+                        AddCellText(Localized("MICROJOINT"), eighthRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, isTotal: false), eighthRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        Row ninthRow = seventhTable.AddRow();
+                        ninthRow.Height = num;
+                        ninthRow.Cells[0].Format.LeftIndent = "1mm";
+                        ninthRow.Cells[1].Format.LeftIndent = "1mm";
+                        ninthRow.Cells[3].Format.LeftIndent = "1mm";
+                        AddCellText(Localized("COMMON_LINES"), ninthRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, isTotal: false), ninthRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        Row tenthRow = seventhTable.AddRow();
+                        tenthRow.Height = num;
+                        tenthRow.Cells[0].Format.LeftIndent = "1mm";
+                        tenthRow.Cells[1].Format.LeftIndent = "1mm";
+                        tenthRow.Cells[3].Format.LeftIndent = "1mm";
+                        AddCellText(Localized("MARKING"), tenthRow.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, isTotal: false), tenthRow.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        seventhRow.Cells[0].MergeDown = 3;
+                        AddTextFrameLabel(string.Format(CultureInfo.CurrentCulture, "{0} {1} =", Localized("TOTAL"), Localized("EXTRA_CUTTING_TIME")), seventhRow.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, seventhTable.Columns[0].Width, labelShadingColor, isBold: true);
                     }
                     else
                     {
-                        row7.Height = num;
-                        TextFrame textFrame2 = row7.Cells[0].AddTextFrame();
-                        textFrame2.Height = num;
-                        textFrame2.Width = table7.Columns[0].Width;
-                        Table table9 = textFrame2.AddTable();
-                        table9.LeftPadding = 0;
-                        table9.TopPadding = 0;
-                        _ = table9.AddColumn("40mm");
-                        _ = table9.AddColumn(text);
-                        _ = table9.AddColumn("30mm");
-                        Row row12 = table9.AddRow();
-                        row12.Height = num;
-                        row12.Cells[0].Format.LeftIndent = "1mm";
-                        row12.Cells[2].Format.LeftIndent = "1mm";
-                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_CUTTING_TIME"), "="), row12.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalCuttingTime, isTotal: false), row12.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                        sixthRow.Height = num;
+                        TextFrame otherTextFrame = sixthRow.Cells[0].AddTextFrame();
+                        otherTextFrame.Height = num;
+                        otherTextFrame.Width = sixthTable.Columns[0].Width;
+                        Table eighthTable = otherTextFrame.AddTable();
+                        eighthTable.LeftPadding = 0;
+                        eighthTable.TopPadding = 0;
+                        _ = eighthTable.AddColumn("40mm");
+                        _ = eighthTable.AddColumn(text);
+                        _ = eighthTable.AddColumn("30mm");
+                        Row eleventhRow = eighthTable.AddRow();
+                        eleventhRow.Height = num;
+                        eleventhRow.Cells[0].Format.LeftIndent = "1mm";
+                        eleventhRow.Cells[2].Format.LeftIndent = "1mm";
+                        AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Localized("TOTAL_CUTTING_TIME"), "="), eleventhRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                        AddCellText(ReportHelper.AppendTime(jobSummary.TotalCuttingTime, isTotal: false), eleventhRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
                     }
-                    TextFrame textFrame3 = row7.Cells[2].AddTextFrame();
-                    textFrame3.Height = row7.Height;
-                    textFrame3.Width = table7.Columns[2].Width;
-                    Table table10 = textFrame3.AddTable();
-                    _ = table10.AddColumn("45mm");
-                    _ = table10.AddColumn(text);
-                    _ = table10.AddColumn("35mm");
-                    Row row13 = table10.AddRow();
-                    row13.Height = num;
-                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "="), row13.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
-                    AddCellText(jobSummary.TotalSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), row13.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                    Table table11 = textFrame3.AddTable();
-                    table11.Rows.HeightRule = RowHeightRule.Exactly;
-                    _ = table11.AddColumn("40mm");
-                    _ = table11.AddColumn(text);
-                    _ = table11.AddColumn("40mm");
-                    Row row14 = table11.AddRow();
+                    TextFrame secondTextFrame = sixthRow.Cells[2].AddTextFrame();
+                    secondTextFrame.Height = sixthRow.Height;
+                    secondTextFrame.Width = sixthTable.Columns[2].Width;
+                    Table ninthTable = secondTextFrame.AddTable();
+                    _ = ninthTable.AddColumn("45mm");
+                    _ = ninthTable.AddColumn(text);
+                    _ = ninthTable.AddColumn("35mm");
+                    Row twelfthRow = ninthTable.AddRow();
+                    twelfthRow.Height = num;
+                    AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Localized("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "="), twelfthRow.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
+                    AddCellText(jobSummary.TotalSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), twelfthRow.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
+                    Table tenthTable = secondTextFrame.AddTable();
+                    tenthTable.Rows.HeightRule = RowHeightRule.Exactly;
+                    _ = tenthTable.AddColumn("40mm");
+                    _ = tenthTable.AddColumn(text);
+                    _ = tenthTable.AddColumn("40mm");
+                    Row row14 = tenthTable.AddRow();
                     row14.Height = 2;
                     AddCellText($"{string.Empty}", row14.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     AddCellText(string.Empty, row14.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-                    Table table12 = textFrame3.AddTable();
-                    _ = table12.AddColumn("45mm");
-                    _ = table12.AddColumn(text);
-                    _ = table12.AddColumn("35mm");
-                    Row row15 = table12.AddRow();
+                    Table eleventhTable = secondTextFrame.AddTable();
+                    _ = eleventhTable.AddColumn("45mm");
+                    _ = eleventhTable.AddColumn(text);
+                    _ = eleventhTable.AddColumn("35mm");
+                    Row row15 = eleventhTable.AddRow();
                     row15.Height = num;
                     AddCellText(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Localized("TOTAL"), ReportHelper.AppendUnitV2(Localized("CUTTING_PATH_LENGTH")), "="), row15.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, labelShadingColor, isBold: true);
                     AddCellText(jobSummary.TotalCuttingPathLength.ToString("0.00", CultureInfo.CurrentCulture), row15.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color, isBold: true);
-                    Table table13 = textFrame3.AddTable();
-                    table13.Rows.HeightRule = RowHeightRule.Exactly;
-                    _ = table13.AddColumn("40mm");
-                    _ = table13.AddColumn(text);
-                    _ = table13.AddColumn("40mm");
-                    Row row16 = table13.AddRow();
+                    Table twelfthTable = secondTextFrame.AddTable();
+                    twelfthTable.Rows.HeightRule = RowHeightRule.Exactly;
+                    _ = twelfthTable.AddColumn("40mm");
+                    _ = twelfthTable.AddColumn(text);
+                    _ = twelfthTable.AddColumn("40mm");
+                    Row row16 = twelfthTable.AddRow();
                     row16.Height = 2;
                     AddCellText($"{string.Empty}", row16.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     AddCellText(string.Empty, row16.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-                    Table table14 = textFrame3.AddTable();
+                    Table table14 = secondTextFrame.AddTable();
                     _ = table14.AddColumn("45mm");
                     _ = table14.AddColumn(text);
                     _ = table14.AddColumn("35mm");
@@ -1114,9 +1114,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 _ = table16.AddColumn("53mm");
                 _ = table16.AddColumn("103mm");
                 Row row19 = table16.AddRow();
-                Cell cell4 = row19.Cells[1];
-                AddCenteredText(Localized("Total_Cut_List"), cell4, Colors.White);
-                cell4.Format.Alignment = ParagraphAlignment.Right;
+                Cell thirdCell = row19.Cells[1];
+                AddCenteredText(Localized("Total_Cut_List"), thirdCell, Colors.White);
+                thirdCell.Format.Alignment = ParagraphAlignment.Right;
                 AddVerticalSpace(section, 10);
                 Table table17 = section.AddTable();
                 table17.LeftPadding = 0;
@@ -1163,15 +1163,15 @@ namespace SteelsFab.CadCam.CAM.Reports
                     totalPartsWeight += content.TotalPartsWeight.Round(2) * content.SheetRepeatCount;
                     totalCuttingLength += content.CuttingLength * content.SheetRepeatCount;
                     double value = content.TotalCuttingTime.TotalSeconds - content.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - content.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - content.ExtraTime.MicroJointCuttingTime.TotalSeconds - content.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
-                    TimeSpan timeSpan4 = TimeSpan.FromSeconds(value);
-                    DisplayTimeDetails displayTimeDetails = new(content.PiercingTime, content.LeadInLeadOutTime, timeSpan4, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
-                    TimeSpan timeSpan2 = TimeSpan.FromSeconds(displayTimeDetails.TotalCuttingTime.TotalSeconds * content.SheetRepeatCount);
-                    timeSpan = timeSpan += timeSpan2;
-                    int index3;
-                    for (index3 = 0; index3 < content.Parts.Count; index3++)
+                    TimeSpan otherTimeSpan = TimeSpan.FromSeconds(value);
+                    DisplayTimeDetails displayTimeDetails = new(content.PiercingTime, content.LeadInLeadOutTime, otherTimeSpan, content.RapidTraversingTime, content.ExtraTime.LoopsCuttingTime, content.ExtraTime.MicroJointCuttingTime, content.ExtraTime.CommonConsiderLinesCuttingTime, content.MarkingTime);
+                    TimeSpan secondTimeSpan = TimeSpan.FromSeconds(displayTimeDetails.TotalCuttingTime.TotalSeconds * content.SheetRepeatCount);
+                    timeSpan = timeSpan += secondTimeSpan;
+                    int otherIndex;
+                    for (otherIndex = 0; otherIndex < content.Parts.Count; otherIndex++)
                     {
-                        PartInfo partInfo = content.Parts[index3];
-                        PartSummary? partSummary = list.FirstOrDefault(partSummary3 => Path.GetFileNameWithoutExtension(partSummary3.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[index3]), StringComparison.Ordinal));
+                        PartInfo partInfo = content.Parts[otherIndex];
+                        PartSummary? partSummary = list.FirstOrDefault(otherPartSummary => Path.GetFileNameWithoutExtension(otherPartSummary.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[otherIndex]), StringComparison.Ordinal));
                         bool flag = false;
                         if (partSummary == null)
                         {
@@ -1179,7 +1179,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                             partSummary = new PartSummary();
                         }
                         partSummary.Page += flag ? (i + 1).ToString(CultureInfo.CurrentCulture) : (", " + (i + 1));
-                        partSummary.Picture = content.ShapesImgFilePaths[index3];
+                        partSummary.Picture = content.ShapesImgFilePaths[otherIndex];
                         partSummary.PartName = partInfo.Name;
                         string rectangle = partInfo.Width.ToString(".###", CultureInfo.CurrentCulture) + "X" + partInfo.Height.ToString(".###", CultureInfo.CurrentCulture);
                         if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.EMeasurementUnit.MM)
@@ -1190,8 +1190,8 @@ namespace SteelsFab.CadCam.CAM.Reports
                         partSummary.Rectangle = rectangle;
                         partSummary.Quantity += partInfo.Quantity * content.SheetRepeatCount;
                         double cuttingSeconds = partInfo.CuttingTime.TotalSeconds * partInfo.Quantity * content.SheetRepeatCount;
-                        TimeSpan timeSpan3 = TimeSpan.FromSeconds(cuttingSeconds);
-                        partSummary.CuttingTime += timeSpan3;
+                        TimeSpan thirdTimeSpan = TimeSpan.FromSeconds(cuttingSeconds);
+                        partSummary.CuttingTime += thirdTimeSpan;
                         partSummary.NetWeight += Math.Round(partInfo.NetWeight, 3) * partInfo.Quantity * content.SheetRepeatCount;
                         partSummary.UserData = partInfo.Note;
                         partSummary.UserData2 = partInfo.Note1;
@@ -1205,9 +1205,9 @@ namespace SteelsFab.CadCam.CAM.Reports
                 }
                 for (int index = 0; index < list.Count; index++)
                 {
-                    PartSummary partSummary2 = list[index];
+                    PartSummary secondPartSummary = list[index];
                     Row row21 = table17.AddRow();
-                    if (pdfExportSettings.ShowPartBarcodeCode && Utils.IsStringASCII(partSummary2.PartName))
+                    if (pdfExportSettings.ShowPartBarcodeCode && Utils.IsStringASCII(secondPartSummary.PartName))
                     {
                         Row row22 = table17.AddRow();
                         row21.Cells[0].MergeDown = 1;
@@ -1228,22 +1228,22 @@ namespace SteelsFab.CadCam.CAM.Reports
                             row22.Cells[5].Borders.Bottom.Width = CellBorderWidth;
                         }
                         string imagePath = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                        BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, imagePath);
+                        BarcodeHelper.GenerateBarcode((secondPartSummary.PartName.Length > 15) ? secondPartSummary.PartName[..15] : secondPartSummary.PartName, imagePath);
                         AddCenteredImage(imagePath, 18, row22.Cells[5]);
                         nestingReport.Content[0].BarcodeImgFilePaths.Add(imagePath);
                     }
-                    AddValueText(partSummary2.Page, row21.Cells[0]);
-                    AddPartPictureAndName(partSummary2.PartName, partSummary2.Picture, 17, row21.Cells[1], row21.Cells[2]);
+                    AddValueText(secondPartSummary.Page, row21.Cells[0]);
+                    AddPartPictureAndName(secondPartSummary.PartName, secondPartSummary.Picture, 17, row21.Cells[1], row21.Cells[2]);
                     row21.Cells[1].Borders.Bottom.Color = Colors.Black;
                     row21.Cells[1].Borders.Bottom.Width = CellBorderWidth;
                     row21.Cells[2].Borders.Left.Color = Colors.White;
-                    AddValueText(partSummary2.Rectangle, row21.Cells[3]);
-                    AddValueText(partSummary2.NetWeight.ToString("N3", CultureInfo.CurrentCulture), row21.Cells[4]);
-                    AddValueText(ReportHelper.AppendTime(partSummary2.CuttingTime), row21.Cells[5]);
-                    AddValueText(partSummary2.Quantity.ToString(CultureInfo.CurrentCulture), row21.Cells[6]);
-                    AddValueText(partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture), row21.Cells[7]);
-                    AddWrappedValueText(partSummary2.UserData, wrap: true, 15, row21.Cells[8]);
-                    AddWrappedValueText(partSummary2.UserData2, wrap: true, 15, row21.Cells[9]);
+                    AddValueText(secondPartSummary.Rectangle, row21.Cells[3]);
+                    AddValueText(secondPartSummary.NetWeight.ToString("N3", CultureInfo.CurrentCulture), row21.Cells[4]);
+                    AddValueText(ReportHelper.AppendTime(secondPartSummary.CuttingTime), row21.Cells[5]);
+                    AddValueText(secondPartSummary.Quantity.ToString(CultureInfo.CurrentCulture), row21.Cells[6]);
+                    AddValueText(secondPartSummary.Perimeter.ToString("0.00", CultureInfo.CurrentCulture), row21.Cells[7]);
+                    AddWrappedValueText(secondPartSummary.UserData, wrap: true, 15, row21.Cells[8]);
+                    AddWrappedValueText(secondPartSummary.UserData2, wrap: true, 15, row21.Cells[9]);
                 }
             }
             AddNoteFooter(onEveryPage: false, section);

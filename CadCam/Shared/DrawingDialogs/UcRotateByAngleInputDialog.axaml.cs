@@ -14,9 +14,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             LoadText();
         }
 
-        public UcRotateByAngleInputDialog(Rotation rotation1) : this()
+        public UcRotateByAngleInputDialog(Rotation rotation) : this()
         {
-            Rotation = rotation1;
+            Rotation = rotation;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)

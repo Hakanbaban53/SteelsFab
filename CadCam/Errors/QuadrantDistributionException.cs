@@ -17,8 +17,8 @@ namespace SteelsFab.CadCam.Errors
         }
 
         /// <summary>Creates the exception from its cause.</summary>
-        public QuadrantDistributionException(Exception exception0)
-            : base((exception0 ?? throw new ArgumentNullException(nameof(exception0))).Message, exception0)
+        public QuadrantDistributionException(Exception exception)
+            : base((exception ?? throw new ArgumentNullException(nameof(exception))).Message, exception)
         {
         }
 

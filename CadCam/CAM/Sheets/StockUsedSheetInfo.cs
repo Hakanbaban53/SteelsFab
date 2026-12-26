@@ -97,8 +97,8 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 {
                     if (item != drawObject)
                     {
-                        RectangleF boundingRect2 = drawObject.GetBoundingRect();
-                        if (boundingRect.ContainsIn4Precision(boundingRect2))
+                        RectangleF otherBoundingRect = drawObject.GetBoundingRect();
+                        if (boundingRect.ContainsIn4Precision(otherBoundingRect))
                         {
                             drawObjects.Add(drawObject);
                         }
@@ -106,7 +106,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 }
             }
             list = [.. list.Except(drawObjects)];
-            double area = list.Sum(drawObject2 => drawObject2.Area());
+            double area = list.Sum(otherDrawObject => otherDrawObject.Area());
             double roundedWeight = Math.Round(SheetHelper.CalculateWeight(area, MaterialThickness, num, MeasurementUnit), 2);
             return weight - roundedWeight;
         }

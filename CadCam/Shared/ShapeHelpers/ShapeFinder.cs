@@ -425,9 +425,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 switch (drawObject)
                 {
-                    case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
+                    case Arc3Tool arc when arc.ObjectType == CommonEnums.EShape.Arc3:
                         {
-                            Arc3Parameter arc3Param = arc3.Arc3Param;
+                            Arc3Parameter arc3Param = arc.Arc3Param;
                             if (!(result = ArcHelper.IsPointInsideArcSegment(arc3Param.CenterPoint, arc3Param.Radius, arc3Param.StartAngle, arc3Param.EndAngle, unitPoint)))
                             {
                                 result = drawObject.PointInObject(canvas, unitPoint);

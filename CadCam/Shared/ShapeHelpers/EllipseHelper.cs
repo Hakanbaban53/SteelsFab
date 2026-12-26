@@ -156,11 +156,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return (360.0 + num - ellipseParam.Angle) % 360.0;
         }
 
-        public static List<UnitPoint> GetIntersectionPoint(EllipseTool ellipse, IDrawObject idrawObject0, bool onEllipseOnly, bool onShapeOnly)
+        public static List<UnitPoint> GetIntersectionPoint(EllipseTool ellipse, IDrawObject otherDrawObject, bool onEllipseOnly, bool onShapeOnly)
         {
             ArgumentNullException.ThrowIfNull(ellipse);
-            ArgumentNullException.ThrowIfNull(idrawObject0);
-            IDrawObject drawObject = ToFullShape(idrawObject0);
+            ArgumentNullException.ThrowIfNull(otherDrawObject);
+            IDrawObject drawObject = ToFullShape(otherDrawObject);
             List<LineTool> list = [.. PolyLineTool.GetLines(drawObject.GetPolylinePoints(isAllPoints: false)).Cast<LineTool>()];
             List<UnitPoint> unitPoints = [];
             bool isCloseShape = drawObject.IsCloseShape;
@@ -184,23 +184,23 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 {
                     bool flag = true;
                     bool hasHit = false;
-                    switch (idrawObject0.ObjectType)
+                    switch (otherDrawObject.ObjectType)
                     {
                         case CommonEnums.EShape.Curve:
-                            flag = ArcHelper.IsPointOnCurve(idrawObject0.ShapeParam as CurveParameter, unitPoints[j]);
+                            flag = ArcHelper.IsPointOnCurve(otherDrawObject.ShapeParam as CurveParameter, unitPoints[j]);
                             break;
                         case CommonEnums.EShape.Arc2:
                         case CommonEnums.EShape.Arc3:
                             {
-                                Arc3Tool arc3Tool = (Arc3Tool)idrawObject0;
+                                Arc3Tool arc3Tool = (Arc3Tool)otherDrawObject;
                                 flag = ArcHelper.IsPointOnArc(arc3Tool.Arc3Param.GetArcParameter(), unitPoints[j]);
                                 break;
                             }
                         case CommonEnums.EShape.Line:
-                            flag = LineHelper.IsFloatingPointInLine(idrawObject0.ShapeParam as LineParameter, unitPoints[j], intersectionTestTolerance);
+                            flag = LineHelper.IsFloatingPointInLine(otherDrawObject.ShapeParam as LineParameter, unitPoints[j], intersectionTestTolerance);
                             break;
                         case CommonEnums.EShape.Arc:
-                            flag = ArcHelper.IsPointOnArc(idrawObject0.ShapeParam as ArcParameter, unitPoints[j]);
+                            flag = ArcHelper.IsPointOnArc(otherDrawObject.ShapeParam as ArcParameter, unitPoints[j]);
                             break;
                         case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                             CommonEnums.EShape.PolyLine or CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or
@@ -224,7 +224,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             hasHit = true;
                             break;
                         case CommonEnums.EShape.Ellipse:
-                            flag = IsPointOnEllipse(idrawObject0.ShapeParam as EllipseParameter, unitPoints[j]);
+                            flag = IsPointOnEllipse(otherDrawObject.ShapeParam as EllipseParameter, unitPoints[j]);
                             break;
                     }
                     if (hasHit)
@@ -302,9 +302,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 return null;
             }
-            LineParameter lineParameter2 = new(p, p2);
+            LineParameter otherLineParameter = new(p, p2);
             LineParameter lineParameter = new(p, p3);
-            List<UnitPoint> list = IntersectWithLine(ellipse, lineParameter2, onEllipseOnly: true, isCloseShape: true);
+            List<UnitPoint> list = IntersectWithLine(ellipse, otherLineParameter, onEllipseOnly: true, isCloseShape: true);
             List<UnitPoint> unitPoints = IntersectWithLine(ellipse, lineParameter, onEllipseOnly: true, isCloseShape: true);
             List<UnitPoint> otherUnitPoints = [];
             if (list != null)
@@ -327,11 +327,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             UnitPoint p = focusPoints.First();
             UnitPoint p2 = focusPoints.Last();
             LineTool line = LineTool.GetLine(new LineParameter(origin, p));
-            LineTool line2 = LineTool.GetLine(new LineParameter(origin, p2));
-            double angleBetweenLines = LineHelper.GetAngleBetweenLines(line, line2, origin);
+            LineTool otherLine = LineTool.GetLine(new LineParameter(origin, p2));
+            double angleBetweenLines = LineHelper.GetAngleBetweenLines(line, otherLine, origin);
             double num = angleBetweenLines / 2.0;
             double normalAngle = line.LineParam.Angle + num;
-            if (!LineHelper.IsAngleInBetweenBasedOnDistance(normalAngle, line.LineParam.Angle, line2.LineParam.Angle))
+            if (!LineHelper.IsAngleInBetweenBasedOnDistance(normalAngle, line.LineParam.Angle, otherLine.LineParam.Angle))
             {
                 normalAngle = line.LineParam.Angle - num;
             }
@@ -350,7 +350,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             lineTool.RotateShape(0.0 - ellipse.EllipseParam.Angle, ellipse.EllipseParam.CenterPoint);
             lineParameter = lineTool.LineParam;
             UnitPoint unitPoint = ellipseTool.EllipseParam.CenterPoint - new UnitPoint(ellipseTool.EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
-            RectangleF rectangleF = new(sizeF0: new SizeF(ellipseTool.EllipseParam.XRadius * 2.0, ellipseTool.EllipseParam.YRadius * 2.0), pointF0: new PointF(unitPoint.XWhole, unitPoint.YWhole));
+            RectangleF rectangleF = new(sizeF: new SizeF(ellipseTool.EllipseParam.XRadius * 2.0, ellipseTool.EllipseParam.YRadius * 2.0), pointF: new PointF(unitPoint.XWhole, unitPoint.YWhole));
             List<UnitPoint> list = IntersectRectangleEllipseWithLine(rectangleF, lineParameter.StartPoint, lineParameter.EndPoint, segmentOnly: false);
             if (onEllipseOnly || isCloseShape)
             {

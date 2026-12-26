@@ -121,15 +121,15 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void MeasurePicked(UnitPoint mousePoint, IDrawObject drawObject2, IDrawObject? drawObject3)
+        private void MeasurePicked(UnitPoint mousePoint, IDrawObject otherDrawObject, IDrawObject? secondDrawObject)
         {
-            IDrawObject drawObject = drawObject3 ?? drawObject2;
-            pickedOwner = drawObject2;
-            pickedChild = drawObject3;
+            IDrawObject drawObject = secondDrawObject ?? otherDrawObject;
+            pickedOwner = otherDrawObject;
+            pickedChild = secondDrawObject;
             switch (drawObject.ObjectType)
             {
                 case CommonEnums.EShape.Circle:
-                    ShowDiameterDimension(mousePoint, drawObject2, drawObject3);
+                    ShowDiameterDimension(mousePoint, otherDrawObject, secondDrawObject);
                     break;
                 case CommonEnums.EShape.Line:
                 case CommonEnums.EShape.Rectangle:
@@ -142,14 +142,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CommonEnums.DimensionType? onlyAxis = OnlyAxis(firstPoint, secondPoint);
                         isTypeAutomatic &= onlyAxis == null;
                         CommonEnums.DimensionType dimensionType = onlyAxis ?? CommonEnums.DimensionType.Horizontal;
-                        ShowLinearDimension(dimensionType, mousePoint, drawObject2, drawObject3);
+                        ShowLinearDimension(dimensionType, mousePoint, otherDrawObject, secondDrawObject);
                         break;
                     }
                 case CommonEnums.EShape.Arc:
                 case CommonEnums.EShape.Arc2:
                 case CommonEnums.EShape.Arc3:
                 case CommonEnums.EShape.Curve:
-                    ShowRadiusDimension(mousePoint, drawObject2, drawObject3);
+                    ShowRadiusDimension(mousePoint, otherDrawObject, secondDrawObject);
                     break;
                 case CommonEnums.EShape.Ellipse or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
                     CommonEnums.EShape.LeadInLeadOut or CommonEnums.EShape.CAMShape or
@@ -261,14 +261,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
-            CommonEnums.DimensionType dimensionType2 = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
-            if (dimensionType == dimensionType2)
+            CommonEnums.DimensionType otherDimensionType = TypeForTextAt(dimensionType, mousePoint, firstPoint, secondPoint);
+            if (dimensionType == otherDimensionType)
             {
                 dimensionToolV.UpdateDimensionTool(mousePoint);
             }
             else
             {
-                ShowLinearDimension(dimensionType2, mousePoint, pickedOwner, pickedChild);
+                ShowLinearDimension(otherDimensionType, mousePoint, pickedOwner, pickedChild);
             }
         }
 

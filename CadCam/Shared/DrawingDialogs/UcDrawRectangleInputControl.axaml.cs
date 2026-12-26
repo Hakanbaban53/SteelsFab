@@ -67,12 +67,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 == null)
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement == null)
                         {
                             break;
                         }
-                        if (focusedElement2.Equals(txtWidth))
+                        if (otherFocusedElement.Equals(txtWidth))
                         {
                             MoveFocus(txtWidth, txtHeight, CanMoveFocusFromWidth(txtWidth));
                             if (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked)
@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                                 RectangleHeight.SetStatus(CommandEnums.InputPropertyStatus.Locked);
                             }
                         }
-                        else if (focusedElement2.Equals(txtHeight))
+                        else if (otherFocusedElement.Equals(txtHeight))
                         {
                             MoveFocus(txtHeight, null);
                             if (RectangleHeight.Status == CommandEnums.InputPropertyStatus.Locked)

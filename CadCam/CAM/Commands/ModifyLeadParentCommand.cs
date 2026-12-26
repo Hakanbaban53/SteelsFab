@@ -20,10 +20,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public ModifyLeadParentCommand(CommonEnums.ApplyOperationMode applyOperationMode1)
+        public ModifyLeadParentCommand(CommonEnums.ApplyOperationMode applyOperationMode)
         {
             CaptureSnapPoint = true;
-            OperationMode = applyOperationMode1;
+            OperationMode = applyOperationMode;
         }
 
         public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)

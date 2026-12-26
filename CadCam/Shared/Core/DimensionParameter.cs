@@ -86,12 +86,12 @@ namespace SteelsFab.CadCam.Shared.Core
             TextFontSize = 10.0 * CommonConstants.MMScan;
         }
 
-        public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
+        public DimensionParameter(UnitPoint dimensionReferencePoint, UnitPoint otherDimensionReferencePoint, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
             : this()
         {
             Action<IDrawObject>? action = null;
-            DimensionReferencePoint1 = dimensionReferencePoint1;
-            DimensionReferencePoint2 = dimensionReferencePoint2;
+            DimensionReferencePoint1 = dimensionReferencePoint;
+            DimensionReferencePoint2 = otherDimensionReferencePoint;
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionObjects = [];
             action = s =>
@@ -108,15 +108,15 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
+        public DimensionParameter(UnitPoint dimensionReferencePoint, UnitPoint otherDimensionReferencePoint, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
             : this()
         {
-            DimensionReferencePoint1 = dimensionReferencePoint1;
-            DimensionReferencePoint2 = dimensionReferencePoint2;
+            DimensionReferencePoint1 = dimensionReferencePoint;
+            DimensionReferencePoint2 = otherDimensionReferencePoint;
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionType = dimensionType;
             DimensionObjects = GetDimensionObjects();
-            DimensionText = GetDimensionValue(dimensionReferencePoint1, dimensionReferencePoint2, dimensionType);
+            DimensionText = GetDimensionValue(dimensionReferencePoint, otherDimensionReferencePoint, dimensionType);
         }
 
         [Obsolete("Not in use now", true)]
@@ -125,23 +125,23 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public DimensionParameter(IDrawObject? object1, IDrawObject? object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
+        public DimensionParameter(IDrawObject? otherObject, IDrawObject? secondObject, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
             : this()
         {
-            Object1 = object1;
-            Object2 = object2;
+            Object1 = otherObject;
+            Object2 = secondObject;
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionType = dimensionType;
             DimensionObjects = GetDimensionObjects();
             DimensionText = string.Empty;
         }
 
-        public DimensionParameter(IDrawObject? object1, IDrawObject? object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
+        public DimensionParameter(IDrawObject? otherObject, IDrawObject? secondObject, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
             : this()
         {
             Action<IDrawObject>? action = null;
-            Object1 = object1;
-            Object2 = object2;
+            Object1 = otherObject;
+            Object2 = secondObject;
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionObjects = [];
             action = s =>
@@ -158,20 +158,20 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public DimensionParameter(IDrawObject object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
+        public DimensionParameter(IDrawObject otherObject, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
             : this()
         {
-            Object1 = object1;
+            Object1 = otherObject;
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionType = dimensionType;
             DimensionObjects = GetDimensionObjects();
             DimensionText = string.Empty;
         }
 
-        public DimensionParameter(IDrawObject? object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
+        public DimensionParameter(IDrawObject? otherObject, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject>? dimensionObjects, string? dimensionText)
             : this()
         {
-            Object1 = object1;
+            Object1 = otherObject;
             DimensionLocationPoint = dimensionLocationPoint;
             DimensionObjects = [];
             ArgumentNullException.ThrowIfNull(dimensionObjects);
@@ -268,20 +268,20 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             List<IDrawObject> result = [];
             UnitPoint dimensionReferencePoint = DimensionReferencePoint1;
-            UnitPoint dimensionReferencePoint2 = DimensionReferencePoint2;
+            UnitPoint otherDimensionReferencePoint = DimensionReferencePoint2;
             IDrawObject? @object = Object1;
             IDrawObject? secondObject = Object2;
             UnitPoint dimensionLocationPoint = DimensionLocationPoint;
             switch (DimensionType)
             {
                 case CommonEnums.DimensionType.Horizontal:
-                    result = HorizontalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
+                    result = HorizontalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, otherDimensionReferencePoint, dimensionLocationPoint, DimensionType);
                     break;
                 case CommonEnums.DimensionType.Vertical:
-                    result = VerticalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
+                    result = VerticalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, otherDimensionReferencePoint, dimensionLocationPoint, DimensionType);
                     break;
                 case CommonEnums.DimensionType.Align:
-                    result = PolarDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
+                    result = PolarDimensionHelper.GetDimensionObjects(dimensionReferencePoint, otherDimensionReferencePoint, dimensionLocationPoint, DimensionType);
                     break;
                 case CommonEnums.DimensionType.Angular:
                     result = AngularDimensionHelper.GetDimensionObjects(@object, secondObject, dimensionLocationPoint, this);

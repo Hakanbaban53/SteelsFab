@@ -526,7 +526,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
             SetOptionTabsVisible(false);
-            List<CommonEnums.OptionDialogTabs> collection = [.. optionDialogTabsList.OrderBy(optionDialogTabs2 => optionDialogTabs2)];
+            List<CommonEnums.OptionDialogTabs> collection = [.. optionDialogTabsList.OrderBy(otherOptionDialogTabs => otherOptionDialogTabs)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.OptionDialogTabs optionDialogTab in OptionDialogTabs)
             {
@@ -588,7 +588,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return;
             }
 
-            if (OptionDialogTabs.Exists(optionDialogTabs3 => optionDialogTabs3 == CommonEnums.OptionDialogTabs.All))
+            if (OptionDialogTabs.Exists(secondOptionDialogTabs => secondOptionDialogTabs == CommonEnums.OptionDialogTabs.All))
             {
                 tabControl.SelectedIndex = 0;
                 return;
@@ -651,25 +651,25 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return true;
         }
 
-        public void SetSimulationKerfValueInDropDown(Configuration configuration0)
+        public void SetSimulationKerfValueInDropDown(Configuration configuration)
         {
             if (CmbSimulationKurf == null || CmbSimulationKurf.Items == null)
             {
                 return;
             }
-            ArgumentNullException.ThrowIfNull(configuration0);
-            if (configuration0.SimulationKerf < 0.0)
+            ArgumentNullException.ThrowIfNull(configuration);
+            if (configuration.SimulationKerf < 0.0)
             {
-                CmbSimulationKurf.SelectedIndex = configuration0.IsLaserMachine ? 3 : 0;
+                CmbSimulationKurf.SelectedIndex = configuration.IsLaserMachine ? 3 : 0;
             }
-            if (configuration0.SimulationKerfIsReal)
+            if (configuration.SimulationKerfIsReal)
             {
                 CmbSimulationKurf.SelectedIndex = 0;
                 return;
             }
             foreach (ComboBoxItem item in CmbSimulationKurf.Items.Cast<ComboBoxItem>())
             {
-                if (item.Content?.ToString() == configuration0.SimulationKerf.ToString(CultureInfo.CurrentCulture))
+                if (item.Content?.ToString() == configuration.SimulationKerf.ToString(CultureInfo.CurrentCulture))
                 {
                     CmbSimulationKurf.SelectedItem = item;
                     break;
@@ -685,11 +685,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             CommonEnums.EMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.EMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
             for (int i = 1; i < 6; i++)
             {
-                ComboBoxItem comboBoxItem2 = new()
+                ComboBoxItem otherComboBoxItem = new()
                 {
                     Content = ShapeHelper.GetConvertedSimulationKerf(i, eMeasurementUnit).ToString(CultureInfo.CurrentCulture)
                 };
-                _ = CmbSimulationKurf.Items.Add(comboBoxItem2);
+                _ = CmbSimulationKurf.Items.Add(otherComboBoxItem);
             }
             comboBoxItem.IsSelected = true;
         }
@@ -1234,10 +1234,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     IsAcquisitionModeAutomatic = RbAutomatic.IsChecked == true,
                     TrackOrthogonallyOnly = RbTrackOrthogonalOnly.IsChecked == true
                 };
-                List<double> incrementAngles2 = configuration.SnapPointSettings.IncrementAngles;
-                if (incrementAngles2 != null && incrementAngles2.Count > 0)
+                List<double> otherIncrementAngles = configuration.SnapPointSettings.IncrementAngles;
+                if (otherIncrementAngles != null && otherIncrementAngles.Count > 0)
                 {
-                    incrementAngles2.Distinct().ToList().ForEach(storedAngle =>
+                    otherIncrementAngles.Distinct().ToList().ForEach(storedAngle =>
                     {
                         _ = LbIncrementTrackAngles.Items.Add(storedAngle);
                     });
@@ -1730,8 +1730,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 CmbMateril.SelectedValue = stockSheetInfo.MaterialId;
                 MaterialTypeDataProvider.Flush();
                 CmbMaterilType.ItemsSource = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(CurrentMaterialId);
-                Dictionary<int, string> lookup3 = (Dictionary<int, string>)stockSheetInfo.GetMaterialTypes();
-                int num = SelectFirstMaterial(lookup3, out int selectedValue);
+                Dictionary<int, string> lookup = (Dictionary<int, string>)stockSheetInfo.GetMaterialTypes();
+                int num = SelectFirstMaterial(lookup, out int selectedValue);
                 if (num >= 0)
                 {
                     CmbMaterilType.SelectedIndex = num;
@@ -1769,13 +1769,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             _ = btnNext.Focus();
         }
 
-        private int SelectFirstMaterial(Dictionary<int, string> lookup3, out int key)
+        private int SelectFirstMaterial(Dictionary<int, string> lookup, out int key)
         {
             key = -1;
             int result = -1;
-            if (lookup3.Count > 0)
+            if (lookup.Count > 0)
             {
-                int num = key = lookup3.FirstOrDefault().Key;
+                int num = key = lookup.FirstOrDefault().Key;
                 for (int i = 0; i < CmbMaterilType.Items.Count; i++)
                 {
                     if (CmbMaterilType.Items[i] is KeyValuePair<int, string> material && material.Key == num)
@@ -1847,18 +1847,18 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit,
                 UsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions)
             };
-            StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
+            StockUsedSheetInfo otherStockUsedSheetInfo = stockUsedSheetInfo;
             Rect sheet = new(rectangleF.X, rectangleF.Y, rectangleF.Width, rectangleF.Height);
             using SKPath remaining = RemnantHelper.CreateStockBoundary(sheet, usedPortions);
             SKRect bounds = remaining.TightBounds;
-            stockUsedSheetInfo2.Height = Math.Round(bounds.Height, 2);
-            stockUsedSheetInfo2.Width = Math.Round(bounds.Width, 2);
-            stockUsedSheetInfo2.UsedPortionInfo = null;
-            StockUsedPortionInfo stockUsedPortionInfo = stockUsedSheetInfo2.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions);
+            otherStockUsedSheetInfo.Height = Math.Round(bounds.Height, 2);
+            otherStockUsedSheetInfo.Width = Math.Round(bounds.Width, 2);
+            otherStockUsedSheetInfo.UsedPortionInfo = null;
+            StockUsedPortionInfo stockUsedPortionInfo = otherStockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(usedPortions);
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(stockUsedPortionInfo.UsedSheetDrawObjs.ToList());
-            stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
-            stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
-            stockSheetInfo = stockUsedSheetInfo2;
+            otherStockUsedSheetInfo.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
+            otherStockUsedSheetInfo.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
+            stockSheetInfo = otherStockUsedSheetInfo;
             CanGenerate3DSheet = false;
             TxtSheetHeight.Text = stockSheetInfo.Height.ToString(CultureInfo.CurrentCulture);
             TxtSheetHeight.IsEnabled = false;
@@ -2182,7 +2182,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 if (!configuration.LastNestingShapes.IsNullOrEmpty())
                 {
                     string? partData = ((@class.Part as CAMShapeTool) ?? throw new UnreachableException("Part has no value.")).Data as string;
-                    NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(nestingShape2 => nestingShape2.ShapeFilePath == partData);
+                    NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(otherNestingShape => otherNestingShape.ShapeFilePath == partData);
                     if (nestingShape != null && nestingShape.Notes != null)
                     {
                         nestingShape.Notes.Note = singlePartInfo.ExtraInfo.Note;

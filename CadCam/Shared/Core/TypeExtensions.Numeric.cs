@@ -217,9 +217,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Round(value, 3);
         }
 
-        public static double RoundUsingMidpointRounding(this double value, MidpointRounding midpointRounding0)
+        public static double RoundUsingMidpointRounding(this double value, MidpointRounding midpointRounding)
         {
-            return Math.Round(value, midpointRounding0);
+            return Math.Round(value, midpointRounding);
         }
 
         public static double Round(this double value)

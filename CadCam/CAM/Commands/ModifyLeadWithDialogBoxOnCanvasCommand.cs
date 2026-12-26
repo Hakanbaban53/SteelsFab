@@ -75,9 +75,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private LeadPoint? leadPoint2;
+        private LeadPoint? otherLeadPoint;
 
-        private LeadPoint? leadPoint3;
+        private LeadPoint? secondLeadPoint;
 
         private int index = -1;
 
@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        [MemberNotNullWhen(true, nameof(leadPoint2), nameof(SelectedLead))]
+        [MemberNotNullWhen(true, nameof(otherLeadPoint), nameof(SelectedLead))]
         private bool SelectLeadPoint()
         {
             if (CurrentCanvas is not CamCanvas wPFCamCanvas)
@@ -135,11 +135,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         if (leadPoint.RequireLeadInObject().PointInObject(wPFCamCanvas, MousePoint))
                         {
-                            leadPoint2 = leadPoint;
+                            otherLeadPoint = leadPoint;
                             SelectedLead = leadPoint.LeadInObject;
                             isLeadOut = false;
                             index = num;
-                            RememberOriginalLeadPoint(leadPoint2);
+                            RememberOriginalLeadPoint(otherLeadPoint);
                             return true;
                         }
                         if (leadPoint.RequireLeadOutObject().PointInObject(wPFCamCanvas, MousePoint))
@@ -152,17 +152,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 return false;
             }
-            leadPoint2 = leadPoint;
+            otherLeadPoint = leadPoint;
             SelectedLead = leadPoint.LeadOutObject;
             isLeadOut = true;
             index = num;
-            RememberOriginalLeadPoint(leadPoint2);
+            RememberOriginalLeadPoint(otherLeadPoint);
             return true;
         }
 
         private void RememberOriginalLeadPoint(LeadPoint leadPoint)
         {
-            leadPoint3 = leadPoint.Clone() as LeadPoint;
+            secondLeadPoint = leadPoint.Clone() as LeadPoint;
         }
 
         private void ApplyIfSelected()
@@ -175,7 +175,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void ApplySelectedLead()
         {
-            LeadPoint leadPoint = leadPoint2 ?? throw new UnreachableException("leadPoint2 has no value.");
+            LeadPoint leadPoint = otherLeadPoint ?? throw new UnreachableException("leadPoint2 has no value.");
             if (isLeadOut)
             {
                 leadPoint.LeadOutObject = SelectedLead;
@@ -204,7 +204,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             MessageBoxResult dialogResult = Common.ShowMessage(Localization.LocalizedText.Get("Cam.ContinueWithInvalidLead"), Localization.LocalizedText.Get("Cam.InvalidLead"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (dialogResult == MessageBoxResult.No)
             {
-                leadPoint2 = leadPoint3;
+                otherLeadPoint = secondLeadPoint;
             }
             else
             {
@@ -252,8 +252,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     LeadPointEditInput @class = new()
                     {
                         IsLeadIn = false,
-                        OtherLeadPoint = leadPoint2.LeadOutPoint,
-                        LeadPointOnShape = leadPoint2.LiloPointOnShape
+                        OtherLeadPoint = otherLeadPoint.LeadOutPoint,
+                        LeadPointOnShape = otherLeadPoint.LiloPointOnShape
                     };
                     LeadPointEditInput? dialogInput = DialogHelper.GetDialogInput(@class);
                     if (dialogInput == null)
@@ -267,15 +267,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                     LeadPointEditInput class2 = new()
                     {
                         IsLeadIn = true,
-                        OtherLeadPoint = leadPoint2.LeadInPoint,
-                        LeadPointOnShape = leadPoint2.LiloPointOnShape
+                        OtherLeadPoint = otherLeadPoint.LeadInPoint,
+                        LeadPointOnShape = otherLeadPoint.LiloPointOnShape
                     };
-                    LeadPointEditInput? dialogInput2 = DialogHelper.GetDialogInput(class2);
-                    if (dialogInput2 == null)
+                    LeadPointEditInput? otherDialogInput = DialogHelper.GetDialogInput(class2);
+                    if (otherDialogInput == null)
                     {
                         return;
                     }
-                    SelectedLead.ShapeParam = new LineParameter(dialogInput2.OtherLeadPoint, dialogInput2.LeadPointOnShape);
+                    SelectedLead.ShapeParam = new LineParameter(otherDialogInput.OtherLeadPoint, otherDialogInput.LeadPointOnShape);
                 }
             }
             else if (isLeadOut)
@@ -286,41 +286,41 @@ namespace SteelsFab.CadCam.CAM.Commands
                     IsLeadIn = !isLeadOut,
                     Length = ArcHelper.GetArcLenght((arcTool ?? throw new UnreachableException("arcTool has no value.")).ArcParam),
                     Radius = arcTool.ArcParam.Radius,
-                    LeadPointOnShape = leadPoint2.LiloPointOnShape
+                    LeadPointOnShape = otherLeadPoint.LiloPointOnShape
                 };
-                LeadInOutEditInput? dialogInput3 = DialogHelper.GetDialogInput(class3);
-                if (dialogInput3 == null)
+                LeadInOutEditInput? secondDialogInput = DialogHelper.GetDialogInput(class3);
+                if (secondDialogInput == null)
                 {
                     return;
                 }
-                double angle2 = ConversionHelper.DegressToRadians(arcTool.ArcParam.StartAngle + 180.0);
-                UnitPoint c = HitUtil.LineEndpointFloating(leadPoint2.LiloPointOnShape, angle2, dialogInput3.Radius, roundToWhole: false);
-                double arcSweepAngle = ArcHelper.GetArcSweepAngle(dialogInput3.Radius, dialogInput3.Length);
+                double otherAngle = ConversionHelper.DegressToRadians(arcTool.ArcParam.StartAngle + 180.0);
+                UnitPoint c = HitUtil.LineEndpointFloating(otherLeadPoint.LiloPointOnShape, otherAngle, secondDialogInput.Radius, roundToWhole: false);
+                double arcSweepAngle = ArcHelper.GetArcSweepAngle(secondDialogInput.Radius, secondDialogInput.Length);
                 double endAngle = (arcTool.ArcParam.StartAngle + arcSweepAngle) % 360.0;
-                UnitPoint a = CircleHelper.PointOnCircle(c, dialogInput3.Radius, endAngle, isDegrees: true);
-                SelectedLead.ShapeParam = new ArcParameter(c, dialogInput3.Radius, arcTool.ArcParam.StartPoint, a, arcTool.ArcParam.Direction);
+                UnitPoint a = CircleHelper.PointOnCircle(c, secondDialogInput.Radius, endAngle, isDegrees: true);
+                SelectedLead.ShapeParam = new ArcParameter(c, secondDialogInput.Radius, arcTool.ArcParam.StartPoint, a, arcTool.ArcParam.Direction);
             }
             else
             {
-                ArcTool? arcTool2 = SelectedLead as ArcTool;
+                ArcTool? otherArcTool = SelectedLead as ArcTool;
                 LeadInOutEditInput class4 = new()
                 {
                     IsLeadIn = !isLeadOut,
-                    Length = ArcHelper.GetArcLenght((arcTool2 ?? throw new UnreachableException("arcTool2 has no value.")).ArcParam),
-                    Radius = arcTool2.ArcParam.Radius,
-                    LeadPointOnShape = leadPoint2.LiloPointOnShape
+                    Length = ArcHelper.GetArcLenght((otherArcTool ?? throw new UnreachableException("arcTool2 has no value.")).ArcParam),
+                    Radius = otherArcTool.ArcParam.Radius,
+                    LeadPointOnShape = otherLeadPoint.LiloPointOnShape
                 };
-                LeadInOutEditInput? dialogInput4 = DialogHelper.GetDialogInput(class4);
-                if (dialogInput4 == null)
+                LeadInOutEditInput? thirdDialogInput = DialogHelper.GetDialogInput(class4);
+                if (thirdDialogInput == null)
                 {
                     return;
                 }
-                double angle = ConversionHelper.DegressToRadians(arcTool2.ArcParam.EndAngle + 180.0);
-                UnitPoint c2 = HitUtil.LineEndpointFloating(leadPoint2.LiloPointOnShape, angle, dialogInput4.Radius, roundToWhole: false);
-                double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dialogInput4.Radius, dialogInput4.Length);
-                double startAngle = (360.0 + arcTool2.ArcParam.EndAngle - arcSweepAngle2) % 360.0;
-                UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, startAngle, isDegrees: true);
-                SelectedLead.ShapeParam = new ArcParameter(c2, dialogInput4.Radius, a2, arcTool2.ArcParam.EndPoint, arcTool2.ArcParam.Direction);
+                double angle = ConversionHelper.DegressToRadians(otherArcTool.ArcParam.EndAngle + 180.0);
+                UnitPoint c2 = HitUtil.LineEndpointFloating(otherLeadPoint.LiloPointOnShape, angle, thirdDialogInput.Radius, roundToWhole: false);
+                double otherArcSweepAngle = ArcHelper.GetArcSweepAngle(thirdDialogInput.Radius, thirdDialogInput.Length);
+                double startAngle = (360.0 + otherArcTool.ArcParam.EndAngle - otherArcSweepAngle) % 360.0;
+                UnitPoint a2 = CircleHelper.PointOnCircle(c2, thirdDialogInput.Radius, startAngle, isDegrees: true);
+                SelectedLead.ShapeParam = new ArcParameter(c2, thirdDialogInput.Radius, a2, otherArcTool.ArcParam.EndPoint, otherArcTool.ArcParam.Direction);
             }
             ApplyIfSelected();
         }

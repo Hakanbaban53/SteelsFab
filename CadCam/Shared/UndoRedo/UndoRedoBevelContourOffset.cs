@@ -11,7 +11,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoBevelContourOffset(string uniqueID, string closeShapeId, CloseShapeTool? closeShapeTool0, CloseShapeTool? closeShapeTool1, IEnumerable<IDrawObject>? drawObjects, LeadPoint? leadPoint0 = null) : IUndoRedoBase
+    internal class UndoRedoBevelContourOffset(string uniqueID, string closeShapeId, CloseShapeTool? otherCloseShapeTool, CloseShapeTool? secondCloseShapeTool, IEnumerable<IDrawObject>? drawObjects, LeadPoint? otherLeadPoint = null) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly string _camShapeUniqId = uniqueID;
@@ -26,10 +26,10 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private List<IDrawObject>? _originalShapes = drawObjects as List<IDrawObject> ?? drawObjects?.ToList();
 
         [ProtoMember(5, AsReference = true)]
-        private CloseShapeTool? mOriginalTopBevelCloseShape = closeShapeTool0;
+        private CloseShapeTool? mOriginalTopBevelCloseShape = otherCloseShapeTool;
 
         [ProtoMember(6, AsReference = true)]
-        private CloseShapeTool? mOriginalBottomBevelCloseShape = closeShapeTool1;
+        private CloseShapeTool? mOriginalBottomBevelCloseShape = secondCloseShapeTool;
 
         [ProtoMember(7, AsReference = true)]
         private CloseShapeTool? mModifiedTopBevelCloseShape;
@@ -38,7 +38,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private CloseShapeTool? mModifiedBottomBevelCloseShape;
 
         [ProtoMember(9, AsReference = true)]
-        private readonly LeadPoint? mleadPoint = leadPoint0;
+        private readonly LeadPoint? mleadPoint = otherLeadPoint;
 
         public bool DoUndo(ICanvas canvas)
         {

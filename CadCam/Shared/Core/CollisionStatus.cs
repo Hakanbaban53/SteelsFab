@@ -20,21 +20,21 @@ namespace SteelsFab.CadCam.Shared.Core
             Intersection = IntersectionStatus.NoIntersection;
         }
 
-        public CollisionStatus(IntersectionStatus intersectionStatus1)
+        public CollisionStatus(IntersectionStatus intersectionStatus)
         {
-            Intersection = intersectionStatus1;
+            Intersection = intersectionStatus;
         }
 
-        public CollisionStatus(IntersectionStatus intersectionStatus1, double collisionRemovalDistanceX, double collisionRemovalDistanceY)
+        public CollisionStatus(IntersectionStatus intersectionStatus, double collisionRemovalDistanceX, double collisionRemovalDistanceY)
         {
-            Intersection = intersectionStatus1;
+            Intersection = intersectionStatus;
             CollisionRemovalDistanceX = collisionRemovalDistanceX;
             CollisionRemovalDistanceY = collisionRemovalDistanceY;
         }
 
-        public CollisionStatus(IntersectionStatus intersectionStatus1, double collisionRemovalDistanceY)
+        public CollisionStatus(IntersectionStatus intersectionStatus, double collisionRemovalDistanceY)
         {
-            Intersection = intersectionStatus1;
+            Intersection = intersectionStatus;
             CollisionRemovalDistanceY = collisionRemovalDistanceY;
         }
     }

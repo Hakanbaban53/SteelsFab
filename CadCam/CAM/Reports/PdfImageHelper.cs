@@ -9,12 +9,12 @@ namespace SteelsFab.CadCam.CAM.Reports
 {
     internal static class PdfImageHelper
     {
-        public static UnitPoint GetInnerPointToDrawText(CAMShapeTool camshapeTool0, out double width, out double height)
+        public static UnitPoint GetInnerPointToDrawText(CAMShapeTool camShapeTool, out double width, out double height)
         {
             width = 0.0;
             height = 0.0;
-            System.ArgumentNullException.ThrowIfNull(camshapeTool0);
-            RectangleF boundingBox = camshapeTool0.BoundingBox;
+            System.ArgumentNullException.ThrowIfNull(camShapeTool);
+            RectangleF boundingBox = camShapeTool.BoundingBox;
             bool flag;
             UnitPoint firstUnitPoint;
             UnitPoint unitPoint;
@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 unitPoint = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y + boundingBox.Height + 10.0);
                 width = boundingBox.Width;
             }
-            LineTool? lineTool = ClipLineToPart(camshapeTool0, firstUnitPoint, unitPoint);
+            LineTool? lineTool = ClipLineToPart(camShapeTool, firstUnitPoint, unitPoint);
             if (lineTool == null)
             {
                 return UnitPoint.Empty;
@@ -73,15 +73,15 @@ namespace SteelsFab.CadCam.CAM.Reports
                         list.Add(iP);
                     }
                 }
-                else if (item is LightLineParameter lightLineParameter2)
+                else if (item is LightLineParameter otherLightLineParameter)
                 {
-                    switch (ShapeIntersectionHelper.LineLineIntersectionExtended(lightLineParameter2, lightLineParameter, tolerance, ref iP))
+                    switch (ShapeIntersectionHelper.LineLineIntersectionExtended(otherLightLineParameter, lightLineParameter, tolerance, ref iP))
                     {
                         case 1:
                             list.Add(iP);
                             break;
                         default:
-                            list.Add((lightLineParameter2.Y1 > lightLineParameter2.Y2) ? new UnitPoint(lightLineParameter2.X1, lightLineParameter2.Y1) : new UnitPoint(lightLineParameter2.X2, lightLineParameter2.Y2));
+                            list.Add((otherLightLineParameter.Y1 > otherLightLineParameter.Y2) ? new UnitPoint(otherLightLineParameter.X1, otherLightLineParameter.Y1) : new UnitPoint(otherLightLineParameter.X2, otherLightLineParameter.Y2));
                             break;
                         case 0:
                             break;

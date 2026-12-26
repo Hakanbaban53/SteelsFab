@@ -75,11 +75,11 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             sz = new SizeF(rectangleWidth, rectangleHeight);
         }
 
-        public RectangleF(PointF pointF0, SizeF sizeF0)
+        public RectangleF(PointF pointF, SizeF sizeF)
         {
             ID = int.MinValue;
-            pt = pointF0;
-            sz = sizeF0;
+            pt = pointF;
+            sz = sizeF;
         }
 
         public RectangleF(System.Drawing.RectangleF source)
@@ -95,8 +95,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             ID = identifier;
         }
 
-        public RectangleF(int identifier, PointF pointF0, SizeF sizeF0)
-            : this(pointF0, sizeF0)
+        public RectangleF(int identifier, PointF pointF, SizeF sizeF)
+            : this(pointF, sizeF)
         {
             ID = identifier;
         }
@@ -117,10 +117,10 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return Contains(new PointF(x, y));
         }
 
-        public readonly bool Contains(PointF pointF0)
+        public readonly bool Contains(PointF pointF)
         {
-            double num = Math.Round(pointF0.X, 4);
-            double roundedY = Math.Round(pointF0.Y, 4);
+            double num = Math.Round(pointF.X, 4);
+            double roundedY = Math.Round(pointF.Y, 4);
             return num >= Math.Round(Left, 4) && roundedY >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && roundedY <= Math.Round(Bottom, 4);
         }
 
@@ -134,9 +134,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return ContainsIn4Precision(other.Location) && ContainsIn4Precision(PointF.Add(other.Location, other.Size));
         }
 
-        public readonly bool ContainsIn4Precision(PointF pointF0)
+        public readonly bool ContainsIn4Precision(PointF pointF)
         {
-            return ContainsIn4Precision(pointF0.X, pointF0.Y);
+            return ContainsIn4Precision(pointF.X, pointF.Y);
         }
 
         public readonly bool ContainsIn4Precision(double x, double y)

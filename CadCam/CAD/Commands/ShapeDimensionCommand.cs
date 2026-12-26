@@ -40,9 +40,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             [LocalizedDisplayName("Angle")]
             public double Angle { get; set; }
 
-            public LineToolDimension(LineParameter lineParameter0)
+            public LineToolDimension(LineParameter lineParameter)
             {
-                SetValues(lineParameter0);
+                SetValues(lineParameter);
             }
 
             public void SetValues(LineParameter lineParameter)
@@ -70,16 +70,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             [LocalizedDisplayName("Height")]
             public double Height { get; set; }
 
-            public RectangleToolDimension(RectangleParameter rectangleParameter0)
+            public RectangleToolDimension(RectangleParameter rectangleParameter)
             {
-                SetValues(rectangleParameter0);
+                SetValues(rectangleParameter);
             }
 
-            public void SetValues(RectangleParameter rectangleParameter0)
+            public void SetValues(RectangleParameter rectangleParameter)
             {
-                System.ArgumentNullException.ThrowIfNull(rectangleParameter0);
-                Height = rectangleParameter0.Height;
-                Width = rectangleParameter0.Width;
+                System.ArgumentNullException.ThrowIfNull(rectangleParameter);
+                Height = rectangleParameter.Height;
+                Width = rectangleParameter.Width;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -96,15 +96,15 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             public double Diameter { get; set; }
 
-            public CircleToolDimension(CircleParameter circleParameter0)
+            public CircleToolDimension(CircleParameter circleParameter)
             {
-                SetValues(circleParameter0);
+                SetValues(circleParameter);
             }
 
-            public void SetValues(CircleParameter circleParameter0)
+            public void SetValues(CircleParameter circleParameter)
             {
-                System.ArgumentNullException.ThrowIfNull(circleParameter0);
-                Diameter = circleParameter0.Radius * 2.0;
+                System.ArgumentNullException.ThrowIfNull(circleParameter);
+                Diameter = circleParameter.Radius * 2.0;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -126,16 +126,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             [LocalizedDisplayName("Sides")]
             public int Sides { get; set; }
 
-            public PolygonToolDimension(PolygonParameter polygonParameter0)
+            public PolygonToolDimension(PolygonParameter polygonParameter)
             {
-                SetValues(polygonParameter0);
+                SetValues(polygonParameter);
             }
 
-            public void SetValues(PolygonParameter polygonParameter0)
+            public void SetValues(PolygonParameter polygonParameter)
             {
-                System.ArgumentNullException.ThrowIfNull(polygonParameter0);
-                Radius = polygonParameter0.Radius;
-                Sides = polygonParameter0.Sides;
+                System.ArgumentNullException.ThrowIfNull(polygonParameter);
+                Radius = polygonParameter.Radius;
+                Sides = polygonParameter.Sides;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -160,17 +160,17 @@ namespace SteelsFab.CadCam.CAD.Commands
             [LocalizedDisplayName("EndAngle")]
             public double EndAngle { get; set; }
 
-            public ArcToolDimension(ArcParameter arcParameter0)
+            public ArcToolDimension(ArcParameter arcParameter)
             {
-                SetValues(arcParameter0);
+                SetValues(arcParameter);
             }
 
-            public void SetValues(ArcParameter arcParameter0)
+            public void SetValues(ArcParameter arcParameter)
             {
-                System.ArgumentNullException.ThrowIfNull(arcParameter0);
-                Radius = arcParameter0.Radius;
-                StartAngle = arcParameter0.StartAngle;
-                EndAngle = arcParameter0.EndAngle;
+                System.ArgumentNullException.ThrowIfNull(arcParameter);
+                Radius = arcParameter.Radius;
+                StartAngle = arcParameter.StartAngle;
+                EndAngle = arcParameter.EndAngle;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -192,16 +192,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             [LocalizedDisplayName("Height")]
             public double Height { get; set; }
 
-            public EllipseToolDimension(EllipseParameter ellipseParameter0)
+            public EllipseToolDimension(EllipseParameter ellipseParameter)
             {
-                SetValues(ellipseParameter0);
+                SetValues(ellipseParameter);
             }
 
-            public void SetValues(EllipseParameter ellipseParameter0)
+            public void SetValues(EllipseParameter ellipseParameter)
             {
-                System.ArgumentNullException.ThrowIfNull(ellipseParameter0);
-                Height = ellipseParameter0.YRadius;
-                Width = ellipseParameter0.XRadius;
+                System.ArgumentNullException.ThrowIfNull(ellipseParameter);
+                Height = ellipseParameter.YRadius;
+                Width = ellipseParameter.XRadius;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)

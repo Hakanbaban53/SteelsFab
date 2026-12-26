@@ -459,8 +459,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 case CommonEnums.DimensionType.Horizontal:
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        IDrawObject drawObject2 = drawingItem.ObjectList.First();
-                        CurrentCanvas.SetCommand(new LinearDimensionCommand(isEditMode: true, drawObject2.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
+                        IDrawObject otherDrawObject = drawingItem.ObjectList.First();
+                        CurrentCanvas.SetCommand(new LinearDimensionCommand(isEditMode: true, otherDrawObject.CloneDrawingObjectWithSameId() as CompositeDimensionTool, this));
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
@@ -616,28 +616,28 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 if (dimensionParameterV is VerticalDimensionParameter verticalParam)
                 {
-                    DimensionInputParameter drawingObjectParameter2 = new(verticalParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter2);
+                    DimensionInputParameter otherDrawingObjectParameter = new(verticalParam);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, otherDrawingObjectParameter);
                 }
                 if (dimensionParameterV is AlignDimensionParameter alignParam)
                 {
-                    DimensionInputParameter drawingObjectParameter3 = new(alignParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter3);
+                    DimensionInputParameter secondDrawingObjectParameter = new(alignParam);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, secondDrawingObjectParameter);
                 }
                 if (dimensionParameterV is AngularDimensionParameter angularParam)
                 {
-                    DimensionInputParameter drawingObjectParameter4 = new(angularParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter4);
+                    DimensionInputParameter thirdDrawingObjectParameter = new(angularParam);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, thirdDrawingObjectParameter);
                 }
                 if (dimensionParameterV is RadiusDimensionParameter radiusParam)
                 {
-                    DimensionInputParameter drawingObjectParameter5 = new(radiusParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter5);
+                    DimensionInputParameter fourthDrawingObjectParameter = new(radiusParam);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, fourthDrawingObjectParameter);
                 }
                 if (dimensionParameterV is DiameterDimensionParameter diameterParam)
                 {
-                    DimensionInputParameter drawingObjectParameter6 = new(diameterParam);
-                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, drawingObjectParameter6);
+                    DimensionInputParameter fifthDrawingObjectParameter = new(diameterParam);
+                    return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Dimension, fifthDrawingObjectParameter);
                 }
                 return null;
             }
@@ -690,24 +690,24 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (existinglineInputParam == null)
             {
-                PointParameter pointParameter2 = new(UnitPoint.Null);
+                PointParameter otherPointParameter = new(UnitPoint.Null);
                 PointParameter firstPointParam = pointParameter;
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     if (selectedObjectShapeParamList.All(x => x.X.EqualsInPrecision4(firstPointParam.X)))
                     {
-                        pointParameter2.X = firstPointParam.X;
+                        otherPointParameter.X = firstPointParam.X;
                     }
                     if (selectedObjectShapeParamList.All(x => x.Y.EqualsInPrecision4(firstPointParam.Y)))
                     {
-                        pointParameter2.Y = firstPointParam.Y;
+                        otherPointParameter.Y = firstPointParam.Y;
                     }
                 }
                 else
                 {
-                    pointParameter2 = firstPointParam;
+                    otherPointParameter = firstPointParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Point, new PointInputParameter(pointParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Point, new PointInputParameter(otherPointParameter));
             }
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Point, existinglineInputParam);
         }
@@ -758,24 +758,24 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (existinglineInputParam == null)
             {
-                EllipseParameter ellipseParameter2 = new(UnitPoint.Null);
+                EllipseParameter otherEllipseParameter = new(UnitPoint.Null);
                 EllipseParameter firstEllipseParam = ellipseParameter;
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     if (selectedObjectShapeParamList.All(x => x.CenterPoint.EqualsInPrecision4(firstEllipseParam.CenterPoint)))
                     {
-                        ellipseParameter2.CenterPoint = firstEllipseParam.CenterPoint;
+                        otherEllipseParameter.CenterPoint = firstEllipseParam.CenterPoint;
                     }
                     bool flag = selectedObjectShapeParamList.All(x => x.XRadius.EqualsInPrecision4(firstEllipseParam.XRadius));
-                    ellipseParameter2.XRadius = flag ? firstEllipseParam.XRadius : double.PositiveInfinity;
+                    otherEllipseParameter.XRadius = flag ? firstEllipseParam.XRadius : double.PositiveInfinity;
                     bool hasSameRadius = selectedObjectShapeParamList.All(x => x.YRadius.EqualsInPrecision4(firstEllipseParam.YRadius));
-                    ellipseParameter2.YRadius = hasSameRadius ? firstEllipseParam.YRadius : double.PositiveInfinity;
+                    otherEllipseParameter.YRadius = hasSameRadius ? firstEllipseParam.YRadius : double.PositiveInfinity;
                 }
                 else
                 {
-                    ellipseParameter2 = firstEllipseParam;
+                    otherEllipseParameter = firstEllipseParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Ellipse, new EllipseInputParameter(ellipseParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Ellipse, new EllipseInputParameter(otherEllipseParameter));
             }
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Ellipse, existinglineInputParam);
         }
@@ -840,16 +840,16 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     else
                     {
                         double positiveInfinity = double.PositiveInfinity;
-                        double positiveInfinity2 = double.PositiveInfinity;
+                        double otherPositiveInfinity = double.PositiveInfinity;
                         if (selectedObjectShapeParamList.All(x => x.StartPoint.XWhole.EqualsInPrecision4(firstrectangleParam.StartPoint.XWhole)))
                         {
                             positiveInfinity = firstrectangleParam.StartPoint.XWhole;
                         }
                         if (selectedObjectShapeParamList.All(x => x.StartPoint.YWhole.EqualsInPrecision4(firstrectangleParam.StartPoint.YWhole)))
                         {
-                            positiveInfinity2 = firstrectangleParam.StartPoint.YWhole;
+                            otherPositiveInfinity = firstrectangleParam.StartPoint.YWhole;
                         }
-                        rectangleInputParameter.StartPoint = new UnitPoint(positiveInfinity, positiveInfinity2);
+                        rectangleInputParameter.StartPoint = new UnitPoint(positiveInfinity, otherPositiveInfinity);
                     }
                     if (selectedObjectShapeParamList.All(x => x.EndPoint.EqualsInPrecision4(firstrectangleParam.EndPoint)))
                     {
@@ -857,17 +857,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        double positiveInfinity3 = double.PositiveInfinity;
-                        double positiveInfinity4 = double.PositiveInfinity;
+                        double secondPositiveInfinity = double.PositiveInfinity;
+                        double thirdPositiveInfinity = double.PositiveInfinity;
                         if (selectedObjectShapeParamList.All(x => x.EndPoint.XWhole.EqualsInPrecision4(firstrectangleParam.EndPoint.XWhole)))
                         {
-                            positiveInfinity3 = firstrectangleParam.EndPoint.XWhole;
+                            secondPositiveInfinity = firstrectangleParam.EndPoint.XWhole;
                         }
                         if (selectedObjectShapeParamList.All(x => x.EndPoint.YWhole.EqualsInPrecision4(firstrectangleParam.EndPoint.YWhole)))
                         {
-                            positiveInfinity4 = firstrectangleParam.EndPoint.YWhole;
+                            thirdPositiveInfinity = firstrectangleParam.EndPoint.YWhole;
                         }
-                        rectangleInputParameter.EndPoint = new UnitPoint(positiveInfinity3, positiveInfinity4);
+                        rectangleInputParameter.EndPoint = new UnitPoint(secondPositiveInfinity, thirdPositiveInfinity);
                     }
                     bool hasSameHeight = selectedObjectShapeParamList.All(x => x.Height.EqualsInPrecision4(firstrectangleParam.Height));
                     rectangleInputParameter.Height = hasSameHeight ? firstrectangleParam.Height : double.PositiveInfinity;
@@ -890,22 +890,22 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (existingInputParam == null)
             {
-                CircleParameter circleParameter2 = new(UnitPoint.Empty, 0.0);
+                CircleParameter otherCircleParameter = new(UnitPoint.Empty, 0.0);
                 CircleParameter firstCircleParam = circleParameter;
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     if (selectedObjectShapeParamList.All(x => x.CenterPoint.EqualsInPrecision4(firstCircleParam.CenterPoint)))
                     {
-                        circleParameter2.CenterPoint = firstCircleParam.CenterPoint;
+                        otherCircleParameter.CenterPoint = firstCircleParam.CenterPoint;
                     }
                     bool flag = selectedObjectShapeParamList.All(x => x.Radius.EqualsInPrecision4(firstCircleParam.Radius));
-                    circleParameter2.Radius = flag ? firstCircleParam.Radius : double.PositiveInfinity;
+                    otherCircleParameter.Radius = flag ? firstCircleParam.Radius : double.PositiveInfinity;
                 }
                 else
                 {
-                    circleParameter2 = firstCircleParam;
+                    otherCircleParameter = firstCircleParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Circle, new CircleInputParameter(circleParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Circle, new CircleInputParameter(otherCircleParameter));
             }
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Circle, existingInputParam);
         }
@@ -919,26 +919,26 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (existingInputParam == null)
             {
-                PolygonParameter polygonParameter2 = new(UnitPoint.Empty, 0.0, 0);
+                PolygonParameter otherPolygonParameter = new(UnitPoint.Empty, 0.0, 0);
                 PolygonParameter firstPolygonParam = polygonParameter;
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     if (selectedObjectShapeParamList.All(x => x.CenterPoint.EqualsInPrecision4(firstPolygonParam.CenterPoint)))
                     {
-                        polygonParameter2.CenterPoint = firstPolygonParam.CenterPoint;
+                        otherPolygonParameter.CenterPoint = firstPolygonParam.CenterPoint;
                     }
                     bool flag = selectedObjectShapeParamList.All(x => x.Radius.EqualsInPrecision4(firstPolygonParam.Radius));
-                    polygonParameter2.Radius = flag ? firstPolygonParam.Radius : double.PositiveInfinity;
+                    otherPolygonParameter.Radius = flag ? firstPolygonParam.Radius : double.PositiveInfinity;
                     if (selectedObjectShapeParamList.All(x => x.Sides.Equals(firstPolygonParam.Sides)))
                     {
-                        polygonParameter2.Sides = firstPolygonParam.Sides;
+                        otherPolygonParameter.Sides = firstPolygonParam.Sides;
                     }
                 }
                 else
                 {
-                    polygonParameter2 = firstPolygonParam;
+                    otherPolygonParameter = firstPolygonParam;
                 }
-                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Polygon, new PolygonInputParameter(polygonParameter2));
+                return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Polygon, new PolygonInputParameter(otherPolygonParameter));
             }
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Polygon, existingInputParam);
         }
@@ -963,17 +963,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        double positiveInfinity2 = double.PositiveInfinity;
+                        double otherPositiveInfinity = double.PositiveInfinity;
                         double positiveInfinity = double.PositiveInfinity;
                         if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.XWhole.EqualsInPrecision4(firstArcParam.CenterPoint.XWhole)))
                         {
-                            positiveInfinity2 = firstArcParam.CenterPoint.XWhole;
+                            otherPositiveInfinity = firstArcParam.CenterPoint.XWhole;
                         }
                         if (selectedObjectShapeParamList.All(x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).CenterPoint.YWhole.EqualsInPrecision4(firstArcParam.CenterPoint.YWhole)))
                         {
                             positiveInfinity = firstArcParam.CenterPoint.YWhole;
                         }
-                        arcInputParameter.CenterPoint = new UnitPoint(positiveInfinity2, positiveInfinity);
+                        arcInputParameter.CenterPoint = new UnitPoint(otherPositiveInfinity, positiveInfinity);
                     }
                     int num = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).Radius.EqualsInPrecision4(firstArcParam.Radius));
                     bool flag = num == selectedObjectShapeParamList.Count;
@@ -1007,7 +1007,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 if (updateDrawingItem.Value.ObjectList != null && matchedObjectParameter != null)
                 {
-                    List<string> texts2 = [.. updateDrawingItem.Value.ObjectList.Select(drawObject => drawObject.Id)];
+                    List<string> texts = [.. updateDrawingItem.Value.ObjectList.Select(drawObject => drawObject.Id)];
                     List<IShapeParameter> list = [];
                     List<IShapeParameter> collection = [.. updateDrawingItem.Value.ObjectList.Select(dObj => dObj.ShapeParam.CloneParameter())];
                     list.AddRange(collection);
@@ -1024,11 +1024,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         matchedObjectParameter.UpdateOriginalObjects(updateDrawingItem.Value.ObjectList);
                     }
                     List<IShapeParameter> shapeParameters = [];
-                    updateDrawingItem.Value.ObjectList.ForEach(drawObject2 =>
+                    updateDrawingItem.Value.ObjectList.ForEach(otherDrawObject =>
                     {
-                        shapeParameters.Add(drawObject2.ShapeParam);
+                        shapeParameters.Add(otherDrawObject.ShapeParam);
                     });
-                    wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit(texts2, list, shapeParameters));
+                    wPFCadCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoDrawingPropertyEdit(texts, list, shapeParameters));
                 }
                 CurrentCanvas.DataModel.UpdateRTree();
             }

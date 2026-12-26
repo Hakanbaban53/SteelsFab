@@ -26,11 +26,11 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => false;
 
-        public static ArcTool GetArc(ArcParameter arcParameter0)
+        public static ArcTool GetArc(ArcParameter arcParameter)
         {
-            ArcTool arcTool = new(arcParameter0);
-            ArgumentNullException.ThrowIfNull(arcParameter0);
-            arcParameter0.CloneExtraPropertiesTo(arcTool.ArcParam);
+            ArcTool arcTool = new(arcParameter);
+            ArgumentNullException.ThrowIfNull(arcParameter);
+            arcParameter.CloneExtraPropertiesTo(arcTool.ArcParam);
             return arcTool;
         }
 
@@ -111,10 +111,10 @@ namespace SteelsFab.CadCam.Shared.Core
             UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
             ref UnitPoint reference = ref array[0];
             reference = PointHelper.GetRotatedPoint(ArcParam.StartPoint, referencePoint, degree);
-            ref UnitPoint reference2 = ref array[1];
-            reference2 = PointHelper.GetRotatedPoint(ArcParam.CenterPoint, referencePoint, degree);
-            ref UnitPoint reference3 = ref array[2];
-            reference3 = PointHelper.GetRotatedPoint(ArcParam.EndPoint, referencePoint, degree);
+            ref UnitPoint otherReference = ref array[1];
+            otherReference = PointHelper.GetRotatedPoint(ArcParam.CenterPoint, referencePoint, degree);
+            ref UnitPoint secondReference = ref array[2];
+            secondReference = PointHelper.GetRotatedPoint(ArcParam.EndPoint, referencePoint, degree);
             ShapeParam.Points = array;
         }
 
@@ -362,8 +362,8 @@ namespace SteelsFab.CadCam.Shared.Core
                     int quadrantStep;
                     for (quadrantStep = 90; num < ArcParam.EndAngle; num += quadrantStep)
                     {
-                        double angle2 = ConversionHelper.DegressToRadians(num);
-                        UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, angle2, ArcParam.Radius, roundToWhole: false);
+                        double otherAngle = ConversionHelper.DegressToRadians(num);
+                        UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, otherAngle, ArcParam.Radius, roundToWhole: false);
                         QuadrantSnapPoint quadrantSnapPoint = new(this, quadrantPoint);
                         list.Add(quadrantSnapPoint);
                     }

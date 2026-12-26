@@ -114,7 +114,7 @@ namespace SteelsFab.Desktop.Windows
                 return false;
             }
 
-            addPart2 = null!;
+            otherAddPart = null!;
             BevelOffset.ClearMaterialThicknessDetails();
             CommonCutLeadPatternSelectionHelper.ClearCommonCutPattern();
             camCanvas.IsAddPart = false;

@@ -20,18 +20,18 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         [ProtoMember(4)]
         private readonly Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>> _Dimensions;
 
-        private UndoRedoRotateCompositeDimension(double degree, UnitPoint referencePoint4)
+        private UndoRedoRotateCompositeDimension(double degree, UnitPoint referencePoint)
         {
             _Degree = degree;
-            _ReferencePoint = referencePoint4;
+            _ReferencePoint = referencePoint;
             _Dimensions = [];
         }
 
-        public UndoRedoRotateCompositeDimension(double degree, UnitPoint referencePoint, CompositeDimensionTool dimensionToolV70)
+        public UndoRedoRotateCompositeDimension(double degree, UnitPoint referencePoint, CompositeDimensionTool dimensionToolV)
             : this(degree, referencePoint)
         {
-            ArgumentNullException.ThrowIfNull(dimensionToolV70);
-            _Dimensions.Add(dimensionToolV70, CaptureOwnerDetails(dimensionToolV70));
+            ArgumentNullException.ThrowIfNull(dimensionToolV);
+            _Dimensions.Add(dimensionToolV, CaptureOwnerDetails(dimensionToolV));
         }
 
         public UndoRedoRotateCompositeDimension(double rotationAngle, UnitPoint referencePoint, IReadOnlyList<CompositeDimensionTool> compositeDimensions)

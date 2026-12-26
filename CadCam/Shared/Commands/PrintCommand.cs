@@ -67,10 +67,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             else
             {
                 drawObjects.AddRange(CurrentCanvas.DataModel.DrawingObjects);
-                IEnumerable<IDrawObject> objects2 = CurrentCanvas.DataModel.DimensionLayer.Objects;
-                if (!objects2.IsNullOrEmpty())
+                IEnumerable<IDrawObject> otherObjects = CurrentCanvas.DataModel.DimensionLayer.Objects;
+                if (!otherObjects.IsNullOrEmpty())
                 {
-                    drawObjects.AddRange(objects2);
+                    drawObjects.AddRange(otherObjects);
                 }
                 if (!CurrentCanvas.DataModel.BackgroundLayer.Objects.IsNullOrEmpty())
                 {

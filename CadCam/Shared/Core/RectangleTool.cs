@@ -29,9 +29,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new RectangleParameter(rectangleParameter);
         }
 
-        public static RectangleTool GetRectangle(RectangleParameter rectangleParameter0)
+        public static RectangleTool GetRectangle(RectangleParameter rectangleParameter)
         {
-            return new RectangleTool(rectangleParameter0);
+            return new RectangleTool(rectangleParameter);
         }
 
         protected override IDrawObject CloneMembers()

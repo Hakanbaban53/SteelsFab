@@ -11,7 +11,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         private DoubleProperty? doubleProperty;
 
-        private DoubleProperty? doubleProperty2;
+        private DoubleProperty? otherDoubleProperty;
 
         public UnitPointProperty StartPoint
         {
@@ -35,10 +35,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty RectangleHeight
         {
-            get => doubleProperty2 ?? throw new UnreachableException("RectangleHeight has no value.");
+            get => otherDoubleProperty ?? throw new UnreachableException("RectangleHeight has no value.");
             protected set
             {
-                doubleProperty2 = value;
+                otherDoubleProperty = value;
                 OnPropertyChanged(nameof(RectangleHeight));
             }
         }
@@ -61,58 +61,58 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             {
                 doubleProperty.ResetStatus();
             }
-            if (doubleProperty2 == null)
+            if (otherDoubleProperty == null)
             {
                 RectangleHeight = new DoubleProperty(rectangleHeightTextBox);
             }
             else
             {
-                doubleProperty2.ResetStatus();
+                otherDoubleProperty.ResetStatus();
             }
         }
 
-        protected virtual bool CanMoveFocusFromStartPointX(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromStartPointX(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromStartPointY(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromStartPointY(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromWidth(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromWidth(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Unlocked || RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked) && !RectangleWidth.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Unlocked || RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked) && !RectangleWidth.Value.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual void OnStartPointXLostFocus(TextBox textBox0)
+        protected virtual void OnStartPointXLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 StartPoint.UpdatePointX();
             }
         }
 
-        protected virtual void OnStartPointYLostFocus(TextBox textBox0)
+        protected virtual void OnStartPointYLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 StartPoint.UpdatePointY();
             }
         }
 
-        protected virtual void OnLengthLostFocus(TextBox textBox0)
+        protected virtual void OnLengthLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 RectangleWidth.UpdateValue();
             }
         }
 
-        protected virtual void OnWidthLostFocus(TextBox textBox0)
+        protected virtual void OnWidthLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 RectangleHeight.UpdateValue();
             }

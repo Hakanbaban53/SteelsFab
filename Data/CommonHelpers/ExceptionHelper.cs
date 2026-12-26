@@ -10,9 +10,9 @@ namespace SteelsFab.Data.CommonHelpers
     public static class ExceptionHelper
     {
         /// <summary>Records an exception and any nested causes.</summary>
-        public static void LogError(Exception exception0)
+        public static void LogError(Exception exception)
         {
-            ArgumentNullException.ThrowIfNull(exception0);
+            ArgumentNullException.ThrowIfNull(exception);
 
             try
             {
@@ -25,7 +25,7 @@ namespace SteelsFab.Data.CommonHelpers
                 }
                 using FileStream stream = new(logFilePath, FileMode.Create, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
-                string value = FormatException(exception0);
+                string value = FormatException(exception);
                 streamWriter.Write(value);
                 streamWriter.Flush();
                 streamWriter.Close();

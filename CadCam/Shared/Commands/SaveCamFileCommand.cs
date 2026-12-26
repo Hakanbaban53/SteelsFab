@@ -18,7 +18,7 @@ using MessageBoxResult = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxResu
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal partial class SaveCamFileCommand(CommonEnums.EApplicationMode eApplicationMode1) : BaseCommand
+    internal partial class SaveCamFileCommand(CommonEnums.EApplicationMode applicationMode) : BaseCommand
     {
         private string exportDirectory = "";
 
@@ -30,7 +30,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         public Func<string, bool>? SaveNesting { get; set; }
 
-        public CommonEnums.EApplicationMode ApplicationMode { get; set; } = eApplicationMode1;
+        public CommonEnums.EApplicationMode ApplicationMode { get; set; } = applicationMode;
 
         internal bool GCodeOnly { get; init; }
         internal bool ExportCurrentSheetOnly { get; init; }
@@ -94,27 +94,27 @@ namespace SteelsFab.CadCam.Shared.Commands
                 FileName = "",
                 InitialDirectory = initialDirectory
             };
-            using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
+            using (SaveFileDialogWithPreview otherSaveFileDialogWithPreview = saveFileDialogWithPreview)
             {
                 if (!ExportCurrentSheetOnly && parentCamCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
                 {
-                    saveFileDialogWithPreview2.IsExecuteDefaultConfirmSave = false;
-                    saveFileDialogWithPreview2.FuncCustomConfirmSave = ConfirmSave;
+                    otherSaveFileDialogWithPreview.IsExecuteDefaultConfirmSave = false;
+                    otherSaveFileDialogWithPreview.FuncCustomConfirmSave = ConfirmSave;
                 }
-                saveFileDialogWithPreview2.SetStockDestination(ApplicationExtensions.SheetStockHoldingDirectory(), blankSheet);
+                otherSaveFileDialogWithPreview.SetStockDestination(ApplicationExtensions.SheetStockHoldingDirectory(), blankSheet);
                 if (sheetInfo != null)
                 {
                     string unit = parentCamCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.EMeasurementUnit.MM ? "mm" : "in";
-                    saveFileDialogWithPreview2.SetOutputPreview(sheetInfo,
+                    otherSaveFileDialogWithPreview.SetOutputPreview(sheetInfo,
                         $"{sheetInfo.SheetSize.Width:0.###} × {sheetInfo.SheetSize.Height:0.###} {unit}");
                 }
-                if (!saveFileDialogWithPreview2.ShowForSave())
+                if (!otherSaveFileDialogWithPreview.ShowForSave())
                 {
                     return;
                 }
-                path = saveFileDialogWithPreview2.GetFilePath();
-                selectedFormat = saveFileDialogWithPreview2.SelectedFormat;
-                exportEssiOnly = saveFileDialogWithPreview2.ExportEssiOnly;
+                path = otherSaveFileDialogWithPreview.GetFilePath();
+                selectedFormat = otherSaveFileDialogWithPreview.SelectedFormat;
+                exportEssiOnly = otherSaveFileDialogWithPreview.ExportEssiOnly;
                 text = Path.GetExtension(path).ToUpperInvariant();
                 exportDirectory = Path.GetDirectoryName(path) ?? string.Empty;
             }
@@ -158,13 +158,13 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                     case ".PDF":
                         {
-                            ExportCamReportCommand generatePDFCommandV2 = new(ApplicationMode)
+                            ExportCamReportCommand otherGeneratePDFCommandV = new(ApplicationMode)
                             {
                                 IsQuickExport = true,
                                 ExportDirectory = exportDirectory,
                                 ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
                             };
-                            parentCamCanvas.SetCommand(generatePDFCommandV2);
+                            parentCamCanvas.SetCommand(otherGeneratePDFCommandV);
                             parentCamCanvas.CurrentCommand.Execute();
                             break;
                         }
@@ -452,7 +452,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending(fileInfo => fileInfo.Name);
             if (flag)
             {
-                source = source.Where(fileInfo2 => LeadingAsciiDigits().IsMatch(Path.GetFileName(fileInfo2.Name)));
+                source = source.Where(otherFileInfo => LeadingAsciiDigits().IsMatch(Path.GetFileName(otherFileInfo.Name)));
             }
             string[] numberedNames = [.. source.Select(file => Path.GetFileNameWithoutExtension(file.Name)).Where(HasTrailingDigits)];
             if (numberedNames.Length == 0)
@@ -460,8 +460,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 return -1;
             }
             int length = numberedNames[0].Length;
-            IEnumerable<string> source4 = numberedNames.Where(candidate => candidate.Length == length);
-            string lastName = source4.OrderBy(result => result).Last();
+            IEnumerable<string> otherSource = numberedNames.Where(candidate => candidate.Length == length);
+            string lastName = otherSource.OrderBy(result => result).Last();
             return ParseFileNumber(lastName, symbolBetweenFileNameAndNumber);
         }
 
@@ -551,20 +551,20 @@ namespace SteelsFab.CadCam.Shared.Commands
                 FileName = "",
                 InitialDirectory = initialDirectory
             };
-            using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
+            using (SaveFileDialogWithPreview otherSaveFileDialogWithPreview = saveFileDialogWithPreview)
             {
-                saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;
+                otherSaveFileDialogWithPreview.cmbFileTypes.IsEnabled = false;
                 if (sheetInfo == null)
                 {
-                    saveFileDialogWithPreview2.SetOutputPreview(camCanvas);
+                    otherSaveFileDialogWithPreview.SetOutputPreview(camCanvas);
                 }
                 else
                 {
-                    saveFileDialogWithPreview2.SetOutputPreview(sheetInfo);
+                    otherSaveFileDialogWithPreview.SetOutputPreview(sheetInfo);
                 }
-                if (saveFileDialogWithPreview2.ShowForSave())
+                if (otherSaveFileDialogWithPreview.ShowForSave())
                 {
-                    string filePath = saveFileDialogWithPreview2.GetFilePath();
+                    string filePath = otherSaveFileDialogWithPreview.GetFilePath();
                     exportDirectory = Path.GetDirectoryName(filePath) ?? string.Empty;
                     result = filePath;
                 }

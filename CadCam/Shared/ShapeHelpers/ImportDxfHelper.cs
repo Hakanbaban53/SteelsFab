@@ -26,7 +26,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         internal static List<CAMShapeTool> RetriveCamShapesFromFilePath(string path, bool reportInvalidFormat)
         {
             List<CAMShapeTool> camShapes = [];
-            CAMShapeTool? cAMShapeTool = RetriveCamShapeFromFilePath(path, out List<IDrawObject> drawObjects, keepExisting2: true, reportInvalidFormat);
+            CAMShapeTool? cAMShapeTool = RetriveCamShapeFromFilePath(path, out List<IDrawObject> drawObjects, otherKeepExisting: true, reportInvalidFormat);
             if (cAMShapeTool == null)
             {
                 return camShapes;
@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return camShapes;
         }
 
-        private static CAMShapeTool? RetriveCamShapeFromFilePath(string data, out List<IDrawObject> drawObjects, bool keepExisting2,
+        private static CAMShapeTool? RetriveCamShapeFromFilePath(string data, out List<IDrawObject> drawObjects, bool otherKeepExisting,
             bool reportInvalidFormat)
         {
             List<IDrawObject> list = reportInvalidFormat
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 : new DxfImportExport().Open(data, reportInvalidFormat: false);
             list = [.. list.FilterIdrawObjectsForInsertTool().Where(shape => shape.ObjectType is not
                 (CommonEnums.EShape.MText or CommonEnums.EShape.Text or CommonEnums.EShape.Insert or CommonEnums.EShape.Dimension))];
-            CAMShapeTool cAMShapeTool = new(drawObjects = CorrectContourCommand.CorrectShapesForCam(list), keepExisting2)
+            CAMShapeTool cAMShapeTool = new(drawObjects = CorrectContourCommand.CorrectShapesForCam(list), otherKeepExisting)
             {
                 Data = data
             };
@@ -70,19 +70,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 double num = 0.1 * CommonConstants.MMScan;
                 if (toleranceValue > num)
                 {
-                    CAMShapeTool cAMShapeTool3 = new(cAMShapeTool.GetDrawingObjects(), num, keepExisting: true)
+                    CAMShapeTool camShapeTool = new(cAMShapeTool.GetDrawingObjects(), num, keepExisting: true)
                     {
                         Data = cAMShapeTool.Data,
                         DrawingFillColor = cAMShapeTool.DrawingFillColor
                     };
-                    if (cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer == null)
+                    if (camShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
                     {
                         list = GetAutoCorrectDrawObjects(cAMShapeTool.GetDrawingObjects());
-                        CAMShapeTool cAMShapeTool5 = new(list, toleranceValue, keepExisting2)
+                        CAMShapeTool otherCamShapeTool = new(list, toleranceValue, otherKeepExisting)
                         {
                             Data = data
                         };
-                        return cAMShapeTool5;
+                        return otherCamShapeTool;
                     }
                 }
             }
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 return [];
             }
             List<CloseShapeTool> openShapes = OpenShapeHelper.GetOpenShapes([.. drawObjects.Where(drawObject => drawObject.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)]);
-            List<CloseShapeTool> markingShapes = MarkingHelper.GetMarkingShapes([.. drawObjects.Where(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.EOperationMode.Marking)]);
+            List<CloseShapeTool> markingShapes = MarkingHelper.GetMarkingShapes([.. drawObjects.Where(otherDrawObject => otherDrawObject.OperationMode.Mode == CommonEnums.EOperationMode.Marking)]);
             closedShape.AddRange(openShapes);
             closedShape.AddRange(markingShapes);
             List<CAMShapeTool> list = [];
@@ -141,12 +141,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     num--;
                     if (otherCloseShapes.Count > 0)
                     {
-                        List<CAMShapeTool> camShapes = GetCamShapes(otherCloseShapes.Where(contour2 => contour2.OperationMode.Mode == CommonEnums.EOperationMode.Cutting).ToList());
+                        List<CAMShapeTool> camShapes = GetCamShapes(otherCloseShapes.Where(otherContour => otherContour.OperationMode.Mode == CommonEnums.EOperationMode.Cutting).ToList());
                         if (camShapes.Count > 0)
                         {
                             foreach (CAMShapeTool item in camShapes.OrderBy(camShape => camShape.BoundingArea))
                             {
-                                List<CloseShapeTool> thirdCloseShapes = [.. otherCloseShapes.Where(contour3 => contour3.OperationMode.Mode == CommonEnums.EOperationMode.Marking)];
+                                List<CloseShapeTool> thirdCloseShapes = [.. otherCloseShapes.Where(secondContour => secondContour.OperationMode.Mode == CommonEnums.EOperationMode.Marking)];
                                 foreach (CloseShapeTool otherCloseShape in thirdCloseShapes)
                                 {
                                     if (item.BoundingBox.Contains(otherCloseShape.BoundingBox))
@@ -155,7 +155,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                         item.CAMShapeParam.MarkingShapes.Add(otherCloseShape);
                                     }
                                 }
-                                List<CloseShapeTool> fourthCloseShapes = [.. otherCloseShapes.Where(contour4 => contour4.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
+                                List<CloseShapeTool> fourthCloseShapes = [.. otherCloseShapes.Where(thirdContour => thirdContour.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape)];
                                 foreach (CloseShapeTool thirdCloseShape in fourthCloseShapes)
                                 {
                                     if (item.BoundingBox.Contains(thirdCloseShape.BoundingBox))
@@ -166,10 +166,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                 }
                                 list.Add(item);
                             }
-                            IEnumerable<CloseShapeTool> collection = otherCloseShapes.Where(contour5 => contour5.OperationMode.Mode == CommonEnums.EOperationMode.Marking);
-                            IEnumerable<CloseShapeTool> collection2 = otherCloseShapes.Where(contour6 => contour6.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
+                            IEnumerable<CloseShapeTool> collection = otherCloseShapes.Where(fourthContour => fourthContour.OperationMode.Mode == CommonEnums.EOperationMode.Marking);
+                            IEnumerable<CloseShapeTool> otherCollection = otherCloseShapes.Where(fifthContour => fifthContour.OperationMode.Mode == CommonEnums.EOperationMode.OpenShape);
                             list.Last().CAMShapeParam.MarkingShapes.AddRange(collection);
-                            list.Last().CAMShapeParam.OpenShapes.AddRange(collection2);
+                            list.Last().CAMShapeParam.OpenShapes.AddRange(otherCollection);
                         }
                     }
                 }
@@ -221,7 +221,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             List<CAMShapeTool> camShapes = [];
             foreach (List<CloseShapeTool> item in list)
             {
-                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(contour2 => contour2.OperationMode.Mode == CommonEnums.EOperationMode.Cutting).SelectMany(contour3 => contour3.CloseShapeParam.DrawingObjects)]);
+                CAMShapeTool? cAMShapeTool = CAMShapeTool.CreateCAMShape([.. item.Where(otherContour => otherContour.OperationMode.Mode == CommonEnums.EOperationMode.Cutting).SelectMany(secondContour => secondContour.CloseShapeParam.DrawingObjects)]);
                 if (cAMShapeTool != null)
                 {
                     if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
@@ -309,13 +309,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         }
                     }
                     List<IDrawObject> collection = ShapeHelper.SplitObject(empty, item);
-                    List<IDrawObject> collection2 = ShapeHelper.SplitObject(empty, drawObject);
+                    List<IDrawObject> otherCollection = ShapeHelper.SplitObject(empty, drawObject);
                     int num = secondDrawObjects.IndexOf(item);
                     int drawObjectIndex = firstDrawObjects.IndexOf(drawObject);
                     _ = secondDrawObjects.Remove(item);
                     secondDrawObjects.InsertRange(num, collection);
                     _ = firstDrawObjects.Remove(drawObject);
-                    firstDrawObjects.InsertRange(drawObjectIndex, collection2);
+                    firstDrawObjects.InsertRange(drawObjectIndex, otherCollection);
                     num = ShapeHelper.GetNextIndex(num, secondDrawObjects.Count);
                     secondDrawObjects = ShapeHelper.ReOrderShapes(num, secondDrawObjects);
                     drawObjectIndex = ShapeHelper.GetNextIndex(drawObjectIndex, firstDrawObjects.Count);
@@ -364,19 +364,19 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         }
                         else if (lineTool.LineParam.EndPoint.EqualsInPrecision(otherLine.LineParam.EndPoint, overlapTolerance))
                         {
-                            LineTool line2 = LineTool.GetLine(new LineParameter(otherLine.LineParam.StartPoint, lineTool.LineParam.StartPoint));
-                            list.Add(line2);
+                            LineTool secondLine = LineTool.GetLine(new LineParameter(otherLine.LineParam.StartPoint, lineTool.LineParam.StartPoint));
+                            list.Add(secondLine);
                             IDrawObject thirdDrawObject = lineTool.Clone();
                             list.Add(thirdDrawObject);
                         }
                         else
                         {
-                            LineTool line3 = LineTool.GetLine(new LineParameter(otherLine.LineParam.StartPoint, lineTool.LineParam.StartPoint));
-                            list.Add(line3);
+                            LineTool thirdLine = LineTool.GetLine(new LineParameter(otherLine.LineParam.StartPoint, lineTool.LineParam.StartPoint));
+                            list.Add(thirdLine);
                             IDrawObject fourthDrawObject = lineTool.Clone();
                             list.Add(fourthDrawObject);
-                            LineTool line4 = LineTool.GetLine(new LineParameter(lineTool.LineParam.EndPoint, otherLine.LineParam.EndPoint));
-                            list.Add(line4);
+                            LineTool fourthLine = LineTool.GetLine(new LineParameter(lineTool.LineParam.EndPoint, otherLine.LineParam.EndPoint));
+                            list.Add(fourthLine);
                         }
                         int num = firstDrawObjects.IndexOf(otherDrawObject);
                         _ = firstDrawObjects.Remove(otherDrawObject);
@@ -401,34 +401,34 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        private static void GetMissingSheetObjects(ref PossibleCloseShape possibleCloseShape0, ref List<IDrawObject> drawObjects, bool isReversed)
+        private static void GetMissingSheetObjects(ref PossibleCloseShape possibleCloseShape, ref List<IDrawObject> drawObjects, bool isReversed)
         {
-            for (int i = 0; i < possibleCloseShape0.SheetObjects.ToList().Count && i != possibleCloseShape0.SheetObjects.ToList().Count - 1; i++)
+            for (int i = 0; i < possibleCloseShape.SheetObjects.ToList().Count && i != possibleCloseShape.SheetObjects.ToList().Count - 1; i++)
             {
-                IDrawObject drawObject2 = possibleCloseShape0.SheetObjects[i];
-                int index = (i + 1) % possibleCloseShape0.SheetObjects.ToList().Count;
-                IDrawObject secondDrawObject = possibleCloseShape0.SheetObjects[index];
+                IDrawObject otherDrawObject = possibleCloseShape.SheetObjects[i];
+                int index = (i + 1) % possibleCloseShape.SheetObjects.ToList().Count;
+                IDrawObject secondDrawObject = possibleCloseShape.SheetObjects[index];
                 if (isReversed)
                 {
-                    if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, useFirstStart: false, useSecondStart: true))
+                    if (!ShapeHelper.IsObjectsConnected(otherDrawObject, secondDrawObject, useFirstStart: false, useSecondStart: true))
                     {
-                        IDrawObject? drawObject = ShapeHelper.FindConnectedShape(drawObject2, useFirstStart: false, useSecondStart: true, drawObjects);
+                        IDrawObject? drawObject = ShapeHelper.FindConnectedShape(otherDrawObject, useFirstStart: false, useSecondStart: true, drawObjects);
                         if (drawObject != null)
                         {
-                            possibleCloseShape0.SheetObjects.Insert(index, drawObject);
-                            possibleCloseShape0.AllObjects.Add(drawObject);
+                            possibleCloseShape.SheetObjects.Insert(index, drawObject);
+                            possibleCloseShape.AllObjects.Add(drawObject);
                             ArgumentNullException.ThrowIfNull(drawObjects);
                             _ = drawObjects.Remove(drawObject);
                         }
                     }
                 }
-                else if (!ShapeHelper.IsObjectsConnected(drawObject2, secondDrawObject, useFirstStart: true, useSecondStart: false))
+                else if (!ShapeHelper.IsObjectsConnected(otherDrawObject, secondDrawObject, useFirstStart: true, useSecondStart: false))
                 {
-                    IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(drawObject2, useFirstStart: true, useSecondStart: false, drawObjects);
+                    IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(otherDrawObject, useFirstStart: true, useSecondStart: false, drawObjects);
                     if (connectedShape != null)
                     {
-                        possibleCloseShape0.SheetObjects.Insert(index, connectedShape);
-                        possibleCloseShape0.AllObjects.Add(connectedShape);
+                        possibleCloseShape.SheetObjects.Insert(index, connectedShape);
+                        possibleCloseShape.AllObjects.Add(connectedShape);
                         _ = drawObjects.Remove(connectedShape);
                     }
                 }
@@ -517,14 +517,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 if (drawObject != null)
                 {
                     flag = true;
-                    CloseShapeObject closeShapeObject2 = new()
+                    CloseShapeObject secondCloseShapeObject = new()
                     {
                         Id = Guid.NewGuid().ToString(),
                         OuterObject = outerObject,
                         SheetObject = drawObject,
                         ConnectedAtSp = false
                     };
-                    CloseShapeObject otherCloseShapeObject = closeShapeObject2;
+                    CloseShapeObject otherCloseShapeObject = secondCloseShapeObject;
                     closeShapeObjects.Add(otherCloseShapeObject);
                     _ = firstDrawObjects.Remove(drawObject);
                 }
@@ -534,38 +534,38 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
             }
             List<PossibleCloseShape> possibleCloseShapes = [];
-            PossibleCloseShape possibleCloseShape2 = InitializePossibleCloseShape();
+            PossibleCloseShape otherPossibleCloseShape = InitializePossibleCloseShape();
             int num = 0;
             int index = 0;
             while (closeShapeObjects.ToList().Count > 0)
             {
                 bool hasChanged = false;
-                CloseShapeObject closeShapeObject3 = closeShapeObjects[index];
+                CloseShapeObject fourthCloseShapeObject = closeShapeObjects[index];
                 if (num == 0)
                 {
-                    possibleCloseShape2.OuterObjects.Add(closeShapeObject3.OuterObject);
-                    possibleCloseShape2.SheetObjects.Add(closeShapeObject3.SheetObject);
-                    possibleCloseShape2.AllObjects.Add(closeShapeObject3.OuterObject);
-                    possibleCloseShape2.AllObjects.Add(closeShapeObject3.SheetObject);
+                    otherPossibleCloseShape.OuterObjects.Add(fourthCloseShapeObject.OuterObject);
+                    otherPossibleCloseShape.SheetObjects.Add(fourthCloseShapeObject.SheetObject);
+                    otherPossibleCloseShape.AllObjects.Add(fourthCloseShapeObject.OuterObject);
+                    otherPossibleCloseShape.AllObjects.Add(fourthCloseShapeObject.SheetObject);
                     num++;
                 }
                 if (num <= 0)
                 {
                     continue;
                 }
-                if (closeShapeObject3.ConnectedAtSp)
+                if (fourthCloseShapeObject.ConnectedAtSp)
                 {
-                    IDrawObject outerObject2 = closeShapeObject3.OuterObject;
+                    IDrawObject otherOuterObject = fourthCloseShapeObject.OuterObject;
                     bool shouldContinue = true;
                     while (shouldContinue)
                     {
-                        IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(outerObject2, useFirstStart: false, useSecondStart: true, otherDrawObjects);
+                        IDrawObject? connectedShape = ShapeHelper.FindConnectedShape(otherOuterObject, useFirstStart: false, useSecondStart: true, otherDrawObjects);
                         if (connectedShape != null)
                         {
-                            possibleCloseShape2.OuterObjects.Add(connectedShape);
-                            possibleCloseShape2.AllObjects.Add(connectedShape);
-                            outerObject2 = connectedShape;
-                            IDrawObject secondDrawObject = possibleCloseShape2.SheetObjects.Last();
+                            otherPossibleCloseShape.OuterObjects.Add(connectedShape);
+                            otherPossibleCloseShape.AllObjects.Add(connectedShape);
+                            otherOuterObject = connectedShape;
+                            IDrawObject secondDrawObject = otherPossibleCloseShape.SheetObjects.Last();
                             if (!ShapeHelper.IsObjectsConnected(connectedShape, secondDrawObject, useFirstStart: false, useSecondStart: false))
                             {
                                 _ = otherDrawObjects.Remove(connectedShape);
@@ -581,17 +581,17 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 else
                 {
-                    IDrawObject otherFirstDrawObject = closeShapeObject3.OuterObject;
+                    IDrawObject otherFirstDrawObject = fourthCloseShapeObject.OuterObject;
                     bool shouldRepeat = true;
                     while (shouldRepeat)
                     {
                         IDrawObject? otherConnectedShape = ShapeHelper.FindConnectedShape(otherFirstDrawObject, useFirstStart: true, useSecondStart: false, otherDrawObjects);
                         if (otherConnectedShape != null)
                         {
-                            possibleCloseShape2.OuterObjects.Add(otherConnectedShape);
-                            possibleCloseShape2.AllObjects.Add(otherConnectedShape);
+                            otherPossibleCloseShape.OuterObjects.Add(otherConnectedShape);
+                            otherPossibleCloseShape.AllObjects.Add(otherConnectedShape);
                             otherFirstDrawObject = otherConnectedShape;
-                            IDrawObject otherSecondDrawObject = possibleCloseShape2.SheetObjects.Last();
+                            IDrawObject otherSecondDrawObject = otherPossibleCloseShape.SheetObjects.Last();
                             if (!ShapeHelper.IsObjectsConnected(otherConnectedShape, otherSecondDrawObject, useFirstStart: true, useSecondStart: true))
                             {
                                 _ = otherDrawObjects.Remove(otherConnectedShape);
@@ -607,22 +607,22 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
                 if (hasChanged)
                 {
-                    GetMissingSheetObjects(ref possibleCloseShape2, ref firstDrawObjects, closeShapeObject3.ConnectedAtSp);
-                    possibleCloseShapes.Add(possibleCloseShape2);
-                    _ = closeShapeObjects.Remove(closeShapeObject3);
+                    GetMissingSheetObjects(ref otherPossibleCloseShape, ref firstDrawObjects, fourthCloseShapeObject.ConnectedAtSp);
+                    possibleCloseShapes.Add(otherPossibleCloseShape);
+                    _ = closeShapeObjects.Remove(fourthCloseShapeObject);
                     num = 0;
                     index = 0;
-                    possibleCloseShape2 = InitializePossibleCloseShape();
+                    otherPossibleCloseShape = InitializePossibleCloseShape();
                     continue;
                 }
-                IDrawObject firstDrawObject = possibleCloseShape2.OuterObjects.Last();
-                _ = possibleCloseShape2.SheetObjects.Last();
+                IDrawObject firstDrawObject = otherPossibleCloseShape.OuterObjects.Last();
+                _ = otherPossibleCloseShape.SheetObjects.Last();
                 foreach (CloseShapeObject thirdCloseShapeObject in closeShapeObjects.ToList())
                 {
-                    if (!(thirdCloseShapeObject.Id == closeShapeObject3.Id))
+                    if (!(thirdCloseShapeObject.Id == fourthCloseShapeObject.Id))
                     {
                         bool isNextConnected = false;
-                        isNextConnected = (!closeShapeObject3.ConnectedAtSp) ? ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, useFirstStart: true, useSecondStart: false) : ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, useFirstStart: false, useSecondStart: true);
+                        isNextConnected = (!fourthCloseShapeObject.ConnectedAtSp) ? ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, useFirstStart: true, useSecondStart: false) : ShapeHelper.IsObjectsConnected(firstDrawObject, thirdCloseShapeObject.OuterObject, useFirstStart: false, useSecondStart: true);
                         if (!isNextConnected)
                         {
                             isNextConnected = firstDrawObject.Id == thirdCloseShapeObject.OuterObject.Id;
@@ -630,30 +630,30 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                         if (isNextConnected)
                         {
                             hasChanged = true;
-                            possibleCloseShape2.OuterObjects.Add(thirdCloseShapeObject.OuterObject);
-                            possibleCloseShape2.SheetObjects.Add(thirdCloseShapeObject.SheetObject);
-                            possibleCloseShape2.AllObjects.Add(thirdCloseShapeObject.OuterObject);
-                            possibleCloseShape2.AllObjects.Add(thirdCloseShapeObject.SheetObject);
-                            possibleCloseShapes.Add(possibleCloseShape2);
+                            otherPossibleCloseShape.OuterObjects.Add(thirdCloseShapeObject.OuterObject);
+                            otherPossibleCloseShape.SheetObjects.Add(thirdCloseShapeObject.SheetObject);
+                            otherPossibleCloseShape.AllObjects.Add(thirdCloseShapeObject.OuterObject);
+                            otherPossibleCloseShape.AllObjects.Add(thirdCloseShapeObject.SheetObject);
+                            possibleCloseShapes.Add(otherPossibleCloseShape);
                         }
                         if (hasChanged)
                         {
-                            GetMissingSheetObjects(ref possibleCloseShape2, ref firstDrawObjects, closeShapeObject3.ConnectedAtSp);
-                            _ = closeShapeObjects.Remove(closeShapeObject3);
+                            GetMissingSheetObjects(ref otherPossibleCloseShape, ref firstDrawObjects, fourthCloseShapeObject.ConnectedAtSp);
+                            _ = closeShapeObjects.Remove(fourthCloseShapeObject);
                             _ = closeShapeObjects.Remove(thirdCloseShapeObject);
                             num = 0;
                             index = 0;
-                            possibleCloseShape2 = InitializePossibleCloseShape();
+                            otherPossibleCloseShape = InitializePossibleCloseShape();
                             break;
                         }
                     }
                 }
                 if (!hasChanged)
                 {
-                    _ = closeShapeObjects.Remove(closeShapeObject3);
+                    _ = closeShapeObjects.Remove(fourthCloseShapeObject);
                     num = 0;
                     index = 0;
-                    possibleCloseShape2 = InitializePossibleCloseShape();
+                    otherPossibleCloseShape = InitializePossibleCloseShape();
                 }
             }
             List<CloseShapeTool> closeShapes = [];

@@ -16,15 +16,15 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         public DiameterDimensionParameter DiameterDimensionParameter => (DiameterDimensionParameter)ShapeParam;
 
-        public DiameterDimensionTool(DiameterDimensionParameter diameterDimensionParameter0)
+        public DiameterDimensionTool(DiameterDimensionParameter diameterDimensionParameter)
         {
-            ShapeParam = diameterDimensionParameter0;
+            ShapeParam = diameterDimensionParameter;
             SetDimensionType(CommonEnums.DimensionType.Diameter);
         }
 
-        public static CompositeDimensionTool GetDimesion(DiameterDimensionParameter diameterDimensionParameter0)
+        public static CompositeDimensionTool GetDimesion(DiameterDimensionParameter diameterDimensionParameter)
         {
-            return new DiameterDimensionTool(diameterDimensionParameter0);
+            return new DiameterDimensionTool(diameterDimensionParameter);
         }
 
         protected override IDrawObject CloneMembers()

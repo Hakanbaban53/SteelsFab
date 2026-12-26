@@ -14,11 +14,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcEditRectangleInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcEditRectangleInputControl(CommandEnums.CommandStatusExtended commandStatusExtended)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatusExtended);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

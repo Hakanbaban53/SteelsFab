@@ -372,7 +372,7 @@ namespace SteelsFab.CadCam.Shared.Core
     }
 
     [ProtoContract(SkipConstructor = true)]
-    internal partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers0, bool isSelectable) : ICanvasLayer
+    internal partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers, bool isSelectable) : ICanvasLayer
     {
         [ProtoMember(2, AsReference = true)]
         private List<IDrawObject> mlstIdrawObjects = [];
@@ -392,7 +392,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         [field: ProtoMember(11)]
         [LegacyName("_Type")]
-        public CommonEnums.CanvasLayers Type { get; } = canvasLayers0;
+        public CommonEnums.CanvasLayers Type { get; } = canvasLayers;
 
         public IEnumerable<IDrawObject> Objects => mlstIdrawObjects;
 

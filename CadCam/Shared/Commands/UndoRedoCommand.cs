@@ -2,9 +2,9 @@ using SteelsFab.CadCam.Shared.Core;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal class UndoRedoCommand(CommonEnums.ECommandType eCommandType1) : BaseCommand
+    internal class UndoRedoCommand(CommonEnums.ECommandType commandType) : BaseCommand
     {
-        public CommonEnums.ECommandType ParentCommandType { get; set; } = eCommandType1;
+        public CommonEnums.ECommandType ParentCommandType { get; set; } = commandType;
 
         public override void Execute()
         {

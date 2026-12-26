@@ -51,14 +51,14 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new PolyLineParameter(polyLineParameter);
         }
 
-        private PolyLineTool(UnitPoint[] points3)
+        private PolyLineTool(UnitPoint[] points)
         {
-            ShapeParam = new PolyLineParameter(points3);
+            ShapeParam = new PolyLineParameter(points);
         }
 
-        public static PolyLineTool GetPolyLine(PolyLineParameter polyLineParameter0)
+        public static PolyLineTool GetPolyLine(PolyLineParameter polyLineParameter)
         {
-            return new PolyLineTool(polyLineParameter0);
+            return new PolyLineTool(polyLineParameter);
         }
 
         public static PolyLineTool GetPolyLine(UnitPoint[] unitPoints)
@@ -241,14 +241,14 @@ namespace SteelsFab.CadCam.Shared.Core
             for (int i = 0; i < num; i++)
             {
                 LineParameter line = list[i];
-                LineParameter line2 = list[i + 1];
-                OffsetHelper.MeetLines(ref line, ref line2, changeLine1StartPoint: false, changeLine2StartPoint: true);
+                LineParameter otherLine = list[i + 1];
+                OffsetHelper.MeetLines(ref line, ref otherLine, changeLine1StartPoint: false, changeLine2StartPoint: true);
             }
             if (points[0].IsConnected(points.Last()))
             {
-                LineParameter line3 = list.Last();
-                LineParameter line4 = list[0];
-                OffsetHelper.MeetLines(ref line3, ref line4, changeLine1StartPoint: false, changeLine2StartPoint: true);
+                LineParameter secondLine = list.Last();
+                LineParameter thirdLine = list[0];
+                OffsetHelper.MeetLines(ref secondLine, ref thirdLine, changeLine1StartPoint: false, changeLine2StartPoint: true);
             }
             List<UnitPoint> unitPoints = [];
             for (int i = 0; i <= num; i++)
@@ -354,9 +354,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static List<IDrawObject> GetLines(IEnumerable<UnitPoint> ienumerable0)
+        public static List<IDrawObject> GetLines(IEnumerable<UnitPoint> items)
         {
-            return GetLines([.. ienumerable0]);
+            return GetLines([.. items]);
         }
 
         public static List<IDrawObject> GetLines(UnitPoint[] unitPoints)

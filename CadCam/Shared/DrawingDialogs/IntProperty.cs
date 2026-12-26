@@ -35,9 +35,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public IntProperty(TextBox textBox1)
+        public IntProperty(TextBox textBox)
         {
-            TextBox = textBox1;
+            TextBox = textBox;
             Status = CommandEnums.InputPropertyStatus.Unlocked;
         }
 
@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus1)
+        public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus)
         {
-            Status = inputPropertyStatus1;
+            Status = inputPropertyStatus;
         }
 
         public virtual void SetValue(int newValue)

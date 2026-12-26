@@ -27,9 +27,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = textMarkParameters;
         }
 
-        public static TextMarkTool GetTextmarkShape(TextMarkParameters textMarkParameters0)
+        public static TextMarkTool GetTextmarkShape(TextMarkParameters textMarkParameters)
         {
-            return new TextMarkTool(textMarkParameters0);
+            return new TextMarkTool(textMarkParameters);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)

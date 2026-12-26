@@ -10,20 +10,20 @@ namespace SteelsFab.CadCam.CAM.Lead
 {
     internal static class LeadSelectionHelper
     {
-        public static SelectedLeadPoint? GetLeadPoint(CamCanvas? wpfcamCanvas0, UnitPoint unitPoint)
+        public static SelectedLeadPoint? GetLeadPoint(CamCanvas? camCanvas, UnitPoint unitPoint)
         {
-            return wpfcamCanvas0 is null ? null : GetLeadPoint(wpfcamCanvas0, wpfcamCanvas0.ToolPath, unitPoint);
+            return camCanvas is null ? null : GetLeadPoint(camCanvas, camCanvas.ToolPath, unitPoint);
         }
 
-        public static SelectedLeadPoint? GetLeadPoint(CamCanvas? wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint)
+        public static SelectedLeadPoint? GetLeadPoint(CamCanvas? camCanvas, ToolPath toolPath, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(toolPath0);
-            if (wpfcamCanvas0 == null || toolPath0.Count < 2)
+            ArgumentNullException.ThrowIfNull(toolPath);
+            if (camCanvas == null || toolPath.Count < 2)
             {
                 return null;
             }
 
-            foreach (LeadPoint lead in toolPath0)
+            foreach (LeadPoint lead in toolPath)
             {
                 if (lead is not { LeadInObject: not null, LeadOutObject: not null })
                 {
@@ -33,18 +33,18 @@ namespace SteelsFab.CadCam.CAM.Lead
                 SelectedLeadPoint? selection;
                 if (GetChildren(lead) is { } children)
                 {
-                    selection = FindChildLeadGeometry(wpfcamCanvas0, toolPath0, lead, children, unitPoint);
+                    selection = FindChildLeadGeometry(camCanvas, toolPath, lead, children, unitPoint);
                 }
                 else if (lead is MarkingShapeLeadPoint)
                 {
-                    selection = HitsDrawing(lead, wpfcamCanvas0, unitPoint)
-                        ? CreateSelection(toolPath0, lead, leadOut: false) : null;
+                    selection = HitsDrawing(lead, camCanvas, unitPoint)
+                        ? CreateSelection(toolPath, lead, leadOut: false) : null;
                 }
                 else
                 {
-                    bool hitLeadIn = HitsPiercingHole(lead, unitPoint) || lead.RequireLeadInObject().PointInObject(wpfcamCanvas0, unitPoint);
-                    selection = hitLeadIn || lead.RequireLeadOutObject().PointInObject(wpfcamCanvas0, unitPoint)
-                        ? CreateSelection(toolPath0, lead, leadOut: !hitLeadIn) : null;
+                    bool hitLeadIn = HitsPiercingHole(lead, unitPoint) || lead.RequireLeadInObject().PointInObject(camCanvas, unitPoint);
+                    selection = hitLeadIn || lead.RequireLeadOutObject().PointInObject(camCanvas, unitPoint)
+                        ? CreateSelection(toolPath, lead, leadOut: !hitLeadIn) : null;
                 }
 
                 if (selection != null)
@@ -56,32 +56,32 @@ namespace SteelsFab.CadCam.CAM.Lead
             return null;
         }
 
-        public static SelectedLeadPoint? GetLeadPointBasedOnLeadDrawingObjects(CamCanvas? wpfcamCanvas0, UnitPoint unitPoint)
+        public static SelectedLeadPoint? GetLeadPointBasedOnLeadDrawingObjects(CamCanvas? camCanvas, UnitPoint unitPoint)
         {
-            return wpfcamCanvas0 is null ? null : GetLeadPointBasedOnLeadDrawingObjects(wpfcamCanvas0, wpfcamCanvas0.ToolPath, unitPoint);
+            return camCanvas is null ? null : GetLeadPointBasedOnLeadDrawingObjects(camCanvas, camCanvas.ToolPath, unitPoint);
         }
 
-        public static SelectedLeadPoint? GetLeadPointBasedOnLeadDrawingObjects(CamCanvas? wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint)
+        public static SelectedLeadPoint? GetLeadPointBasedOnLeadDrawingObjects(CamCanvas? camCanvas, ToolPath toolPath, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(toolPath0);
-            return wpfcamCanvas0 != null && toolPath0.Count >= 2
-                ? FindDrawingGeometry(wpfcamCanvas0, toolPath0, unitPoint, skipOrigin: true) : null;
+            ArgumentNullException.ThrowIfNull(toolPath);
+            return camCanvas != null && toolPath.Count >= 2
+                ? FindDrawingGeometry(camCanvas, toolPath, unitPoint, skipOrigin: true) : null;
         }
 
-        public static SelectedLeadPoint? GetLeadPointBasedOnPiercingHole(CamCanvas? wpfcamCanvas0, UnitPoint unitPoint)
+        public static SelectedLeadPoint? GetLeadPointBasedOnPiercingHole(CamCanvas? camCanvas, UnitPoint unitPoint)
         {
-            return wpfcamCanvas0 is null ? null : GetLeadPointBasedOnPiercingHole(wpfcamCanvas0, wpfcamCanvas0.ToolPath, unitPoint);
+            return camCanvas is null ? null : GetLeadPointBasedOnPiercingHole(camCanvas, camCanvas.ToolPath, unitPoint);
         }
 
-        public static SelectedLeadPoint? GetLeadPointBasedOnPiercingHole(CamCanvas? wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint)
+        public static SelectedLeadPoint? GetLeadPointBasedOnPiercingHole(CamCanvas? camCanvas, ToolPath toolPath, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(toolPath0);
-            if (wpfcamCanvas0 == null || toolPath0.Count < 2)
+            ArgumentNullException.ThrowIfNull(toolPath);
+            if (camCanvas == null || toolPath.Count < 2)
             {
                 return null;
             }
 
-            foreach (LeadPoint lead in toolPath0)
+            foreach (LeadPoint lead in toolPath)
             {
                 if (lead is null or OriginLeadPoint)
                 {
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     for (int index = 0; index < children.Count; index++)
                     {
                         if (HitsPiercingHole(children[index], unitPoint)
-                            && CreateSelection(toolPath0, lead, leadOut: false, index) is { } selection)
+                            && CreateSelection(toolPath, lead, leadOut: false, index) is { } selection)
                         {
                             return selection;
                         }
@@ -101,7 +101,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
                 else if (HitsPiercingHole(lead, unitPoint))
                 {
-                    return CreateSelection(toolPath0, lead, leadOut: false);
+                    return CreateSelection(toolPath, lead, leadOut: false);
                 }
             }
 
@@ -139,29 +139,29 @@ namespace SteelsFab.CadCam.CAM.Lead
             return new ShapeFinder.ShapeHit(geometry, point, part, 0, !contour.IsOuterShape, type, sideContour);
         }
 
-        public static SelectedLeadPoint? ConvertLeadPointToSelectedLeadPoint(SelectedLeadPoint? selectedLeadPoint0, LeadPoint leadPoint, ToolPath toolPath0, CamCanvas wpfcamCanvas0)
+        public static SelectedLeadPoint? ConvertLeadPointToSelectedLeadPoint(SelectedLeadPoint? selectedLeadPoint, LeadPoint leadPoint, ToolPath toolPath, CamCanvas camCanvas)
         {
             ArgumentNullException.ThrowIfNull(leadPoint);
-            ArgumentNullException.ThrowIfNull(toolPath0);
-            if (selectedLeadPoint0 == null)
+            ArgumentNullException.ThrowIfNull(toolPath);
+            if (selectedLeadPoint == null)
             {
                 return null;
             }
 
             if (GetChildren(leadPoint) is not { } children
-                || !MatchesParentType(selectedLeadPoint0.OriginalLeadPoint, leadPoint))
+                || !MatchesParentType(selectedLeadPoint.OriginalLeadPoint, leadPoint))
             {
-                return CreateSelection(toolPath0, leadPoint, selectedLeadPoint0.IsLeadOutSelected);
+                return CreateSelection(toolPath, leadPoint, selectedLeadPoint.IsLeadOutSelected);
             }
 
-            if (selectedLeadPoint0.ChildLeadPoint is not { } edited)
+            if (selectedLeadPoint.ChildLeadPoint is not { } edited)
             {
                 return null;
             }
 
             bool matchBevelEdge = leadPoint is BevelCloseShapeLeadPoint bevel && HasSeparateBevelEdges(bevel);
             if (leadPoint is BevelCloseShapeLeadPoint
-                && (selectedLeadPoint0.LeadPoint is not BevelCloseShapeLeadPoint sourceBevel
+                && (selectedLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint sourceBevel
                     || matchBevelEdge != HasSeparateBevelEdges(sourceBevel)))
             {
                 return null;
@@ -182,11 +182,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                     AutoOrderedCommonCutCloseShapeLeadPoint { IsSliceCut: true } => ShapeHelper.SharesAnyFamily(
                         edited.OriginalDrawObject as CloseShapeTool, candidate.OriginalDrawObject as CloseShapeTool),
                     AutoOrderedCommonCutCloseShapeLeadPoint => LeadHelper.AreOnSameEdges(edited, candidate),
-                    _ => MatchesSegment(selectedLeadPoint0, leadPoint, edited, candidate, wpfcamCanvas0)
+                    _ => MatchesSegment(selectedLeadPoint, leadPoint, edited, candidate, camCanvas)
                 };
                 if (matches)
                 {
-                    return CreateSelection(toolPath0, leadPoint, selectedLeadPoint0.IsLeadOutSelected, index);
+                    return CreateSelection(toolPath, leadPoint, selectedLeadPoint.IsLeadOutSelected, index);
                 }
             }
 
@@ -212,20 +212,20 @@ namespace SteelsFab.CadCam.CAM.Lead
                         && LeadHelper.TryFindMatchingLeadOnContour(candidate, sourceContour, targetContour, originalChild.LeadInPoint, canvas));
         }
 
-        public static SelectedLeadPoint? FindLeadPointBasedOnLeadPointOnly(CamCanvas wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint)
+        public static SelectedLeadPoint? FindLeadPointBasedOnLeadPointOnly(CamCanvas camCanvas, ToolPath toolPath, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            ArgumentNullException.ThrowIfNull(toolPath0);
-            return FindDrawingGeometry(wpfcamCanvas0, toolPath0, unitPoint, skipOrigin: false);
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            ArgumentNullException.ThrowIfNull(toolPath);
+            return FindDrawingGeometry(camCanvas, toolPath, unitPoint, skipOrigin: false);
         }
 
-        public static LeadPoint? FindBevelCloseShapeLeadpointBasedOnMousepoint(CamCanvas wpfcamCanvas0, BevelCuttingType bevelCuttingType0, UnitPoint unitPoint)
+        public static LeadPoint? FindBevelCloseShapeLeadpointBasedOnMousepoint(CamCanvas camCanvas, BevelCuttingType bevelCuttingType, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            foreach (LeadPoint lead in wpfcamCanvas0.ToolPath)
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            foreach (LeadPoint lead in camCanvas.ToolPath)
             {
-                if (lead is BevelCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } && lead.Type == bevelCuttingType0
-                    && contour.CloseShapeParam.DrawingObjects.Any(edge => edge.PointInObject(wpfcamCanvas0, unitPoint)))
+                if (lead is BevelCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } && lead.Type == bevelCuttingType
+                    && contour.CloseShapeParam.DrawingObjects.Any(edge => edge.PointInObject(camCanvas, unitPoint)))
                 {
                     return lead;
                 }

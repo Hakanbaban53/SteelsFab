@@ -7,17 +7,17 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static class ErrorToolFactory
     {
 
-        public static IReadOnlyList<IntersectionErrorTool> CreateIntersectionErrorToolsV7(IntersectionErrorToolData intersectionErrorToolData0)
+        public static IReadOnlyList<IntersectionErrorTool> CreateIntersectionErrorToolsV7(IntersectionErrorToolData intersectionErrorToolData)
         {
             List<IntersectionErrorTool> list = [];
-            System.ArgumentNullException.ThrowIfNull(intersectionErrorToolData0);
-            IDrawObject drawingObject = intersectionErrorToolData0.ShapesToCheck.First();
-            IDrawObject intersectingDrawingObject = intersectionErrorToolData0.ShapesToCheck.Last();
-            ConnectionStatus targetObjectConnectionStatus = intersectionErrorToolData0.GetTargetObjectConnectionStatus();
-            ConnectionStatus intersectingObjectConnectionStatus = intersectionErrorToolData0.GetIntersectingObjectConnectionStatus();
-            for (int i = 0; i < intersectionErrorToolData0.IntersectionPoints.Count; i++)
+            System.ArgumentNullException.ThrowIfNull(intersectionErrorToolData);
+            IDrawObject drawingObject = intersectionErrorToolData.ShapesToCheck.First();
+            IDrawObject intersectingDrawingObject = intersectionErrorToolData.ShapesToCheck.Last();
+            ConnectionStatus targetObjectConnectionStatus = intersectionErrorToolData.GetTargetObjectConnectionStatus();
+            ConnectionStatus intersectingObjectConnectionStatus = intersectionErrorToolData.GetIntersectingObjectConnectionStatus();
+            for (int i = 0; i < intersectionErrorToolData.IntersectionPoints.Count; i++)
             {
-                IntersectionErrorTool errorTool = IntersectionErrorTool.GetErrorTool(new IntersectionErrorParameter(intersectionErrorToolData0.IntersectionPoints[i], drawingObject, intersectingDrawingObject, targetObjectConnectionStatus, intersectingObjectConnectionStatus));
+                IntersectionErrorTool errorTool = IntersectionErrorTool.GetErrorTool(new IntersectionErrorParameter(intersectionErrorToolData.IntersectionPoints[i], drawingObject, intersectingDrawingObject, targetObjectConnectionStatus, intersectingObjectConnectionStatus));
                 if (errorTool != null)
                 {
                     list.Add(errorTool);
@@ -26,10 +26,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static IReadOnlyList<ConnectionErrorTool>? CreateConnectionErrorToolV7(ConnectionErrorToolData connectionErrorToolData0)
+        public static IReadOnlyList<ConnectionErrorTool>? CreateConnectionErrorToolV7(ConnectionErrorToolData connectionErrorToolData)
         {
-            System.ArgumentNullException.ThrowIfNull(connectionErrorToolData0);
-            ConnectionErrorTool errorTool = ConnectionErrorTool.GetErrorTool(new ConnectionErrorParameter(connectionErrorToolData0.DisConnectedPointType, connectionErrorToolData0.TargetPoint, connectionErrorToolData0.ShapesToCheck.First(), connectionErrorToolData0.ConnectionStatus));
+            System.ArgumentNullException.ThrowIfNull(connectionErrorToolData);
+            ConnectionErrorTool errorTool = ConnectionErrorTool.GetErrorTool(new ConnectionErrorParameter(connectionErrorToolData.DisConnectedPointType, connectionErrorToolData.TargetPoint, connectionErrorToolData.ShapesToCheck.First(), connectionErrorToolData.ConnectionStatus));
             if (errorTool == null)
             {
                 return null;
@@ -38,10 +38,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static IReadOnlyList<OverlapErrorTool>? CreateOverlappingErrorToolV7(OverlapErrorToolData overlapErrorToolData0)
+        public static IReadOnlyList<OverlapErrorTool>? CreateOverlappingErrorToolV7(OverlapErrorToolData overlapErrorToolData)
         {
-            System.ArgumentNullException.ThrowIfNull(overlapErrorToolData0);
-            OverlapErrorTool errorTool = OverlapErrorTool.GetErrorTool(new OverlapErrorParameter(overlapErrorToolData0.IsFullOverlap, overlapErrorToolData0.TargetPoint, overlapErrorToolData0.ShapesToCheck.First(), overlapErrorToolData0.ShapesToCheck.Last()));
+            System.ArgumentNullException.ThrowIfNull(overlapErrorToolData);
+            OverlapErrorTool errorTool = OverlapErrorTool.GetErrorTool(new OverlapErrorParameter(overlapErrorToolData.IsFullOverlap, overlapErrorToolData.TargetPoint, overlapErrorToolData.ShapesToCheck.First(), overlapErrorToolData.ShapesToCheck.Last()));
             if (errorTool == null)
             {
                 return null;
@@ -50,11 +50,11 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static IReadOnlyList<MultipleParentErrorTool> CreateMultipleParentErrorToolsV7(MultipleParentErrorToolData multipleParentErrorToolData0)
+        public static IReadOnlyList<MultipleParentErrorTool> CreateMultipleParentErrorToolsV7(MultipleParentErrorToolData multipleParentErrorToolData)
         {
             List<MultipleParentErrorTool> list = [];
-            System.ArgumentNullException.ThrowIfNull(multipleParentErrorToolData0);
-            MultipleParentErrorTool errorTool = MultipleParentErrorTool.GetErrorTool(new MultipleParentErrorParameter(multipleParentErrorToolData0.ShapesToCheck));
+            System.ArgumentNullException.ThrowIfNull(multipleParentErrorToolData);
+            MultipleParentErrorTool errorTool = MultipleParentErrorTool.GetErrorTool(new MultipleParentErrorParameter(multipleParentErrorToolData.ShapesToCheck));
             if (errorTool != null)
             {
                 list.Add(errorTool);

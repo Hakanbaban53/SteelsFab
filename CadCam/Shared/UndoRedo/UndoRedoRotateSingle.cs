@@ -47,7 +47,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             double degree = (360.0 - _degree) % 360.0;
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? _shapeId.Contains(drawObject2.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(otherDrawObject => (otherDrawObject is not CAMShapeTool camShape) ? _shapeId.Contains(otherDrawObject.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
@@ -74,7 +74,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(drawObject2 => (drawObject2 is not CAMShapeTool camShape) ? _shapeId.Contains(drawObject2.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(otherDrawObject => (otherDrawObject is not CAMShapeTool camShape) ? _shapeId.Contains(otherDrawObject.Id, StringComparison.Ordinal) : _shapeId.Contains(camShape.UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;

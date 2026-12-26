@@ -196,8 +196,8 @@ namespace SteelsFab.CadCam.Shared.Core
             try
             {
                 List<IDrawObject> layerObjects = [.. EnumerateLayerObjects(drawObjects)];
-                bool needs2007 = unicodeText || layerObjects.Any(shape => shape.DxfEntityColor?.Rgb != null || shape.DxfLayerColor?.Rgb != null);
-                DxfDocument dxfDocument = needs2007 ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
+                bool needs = unicodeText || layerObjects.Any(shape => shape.DxfEntityColor?.Rgb != null || shape.DxfLayerColor?.Rgb != null);
+                DxfDocument dxfDocument = needs ? new DxfDocument(DxfVersion.AutoCad2007) : new DxfDocument();
                 dxfDocument.BuildDimensionBlocks = false;
                 dxfDocument.DrawingVariables.InsUnits = ProjectDrawingUnits;
                 dxfDocument.DrawingVariables.LtScale = 1;
@@ -659,18 +659,18 @@ namespace SteelsFab.CadCam.Shared.Core
             return result;
         }
 
-        internal static IDrawObject DrawPointDXF(Entity entity0)
+        internal static IDrawObject DrawPointDXF(Entity entity)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            Point point = (Point)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            Point point = (Point)entity;
             // POINT uses world coordinates even when its extrusion direction differs.
             return ShapeFactory.CreateShape(CommonEnums.EShape.Point, new PointParameter(point.X, point.Y, point.Thickness), point.Color);
         }
 
-        internal static IDrawObject DrawLineDXF(Entity entity0)
+        internal static IDrawObject DrawLineDXF(Entity entity)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            Line line = (Line)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            Line line = (Line)entity;
             IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line,
                 new LineParameter(new UnitPoint(line.StartX, line.StartY), new UnitPoint(line.EndX, line.EndY)), line.Color);
             ApplyMarkingGroup(line.Comment, shape);
@@ -691,10 +691,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static IDrawObject DrawArcDXF(Entity entity0)
+        internal static IDrawObject DrawArcDXF(Entity entity)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            Arc arc = (Arc)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            Arc arc = (Arc)entity;
             (UnitPoint center, double startAngle, double endAngle) = DxfGeometry.ReadArc(arc);
             ArcParameter parameters = new(center, arc.Radius, startAngle, endAngle);
             IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, parameters, arc.Color);
@@ -702,10 +702,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return shape;
         }
 
-        internal static IDrawObject DrawCircleDXF(Entity entity0)
+        internal static IDrawObject DrawCircleDXF(Entity entity)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            Circle circle = (Circle)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            Circle circle = (Circle)entity;
             UnitPoint center = DxfGeometry.ReadCenter(circle.X, circle.Y, circle.ExtrusionX, circle.ExtrusionY, circle.ExtrusionZ);
             return ShapeFactory.CreateShape(CommonEnums.EShape.Circle, new CircleParameter(center, circle.Radius), circle.Color);
         }
@@ -718,10 +718,10 @@ namespace SteelsFab.CadCam.Shared.Core
                 polyline.Color, "POLYLINE", polyline.SourceLine));
         }
 
-        internal static IReadOnlyList<IDrawObject> DrawLWPolyLineDxfNew(Entity entity0)
+        internal static IReadOnlyList<IDrawObject> DrawLWPolyLineDxfNew(Entity entity)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            LWPolyLine polyline = (LWPolyLine)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            LWPolyLine polyline = (LWPolyLine)entity;
             return ReadPolylineSegments(polyline.Vertices, polyline.PolyLineFlag, polyline.ExtrusionZ, polyline.Color,
                 "LWPOLYLINE", polyline.SourceLine);
         }
@@ -867,10 +867,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static IDrawObject DrawEllipseDxf(Entity entity0)
+        internal static IDrawObject DrawEllipseDxf(Entity entity)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            Ellipse ellipse = (Ellipse)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            Ellipse ellipse = (Ellipse)entity;
             UnitPoint center = new(ellipse.StartX, ellipse.StartY);
             double majorRadius = double.Hypot(ellipse.EndX, ellipse.EndY);
             double rotation = MathHelper.NormalizeAngle(Math.Atan2(ellipse.EndY, ellipse.EndX) * (180 / Math.PI));
@@ -893,10 +893,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static IDrawObject? DrawTextDxf(Entity entity0, bool legacyTextPlacement)
+        internal static IDrawObject? DrawTextDxf(Entity entity, bool legacyTextPlacement)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            Text text = (Text)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            Text text = (Text)entity;
             string textString = text.TextString;
             UnitPoint point = new(text.X, text.Y);
             UnitPoint unitPoint = new(text.SecondAlignmentX, text.SecondAlignmentY);
@@ -917,13 +917,13 @@ namespace SteelsFab.CadCam.Shared.Core
                 XScaleFactor = text.XScaleFactor,
                 FontSize = text.Height
             };
-            TextParameter textParameter2 = textParameter;
-            textParameter2.Text = Common.DecodeEncodedNonAsciiCharacters(textString);
+            TextParameter otherTextParameter = textParameter;
+            otherTextParameter.Text = Common.DecodeEncodedNonAsciiCharacters(textString);
             if (!legacyTextPlacement)
             {
-                textParameter2.ShiftFirstPointToFourthPoint();
+                otherTextParameter.ShiftFirstPointToFourthPoint();
             }
-            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter2, text.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, otherTextParameter, text.Color);
         }
 
         internal static IDrawObject? DrawMTextDxf(Entity entity, bool legacyTextPlacement)
@@ -953,9 +953,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return ShapeFactory.CreateShape(CommonEnums.EShape.MText, parameter, text.Color);
         }
 
-        internal static IDrawObject? DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables? tables0, bool legacyTextPlacement)
+        internal static IDrawObject? DrawDimensionDXF(Entity entity, Blocks blocks, Tables? tables, bool legacyTextPlacement)
         {
-            if (entity0 is not Dimension dimension)
+            if (entity is not Dimension dimension)
             {
                 return null;
             }
@@ -973,8 +973,8 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (!string.IsNullOrEmpty(dimension.BlockName))
             {
-                ArgumentNullException.ThrowIfNull(blocks0);
-                foreach (Block item in blocks0.GetChildren())
+                ArgumentNullException.ThrowIfNull(blocks);
+                foreach (Block item in blocks.GetChildren())
                 {
                     if (!(item.BlockName == dimension.BlockName))
                     {
@@ -1016,13 +1016,13 @@ namespace SteelsFab.CadCam.Shared.Core
                                 }
                                 break;
                             case Insert insert:
-                                if (DrawInsertDXF(insert, blocks0, legacyTextPlacement) is { } shape)
+                                if (DrawInsertDXF(insert, blocks, legacyTextPlacement) is { } shape)
                                 {
                                     list.Add(shape);
                                 }
                                 break;
                             case Text text:
-                                if (DrawDimensionTextDxf(text, tables0, legacyTextPlacement) is { } drawingText)
+                                if (DrawDimensionTextDxf(text, tables, legacyTextPlacement) is { } drawingText)
                                 {
                                     list.Add(drawingText);
                                 }
@@ -1115,11 +1115,11 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static IDrawObject? DrawInsertDXF(Entity entity0, Blocks blocks0, bool legacyTextPlacement)
+        internal static IDrawObject? DrawInsertDXF(Entity entity, Blocks blocks, bool legacyTextPlacement)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            ArgumentNullException.ThrowIfNull(blocks0);
-            return new BlockExpansion(blocks0, new LayerVisibility(null), legacyTextPlacement, CancellationToken.None).Expand((Insert)entity0);
+            ArgumentNullException.ThrowIfNull(entity);
+            ArgumentNullException.ThrowIfNull(blocks);
+            return new BlockExpansion(blocks, new LayerVisibility(null), legacyTextPlacement, CancellationToken.None).Expand((Insert)entity);
         }
 
         private sealed class LayerVisibility(Tables? tables, double globalLinetypeScale = 1)
@@ -1400,10 +1400,10 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        internal static IDrawObject DrawSPLineDXF(Entity entity0)
+        internal static IDrawObject DrawSPLineDXF(Entity entity)
         {
-            ArgumentNullException.ThrowIfNull(entity0);
-            SpLine spline = (SpLine)entity0;
+            ArgumentNullException.ThrowIfNull(entity);
+            SpLine spline = (SpLine)entity;
             List<UnitPoint> controls = spline.PreciseControls ?? [.. spline.ControlPoints.Select(point => new UnitPoint(point.X, point.Y))];
             List<double> knots = spline.PreciseKnots ?? [.. spline.KnotPoints.Select(value => (double)value)];
             List<double> weights = spline.PreciseWeights ?? [.. spline.Weights.Select(value => (double)value)];
@@ -1631,9 +1631,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return ShapeFactory.CreateShape(CommonEnums.EShape.Text, parameter, text.Color);
         }
 
-        internal static IDrawObject? DrawDimensionTextDxf(Entity entity0, Tables? tables0, bool legacyTextPlacement)
+        internal static IDrawObject? DrawDimensionTextDxf(Entity entity, Tables? tables, bool legacyTextPlacement)
         {
-            if (entity0 is not Text text || string.IsNullOrEmpty(text.TextString))
+            if (entity is not Text text || string.IsNullOrEmpty(text.TextString))
             {
                 return null;
             }
@@ -1656,20 +1656,20 @@ namespace SteelsFab.CadCam.Shared.Core
                 Angle = x,
                 FontSize = num
             };
-            TextParameter textParameter2 = textParameter;
-            if (tables0 != null && !string.IsNullOrEmpty(text.StyleName))
+            TextParameter otherTextParameter = textParameter;
+            if (tables != null && !string.IsNullOrEmpty(text.StyleName))
             {
-                string styleFontName = GetStyleFontName(tables0, text.StyleName);
+                string styleFontName = GetStyleFontName(tables, text.StyleName);
                 if (!string.IsNullOrEmpty(styleFontName))
                 {
-                    textParameter2.TextFont = new CadFont(styleFontName.Replace(".ttf", string.Empty, StringComparison.Ordinal), (float)num);
+                    otherTextParameter.TextFont = new CadFont(styleFontName.Replace(".ttf", string.Empty, StringComparison.Ordinal), (float)num);
                 }
             }
             if (!legacyTextPlacement)
             {
-                textParameter2.ShiftFirstPointToFourthPoint();
+                otherTextParameter.ShiftFirstPointToFourthPoint();
             }
-            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter2, text.Color);
+            return ShapeFactory.CreateShape(CommonEnums.EShape.Text, otherTextParameter, text.Color);
         }
 
     }

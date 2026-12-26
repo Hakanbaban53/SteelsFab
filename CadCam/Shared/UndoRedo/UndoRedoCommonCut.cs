@@ -8,7 +8,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoCommonCut(UnitPoint offset, IEnumerable<IDrawObject> ienumerable0, IEnumerable<IDrawObject> ienumerable1, IEnumerable<IDrawObject> ienumerable2, int oldGroupId, int newGroupId) : IUndoRedoBase
+    internal class UndoRedoCommonCut(UnitPoint offset, IEnumerable<IDrawObject> items, IEnumerable<IDrawObject> otherItems, IEnumerable<IDrawObject> secondItems, int oldGroupId, int newGroupId) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly int _oldGroupId = oldGroupId;
@@ -17,13 +17,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         private readonly int _newGroupId = newGroupId;
 
         [ProtoMember(3)]
-        private readonly List<IDrawObject> _drawObjects = [.. ienumerable0];
+        private readonly List<IDrawObject> _drawObjects = [.. items];
 
         [ProtoMember(4)]
-        private readonly List<IDrawObject> _commonObjectsConsider = [.. ienumerable1];
+        private readonly List<IDrawObject> _commonObjectsConsider = [.. otherItems];
 
         [ProtoMember(5)]
-        private readonly List<IDrawObject> _commonObjectsIgnore = [.. ienumerable2];
+        private readonly List<IDrawObject> _commonObjectsIgnore = [.. secondItems];
 
         [ProtoMember(6)]
         private UnitPoint _offset = offset;
@@ -42,17 +42,17 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     {
                         camCanvas.ToolPath.MoveLeadPoint(camShape, unitPoint);
                     });
-                    list.ForEach(camShape5 =>
+                    list.ForEach(otherCamShape =>
                     {
-                        camShape5.CommoncutGroupId = _oldGroupId;
+                        otherCamShape.CommoncutGroupId = _oldGroupId;
                     });
                     _commonObjectsConsider.ToList().ForEach(drawObject =>
                     {
                         drawObject.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     });
-                    _commonObjectsIgnore.ToList().ForEach(drawObject2 =>
+                    _commonObjectsIgnore.ToList().ForEach(otherDrawObject =>
                     {
-                        drawObject2.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
+                        otherDrawObject.OperationMode.Mode = CommonEnums.EOperationMode.Cutting;
                     });
                 }
                 return true;
@@ -71,17 +71,17 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     {
                         camCanvas.ToolPath.MoveLeadPoint(camShape, _offset);
                     });
-                    list.ForEach(camShape5 =>
+                    list.ForEach(otherCamShape =>
                     {
-                        camShape5.CommoncutGroupId = _newGroupId;
+                        otherCamShape.CommoncutGroupId = _newGroupId;
                     });
                     _commonObjectsConsider.ToList().ForEach(drawObject =>
                     {
                         drawObject.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
                     });
-                    _commonObjectsIgnore.ToList().ForEach(drawObject2 =>
+                    _commonObjectsIgnore.ToList().ForEach(otherDrawObject =>
                     {
-                        drawObject2.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
+                        otherDrawObject.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
                     });
                 }
                 return true;

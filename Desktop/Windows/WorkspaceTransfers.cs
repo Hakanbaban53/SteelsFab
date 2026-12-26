@@ -130,7 +130,7 @@ namespace SteelsFab.Desktop.Windows
                 cadFileBeforeCorrection = cadCanvas.FileName;
                 cadDirtyBeforeCorrection = cadCanvas.IsDirty;
                 cadBeforeCorrection = cadCanvas.ExchangeDrawingModel(new DataModel());
-                addPart2 = parts;
+                otherAddPart = parts;
                 cadCanvas.FileName = parts.DxfToEditInCad;
                 cadCanvas.IsDirty = false;
                 cadCanvas.SetShapes(geometry, moveToOrigin: false);
@@ -149,7 +149,7 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task FinishCadCorrection(bool apply)
         {
-            if (applyingCorrection || cadBeforeCorrection == null || addPart2 is not { } parts)
+            if (applyingCorrection || cadBeforeCorrection == null || otherAddPart is not { } parts)
             {
                 return;
             }
@@ -170,7 +170,7 @@ namespace SteelsFab.Desktop.Windows
                 cadCanvas.FileName = cadFileBeforeCorrection!;
                 cadCanvas.IsDirty = cadDirtyBeforeCorrection;
                 SetCorrectionActions(false);
-                addPart2 = null!;
+                otherAddPart = null!;
                 parts.ContinueAfterCorrection();
                 SelectRibbonTab(CommonEnums.EApplicationMode.CAM);
                 if (parts.JobSettings != null)
@@ -317,12 +317,12 @@ namespace SteelsFab.Desktop.Windows
 
         private async Task AddWorkspaceParts(Func<AddPart, Task<bool>> prepare)
         {
-            if (transferringParts || IsCamBusy || addPart2 != null)
+            if (transferringParts || IsCamBusy || otherAddPart != null)
             {
                 return;
             }
 
-            int sourceTab = ribbonMain1!.SelectedTabIndex;
+            int sourceTab = ribbonMain!.SelectedTabIndex;
             bool accepted = false;
             transferringParts = true;
             try
@@ -353,7 +353,7 @@ namespace SteelsFab.Desktop.Windows
                 transferringParts = false;
                 if (!accepted && cadBeforeCorrection == null)
                 {
-                    ribbonMain1.SelectedTabIndex = sourceTab;
+                    ribbonMain.SelectedTabIndex = sourceTab;
                 }
 
                 if (!IsPipeWorkspaceSelected)

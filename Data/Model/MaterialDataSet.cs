@@ -125,25 +125,25 @@ namespace SteelsFab.Data.Model
                 xmlSchemaAny.MaxOccurs = decimal.MaxValue;
                 xmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
                 xmlSchemaSequence.Items.Add(xmlSchemaAny);
-                XmlSchemaAny xmlSchemaAny2 = new XmlSchemaAny();
-                xmlSchemaAny2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
-                xmlSchemaAny2.MinOccurs = 1m;
-                xmlSchemaAny2.ProcessContents = XmlSchemaContentProcessing.Lax;
-                xmlSchemaSequence.Items.Add(xmlSchemaAny2);
+                XmlSchemaAny otherXmlSchemaAny = new XmlSchemaAny();
+                otherXmlSchemaAny.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                otherXmlSchemaAny.MinOccurs = 1m;
+                otherXmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
+                xmlSchemaSequence.Items.Add(otherXmlSchemaAny);
                 XmlSchemaAttribute xmlSchemaAttribute = new XmlSchemaAttribute();
                 xmlSchemaAttribute.Name = "namespace";
                 xmlSchemaAttribute.FixedValue = materialDataSet.Namespace;
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute);
-                XmlSchemaAttribute xmlSchemaAttribute2 = new XmlSchemaAttribute();
-                xmlSchemaAttribute2.Name = "tableTypeName";
-                xmlSchemaAttribute2.FixedValue = "MachineMasterDataTable";
-                xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
+                XmlSchemaAttribute otherXmlSchemaAttribute = new XmlSchemaAttribute();
+                otherXmlSchemaAttribute.Name = "tableTypeName";
+                otherXmlSchemaAttribute.FixedValue = "MachineMasterDataTable";
+                xmlSchemaComplexType.Attributes.Add(otherXmlSchemaAttribute);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
                 if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
-                    MemoryStream memoryStream2 = new MemoryStream();
+                    MemoryStream otherMemoryStream = new MemoryStream();
                     try
                     {
                         XmlSchema? xmlSchema = null;
@@ -152,13 +152,13 @@ namespace SteelsFab.Data.Model
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
-                            memoryStream2.SetLength(0L);
-                            xmlSchema?.Write(memoryStream2);
-                            if (memoryStream.Length == memoryStream2.Length)
+                            otherMemoryStream.SetLength(0L);
+                            xmlSchema?.Write(otherMemoryStream);
+                            if (memoryStream.Length == otherMemoryStream.Length)
                             {
                                 memoryStream.Position = 0L;
-                                memoryStream2.Position = 0L;
-                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == memoryStream2.ReadByte())
+                                otherMemoryStream.Position = 0L;
+                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == otherMemoryStream.ReadByte())
                                 {
                                 }
                                 if (memoryStream.Position == memoryStream.Length)
@@ -171,7 +171,7 @@ namespace SteelsFab.Data.Model
                     finally
                     {
                         memoryStream?.Close();
-                        memoryStream2?.Close();
+                        otherMemoryStream?.Close();
                     }
                 }
                 xmlSchemaSet.Add(schemaSerializable);
@@ -293,25 +293,25 @@ namespace SteelsFab.Data.Model
                 xmlSchemaAny.MaxOccurs = decimal.MaxValue;
                 xmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
                 xmlSchemaSequence.Items.Add(xmlSchemaAny);
-                XmlSchemaAny xmlSchemaAny2 = new XmlSchemaAny();
-                xmlSchemaAny2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
-                xmlSchemaAny2.MinOccurs = 1m;
-                xmlSchemaAny2.ProcessContents = XmlSchemaContentProcessing.Lax;
-                xmlSchemaSequence.Items.Add(xmlSchemaAny2);
+                XmlSchemaAny otherXmlSchemaAny = new XmlSchemaAny();
+                otherXmlSchemaAny.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                otherXmlSchemaAny.MinOccurs = 1m;
+                otherXmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
+                xmlSchemaSequence.Items.Add(otherXmlSchemaAny);
                 XmlSchemaAttribute xmlSchemaAttribute = new XmlSchemaAttribute();
                 xmlSchemaAttribute.Name = "namespace";
                 xmlSchemaAttribute.FixedValue = materialDataSet.Namespace;
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute);
-                XmlSchemaAttribute xmlSchemaAttribute2 = new XmlSchemaAttribute();
-                xmlSchemaAttribute2.Name = "tableTypeName";
-                xmlSchemaAttribute2.FixedValue = "MaterialTypeDataTable";
-                xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
+                XmlSchemaAttribute otherXmlSchemaAttribute = new XmlSchemaAttribute();
+                otherXmlSchemaAttribute.Name = "tableTypeName";
+                otherXmlSchemaAttribute.FixedValue = "MaterialTypeDataTable";
+                xmlSchemaComplexType.Attributes.Add(otherXmlSchemaAttribute);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
                 if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
-                    MemoryStream memoryStream2 = new MemoryStream();
+                    MemoryStream otherMemoryStream = new MemoryStream();
                     try
                     {
                         XmlSchema? xmlSchema = null;
@@ -320,13 +320,13 @@ namespace SteelsFab.Data.Model
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
-                            memoryStream2.SetLength(0L);
-                            xmlSchema?.Write(memoryStream2);
-                            if (memoryStream.Length == memoryStream2.Length)
+                            otherMemoryStream.SetLength(0L);
+                            xmlSchema?.Write(otherMemoryStream);
+                            if (memoryStream.Length == otherMemoryStream.Length)
                             {
                                 memoryStream.Position = 0L;
-                                memoryStream2.Position = 0L;
-                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == memoryStream2.ReadByte())
+                                otherMemoryStream.Position = 0L;
+                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == otherMemoryStream.ReadByte())
                                 {
                                 }
                                 if (memoryStream.Position == memoryStream.Length)
@@ -339,7 +339,7 @@ namespace SteelsFab.Data.Model
                     finally
                     {
                         memoryStream?.Close();
-                        memoryStream2?.Close();
+                        otherMemoryStream?.Close();
                     }
                 }
                 xmlSchemaSet.Add(schemaSerializable);
@@ -592,25 +592,25 @@ namespace SteelsFab.Data.Model
                 xmlSchemaAny.MaxOccurs = decimal.MaxValue;
                 xmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
                 xmlSchemaSequence.Items.Add(xmlSchemaAny);
-                XmlSchemaAny xmlSchemaAny2 = new XmlSchemaAny();
-                xmlSchemaAny2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
-                xmlSchemaAny2.MinOccurs = 1m;
-                xmlSchemaAny2.ProcessContents = XmlSchemaContentProcessing.Lax;
-                xmlSchemaSequence.Items.Add(xmlSchemaAny2);
+                XmlSchemaAny otherXmlSchemaAny = new XmlSchemaAny();
+                otherXmlSchemaAny.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                otherXmlSchemaAny.MinOccurs = 1m;
+                otherXmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
+                xmlSchemaSequence.Items.Add(otherXmlSchemaAny);
                 XmlSchemaAttribute xmlSchemaAttribute = new XmlSchemaAttribute();
                 xmlSchemaAttribute.Name = "namespace";
                 xmlSchemaAttribute.FixedValue = materialDataSet.Namespace;
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute);
-                XmlSchemaAttribute xmlSchemaAttribute2 = new XmlSchemaAttribute();
-                xmlSchemaAttribute2.Name = "tableTypeName";
-                xmlSchemaAttribute2.FixedValue = "MaterialAlternativeLeadSettingsDataTable";
-                xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
+                XmlSchemaAttribute otherXmlSchemaAttribute = new XmlSchemaAttribute();
+                otherXmlSchemaAttribute.Name = "tableTypeName";
+                otherXmlSchemaAttribute.FixedValue = "MaterialAlternativeLeadSettingsDataTable";
+                xmlSchemaComplexType.Attributes.Add(otherXmlSchemaAttribute);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
                 if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
-                    MemoryStream memoryStream2 = new MemoryStream();
+                    MemoryStream otherMemoryStream = new MemoryStream();
                     try
                     {
                         XmlSchema? xmlSchema = null;
@@ -619,13 +619,13 @@ namespace SteelsFab.Data.Model
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
-                            memoryStream2.SetLength(0L);
-                            xmlSchema?.Write(memoryStream2);
-                            if (memoryStream.Length == memoryStream2.Length)
+                            otherMemoryStream.SetLength(0L);
+                            xmlSchema?.Write(otherMemoryStream);
+                            if (memoryStream.Length == otherMemoryStream.Length)
                             {
                                 memoryStream.Position = 0L;
-                                memoryStream2.Position = 0L;
-                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == memoryStream2.ReadByte())
+                                otherMemoryStream.Position = 0L;
+                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == otherMemoryStream.ReadByte())
                                 {
                                 }
                                 if (memoryStream.Position == memoryStream.Length)
@@ -638,7 +638,7 @@ namespace SteelsFab.Data.Model
                     finally
                     {
                         memoryStream?.Close();
-                        memoryStream2?.Close();
+                        otherMemoryStream?.Close();
                     }
                 }
                 xmlSchemaSet.Add(schemaSerializable);
@@ -891,25 +891,25 @@ namespace SteelsFab.Data.Model
                 xmlSchemaAny.MaxOccurs = decimal.MaxValue;
                 xmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
                 xmlSchemaSequence.Items.Add(xmlSchemaAny);
-                XmlSchemaAny xmlSchemaAny2 = new XmlSchemaAny();
-                xmlSchemaAny2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
-                xmlSchemaAny2.MinOccurs = 1m;
-                xmlSchemaAny2.ProcessContents = XmlSchemaContentProcessing.Lax;
-                xmlSchemaSequence.Items.Add(xmlSchemaAny2);
+                XmlSchemaAny otherXmlSchemaAny = new XmlSchemaAny();
+                otherXmlSchemaAny.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                otherXmlSchemaAny.MinOccurs = 1m;
+                otherXmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
+                xmlSchemaSequence.Items.Add(otherXmlSchemaAny);
                 XmlSchemaAttribute xmlSchemaAttribute = new XmlSchemaAttribute();
                 xmlSchemaAttribute.Name = "namespace";
                 xmlSchemaAttribute.FixedValue = materialDataSet.Namespace;
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute);
-                XmlSchemaAttribute xmlSchemaAttribute2 = new XmlSchemaAttribute();
-                xmlSchemaAttribute2.Name = "tableTypeName";
-                xmlSchemaAttribute2.FixedValue = "MaterialLeadSettingsDataTable";
-                xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
+                XmlSchemaAttribute otherXmlSchemaAttribute = new XmlSchemaAttribute();
+                otherXmlSchemaAttribute.Name = "tableTypeName";
+                otherXmlSchemaAttribute.FixedValue = "MaterialLeadSettingsDataTable";
+                xmlSchemaComplexType.Attributes.Add(otherXmlSchemaAttribute);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
                 if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
-                    MemoryStream memoryStream2 = new MemoryStream();
+                    MemoryStream otherMemoryStream = new MemoryStream();
                     try
                     {
                         XmlSchema? xmlSchema = null;
@@ -918,13 +918,13 @@ namespace SteelsFab.Data.Model
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
-                            memoryStream2.SetLength(0L);
-                            xmlSchema?.Write(memoryStream2);
-                            if (memoryStream.Length == memoryStream2.Length)
+                            otherMemoryStream.SetLength(0L);
+                            xmlSchema?.Write(otherMemoryStream);
+                            if (memoryStream.Length == otherMemoryStream.Length)
                             {
                                 memoryStream.Position = 0L;
-                                memoryStream2.Position = 0L;
-                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == memoryStream2.ReadByte())
+                                otherMemoryStream.Position = 0L;
+                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == otherMemoryStream.ReadByte())
                                 {
                                 }
                                 if (memoryStream.Position == memoryStream.Length)
@@ -937,7 +937,7 @@ namespace SteelsFab.Data.Model
                     finally
                     {
                         memoryStream?.Close();
-                        memoryStream2?.Close();
+                        otherMemoryStream?.Close();
                     }
                 }
                 xmlSchemaSet.Add(schemaSerializable);
@@ -1060,25 +1060,25 @@ namespace SteelsFab.Data.Model
                 xmlSchemaAny.MaxOccurs = decimal.MaxValue;
                 xmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
                 xmlSchemaSequence.Items.Add(xmlSchemaAny);
-                XmlSchemaAny xmlSchemaAny2 = new XmlSchemaAny();
-                xmlSchemaAny2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
-                xmlSchemaAny2.MinOccurs = 1m;
-                xmlSchemaAny2.ProcessContents = XmlSchemaContentProcessing.Lax;
-                xmlSchemaSequence.Items.Add(xmlSchemaAny2);
+                XmlSchemaAny otherXmlSchemaAny = new XmlSchemaAny();
+                otherXmlSchemaAny.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                otherXmlSchemaAny.MinOccurs = 1m;
+                otherXmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
+                xmlSchemaSequence.Items.Add(otherXmlSchemaAny);
                 XmlSchemaAttribute xmlSchemaAttribute = new XmlSchemaAttribute();
                 xmlSchemaAttribute.Name = "namespace";
                 xmlSchemaAttribute.FixedValue = materialDataSet.Namespace;
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute);
-                XmlSchemaAttribute xmlSchemaAttribute2 = new XmlSchemaAttribute();
-                xmlSchemaAttribute2.Name = "tableTypeName";
-                xmlSchemaAttribute2.FixedValue = "MaterialMasterDataTable";
-                xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
+                XmlSchemaAttribute otherXmlSchemaAttribute = new XmlSchemaAttribute();
+                otherXmlSchemaAttribute.Name = "tableTypeName";
+                otherXmlSchemaAttribute.FixedValue = "MaterialMasterDataTable";
+                xmlSchemaComplexType.Attributes.Add(otherXmlSchemaAttribute);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
                 if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
-                    MemoryStream memoryStream2 = new MemoryStream();
+                    MemoryStream otherMemoryStream = new MemoryStream();
                     try
                     {
                         XmlSchema? xmlSchema = null;
@@ -1087,13 +1087,13 @@ namespace SteelsFab.Data.Model
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
-                            memoryStream2.SetLength(0L);
-                            xmlSchema?.Write(memoryStream2);
-                            if (memoryStream.Length == memoryStream2.Length)
+                            otherMemoryStream.SetLength(0L);
+                            xmlSchema?.Write(otherMemoryStream);
+                            if (memoryStream.Length == otherMemoryStream.Length)
                             {
                                 memoryStream.Position = 0L;
-                                memoryStream2.Position = 0L;
-                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == memoryStream2.ReadByte())
+                                otherMemoryStream.Position = 0L;
+                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == otherMemoryStream.ReadByte())
                                 {
                                 }
                                 if (memoryStream.Position == memoryStream.Length)
@@ -1106,7 +1106,7 @@ namespace SteelsFab.Data.Model
                     finally
                     {
                         memoryStream?.Close();
-                        memoryStream2?.Close();
+                        otherMemoryStream?.Close();
                     }
                 }
                 xmlSchemaSet.Add(schemaSerializable);
@@ -1297,25 +1297,25 @@ namespace SteelsFab.Data.Model
                 xmlSchemaAny.MaxOccurs = decimal.MaxValue;
                 xmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
                 xmlSchemaSequence.Items.Add(xmlSchemaAny);
-                XmlSchemaAny xmlSchemaAny2 = new XmlSchemaAny();
-                xmlSchemaAny2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
-                xmlSchemaAny2.MinOccurs = 1m;
-                xmlSchemaAny2.ProcessContents = XmlSchemaContentProcessing.Lax;
-                xmlSchemaSequence.Items.Add(xmlSchemaAny2);
+                XmlSchemaAny otherXmlSchemaAny = new XmlSchemaAny();
+                otherXmlSchemaAny.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                otherXmlSchemaAny.MinOccurs = 1m;
+                otherXmlSchemaAny.ProcessContents = XmlSchemaContentProcessing.Lax;
+                xmlSchemaSequence.Items.Add(otherXmlSchemaAny);
                 XmlSchemaAttribute xmlSchemaAttribute = new XmlSchemaAttribute();
                 xmlSchemaAttribute.Name = "namespace";
                 xmlSchemaAttribute.FixedValue = materialDataSet.Namespace;
                 xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute);
-                XmlSchemaAttribute xmlSchemaAttribute2 = new XmlSchemaAttribute();
-                xmlSchemaAttribute2.Name = "tableTypeName";
-                xmlSchemaAttribute2.FixedValue = "MaterialThicknessDataTable";
-                xmlSchemaComplexType.Attributes.Add(xmlSchemaAttribute2);
+                XmlSchemaAttribute otherXmlSchemaAttribute = new XmlSchemaAttribute();
+                otherXmlSchemaAttribute.Name = "tableTypeName";
+                otherXmlSchemaAttribute.FixedValue = "MaterialThicknessDataTable";
+                xmlSchemaComplexType.Attributes.Add(otherXmlSchemaAttribute);
                 xmlSchemaComplexType.Particle = xmlSchemaSequence;
                 XmlSchema schemaSerializable = materialDataSet.GetSchemaSerializable();
                 if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
                 {
                     MemoryStream memoryStream = new MemoryStream();
-                    MemoryStream memoryStream2 = new MemoryStream();
+                    MemoryStream otherMemoryStream = new MemoryStream();
                     try
                     {
                         XmlSchema? xmlSchema = null;
@@ -1324,13 +1324,13 @@ namespace SteelsFab.Data.Model
                         while (enumerator.MoveNext())
                         {
                             xmlSchema = (XmlSchema?)enumerator.Current;
-                            memoryStream2.SetLength(0L);
-                            xmlSchema?.Write(memoryStream2);
-                            if (memoryStream.Length == memoryStream2.Length)
+                            otherMemoryStream.SetLength(0L);
+                            xmlSchema?.Write(otherMemoryStream);
+                            if (memoryStream.Length == otherMemoryStream.Length)
                             {
                                 memoryStream.Position = 0L;
-                                memoryStream2.Position = 0L;
-                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == memoryStream2.ReadByte())
+                                otherMemoryStream.Position = 0L;
+                                while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == otherMemoryStream.ReadByte())
                                 {
                                 }
                                 if (memoryStream.Position == memoryStream.Length)
@@ -1343,7 +1343,7 @@ namespace SteelsFab.Data.Model
                     finally
                     {
                         memoryStream?.Close();
-                        memoryStream2?.Close();
+                        otherMemoryStream?.Close();
                     }
                 }
                 xmlSchemaSet.Add(schemaSerializable);
@@ -3094,7 +3094,7 @@ namespace SteelsFab.Data.Model
             if (xmlSchemaSet.Contains(schemaSerializable.TargetNamespace))
             {
                 MemoryStream memoryStream = new MemoryStream();
-                MemoryStream memoryStream2 = new MemoryStream();
+                MemoryStream otherMemoryStream = new MemoryStream();
                 try
                 {
                     XmlSchema? xmlSchema = null;
@@ -3103,13 +3103,13 @@ namespace SteelsFab.Data.Model
                     while (enumerator.MoveNext())
                     {
                         xmlSchema = (XmlSchema?)enumerator.Current;
-                        memoryStream2.SetLength(0L);
-                        xmlSchema?.Write(memoryStream2);
-                        if (memoryStream.Length == memoryStream2.Length)
+                        otherMemoryStream.SetLength(0L);
+                        xmlSchema?.Write(otherMemoryStream);
+                        if (memoryStream.Length == otherMemoryStream.Length)
                         {
                             memoryStream.Position = 0L;
-                            memoryStream2.Position = 0L;
-                            while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == memoryStream2.ReadByte())
+                            otherMemoryStream.Position = 0L;
+                            while (memoryStream.Position != memoryStream.Length && memoryStream.ReadByte() == otherMemoryStream.ReadByte())
                             {
                             }
                             if (memoryStream.Position == memoryStream.Length)
@@ -3122,7 +3122,7 @@ namespace SteelsFab.Data.Model
                 finally
                 {
                     memoryStream?.Close();
-                    memoryStream2?.Close();
+                    otherMemoryStream?.Close();
                 }
             }
             xmlSchemaSet.Add(schemaSerializable);

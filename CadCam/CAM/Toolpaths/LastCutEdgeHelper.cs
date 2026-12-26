@@ -12,13 +12,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
     internal static class LastCutEdgeHelper
     {
 
-        public static bool IsCloseShapeEligible(CloseShapeTool? closeShape, BevelCuttingType bevelCuttingType0)
+        public static bool IsCloseShapeEligible(CloseShapeTool? closeShape, BevelCuttingType bevelCuttingType)
         {
             if (closeShape == null)
             {
                 return false;
             }
-            switch (bevelCuttingType0)
+            switch (bevelCuttingType)
             {
                 default:
                     return false;
@@ -60,7 +60,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return drawObject != null && drawObject.ObjectType is not CommonEnums.EShape.Circle and not CommonEnums.EShape.Ellipse && (drawObject.OperationMode.Mode == CommonEnums.EOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(drawObject));
         }
 
-        public static bool ApplyMultipleLastCut(LeadPoint? leadPoint, IDrawObject? drawObject, CloseShapeTool? closeShape, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
+        public static bool ApplyMultipleLastCut(LeadPoint? leadPoint, IDrawObject? drawObject, CloseShapeTool? closeShape, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder)
         {
             if (leadPoint == null)
             {
@@ -79,21 +79,21 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 default:
                     return false;
                 case BevelCuttingType.Side:
-                    return TryAddLastCutPoint(leadPoint.Type, drawObject, closeShape, [leadPoint], multipleLastCutEdgeClickOrder0);
+                    return TryAddLastCutPoint(leadPoint.Type, drawObject, closeShape, [leadPoint], multipleLastCutEdgeClickOrder);
                 case BevelCuttingType.Top:
                 case BevelCuttingType.Bottom:
                     if (leadPoint is BevelCloseShapeLeadPoint { BevelLeadPoints: not null } bevelCloseShapeLeadPoint && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0)
                     {
                         BevelLeadPoint item = bevelCloseShapeLeadPoint.BevelLeadPoints[0];
-                        return TryAddLastCutPoint(leadPoint.Type, drawObject, closeShape, [item], multipleLastCutEdgeClickOrder0);
+                        return TryAddLastCutPoint(leadPoint.Type, drawObject, closeShape, [item], multipleLastCutEdgeClickOrder);
                     }
                     return false;
             }
         }
 
-        public static bool ApplyMultipleLastCut(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint0, IDrawObject? drawObject, CloseShapeTool? closeShape, bool isAutoApplied, bool skipIfNotBevelled, bool isPreview, ref bool needsSeparateLeads, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
+        public static bool ApplyMultipleLastCut(LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint, IDrawObject? drawObject, CloseShapeTool? closeShape, bool isAutoApplied, bool skipIfNotBevelled, bool isPreview, ref bool needsSeparateLeads, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder)
         {
-            if (lastCutCloseShapeLeadPoint0 == null)
+            if (lastCutCloseShapeLeadPoint == null)
             {
                 return false;
             }
@@ -105,19 +105,19 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             {
                 return false;
             }
-            if (lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints != null && lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Count != 0)
+            if (lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints != null && lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Count != 0)
             {
                 bool flag = false;
                 bool isTopApplied = false;
                 bool isBottomApplied = false;
                 if (isAutoApplied)
                 {
-                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
-                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.SideLastCutEdges, closeShape.CloseShapeParam.DrawingObjects);
-                    List<LastCutEdgeLeadPoint> list = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint => lastCutEdgeLeadPoint.Type == BevelCuttingType.Side && lastCutEdgeLeadPoint.HasLastCut)];
+                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder);
+                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder.SideLastCutEdges, closeShape.CloseShapeParam.DrawingObjects);
+                    List<LastCutEdgeLeadPoint> list = [.. lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint => lastCutEdgeLeadPoint.Type == BevelCuttingType.Side && lastCutEdgeLeadPoint.HasLastCut)];
                     if (list != null && list.Count > 0)
                     {
-                        if (!TryAddLastCutPoint(BevelCuttingType.Side, drawObject, closeShape, [.. list.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder0))
+                        if (!TryAddLastCutPoint(BevelCuttingType.Side, drawObject, closeShape, [.. list.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder))
                         {
                             return false;
                         }
@@ -137,17 +137,17 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         bool hasMicroJoint = MicroJointHelper.HasMicroJoint(closeShape);
                         if (isBevelAppliedOnEdges && hasMicroJoint)
                         {
-                            _ = TryAddLastCutPoint(BevelCuttingType.Side, drawObject, closeShape, [], multipleLastCutEdgeClickOrder0);
+                            _ = TryAddLastCutPoint(BevelCuttingType.Side, drawObject, closeShape, [], multipleLastCutEdgeClickOrder);
                         }
                     }
                 }
                 if (skipIfNotBevelled)
                 {
-                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
+                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder);
                     bool isTopHandled = false;
-                    List<LastCutEdgeLeadPoint> lastCutEdgeLeadPoints = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint2 => lastCutEdgeLeadPoint2.Type == BevelCuttingType.Top && lastCutEdgeLeadPoint2.HasLastCut)];
-                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.TopLastCutEdges, (closeShape.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects);
-                    isTopHandled = (lastCutEdgeLeadPoints == null || lastCutEdgeLeadPoints.Count <= 0) ? TryAddLastCutPoint(BevelCuttingType.Top, drawObject, closeShape.TopBevelCloseShape, [], multipleLastCutEdgeClickOrder0) : TryAddLastCutPoint(BevelCuttingType.Top, drawObject, closeShape.TopBevelCloseShape, [.. lastCutEdgeLeadPoints.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder0);
+                    List<LastCutEdgeLeadPoint> lastCutEdgeLeadPoints = [.. lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Where(otherLastCutEdgeLeadPoint => otherLastCutEdgeLeadPoint.Type == BevelCuttingType.Top && otherLastCutEdgeLeadPoint.HasLastCut)];
+                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder.TopLastCutEdges, (closeShape.TopBevelCloseShape ?? throw new UnreachableException("TopBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects);
+                    isTopHandled = (lastCutEdgeLeadPoints == null || lastCutEdgeLeadPoints.Count <= 0) ? TryAddLastCutPoint(BevelCuttingType.Top, drawObject, closeShape.TopBevelCloseShape, [], multipleLastCutEdgeClickOrder) : TryAddLastCutPoint(BevelCuttingType.Top, drawObject, closeShape.TopBevelCloseShape, [.. lastCutEdgeLeadPoints.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder);
                     if (!isTopHandled && drawObject.BevelObjects != null && drawObject.BevelObjects.TopBevelObject != null)
                     {
                         return false;
@@ -156,11 +156,11 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 }
                 if (isPreview)
                 {
-                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder0);
+                    System.ArgumentNullException.ThrowIfNull(multipleLastCutEdgeClickOrder);
                     bool isBottomHandled = false;
-                    List<LastCutEdgeLeadPoint> otherLastCutEdgeLeadPoints = [.. lastCutCloseShapeLeadPoint0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint3 => lastCutEdgeLeadPoint3.Type == BevelCuttingType.Bottom && lastCutEdgeLeadPoint3.HasLastCut)];
-                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder0.BottomLastCutEdges, (closeShape.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects);
-                    isBottomHandled = (otherLastCutEdgeLeadPoints == null || otherLastCutEdgeLeadPoints.Count <= 0) ? TryAddLastCutPoint(BevelCuttingType.Bottom, drawObject, closeShape.BottomBevelCloseShape, [], multipleLastCutEdgeClickOrder0) : TryAddLastCutPoint(BevelCuttingType.Bottom, drawObject, closeShape.BottomBevelCloseShape, [.. otherLastCutEdgeLeadPoints.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder0);
+                    List<LastCutEdgeLeadPoint> otherLastCutEdgeLeadPoints = [.. lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Where(secondLastCutEdgeLeadPoint => secondLastCutEdgeLeadPoint.Type == BevelCuttingType.Bottom && secondLastCutEdgeLeadPoint.HasLastCut)];
+                    SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder.BottomLastCutEdges, (closeShape.BottomBevelCloseShape ?? throw new UnreachableException("BottomBevelCloseShape has no value.")).CloseShapeParam.DrawingObjects);
+                    isBottomHandled = (otherLastCutEdgeLeadPoints == null || otherLastCutEdgeLeadPoints.Count <= 0) ? TryAddLastCutPoint(BevelCuttingType.Bottom, drawObject, closeShape.BottomBevelCloseShape, [], multipleLastCutEdgeClickOrder) : TryAddLastCutPoint(BevelCuttingType.Bottom, drawObject, closeShape.BottomBevelCloseShape, [.. otherLastCutEdgeLeadPoints.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder);
                     if (!isBottomHandled && drawObject.BevelObjects != null && drawObject.BevelObjects.BottomBevelObject != null)
                     {
                         return false;
@@ -276,8 +276,8 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                         IDrawObject otherDrawObject = multipleLastCutEdgeClickOrder[j];
                         if (otherDrawObject != null)
                         {
-                            IDrawObject? thirdDrawObject = otherDrawObjects.FirstOrDefault(drawObject4 => drawObject4.FamilyId == otherDrawObject.FamilyId);
-                            if (thirdDrawObject != null && !fourthDrawObjects.Exists(drawObject4 => drawObject4.FamilyId == thirdDrawObject.FamilyId))
+                            IDrawObject? thirdDrawObject = otherDrawObjects.FirstOrDefault(fourthDrawObject => fourthDrawObject.FamilyId == otherDrawObject.FamilyId);
+                            if (thirdDrawObject != null && !fourthDrawObjects.Exists(fourthDrawObject => fourthDrawObject.FamilyId == thirdDrawObject.FamilyId))
                             {
                                 fourthDrawObjects.Add(thirdDrawObject);
                             }
@@ -456,21 +456,21 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 switch (bevelCuttingType)
                 {
                     case BevelCuttingType.Side:
-                        lastCutCloseShapeLeadPoint.SideLeadPointsObjectsCollection?.ForEach(drawObjects7 =>
+                        lastCutCloseShapeLeadPoint.SideLeadPointsObjectsCollection?.ForEach(otherDrawObjects =>
                             {
-                                drawObjects.AddRange(drawObjects7.CloneWithSameId());
+                                drawObjects.AddRange(otherDrawObjects.CloneWithSameId());
                             });
                         break;
                     case BevelCuttingType.Top:
-                        lastCutCloseShapeLeadPoint.TopLeadPointsObjectsCollection?.ForEach(drawObjects8 =>
+                        lastCutCloseShapeLeadPoint.TopLeadPointsObjectsCollection?.ForEach(secondDrawObjects =>
                             {
-                                drawObjects.AddRange(drawObjects8.CloneWithSameId());
+                                drawObjects.AddRange(secondDrawObjects.CloneWithSameId());
                             });
                         break;
                     case BevelCuttingType.Bottom:
-                        lastCutCloseShapeLeadPoint.BottomLeadPointsObjectsCollection?.ForEach(drawObjects9 =>
+                        lastCutCloseShapeLeadPoint.BottomLeadPointsObjectsCollection?.ForEach(thirdDrawObjects =>
                             {
-                                drawObjects.AddRange(drawObjects9.CloneWithSameId());
+                                drawObjects.AddRange(thirdDrawObjects.CloneWithSameId());
                             });
                         break;
                     default:
@@ -526,10 +526,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     for (int j = 0; j < lastCutEdgeLeadPoints.Count; j++)
                     {
-                        LastCutEdgeLeadPoint lastCutEdgeLeadPoint2 = lastCutEdgeLeadPoints[j];
-                        if (lastCutEdgeLeadPoint2 != null && lastCutEdgeLeadPoint2.DrawObjects != null)
+                        LastCutEdgeLeadPoint otherLastCutEdgeLeadPoint = lastCutEdgeLeadPoints[j];
+                        if (otherLastCutEdgeLeadPoint != null && otherLastCutEdgeLeadPoint.DrawObjects != null)
                         {
-                            multipleLastCutEdgeClickOrder.TopLastCutEdges.AddRange([.. lastCutEdgeLeadPoint2.DrawObjects]);
+                            multipleLastCutEdgeClickOrder.TopLastCutEdges.AddRange([.. otherLastCutEdgeLeadPoint.DrawObjects]);
                         }
                     }
                 }
@@ -538,10 +538,10 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
                 {
                     for (int k = 0; k < otherLastCutEdgeLeadPoints.Count; k++)
                     {
-                        LastCutEdgeLeadPoint lastCutEdgeLeadPoint3 = otherLastCutEdgeLeadPoints[k];
-                        if (lastCutEdgeLeadPoint3 != null && lastCutEdgeLeadPoint3.DrawObjects != null)
+                        LastCutEdgeLeadPoint secondLastCutEdgeLeadPoint = otherLastCutEdgeLeadPoints[k];
+                        if (secondLastCutEdgeLeadPoint != null && secondLastCutEdgeLeadPoint.DrawObjects != null)
                         {
-                            multipleLastCutEdgeClickOrder.BottomLastCutEdges.AddRange([.. lastCutEdgeLeadPoint3.DrawObjects]);
+                            multipleLastCutEdgeClickOrder.BottomLastCutEdges.AddRange([.. secondLastCutEdgeLeadPoint.DrawObjects]);
                         }
                     }
                 }
@@ -549,72 +549,72 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return multipleLastCutEdgeClickOrder;
         }
 
-        public static MultipleLastCutEdgeClickOrder? UpdateMultipleLastCutEdgeClickOrder(MultipleLastCutEdgeClickOrder? multipleLastCutEdgeClickOrder0, IDrawObject idrawObject0, BevelCuttingType bevelCuttingType0)
+        public static MultipleLastCutEdgeClickOrder? UpdateMultipleLastCutEdgeClickOrder(MultipleLastCutEdgeClickOrder? multipleLastCutEdgeClickOrder, IDrawObject secondDrawObject, BevelCuttingType bevelCuttingType)
         {
-            if (multipleLastCutEdgeClickOrder0 == null)
+            if (multipleLastCutEdgeClickOrder == null)
             {
-                return multipleLastCutEdgeClickOrder0;
+                return multipleLastCutEdgeClickOrder;
             }
-            System.ArgumentNullException.ThrowIfNull(idrawObject0);
-            switch (bevelCuttingType0)
+            System.ArgumentNullException.ThrowIfNull(secondDrawObject);
+            switch (bevelCuttingType)
             {
                 case BevelCuttingType.Side:
-                    if (multipleLastCutEdgeClickOrder0.SideLastCutEdges != null)
+                    if (multipleLastCutEdgeClickOrder.SideLastCutEdges != null)
                     {
-                        IDrawObject? otherDrawObject = multipleLastCutEdgeClickOrder0.SideLastCutEdges.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject0.FamilyId);
-                        if (otherDrawObject != null && !idrawObject0.ShapeParam.IsLastCut)
+                        IDrawObject? otherDrawObject = multipleLastCutEdgeClickOrder.SideLastCutEdges.FirstOrDefault(fourthDrawObject => fourthDrawObject.FamilyId == secondDrawObject.FamilyId);
+                        if (otherDrawObject != null && !secondDrawObject.ShapeParam.IsLastCut)
                         {
-                            _ = multipleLastCutEdgeClickOrder0.SideLastCutEdges.Remove(otherDrawObject);
+                            _ = multipleLastCutEdgeClickOrder.SideLastCutEdges.Remove(otherDrawObject);
                         }
-                        else if (idrawObject0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder0.SideLastCutEdges.Exists(drawObject4 => drawObject4.FamilyId == idrawObject0.FamilyId))
+                        else if (secondDrawObject.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder.SideLastCutEdges.Exists(fourthDrawObject => fourthDrawObject.FamilyId == secondDrawObject.FamilyId))
                         {
-                            multipleLastCutEdgeClickOrder0.SideLastCutEdges.Insert(0, idrawObject0);
+                            multipleLastCutEdgeClickOrder.SideLastCutEdges.Insert(0, secondDrawObject);
                         }
                     }
                     break;
                 case BevelCuttingType.Top:
-                    if (multipleLastCutEdgeClickOrder0.TopLastCutEdges != null)
+                    if (multipleLastCutEdgeClickOrder.TopLastCutEdges != null)
                     {
-                        IDrawObject? thirdDrawObject = multipleLastCutEdgeClickOrder0.TopLastCutEdges.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject0.FamilyId);
-                        if (thirdDrawObject != null && !idrawObject0.ShapeParam.IsLastCut)
+                        IDrawObject? thirdDrawObject = multipleLastCutEdgeClickOrder.TopLastCutEdges.FirstOrDefault(fourthDrawObject => fourthDrawObject.FamilyId == secondDrawObject.FamilyId);
+                        if (thirdDrawObject != null && !secondDrawObject.ShapeParam.IsLastCut)
                         {
-                            _ = multipleLastCutEdgeClickOrder0.TopLastCutEdges.Remove(thirdDrawObject);
+                            _ = multipleLastCutEdgeClickOrder.TopLastCutEdges.Remove(thirdDrawObject);
                         }
-                        else if (idrawObject0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder0.TopLastCutEdges.Exists(drawObject4 => drawObject4.FamilyId == idrawObject0.FamilyId))
+                        else if (secondDrawObject.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder.TopLastCutEdges.Exists(fourthDrawObject => fourthDrawObject.FamilyId == secondDrawObject.FamilyId))
                         {
-                            multipleLastCutEdgeClickOrder0.TopLastCutEdges.Insert(0, idrawObject0);
+                            multipleLastCutEdgeClickOrder.TopLastCutEdges.Insert(0, secondDrawObject);
                         }
                     }
                     break;
                 case BevelCuttingType.Bottom:
-                    if (multipleLastCutEdgeClickOrder0.BottomLastCutEdges != null)
+                    if (multipleLastCutEdgeClickOrder.BottomLastCutEdges != null)
                     {
-                        IDrawObject? drawObject = multipleLastCutEdgeClickOrder0.BottomLastCutEdges.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject0.FamilyId);
-                        if (drawObject != null && !idrawObject0.ShapeParam.IsLastCut)
+                        IDrawObject? drawObject = multipleLastCutEdgeClickOrder.BottomLastCutEdges.FirstOrDefault(fourthDrawObject => fourthDrawObject.FamilyId == secondDrawObject.FamilyId);
+                        if (drawObject != null && !secondDrawObject.ShapeParam.IsLastCut)
                         {
-                            _ = multipleLastCutEdgeClickOrder0.BottomLastCutEdges.Remove(drawObject);
+                            _ = multipleLastCutEdgeClickOrder.BottomLastCutEdges.Remove(drawObject);
                         }
-                        else if (idrawObject0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder0.BottomLastCutEdges.Exists(drawObject4 => drawObject4.FamilyId == idrawObject0.FamilyId))
+                        else if (secondDrawObject.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder.BottomLastCutEdges.Exists(fourthDrawObject => fourthDrawObject.FamilyId == secondDrawObject.FamilyId))
                         {
-                            multipleLastCutEdgeClickOrder0.BottomLastCutEdges.Insert(0, idrawObject0);
+                            multipleLastCutEdgeClickOrder.BottomLastCutEdges.Insert(0, secondDrawObject);
                         }
                     }
                     break;
                 default:
                     break;
             }
-            return multipleLastCutEdgeClickOrder0;
+            return multipleLastCutEdgeClickOrder;
         }
 
-        public static IReadOnlyList<IDrawObject>? GetMultipleLastCutEdgeClickOrder(BevelCuttingType bevelCuttingType0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)
+        public static IReadOnlyList<IDrawObject>? GetMultipleLastCutEdgeClickOrder(BevelCuttingType bevelCuttingType, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder)
         {
-            return multipleLastCutEdgeClickOrder0 == null
+            return multipleLastCutEdgeClickOrder == null
                 ? null
-                : bevelCuttingType0 switch
+                : bevelCuttingType switch
                 {
-                    BevelCuttingType.Side => multipleLastCutEdgeClickOrder0.SideLastCutEdges,
-                    BevelCuttingType.Top => multipleLastCutEdgeClickOrder0.TopLastCutEdges,
-                    BevelCuttingType.Bottom => multipleLastCutEdgeClickOrder0.BottomLastCutEdges,
+                    BevelCuttingType.Side => multipleLastCutEdgeClickOrder.SideLastCutEdges,
+                    BevelCuttingType.Top => multipleLastCutEdgeClickOrder.TopLastCutEdges,
+                    BevelCuttingType.Bottom => multipleLastCutEdgeClickOrder.BottomLastCutEdges,
                     _ => null,
                 };
         }
@@ -629,13 +629,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             return num > 1;
         }
 
-        private static bool TryAddLastCutPoint(BevelCuttingType bevelCuttingType, IDrawObject? drawObject2, CloseShapeTool? closeShape, List<LeadPoint>? leadPoints, MultipleLastCutEdgeClickOrder? multipleLastCutEdgeClickOrder)
+        private static bool TryAddLastCutPoint(BevelCuttingType bevelCuttingType, IDrawObject? secondDrawObject, CloseShapeTool? closeShape, List<LeadPoint>? leadPoints, MultipleLastCutEdgeClickOrder? multipleLastCutEdgeClickOrder)
         {
             if (leadPoints == null)
             {
                 return false;
             }
-            if (drawObject2 == null)
+            if (secondDrawObject == null)
             {
                 return false;
             }
@@ -647,13 +647,13 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             for (int i = 0; i < leadPoints.Count; i++)
             {
                 LeadPoint otherLeadPoint = leadPoints[i];
-                if (otherLeadPoint != null && otherLeadPoint.DrawObjects.Exists(x => x.FamilyId == drawObject2.FamilyId))
+                if (otherLeadPoint != null && otherLeadPoint.DrawObjects.Exists(x => x.FamilyId == secondDrawObject.FamilyId))
                 {
                     leadPoint = otherLeadPoint;
                     break;
                 }
             }
-            IDrawObject? drawObject = closeShape.CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.FamilyId == drawObject2.FamilyId);
+            IDrawObject? drawObject = closeShape.CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.FamilyId == secondDrawObject.FamilyId);
             if (drawObject == null)
             {
                 return false;
@@ -665,7 +665,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             drawObject.ShapeParam.IsLastCut = true;
             if (leadPoint != null)
             {
-                IDrawObject? otherDrawObject = leadPoint.DrawObjects.FirstOrDefault(x => x.FamilyId == drawObject2.FamilyId);
+                IDrawObject? otherDrawObject = leadPoint.DrawObjects.FirstOrDefault(x => x.FamilyId == secondDrawObject.FamilyId);
                 if (otherDrawObject != null)
                 {
                     drawObject.ShapeParam.IsLastCut = !otherDrawObject.ShapeParam.IsLastCut;

@@ -35,10 +35,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             CaptureSnapPoint = true;
         }
 
-        public DrawCommand(UcDrawingInputControlBase? ucDrawingInputControlBase1)
+        public DrawCommand(UcDrawingInputControlBase? otherUcDrawingInputControlBase)
         {
             CaptureSnapPoint = true;
-            ucDrawingInputControlBase = ucDrawingInputControlBase1;
+            ucDrawingInputControlBase = otherUcDrawingInputControlBase;
         }
 
         public override void Execute()
@@ -803,7 +803,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.EShape.Polygon:
                     if (ucDrawingInputControlBase != null)
                     {
-                        UnitPoint mousePoint3 = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        UnitPoint otherMousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         if (!ucDrawingInputControlBase.CanStartOnMouseLeftButtonDown())
                         {
                             break;
@@ -811,8 +811,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                         int polygonSides = CurrentCanvas.Other1 is int sideCount
                             ? sideCount : throw new InvalidOperationException("Polygon side count is not available.");
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(mousePoint3, 0.0, polygonSides));
-                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint3, CurrentCanvas.NewDrawingObject);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new PolygonParameter(otherMousePoint, 0.0, polygonSides));
+                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, otherMousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
@@ -830,10 +830,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.EShape.Arc2:
                     if (ucDrawingInputControlBase != null)
                     {
-                        UnitPoint mousePoint2 = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        UnitPoint secondMousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint2);
-                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, mousePoint2, CurrentCanvas.NewDrawingObject);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, secondMousePoint);
+                        ucDrawingInputControlBase.OnMouseLeftButtonDown(CurrentCommandStatusExtended, secondMousePoint, CurrentCanvas.NewDrawingObject);
                     }
                     else
                     {
@@ -885,8 +885,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 case CommonEnums.EShape.Point:
                     if (ucDrawingInputControlBase != null)
                     {
-                        UnitPoint mousePoint4 = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
-                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, mousePoint4);
+                        UnitPoint thirdMousePoint = ucDrawingInputControlBase.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
+                        CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShapeAt(CurrentCanvas.CurrentShape, thirdMousePoint);
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.DoInvalidate();
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();

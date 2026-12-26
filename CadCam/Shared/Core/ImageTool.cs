@@ -27,14 +27,14 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => 4;
 
-        public ImageTool(ImageParameter imageParameter0)
+        public ImageTool(ImageParameter imageParameter)
         {
-            ShapeParam = imageParameter0;
+            ShapeParam = imageParameter;
         }
 
-        public static ImageTool GetImageTool(ImageParameter imageParameter0)
+        public static ImageTool GetImageTool(ImageParameter imageParameter)
         {
-            return new ImageTool(imageParameter0);
+            return new ImageTool(imageParameter);
         }
 
         public void Dispose()

@@ -8,10 +8,10 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class CuttingPathStrategyCommand(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode1) : BaseCommand
+    internal class CuttingPathStrategyCommand(CommonEnums.CuttingPathStragtegyMode otherCuttingPathStragtegyMode) : BaseCommand
     {
 
-        private readonly CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode = cuttingPathStragtegyMode1;
+        private readonly CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode = otherCuttingPathStragtegyMode;
 
         public override void Execute()
         {
@@ -59,20 +59,20 @@ namespace SteelsFab.CadCam.CAM.Commands
                 wPFCamCanvas.ToolPath = sheetInfo.ToolPath;
                 wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode);
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            }, (wPFCamCanvas, sheetInfo2, completedSheetNumber) =>
+            }, (wPFCamCanvas, otherSheetInfo, completedSheetNumber) =>
             {
                 LeadHelper.SetLeadValidationParameters();
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     wPFCamCanvas.DataModel.DeleteAllObject();
-                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (sheetInfo2.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
-                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (sheetInfo2.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
-                    wPFCamCanvas.LoadRemnantFromSheetInfo(sheetInfo2);
+                    wPFCamCanvas.DataModel.ActiveLayer.AddObject([.. (otherSheetInfo.ActiveLayer ?? throw new UnreachableException("ActiveLayer has no value.")).Objects]);
+                    wPFCamCanvas.DataModel.InformerLayer.AddObject([.. (otherSheetInfo.InformerLayer ?? throw new UnreachableException("InformerLayer has no value.")).Objects]);
+                    wPFCamCanvas.LoadRemnantFromSheetInfo(otherSheetInfo);
                     wPFCamCanvas.RebuildCanvasGeometry();
                 });
-                wPFCamCanvas.UpdateOriginPoint(sheetInfo2.OriginPoint);
-                wPFCamCanvas.ToolPath = sheetInfo2.ToolPath;
+                wPFCamCanvas.UpdateOriginPoint(otherSheetInfo.OriginPoint);
+                wPFCamCanvas.ToolPath = otherSheetInfo.ToolPath;
                 wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode);
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });

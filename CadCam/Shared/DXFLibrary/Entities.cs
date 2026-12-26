@@ -9,36 +9,36 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         {
         }
 
-        public void AddEntity(Entity entity0)
+        public void AddEntity(Entity entity)
         {
-            _ = AddChild(entity0);
+            _ = AddChild(entity);
         }
 
-        public static Entities ReadEntities(Reader reader0, Entities entities0)
+        public static Entities ReadEntities(Reader reader, Entities entities)
         {
             while (true)
             {
-                System.ArgumentNullException.ThrowIfNull(reader0);
-                if (reader0.IsStartElement())
+                System.ArgumentNullException.ThrowIfNull(reader);
+                if (reader.IsStartElement())
                 {
-                    Entity? entity = Entity.ReadEntity(reader0);
+                    Entity? entity = Entity.ReadEntity(reader);
                     if (entity != null)
                     {
-                        System.ArgumentNullException.ThrowIfNull(entities0);
-                        entities0.AddEntity(entity);
+                        System.ArgumentNullException.ThrowIfNull(entities);
+                        entities.AddEntity(entity);
                     }
                 }
-                if (reader0.IsEndSection())
+                if (reader.IsEndSection())
                 {
                     break;
                 }
-                reader0.ThrowExceptionIfEOFBeforeExpected();
-                if (!reader0.IsStartElement() || reader0.IsSectionByNextLine(CommonEnums.EDXFSections.ENDSEC))
+                reader.ThrowExceptionIfEOFBeforeExpected();
+                if (!reader.IsStartElement() || reader.IsSectionByNextLine(CommonEnums.EDXFSections.ENDSEC))
                 {
-                    reader0.IncreaseCurrentLineNumberBy1();
+                    reader.IncreaseCurrentLineNumberBy1();
                 }
             }
-            return entities0;
+            return entities;
         }
     }
 }

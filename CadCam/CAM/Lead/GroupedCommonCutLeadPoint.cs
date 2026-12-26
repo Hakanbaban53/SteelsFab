@@ -10,15 +10,15 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public GroupedCommonCutLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public GroupedCommonCutLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        public GroupedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0)
-            : base(newLeadPointInput0)
+        public GroupedCommonCutLeadPoint(NewLeadPointInput newLeadPointInput, IDrawObject drawObject)
+            : base(newLeadPointInput)
         {
-            OriginalDrawObject = idrawObject0;
+            OriginalDrawObject = drawObject;
         }
 
         protected override LeadPoint CloneMember()

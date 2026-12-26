@@ -31,13 +31,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcTextToolsInputShapeDialog(ShapeEditInputParameters baseInputParameterV20)
+        public UcTextToolsInputShapeDialog(ShapeEditInputParameters baseInputParameterV)
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uctexttoolsinputdialog");
             ShapeType = CommonEnums.EShape.Text;
             ListFonts = [];
-            TextToolInputData = (TextToolInputDataParameter)baseInputParameterV20;
+            TextToolInputData = (TextToolInputDataParameter)baseInputParameterV;
             if (string.IsNullOrEmpty(TextToolInputData.Text))
             {
                 TextToolInputData.Text = "*VARIES*";

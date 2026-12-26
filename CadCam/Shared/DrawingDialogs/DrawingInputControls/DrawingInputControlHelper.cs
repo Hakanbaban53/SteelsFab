@@ -44,17 +44,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             [CommonEnums.EShape.Point] = status => new UcEditPointInputControl(status),
         };
 
-        public static UcDrawingInputControlBase? GetDrawingInputControl(CommonEnums.EShape eShape0, CommonEnums.ECommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public static UcDrawingInputControlBase? GetDrawingInputControl(CommonEnums.EShape shape, CommonEnums.ECommandType commandType, CommandEnums.CommandStatusExtended commandStatusExtended)
         {
-            return eCommandType0 == CommonEnums.ECommandType.EditNode ? CreateEditControl(eShape0, commandStatusExtended0)
-                : eCommandType0 == CommonEnums.ECommandType.Draw ? CreateDrawControl(eShape0, commandStatusExtended0)
+            return commandType == CommonEnums.ECommandType.EditNode ? CreateEditControl(shape, commandStatusExtended)
+                : commandType == CommonEnums.ECommandType.Draw ? CreateDrawControl(shape, commandStatusExtended)
                 : null;
         }
 
-        public static UcDrawingInputControlBase? GetOtherInputControl(CommonEnums.ECommandType eCommandType0)
+        public static UcDrawingInputControlBase? GetOtherInputControl(CommonEnums.ECommandType commandType)
         {
-            return eCommandType0 == CommonEnums.ECommandType.Rotate ? new UcRotateInputControl()
-                : eCommandType0 is CommonEnums.ECommandType.Move or CommonEnums.ECommandType.Copy ? new UcMoveCopyInputControl()
+            return commandType == CommonEnums.ECommandType.Rotate ? new UcRotateInputControl()
+                : commandType is CommonEnums.ECommandType.Move or CommonEnums.ECommandType.Copy ? new UcMoveCopyInputControl()
                 : null;
         }
 
@@ -64,9 +64,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls
             return GetPropertyCommandInputControlV2(drawingObjectType, drawingObjectParameter);
         }
 
-        public static bool CanShowDrawingInputControl(ICommand icommand0)
+        public static bool CanShowDrawingInputControl(ICommand command)
         {
-            return icommand0 is DrawCommand or EditDrawingNodesCommand or MoveCommand or RotateCadCommand;
+            return command is DrawCommand or EditDrawingNodesCommand or MoveCommand or RotateCadCommand;
         }
 
         private static UcDrawingInputControlBase? CreateDrawControl(CommonEnums.EShape eShape, CommandEnums.CommandStatusExtended commandStatusExtended)

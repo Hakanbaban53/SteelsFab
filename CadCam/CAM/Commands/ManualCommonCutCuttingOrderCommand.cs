@@ -45,9 +45,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (@class != null)
             {
                 IDrawObject hitObject = @class.HitObject;
-                CAMShapeTool camShape5 = @class.CamShape;
+                CAMShapeTool otherCamShape = @class.CamShape;
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                LeadHelper.SetManualCommonCutCuttingOrder(camShape5, unitPoint, wPFCamCanvas);
+                LeadHelper.SetManualCommonCutCuttingOrder(otherCamShape, unitPoint, wPFCamCanvas);
                 wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
         }

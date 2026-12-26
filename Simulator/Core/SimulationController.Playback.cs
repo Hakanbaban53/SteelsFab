@@ -211,7 +211,7 @@ namespace SteelsFab.Simulator.Core
                 if (document.Operations[contour] != CommonEnums.EOperationMode.Marking)
                 {
                     piercings[contour] = SimulationTrace.BuildPiercingMesh(document.Entry(contour), SheetOrigin,
-                        TraceHeight, UnitScale, unitScale2, width2);
+                        TraceHeight, UnitScale, otherUnitScale, otherWidth);
                 }
             }
         }
@@ -220,7 +220,7 @@ namespace SteelsFab.Simulator.Core
 
         private SceneMesh BuildTraceMesh(IEnumerable<UnitPoint[]> paths, double fraction = 1)
         {
-            return SimulationTrace.BuildMesh(paths, SheetOrigin, TraceHeight, width2, fraction);
+            return SimulationTrace.BuildMesh(paths, SheetOrigin, TraceHeight, otherWidth, fraction);
         }
 
         private TraceMesh[] BuildTraceRange(int contour, int start, int count, bool retainBuffer = false)
@@ -440,14 +440,14 @@ namespace SteelsFab.Simulator.Core
             activeMotionBlockCount = (int)limit / TraceBlockSize;
             for (int block = activeMotionBlocks.Count; block < activeMotionBlockCount; block++)
             {
-                activeMotionBlocks.Add(SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, width2,
+                activeMotionBlocks.Add(SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, otherWidth,
                     block * TraceBlockSize, (block + 1) * TraceBlockSize));
             }
 
             int first = activeMotionBlockCount * TraceBlockSize;
             if (first < limit)
             {
-                activeTrace = SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, width2, first, limit);
+                activeTrace = SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, otherWidth, first, limit);
             }
         }
 

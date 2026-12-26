@@ -17,33 +17,33 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
         }
 
-        public MarkingShapeLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public MarkingShapeLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        public MarkingShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), isInner: false)
+        public MarkingShapeLeadPoint(NewLeadPointInput newLeadPointInput)
+            : base((newLeadPointInput ?? throw new ArgumentNullException(nameof(newLeadPointInput))).GetLeadSettings(), isInner: false)
         {
-            BuildNew(newLeadPointInput0);
+            BuildNew(newLeadPointInput);
         }
 
-        public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0)
-            : this((LeadPointInput)updateLeadPointInput0)
+        public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput)
+            : this((LeadPointInput)updateLeadPointInput)
         {
         }
 
-        public MarkingShapeLeadPoint(LeadPointInput leadPointInput0)
+        public MarkingShapeLeadPoint(LeadPointInput leadPointInput)
         {
-            ArgumentNullException.ThrowIfNull(leadPointInput0);
-            BuildNew(leadPointInput0);
+            ArgumentNullException.ThrowIfNull(leadPointInput);
+            BuildNew(leadPointInput);
         }
 
-        public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool _)
+        public MarkingShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput, bool _)
         {
-            SetManualCuttingDirectionSettings(updateLeadPointInput0);
-            updateLeadPointInput0.MousePoint = updateLeadPointInput0.RequireOldLeadPoint().LiloPointOnShape;
-            BuildUpdated(updateLeadPointInput0);
+            SetManualCuttingDirectionSettings(updateLeadPointInput);
+            updateLeadPointInput.MousePoint = updateLeadPointInput.RequireOldLeadPoint().LiloPointOnShape;
+            BuildUpdated(updateLeadPointInput);
         }
 
         private void BuildNew(LeadPointInput leadPointInput)
@@ -196,8 +196,8 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool TryPlaceUpdatedMarkingLead(UnitPoint unitPoint, LeadPoint leadPoint, Configuration configuration)
         {
-            List<IDrawObject> drawObjects7 = leadPoint.DrawObjects.CloneWithSameId();
-            List<IDrawObject> drawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects7);
+            List<IDrawObject> otherDrawObjects = leadPoint.DrawObjects.CloneWithSameId();
+            List<IDrawObject> drawObjects = ShapeHelper.ConvertShapesToLinesAndCurves(otherDrawObjects);
             ShapeHelper.ConnectShapes(ref drawObjects);
             if (!unitPoint.IsEmpty && PointHelper.Distance(unitPoint, drawObjects.First().ShapeParam.Points.First()) > PointHelper.Distance(unitPoint, drawObjects.Last().ShapeParam.Points.Last()))
             {
@@ -488,9 +488,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
         }
 
-        private static void PlaceMarkingLeadOnEllipse(IDrawObject drawObject2, LeadPoint leadPoint, Configuration configuration)
+        private static void PlaceMarkingLeadOnEllipse(IDrawObject otherDrawObject, LeadPoint leadPoint, Configuration configuration)
         {
-            EllipseTool ellipseTool = (EllipseTool)drawObject2;
+            EllipseTool ellipseTool = (EllipseTool)otherDrawObject;
             double leadInRadius = 0.0;
             double num;
             leadPoint.LeadInRadius = leadInRadius;

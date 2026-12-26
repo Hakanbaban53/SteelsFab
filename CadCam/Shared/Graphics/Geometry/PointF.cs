@@ -134,41 +134,41 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             localisNull = null;
         }
 
-        public PointF(PointF pointF0)
+        public PointF(PointF pointF)
         {
-            x = pointF0.x;
-            y = pointF0.y;
+            x = pointF.x;
+            y = pointF.y;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;
         }
 
-        public PointF(SizeF sizeF0)
+        public PointF(SizeF sizeF)
         {
-            x = sizeF0.Width;
-            y = sizeF0.Height;
+            x = sizeF.Width;
+            y = sizeF.Height;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;
         }
 
-        public PointF(System.Drawing.PointF pointF0)
+        public PointF(System.Drawing.PointF pointF)
         {
-            x = pointF0.X;
-            y = pointF0.Y;
+            x = pointF.X;
+            y = pointF.Y;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;
         }
 
-        public static bool operator ==(PointF pointF, PointF pointF10)
+        public static bool operator ==(PointF pointF, PointF otherPointF)
         {
-            return pointF.Equals(pointF10);
+            return pointF.Equals(otherPointF);
         }
 
-        public static bool operator !=(PointF pointF, PointF pointF10)
+        public static bool operator !=(PointF pointF, PointF otherPointF)
         {
-            return !pointF.Equals(pointF10);
+            return !pointF.Equals(otherPointF);
         }
 
         public override readonly string ToString()
@@ -191,9 +191,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return x == pointF.x && y == pointF.y;
         }
 
-        public static PointF Add(PointF pointF0, SizeF sizeF0)
+        public static PointF Add(PointF pointF, SizeF sizeF)
         {
-            return new PointF(pointF0.x + sizeF0.Width, pointF0.y + sizeF0.Height);
+            return new PointF(pointF.x + sizeF.Width, pointF.y + sizeF.Height);
         }
     }
 }

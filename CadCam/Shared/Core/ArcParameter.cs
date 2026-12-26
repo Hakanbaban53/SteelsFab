@@ -229,8 +229,8 @@ namespace SteelsFab.CadCam.Shared.Core
                 case 3:
                 case 4:
                     {
-                        double angle2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
-                        mEndPoint = AnglePoint(angle2);
+                        double otherAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
+                        mEndPoint = AnglePoint(otherAngle);
                         mEndAngle = GetEndAngle();
                         SetDirty(isDirty: true);
                         break;

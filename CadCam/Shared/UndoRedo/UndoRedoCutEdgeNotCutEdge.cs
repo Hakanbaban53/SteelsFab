@@ -84,15 +84,15 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 }
                 else if (cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Any(contour => contour.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(contour2 => contour2.Id == closeShapeId);
+                    result = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Find(otherContour => otherContour.Id == closeShapeId);
                 }
-                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(contour3 => contour3.Id == closeShapeId))
+                else if (cAMShapeTool.CAMShapeParam.MarkingShapes.Any(secondContour => secondContour.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(contour4 => contour4.Id == closeShapeId);
+                    result = cAMShapeTool.CAMShapeParam.MarkingShapes.Find(thirdContour => thirdContour.Id == closeShapeId);
                 }
-                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(contour5 => contour5.Id == closeShapeId))
+                else if (cAMShapeTool.CAMShapeParam.OpenShapes.Any(fourthContour => fourthContour.Id == closeShapeId))
                 {
-                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(contour6 => contour6.Id == closeShapeId);
+                    result = cAMShapeTool.CAMShapeParam.OpenShapes.Find(fifthContour => fifthContour.Id == closeShapeId);
                 }
                 return result;
             }

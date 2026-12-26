@@ -36,9 +36,9 @@ namespace SteelsFab.CadCam.CAM.Remnants
             ShapeParam = remnantParameter;
         }
 
-        public static RemnantTool GetRemnantShape(RemnantParameter remnantParameter0)
+        public static RemnantTool GetRemnantShape(RemnantParameter remnantParameter)
         {
-            return new RemnantTool(remnantParameter0);
+            return new RemnantTool(remnantParameter);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()

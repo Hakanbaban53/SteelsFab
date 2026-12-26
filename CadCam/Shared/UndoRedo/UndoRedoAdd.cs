@@ -29,14 +29,14 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _drawObjects = [];
         }
 
-        public UndoRedoAdd(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)
-            : this(icanvasLayer0 ?? throw new ArgumentNullException(nameof(icanvasLayer0)))
+        public UndoRedoAdd(ICanvasLayer canvasLayer, IDrawObject drawObject)
+            : this(canvasLayer ?? throw new ArgumentNullException(nameof(canvasLayer)))
         {
-            _drawObjects.Add(idrawObject0);
+            _drawObjects.Add(drawObject);
         }
 
-        public UndoRedoAdd(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> drawObjects)
-            : this(icanvasLayer0 ?? throw new ArgumentNullException(nameof(icanvasLayer0)))
+        public UndoRedoAdd(ICanvasLayer canvasLayer, IReadOnlyList<IDrawObject> drawObjects)
+            : this(canvasLayer ?? throw new ArgumentNullException(nameof(canvasLayer)))
         {
             _drawObjects.AddRange(drawObjects);
         }
@@ -56,13 +56,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             if (RemoveObjects(layer, canvas.DataModel))
             {
-                if (canvas is CamCanvas camCanvas2)
+                if (canvas is CamCanvas camCanvas)
                 {
                     IEnumerable<CAMShapeTool> camShapes = _drawObjects.OfType<CAMShapeTool>();
                     if (!camShapes.IsNullOrEmpty())
                     {
-                        RemoveLeadPoints(camCanvas2, camShapes);
-                        NotifyPartsQuantity(isAdded: true, camCanvas2, camShapes);
+                        RemoveLeadPoints(camCanvas, camShapes);
+                        NotifyPartsQuantity(isAdded: true, camCanvas, camShapes);
                     }
                 }
                 return true;
@@ -80,13 +80,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             }
             if (AddObjects(layer, canvas.DataModel))
             {
-                if (canvas is CamCanvas camCanvas2)
+                if (canvas is CamCanvas camCanvas)
                 {
                     IEnumerable<CAMShapeTool> camShapes = _drawObjects.OfType<CAMShapeTool>();
                     if (!camShapes.IsNullOrEmpty())
                     {
-                        RestoreLeadPoints(camCanvas2);
-                        NotifyPartsQuantity(isAdded: false, camCanvas2, camShapes);
+                        RestoreLeadPoints(camCanvas);
+                        NotifyPartsQuantity(isAdded: false, camCanvas, camShapes);
                     }
                 }
                 return true;
@@ -119,11 +119,11 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _leadObjs = [.. from camShape in camShapes
                          select camCanvas.ToolPath.FindAll(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == camShape.UniqueID) into item
                          where item.Count > 0
-                         from leadPoint2 in item
+                         from otherLeadPoint in item
                          select new UndoRedoLeadPoint
                          {
-                             LeadPoint = leadPoint2,
-                             LeadPointIndex = camCanvas.ToolPath.IndexOf(leadPoint2)
+                             LeadPoint = otherLeadPoint,
+                             LeadPointIndex = camCanvas.ToolPath.IndexOf(otherLeadPoint)
                          }];
             _leadObjs.ForEach(undoRedoLeadPoint =>
             {

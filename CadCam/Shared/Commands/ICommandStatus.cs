@@ -4,6 +4,6 @@ namespace SteelsFab.CadCam.Shared.Commands
     {
         void ShowCommandStatus();
 
-        void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended0);
+        void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended);
     }
 }

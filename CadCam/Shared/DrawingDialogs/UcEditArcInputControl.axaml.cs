@@ -15,11 +15,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcEditArcInputControl(CommandEnums.CommandStatusExtended commandStatusExtended1)
+        public UcEditArcInputControl(CommandEnums.CommandStatusExtended commandStatusExtended)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended1);
+            InitializeDrawingInputControl(commandStatusExtended);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -78,8 +78,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement3 = GetFocusedElement();
-                        if (focusedElement3 != null && focusedElement3.Equals(txtRadius))
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement != null && otherFocusedElement.Equals(txtRadius))
                         {
                             MoveFocus(txtRadius, txtStartAngle, CanMoveFocusFromRadius(txtRadius));
                         }
@@ -87,8 +87,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null && focusedElement2.Equals(txtStartAngle))
+                        Control? secondFocusedElement = GetFocusedElement();
+                        if (secondFocusedElement != null && secondFocusedElement.Equals(txtStartAngle))
                         {
                             MoveFocus(txtStartAngle, txtEndAngle, CanMoveFocusFromStartAngle(txtStartAngle));
                         }
@@ -181,7 +181,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            SetInputsEnabled(isEnabled2: true);
+            SetInputsEnabled(isEnabled: true);
             SetInputsVisible(false);
             switch (commandStatus)
             {
@@ -220,13 +220,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void SetInputsEnabled(bool isEnabled2)
+        private void SetInputsEnabled(bool isEnabled)
         {
-            txtCenterPointX.IsEnabled = isEnabled2;
-            txtCenterPointY.IsEnabled = isEnabled2;
-            txtRadius.IsEnabled = isEnabled2;
-            txtStartAngle.IsEnabled = isEnabled2;
-            txtEndAngle.IsEnabled = isEnabled2;
+            txtCenterPointX.IsEnabled = isEnabled;
+            txtCenterPointY.IsEnabled = isEnabled;
+            txtRadius.IsEnabled = isEnabled;
+            txtStartAngle.IsEnabled = isEnabled;
+            txtEndAngle.IsEnabled = isEnabled;
         }
 
     }

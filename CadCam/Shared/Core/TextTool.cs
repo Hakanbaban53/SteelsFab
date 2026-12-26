@@ -34,9 +34,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new TextParameter(textParameter);
         }
 
-        public static TextTool GetText(TextParameter textParameter0)
+        public static TextTool GetText(TextParameter textParameter)
         {
-            return new TextTool(textParameter0);
+            return new TextTool(textParameter);
         }
 
         public override string GetInfoAsString()

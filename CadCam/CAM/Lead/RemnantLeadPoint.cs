@@ -11,25 +11,25 @@ namespace SteelsFab.CadCam.CAM.Lead
     [ProtoContract(SkipConstructor = true)]
     internal class RemnantLeadPoint : LeadPoint
     {
-        public RemnantLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        public RemnantLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        public RemnantLeadPoint(RemnantTool remnantTool0)
+        public RemnantLeadPoint(RemnantTool remnantTool)
         {
             CuttingDirection = CommonEnums.ERotationDirection.CCW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
-            ArgumentNullException.ThrowIfNull(remnantTool0);
-            if (ShapeHelper.GetDirection(remnantTool0.RemnantParam.Points) == CommonEnums.EArc3PDirection.kCW)
+            ArgumentNullException.ThrowIfNull(remnantTool);
+            if (ShapeHelper.GetDirection(remnantTool.RemnantParam.Points) == CommonEnums.EArc3PDirection.kCW)
             {
-                remnantTool0.RemnantParam.Points = [.. remnantTool0.RemnantParam.Points.Reverse()];
+                remnantTool.RemnantParam.Points = [.. remnantTool.RemnantParam.Points.Reverse()];
             }
             IsLiloPointOnShapeDifferent = true;
-            DrawObjects = [remnantTool0.Clone()];
-            OriginalDrawObject = remnantTool0;
-            RemnantParameter remnantParam = remnantTool0.RemnantParam;
-            int num = remnantTool0.RemnantParam.Points.Length;
+            DrawObjects = [remnantTool.Clone()];
+            OriginalDrawObject = remnantTool;
+            RemnantParameter remnantParam = remnantTool.RemnantParam;
+            int num = remnantTool.RemnantParam.Points.Length;
             LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[0], remnantParam.Points[1]));
             LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[num - 2], remnantParam.Points[num - 1]));
             LiPointOnShape = lineTool.LineParam.StartPoint;
@@ -38,12 +38,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             LoPointOnShape = shape.LineParam.EndPoint;
         }
 
-        public RemnantLeadPoint(RemnantTool remnantTool0, UpdateLeadPointInput updateLeadPointInput0)
+        public RemnantLeadPoint(RemnantTool otherRemnantTool, UpdateLeadPointInput updateLeadPointInput)
         {
             CuttingDirection = CommonEnums.ERotationDirection.CCW;
-            SetManualCuttingDirectionSettings(updateLeadPointInput0);
+            SetManualCuttingDirectionSettings(updateLeadPointInput);
             LeadCuttingDirection.SetDirection((LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW) ? CommonEnums.ERotationDirection.CW : CommonEnums.ERotationDirection.CCW);
-            List<IDrawObject> source = updateLeadPointInput0.RequireOldLeadPoint().DrawObjects.CloneWithSameId();
+            List<IDrawObject> source = updateLeadPointInput.RequireOldLeadPoint().DrawObjects.CloneWithSameId();
             RemnantTool remnantTool = source.FirstOrDefault() as RemnantTool ?? throw new LeadPointFailedException();
             if (ShapeHelper.GetDirection(remnantTool.RemnantParam.Points) != CommonEnums.EArc3PDirection.kCW || LeadCuttingDirection.ManualCuttingDirection != CommonEnums.ERotationDirection.CW)
             {
@@ -51,7 +51,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             IsLiloPointOnShapeDifferent = true;
             DrawObjects = [remnantTool];
-            OriginalDrawObject = remnantTool0;
+            OriginalDrawObject = otherRemnantTool;
             RemnantParameter remnantParam = remnantTool.RemnantParam;
             int num = remnantTool.RemnantParam.Points.Length;
             LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(remnantParam.Points[0], remnantParam.Points[1]));

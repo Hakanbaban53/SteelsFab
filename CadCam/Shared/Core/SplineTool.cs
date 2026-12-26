@@ -30,9 +30,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override int MaxDrawingPoints => 100;
 
-        public SplineTool(SplineParameter splineParameter0)
+        public SplineTool(SplineParameter splineParameter)
         {
-            ShapeParam = new SplineParameter(splineParameter0);
+            ShapeParam = new SplineParameter(splineParameter);
         }
 
         public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
@@ -238,9 +238,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private List<UnitPoint> CurvePoints => SplineParam.SplinePoints.Count == 0 ? SplineParam.ControlPoints : SplineParam.SplinePoints;
 
-        public static SplineTool GetSpline(SplineParameter splineParameter0)
+        public static SplineTool GetSpline(SplineParameter splineParameter)
         {
-            return new SplineTool(splineParameter0);
+            return new SplineTool(splineParameter);
         }
 
         public override EntityObject GetNetDXFEntity()

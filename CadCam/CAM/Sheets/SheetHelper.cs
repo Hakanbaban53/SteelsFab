@@ -31,29 +31,29 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return Path.Combine(ApplicationPaths.MultiSheetDirectory, DateTime.Now.Ticks + ".CCM");
         }
 
-        public static SheetInfo GetSheet(CamCanvas wpfcamCanvas0)
+        public static SheetInfo GetSheet(CamCanvas camCanvas)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(camCanvas);
             SheetInfo sheetInfo = new()
             {
-                OriginPoint = wpfcamCanvas0.OriginPoint,
-                NestingGroupId = wpfcamCanvas0.NestingGroupId,
-                ActiveLayer = wpfcamCanvas0.DataModel.ActiveLayer,
-                InformerLayer = wpfcamCanvas0.DataModel.InformerLayer,
-                InactiveLayer = wpfcamCanvas0.DataModel.InactiveLayer,
-                DimensionLayer = wpfcamCanvas0.DataModel.DimensionLayer,
-                PartsColletion = [.. wpfcamCanvas0.PartsCollection],
-                RemnantTools = wpfcamCanvas0.RemnantShapes,
-                ReplicationCount = wpfcamCanvas0.CurrentSheetReplicateCount,
-                SheetSize = wpfcamCanvas0.GetMCanvasSizeInSizeF(),
-                StockSheetId = wpfcamCanvas0.StockSheetId,
-                IsStockSheetQtyUpdated = wpfcamCanvas0.IsStockSheetQtyUpdated,
-                ToolPath = wpfcamCanvas0.ToolPath,
-                FileName = wpfcamCanvas0.CurrentSheetName,
-                SheetMargins = GetSheetMarginsFromCanvas(wpfcamCanvas0),
-                DistanceBetweenShapes = GetPartSpacingFromCanvas(wpfcamCanvas0),
-                UndoRedoBuffer = GetUndoRedoBufferFromCanvas(wpfcamCanvas0),
-                RemnantTextMarkTools = wpfcamCanvas0.RemanantMarkingTexts
+                OriginPoint = camCanvas.OriginPoint,
+                NestingGroupId = camCanvas.NestingGroupId,
+                ActiveLayer = camCanvas.DataModel.ActiveLayer,
+                InformerLayer = camCanvas.DataModel.InformerLayer,
+                InactiveLayer = camCanvas.DataModel.InactiveLayer,
+                DimensionLayer = camCanvas.DataModel.DimensionLayer,
+                PartsColletion = [.. camCanvas.PartsCollection],
+                RemnantTools = camCanvas.RemnantShapes,
+                ReplicationCount = camCanvas.CurrentSheetReplicateCount,
+                SheetSize = camCanvas.GetMCanvasSizeInSizeF(),
+                StockSheetId = camCanvas.StockSheetId,
+                IsStockSheetQtyUpdated = camCanvas.IsStockSheetQtyUpdated,
+                ToolPath = camCanvas.ToolPath,
+                FileName = camCanvas.CurrentSheetName,
+                SheetMargins = GetSheetMarginsFromCanvas(camCanvas),
+                DistanceBetweenShapes = GetPartSpacingFromCanvas(camCanvas),
+                UndoRedoBuffer = GetUndoRedoBufferFromCanvas(camCanvas),
+                RemnantTextMarkTools = camCanvas.RemanantMarkingTexts
             };
             return sheetInfo;
         }
@@ -66,24 +66,24 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return sheet;
         }
 
-        public static bool SaveSheet(CamCanvas wpfcamCanvas0, string? fileName = null)
+        public static bool SaveSheet(CamCanvas camCanvas, string? fileName = null)
         {
             if (string.IsNullOrEmpty(fileName))
             {
-                return SaveSheet(GetSheet(wpfcamCanvas0));
+                return SaveSheet(GetSheet(camCanvas));
             }
-            SheetInfo sheet = GetSheet(wpfcamCanvas0);
+            SheetInfo sheet = GetSheet(camCanvas);
             sheet.FileName = fileName;
             return SaveSheet(sheet);
         }
 
-        public static bool SaveNestedSheet(CamCanvas wpfcamCanvas0, string? fileName = null)
+        public static bool SaveNestedSheet(CamCanvas camCanvas, string? fileName = null)
         {
             if (string.IsNullOrEmpty(fileName))
             {
-                return SaveSheet(GetSheet(wpfcamCanvas0));
+                return SaveSheet(GetSheet(camCanvas));
             }
-            SheetInfo sheet = GetSheet(wpfcamCanvas0);
+            SheetInfo sheet = GetSheet(camCanvas);
             sheet.FileName = fileName;
             List<IPartInfo> parts = sheet.PartsColletion ??= [];
             List<SheetNestingEntry> list = [];
@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     list.Add(item);
                 }
             }
-            UpdateSheetParts(ref sheet, wpfcamCanvas0);
+            UpdateSheetParts(ref sheet, camCanvas);
             bool result = SaveSheet(sheet);
             foreach (IPartInfo part in parts)
             {
@@ -123,9 +123,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(currentCamShapes, camCanvas);
             if (singlePartInfosFromCamShapes is { Count: > 0 })
             {
-                parts.Where(partInfo2 => partInfo2 is not GroupedPartInfo).ToList().ForEach(partInfo3 =>
+                parts.Where(otherPartInfo => otherPartInfo is not GroupedPartInfo).ToList().ForEach(secondPartInfo =>
                 {
-                    partInfo3.NestedParts = 0;
+                    secondPartInfo.NestedParts = 0;
                 });
                 foreach (KeyValuePair<SinglePartInfo, int> item in singlePartInfosFromCamShapes)
                 {
@@ -141,33 +141,33 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
         }
 
-        public static void SetCanvasSize(CamCanvas wpfcamCanvas0, SheetInfo sheetInfo0)
+        public static void SetCanvasSize(CamCanvas camCanvas, SheetInfo sheetInfo)
         {
-            ArgumentNullException.ThrowIfNull(sheetInfo0);
-            SetCanvasSize(wpfcamCanvas0, sheetInfo0.SheetSize.Width, sheetInfo0.SheetSize.Height);
+            ArgumentNullException.ThrowIfNull(sheetInfo);
+            SetCanvasSize(camCanvas, sheetInfo.SheetSize.Width, sheetInfo.SheetSize.Height);
         }
 
-        public static void SetCanvasSize(CamCanvas wpfcamCanvas0, double width, double height)
+        public static void SetCanvasSize(CamCanvas camCanvas, double width, double height)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            wpfcamCanvas0.ConfigurationSettings.SheetWidth = width;
-            wpfcamCanvas0.ConfigurationSettings.SheetHeight = height;
-            wpfcamCanvas0.Width = width;
-            wpfcamCanvas0.Height = height;
-            wpfcamCanvas0.MCanvasSize = new Shared.Graphics.Geometry.SizeF(width, height);
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            camCanvas.ConfigurationSettings.SheetWidth = width;
+            camCanvas.ConfigurationSettings.SheetHeight = height;
+            camCanvas.Width = width;
+            camCanvas.Height = height;
+            camCanvas.MCanvasSize = new Shared.Graphics.Geometry.SizeF(width, height);
         }
 
-        public static bool SaveSheet(SheetInfo sheetInfo0)
+        public static bool SaveSheet(SheetInfo sheetInfo)
         {
-            ArgumentNullException.ThrowIfNull(sheetInfo0);
-            if (string.IsNullOrEmpty(sheetInfo0.FileName))
+            ArgumentNullException.ThrowIfNull(sheetInfo);
+            if (string.IsNullOrEmpty(sheetInfo.FileName))
             {
-                sheetInfo0.FileName = GetFileName();
+                sheetInfo.FileName = GetFileName();
             }
-            string fileName = sheetInfo0.FileName ?? GetFileName();
+            string fileName = sheetInfo.FileName ?? GetFileName();
             try
             {
-                AtomicUserFile.Replace(fileName, output => ProtobufDrawingFile.Write(output, sheetInfo0));
+                AtomicUserFile.Replace(fileName, output => ProtobufDrawingFile.Write(output, sheetInfo));
                 return true;
             }
             catch (Exception error) when (ErrorPolicy.IsRecoverable(error))
@@ -177,9 +177,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
         }
 
-        public static bool LoadSheet(string? path, [NotNullWhen(true)] out SheetInfo? sheetInfo0)
+        public static bool LoadSheet(string? path, [NotNullWhen(true)] out SheetInfo? otherSheetInfo)
         {
-            sheetInfo0 = null;
+            otherSheetInfo = null;
             if (!File.Exists(path))
             {
                 return false;
@@ -189,7 +189,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 try
                 {
                     using FileStream input = File.OpenRead(path);
-                    sheetInfo0 = NativeDrawingFile.ReadSheet(input, CancellationToken.None);
+                    otherSheetInfo = NativeDrawingFile.ReadSheet(input, CancellationToken.None);
                     return true;
                 }
                 catch (InvalidDataException)
@@ -205,7 +205,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             SheetInfo? sheetInfo = SerializationHelper.ProtoDeserialize<SheetInfo>(path);
             if (sheetInfo != null)
             {
-                sheetInfo0 = sheetInfo;
+                otherSheetInfo = sheetInfo;
                 return true;
             }
             return false;
@@ -217,110 +217,110 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return sheet;
         }
 
-        public static bool LoadSheetToCanvas(string currentSheetName, CamCanvas wpfcamCanvas0)
+        public static bool LoadSheetToCanvas(string currentSheetName, CamCanvas camCanvas)
         {
             if (!LoadSheet(currentSheetName, out SheetInfo? sheetInfo))
             {
                 return false;
             }
-            LoadCanvasFromSheetInfo(sheetInfo, wpfcamCanvas0);
+            LoadCanvasFromSheetInfo(sheetInfo, camCanvas);
             return true;
         }
 
-        public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo0, CamCanvas wpfcamCanvas0, bool keepView = false)
+        public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo, CamCanvas camCanvas, bool keepView = false)
         {
-            ArgumentNullException.ThrowIfNull(sheetInfo0);
-            sheetInfo0.ApplyStoredContourOffsets();
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            wpfcamCanvas0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
+            ArgumentNullException.ThrowIfNull(sheetInfo);
+            sheetInfo.ApplyStoredContourOffsets();
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
             {
-                wpfcamCanvas0.DataModel.DeleteAllObject();
-                wpfcamCanvas0.UpdateOriginPoint(sheetInfo0.OriginPoint);
-                wpfcamCanvas0.CurrentSheetReplicateCount = sheetInfo0.ReplicationCount;
-                wpfcamCanvas0.SetSizeOfCanvas(new Shared.Graphics.Geometry.SizeF(sheetInfo0.SheetSize));
+                camCanvas.DataModel.DeleteAllObject();
+                camCanvas.UpdateOriginPoint(sheetInfo.OriginPoint);
+                camCanvas.CurrentSheetReplicateCount = sheetInfo.ReplicationCount;
+                camCanvas.SetSizeOfCanvas(new Shared.Graphics.Geometry.SizeF(sheetInfo.SheetSize));
                 if (keepView)
                 {
-                    wpfcamCanvas0.UpdateSheetName(wpfcamCanvas0.CurrentSheetName, sheetInfo0.FileName ?? wpfcamCanvas0.CurrentSheetName);
+                    camCanvas.UpdateSheetName(camCanvas.CurrentSheetName, sheetInfo.FileName ?? camCanvas.CurrentSheetName);
                 }
-                wpfcamCanvas0.LoadRemnantFromSheetInfo(sheetInfo0);
-                wpfcamCanvas0.ToolPath = sheetInfo0.ToolPath;
-                if (sheetInfo0.ActiveLayer is { } activeLayer)
+                camCanvas.LoadRemnantFromSheetInfo(sheetInfo);
+                camCanvas.ToolPath = sheetInfo.ToolPath;
+                if (sheetInfo.ActiveLayer is { } activeLayer)
                 {
-                    wpfcamCanvas0.DataModel.ActiveLayer.AddObject([.. activeLayer.Objects]);
+                    camCanvas.DataModel.ActiveLayer.AddObject([.. activeLayer.Objects]);
                 }
-                if (sheetInfo0.InformerLayer is { } informerLayer)
+                if (sheetInfo.InformerLayer is { } informerLayer)
                 {
-                    wpfcamCanvas0.DataModel.InformerLayer.AddObject([.. informerLayer.Objects]);
+                    camCanvas.DataModel.InformerLayer.AddObject([.. informerLayer.Objects]);
                 }
-                if (sheetInfo0.DimensionLayer is { } dimensionLayer)
+                if (sheetInfo.DimensionLayer is { } dimensionLayer)
                 {
-                    wpfcamCanvas0.DataModel.DimensionLayer.AddObject([.. dimensionLayer.Objects]);
+                    camCanvas.DataModel.DimensionLayer.AddObject([.. dimensionLayer.Objects]);
                 }
-                wpfcamCanvas0.StockSheetId = sheetInfo0.StockSheetId;
-                wpfcamCanvas0.IsStockSheetQtyUpdated = sheetInfo0.IsStockSheetQtyUpdated;
-                LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo0);
-                LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo0);
-                LoadUndoRedoBufferToCanvas(wpfcamCanvas0, sheetInfo0);
+                camCanvas.StockSheetId = sheetInfo.StockSheetId;
+                camCanvas.IsStockSheetQtyUpdated = sheetInfo.IsStockSheetQtyUpdated;
+                LoadSheetMarginsToCanvas(camCanvas, sheetInfo);
+                LoadPartSpacingToCanvas(camCanvas, sheetInfo);
+                LoadUndoRedoBufferToCanvas(camCanvas, sheetInfo);
             });
         }
 
-        public static void ExecuteOnSheets(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool isSequential = false)
+        public static void ExecuteOnSheets(CamCanvas camCanvas, Action<CamCanvas, SheetInfo, int, bool> action, Action<CamCanvas, SheetInfo, int> otherAction, bool isSequential = false)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            ArgumentNullException.ThrowIfNull(action1);
-            ArgumentNullException.ThrowIfNull(action2);
-            List<string> multiSheetFileNames = wpfcamCanvas0.MultiSheetFileNames;
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            ArgumentNullException.ThrowIfNull(action);
+            ArgumentNullException.ThrowIfNull(otherAction);
+            List<string> multiSheetFileNames = camCanvas.MultiSheetFileNames;
             if (multiSheetFileNames.Count > 1)
             {
-                wpfcamCanvas0.SaveShapesToMultiSheetDirectory();
+                camCanvas.SaveShapesToMultiSheetDirectory();
                 int num = -1;
                 SheetInfo? sheetInfo;
                 for (int i = 0; i < multiSheetFileNames.Count; i++)
                 {
                     string text = multiSheetFileNames[i];
-                    if (wpfcamCanvas0.SelectedPanel is { } selectedPanel
+                    if (camCanvas.SelectedPanel is { } selectedPanel
                         && selectedPanel.Name.Equals(text, StringComparison.OrdinalIgnoreCase))
                     {
                         num = i;
                     }
                     else if (LoadSheet(text, out sheetInfo))
                     {
-                        wpfcamCanvas0.StockSheetId = sheetInfo.StockSheetId;
-                        SetCanvasSize(wpfcamCanvas0, sheetInfo);
-                        LoadUndoRedoBufferToCanvas(wpfcamCanvas0, sheetInfo);
-                        LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
-                        LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
-                        action2(wpfcamCanvas0, sheetInfo, i);
+                        camCanvas.StockSheetId = sheetInfo.StockSheetId;
+                        SetCanvasSize(camCanvas, sheetInfo);
+                        LoadUndoRedoBufferToCanvas(camCanvas, sheetInfo);
+                        LoadSheetMarginsToCanvas(camCanvas, sheetInfo);
+                        LoadPartSpacingToCanvas(camCanvas, sheetInfo);
+                        otherAction(camCanvas, sheetInfo, i);
                         if (!isSequential)
                         {
                             _ = SaveSheet(sheetInfo);
                         }
-                        wpfcamCanvas0.UpdateSheetPreview(i);
+                        camCanvas.UpdateSheetPreview(i);
                     }
                 }
                 if (num != -1 && LoadSheet(multiSheetFileNames[num], out sheetInfo))
                 {
-                    wpfcamCanvas0.StockSheetId = sheetInfo.StockSheetId;
-                    SetCanvasSize(wpfcamCanvas0, sheetInfo);
-                    LoadUndoRedoBufferToCanvas(wpfcamCanvas0, sheetInfo);
-                    LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
-                    LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
-                    action1(wpfcamCanvas0, sheetInfo, num, arg4: true);
+                    camCanvas.StockSheetId = sheetInfo.StockSheetId;
+                    SetCanvasSize(camCanvas, sheetInfo);
+                    LoadUndoRedoBufferToCanvas(camCanvas, sheetInfo);
+                    LoadSheetMarginsToCanvas(camCanvas, sheetInfo);
+                    LoadPartSpacingToCanvas(camCanvas, sheetInfo);
+                    action(camCanvas, sheetInfo, num, arg4: true);
                     if (!isSequential)
                     {
                         _ = SaveSheet(sheetInfo);
                     }
-                    RefreshSheetRulers(wpfcamCanvas0);
+                    RefreshSheetRulers(camCanvas);
                 }
             }
             else
             {
-                SheetInfo sheet = GetSheet(wpfcamCanvas0);
-                wpfcamCanvas0.StockSheetId = sheet.StockSheetId;
-                LoadUndoRedoBufferToCanvas(wpfcamCanvas0, sheet);
-                LoadSheetMarginsToCanvas(wpfcamCanvas0, sheet);
-                LoadPartSpacingToCanvas(wpfcamCanvas0, sheet);
-                action1(wpfcamCanvas0, sheet, 0, arg4: false);
+                SheetInfo sheet = GetSheet(camCanvas);
+                camCanvas.StockSheetId = sheet.StockSheetId;
+                LoadUndoRedoBufferToCanvas(camCanvas, sheet);
+                LoadSheetMarginsToCanvas(camCanvas, sheet);
+                LoadPartSpacingToCanvas(camCanvas, sheet);
+                action(camCanvas, sheet, 0, arg4: false);
                 if (!isSequential)
                 {
                     _ = SaveSheet(sheet);
@@ -328,33 +328,33 @@ namespace SteelsFab.CadCam.CAM.Sheets
             }
         }
 
-        public static void ExecuteOnSheetsInSquence(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool isSequential = false)
+        public static void ExecuteOnSheetsInSquence(CamCanvas camCanvas, Action<CamCanvas, SheetInfo, int, bool> action, Action<CamCanvas, SheetInfo, int> otherAction, bool isSequential = false)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            ArgumentNullException.ThrowIfNull(action1);
-            ArgumentNullException.ThrowIfNull(action2);
-            List<string> multiSheetFileNames = wpfcamCanvas0.MultiSheetFileNames;
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            ArgumentNullException.ThrowIfNull(action);
+            ArgumentNullException.ThrowIfNull(otherAction);
+            List<string> multiSheetFileNames = camCanvas.MultiSheetFileNames;
             if (multiSheetFileNames.Count > 1)
             {
-                wpfcamCanvas0.ClearAll();
+                camCanvas.ClearAll();
                 int num = -1;
                 SheetInfo? sheetInfo;
                 for (int i = 0; i < multiSheetFileNames.Count; i++)
                 {
                     string text = multiSheetFileNames[i];
-                    if (wpfcamCanvas0.SelectedPanel is { } selectedPanel
+                    if (camCanvas.SelectedPanel is { } selectedPanel
                         && selectedPanel.Name.Equals(text, StringComparison.OrdinalIgnoreCase))
                     {
                         num = i;
                     }
                     if (LoadSheet(text, out sheetInfo))
                     {
-                        wpfcamCanvas0.StockSheetId = sheetInfo.StockSheetId;
-                        SetCanvasSize(wpfcamCanvas0, sheetInfo);
-                        LoadUndoRedoBufferToCanvas(wpfcamCanvas0, sheetInfo);
-                        LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
-                        LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
-                        action1(wpfcamCanvas0, sheetInfo, i, arg4: true);
+                        camCanvas.StockSheetId = sheetInfo.StockSheetId;
+                        SetCanvasSize(camCanvas, sheetInfo);
+                        LoadUndoRedoBufferToCanvas(camCanvas, sheetInfo);
+                        LoadSheetMarginsToCanvas(camCanvas, sheetInfo);
+                        LoadPartSpacingToCanvas(camCanvas, sheetInfo);
+                        action(camCanvas, sheetInfo, i, arg4: true);
                         if (!isSequential)
                         {
                             _ = SaveSheet(sheetInfo);
@@ -363,28 +363,28 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 }
                 if (num != -1 && LoadSheet(multiSheetFileNames[num], out sheetInfo))
                 {
-                    wpfcamCanvas0.StockSheetId = sheetInfo.StockSheetId;
-                    SetCanvasSize(wpfcamCanvas0, sheetInfo);
-                    LoadUndoRedoBufferToCanvas(wpfcamCanvas0, sheetInfo);
-                    LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
-                    LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
-                    action2(wpfcamCanvas0, sheetInfo, num);
+                    camCanvas.StockSheetId = sheetInfo.StockSheetId;
+                    SetCanvasSize(camCanvas, sheetInfo);
+                    LoadUndoRedoBufferToCanvas(camCanvas, sheetInfo);
+                    LoadSheetMarginsToCanvas(camCanvas, sheetInfo);
+                    LoadPartSpacingToCanvas(camCanvas, sheetInfo);
+                    otherAction(camCanvas, sheetInfo, num);
                     if (!isSequential)
                     {
                         _ = SaveSheet(sheetInfo);
                     }
-                    RefreshSheetRulers(wpfcamCanvas0);
+                    RefreshSheetRulers(camCanvas);
                 }
             }
             else
             {
-                SheetInfo sheet = GetSheet(wpfcamCanvas0);
-                wpfcamCanvas0.StockSheetId = sheet.StockSheetId;
-                SetCanvasSize(wpfcamCanvas0, sheet);
-                LoadUndoRedoBufferToCanvas(wpfcamCanvas0, sheet);
-                LoadSheetMarginsToCanvas(wpfcamCanvas0, sheet);
-                LoadPartSpacingToCanvas(wpfcamCanvas0, sheet);
-                action1(wpfcamCanvas0, sheet, 0, arg4: false);
+                SheetInfo sheet = GetSheet(camCanvas);
+                camCanvas.StockSheetId = sheet.StockSheetId;
+                SetCanvasSize(camCanvas, sheet);
+                LoadUndoRedoBufferToCanvas(camCanvas, sheet);
+                LoadSheetMarginsToCanvas(camCanvas, sheet);
+                LoadPartSpacingToCanvas(camCanvas, sheet);
+                action(camCanvas, sheet, 0, arg4: false);
                 if (!isSequential)
                 {
                     _ = SaveSheet(sheet);
@@ -404,7 +404,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             });
         }
 
-        public static void SaveEmptyObjectsToFile(string fileName, SizeF? nullable0)
+        public static void SaveEmptyObjectsToFile(string fileName, SizeF? nullable)
         {
             Configuration configuration = Configuration.GetConfiguration();
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
@@ -414,52 +414,52 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, isSelectable: true),
                 InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, isSelectable: false),
                 ToolPath = [],
-                SheetSize = nullable0 ?? new SizeF((float)configuration.SheetWidth, (float)configuration.SheetHeight),
+                SheetSize = nullable ?? new SizeF((float)configuration.SheetWidth, (float)configuration.SheetHeight),
                 ReplicationCount = 1
             };
-            SheetInfo sheetInfo2 = sheetInfo;
-            _ = SaveSheet(sheetInfo2);
+            SheetInfo otherSheetInfo = sheetInfo;
+            _ = SaveSheet(otherSheetInfo);
         }
 
-        public static void SaveEmptyObjectsToFile(string fileName, CamCanvas wpfcamCanvas0)
+        public static void SaveEmptyObjectsToFile(string fileName, CamCanvas camCanvas)
         {
-            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            _ = wpfcamCanvas0.ConfigurationSettings;
+            ArgumentNullException.ThrowIfNull(camCanvas);
+            _ = camCanvas.ConfigurationSettings;
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
-            wpfcamCanvas0.CreateRemnantMarkingTexts();
+            camCanvas.CreateRemnantMarkingTexts();
             SheetInfo sheetInfo = new()
             {
                 FileName = fileName,
-                ActiveLayer = wpfcamCanvas0.DataModel.ActiveLayer,
-                InformerLayer = wpfcamCanvas0.DataModel.InformerLayer,
-                ToolPath = wpfcamCanvas0.ToolPath,
-                SheetSize = new SizeF((float)wpfcamCanvas0.Width, (float)wpfcamCanvas0.Height),
-                ReplicationCount = wpfcamCanvas0.CurrentSheetReplicateCount,
-                StockSheetId = wpfcamCanvas0.StockSheetId,
-                IsStockSheetQtyUpdated = wpfcamCanvas0.IsStockSheetQtyUpdated,
-                RemnantTextMarkTools = wpfcamCanvas0.RemanantMarkingTexts
+                ActiveLayer = camCanvas.DataModel.ActiveLayer,
+                InformerLayer = camCanvas.DataModel.InformerLayer,
+                ToolPath = camCanvas.ToolPath,
+                SheetSize = new SizeF((float)camCanvas.Width, (float)camCanvas.Height),
+                ReplicationCount = camCanvas.CurrentSheetReplicateCount,
+                StockSheetId = camCanvas.StockSheetId,
+                IsStockSheetQtyUpdated = camCanvas.IsStockSheetQtyUpdated,
+                RemnantTextMarkTools = camCanvas.RemanantMarkingTexts
             };
-            SheetInfo sheetInfo2 = sheetInfo;
-            _ = SaveSheet(sheetInfo2);
+            SheetInfo otherSheetInfo = sheetInfo;
+            _ = SaveSheet(otherSheetInfo);
         }
 
-        public static double CalculateWeight(double camCanvasWidth, double height, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double camCanvasWidth, double height, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit measurementUnit)
         {
-            return CalculateWeight(camCanvasWidth * height, materialThickness, materialDensity, eMeasurementUnit0);
+            return CalculateWeight(camCanvasWidth * height, materialThickness, materialDensity, measurementUnit);
         }
 
-        public static double CalculateWeight(double area, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double area, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit measurementUnit)
         {
             double num = area * materialThickness * materialDensity;
-            return eMeasurementUnit0 == CommonEnums.EMeasurementUnit.MM ? num / 1000.0 / 1000.0 : num;
+            return measurementUnit == CommonEnums.EMeasurementUnit.MM ? num / 1000.0 / 1000.0 : num;
         }
 
-        public static void LoadSheetMarginsToCanvas(CamCanvas wpfcamCanvas0, SheetInfo sheetInfo0)
+        public static void LoadSheetMarginsToCanvas(CamCanvas camCanvas, SheetInfo sheetInfo)
         {
-            if (wpfcamCanvas0 != null && sheetInfo0 != null)
+            if (camCanvas != null && sheetInfo != null)
             {
-                Configuration configurationSettings = wpfcamCanvas0.ConfigurationSettings;
-                if (sheetInfo0.SheetMargins is not { } sheetMargins)
+                Configuration configurationSettings = camCanvas.ConfigurationSettings;
+                if (sheetInfo.SheetMargins is not { } sheetMargins)
                 {
                     sheetMargins = new SheetMargins
                     {
@@ -468,24 +468,24 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         Right = configurationSettings.SheetRightMargin,
                         Bottom = configurationSettings.SheetBottomMargin
                     };
-                    sheetInfo0.SheetMargins = sheetMargins;
-                    ManualNesting.SetSheetRectange(wpfcamCanvas0);
+                    sheetInfo.SheetMargins = sheetMargins;
+                    ManualNesting.SetSheetRectange(camCanvas);
                 }
                 configurationSettings.SheetLeftMargin = sheetMargins.Left;
                 configurationSettings.SheetTopMargin = sheetMargins.Top;
                 configurationSettings.SheetRightMargin = sheetMargins.Right;
                 configurationSettings.SheetBottomMargin = sheetMargins.Bottom;
-                ManualNesting.SetSheetRectange(wpfcamCanvas0);
+                ManualNesting.SetSheetRectange(camCanvas);
             }
         }
 
-        public static SheetMargins? GetSheetMarginsFromCanvas(CamCanvas? wpfcamCanvas0)
+        public static SheetMargins? GetSheetMarginsFromCanvas(CamCanvas? camCanvas)
         {
-            if (wpfcamCanvas0 == null)
+            if (camCanvas == null)
             {
                 return null;
             }
-            Configuration configurationSettings = wpfcamCanvas0.ConfigurationSettings;
+            Configuration configurationSettings = camCanvas.ConfigurationSettings;
             SheetMargins sheetMargins = new()
             {
                 Left = configurationSettings.SheetLeftMargin,
@@ -496,56 +496,56 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return sheetMargins;
         }
 
-        public static void LoadPartSpacingToCanvas(CamCanvas wpfcamCanvas0, SheetInfo sheetInfo0)
+        public static void LoadPartSpacingToCanvas(CamCanvas camCanvas, SheetInfo sheetInfo)
         {
-            if (wpfcamCanvas0 != null && sheetInfo0 != null)
+            if (camCanvas != null && sheetInfo != null)
             {
-                Configuration configurationSettings = wpfcamCanvas0.ConfigurationSettings;
-                if (sheetInfo0.DistanceBetweenShapes == -1.0)
+                Configuration configurationSettings = camCanvas.ConfigurationSettings;
+                if (sheetInfo.DistanceBetweenShapes == -1.0)
                 {
-                    sheetInfo0.DistanceBetweenShapes = configurationSettings.DistanceBetweenShapes;
+                    sheetInfo.DistanceBetweenShapes = configurationSettings.DistanceBetweenShapes;
                 }
                 else
                 {
-                    configurationSettings.DistanceBetweenShapes = sheetInfo0.DistanceBetweenShapes;
+                    configurationSettings.DistanceBetweenShapes = sheetInfo.DistanceBetweenShapes;
                 }
             }
         }
 
-        public static double GetPartSpacingFromCanvas(CamCanvas wpfcamCanvas0)
+        public static double GetPartSpacingFromCanvas(CamCanvas camCanvas)
         {
-            return wpfcamCanvas0?.ConfigurationSettings.DistanceBetweenShapes ?? (-1.0);
+            return camCanvas?.ConfigurationSettings.DistanceBetweenShapes ?? (-1.0);
         }
 
-        public static void LoadUndoRedoBufferToCanvas(CamCanvas wpfcamCanvas0, SheetInfo sheetInfo0)
+        public static void LoadUndoRedoBufferToCanvas(CamCanvas camCanvas, SheetInfo sheetInfo)
         {
-            if (wpfcamCanvas0 != null && sheetInfo0 != null)
+            if (camCanvas != null && sheetInfo != null)
             {
-                UndoRedoBuffer undoRedoBuffer = sheetInfo0.UndoRedoBuffer ??= new UndoRedoBuffer();
-                wpfcamCanvas0.DataModel.SetUndoRedoBuffer(undoRedoBuffer);
-                wpfcamCanvas0.MarkToolPathCurrent();
+                UndoRedoBuffer undoRedoBuffer = sheetInfo.UndoRedoBuffer ??= new UndoRedoBuffer();
+                camCanvas.DataModel.SetUndoRedoBuffer(undoRedoBuffer);
+                camCanvas.MarkToolPathCurrent();
             }
         }
 
-        public static UndoRedoBuffer GetUndoRedoBufferFromCanvas(CamCanvas wpfcamCanvas0)
+        public static UndoRedoBuffer GetUndoRedoBufferFromCanvas(CamCanvas camCanvas)
         {
-            return wpfcamCanvas0.DataModel.UndoRedoBuffer;
+            return camCanvas.DataModel.UndoRedoBuffer;
         }
 
-        public static string TakeSheetBackup(CommonCanvas wpfcommonCanvas0, string sourcePath)
+        public static string TakeSheetBackup(CommonCanvas commonCanvas, string sourcePath)
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(GetFileName());
             string empty;
             do
             {
-                string fileNameWithoutExtension2 = Path.GetFileNameWithoutExtension(sourcePath);
+                string otherFileNameWithoutExtension = Path.GetFileNameWithoutExtension(sourcePath);
                 string text = fileNameWithoutExtension;
-                if (fileNameWithoutExtension2.Split('_').Length > 1)
+                if (otherFileNameWithoutExtension.Split('_').Length > 1)
                 {
-                    text = fileNameWithoutExtension + "_" + fileNameWithoutExtension2.Split('_').LastOrDefault();
+                    text = fileNameWithoutExtension + "_" + otherFileNameWithoutExtension.Split('_').LastOrDefault();
                 }
-                ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-                text += wpfcommonCanvas0.GetUIMessage("CCM_FILE_EXT");
+                ArgumentNullException.ThrowIfNull(commonCanvas);
+                text += commonCanvas.GetUIMessage("CCM_FILE_EXT");
                 empty = Path.Combine(ApplicationPaths.MultiSheetDirectory, text);
                 if (File.Exists(empty))
                 {

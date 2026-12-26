@@ -141,18 +141,18 @@ namespace SteelsFab.CadCam.CAM.Connections
         {
             UnitPoint startPoint = firstStartPointEndPointPair.StartPoint;
             UnitPoint endPoint = firstStartPointEndPointPair.EndPoint;
-            UnitPoint startPoint2 = secondStartPointEndPointPair.StartPoint;
-            UnitPoint endPoint2 = secondStartPointEndPointPair.EndPoint;
+            UnitPoint otherStartPoint = secondStartPointEndPointPair.StartPoint;
+            UnitPoint otherEndPoint = secondStartPointEndPointPair.EndPoint;
             double naN = double.NaN;
-            bool flag = endPoint.IsConnected(startPoint2, arrangeTolerance, ref naN);
-            double naN2 = double.NaN;
-            bool isConnected = endPoint.IsConnected(endPoint2, arrangeTolerance, ref naN2);
-            double naN3 = double.NaN;
-            bool meetsEnd = startPoint.IsConnected(endPoint2, arrangeTolerance, ref naN3);
-            double naN4 = double.NaN;
-            bool meetsStart = startPoint.IsConnected(startPoint2, arrangeTolerance, ref naN4);
+            bool flag = endPoint.IsConnected(otherStartPoint, arrangeTolerance, ref naN);
+            double otherNaN = double.NaN;
+            bool isConnected = endPoint.IsConnected(otherEndPoint, arrangeTolerance, ref otherNaN);
+            double secondNaN = double.NaN;
+            bool meetsEnd = startPoint.IsConnected(otherEndPoint, arrangeTolerance, ref secondNaN);
+            double thirdNaN = double.NaN;
+            bool meetsStart = startPoint.IsConnected(otherStartPoint, arrangeTolerance, ref thirdNaN);
             double num = double.MaxValue;
-            Enum13 enum13 = 0;
+            Enum13 otherEnum = 0;
             UnitPoint point = UnitPoint.Null;
             if (flag)
             {
@@ -161,28 +161,28 @@ namespace SteelsFab.CadCam.CAM.Connections
             }
             if (isConnected)
             {
-                if (num > naN2)
+                if (num > otherNaN)
                 {
-                    num = naN2;
-                    enum13 = (Enum13)2;
+                    num = otherNaN;
+                    otherEnum = (Enum13)2;
                 }
                 point = endPoint;
             }
             if (meetsEnd)
             {
-                if (num > naN3)
+                if (num > secondNaN)
                 {
-                    num = naN3;
-                    enum13 = (Enum13)1;
+                    num = secondNaN;
+                    otherEnum = (Enum13)1;
                 }
                 point = startPoint;
             }
             if (meetsStart)
             {
-                if (num > naN4)
+                if (num > thirdNaN)
                 {
-                    num = naN4;
-                    enum13 = (Enum13)3;
+                    num = thirdNaN;
+                    otherEnum = (Enum13)3;
                 }
                 point = startPoint;
             }
@@ -194,7 +194,7 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 Index = index,
                 Num = num,
-                Enum132 = enum13,
+                Enum132 = otherEnum,
                 DrawObject = drawObject,
                 Point = point
             };

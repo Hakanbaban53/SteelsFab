@@ -18,45 +18,45 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             EndGroup = new DxfGroup(0, CommonEnums.EDXFSections.ENDTAB.ToString());
         }
 
-        public void AddTableEntry(TableEntry tableEntry0)
+        public void AddTableEntry(TableEntry tableEntry)
         {
-            _ = AddChild(tableEntry0);
+            _ = AddChild(tableEntry);
         }
 
-        public static Table ReadTable(Reader reader0)
+        public static Table ReadTable(Reader reader)
         {
             Table? table = null;
             TableEntry? tableEntry = null;
             while (true)
             {
-                ArgumentNullException.ThrowIfNull(reader0);
-                if (!(reader0.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
+                ArgumentNullException.ThrowIfNull(reader);
+                if (!(reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
                 {
-                    if (reader0.ReadCurrentLine() == "70")
+                    if (reader.ReadCurrentLine() == "70")
                     {
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        tableEntry?.AddData(70, Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture));
+                        reader.IncreaseCurrentLineNumberBy1();
+                        tableEntry?.AddData(70, Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture));
                     }
-                    else if (reader0.IsStartElement())
+                    else if (reader.IsStartElement())
                     {
-                        reader0.IncreaseCurrentLineNumberBy1();
-                        if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
+                        reader.IncreaseCurrentLineNumberBy1();
+                        if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
                         {
-                            _ = ReadLayer(reader0);
-                            tableEntry = new TableEntry(reader0.ReadCurrentLine());
+                            _ = ReadLayer(reader);
+                            tableEntry = new TableEntry(reader.ReadCurrentLine());
                         }
                         else
                         {
-                            if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
+                            if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
                             {
-                                (table ?? throw InvalidTable(reader0)).AddTableEntry(ReadStyle(reader0));
+                                (table ?? throw InvalidTable(reader)).AddTableEntry(ReadStyle(reader));
                                 break;
                             }
                             if (tableEntry != null)
                             {
-                                (table ?? throw InvalidTable(reader0)).AddTableEntry(tableEntry);
+                                (table ?? throw InvalidTable(reader)).AddTableEntry(tableEntry);
                             }
-                            if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
+                            if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                             {
                                 break;
                             }
@@ -64,35 +64,35 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     }
                     else
                     {
-                        if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
+                        if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                         {
                             break;
                         }
-                        reader0.IncreaseCurrentLineNumberBy1();
+                        reader.IncreaseCurrentLineNumberBy1();
                     }
                 }
                 else
                 {
-                    reader0.IncreaseCurrentLineNumberBy1();
-                    table = new Table(reader0.ReadCurrentLine());
-                    if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
+                    reader.IncreaseCurrentLineNumberBy1();
+                    table = new Table(reader.ReadCurrentLine());
+                    if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
                     {
-                        return ReadEntries(table, reader0, "LAYER", Layer.ReadLayer);
+                        return ReadEntries(table, reader, "LAYER", Layer.ReadLayer);
                     }
 
-                    if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.LTYPE))
+                    if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.LTYPE))
                     {
-                        return ReadEntries(table, reader0, "LTYPE", LineType.ReadLineType);
+                        return ReadEntries(table, reader, "LTYPE", LineType.ReadLineType);
                     }
                 }
-                if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
+                if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDTAB))
                 {
                     break;
                 }
-                reader0.ThrowExceptionIfEOFBeforeExpected();
-                reader0.IncreaseCurrentLineNumberBy1();
+                reader.ThrowExceptionIfEOFBeforeExpected();
+                reader.IncreaseCurrentLineNumberBy1();
             }
-            return table ?? throw InvalidTable(reader0);
+            return table ?? throw InvalidTable(reader);
         }
 
         private static InvalidDataException InvalidTable(Reader reader)

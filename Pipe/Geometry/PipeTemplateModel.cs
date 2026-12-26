@@ -81,11 +81,11 @@ namespace SteelsFab.Pipe.Geometry
             return result;
         }
 
-        private static PipePreviewPart[] YJoint(float radius, double lengthA, double lengthB, double lengthC, double angle1, double angle2)
+        private static PipePreviewPart[] YJoint(float radius, double lengthA, double lengthB, double lengthC, double angle, double otherAngle)
         {
             Vector3 stem = Direction(-90);
-            Vector3 branchB = Direction(-90 + angle1);
-            Vector3 branchC = Direction(-90 - angle2);
+            Vector3 branchB = Direction(-90 + angle);
+            Vector3 branchC = Direction(-90 - otherAngle);
             return [ Branch(stem, branchB, branchC, lengthA, 0), Branch(branchB, stem, branchC, lengthB, 1),
                 Branch(branchC, stem, branchB, lengthC, 2) ];
 

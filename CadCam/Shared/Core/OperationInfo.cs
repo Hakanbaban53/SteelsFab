@@ -33,9 +33,9 @@ namespace SteelsFab.CadCam.Shared.Core
         [LegacyName("mPreviousMode")]
         public CommonEnums.EOperationMode PreviousMode { get; private set; }
 
-        public OperationInfo(CommonEnums.EOperationMode eOperationMode0)
+        public OperationInfo(CommonEnums.EOperationMode operationMode)
         {
-            Mode = eOperationMode0;
+            Mode = operationMode;
         }
 
         public OperationInfo Clone()

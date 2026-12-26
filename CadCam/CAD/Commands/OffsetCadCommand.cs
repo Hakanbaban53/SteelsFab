@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 RectangleTool { ObjectType: CommonEnums.EShape.Rectangle } rectangle => OffsetRectangle(rectangle, offsetBy, unitPoint, canvas),
                 PolyLineTool { ObjectType: CommonEnums.EShape.PolyLine } polyLine => OffsetPolyLine(polyLine, offsetBy, unitPoint),
                 { ObjectType: CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or CommonEnums.EShape.Polygon or CommonEnums.EShape.ClosedShape } => OffsetContour(drawObject, offsetBy, unitPoint),
-                Arc3Tool { ObjectType: CommonEnums.EShape.Arc3 } arc3 => OffsetArc3(arc3, offsetBy, unitPoint),
+                Arc3Tool { ObjectType: CommonEnums.EShape.Arc3 } otherArc => OffsetArc3(otherArc, offsetBy, unitPoint),
                 _ => null,
             };
         }

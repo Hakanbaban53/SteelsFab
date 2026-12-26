@@ -5,7 +5,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.CAM.Toolpaths
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class CutEdgeNotCutEdgeInfo(bool isAutomatic, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
+    internal class CutEdgeNotCutEdgeInfo(bool isAutomatic, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode)
     {
         [ProtoMember(1)]
         [LegacyName("_IsAppliedAutomatically")]
@@ -13,17 +13,17 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
 
         [ProtoMember(2)]
         [LegacyName("_Mode")]
-        public CommonEnums.CutEdgeNotCutEdgeMode Mode { get; private set; } = cutEdgeNotCutEdgeMode0;
+        public CommonEnums.CutEdgeNotCutEdgeMode Mode { get; private set; } = cutEdgeNotCutEdgeMode;
 
-        public void SetInfo(CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
+        public void SetInfo(CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode)
         {
-            Mode = cutEdgeNotCutEdgeMode0;
+            Mode = cutEdgeNotCutEdgeMode;
         }
 
-        public void SetInfo(bool isAppliedAutomatically, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
+        public void SetInfo(bool isAppliedAutomatically, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode)
         {
             IsAppliedAutomatically = isAppliedAutomatically;
-            Mode = cutEdgeNotCutEdgeMode0;
+            Mode = cutEdgeNotCutEdgeMode;
         }
 
         public CutEdgeNotCutEdgeInfo Clone()

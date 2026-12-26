@@ -26,9 +26,9 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override bool IsCloseShape => true;
 
-        public static CircleTool GetCircle(CircleParameter circleParameter0)
+        public static CircleTool GetCircle(CircleParameter circleParameter)
         {
-            return new CircleTool(circleParameter0);
+            return new CircleTool(circleParameter);
         }
 
         private CircleTool(CircleParameter circleParameter)
@@ -334,8 +334,8 @@ namespace SteelsFab.CadCam.Shared.Core
             int i = 0;
             for (int num = 90; i < 359; i += num)
             {
-                double angle2 = ConversionHelper.DegressToRadians(i);
-                UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle2, CircleParam.Radius, roundToWhole: false);
+                double otherAngle = ConversionHelper.DegressToRadians(i);
+                UnitPoint quadrantPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, otherAngle, CircleParam.Radius, roundToWhole: false);
                 ISnapPoint snapPoint = new VertexSnapPoint(this, quadrantPoint);
                 list.Add(snapPoint);
             }
@@ -346,8 +346,8 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 double angle = ConversionHelper.DegressToRadians(i);
                 UnitPoint unitPoint = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, angle, CircleParam.Radius, roundToWhole: false);
-                ISnapPoint snapPoint2 = new VertexSnapPoint(this, unitPoint);
-                list.Add(snapPoint2);
+                ISnapPoint otherSnapPoint = new VertexSnapPoint(this, unitPoint);
+                list.Add(otherSnapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.DivisionSnapPoint, list);
             ArgumentNullException.ThrowIfNull(snapPointSettings);

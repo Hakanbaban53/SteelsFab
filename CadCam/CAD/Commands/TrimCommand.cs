@@ -99,8 +99,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splinePoints]);
             List<IDrawObject> list = [polyLine];
             List<IDrawObject> drawObjects = CorrectContourCommand.CorrectShapesForCam(list);
-            List<IDrawObject> drawObjects7 = [.. GetObjectInLineCurveForm(drawObjects)];
-            TrimPolyLineSegments(drawObjects7, polyLine, splineTool);
+            List<IDrawObject> otherDrawObjects = [.. GetObjectInLineCurveForm(drawObjects)];
+            TrimPolyLineSegments(otherDrawObjects, polyLine, splineTool);
         }
 
         private void TrimLine(LineTool target)
@@ -163,8 +163,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else
                 {
-                    LineParameter shapeParam2 = new(otherLineParameters[0].StartPoint, otherLineParameters.Last().EndPoint);
-                    LineTool thirdShape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, shapeParam2);
+                    LineParameter otherShapeParam = new(otherLineParameters[0].StartPoint, otherLineParameters.Last().EndPoint);
+                    LineTool thirdShape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, otherShapeParam);
                     CurrentCanvas.DataModel.AddObject(thirdShape);
                     thirdShape.IsSelected = false;
                     firstDrawObjects.Add(thirdShape);
@@ -238,8 +238,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 else
                 {
-                    Arc3Parameter shapeParam2 = new(arc3Tool.Arc3Param.Arc3Type, centerPoint, radius, trailingParts[0].StartAngle, trailingParts.Last().EndAngle, trailingParts[0].Direction);
-                    Arc3Tool arc3Tool5 = (Arc3Tool)ShapeFactory.CreateShape(objectType, shapeParam2);
+                    Arc3Parameter otherShapeParam = new(arc3Tool.Arc3Param.Arc3Type, centerPoint, radius, trailingParts[0].StartAngle, trailingParts.Last().EndAngle, trailingParts[0].Direction);
+                    Arc3Tool arc3Tool5 = (Arc3Tool)ShapeFactory.CreateShape(objectType, otherShapeParam);
                     CurrentCanvas.DataModel.AddObject(arc3Tool5);
                     arc3Tool5.IsSelected = false;
                     firstDrawObjects.Add(arc3Tool5);
@@ -294,28 +294,28 @@ namespace SteelsFab.CadCam.CAD.Commands
                 else
                 {
                     ArcParameter shapeParam = new(centerPoint, radius, arcParameters[0].StartAngle, arcParameters.Last().EndAngle);
-                    ArcTool arcTool2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, shapeParam);
-                    CurrentCanvas.DataModel.AddObject(arcTool2);
-                    arcTool2.IsSelected = false;
-                    firstDrawObjects.Add(arcTool2);
+                    ArcTool otherArcTool = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, shapeParam);
+                    CurrentCanvas.DataModel.AddObject(otherArcTool);
+                    otherArcTool.IsSelected = false;
+                    firstDrawObjects.Add(otherArcTool);
                 }
             }
             if (otherArcParameters.Count > 0)
             {
                 if (otherArcParameters.Count == 1)
                 {
-                    ArcTool arcTool3 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, otherArcParameters[0]);
-                    CurrentCanvas.DataModel.AddObject(arcTool3);
-                    arcTool3.IsSelected = false;
-                    firstDrawObjects.Add(arcTool3);
+                    ArcTool secondArcTool = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, otherArcParameters[0]);
+                    CurrentCanvas.DataModel.AddObject(secondArcTool);
+                    secondArcTool.IsSelected = false;
+                    firstDrawObjects.Add(secondArcTool);
                 }
                 else
                 {
-                    ArcParameter shapeParam2 = new(centerPoint, radius, otherArcParameters[0].StartAngle, otherArcParameters.Last().EndAngle);
-                    ArcTool arcTool4 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, shapeParam2);
-                    CurrentCanvas.DataModel.AddObject(arcTool4);
-                    arcTool4.IsSelected = false;
-                    firstDrawObjects.Add(arcTool4);
+                    ArcParameter otherShapeParam = new(centerPoint, radius, otherArcParameters[0].StartAngle, otherArcParameters.Last().EndAngle);
+                    ArcTool thirdArcTool = (ArcTool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc, otherShapeParam);
+                    CurrentCanvas.DataModel.AddObject(thirdArcTool);
+                    thirdArcTool.IsSelected = false;
+                    firstDrawObjects.Add(thirdArcTool);
                 }
             }
             RecordReplacement(firstDrawObjects, secondDrawObjects);
@@ -339,8 +339,8 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             List<IDrawObject> list = [polyLineTool];
             List<IDrawObject> drawObjects = list;
-            List<IDrawObject> drawObjects7 = [.. GetObjectInLineCurveForm(drawObjects)];
-            TrimPolyLineSegments(drawObjects7, polyLineTool, polyLineTool);
+            List<IDrawObject> otherDrawObjects = [.. GetObjectInLineCurveForm(drawObjects)];
+            TrimPolyLineSegments(otherDrawObjects, polyLineTool, polyLineTool);
         }
 
         private void TrimPolyLineSegments(List<IDrawObject> drawObjects, PolyLineTool polyLine, IDrawObject target)
@@ -394,20 +394,20 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 if (polyLine.PolyLineParam.Points.Any(firstUnitPoint => IsSamePoint(firstUnitPoint, thirdLine.LineParam.StartPoint)))
                 {
-                    if (IsSamePoint(line.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint2 => IsSamePoint(firstUnitPoint2, line.LineParam.StartPoint)))
+                    if (IsSamePoint(line.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(otherFirstUnitPoint => IsSamePoint(otherFirstUnitPoint, line.LineParam.StartPoint)))
                     {
                         thirdLine = line;
                         previousCutIndex = backIndex;
                         continue;
                     }
-                    if (IsSamePoint(line.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint3 => IsSamePoint(firstUnitPoint3, line.LineParam.EndPoint)))
+                    if (IsSamePoint(line.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(secondFirstUnitPoint => IsSamePoint(secondFirstUnitPoint, line.LineParam.EndPoint)))
                     {
                         thirdLine = line;
                         previousCutIndex = backIndex;
                         continue;
                     }
                 }
-                if (!polyLine.PolyLineParam.Points.Any(firstUnitPoint4 => IsSamePoint(firstUnitPoint4, thirdLine.LineParam.EndPoint)))
+                if (!polyLine.PolyLineParam.Points.Any(thirdFirstUnitPoint => IsSamePoint(thirdFirstUnitPoint, thirdLine.LineParam.EndPoint)))
                 {
                     break;
                 }
@@ -417,7 +417,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     previousCutIndex = backIndex;
                     continue;
                 }
-                if (!IsSamePoint(line.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(firstUnitPoint5 => IsSamePoint(firstUnitPoint5, line.LineParam.EndPoint)))
+                if (!IsSamePoint(line.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(fourthFirstUnitPoint => IsSamePoint(fourthFirstUnitPoint, line.LineParam.EndPoint)))
                 {
                     break;
                 }
@@ -428,37 +428,37 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 for (int afterIndex = lines.Count - 1; afterIndex > previousCutIndex; afterIndex--)
                 {
-                    LineTool line2 = lines[afterIndex];
-                    if (!line2.LineParam.IsConnected(thirdLine.LineParam, CommonConstants.MeetTolerance))
+                    LineTool secondLine = lines[afterIndex];
+                    if (!secondLine.LineParam.IsConnected(thirdLine.LineParam, CommonConstants.MeetTolerance))
                     {
                         break;
                     }
-                    if (polyLine.PolyLineParam.Points.Any(firstUnitPoint6 => IsSamePoint(firstUnitPoint6, thirdLine.LineParam.StartPoint)))
+                    if (polyLine.PolyLineParam.Points.Any(fifthFirstUnitPoint => IsSamePoint(fifthFirstUnitPoint, thirdLine.LineParam.StartPoint)))
                     {
-                        if (IsSamePoint(line2.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint7 => IsSamePoint(firstUnitPoint7, line2.LineParam.StartPoint)))
+                        if (IsSamePoint(secondLine.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(sixthFirstUnitPoint => IsSamePoint(sixthFirstUnitPoint, secondLine.LineParam.StartPoint)))
                         {
                             thirdLine = lines[afterIndex];
                             lines.RemoveAt(afterIndex);
                             continue;
                         }
-                        if (IsSamePoint(line2.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint8 => IsSamePoint(firstUnitPoint8, line2.LineParam.EndPoint)))
+                        if (IsSamePoint(secondLine.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(seventhFirstUnitPoint => IsSamePoint(seventhFirstUnitPoint, secondLine.LineParam.EndPoint)))
                         {
                             thirdLine = lines[afterIndex];
                             lines.RemoveAt(afterIndex);
                             continue;
                         }
                     }
-                    if (!polyLine.PolyLineParam.Points.Any(firstUnitPoint9 => IsSamePoint(firstUnitPoint9, thirdLine.LineParam.EndPoint)))
+                    if (!polyLine.PolyLineParam.Points.Any(eighthFirstUnitPoint => IsSamePoint(eighthFirstUnitPoint, thirdLine.LineParam.EndPoint)))
                     {
                         break;
                     }
-                    if (IsSamePoint(line2.LineParam.StartPoint, thirdLine.LineParam.EndPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint10 => IsSamePoint(firstUnitPoint10, line2.LineParam.StartPoint)))
+                    if (IsSamePoint(secondLine.LineParam.StartPoint, thirdLine.LineParam.EndPoint) && polyLine.PolyLineParam.Points.Any(ninthFirstUnitPoint => IsSamePoint(ninthFirstUnitPoint, secondLine.LineParam.StartPoint)))
                     {
                         thirdLine = lines[afterIndex];
                         lines.RemoveAt(afterIndex);
                         continue;
                     }
-                    if (!IsSamePoint(line2.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(firstUnitPoint11 => IsSamePoint(firstUnitPoint11, line2.LineParam.EndPoint)))
+                    if (!IsSamePoint(secondLine.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(tenthFirstUnitPoint => IsSamePoint(tenthFirstUnitPoint, secondLine.LineParam.EndPoint)))
                     {
                         break;
                     }
@@ -474,22 +474,22 @@ namespace SteelsFab.CadCam.CAD.Commands
             thirdLine = lines[num];
             for (int forwardIndex = num + 1; forwardIndex < lines.Count; forwardIndex++)
             {
-                LineTool line3 = lines[forwardIndex];
-                if (!line3.LineParam.IsConnected(thirdLine.LineParam, CommonConstants.MeetTolerance))
+                LineTool fifthLine = lines[forwardIndex];
+                if (!fifthLine.LineParam.IsConnected(thirdLine.LineParam, CommonConstants.MeetTolerance))
                 {
                     break;
                 }
-                if (polyLine.PolyLineParam.Points.Any(firstUnitPoint12 => IsSamePoint(firstUnitPoint12, thirdLine.LineParam.StartPoint)))
+                if (polyLine.PolyLineParam.Points.Any(eleventhFirstUnitPoint => IsSamePoint(eleventhFirstUnitPoint, thirdLine.LineParam.StartPoint)))
                 {
-                    if (IsSamePoint(line3.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint13 => IsSamePoint(firstUnitPoint13, line3.LineParam.StartPoint)))
+                    if (IsSamePoint(fifthLine.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(twelfthFirstUnitPoint => IsSamePoint(twelfthFirstUnitPoint, fifthLine.LineParam.StartPoint)))
                     {
-                        thirdLine = line3;
+                        thirdLine = fifthLine;
                         nextCutIndex = forwardIndex;
                         continue;
                     }
-                    if (IsSamePoint(line3.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint14 => IsSamePoint(firstUnitPoint14, line3.LineParam.EndPoint)))
+                    if (IsSamePoint(fifthLine.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint14 => IsSamePoint(firstUnitPoint14, fifthLine.LineParam.EndPoint)))
                     {
-                        thirdLine = line3;
+                        thirdLine = fifthLine;
                         nextCutIndex = forwardIndex;
                         continue;
                     }
@@ -498,17 +498,17 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     break;
                 }
-                if (IsSamePoint(line3.LineParam.StartPoint, thirdLine.LineParam.EndPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint16 => IsSamePoint(firstUnitPoint16, line3.LineParam.StartPoint)))
+                if (IsSamePoint(fifthLine.LineParam.StartPoint, thirdLine.LineParam.EndPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint16 => IsSamePoint(firstUnitPoint16, fifthLine.LineParam.StartPoint)))
                 {
-                    thirdLine = line3;
+                    thirdLine = fifthLine;
                     nextCutIndex = forwardIndex;
                     continue;
                 }
-                if (!IsSamePoint(line3.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(firstUnitPoint17 => IsSamePoint(firstUnitPoint17, line3.LineParam.EndPoint)))
+                if (!IsSamePoint(fifthLine.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(firstUnitPoint17 => IsSamePoint(firstUnitPoint17, fifthLine.LineParam.EndPoint)))
                 {
                     break;
                 }
-                thirdLine = line3;
+                thirdLine = fifthLine;
                 nextCutIndex = forwardIndex;
             }
             if (nextCutIndex == lines.Count - 1)
@@ -516,14 +516,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 int headIndex;
                 for (headIndex = 0; headIndex < previousCutIndex; headIndex++)
                 {
-                    LineTool line4 = lines[headIndex];
-                    if (!line4.LineParam.IsConnected(thirdLine.LineParam, CommonConstants.MeetTolerance))
+                    LineTool sixthLine = lines[headIndex];
+                    if (!sixthLine.LineParam.IsConnected(thirdLine.LineParam, CommonConstants.MeetTolerance))
                     {
                         break;
                     }
                     if (polyLine.PolyLineParam.Points.Any(firstUnitPoint18 => IsSamePoint(firstUnitPoint18, thirdLine.LineParam.StartPoint)))
                     {
-                        if (IsSamePoint(line4.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint19 => IsSamePoint(firstUnitPoint19, line4.LineParam.StartPoint)))
+                        if (IsSamePoint(sixthLine.LineParam.StartPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint19 => IsSamePoint(firstUnitPoint19, sixthLine.LineParam.StartPoint)))
                         {
                             thirdLine = lines[headIndex];
                             lines.RemoveAt(headIndex);
@@ -534,7 +534,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                             headIndex--;
                             continue;
                         }
-                        if (IsSamePoint(line4.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint20 => IsSamePoint(firstUnitPoint20, line4.LineParam.EndPoint)))
+                        if (IsSamePoint(sixthLine.LineParam.EndPoint, thirdLine.LineParam.StartPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint20 => IsSamePoint(firstUnitPoint20, sixthLine.LineParam.EndPoint)))
                         {
                             thirdLine = lines[headIndex];
                             lines.RemoveAt(headIndex);
@@ -550,7 +550,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     {
                         break;
                     }
-                    if (IsSamePoint(line4.LineParam.StartPoint, thirdLine.LineParam.EndPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint22 => IsSamePoint(firstUnitPoint22, line4.LineParam.StartPoint)))
+                    if (IsSamePoint(sixthLine.LineParam.StartPoint, thirdLine.LineParam.EndPoint) && polyLine.PolyLineParam.Points.Any(firstUnitPoint22 => IsSamePoint(firstUnitPoint22, sixthLine.LineParam.StartPoint)))
                     {
                         thirdLine = lines[headIndex];
                         lines.RemoveAt(headIndex);
@@ -561,7 +561,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         headIndex--;
                         continue;
                     }
-                    if (!IsSamePoint(line4.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(firstUnitPoint23 => IsSamePoint(firstUnitPoint23, line4.LineParam.EndPoint)))
+                    if (!IsSamePoint(sixthLine.LineParam.EndPoint, thirdLine.LineParam.EndPoint) || !polyLine.PolyLineParam.Points.Any(firstUnitPoint23 => IsSamePoint(firstUnitPoint23, sixthLine.LineParam.EndPoint)))
                     {
                         break;
                     }
@@ -585,32 +585,32 @@ namespace SteelsFab.CadCam.CAD.Commands
                     unitPoints.Add(fourthLine.LineParam.EndPoint);
                 }
             }
-            int index3;
-            for (index3 = 1; index3 < unitPoints.Count - 1; index3++)
+            int otherIndex;
+            for (otherIndex = 1; otherIndex < unitPoints.Count - 1; otherIndex++)
             {
-                if (!polyLine.PolyLineParam.Points.Any(firstUnitPoint24 => IsSamePoint(firstUnitPoint24, unitPoints[index3])))
+                if (!polyLine.PolyLineParam.Points.Any(firstUnitPoint24 => IsSamePoint(firstUnitPoint24, unitPoints[otherIndex])))
                 {
-                    unitPoints.RemoveAt(index3);
-                    index3--;
+                    unitPoints.RemoveAt(otherIndex);
+                    otherIndex--;
                 }
             }
             List<UnitPoint> otherUnitPoints = [];
             for (int restIndex = nextCutIndex + 1; restIndex < lines.Count; restIndex++)
             {
-                LineTool lineTool4 = lines[restIndex];
-                otherUnitPoints.Add(lineTool4.LineParam.StartPoint);
+                LineTool otherLineTool = lines[restIndex];
+                otherUnitPoints.Add(otherLineTool.LineParam.StartPoint);
                 if (restIndex == lines.Count - 1)
                 {
-                    otherUnitPoints.Add(lineTool4.LineParam.EndPoint);
+                    otherUnitPoints.Add(otherLineTool.LineParam.EndPoint);
                 }
             }
-            int index4;
-            for (index4 = 1; index4 < otherUnitPoints.Count - 1; index4++)
+            int secondIndex;
+            for (secondIndex = 1; secondIndex < otherUnitPoints.Count - 1; secondIndex++)
             {
-                if (!polyLine.PolyLineParam.Points.Any(firstUnitPoint25 => IsSamePoint(firstUnitPoint25, otherUnitPoints[index4])))
+                if (!polyLine.PolyLineParam.Points.Any(firstUnitPoint25 => IsSamePoint(firstUnitPoint25, otherUnitPoints[secondIndex])))
                 {
-                    otherUnitPoints.RemoveAt(index4);
-                    index4--;
+                    otherUnitPoints.RemoveAt(secondIndex);
+                    secondIndex--;
                 }
             }
             if (unitPoints.Count != 0 || otherUnitPoints.Count != 0)
@@ -630,7 +630,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 EllipseParameter ellipseParameter = ellipse.EllipseParam;
                 UnitPoint centerPoint = ellipseParameter.CenterPoint;
                 List<List<UnitPoint>> unitPoints = [.. pointsList];
-                _ = unitPoints.RemoveAll(points3 => points3.Count == 0);
+                _ = unitPoints.RemoveAll(otherPoints => otherPoints.Count == 0);
                 if (unitPoints.Count > 1)
                 {
                     List<UnitPoint> otherUnitPoints = unitPoints.Last();
@@ -666,8 +666,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 {
                     if (points.Count != 0)
                     {
-                        PolyLineParameter shapeParam2 = new(points);
-                        IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, shapeParam2);
+                        PolyLineParameter otherShapeParam = new(points);
+                        IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, otherShapeParam);
                         CurrentCanvas.DataModel.AddObject(drawObject);
                         drawObject.IsSelected = false;
                         drawObjects.Add(drawObject);
@@ -678,9 +678,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.DoInvalidate();
         }
 
-        internal static List<IDrawObject> GetObjectInLineCurveForm(IEnumerable<IDrawObject> ienumerable0)
+        internal static List<IDrawObject> GetObjectInLineCurveForm(IEnumerable<IDrawObject> items)
         {
-            IEnumerable<IShapeParameter> lineCurvesLightWeightWithoutOrder = CloseShapeTool.GetLineCurvesLightWeightWithoutOrder(ienumerable0.ToList().GetFilterCloseShapeIDrawObjects());
+            IEnumerable<IShapeParameter> lineCurvesLightWeightWithoutOrder = CloseShapeTool.GetLineCurvesLightWeightWithoutOrder(items.ToList().GetFilterCloseShapeIDrawObjects());
             List<IDrawObject> list = [];
             foreach (IShapeParameter shapeParameter in lineCurvesLightWeightWithoutOrder)
             {
@@ -958,8 +958,8 @@ namespace SteelsFab.CadCam.CAD.Commands
                 double lastAngle = sortedAngles.Last();
                 if (lastAngle < arcParameter.EndAngle)
                 {
-                    double arcLenght2 = ArcHelper.GetArcLenght(new ArcParameter(arcParameter.CenterPoint, arcParameter.Radius, lastAngle, arcParameter.EndAngle));
-                    if (arcLenght2.RoundToThreePrecision() > minArcLength)
+                    double otherArcLenght = ArcHelper.GetArcLenght(new ArcParameter(arcParameter.CenterPoint, arcParameter.Radius, lastAngle, arcParameter.EndAngle));
+                    if (otherArcLenght.RoundToThreePrecision() > minArcLength)
                     {
                         sortedAngles.Add(arcParameter.EndAngle);
                     }
@@ -1058,21 +1058,21 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return arcParameters;
             }
             List<double> source = [.. list.Select(unitPoint => LineHelper.LineAngle(selectedCircleParam.CenterPoint, unitPoint))];
-            List<double> source2 = [.. source.OrderBy(angle => angle)];
-            source2 = [.. source2.Distinct()];
+            List<double> otherSource = [.. source.OrderBy(angle => angle)];
+            otherSource = [.. otherSource.Distinct()];
             double sAngle;
             double eAngle;
-            for (int index = 0; index < source2.Count - 1; index++)
+            for (int index = 0; index < otherSource.Count - 1; index++)
             {
-                sAngle = source2[index];
-                eAngle = source2[index + 1];
+                sAngle = otherSource[index];
+                eAngle = otherSource[index + 1];
                 if (sAngle % 360.0 != eAngle % 360.0)
                 {
                     arcParameters.Add(new ArcParameter(selectedCircleParam.CenterPoint, selectedCircleParam.Radius, sAngle, eAngle));
                 }
             }
-            sAngle = source2.Last();
-            eAngle = source2.First();
+            sAngle = otherSource.Last();
+            eAngle = otherSource.First();
             if (sAngle > eAngle)
             {
                 eAngle += 360.0;

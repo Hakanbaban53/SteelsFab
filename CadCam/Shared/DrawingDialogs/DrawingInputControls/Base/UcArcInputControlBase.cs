@@ -12,9 +12,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         private DoubleProperty? doubleProperty;
 
-        private DoubleProperty? doubleProperty2;
+        private DoubleProperty? otherDoubleProperty;
 
-        private DoubleProperty? doubleProperty3;
+        private DoubleProperty? secondDoubleProperty;
 
         public UnitPointProperty CenterPoint
         {
@@ -38,20 +38,20 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty StartAngle
         {
-            get => doubleProperty2 ?? throw new UnreachableException("StartAngle has no value.");
+            get => otherDoubleProperty ?? throw new UnreachableException("StartAngle has no value.");
             protected set
             {
-                doubleProperty2 = value;
+                otherDoubleProperty = value;
                 OnPropertyChanged(nameof(StartAngle));
             }
         }
 
         public DoubleProperty EndAngle
         {
-            get => doubleProperty3 ?? throw new UnreachableException("EndAngle has no value.");
+            get => secondDoubleProperty ?? throw new UnreachableException("EndAngle has no value.");
             protected set
             {
-                doubleProperty3 = value;
+                secondDoubleProperty = value;
                 OnPropertyChanged(nameof(EndAngle));
             }
         }
@@ -74,79 +74,79 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             {
                 doubleProperty.ResetStatus();
             }
-            if (doubleProperty2 == null)
+            if (otherDoubleProperty == null)
             {
                 StartAngle = new DoubleProperty(startAngleTextBox);
             }
             else
             {
-                doubleProperty2.ResetStatus();
+                otherDoubleProperty.ResetStatus();
             }
-            if (doubleProperty3 == null)
+            if (secondDoubleProperty == null)
             {
                 EndAngle = new DoubleProperty(endAngleTextBox);
             }
             else
             {
-                doubleProperty3.ResetStatus();
+                secondDoubleProperty.ResetStatus();
             }
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromRadius(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromRadius(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromStartAngle(TextBox textBox0)
+        protected virtual bool CanMoveFocusFromStartAngle(TextBox textBox)
         {
-            return IsLostFocusEligible(textBox0) && (StartAngle.Status == CommandEnums.InputPropertyStatus.Unlocked || StartAngle.Status == CommandEnums.InputPropertyStatus.Locked) && !StartAngle.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox) && (StartAngle.Status == CommandEnums.InputPropertyStatus.Unlocked || StartAngle.Status == CommandEnums.InputPropertyStatus.Locked) && !StartAngle.Value.EqualsInPrecision4(textBox.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual void OnCenterPointXLostFocus(TextBox textBox0)
+        protected virtual void OnCenterPointXLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 CenterPoint.UpdatePointX();
             }
         }
 
-        protected virtual void OnCenterPointYLostFocus(TextBox textBox0)
+        protected virtual void OnCenterPointYLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 CenterPoint.UpdatePointY();
             }
         }
 
-        protected virtual void OnRadiusLostFocus(TextBox textBox0)
+        protected virtual void OnRadiusLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 Radius.UpdateValue();
             }
         }
 
-        protected virtual void OnStartAngleLostFocus(TextBox textBox0)
+        protected virtual void OnStartAngleLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 StartAngle.UpdateValue();
             }
         }
 
-        protected virtual void OnEndAngleLostFocus(TextBox textBox0)
+        protected virtual void OnEndAngleLostFocus(TextBox textBox)
         {
-            if (IsLostFocusEligible(textBox0))
+            if (IsLostFocusEligible(textBox))
             {
                 EndAngle.UpdateValue();
             }

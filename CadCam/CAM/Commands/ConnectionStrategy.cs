@@ -121,10 +121,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             LineTool innerLine = LineTool.GetLine(new LineParameter(innerStart, innerEnd));
             RectangleF innerBounds = innerLine.GetRectangle();
             innerBounds.Inflate(margin, margin);
-            List<IDrawObject> removed1 = [.. connectionData.ShapeData1.RequireRemovedObjects()];
-            if (!removed1.IsNullOrEmpty())
+            List<IDrawObject> removed = [.. connectionData.ShapeData1.RequireRemovedObjects()];
+            if (!removed.IsNullOrEmpty())
             {
-                foreach (IDrawObject edge in removed1)
+                foreach (IDrawObject edge in removed)
                 {
                     RectangleF bounds = edge.GetRectangle();
                     if (!outerBounds.IntersectsWith(bounds) && !outerBounds.Contains(bounds) && !innerBounds.IntersectsWith(bounds) && !innerBounds.Contains(bounds))
@@ -133,10 +133,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            List<IDrawObject> removed2 = [.. connectionData.ShapeData2.RequireRemovedObjects()];
-            if (!removed2.IsNullOrEmpty())
+            List<IDrawObject> otherRemoved = [.. connectionData.ShapeData2.RequireRemovedObjects()];
+            if (!otherRemoved.IsNullOrEmpty())
             {
-                foreach (IDrawObject edge in removed2)
+                foreach (IDrawObject edge in otherRemoved)
                 {
                     RectangleF bounds = edge.GetRectangle();
                     if (!outerBounds.IntersectsWith(bounds) && !outerBounds.Contains(bounds) && !innerBounds.IntersectsWith(bounds) && !innerBounds.Contains(bounds))
@@ -146,27 +146,27 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             LineTool connectionLine = connectionData.RequireConnectionLine1();
-            LineTool connectionLine2 = connectionData.RequireConnectionLine2();
-            double gap = PointHelper.Distance(connectionLine.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
-            double otherGap = PointHelper.Distance(connectionLine.LineParam.EndPoint, connectionLine2.LineParam.StartPoint);
+            LineTool otherConnectionLine = connectionData.RequireConnectionLine2();
+            double gap = PointHelper.Distance(connectionLine.LineParam.StartPoint, otherConnectionLine.LineParam.EndPoint);
+            double otherGap = PointHelper.Distance(connectionLine.LineParam.EndPoint, otherConnectionLine.LineParam.StartPoint);
             if (gap > otherGap)
             {
                 gap = otherGap;
             }
             double maxLength = Math.PI * gap * 180.0 / 360.0;
-            removed1 = connectionData.ShapeData1.RequireRemovedObjects();
-            if (!removed1.IsNullOrEmpty())
+            removed = connectionData.ShapeData1.RequireRemovedObjects();
+            if (!removed.IsNullOrEmpty())
             {
-                double length = Utils.CalculatePerimeter(removed1, CommonEnums.EOperationMode.Cutting);
+                double length = Utils.CalculatePerimeter(removed, CommonEnums.EOperationMode.Cutting);
                 if (length > maxLength)
                 {
                     return false;
                 }
             }
-            removed2 = connectionData.ShapeData2.RequireRemovedObjects();
-            if (!removed2.IsNullOrEmpty())
+            otherRemoved = connectionData.ShapeData2.RequireRemovedObjects();
+            if (!otherRemoved.IsNullOrEmpty())
             {
-                double length = Utils.CalculatePerimeter(removed2, CommonEnums.EOperationMode.Cutting);
+                double length = Utils.CalculatePerimeter(otherRemoved, CommonEnums.EOperationMode.Cutting);
                 if (length > maxLength)
                 {
                     return false;
@@ -444,8 +444,8 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             ArgumentNullException.ThrowIfNull(connectionData);
             LineTool? connectionLine = connectionData.ConnectionLine1;
-            LineTool? connectionLine2 = connectionData.ConnectionLine2;
-            if (connectionLine != null && connectionLine2 != null)
+            LineTool? otherConnectionLine = connectionData.ConnectionLine2;
+            if (connectionLine != null && otherConnectionLine != null)
             {
                 ArgumentNullException.ThrowIfNull(firstShape);
                 if (firstShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Count > 1)
@@ -459,7 +459,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         _ = firstEdges.RemoveAll(edge => edge.Id == connectionData.ShapeData1.EffectiveObject2.Id);
                     }
-                    if (IsLineIntersecting(firstEdges, connectionLine.LineParam) || IsLineIntersecting(firstEdges, connectionLine2.LineParam))
+                    if (IsLineIntersecting(firstEdges, connectionLine.LineParam) || IsLineIntersecting(firstEdges, otherConnectionLine.LineParam))
                     {
                         return false;
                     }
@@ -476,14 +476,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         _ = secondEdges.RemoveAll(edge => edge.Id == connectionData.ShapeData2.EffectiveObject2.Id);
                     }
-                    if (IsLineIntersecting(secondEdges, connectionLine.LineParam) || IsLineIntersecting(secondEdges, connectionLine2.LineParam))
+                    if (IsLineIntersecting(secondEdges, connectionLine.LineParam) || IsLineIntersecting(secondEdges, otherConnectionLine.LineParam))
                     {
                         return false;
                     }
                 }
                 List<IDrawObject> innerEdges = [.. firstShape.CAMShapeParam.ClosedShapeInnerObjects.SelectMany(inner => inner.CloseShapeParam.DrawingObjects)];
                 innerEdges.AddRange([.. secondShape.CAMShapeParam.ClosedShapeInnerObjects.SelectMany(inner => inner.CloseShapeParam.DrawingObjects)]);
-                if (!IsLineIntersecting(innerEdges, connectionLine.LineParam) && !IsLineIntersecting(innerEdges, connectionLine2.LineParam))
+                if (!IsLineIntersecting(innerEdges, connectionLine.LineParam) && !IsLineIntersecting(innerEdges, otherConnectionLine.LineParam))
                 {
                     List<CAMShapeTool> camShapes = [.. ConnectionStrategyInput.CamCanvas.DataModel.DrawingObjects.OfType<CAMShapeTool>()];
                     RemoveParticipantShapes(camShapes, firstShape);
@@ -498,7 +498,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (i < camShapes.Count)
                         {
                             List<IDrawObject> drawingObjects = camShapes[i].CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                            if (IsLineIntersecting(drawingObjects, connectionLine.LineParam) || IsLineIntersecting(drawingObjects, connectionLine2.LineParam))
+                            if (IsLineIntersecting(drawingObjects, connectionLine.LineParam) || IsLineIntersecting(drawingObjects, otherConnectionLine.LineParam))
                             {
                                 break;
                             }
@@ -842,17 +842,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return false;
                 }
             }
-            else if (first is CurveTool firstCurve && last is LineTool lastLine2)
+            else if (first is CurveTool firstCurve && last is LineTool otherLastLine)
             {
-                intersection = ExtendObjectForCurveLine(firstCurve, lastLine2, trim: false);
+                intersection = ExtendObjectForCurveLine(firstCurve, otherLastLine, trim: false);
                 if (intersection == UnitPoint.Null)
                 {
                     return false;
                 }
             }
-            else if (last is CurveTool lastCurve && first is LineTool firstLine2)
+            else if (last is CurveTool lastCurve && first is LineTool otherFirstLine)
             {
-                intersection = ExtendObjectForLineCurve(firstLine2, lastCurve, trim: false);
+                intersection = ExtendObjectForLineCurve(otherFirstLine, lastCurve, trim: false);
                 if (intersection == UnitPoint.Null)
                 {
                     return false;

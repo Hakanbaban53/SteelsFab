@@ -18,8 +18,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 [
                     .. item.PolyLineParam.PolylinePoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
                 ];
-                Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, tolerance);
-                list.Add(PolyLineTool.GetPolyLine([.. vertices2.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y))]));
+                Vertices otherVertices = SimplifyTools.DouglasPeuckerSimplify(vertices, tolerance);
+                list.Add(PolyLineTool.GetPolyLine([.. otherVertices.ConvertAll(vector => new UnitPoint(vector.X, vector.Y))]));
             }
             return list;
         }
@@ -31,8 +31,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             [
                 .. unitPoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
             ];
-            Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, simplifyTolerance);
-            return vertices2.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y));
+            Vertices otherVertices = SimplifyTools.DouglasPeuckerSimplify(vertices, simplifyTolerance);
+            return otherVertices.ConvertAll(vector => new UnitPoint(vector.X, vector.Y));
         }
 
         public static PolyLineTool Simplify(List<IDrawObject> drawObjects, float tolerance)
@@ -44,7 +44,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 otherVertices.AddRange(drawObject.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)));
             });
             Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(otherVertices, tolerance);
-            return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y))]);
+            return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector => new UnitPoint(vector.X, vector.Y))]);
         }
 
         public static CloseShapeTool? Simplify(CloseShapeTool closeShape, float tolerance)

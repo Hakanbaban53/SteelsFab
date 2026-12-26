@@ -53,21 +53,21 @@ namespace SteelsFab.CadCam.CAM.Nesting
             return area;
         }
 
-        public NestingShapeGroup(CAMShapeTool camshapeTool0, int possibleQuantity)
+        public NestingShapeGroup(CAMShapeTool camShapeTool, int possibleQuantity)
         {
-            Shapes = [camshapeTool0];
+            Shapes = [camShapeTool];
             cachedTotalArea = TotalArea();
             PossibleQuantity = possibleQuantity;
         }
 
-        public void CreatePair(double distanceBetweenShapes, RectangleF sheet, CancellationToken cancellationToken0)
+        public void CreatePair(double distanceBetweenShapes, RectangleF sheet, CancellationToken cancellationToken)
         {
             if (!IsPairCreated)
             {
                 IsPairCreated = true;
                 if (PossibleQuantity > 1)
                 {
-                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], distanceBetweenShapes, sheet, PossibleQuantity, cancellationToken0);
+                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], distanceBetweenShapes, sheet, PossibleQuantity, cancellationToken);
                     cachedTotalArea = TotalArea();
                 }
             }

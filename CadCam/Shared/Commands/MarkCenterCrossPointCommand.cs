@@ -12,7 +12,7 @@ using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal class MarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
+    internal class MarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs) : MarkingCommand(markingCommandArgs)
     {
         public override void Execute()
         {

@@ -30,10 +30,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public AngularDimensionCommand(bool isEditMode, CompositeDimensionTool dimensionToolV71)
+        public AngularDimensionCommand(bool isEditMode, CompositeDimensionTool dimensionToolV)
         {
             IsEditMode = isEditMode;
-            ExistingObject = dimensionToolV71;
+            ExistingObject = dimensionToolV;
             CaptureSnapPoint = true;
         }
 
@@ -232,9 +232,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             return LinesAreMeasurable(firstObject, firstChild, secondObject, secondChild);
         }
 
-        private static bool AreLinesParallel(LineParameter targetLineParameter1, LineParameter targetLineParameter2)
+        private static bool AreLinesParallel(LineParameter targetLineParameter, LineParameter otherTargetLineParameter)
         {
-            return Convert.ToInt32(targetLineParameter1.Angle) % 180 == Convert.ToInt32(targetLineParameter2.Angle) % 180;
+            return Convert.ToInt32(targetLineParameter.Angle) % 180 == Convert.ToInt32(otherTargetLineParameter.Angle) % 180;
         }
 
         private void PlaceSecondPick(UnitPoint mousePoint)
@@ -307,10 +307,10 @@ namespace SteelsFab.CadCam.CAD.Commands
             return RefreshPicks(input) && PickedLinesAreMeasurable();
         }
 
-        private static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint step1Point, UnitPoint step2Point, UnitPoint step3Point)
+        private static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV, UnitPoint step1Point, UnitPoint step2Point, UnitPoint step3Point)
         {
-            ArgumentNullException.ThrowIfNull(dimensionToolV71);
-            AngularDimensionParameter angularDimensionParameter = (AngularDimensionParameter)dimensionToolV71.ShapeParam;
+            ArgumentNullException.ThrowIfNull(dimensionToolV);
+            AngularDimensionParameter angularDimensionParameter = (AngularDimensionParameter)dimensionToolV.ShapeParam;
             angularDimensionParameter.Step1point = step1Point;
             angularDimensionParameter.Step2point = step2Point;
             angularDimensionParameter.Step3point = step3Point;

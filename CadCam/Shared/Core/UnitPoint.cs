@@ -282,10 +282,10 @@ namespace SteelsFab.CadCam.Shared.Core
             localisZero = null;
         }
 
-        public UnitPoint(PointF pointF0)
+        public UnitPoint(PointF pointF)
         {
-            mdblX = pointF0.X;
-            mdblY = pointF0.Y;
+            mdblX = pointF.X;
+            mdblY = pointF.Y;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;

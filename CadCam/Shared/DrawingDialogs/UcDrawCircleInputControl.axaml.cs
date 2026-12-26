@@ -67,14 +67,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null)
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement != null)
                         {
-                            if (focusedElement2.Equals(txtDiameter))
+                            if (otherFocusedElement.Equals(txtDiameter))
                             {
                                 MoveFocus(txtDiameter, txtRadius, CanMoveFocusFromDiameter(txtDiameter));
                             }
-                            else if (focusedElement2.Equals(txtRadius))
+                            else if (otherFocusedElement.Equals(txtRadius))
                             {
                                 OnRadiusLostFocus(txtRadius);
                             }

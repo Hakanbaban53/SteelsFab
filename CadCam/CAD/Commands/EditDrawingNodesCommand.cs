@@ -242,10 +242,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.EShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
+                case { ObjectType: CommonEnums.EShape.Arc3, ShapeParam: Arc3Parameter otherArc }:
                     {
-                        UnitPoint centerPoint = arc3.CenterPoint;
-                        if (arc3.IsArc2())
+                        UnitPoint centerPoint = otherArc.CenterPoint;
+                        if (otherArc.IsArc2())
                         {
                             switch (node.PointIndex)
                             {
@@ -351,10 +351,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CreateGuideLine(centerPoint);
                         break;
                     }
-                case { ObjectType: CommonEnums.EShape.Arc3, ShapeParam: Arc3Parameter arc3 }:
+                case { ObjectType: CommonEnums.EShape.Arc3, ShapeParam: Arc3Parameter otherArc }:
                     {
-                        UnitPoint centerPoint = arc3.CenterPoint;
-                        if (arc3.IsArc2())
+                        UnitPoint centerPoint = otherArc.CenterPoint;
+                        if (otherArc.IsArc2())
                         {
                             switch (node.PointIndex)
                             {

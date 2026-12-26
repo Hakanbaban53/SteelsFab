@@ -24,9 +24,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             currentArrow = null;
         }
 
-        public static void Initialize(CommonCanvas wpfcommonCanvas0, IReadOnlyList<CAMShapeTool>? camShapes, UnitPoint unitPoint)
+        public static void Initialize(CommonCanvas commonCanvas, IReadOnlyList<CAMShapeTool>? camShapes, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
+            ArgumentNullException.ThrowIfNull(commonCanvas);
             if (camShapes == null || camShapes.Count == 0)
             {
                 return;
@@ -40,52 +40,52 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             else
             {
-                GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas0, CommonEnums.EShape.CommonCutGuide);
+                GuideTool.RemoveGuideFromCanvas(commonCanvas, CommonEnums.EShape.CommonCutGuide);
             }
         }
 
-        public static CommonCutCombination? GetCommonCutGuide(CommonCanvas wpfcommonCanvas0, UnitPoint unitPoint)
+        public static CommonCutCombination? GetCommonCutGuide(CommonCanvas commonCanvas, UnitPoint unitPoint)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
+            ArgumentNullException.ThrowIfNull(commonCanvas);
             if (CommonCutCombination is not { SelectedCamShape: { } part } selection)
             {
                 return CommonCutCombination;
             }
 
-            SetArrowCursor(wpfcommonCanvas0);
+            SetArrowCursor(commonCanvas);
             bool onArrow = IsMousePointInArrowRange(currentArrow, unitPoint);
-            if (onArrow && GuideTool.IsExistOnCanvas(wpfcommonCanvas0, CommonEnums.EShape.CommonCutGuide))
+            if (onArrow && GuideTool.IsExistOnCanvas(commonCanvas, CommonEnums.EShape.CommonCutGuide))
             {
-                SetHandCursor(wpfcommonCanvas0);
+                SetHandCursor(commonCanvas);
             }
             else if (!part.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint))
             {
-                ClearPreview(wpfcommonCanvas0, selection);
+                ClearPreview(commonCanvas, selection);
                 return selection;
             }
 
-            UpdatePreview(wpfcommonCanvas0, selection, part, unitPoint, onArrow);
+            UpdatePreview(commonCanvas, selection, part, unitPoint, onArrow);
             return selection;
         }
 
-        public static bool IsMousePointInArrowRange(GuideTool? guideTool1, UnitPoint unitPoint)
+        public static bool IsMousePointInArrowRange(GuideTool? guideTool, UnitPoint unitPoint)
         {
-            return guideTool1?.GuideParam.GuideObjects is { Count: > 0 }
-                && guideTool1.GetRectangle().ContainsIn4Precision(unitPoint.X, unitPoint.Y);
+            return guideTool?.GuideParam.GuideObjects is { Count: > 0 }
+                && guideTool.GetRectangle().ContainsIn4Precision(unitPoint.X, unitPoint.Y);
         }
 
-        public static void SetArrowCursor(CommonCanvas wpfcommonCanvas0)
+        public static void SetArrowCursor(CommonCanvas commonCanvas)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            wpfcommonCanvas0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.DefaultArrow);
-            wpfcommonCanvas0.DoInvalidate();
+            ArgumentNullException.ThrowIfNull(commonCanvas);
+            commonCanvas.DirectXCanvas?.SetCursor(CommonEnums.CursorType.DefaultArrow);
+            commonCanvas.DoInvalidate();
         }
 
-        public static void SetHandCursor(CommonCanvas wpfcommonCanvas0)
+        public static void SetHandCursor(CommonCanvas commonCanvas)
         {
-            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
-            wpfcommonCanvas0.DirectXCanvas?.SetCursor(CommonEnums.CursorType.Hand);
-            wpfcommonCanvas0.DoInvalidate();
+            ArgumentNullException.ThrowIfNull(commonCanvas);
+            commonCanvas.DirectXCanvas?.SetCursor(CommonEnums.CursorType.Hand);
+            commonCanvas.DoInvalidate();
         }
 
         public static bool CheckLinesAreParallelBasedOnGapDifference(LineTool precedingLine, LineTool line)
@@ -189,12 +189,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint start = LineHelper.LineMidpoint(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint);
             UnitPoint p2 = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(arrowAngle + 180.0), CommonConstants.MMScan, roundToWhole: false);
             p = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(arrowAngle), length, roundToWhole: false);
-            LineTool line2 = LineTool.GetLine(new LineParameter(p2, p));
+            LineTool otherLine = LineTool.GetLine(new LineParameter(p2, p));
             p = HitUtil.LineEndpointFloating(sourceLine.LineParam.EndPoint, ConversionHelper.DegressToRadians(arrowAngle), length, roundToWhole: false);
-            LineTool line3 = LineTool.GetLine(new LineParameter(sourceLine.LineParam.EndPoint, p));
-            LineTool line4 = LineTool.GetLine(new LineParameter(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint));
-            LineTool line5 = LineTool.GetLine(new LineParameter(line.LineParam.EndPoint, line3.LineParam.EndPoint));
-            List<IDrawObject> drawObjects = [line, line4, line3, line5];
+            LineTool secondLine = LineTool.GetLine(new LineParameter(sourceLine.LineParam.EndPoint, p));
+            LineTool thirdLine = LineTool.GetLine(new LineParameter(sourceLine.LineParam.StartPoint, sourceLine.LineParam.EndPoint));
+            LineTool fourthLine = LineTool.GetLine(new LineParameter(line.LineParam.EndPoint, secondLine.LineParam.EndPoint));
+            List<IDrawObject> drawObjects = [line, thirdLine, secondLine, fourthLine];
             CloseShapeTool? searchArea = CloseShapeTool.GetClosedShape(drawObjects, 0.0, keepOpenShapes: false, keepOriginals: false).FirstOrDefault();
             if (searchArea == null)
             {
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
 
-            GuideIntersection? nearest = FindIntersections(candidates, line2).MinBy(hit => hit.Distance);
+            GuideIntersection? nearest = FindIntersections(candidates, otherLine).MinBy(hit => hit.Distance);
             if (nearest?.Edge is not LineTool destination || !CheckLinesAreParallelBasedOnGapDifference(sourceLine, destination))
             {
                 return false;

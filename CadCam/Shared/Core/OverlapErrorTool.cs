@@ -11,9 +11,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public static OverlapErrorTool GetErrorTool(OverlapErrorParameter overlapErrorParameter0)
+        public static OverlapErrorTool GetErrorTool(OverlapErrorParameter overlapErrorParameter)
         {
-            return new OverlapErrorTool(overlapErrorParameter0);
+            return new OverlapErrorTool(overlapErrorParameter);
         }
 
         protected override IDrawObject CloneMembers()

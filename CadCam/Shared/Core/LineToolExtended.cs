@@ -27,9 +27,9 @@ namespace SteelsFab.CadCam.Shared.Core
             ShapeParam = new LineExtendedParameter(lineExtendedParameter);
         }
 
-        public static LineToolExtended GetLine(LineExtendedParameter lineExtendedParameter0)
+        public static LineToolExtended GetLine(LineExtendedParameter lineExtendedParameter)
         {
-            return new LineToolExtended(lineExtendedParameter0);
+            return new LineToolExtended(lineExtendedParameter);
         }
 
         public override string GetInfoAsString()

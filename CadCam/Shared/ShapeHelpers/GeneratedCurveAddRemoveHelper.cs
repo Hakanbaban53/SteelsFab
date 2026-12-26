@@ -11,11 +11,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class GeneratedCurveAddRemoveHelper
     {
-        public static void AddGeneratedCurves(CAMShapeTool camshapeTool0, double cuttingOffset)
+        public static void AddGeneratedCurves(CAMShapeTool camShapeTool, double cuttingOffset)
         {
-            ArgumentNullException.ThrowIfNull(camshapeTool0);
-            AddGeneratedCurves(camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer(), cuttingOffset);
-            camshapeTool0.InvalidateOverlayGeometry();
+            ArgumentNullException.ThrowIfNull(camShapeTool);
+            AddGeneratedCurves(camShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer(), cuttingOffset);
+            camShapeTool.InvalidateOverlayGeometry();
         }
 
         public static void AddGeneratedCurves(CloseShapeTool closeShape, double kerf)
@@ -180,11 +180,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return HitUtil.LineEndpointFloating(endpoint, ConversionHelper.DegressToRadians(angle), distance, roundToWhole: false);
         }
 
-        public static void RemoveGeneratedCurves(CAMShapeTool camshapeTool0)
+        public static void RemoveGeneratedCurves(CAMShapeTool camShapeTool)
         {
-            ArgumentNullException.ThrowIfNull(camshapeTool0);
-            RemoveGeneratedCurves(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
-            camshapeTool0.InvalidateOverlayGeometry();
+            ArgumentNullException.ThrowIfNull(camShapeTool);
+            RemoveGeneratedCurves(camShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
+            camShapeTool.InvalidateOverlayGeometry();
         }
 
         public static void RemoveGeneratedCurves(CloseShapeTool? closeShape)
@@ -444,7 +444,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
         }
 
-        public static void RemoveReplaceGeneratedCurvesWithFunc(CloseShapeTool? closeShape, Func<IDrawObject, bool>? func2 = null, bool skipLoops = false)
+        public static void RemoveReplaceGeneratedCurvesWithFunc(CloseShapeTool? closeShape, Func<IDrawObject, bool>? func = null, bool skipLoops = false)
         {
             if (closeShape == null)
             {
@@ -460,7 +460,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     closeShape.CloseShapeParam.DrawingObjects.AddRange(list);
                 }
             }
-            if (ReplaceGeneratedTransitions(closeShape.CloseShapeParam.DrawingObjects, func2))
+            if (ReplaceGeneratedTransitions(closeShape.CloseShapeParam.DrawingObjects, func))
             {
                 closeShape.InvalidateContourRegion();
             }
@@ -505,10 +505,10 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 && (shape.ShapeParam.Bevel.TopHeight == 0.0 ? shape.ShapeParam.Bevel.BottomHeight != 0.0 : shape.ShapeParam.Bevel.BottomHeight == 0.0);
         }
 
-        public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShape, bool applyToBothSides, bool skipLoops = false)
+        public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType, CloseShapeTool closeShape, bool applyToBothSides, bool skipLoops = false)
         {
             ArgumentNullException.ThrowIfNull(closeShape);
-            if (!ShouldRemoveTransitionsForBevel(bevelCuttingType0, closeShape.IsOuterShape))
+            if (!ShouldRemoveTransitionsForBevel(bevelCuttingType, closeShape.IsOuterShape))
             {
                 return;
             }
@@ -770,8 +770,8 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 IsGenerated = true
             };
-            CurveParameter curveParameter2 = curveParameter;
-            return CurveTool.GetCurve(curveParameter2);
+            CurveParameter otherCurveParameter = curveParameter;
+            return CurveTool.GetCurve(otherCurveParameter);
         }
 
         private static void ArrangeStartToEnd(IDrawObject previous, IDrawObject transition, IDrawObject next)

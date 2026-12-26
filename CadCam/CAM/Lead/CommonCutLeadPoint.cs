@@ -8,13 +8,13 @@ namespace SteelsFab.CadCam.CAM.Lead
     [ProtoContract]
     internal abstract class CommonCutLeadPoint : LeadPoint
     {
-        protected CommonCutLeadPoint(LeadPoint leadPoint0)
-            : base(leadPoint0)
+        protected CommonCutLeadPoint(LeadPoint leadPoint)
+            : base(leadPoint)
         {
         }
 
-        protected CommonCutLeadPoint(LeadSettings leadSettings0)
-            : base(leadSettings0, isInner: false)
+        protected CommonCutLeadPoint(LeadSettings leadSettings)
+            : base(leadSettings, isInner: false)
         {
             CuttingDirection = CommonEnums.ERotationDirection.CW;
             OperationMode = CommonEnums.EOperationMode.Cutting;

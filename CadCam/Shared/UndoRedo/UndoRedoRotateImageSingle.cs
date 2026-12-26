@@ -22,7 +22,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         {
             double degree = (360.0 - _degree) % 360.0;
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id == _shapeId);
+            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(otherDrawObject => otherDrawObject.Id == _shapeId);
             if (drawObject == null)
             {
                 return false;
@@ -34,7 +34,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id == _shapeId);
+            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(otherDrawObject => otherDrawObject.Id == _shapeId);
             if (drawObject == null)
             {
                 return false;

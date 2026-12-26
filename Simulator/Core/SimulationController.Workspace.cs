@@ -46,7 +46,7 @@ namespace SteelsFab.Simulator.Core
         private SimulationHeader HeaderView => workspace.Header;
         private UcSimulationMachineCodePreview MachineCodePreview => Inspector.machineCodePreview;
 
-        private double PlaybackSpeed => cuttingSpeed2 > 0 ? PlaybackMultiplier * Math.Max(1, previewCuttingSpeed / cuttingSpeed2) : PlaybackMultiplier;
+        private double PlaybackSpeed => otherCuttingSpeed > 0 ? PlaybackMultiplier * Math.Max(1, previewCuttingSpeed / otherCuttingSpeed) : PlaybackMultiplier;
 
         private double PlaybackMultiplier => PlaybackControls.PlaybackRate.SelectedIndex switch
         {
@@ -145,7 +145,7 @@ namespace SteelsFab.Simulator.Core
             Rect sheet = SheetTopBounds;
             Vector origin = SheetOrigin;
             float surfaceZ = SheetStrokeZ;
-            Point previous = new(sheet.Left + start2.X, sheet.Top + start2.Y);
+            Point previous = new(sheet.Left + otherStart.X, sheet.Top + otherStart.Y);
             for (int contour = 0; contour < document.Motions.Length; contour++)
             {
                 Point entry = ToSurface(document.Entry(contour));
@@ -341,8 +341,8 @@ namespace SteelsFab.Simulator.Core
             double y = rectangleF.Height + torchPosition.Y;
             if ((!changingProgressWithPointer && playbackState == PlaybackState.Ready) || double.IsNaN(x) || double.IsNaN(y))
             {
-                x = start2.X;
-                y = start2.Y;
+                x = otherStart.X;
+                y = otherStart.Y;
             }
             ViewportView.TorchPosition.Text = $"X {x:0.##} · Y {y:0.##}";
             string status = workspaceCompleted ? "SimComplete" : playbackState switch

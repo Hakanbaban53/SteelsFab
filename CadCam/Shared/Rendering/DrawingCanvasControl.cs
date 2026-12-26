@@ -36,11 +36,11 @@ namespace SteelsFab.CadCam.Shared.Rendering
             AvaloniaProperty.Register<DrawingCanvasControl, UnitPoint>(nameof(MousePoint));
 
         private UnitPoint basePoint;
-        private Vector2 vector2;
+        private Vector2 otherVector;
 
-        private Vector2 vector22;
+        private Vector2 secondVector;
 
-        private Vector2 vector23;
+        private Vector2 thirdVector;
 
         public CommonCanvas CurrentCanvas
         {
@@ -67,20 +67,20 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         public Vector2 BitmapTranslation
         {
-            get => vector2;
-            set => vector2 = value;
+            get => otherVector;
+            set => otherVector = value;
         }
 
         public Vector2 BitmapScaling
         {
-            get => vector22;
-            set => vector22 = value;
+            get => secondVector;
+            set => secondVector = value;
         }
 
         public Vector2 TempLayerBitmapTranslation
         {
-            get => vector23;
-            set => vector23 = value;
+            get => thirdVector;
+            set => thirdVector = value;
         }
 
         public float StrokeWidth => 1f / GetZoomValue();
@@ -485,15 +485,15 @@ namespace SteelsFab.CadCam.Shared.Rendering
             OnMeasurementChange?.Invoke();
         }
 
-        public virtual void UpdateFromConfigurationSettings(Configuration configuration0)
+        public virtual void UpdateFromConfigurationSettings(Configuration configuration)
         {
             if (CanvasD2D != null)
             {
-                ArgumentNullException.ThrowIfNull(configuration0);
-                UpdateSurfaceSettings(configuration0);
+                ArgumentNullException.ThrowIfNull(configuration);
+                UpdateSurfaceSettings(configuration);
                 if (CanvasD2D.CanvasRenderTarget.IsReady)
                 {
-                    InitializeDisplayBrushes(configuration0);
+                    InitializeDisplayBrushes(configuration);
                     CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;
                 }
             }
@@ -574,9 +574,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
             float right = vector.X + viewPort.Width;
             float top = vector.Y + halfHeight;
             Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(num, top));
-            Vector2 screenPointFromCanvasPoint2 = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(right, bottom));
-            float width = Math.Abs(screenPointFromCanvasPoint.X - screenPointFromCanvasPoint2.X);
-            float height = Math.Abs(screenPointFromCanvasPoint.Y - screenPointFromCanvasPoint2.Y);
+            Vector2 otherScreenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(right, bottom));
+            float width = Math.Abs(screenPointFromCanvasPoint.X - otherScreenPointFromCanvasPoint.X);
+            float height = Math.Abs(screenPointFromCanvasPoint.Y - otherScreenPointFromCanvasPoint.Y);
             RectangleF result = new(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y, width, height);
             previewRect = new RectangleF(num, 0f - top, right - num, top - bottom);
             return result;
@@ -608,9 +608,9 @@ namespace SteelsFab.CadCam.Shared.Rendering
                 context => selection.Draw(context, brush, strokeWidth), EdgeMode.Antialias);
         }
 
-        public void SetCursor(CommonEnums.CursorType cursorType0)
+        public void SetCursor(CommonEnums.CursorType cursorType)
         {
-            CanvasD2D.SetCursor(cursorType0);
+            CanvasD2D.SetCursor(cursorType);
         }
 
         public virtual void ResetToNew()

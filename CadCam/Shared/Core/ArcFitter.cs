@@ -162,37 +162,37 @@ internal class ArcFitter
                     continue;
                 }
                 PolyLineTool polyLine = drawObject.GetPolyLine();
-                PolyLineTool polyLine2 = item.GetPolyLine();
+                PolyLineTool otherPolyLine = item.GetPolyLine();
                 polyLine.IsSelected = false;
-                polyLine.PolyLineParam.PolylinePoints.AddRange([.. polyLine2.PolyLineParam.PolylinePoints.Skip(1)]);
+                polyLine.PolyLineParam.PolylinePoints.AddRange([.. otherPolyLine.PolyLineParam.PolylinePoints.Skip(1)]);
                 drawObject = polyLine;
                 list[^1] = drawObject;
             }
             else if (item.ObjectType == CommonEnums.EShape.Arc && drawObject.ObjectType == CommonEnums.EShape.Arc)
             {
                 ArcParameter arcParam = ((ArcTool)item).ArcParam;
-                ArcParameter arcParam2 = ((ArcTool)drawObject).ArcParam;
+                ArcParameter otherArcParam = ((ArcTool)drawObject).ArcParam;
                 bool flag = false;
-                if (arcParam.Radius.EqualsInPrecision4(arcParam2.Radius) && arcParam.CenterPoint.IsConnected(arcParam2.CenterPoint))
+                if (arcParam.Radius.EqualsInPrecision4(otherArcParam.Radius) && arcParam.CenterPoint.IsConnected(otherArcParam.CenterPoint))
                 {
-                    if (arcParam2.EndPoint.IsConnected(arcParam.StartPoint))
+                    if (otherArcParam.EndPoint.IsConnected(arcParam.StartPoint))
                     {
-                        arcParam2.EndPoint = arcParam.EndPoint;
+                        otherArcParam.EndPoint = arcParam.EndPoint;
                         flag = true;
                     }
-                    else if (arcParam2.EndPoint.IsConnected(arcParam.EndPoint))
+                    else if (otherArcParam.EndPoint.IsConnected(arcParam.EndPoint))
                     {
-                        arcParam2.EndPoint = arcParam.StartPoint;
+                        otherArcParam.EndPoint = arcParam.StartPoint;
                         flag = true;
                     }
-                    else if (arcParam2.StartPoint.IsConnected(arcParam.EndPoint))
+                    else if (otherArcParam.StartPoint.IsConnected(arcParam.EndPoint))
                     {
-                        arcParam2.StartPoint = arcParam.StartPoint;
+                        otherArcParam.StartPoint = arcParam.StartPoint;
                         flag = true;
                     }
-                    else if (arcParam2.StartPoint.IsConnected(arcParam.StartPoint))
+                    else if (otherArcParam.StartPoint.IsConnected(arcParam.StartPoint))
                     {
-                        arcParam2.StartPoint = arcParam.EndPoint;
+                        otherArcParam.StartPoint = arcParam.EndPoint;
                         flag = true;
                     }
                 }

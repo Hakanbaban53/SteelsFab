@@ -9,9 +9,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public static ConnectionErrorTool GetErrorTool(ConnectionErrorParameter connectionErrorParameter0)
+        public static ConnectionErrorTool GetErrorTool(ConnectionErrorParameter connectionErrorParameter)
         {
-            return new ConnectionErrorTool(connectionErrorParameter0);
+            return new ConnectionErrorTool(connectionErrorParameter);
         }
 
         protected override IDrawObject CloneMembers()

@@ -147,8 +147,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     if (IsValidObjectToGenerateMicroJoint(firstLine) && CutEdgeNotCutEdgeHelper.HaveSameMode(firstLine, secondLine))
                     {
-                        LineTool line2 = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
-                        firstLine.LineParam.EndPoint = line2.LineParam.EndPoint;
+                        LineTool otherLine = LineTool.GetLine(new LineParameter(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
+                        firstLine.LineParam.EndPoint = otherLine.LineParam.EndPoint;
                         removed.Add(secondLine);
                     }
                     else
@@ -385,8 +385,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (leadPoint != null && leadPoint.DrawObjects.Count < contour.CloseShapeParam.DrawingObjects.Count)
                             {
                                 List<IDrawObject> drawingObjects = contour.CloseShapeParam.DrawingObjects;
-                                int from = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.First().FamilyId);
-                                int to = drawingObjects.FindIndex(drawObject2 => drawObject2.FamilyId == leadPoint.DrawObjects.Last().FamilyId);
+                                int from = drawingObjects.FindIndex(drawObject => drawObject.FamilyId == leadPoint.DrawObjects.First().FamilyId);
+                                int to = drawingObjects.FindIndex(drawObject => drawObject.FamilyId == leadPoint.DrawObjects.Last().FamilyId);
                                 List<IDrawObject> spliced = [.. drawingObjects.Take(from)];
                                 spliced.AddRange([.. leadPoint.DrawObjects]);
                                 spliced.AddRange([.. drawingObjects.Skip(to + 1)]);

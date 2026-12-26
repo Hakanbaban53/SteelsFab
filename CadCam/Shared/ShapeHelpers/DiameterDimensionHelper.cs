@@ -8,7 +8,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 {
     internal static class DiameterDimensionHelper
     {
-        public static List<IDrawObject> GetDimensionObjects(IDrawObject? drawObject, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType0)
+        public static List<IDrawObject> GetDimensionObjects(IDrawObject? drawObject, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
         {
             double dimensionArrowLength = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
@@ -21,9 +21,9 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                     curveTool = curve;
                     break;
-                case CircleTool circle2 when circle2.ObjectType == CommonEnums.EShape.Circle:
+                case CircleTool otherCircle when otherCircle.ObjectType == CommonEnums.EShape.Circle:
                     {
-                        CircleTool circleTool = circle2;
+                        CircleTool circleTool = otherCircle;
                         curveTool = CurveTool.GetCurve(new CurveParameter(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, 0.0, 360.0));
                         break;
                     }
@@ -58,7 +58,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 lineTool = LineTool.GetLine(new LineParameter(dimensionLocationPoint, p2));
             }
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, 0.0 - CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
-            LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
+            LineTool otherArrowLine = CommonDimensionHelper.GetArrowLine(lineTool.LineParam.EndPoint, lineTool.LineParam.Angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
             bool isPointOnCurve = ArcHelper.IsPointOnCurve(curveTool.CurveParam, lineTool.LineParam.EndPoint);
             if (lineTool.LineParam.Length == 0.0)
             {
@@ -79,7 +79,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 }
             }
             string text = string.Empty;
-            if (dimensionType0 == CommonEnums.DimensionType.Diameter)
+            if (dimensionType == CommonEnums.DimensionType.Diameter)
             {
                 text = $"{'Ø'} {Math.Round(curveTool.CurveParam.Radius * 2.0, 4)}";
             }
@@ -104,24 +104,24 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             }
             UnitPoint p3 = HitUtil.LineEndpoint(lineTool.LineParam.StartPoint, ConversionHelper.DegressToRadians(textRotation), dimensionTextGuideLineLength, isRounded: false);
             LineParameter lineParameter = new(lineTool.LineParam.StartPoint, p3);
-            LineTool line2 = LineTool.GetLine(lineParameter);
+            LineTool otherLine = LineTool.GetLine(lineParameter);
             if (textRotation == 0.0)
             {
-                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
+                unitPoint = new UnitPoint(otherLine.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), otherLine.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
             }
             else if (textRotation == 90.0)
             {
-                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line2.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
+                unitPoint = new UnitPoint(otherLine.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), otherLine.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
             }
             else if (textRotation == 180.0)
             {
-                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
+                unitPoint = new UnitPoint(otherLine.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), otherLine.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
             }
             textParameter.FirstPoint = unitPoint;
             list.Add(lineTool);
-            list.Add(line2);
+            list.Add(otherLine);
             list.Add(arrowLine);
-            list.Add(arrowLine2);
+            list.Add(otherArrowLine);
             list.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Text, textParameter));
             return list;
         }

@@ -248,7 +248,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
         protected virtual double ComputeWeight()
         {
             _ = MaterialMasterDataProvider.Instance;
-            double value = SheetHelper.CalculateWeight(materialDensity: (MeasurementUnit != CommonEnums.EMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId), camCanvasWidth: Width, height: Height, materialThickness: MaterialThickness, eMeasurementUnit0: MeasurementUnit);
+            double value = SheetHelper.CalculateWeight(materialDensity: (MeasurementUnit != CommonEnums.EMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId), camCanvasWidth: Width, height: Height, materialThickness: MaterialThickness, measurementUnit: MeasurementUnit);
             return Math.Round(value, 2);
         }
     }

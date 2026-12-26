@@ -39,9 +39,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
         }
 
-        public CoOrdinateHelper(CommonCanvas wpfcommonCanvas1)
+        public CoOrdinateHelper(CommonCanvas commonCanvas)
         {
-            CurrentCanvas = wpfcommonCanvas1;
+            CurrentCanvas = commonCanvas;
         }
 
         public void ZoomIn()
@@ -118,10 +118,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return height * value;
         }
 
-        public static UnitPoint ToUnit(PointF pointF2)
+        public static UnitPoint ToUnit(PointF pointF)
         {
-            double x = pointF2.X;
-            double num = 0.0 - pointF2.Y;
+            double x = pointF.X;
+            double num = 0.0 - pointF.Y;
             return new UnitPoint(x, num);
         }
 

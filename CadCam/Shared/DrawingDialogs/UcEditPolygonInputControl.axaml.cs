@@ -13,11 +13,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcEditPolygonInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
+        public UcEditPolygonInputControl(CommandEnums.CommandStatusExtended commandStatusExtended)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended0);
+            InitializeDrawingInputControl(commandStatusExtended);
             DataContext = this;
         }
 

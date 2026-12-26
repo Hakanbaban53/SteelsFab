@@ -17,55 +17,55 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = GroupValues.Add(new DxfGroup(2, sectionName));
         }
 
-        public static Element? ReadSection(Reader reader0)
+        public static Element? ReadSection(Reader reader)
         {
-            System.ArgumentNullException.ThrowIfNull(reader0);
-            if (reader0.IsElementNumberOnCurrentLine(CommonEnums.EDXFSections.SECTION))
+            System.ArgumentNullException.ThrowIfNull(reader);
+            if (reader.IsElementNumberOnCurrentLine(CommonEnums.EDXFSections.SECTION))
             {
-                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.HEADER))
+                if (reader.IsSectionByNextLine(CommonEnums.EDXFSections.HEADER))
                 {
-                    reader0.IncreaseCurrentLineNumberBy2();
+                    reader.IncreaseCurrentLineNumberBy2();
                     return new Header();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.CLASSES))
+                if (reader.IsSectionByNextLine(CommonEnums.EDXFSections.CLASSES))
                 {
-                    while (!reader0.IsEndSection())
+                    while (!reader.IsEndSection())
                     {
-                        reader0.ThrowExceptionIfEOFBeforeExpected();
-                        reader0.IncreaseCurrentLineNumberBy1();
+                        reader.ThrowExceptionIfEOFBeforeExpected();
+                        reader.IncreaseCurrentLineNumberBy1();
                     }
                     return null;
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.TABLES))
+                if (reader.IsSectionByNextLine(CommonEnums.EDXFSections.TABLES))
                 {
-                    reader0.IncreaseCurrentLineNumberBy2();
+                    reader.IncreaseCurrentLineNumberBy2();
                     return new Tables();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.BLOCKS))
+                if (reader.IsSectionByNextLine(CommonEnums.EDXFSections.BLOCKS))
                 {
-                    reader0.IncreaseCurrentLineNumberBy2();
+                    reader.IncreaseCurrentLineNumberBy2();
                     return new Blocks();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.ENTITIES))
+                if (reader.IsSectionByNextLine(CommonEnums.EDXFSections.ENTITIES))
                 {
-                    reader0.IncreaseCurrentLineNumberBy2();
+                    reader.IncreaseCurrentLineNumberBy2();
                     return new Entities();
                 }
-                if (reader0.IsSectionByNextLine(CommonEnums.EDXFSections.OBJECTS) ||
-                    reader0.IsSectionByNextLine(CommonEnums.EDXFSections.THUMBNAILIMAGE) ||
-                    reader0.IsSectionByNextLine(CommonEnums.EDXFSections.ACDSDATA))
+                if (reader.IsSectionByNextLine(CommonEnums.EDXFSections.OBJECTS) ||
+                    reader.IsSectionByNextLine(CommonEnums.EDXFSections.THUMBNAILIMAGE) ||
+                    reader.IsSectionByNextLine(CommonEnums.EDXFSections.ACDSDATA))
                 {
-                    while (!reader0.IsEndSection())
+                    while (!reader.IsEndSection())
                     {
-                        reader0.ThrowExceptionIfEOFBeforeExpected();
-                        reader0.IncreaseCurrentLineNumberBy1();
+                        reader.ThrowExceptionIfEOFBeforeExpected();
+                        reader.IncreaseCurrentLineNumberBy1();
                     }
                     return null;
                 }
             }
             if (Debugger.IsAttached)
             {
-                Debug.WriteLine(reader0.ReadNextLine() + " section is not implemented");
+                Debug.WriteLine(reader.ReadNextLine() + " section is not implemented");
             }
             return null;
         }

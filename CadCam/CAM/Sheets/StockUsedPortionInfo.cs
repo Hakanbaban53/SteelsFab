@@ -9,17 +9,17 @@ namespace SteelsFab.CadCam.CAM.Sheets
     internal class StockUsedPortionInfo : ICloneable
     {
 
-        private List<IDrawObject>? drawObjects2;
+        private List<IDrawObject>? otherDrawObjects;
 
         private List<IDrawObject> SheetDrawObjs
         {
             get
             {
-                drawObjects2 ??= [];
-                return drawObjects2;
+                otherDrawObjects ??= [];
+                return otherDrawObjects;
             }
 
-            set => drawObjects2 = value;
+            set => otherDrawObjects = value;
         }
 
         public List<List<UnitPoint>> UsedSheetPoints { get; set; }
@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
             StockUsedPortionInfo stockUsedPortionInfo = new()
             {
-                drawObjects2 = [.. UsedSheetDrawObjs.Select(drawObject => drawObject.Clone())],
+                otherDrawObjects = [.. UsedSheetDrawObjs.Select(drawObject => drawObject.Clone())],
                 UsedSheetPoints = []
             };
             foreach (List<UnitPoint> usedSheetPoint in UsedSheetPoints)
@@ -94,7 +94,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
             StockUsedPortionInfo stockUsedPortionInfo = new()
             {
-                drawObjects2 = [.. drawObjects]
+                otherDrawObjects = [.. drawObjects]
             };
             stockUsedPortionInfo.UsedSheetPoints.AddRange(unitPoints);
             return stockUsedPortionInfo;

@@ -39,10 +39,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public UnitPointProperty(TextBox textBox2, TextBox textBox3)
+        public UnitPointProperty(TextBox textBox, TextBox otherTextBox)
         {
-            TextBoxX = textBox2;
-            TextBoxY = textBox3;
+            TextBoxX = textBox;
+            TextBoxY = otherTextBox;
             Status = new PointStatus();
         }
 
@@ -51,14 +51,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public virtual void SetPointXStatus(CommandEnums.InputPropertyStatus inputPropertyStatus0)
+        public virtual void SetPointXStatus(CommandEnums.InputPropertyStatus inputPropertyStatus)
         {
-            Status.XStatus = inputPropertyStatus0;
+            Status.XStatus = inputPropertyStatus;
         }
 
-        public virtual void SetPointYStatus(CommandEnums.InputPropertyStatus inputPropertyStatus0)
+        public virtual void SetPointYStatus(CommandEnums.InputPropertyStatus inputPropertyStatus)
         {
-            Status.YStatus = inputPropertyStatus0;
+            Status.YStatus = inputPropertyStatus;
         }
 
         public virtual void SetPoint(double x, double y)

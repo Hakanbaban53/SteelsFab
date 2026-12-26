@@ -53,13 +53,13 @@ namespace SteelsFab.CadCam.Shared.Core
             DimensionObjects = GetDimensionObjects();
         }
 
-        public RadiusDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint1, UnitPoint targetPoint2, List<IDrawObject> dimensionObjects)
+        public RadiusDimensionParameter(UnitPoint mousePoint, UnitPoint targetPoint, UnitPoint otherTargetPoint, List<IDrawObject> dimensionObjects)
         {
             MousePoint = mousePoint;
             DimensionOwnerType = CommonEnums.DimensionOwnerType.NoOwner;
             DimensionOwnerDetails =
             [
-                new(null, [targetPoint1, targetPoint2])
+                new(null, [targetPoint, otherTargetPoint])
             ];
             DimensionObjects = dimensionObjects;
             SetDimensionTextAndFillMode();
@@ -141,16 +141,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             DimensionOwnerDetail? dimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
-            DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
-            if (IsNullOrEmpty(dimensionOwnerDetail2))
+            DimensionOwnerDetail? otherDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+            if (IsNullOrEmpty(otherDimensionOwnerDetail))
             {
                 return;
             }
-            UnitPoint unitPoint = dimensionOwnerDetail2.Points.First();
+            UnitPoint unitPoint = otherDimensionOwnerDetail.Points.First();
             if (!unitPoint.IsEmpty)
             {
                 unitPoint += offset;
-                dimensionOwnerDetail2.Points[0] = unitPoint;
+                otherDimensionOwnerDetail.Points[0] = unitPoint;
                 if (!IsNullOrEmpty(dimensionOwnerDetail))
                 {
                     dimensionOwnerDetail.Points[0] = unitPoint;
@@ -158,9 +158,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 MousePoint += offset;
                 Step1point += offset;
                 Step3point += offset;
-                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
+                if (otherDimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
-                    DimensionObjects = GetRadiusDimensionObjects(unitPoint, dimensionOwnerDetail2.OwnerObject);
+                    DimensionObjects = GetRadiusDimensionObjects(unitPoint, otherDimensionOwnerDetail.OwnerObject);
                     return;
                 }
                 _TargetChildObject?.Move(offset);
@@ -204,16 +204,16 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             DimensionOwnerDetail? dimensionOwnerDetail = (DimensionOwnerDetails ?? throw new UnreachableException("DimensionOwnerDetails has no value.")).FirstOrDefault();
-            DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
-            if (IsNullOrEmpty(dimensionOwnerDetail2))
+            DimensionOwnerDetail? otherDimensionOwnerDetail = participatedOwnerDetails.FirstOrDefault();
+            if (IsNullOrEmpty(otherDimensionOwnerDetail))
             {
                 return;
             }
-            UnitPoint firstUnitPoint = dimensionOwnerDetail2.Points.First();
+            UnitPoint firstUnitPoint = otherDimensionOwnerDetail.Points.First();
             if (!firstUnitPoint.IsEmpty)
             {
                 firstUnitPoint = PointHelper.GetRotatedPoint(firstUnitPoint, referencePoint, degree);
-                dimensionOwnerDetail2.Points[0] = firstUnitPoint;
+                otherDimensionOwnerDetail.Points[0] = firstUnitPoint;
                 if (!IsNullOrEmpty(dimensionOwnerDetail))
                 {
                     dimensionOwnerDetail.Points[0] = firstUnitPoint;
@@ -221,9 +221,9 @@ namespace SteelsFab.CadCam.Shared.Core
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                if (dimensionOwnerDetail2.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
+                if (otherDimensionOwnerDetail.OwnerObject?.ObjectType is not (CommonEnums.EShape.CAMShape or CommonEnums.EShape.JoinTool))
                 {
-                    DimensionObjects = GetRadiusDimensionObjects(firstUnitPoint, dimensionOwnerDetail2.OwnerObject);
+                    DimensionObjects = GetRadiusDimensionObjects(firstUnitPoint, otherDimensionOwnerDetail.OwnerObject);
                     return;
                 }
                 _TargetChildObject?.RotateShape(degree, referencePoint);
@@ -283,11 +283,11 @@ namespace SteelsFab.CadCam.Shared.Core
                         }
                     case CommonEnums.EShape.Arc3:
                         {
-                            ArcParameter arcParameter2 = ((Arc3Parameter)targetObject.ShapeParam).GetArcParameter();
-                            startAngle = arcParameter2.StartAngle;
-                            endAngle = arcParameter2.EndAngle;
-                            eArc3PDirection = arcParameter2.Direction;
-                            flag = ArcHelper.IsPointOnArc(arcParameter2, unitPoint);
+                            ArcParameter otherArcParameter = ((Arc3Parameter)targetObject.ShapeParam).GetArcParameter();
+                            startAngle = otherArcParameter.StartAngle;
+                            endAngle = otherArcParameter.EndAngle;
+                            eArc3PDirection = otherArcParameter.Direction;
+                            flag = ArcHelper.IsPointOnArc(otherArcParameter, unitPoint);
                             break;
                         }
                     case CommonEnums.EShape.Arc:
@@ -350,10 +350,10 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 startPoint = new UnitPoint(otherUnitPoint.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), otherUnitPoint.Y + (dimensionTextBoundingBox.Height / 2.0));
             }
-            IDrawObject dimensionText2 = GetDimensionText(startPoint, dimensionText);
-            if (dimensionText2 != null)
+            IDrawObject otherDimensionText = GetDimensionText(startPoint, dimensionText);
+            if (otherDimensionText != null)
             {
-                list.Add(dimensionText2);
+                list.Add(otherDimensionText);
             }
             _CenterPoint = centerPoint;
             _PointOnTargetObject = unitPoint;

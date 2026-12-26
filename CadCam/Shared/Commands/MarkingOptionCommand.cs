@@ -8,11 +8,11 @@ using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal class MarkingOptionCommand(CommonEnums.EApplicationMode eApplicationMode1) : BaseCommand
+    internal class MarkingOptionCommand(CommonEnums.EApplicationMode applicationMode) : BaseCommand
     {
-        public bool IsCAD { get; set; } = eApplicationMode1 == CommonEnums.EApplicationMode.CAD;
+        public bool IsCAD { get; set; } = applicationMode == CommonEnums.EApplicationMode.CAD;
 
-        public CommonEnums.EApplicationMode ApplicationMode { get; set; } = eApplicationMode1;
+        public CommonEnums.EApplicationMode ApplicationMode { get; set; } = applicationMode;
 
         public override void Execute()
         {
@@ -59,8 +59,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                 IsOverWrite = dialog.IsOverWrite,
                 ShapesToPerformMarking = shapesToPerformMarking
             };
-            MarkingCommandArgs markingCommandArgs2 = markingCommandArgs;
-            MarkingCommand? markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs2);
+            MarkingCommandArgs otherMarkingCommandArgs = markingCommandArgs;
+            MarkingCommand? markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, otherMarkingCommandArgs);
             if (markingCommand == null)
             {
                 CurrentCanvas.SetCommand(new NoneCommand());

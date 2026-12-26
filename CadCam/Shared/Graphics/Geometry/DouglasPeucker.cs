@@ -59,13 +59,13 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return unitPoints;
         }
 
-        private static void Reduce(List<UnitPoint> unitPoints, int index3, int index4, double simplifyTolerance, ref List<int> numbers)
+        private static void Reduce(List<UnitPoint> unitPoints, int index, int otherIndex, double simplifyTolerance, ref List<int> numbers)
         {
             double num = 0.0;
             int farthestIndex = 0;
-            for (int i = index3; i < index4; i++)
+            for (int i = index; i < otherIndex; i++)
             {
-                double deviation = PerpendicularDistance(unitPoints[index3], unitPoints[index4], unitPoints[i]);
+                double deviation = PerpendicularDistance(unitPoints[index], unitPoints[otherIndex], unitPoints[i]);
                 if (deviation > num)
                 {
                     num = deviation;
@@ -75,8 +75,8 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             if (num > simplifyTolerance && farthestIndex != 0)
             {
                 numbers.Add(farthestIndex);
-                Reduce(unitPoints, index3, farthestIndex, simplifyTolerance, ref numbers);
-                Reduce(unitPoints, farthestIndex, index4, simplifyTolerance, ref numbers);
+                Reduce(unitPoints, index, farthestIndex, simplifyTolerance, ref numbers);
+                Reduce(unitPoints, farthestIndex, otherIndex, simplifyTolerance, ref numbers);
             }
         }
 

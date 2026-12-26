@@ -18,29 +18,29 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
             _lstUndoRedoCommands = [];
         }
 
-        public UndoRedoBunch(IEnumerable<IUndoRedoBase> ienumerable0)
+        public UndoRedoBunch(IEnumerable<IUndoRedoBase> items)
         {
-            _lstUndoRedoCommands = [.. ienumerable0];
+            _lstUndoRedoCommands = [.. items];
         }
 
         internal IReadOnlyList<IUndoRedoBase> Commands => _lstUndoRedoCommands;
 
-        public void AddUndoRedoCommand(IUndoRedoBase iundoRedoBase0)
+        public void AddUndoRedoCommand(IUndoRedoBase undoRedoBase)
         {
-            _lstUndoRedoCommands.Add(iundoRedoBase0);
+            _lstUndoRedoCommands.Add(undoRedoBase);
         }
 
-        public void InsertUndoRedoCommand(int index, IUndoRedoBase iundoRedoBase0)
+        public void InsertUndoRedoCommand(int index, IUndoRedoBase undoRedoBase)
         {
             if (index >= 0)
             {
                 if (_lstUndoRedoCommands.Count > index)
                 {
-                    _lstUndoRedoCommands.Insert(index, iundoRedoBase0);
+                    _lstUndoRedoCommands.Insert(index, undoRedoBase);
                 }
                 else
                 {
-                    _lstUndoRedoCommands.Add(iundoRedoBase0);
+                    _lstUndoRedoCommands.Add(undoRedoBase);
                 }
             }
         }

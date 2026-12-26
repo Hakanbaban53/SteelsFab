@@ -33,12 +33,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (connection.ConnectionLine1 != null && connection.ConnectionLine2 != null)
             {
                 LineTool connectionLine = connection.ConnectionLine1;
-                LineTool connectionLine2 = connection.ConnectionLine2;
+                LineTool otherConnectionLine = connection.ConnectionLine2;
                 if (!IsValid(firstShape, secondShape, connection))
                 {
                     return null;
                 }
-                if (!ConnectPartCommandHelper.IsvalidConnectionToConnection(camCanvas, firstShape, secondShape, connectionLine, connectionLine2))
+                if (!ConnectPartCommandHelper.IsvalidConnectionToConnection(camCanvas, firstShape, secondShape, connectionLine, otherConnectionLine))
                 {
                     return null;
                 }
@@ -50,11 +50,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                     firstHit = hits[0].IntersectingPoint;
                     lastHit = hits[^1].IntersectingPoint;
                 }
-                List<IDrawObject> edges = ConnectPartCommandHelper.UpdateCloseShape(firstResult.OuterCloseShapeDrawObjects, connection.ShapeData1.RequireEffectiveObject1(), connection.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, firstHit, includeArcs: true, ref connection);
-                List<IDrawObject> secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, lastHit, includeArcs: false, ref connection);
+                List<IDrawObject> edges = ConnectPartCommandHelper.UpdateCloseShape(firstResult.OuterCloseShapeDrawObjects, connection.ShapeData1.RequireEffectiveObject1(), connection.ShapeData1.EffectiveObject2, connectionLine, otherConnectionLine, 0.01, firstHit, includeArcs: true, ref connection);
+                List<IDrawObject> secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, connectionLine, otherConnectionLine, 0.01, lastHit, includeArcs: false, ref connection);
                 edges.AddRange(secondEdges);
                 edges.Add(connectionLine);
-                edges.Add(connectionLine2);
+                edges.Add(otherConnectionLine);
                 CAMShapeTool? merged = CreateLightCamShape(edges);
                 if (merged == null)
                 {
@@ -105,9 +105,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             LineParameter secondParam = new(secondEnd.IntersectingPoint, secondStart.IntersectingPoint);
             LineTool connectionLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, firstParam);
-            LineTool connectionLine2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, secondParam);
+            LineTool otherConnectionLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, secondParam);
             connection.ConnectionLine1 = connectionLine;
-            connection.ConnectionLine2 = connectionLine2;
+            connection.ConnectionLine2 = otherConnectionLine;
             if (connection.ShapeData1.EffectiveObject2 == null)
             {
                 Merge merge = new()
@@ -120,12 +120,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (connection.ShapeData2.EffectiveObject2 == null)
             {
-                Merge merge2 = new()
+                Merge otherMerge = new()
                 {
                     ConnectionPoint1 = secondParam.StartPoint,
                     ConnectionPoint2 = firstParam.EndPoint
                 };
-                Merge secondMerge = merge2;
+                Merge secondMerge = otherMerge;
                 connection.ShapeData2.RevertConnectionType = secondMerge;
             }
             return connection;

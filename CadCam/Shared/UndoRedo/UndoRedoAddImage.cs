@@ -8,7 +8,7 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.UndoRedo
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class UndoRedoAddImage(ICanvasLayer icanvasLayer0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
+    internal class UndoRedoAddImage(ICanvasLayer canvasLayer, IEnumerable<IDrawObject> items) : IUndoRedoBase
     {
         // Empty lists are not stored, and loading skips the field initializers.
         [OnDeserialized]
@@ -18,13 +18,13 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
         }
 
         [ProtoMember(1, AsReference = true)]
-        private readonly List<string> _ImageToolIds = [.. ienumerable0.Select(drawObject => drawObject.Id)];
+        private readonly List<string> _ImageToolIds = [.. items.Select(drawObject => drawObject.Id)];
 
         [ProtoMember(2, AsReference = true)]
         private List<IDrawObject> _ImageTools = [];
 
         [ProtoMember(3, AsReference = true)]
-        private readonly ICanvasLayer _CanvasLayer = icanvasLayer0;
+        private readonly ICanvasLayer _CanvasLayer = canvasLayer;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -50,7 +50,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                 _ImageTools.Clear();
                 _ImageToolIds.ForEach(objectId =>
                 {
-                    IDrawObject? drawObject = _CanvasLayer.Objects.FirstOrDefault(drawObject2 => drawObject2.Id.Equals(objectId, StringComparison.Ordinal));
+                    IDrawObject? drawObject = _CanvasLayer.Objects.FirstOrDefault(otherDrawObject => otherDrawObject.Id.Equals(objectId, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         _ImageTools.Add(drawObject);

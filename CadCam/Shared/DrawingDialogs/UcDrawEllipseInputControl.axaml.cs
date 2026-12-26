@@ -67,8 +67,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 case CommandEnums.CommandStatusExtended.Step2:
                     {
-                        Control? focusedElement2 = GetFocusedElement();
-                        if (focusedElement2 != null && focusedElement2.Equals(txtYRadius))
+                        Control? otherFocusedElement = GetFocusedElement();
+                        if (otherFocusedElement != null && otherFocusedElement.Equals(txtYRadius))
                         {
                             MoveFocus(txtYRadius, txtXRadius, CanMoveFocusFromYRadius(txtYRadius));
                         }
@@ -76,8 +76,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                 case CommandEnums.CommandStatusExtended.Step3:
                     {
-                        Control? focusedElement3 = GetFocusedElement();
-                        if (focusedElement3 != null && focusedElement3.Equals(txtXRadius))
+                        Control? secondFocusedElement = GetFocusedElement();
+                        if (secondFocusedElement != null && secondFocusedElement.Equals(txtXRadius))
                         {
                             OnXRadiusLostFocus(txtXRadius);
                         }
@@ -154,7 +154,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (drawingObject.ShapeParam is not EllipseParameter ellipseParameter2)
+                    if (drawingObject.ShapeParam is not EllipseParameter otherEllipseParameter)
                     {
                         return mousePoint;
                     }
@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     else
                     {
-                        YRadius.SetValue(GetDiameter(ellipseParameter2.YRadius));
+                        YRadius.SetValue(GetDiameter(otherEllipseParameter.YRadius));
                     }
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:

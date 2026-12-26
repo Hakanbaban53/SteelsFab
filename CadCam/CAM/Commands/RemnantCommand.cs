@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class RemnantCommand : BaseCommand
     {
-        public delegate bool SaveSheetStockDelegate(StockUsedSheetInfo stockUsedSheetInfo0, bool isSaveAs);
+        public delegate bool SaveSheetStockDelegate(StockUsedSheetInfo stockUsedSheetInfo, bool isSaveAs);
 
         private CamCanvas camCanvas;
 

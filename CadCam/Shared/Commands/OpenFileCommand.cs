@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.Shared.Commands
 
         private readonly CommonEnums.FileExtension[]? fileExtensions;
 
-        private List<IDrawObject>? drawObjects2;
+        private List<IDrawObject>? otherDrawObjects;
         private RectangleF rectangleF;
 
         private List<string> ImportFiles { get; set; } = [];
@@ -78,10 +78,10 @@ namespace SteelsFab.CadCam.Shared.Commands
             SupportedFileTypes = EFileType.DXF;
         }
 
-        public OpenFileCommand(CommonEnums.FileExtension[] fileExtension1)
+        public OpenFileCommand(CommonEnums.FileExtension[] fileExtension)
             : this()
         {
-            fileExtensions = fileExtension1;
+            fileExtensions = fileExtension;
         }
 
         public override void Execute()
@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
 
             ImportFiles = [file];
-            drawObjects2 = drawing;
+            otherDrawObjects = drawing;
             BoundingRectangle = bounds;
             importedDxfSize = drawingSize;
             SupportedFileTypes = EFileType.DXF | EFileType.ESSI;
@@ -364,7 +364,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
             else
             {
-                List<IDrawObject>? list = drawObjects2;
+                List<IDrawObject>? list = otherDrawObjects;
                 if (!list.IsNullOrEmpty())
                 {
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
@@ -372,14 +372,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                     ref UnitPoint reference = ref unitPoint;
                     reference = new UnitPoint(MousePoint.XWhole - boundingRectangle.X, MousePoint.YWhole - boundingRectangle.Y);
                     List<IDrawObject> drawObjects = [.. list.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension)];
-                    List<IDrawObject> drawobjects = [.. list.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Dimension)];
-                    drawObjects.ForEach(drawObject3 =>
+                    List<IDrawObject> drawobjects = [.. list.Where(otherDrawObject => otherDrawObject.ObjectType == CommonEnums.EShape.Dimension)];
+                    drawObjects.ForEach(secondDrawObject =>
                     {
-                        drawObject3.Move(unitPoint);
+                        secondDrawObject.Move(unitPoint);
                     });
-                    drawobjects.ForEach(drawObject4 =>
+                    drawobjects.ForEach(thirdDrawObject =>
                     {
-                        drawObject4.Move(unitPoint);
+                        thirdDrawObject.Move(unitPoint);
                     });
                     if (!drawObjects.IsNullOrEmpty())
                     {
@@ -400,7 +400,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             CurrentCanvas.SelectionRectangle?.Reset();
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
-            drawObjects2 = null;
+            otherDrawObjects = null;
         }
 
         private void SelectImportFiles()
@@ -492,21 +492,21 @@ namespace SteelsFab.CadCam.Shared.Commands
         private bool OpenSheetFile()
         {
             string text = ImportFiles.First();
-            if (CurrentCanvas is not CamCanvas camCanvas2)
+            if (CurrentCanvas is not CamCanvas camCanvas)
             {
                 return false;
             }
 
             bool isNewSheet = false;
-            if (camCanvas2.DataModel.DrawingObjects.Count > 0)
+            if (camCanvas.DataModel.DrawingObjects.Count > 0)
             {
-                _ = SheetHelper.SaveSheet(camCanvas2);
+                _ = SheetHelper.SaveSheet(camCanvas);
                 isNewSheet = true;
             }
             bool isAllowAddPartsToPanel = false;
-            if (!ESSIImportExport.Open(text, ref camCanvas2, ref isAllowAddPartsToPanel))
+            if (!ESSIImportExport.Open(text, ref camCanvas, ref isAllowAddPartsToPanel))
             {
-                camCanvas2.DoInvalidate();
+                camCanvas.DoInvalidate();
                 return false;
             }
             else

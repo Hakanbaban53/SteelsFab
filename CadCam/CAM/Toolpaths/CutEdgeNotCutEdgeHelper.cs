@@ -295,7 +295,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             shape.CAMShapeParam.ClosedShapeInnerObjects.ForEach(contour => RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode.Both, contour));
         }
 
-        public static void RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode removeCutEdgeNotCutEdgeMode0, CloseShapeTool? closeShape)
+        public static void RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode removeCutEdgeNotCutEdgeMode, CloseShapeTool? closeShape)
         {
             if (closeShape == null || !HasModes(closeShape))
             {
@@ -303,7 +303,7 @@ namespace SteelsFab.CadCam.CAM.Toolpaths
             }
             foreach (IDrawObject edge in closeShape.CloseShapeParam.DrawingObjects)
             {
-                if (removeCutEdgeNotCutEdgeMode0 == RemoveCutEdgeNotCutEdgeMode.Both || ModeOf(edge) == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
+                if (removeCutEdgeNotCutEdgeMode == RemoveCutEdgeNotCutEdgeMode.Both || ModeOf(edge) == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
                 {
                     edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                 }

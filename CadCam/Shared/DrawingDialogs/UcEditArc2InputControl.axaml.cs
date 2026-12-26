@@ -17,11 +17,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         {
         }
 
-        public UcEditArc2InputControl(CommandEnums.CommandStatusExtended commandStatusExtended1)
+        public UcEditArc2InputControl(CommandEnums.CommandStatusExtended commandStatusExtended)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended1);
+            InitializeDrawingInputControl(commandStatusExtended);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -149,9 +149,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         double num = LineHelper.LineAngle(arc3Parameter.P1, arc3Parameter.P3);
                         double x = PointHelper.Distance(arc3Parameter.P1, arc3Parameter.P3) / 2.0;
                         double length = Math.Sqrt(Math.Pow(Radius.Value, 2.0) - Math.Pow(x, 2.0));
-                        UnitPoint start3 = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
-                        UnitPoint start = HitUtil.LineEndpointFloating(start3, ConversionHelper.DegressToRadians(num + 90.0), length, roundToWhole: false);
-                        UnitPoint otherStart = HitUtil.LineEndpointFloating(start3, ConversionHelper.DegressToRadians(num - 90.0), length, roundToWhole: false);
+                        UnitPoint secondStart = LineHelper.LineMidpoint(arc3Parameter.P1, arc3Parameter.P3);
+                        UnitPoint start = HitUtil.LineEndpointFloating(secondStart, ConversionHelper.DegressToRadians(num + 90.0), length, roundToWhole: false);
+                        UnitPoint otherStart = HitUtil.LineEndpointFloating(secondStart, ConversionHelper.DegressToRadians(num - 90.0), length, roundToWhole: false);
                         UnitPoint unitPoint = HitUtil.LineEndpointFloating(start, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, roundToWhole: false);
                         UnitPoint otherUnitPoint = HitUtil.LineEndpointFloating(otherStart, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, roundToWhole: false);
                         List<UnitPoint> list = [arc3Parameter.P1, unitPoint, arc3Parameter.P3, arc3Parameter.P1];
@@ -193,7 +193,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
         {
-            SetInputsEnabled(isEnabled2: true);
+            SetInputsEnabled(isEnabled: true);
             SetInputsVisible(false);
             switch (commandStatus)
             {
@@ -228,13 +228,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             IsVisible = visible;
         }
 
-        private void SetInputsEnabled(bool isEnabled2)
+        private void SetInputsEnabled(bool isEnabled)
         {
-            txtStartPointX.IsEnabled = isEnabled2;
-            txtStartPointY.IsEnabled = isEnabled2;
-            txtLength.IsEnabled = isEnabled2;
-            txtAngle.IsEnabled = isEnabled2;
-            txtRadius.IsEnabled = isEnabled2;
+            txtStartPointX.IsEnabled = isEnabled;
+            txtStartPointY.IsEnabled = isEnabled;
+            txtLength.IsEnabled = isEnabled;
+            txtAngle.IsEnabled = isEnabled;
+            txtRadius.IsEnabled = isEnabled;
         }
 
     }

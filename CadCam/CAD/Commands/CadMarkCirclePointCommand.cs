@@ -6,7 +6,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAD.Commands
 {
-    internal class CadMarkCirclePointCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
+    internal class CadMarkCirclePointCommand(MarkingCommandArgs markingCommandArgs) : CadMarkingCommand(markingCommandArgs)
     {
         protected override void Revert()
         {
