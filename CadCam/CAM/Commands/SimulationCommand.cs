@@ -1,5 +1,7 @@
 using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.CAM.DrawingDialogs;
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.Commands;
@@ -31,14 +33,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
             }
-            PleaseWaitDialog waitDialog = new();
+            // Android has a single surface, where creating a window throws.
+            PleaseWaitDialog? waitDialog = Application.Current?.ApplicationLifetime is IActivityApplicationLifetime ? null : new();
             if (GetParentWindow() is { IsVisible: true } owner)
             {
-                waitDialog.Show(owner);
+                waitDialog?.Show(owner);
             }
             else
             {
-                waitDialog.Show();
+                waitDialog?.Show();
             }
 
             try
@@ -49,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             finally
             {
-                waitDialog.Close();
+                waitDialog?.Close();
             }
         }
     }
