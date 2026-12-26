@@ -40,7 +40,7 @@ internal class ArcFitter
     internal static List<IDrawObject> FitPoints(bool merge, List<UnitPoint> unitPoints)
     {
         List<IDrawObject> list = FitSegments(unitPoints);
-        return list.IsNullOrEmpty() ? list : !merge ? list : MergeAdjacentSegments(list);
+        return list.IsNullOrEmpty() || !merge ? list : MergeAdjacentSegments(list);
     }
 
     internal static List<IDrawObject> MergeSegments(List<IDrawObject> drawObjects)
@@ -230,8 +230,7 @@ internal class ArcFitter
         double r = PointHelper.Distance(apparentIntersectPoint, p3);
         double sAngle = LineHelper.LineAngle(apparentIntersectPoint, p1);
         double eAngle = LineHelper.LineAngle(apparentIntersectPoint, p3);
-        List<UnitPoint> list = [p1, p2, p3, apparentIntersectPoint, p1];
-        List<UnitPoint> closedPoints = list;
+        List<UnitPoint> closedPoints = [p1, p2, p3, apparentIntersectPoint, p1];
         if (ShapeHelper.GetDirection(closedPoints) == CommonEnums.EArc3PDirection.kCW)
         {
             sAngle = LineHelper.LineAngle(apparentIntersectPoint, p3);
@@ -242,17 +241,16 @@ internal class ArcFitter
 
     private static bool IsNearlyAxisAligned(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
     {
-        double num = 0.45;
-        double num2 = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint) % 90.0;
-        double num3 = Math.Abs((90.0 - num2) % 90.0);
-        return num3 <= num;
+        const double toleranceDegrees = 0.45;
+        double remainder = LineHelper.LineAngle(firstUnitPoint, secondUnitPoint) % 90.0;
+        return Math.Abs((90.0 - remainder) % 90.0) <= toleranceDegrees;
     }
 
     private static ArcParameter? GetValidArcParamFromThreePoints(UnitPoint p1, UnitPoint p2, UnitPoint p3, bool checkStraightLine)
     {
-        double num = PointHelper.Distance(p1, p2);
-        double distance = PointHelper.Distance(p3, p2);
-        if (Math.Abs(num - distance) > Math.Min(num, distance))
+        double firstDistance = PointHelper.Distance(p1, p2);
+        double secondDistance = PointHelper.Distance(p3, p2);
+        if (Math.Abs(firstDistance - secondDistance) > Math.Min(firstDistance, secondDistance))
         {
             return null;
         }
@@ -260,13 +258,11 @@ internal class ArcFitter
         {
             return null;
         }
-        double num3 = 0.1555;
-        double val = PointHelper.Distance(p1, p2);
-        double val2 = PointHelper.Distance(p3, p2);
-        double num4 = Math.Min(val, val2);
-        if (num4 <= num3)
+        double maxDeviation = 0.1555;
+        double shortestSide = Math.Min(firstDistance, secondDistance);
+        if (shortestSide <= maxDeviation)
         {
-            num3 = num4 / 2.0;
+            maxDeviation = shortestSide / 2.0;
         }
         ArcParameter? arcParameter = CreateArcParamFromThreePoints(p1, p2, p3);
         if (arcParameter == null)
@@ -281,7 +277,7 @@ internal class ArcFitter
         {
             intersection = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, bool0: true, bool1: true);
         }
-        return !(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(intersection, arcCenter).GreaterThanInP4(num3)
+        return !(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(intersection, arcCenter).GreaterThanInP4(maxDeviation)
             ? arcParameter
             : null;
     }
@@ -291,8 +287,7 @@ internal class ArcFitter
         ArcParameter? validArcParamFromThreePoints = GetValidArcParamFromThreePoints(p1, p2, p3, checkStraightLine: false);
         if (validArcParamFromThreePoints != null && ArcHelper.IsPointOnArc(validArcParamFromThreePoints, p2))
         {
-            List<UnitPoint> list = [p1, p2, p3, validArcParamFromThreePoints.CenterPoint, p1];
-            List<UnitPoint> closedPoints = list;
+            List<UnitPoint> closedPoints = [p1, p2, p3, validArcParamFromThreePoints.CenterPoint, p1];
             if (ShapeHelper.GetDirection(closedPoints) == CommonEnums.EArc3PDirection.kCW)
             {
                 validArcParamFromThreePoints.EndPoint = p2;
