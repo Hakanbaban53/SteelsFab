@@ -93,10 +93,10 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Line)];
             IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(drawObject3 => drawObject3.ObjectType == CommonEnums.EShape.PolyLine);
-            foreach (List<IDrawObject> item in from idrawObject_0 in source
-                                               select PolyLineTool.GetLines(idrawObject_0.ShapeParam.Points) into list_0
-                                               where list_0.Count > 0
-                                               select list_0)
+            foreach (List<IDrawObject> item in from drawObject4 in source
+                                               select PolyLineTool.GetLines(drawObject4.ShapeParam.Points) into item2
+                                               where item2.Count > 0
+                                               select item2)
             {
                 list.AddRange(item);
             }

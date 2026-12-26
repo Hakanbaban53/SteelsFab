@@ -841,9 +841,9 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         public LeadPoint? FindSlicingLeadPoint(CAMShapeTool camshapeTool0)
         {
-            List<LeadPoint> list = [.. from leadPoint_0 in this.Skip(1)
-                                    where LeadHelper.IsSliceCutLeadPoint(leadPoint_0) && leadPoint_0.RequireCamShape().CommoncutGroupId == camshapeTool0.CommoncutGroupId
-                                    select leadPoint_0];
+            List<LeadPoint> list = [.. from leadPoint in this.Skip(1)
+                                    where LeadHelper.IsSliceCutLeadPoint(leadPoint) && leadPoint.RequireCamShape().CommoncutGroupId == camshapeTool0.CommoncutGroupId
+                                    select leadPoint];
             return list.Count != 1 ? null : list[0];
         }
 

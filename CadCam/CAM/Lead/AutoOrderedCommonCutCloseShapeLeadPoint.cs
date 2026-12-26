@@ -263,9 +263,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(shapesToLinesAndCurves);
             List<CloseShapeTool> list = GroupConnectedShapes(closeShapeTool.CloseShapeParam.DrawingObjects);
-            List<CloseShapeTool> closeShapes = [.. from closeShapeTool_0 in list
-                                          orderby closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam.Points[0].X, closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam.Points[0].Y descending
-                                          select closeShapeTool_0];
+            List<CloseShapeTool> closeShapes = [.. from contour in list
+                                          orderby contour.CloseShapeParam.DrawingObjects[0].ShapeParam.Points[0].X, contour.CloseShapeParam.DrawingObjects[0].ShapeParam.Points[0].Y descending
+                                          select contour];
             for (int num = 0; num < closeShapes.Count; num++)
             {
                 CloseShapeTool closeShape = list[num];
@@ -749,9 +749,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                             else
                             {
                                 List<IDrawObject> rightBottomObjects = CuttingOrderHelper.GetRightBottomObjects(otherDrawObjects);
-                                rightBottomObjects = [.. from idrawObject_0 in rightBottomObjects
-                                                      orderby ShapeHelper.GetStartPoint(idrawObject_0).XWhole descending, ShapeHelper.GetStartPoint(idrawObject_0).YWhole
-                                                      select idrawObject_0];
+                                rightBottomObjects = [.. from drawObject3 in rightBottomObjects
+                                                      orderby ShapeHelper.GetStartPoint(drawObject3).XWhole descending, ShapeHelper.GetStartPoint(drawObject3).YWhole
+                                                      select drawObject3];
                                 if (rightBottomObjects != null && rightBottomObjects.Count > 0)
                                 {
                                     int num2 = otherDrawObjects.IndexOf(rightBottomObjects[0]);

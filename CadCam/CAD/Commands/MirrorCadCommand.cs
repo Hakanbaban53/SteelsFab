@@ -138,9 +138,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private void Method_1()
         {
-            IEnumerable<IGrouping<string, IDrawObject>> enumerable = from idrawObject_0 in drawObjects2
-                                                                     where !string.IsNullOrEmpty(idrawObject_0.MarkingGroupId)
-                                                                     group idrawObject_0 by idrawObject_0.MarkingGroupId;
+            IEnumerable<IGrouping<string, IDrawObject>> enumerable = from drawObject2 in drawObjects2
+                                                                     where !string.IsNullOrEmpty(drawObject2.MarkingGroupId)
+                                                                     group drawObject2 by drawObject2.MarkingGroupId;
             if (enumerable.IsNullOrEmpty())
             {
                 return;

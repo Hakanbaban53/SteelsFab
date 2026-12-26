@@ -3480,32 +3480,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             BevelLeadPoint bevelLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[j];
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> source = [.. bevelLeadPoint.GetBevelLeadPointIDrawObjs()];
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> list8 = [.. bevelLeadPoint.GetBevelLeadPointPiercingIDrawObjs()];
-                            list.AddRange(from tuple_0 in source
-                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
-                                          select tuple_0.Item1);
-                            leadInDrawObjects.AddRange(from tuple_0 in source
-                                                       where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadInColor
-                                                       select tuple_0.Item1);
-                            leadOutDrawObjects.AddRange(from tuple_0 in source
-                                                        where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
-                                                        select tuple_0.Item1);
+                            list.AddRange(from pair in source
+                                          where pair.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
+                                          select pair.Item1);
+                            leadInDrawObjects.AddRange(from pair2 in source
+                                                       where pair2.Item2 == CommonEnums.EDrawingColorType.LeadInColor
+                                                       select pair2.Item1);
+                            leadOutDrawObjects.AddRange(from pair3 in source
+                                                        where pair3.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
+                                                        select pair3.Item1);
                             if (list8 != null && list8.Count > 0)
                             {
                                 if (!bevelLeadPoint.IsBevelPiercing)
                                 {
-                                    piercingHoleDrawObjects.AddRange(from tuple_0 in list8
-                                                                     where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                     select tuple_0.Item1);
+                                    piercingHoleDrawObjects.AddRange(from pair4 in list8
+                                                                     where pair4.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                     select pair4.Item1);
                                 }
                                 else
                                 {
-                                    bevelPiercingHoleDrawObjects.AddRange(from tuple_0 in list8
-                                                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                          select tuple_0.Item1);
+                                    bevelPiercingHoleDrawObjects.AddRange(from pair5 in list8
+                                                                          where pair5.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                          select pair5.Item1);
                                 }
-                                zeroLeadInPiercingHoleDrawObjects.AddRange(from tuple_0 in list8
-                                                                           where tuple_0.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
-                                                                           select tuple_0.Item1);
+                                zeroLeadInPiercingHoleDrawObjects.AddRange(from pair6 in list8
+                                                                           where pair6.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
+                                                                           select pair6.Item1);
                             }
                             empty = bevelCloseShapeLeadPoint.BevelLeadPoints[j].LeadOutPoint;
                         }
@@ -3527,32 +3527,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             list.Add(LineTool.GetLine(new LineParameter(empty, empty2)));
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> source2 = [.. lastCutEdgeLeadPoint.GetLastCutEdgeLeadPointIDrawObjs()];
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> list9 = [.. lastCutEdgeLeadPoint.GetLastcutEdgeLeadPointPiercingIDrawObjs()];
-                            list.AddRange(from tuple_0 in source2
-                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
-                                          select tuple_0.Item1);
-                            leadInDrawObjects.AddRange(from tuple_0 in source2
-                                                       where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadInColor
-                                                       select tuple_0.Item1);
-                            leadOutDrawObjects.AddRange(from tuple_0 in source2
-                                                        where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
-                                                        select tuple_0.Item1);
+                            list.AddRange(from pair7 in source2
+                                          where pair7.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
+                                          select pair7.Item1);
+                            leadInDrawObjects.AddRange(from pair8 in source2
+                                                       where pair8.Item2 == CommonEnums.EDrawingColorType.LeadInColor
+                                                       select pair8.Item1);
+                            leadOutDrawObjects.AddRange(from pair9 in source2
+                                                        where pair9.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
+                                                        select pair9.Item1);
                             if (list9 != null && list9.Count > 0)
                             {
                                 if (!lastCutEdgeLeadPoint.IsBevelPiercing)
                                 {
-                                    piercingHoleDrawObjects.AddRange(from tuple_0 in list9
-                                                                     where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                     select tuple_0.Item1);
+                                    piercingHoleDrawObjects.AddRange(from pair10 in list9
+                                                                     where pair10.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                     select pair10.Item1);
                                 }
                                 else
                                 {
-                                    bevelPiercingHoleDrawObjects.AddRange(from tuple_0 in list9
-                                                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                          select tuple_0.Item1);
+                                    bevelPiercingHoleDrawObjects.AddRange(from pair11 in list9
+                                                                          where pair11.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                          select pair11.Item1);
                                 }
-                                zeroLeadInPiercingHoleDrawObjects.AddRange(from tuple_0 in list9
-                                                                           where tuple_0.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
-                                                                           select tuple_0.Item1);
+                                zeroLeadInPiercingHoleDrawObjects.AddRange(from pair12 in list9
+                                                                           where pair12.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
+                                                                           select pair12.Item1);
                             }
                             empty = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[num].LeadOutPoint;
                         }
@@ -3574,32 +3574,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             list.Add(LineTool.GetLine(new LineParameter(empty, empty2)));
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> source3 = [.. cutEdgeNotCutEdgeLeadPoint.GetCutEdgeNotCutEdgeLeadPointIDrawObjs()];
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> list10 = [.. cutEdgeNotCutEdgeLeadPoint.GetCutEdgeNotCutEdgeLeadPointPiercingIDrawObjs()];
-                            list.AddRange(from tuple_0 in source3
-                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
-                                          select tuple_0.Item1);
-                            leadInDrawObjects.AddRange(from tuple_0 in source3
-                                                       where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadInColor
-                                                       select tuple_0.Item1);
-                            leadOutDrawObjects.AddRange(from tuple_0 in source3
-                                                        where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
-                                                        select tuple_0.Item1);
+                            list.AddRange(from pair13 in source3
+                                          where pair13.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
+                                          select pair13.Item1);
+                            leadInDrawObjects.AddRange(from pair14 in source3
+                                                       where pair14.Item2 == CommonEnums.EDrawingColorType.LeadInColor
+                                                       select pair14.Item1);
+                            leadOutDrawObjects.AddRange(from pair15 in source3
+                                                        where pair15.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
+                                                        select pair15.Item1);
                             if (list10 != null && list10.Count > 0)
                             {
                                 if (!cutEdgeNotCutEdgeLeadPoint.IsBevelPiercing)
                                 {
-                                    piercingHoleDrawObjects.AddRange(from tuple_0 in list10
-                                                                     where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                     select tuple_0.Item1);
+                                    piercingHoleDrawObjects.AddRange(from pair16 in list10
+                                                                     where pair16.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                     select pair16.Item1);
                                 }
                                 else
                                 {
-                                    bevelPiercingHoleDrawObjects.AddRange(from tuple_0 in list10
-                                                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                          select tuple_0.Item1);
+                                    bevelPiercingHoleDrawObjects.AddRange(from pair17 in list10
+                                                                          where pair17.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                          select pair17.Item1);
                                 }
-                                zeroLeadInPiercingHoleDrawObjects.AddRange(from tuple_0 in list10
-                                                                           where tuple_0.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
-                                                                           select tuple_0.Item1);
+                                zeroLeadInPiercingHoleDrawObjects.AddRange(from pair18 in list10
+                                                                           where pair18.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
+                                                                           select pair18.Item1);
                             }
                             empty = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[num2].LeadOutPoint;
                         }
@@ -3621,32 +3621,32 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             list.Add(LineTool.GetLine(new LineParameter(empty, empty2)));
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> source4 = [.. autoOrderedCommonCutLeadPoint.GetCutEdgeNotCutEdgeLeadPointIDrawObjs()];
                             List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> list11 = [.. autoOrderedCommonCutLeadPoint.GetCutEdgeNotCutEdgeLeadPointPiercingIDrawObjs()];
-                            list.AddRange(from tuple_0 in source4
-                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
-                                          select tuple_0.Item1);
-                            leadInDrawObjects.AddRange(from tuple_0 in source4
-                                                       where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadInColor
-                                                       select tuple_0.Item1);
-                            leadOutDrawObjects.AddRange(from tuple_0 in source4
-                                                        where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
-                                                        select tuple_0.Item1);
+                            list.AddRange(from pair19 in source4
+                                          where pair19.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
+                                          select pair19.Item1);
+                            leadInDrawObjects.AddRange(from pair20 in source4
+                                                       where pair20.Item2 == CommonEnums.EDrawingColorType.LeadInColor
+                                                       select pair20.Item1);
+                            leadOutDrawObjects.AddRange(from pair21 in source4
+                                                        where pair21.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
+                                                        select pair21.Item1);
                             if (list11 != null && list11.Count > 0)
                             {
                                 if (!autoOrderedCommonCutLeadPoint.IsBevelPiercing)
                                 {
-                                    piercingHoleDrawObjects.AddRange(from tuple_0 in list11
-                                                                     where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                     select tuple_0.Item1);
+                                    piercingHoleDrawObjects.AddRange(from pair22 in list11
+                                                                     where pair22.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                     select pair22.Item1);
                                 }
                                 else
                                 {
-                                    bevelPiercingHoleDrawObjects.AddRange(from tuple_0 in list11
-                                                                          where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                                          select tuple_0.Item1);
+                                    bevelPiercingHoleDrawObjects.AddRange(from pair23 in list11
+                                                                          where pair23.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                                          select pair23.Item1);
                                 }
-                                zeroLeadInPiercingHoleDrawObjects.AddRange(from tuple_0 in list11
-                                                                           where tuple_0.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
-                                                                           select tuple_0.Item1);
+                                zeroLeadInPiercingHoleDrawObjects.AddRange(from pair24 in list11
+                                                                           where pair24.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
+                                                                           select pair24.Item1);
                             }
                             empty = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[num3].LeadOutPoint;
                         }
@@ -3655,34 +3655,34 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     list.Add(LineTool.GetLine(new LineParameter(empty, empty2)));
                     List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> source5 = [.. leadPoint.GetLeadPointIDrawObjs()];
                     List<Tuple<IDrawObject, CommonEnums.EDrawingColorType>> list12 = [.. leadPoint.GetLeadPointPiercingIDrawObjs()];
-                    list.AddRange(from tuple_0 in source5
-                                  where tuple_0.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
-                                  select tuple_0.Item1);
-                    leadInDrawObjects.AddRange(from tuple_0 in source5
-                                               where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadInColor
-                                               select tuple_0.Item1);
-                    leadOutDrawObjects.AddRange(from tuple_0 in source5
-                                                where tuple_0.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
-                                                select tuple_0.Item1);
+                    list.AddRange(from pair25 in source5
+                                  where pair25.Item2 == CommonEnums.EDrawingColorType.ToolPathColor
+                                  select pair25.Item1);
+                    leadInDrawObjects.AddRange(from pair26 in source5
+                                               where pair26.Item2 == CommonEnums.EDrawingColorType.LeadInColor
+                                               select pair26.Item1);
+                    leadOutDrawObjects.AddRange(from pair27 in source5
+                                                where pair27.Item2 == CommonEnums.EDrawingColorType.LeadOutColor
+                                                select pair27.Item1);
                     if (list12 == null || list12.Count <= 0)
                     {
                         continue;
                     }
                     if (!leadPoint.IsBevelPiercing)
                     {
-                        piercingHoleDrawObjects.AddRange(from tuple_0 in list12
-                                                         where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                         select tuple_0.Item1);
+                        piercingHoleDrawObjects.AddRange(from pair28 in list12
+                                                         where pair28.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                         select pair28.Item1);
                     }
                     else
                     {
-                        bevelPiercingHoleDrawObjects.AddRange(from tuple_0 in list12
-                                                              where tuple_0.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
-                                                              select tuple_0.Item1);
+                        bevelPiercingHoleDrawObjects.AddRange(from pair29 in list12
+                                                              where pair29.Item2 == CommonEnums.EDrawingColorType.PiercingHoleColor
+                                                              select pair29.Item1);
                     }
-                    zeroLeadInPiercingHoleDrawObjects.AddRange(from tuple_0 in list12
-                                                               where tuple_0.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
-                                                               select tuple_0.Item1);
+                    zeroLeadInPiercingHoleDrawObjects.AddRange(from pair30 in list12
+                                                               where pair30.Item2 == CommonEnums.EDrawingColorType.ZeroPiercingHoleColor
+                                                               select pair30.Item1);
                 }
                 toolPathGeometryDrawingObjects.ToolPathGeometry = list;
                 toolPathGeometryDrawingObjects.LeadInDrawObjects = leadInDrawObjects;

@@ -85,9 +85,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     _ = shape.CloseShapeParam.DrawingObjects.RemoveAll(drawObject6 => texts3.Contains(drawObject6.Id));
                     shape.CloseShapeParam.DrawingObjects.AddRange(commonCutLines.Select(commonCutLine => commonCutLine.Line));
-                    foreach (string item4 in from class1918_0 in commonCutLines
-                                             where class1918_0.Boolean_0
-                                             select class1918_0.Line.Id)
+                    foreach (string item4 in from commonCutLine4 in commonCutLines
+                                             where commonCutLine4.Boolean_0
+                                             select commonCutLine4.Line.Id)
                     {
                         _ = commonIds.Add(item4);
                     }
@@ -97,9 +97,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects.AddRange(list.Select(commonCutLine2 => commonCutLine2.Line));
                     shapesMatrixEntry.CommonCutType.RequireModifiedShape().CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects = shapesMatrixEntry.AssociatedCloseShape.CloseShapeParam.DrawingObjects;
                     shapesMatrixEntry.AllEdges.AddRange(list.Select(commonCutLine3 => new Edge(commonCutLine3.Line)));
-                    foreach (string item5 in from class1918_0 in list
-                                             where class1918_0.Boolean_0
-                                             select class1918_0.Line.Id)
+                    foreach (string item5 in from commonCutLine5 in list
+                                             where commonCutLine5.Boolean_0
+                                             select commonCutLine5.Line.Id)
                     {
                         shapesMatrixEntry.AddCommonDrawObjId(item5);
                     }

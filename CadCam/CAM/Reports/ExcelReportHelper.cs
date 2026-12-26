@@ -1225,7 +1225,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             texts.Add("A" + excelCellCursor.Row + ":J" + excelCellCursor.Row);
             excelImageAnchors.Add(new ExcelImageAnchor
             {
-                String_0 = nestingReportSheet.Nesting,
+                ShapesImgFilePath = nestingReportSheet.Nesting,
                 Int32_1 = excelCellCursor.Row,
                 Int32_0 = 1,
                 Int32_2 = 300,
@@ -1514,7 +1514,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                 row23.Append(CreateTextCell(excelCellCursor.NextColumn(), 2, partInfo.Note1));
                 excelImageAnchors.Add(new ExcelImageAnchor
                 {
-                    String_0 = nestingReportSheet.ShapesImgFilePaths[i],
+                    ShapesImgFilePath = nestingReportSheet.ShapesImgFilePaths[i],
                     Int32_1 = excelCellCursor.Row,
                     Int32_0 = 2,
                     Int32_2 = 25,
@@ -1559,7 +1559,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     texts.Add("J" + (excelCellCursor.Row - 1) + ":J" + excelCellCursor.Row);
                     excelImageAnchors.Add(new ExcelImageAnchor
                     {
-                        String_0 = item,
+                        ShapesImgFilePath = item,
                         Int32_1 = excelCellCursor.Row,
                         Int32_0 = 6,
                         Int32_2 = number7,
@@ -1876,7 +1876,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         string shapesImgFilePath = partInfo.ShapesImgFilePath ?? throw new UnreachableException("ShapesImgFilePath has no value.");
                         excelImageAnchors.Add(new ExcelImageAnchor
                         {
-                            String_0 = shapesImgFilePath,
+                            ShapesImgFilePath = shapesImgFilePath,
                             Int32_1 = excelCellCursor.Row,
                             Int32_0 = 2,
                             Int32_2 = 25,
@@ -2272,7 +2272,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                     row24.Append(CreateTextCell(excelCellCursor.NextColumn(), 2, partSummary2.UserData2));
                     excelImageAnchors.Add(new ExcelImageAnchor
                     {
-                        String_0 = partSummary2.Picture,
+                        ShapesImgFilePath = partSummary2.Picture,
                         Int32_1 = excelCellCursor.Row,
                         Int32_0 = 2,
                         Int32_2 = 25,
@@ -2317,7 +2317,7 @@ namespace SteelsFab.CadCam.CAM.Reports
                         texts.Add("J" + (excelCellCursor.Row - 1) + ":J" + excelCellCursor.Row);
                         excelImageAnchors.Add(new ExcelImageAnchor
                         {
-                            String_0 = item,
+                            ShapesImgFilePath = item,
                             Int32_1 = excelCellCursor.Row,
                             Int32_0 = 6,
                             Int32_2 = number7,
@@ -2504,7 +2504,7 @@ namespace SteelsFab.CadCam.CAM.Reports
             for (int i = 0; i < excelImageAnchors.Count; i++)
             {
                 ExcelImageAnchor @class = excelImageAnchors[i];
-                AddImage(worksheetPart, @class.String_0, @class.Int32_0, @class.Int32_1, @class.Int32_3, @class.Int32_2, @class.Int32_4, @class.Int32_5);
+                AddImage(worksheetPart, @class.ShapesImgFilePath, @class.Int32_0, @class.Int32_1, @class.Int32_3, @class.Int32_2, @class.Int32_4, @class.Int32_5);
             }
         }
 

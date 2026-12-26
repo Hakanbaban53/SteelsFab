@@ -116,14 +116,14 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
 
         private void Method2(CamCanvas camCanvas, IEnumerable<CAMShapeTool> camShapes)
         {
-            _leadObjs = [.. from camshapeTool_0 in camShapes
-                         select camCanvas.ToolPath.FindAll(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == camshapeTool_0.UniqueID) into list_0
-                         where list_0.Count > 0
-                         from leadPoint_0 in list_0
+            _leadObjs = [.. from camShape in camShapes
+                         select camCanvas.ToolPath.FindAll(leadPoint => leadPoint.CamShape != null && leadPoint.RequireCamShape().UniqueID == camShape.UniqueID) into item
+                         where item.Count > 0
+                         from leadPoint2 in item
                          select new UndoRedoLeadPoint
                          {
-                             LeadPoint = leadPoint_0,
-                             LeadPointIndex = camCanvas.ToolPath.IndexOf(leadPoint_0)
+                             LeadPoint = leadPoint2,
+                             LeadPointIndex = camCanvas.ToolPath.IndexOf(leadPoint2)
                          }];
             _leadObjs.ForEach(undoRedoLeadPoint =>
             {

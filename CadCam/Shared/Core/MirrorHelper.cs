@@ -255,9 +255,9 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             try
             {
-                IEnumerable<IGrouping<string, IDrawObject>> enumerable = from IDrawObject idrawObject_0 in camShape.CAMShapeParam.MarkingShapes
-                                                                         where !string.IsNullOrEmpty(idrawObject_0.MarkingGroupId)
-                                                                         group idrawObject_0 by idrawObject_0.MarkingGroupId;
+                IEnumerable<IGrouping<string, IDrawObject>> enumerable = from IDrawObject drawObject2 in camShape.CAMShapeParam.MarkingShapes
+                                                                         where !string.IsNullOrEmpty(drawObject2.MarkingGroupId)
+                                                                         group drawObject2 by drawObject2.MarkingGroupId;
                 if (enumerable.IsNullOrEmpty())
                 {
                     return;

@@ -868,9 +868,9 @@ namespace SteelsFab.CadCam.Shared.Commands
                         {
                             return false;
                         }
-                        List<UndoRedoAddMarkingOption> undoRedoAddMarkingOptions = [.. (from undoRedoAddMarkingOption_0 in allMarkingCommandsFromUndoRedoBunch.OfType<UndoRedoAddMarkingOption>()
-                                                                where undoRedoAddMarkingOption_0.MarkingOptionType == markingOptions0
-                                                                select undoRedoAddMarkingOption_0).Reverse()];
+                        List<UndoRedoAddMarkingOption> undoRedoAddMarkingOptions = [.. (from undoRedoAddMarkingOption2 in allMarkingCommandsFromUndoRedoBunch.OfType<UndoRedoAddMarkingOption>()
+                                                                where undoRedoAddMarkingOption2.MarkingOptionType == markingOptions0
+                                                                select undoRedoAddMarkingOption2).Reverse()];
                         if (undoRedoAddMarkingOptions.Count == 0)
                         {
                             return false;
@@ -879,8 +879,8 @@ namespace SteelsFab.CadCam.Shared.Commands
                         foreach (UndoRedoAddMarkingOption undoRedoAddMarkingOption in undoRedoAddMarkingOptions)
                         {
                             List<string> texts2 = [.. elligibleMarkingCadObjects.Select(drawObject3 => drawObject3.Id)];
-                            List<string> first2 = [.. from keyValuePair_0 in undoRedoAddMarkingOption.RequireDrawObjectsWithParentShapes().Where(entry => texts2.Contains(entry.Key)).ToList()
-                                                   select keyValuePair_0.Key];
+                            List<string> first2 = [.. from entry2 in undoRedoAddMarkingOption.RequireDrawObjectsWithParentShapes().Where(entry => texts2.Contains(entry.Key)).ToList()
+                                                   select entry2.Key];
                             List<string> texts3 = [.. first2.Except(list9)];
                             list9.AddRange(texts3);
                             List<IDrawObject> thirdDrawObjects = [.. otherDrawObjects.Where(drawObject4 => texts3.Contains(drawObject4.Id))];

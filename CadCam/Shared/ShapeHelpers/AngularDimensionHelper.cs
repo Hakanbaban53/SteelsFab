@@ -14,7 +14,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             public required LineTool Line { get; set; }
 
-            public LineTool? LineTool_0 { get; set; }
+            public LineTool? OtherLine { get; set; }
 
             public bool Boolean_0 { get; set; }
         }
@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             AngleLineInfo class2 = new()
             {
                 Line = lineTool,
-                LineTool_0 = otherLine,
+                OtherLine = otherLine,
                 Boolean_0 = true
             };
             item = class2;
@@ -108,7 +108,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             AngleLineInfo class4 = new()
             {
                 Line = fourthLine,
-                LineTool_0 = thirdLine,
+                OtherLine = thirdLine,
                 Boolean_0 = true
             };
             item = class4;
@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                 }
             }
-            else if (angleLineInfos[num8].LineTool_0 is { } startExtension)
+            else if (angleLineInfos[num8].OtherLine is { } startExtension)
             {
                 if (radius > startExtension.LineParam.Length)
                 {
@@ -200,7 +200,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     }
                 }
             }
-            else if (angleLineInfos[num9].LineTool_0 is { } endExtension)
+            else if (angleLineInfos[num9].OtherLine is { } endExtension)
             {
                 if (radius > endExtension.LineParam.Length)
                 {

@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
 
         public CultureInfo CurrentUICulture { get; set; } = Thread.CurrentThread.CurrentUICulture;
 
-        internal CanvasOperationArgs? canvasOperationArgs_0;
+        internal CanvasOperationArgs? CanvasOperationArgs2;
 
         private bool suppressCommandChanged;
 
@@ -652,14 +652,14 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     SetStatusBarMessage(GetUIMessage("MEASURE_DIMENSION") + ": " + GetUIMessage("SELECT_FIRST_POINT"));
                     break;
                 case CommandEnums.CommandStatus.DimensionPoint2:
-                    if (canvasOperationArgs_0 is MeasureDimensionOperationEventArgs dimensionPoint2Args)
+                    if (CanvasOperationArgs2 is MeasureDimensionOperationEventArgs dimensionPoint2Args)
                     {
                         SetStatusBarMessage(string.Format(CultureInfo.CurrentCulture, GetUIMessage("MEASURE_DIMENSION") + ": " + GetUIMessage("FIRST_POINT") + ": {0} " + GetUIMessage("SELECT_SECOND_POINT"), dimensionPoint2Args.Data.Point1));
                     }
                     break;
                 case CommandEnums.CommandStatus.DimensionCalculate:
                     {
-                        if (canvasOperationArgs_0 is not MeasureDimensionOperationEventArgs e2)
+                        if (CanvasOperationArgs2 is not MeasureDimensionOperationEventArgs e2)
                         {
                             break;
                         }
@@ -883,7 +883,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     break;
                 case CommandEnums.CommandStatus.RotateCadInited:
                     {
-                        if (canvasOperationArgs_0 is not RotateCadOperationEventArgs e)
+                        if (CanvasOperationArgs2 is not RotateCadOperationEventArgs e)
                         {
                             break;
                         }
@@ -998,14 +998,14 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     SetStatusBarMessage(GetUIMessage("MEASURE_DIMENSION") + ": " + GetUIMessage("SELECT_FIRST_POINT"));
                     break;
                 case CommonEnums.EOperationStatus.DimensionPoint2:
-                    if (canvasOperationArgs_0 is MeasureDimensionOperationEventArgs dimensionPoint2Args)
+                    if (CanvasOperationArgs2 is MeasureDimensionOperationEventArgs dimensionPoint2Args)
                     {
                         SetStatusBarMessage(string.Format(CultureInfo.CurrentCulture, GetUIMessage("MEASURE_DIMENSION") + ": " + GetUIMessage("FIRST_POINT") + ": {0} " + GetUIMessage("SELECT_SECOND_POINT"), dimensionPoint2Args.Data.Point1));
                     }
                     break;
                 case CommonEnums.EOperationStatus.DimensionCalculate:
                     {
-                        if (canvasOperationArgs_0 is not MeasureDimensionOperationEventArgs e)
+                        if (CanvasOperationArgs2 is not MeasureDimensionOperationEventArgs e)
                         {
                             break;
                         }
@@ -1072,7 +1072,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case CommonEnums.EOperationStatus.CorrectContoursStarted:
                     {
                         CorrectContoursOperationEventArgs e2 = new();
-                        canvasOperationArgs_0 = e2;
+                        CanvasOperationArgs2 = e2;
                         CorrectContoursOperationData data = AskCorrectContoursOptions(0.01);
                         e2.Data = data;
                         SetCurrentOperationStatus(CommonEnums.EOperationStatus.CorrectContoursSelectObjects);
@@ -1083,7 +1083,7 @@ namespace SteelsFab.CadCam.Shared.Canvases
                     SetCurrentOperationStatus(CommonEnums.EOperationStatus.CorrectContoursSelectObjects);
                     break;
                 case CommonEnums.EOperationStatus.CorrectContoursSelectionDone:
-                    if (canvasOperationArgs_0 is CorrectContoursOperationEventArgs e)
+                    if (CanvasOperationArgs2 is CorrectContoursOperationEventArgs e)
                     {
                         RunCorrectContours(e.Data.CorrectionTolerance, [.. DataModel.SelectedObjects], bool6: true);
                         DataModel.RemoveSelectedObjects();
@@ -1149,13 +1149,13 @@ namespace SteelsFab.CadCam.Shared.Canvases
         private static List<ObjectForCorrectContour> FindContourGaps(IEnumerable<IDrawObject> drawObjects, double correctionTolerance)
         {
             List<ObjectForCorrectContour> list = [];
-            List<ObjectForCorrectContour> objectForCorrectContours = [.. from idrawObject_0 in drawObjects
-                                                   where !idrawObject_0.IsCloseShape
+            List<ObjectForCorrectContour> objectForCorrectContours = [.. from drawObject in drawObjects
+                                                   where !drawObject.IsCloseShape
                                                    select new ObjectForCorrectContour
                                                    {
-                                                       Shape = idrawObject_0,
-                                                       StartPoint = idrawObject_0.ShapeParam.Points[0],
-                                                       EndPoint = idrawObject_0.ShapeParam.Points[^1]
+                                                       Shape = drawObject,
+                                                       StartPoint = drawObject.ShapeParam.Points[0],
+                                                       EndPoint = drawObject.ShapeParam.Points[^1]
                                                    }];
             int num = objectForCorrectContours.Count - 1;
             for (int num2 = 0; num2 <= num; num2++)

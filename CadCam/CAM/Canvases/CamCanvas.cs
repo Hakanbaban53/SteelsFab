@@ -1080,8 +1080,8 @@ namespace SteelsFab.CadCam.CAM.Canvases
             {
                 return;
             }
-            List<UsedPortionTool> list = [.. from usedPortionTool_0 in DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
-                                          select (UsedPortionTool)usedPortionTool_0.Clone()];
+            List<UsedPortionTool> list = [.. from usedPortionTool in DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
+                                          select (UsedPortionTool)usedPortionTool.Clone()];
             List<CloseShapeTool>? stockContours = RemnantHelper.GetFreeStockContours(CanvasRect, list);
             if (stockContours is not { Count: 1 })
             {

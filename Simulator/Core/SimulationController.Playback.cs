@@ -196,7 +196,7 @@ namespace SteelsFab.Simulator.Core
 
         private void BuildPlaybackGeometry()
         {
-            double spacing = UnitScale * double_20;
+            double spacing = UnitScale * num4;
             DrawingMotion[][] motions = document.Motions;
             tracePoints = [.. motions.Select(contour => contour.Select(motion => motion.Sample(spacing)).ToArray())];
             torchPaths = [.. tracePoints.Select(contour => new StreamGeometry[contour.Length])];
@@ -211,7 +211,7 @@ namespace SteelsFab.Simulator.Core
                 if (document.Operations[contour] != CommonEnums.EOperationMode.Marking)
                 {
                     piercings[contour] = SimulationTrace.BuildPiercingMesh(document.Entry(contour), SheetOrigin,
-                        TraceHeight, UnitScale, double_25, double_26);
+                        TraceHeight, UnitScale, unitScale2, width2);
                 }
             }
         }
@@ -220,7 +220,7 @@ namespace SteelsFab.Simulator.Core
 
         private SceneMesh BuildTraceMesh(IEnumerable<UnitPoint[]> paths, double fraction = 1)
         {
-            return SimulationTrace.BuildMesh(paths, SheetOrigin, TraceHeight, double_26, fraction);
+            return SimulationTrace.BuildMesh(paths, SheetOrigin, TraceHeight, width2, fraction);
         }
 
         private TraceMesh[] BuildTraceRange(int contour, int start, int count, bool retainBuffer = false)
@@ -440,14 +440,14 @@ namespace SteelsFab.Simulator.Core
             activeMotionBlockCount = (int)limit / TraceBlockSize;
             for (int block = activeMotionBlocks.Count; block < activeMotionBlockCount; block++)
             {
-                activeMotionBlocks.Add(SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, double_26,
+                activeMotionBlocks.Add(SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, width2,
                     block * TraceBlockSize, (block + 1) * TraceBlockSize));
             }
 
             int first = activeMotionBlockCount * TraceBlockSize;
             if (first < limit)
             {
-                activeTrace = SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, double_26, first, limit);
+                activeTrace = SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, width2, first, limit);
             }
         }
 

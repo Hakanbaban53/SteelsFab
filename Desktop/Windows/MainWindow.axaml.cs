@@ -5827,9 +5827,9 @@ namespace SteelsFab.Desktop.Windows
                     {
                         continue;
                     }
-                    List<CAMShapeTool> list = [.. from camshapeTool_0 in camCanvas.GetCamShapes()
-                                               where camshapeTool_0.Data != null && camshapeTool_0.Data.Equals(partInfo.Data)
-                                               select camshapeTool_0];
+                    List<CAMShapeTool> list = [.. from camShape in camCanvas.GetCamShapes()
+                                               where camShape.Data != null && camShape.Data.Equals(partInfo.Data)
+                                               select camShape];
                     foreach (CAMShapeTool item2 in list)
                     {
                         item2.Data = item.Data;

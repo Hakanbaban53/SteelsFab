@@ -17,15 +17,15 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private class MicroJointShapes
         {
-            public required List<IDrawObject> List_0 { get; set; }
+            public required List<IDrawObject> DrawingObjects { get; set; }
 
-            public required List<IDrawObject> List_1 { get; set; }
+            public required List<IDrawObject> DrawObjects { get; set; }
 
-            public required List<IDrawObject>? List_2 { get; set; }
+            public required List<IDrawObject>? OtherDrawObjects { get; set; }
 
-            public required CloseShapeTool CloseShapeTool_0 { get; set; }
+            public required CloseShapeTool ClosedShapeOuterLayer { get; set; }
 
-            public required CAMShapeTool CAMShapeTool_0 { get; set; }
+            public required CAMShapeTool CamShape { get; set; }
         }
 
         private readonly double currentHitWidth2 = 0.01;
@@ -154,11 +154,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<IDrawObject>? otherDrawObjects = SplitForMicroJoint(camCanvas, drawingObjects, unitPoint, microJointLength);
                 list.Add(new MicroJointShapes
                 {
-                    List_0 = drawingObjects,
-                    List_1 = drawObjects,
-                    List_2 = otherDrawObjects,
-                    CloseShapeTool_0 = closedShapeOuterLayer,
-                    CAMShapeTool_0 = item
+                    DrawingObjects = drawingObjects,
+                    DrawObjects = drawObjects,
+                    OtherDrawObjects = otherDrawObjects,
+                    ClosedShapeOuterLayer = closedShapeOuterLayer,
+                    CamShape = item
                 });
                 if (otherDrawObjects == null)
                 {
@@ -170,19 +170,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 foreach (MicroJointShapes microJointShapes in list)
                 {
-                    microJointShapes.List_0.Clear();
-                    microJointShapes.List_0.AddRange(microJointShapes.List_1);
+                    microJointShapes.DrawingObjects.Clear();
+                    microJointShapes.DrawingObjects.AddRange(microJointShapes.DrawObjects);
                 }
                 return false;
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             foreach (MicroJointShapes otherMicroJointShapes in list)
             {
-                UndoRedoMicroJoint undoRedoMicroJoint = new(otherMicroJointShapes.CAMShapeTool_0.UniqueID, otherMicroJointShapes.CloseShapeTool_0.Id, otherMicroJointShapes.List_2 ?? throw new UnreachableException("List_2 has no value."), otherMicroJointShapes.List_1);
+                UndoRedoMicroJoint undoRedoMicroJoint = new(otherMicroJointShapes.CamShape.UniqueID, otherMicroJointShapes.ClosedShapeOuterLayer.Id, otherMicroJointShapes.OtherDrawObjects ?? throw new UnreachableException("List_2 has no value."), otherMicroJointShapes.DrawObjects);
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoMicroJoint);
-                otherMicroJointShapes.CloseShapeTool_0.LineCurvesLight.Clear();
-                otherMicroJointShapes.CloseShapeTool_0.LineCurves.Clear();
-                otherMicroJointShapes.CloseShapeTool_0.InvalidateContourRegion();
+                otherMicroJointShapes.ClosedShapeOuterLayer.LineCurvesLight.Clear();
+                otherMicroJointShapes.ClosedShapeOuterLayer.LineCurves.Clear();
+                otherMicroJointShapes.ClosedShapeOuterLayer.InvalidateContourRegion();
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             return true;

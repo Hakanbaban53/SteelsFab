@@ -24,21 +24,21 @@ namespace SteelsFab.Simulator.Core
 
         private TorchRig torchRig = null!;
 
-        private double double_12;
+        private double thickness2;
 
-        private double double_13;
+        private double travelHeight;
 
-        private double double_14;
+        private double cutHeight;
 
         private double previewCuttingSpeed;
 
-        private double double_16;
+        private double cuttingSpeed2;
 
-        private double double_17;
+        private double pierceSeconds;
 
-        private double double_18;
+        private double travelSpeed;
 
-        private double double_19;
+        private double markingSpeed;
 
         private readonly DispatcherTimer sceneTimer = new() { Interval = TimeSpan.FromSeconds(1.0 / 60) };
 
@@ -46,29 +46,29 @@ namespace SteelsFab.Simulator.Core
         private bool sceneClosed;
         private readonly SimulationAudioMixer audioMixer;
 
-        private UnitPoint unitPoint_0;
+        private UnitPoint start2;
 
-        private double double_20;
+        private double num4;
 
         private readonly SimulationDocument document;
-        private EssiHeaderDetail? essiHeaderDetail_0;
+        private EssiHeaderDetail? essiHeaderDetail;
 
-        private RectangleF rectangleF_0;
+        private RectangleF rectangleF;
 
-        private static readonly Configuration configuration_0 = Configuration.LoadSimulationProfile();
-        private readonly SimulationPlaybackPreferences preferences = SimulationPlaybackPreferences.Load(configuration_0.IsMute);
+        private static readonly Configuration simulationProfile = Configuration.LoadSimulationProfile();
+        private readonly SimulationPlaybackPreferences preferences = SimulationPlaybackPreferences.Load(simulationProfile.IsMute);
 
 
         private PlaybackState playbackState;
 
-        private double double_25 = 1.0;
+        private double unitScale2 = 1.0;
 
-        private static double double_26 = 2.0;
+        private static double width2 = 2.0;
 
-        public double TorchScale { get; set; } = 210.09 * configuration_0.SimulationUnitScale;
-        public double TorchBeamDiameter { get; set; } = .0045 * configuration_0.SimulationUnitScale;
+        public double TorchScale { get; set; } = 210.09 * simulationProfile.SimulationUnitScale;
+        public double TorchBeamDiameter { get; set; } = .0045 * simulationProfile.SimulationUnitScale;
 
-        public static double UnitScale => configuration_0.SimulationUnitScale;
+        public static double UnitScale => simulationProfile.SimulationUnitScale;
 
         private double torchAzimuth;
         private double torchTilt;
@@ -217,10 +217,10 @@ namespace SteelsFab.Simulator.Core
         private bool IsSceneVisible => !sceneClosed && workspace.IsEffectivelyVisible
             && TopLevel.GetTopLevel(workspace) is { } topLevel && topLevel is not Window { WindowState: WindowState.Minimized };
 
-        private void CreateTorchRig(double width, double height, EssiHeaderDetail? essiHeaderDetail_1)
+        private void CreateTorchRig(double width, double height, EssiHeaderDetail? essiHeaderDetail2)
         {
-            double_12 = essiHeaderDetail_1?.MaterialThickness ?? (10.0 * UnitScale);
-            torchRig = new TorchRig(viewPort, width, height, double_12, unitPoint_0, configuration_0);
+            thickness2 = essiHeaderDetail2?.MaterialThickness ?? (10.0 * UnitScale);
+            torchRig = new TorchRig(viewPort, width, height, thickness2, start2, simulationProfile);
         }
 
         private readonly SceneSurface viewPort = new();
@@ -271,39 +271,39 @@ namespace SteelsFab.Simulator.Core
 
         internal static SimulationDocument ReadDocument(string name, string contents)
         {
-            return new(name, contents, fallbackSheet: configuration_0.SimulationSheet);
+            return new(name, contents, fallbackSheet: simulationProfile.SimulationSheet);
         }
 
-        private Rect SheetTopBounds => new(-rectangleF_0.Width / 2, -rectangleF_0.Height / 2, rectangleF_0.Width, rectangleF_0.Height);
+        private Rect SheetTopBounds => new(-rectangleF.Width / 2, -rectangleF.Height / 2, rectangleF.Width, rectangleF.Height);
 
-        private double SheetTopZ => double_12 / 2;
+        private double SheetTopZ => thickness2 / 2;
         // A small lift separates coplanar strokes from the sheet in model space.
         // A fixed clip-space bias can put the outline in front of the torch.
         private float SheetStrokeZ => (float)(SheetTopZ + (.01 * UnitScale));
 
-        private Vector SheetOrigin => new(-rectangleF_0.Width / 2, rectangleF_0.Height / 2);
+        private Vector SheetOrigin => new(-rectangleF.Width / 2, rectangleF.Height / 2);
 
         private void InitializeDocument()
         {
-            essiHeaderDetail_0 = document.Job.Header;
-            rectangleF_0 = document.Sheet;
-            unitPoint_0 = essiHeaderDetail_0?.OriginPoint ?? default;
-            double_25 = essiHeaderDetail_0?.CuttingOffset is > 0 and var kerf ? kerf : configuration_0.SimulationCuttingOffset;
-            if (double_25 == 0)
+            essiHeaderDetail = document.Job.Header;
+            rectangleF = document.Sheet;
+            start2 = essiHeaderDetail?.OriginPoint ?? default;
+            unitScale2 = essiHeaderDetail?.CuttingOffset is > 0 and var kerf ? kerf : simulationProfile.SimulationCuttingOffset;
+            if (unitScale2 == 0)
             {
-                double_25 = UnitScale;
+                unitScale2 = UnitScale;
             }
 
-            double_26 = double_25;
-            UpdateDefaultKerf(configuration_0);
+            width2 = unitScale2;
+            UpdateDefaultKerf(simulationProfile);
             if (MachineCodePreview.DataContext is SimulationMachineCodePreviewViewModel preview)
             {
                 preview.Load(document.Name, document.Lines);
             }
 
             MachineCodePreview.CurrentLineIndex = 0;
-            CreateTorchRig(rectangleF_0.Width, rectangleF_0.Height, essiHeaderDetail_0);
-            torchPosition = new Point(0, rectangleF_0.Height);
+            CreateTorchRig(rectangleF.Width, rectangleF.Height, essiHeaderDetail);
+            torchPosition = new Point(0, rectangleF.Height);
         }
 
         private void InitializeSmoothness()
@@ -320,7 +320,7 @@ namespace SteelsFab.Simulator.Core
             Inspector.cmbSmoothnessFactor.ItemsSource = dictionary.Select(option =>
                 new ComboBoxItem { Content = option.Value, Tag = option.Key }).ToArray();
             Inspector.cmbSmoothnessFactor.SelectedIndex = 1;
-            double_20 = 1.0;
+            num4 = 1.0;
         }
 
         private void TogglePlayPause()
@@ -386,35 +386,35 @@ namespace SteelsFab.Simulator.Core
             Vector3 upperRight = new(lowerRight.X, (float)bounds.Bottom, lowerLeft.Z);
             Vector3 upperLeft = new(lowerLeft.X, upperRight.Y, lowerLeft.Z);
             sheetOutline.Points = [lowerLeft, lowerRight, lowerRight, upperRight, upperRight, upperLeft, upperLeft, lowerLeft];
-            torchRig.CutHeight = double_14;
-            torchRig.TravelHeight = double_13;
-            Configuration configuration = configuration_0;
+            torchRig.CutHeight = cutHeight;
+            torchRig.TravelHeight = travelHeight;
+            Configuration configuration = simulationProfile;
             PlaybackControls.btnMute.IsChecked = preferences.IsMute;
             UpdateAudioVolume();
-            if (essiHeaderDetail_0 != null)
+            if (essiHeaderDetail != null)
             {
-                HeaderView.txtMetarialType.Text = string.IsNullOrWhiteSpace(essiHeaderDetail_0.MaterialName) ? "—" : essiHeaderDetail_0.MaterialName;
-                HeaderView.txtAmperage.Text = string.IsNullOrWhiteSpace(essiHeaderDetail_0.MaterialType) ? "—" : essiHeaderDetail_0.MaterialType;
-                if (essiHeaderDetail_0.SheetWidth.HasValue && essiHeaderDetail_0.SheetHeight.HasValue)
+                HeaderView.txtMetarialType.Text = string.IsNullOrWhiteSpace(essiHeaderDetail.MaterialName) ? "—" : essiHeaderDetail.MaterialName;
+                HeaderView.txtAmperage.Text = string.IsNullOrWhiteSpace(essiHeaderDetail.MaterialType) ? "—" : essiHeaderDetail.MaterialType;
+                if (essiHeaderDetail.SheetWidth.HasValue && essiHeaderDetail.SheetHeight.HasValue)
                 {
-                    double width = essiHeaderDetail_0.SheetWidth.Value;
-                    double height = essiHeaderDetail_0.SheetHeight.Value;
+                    double width = essiHeaderDetail.SheetWidth.Value;
+                    double height = essiHeaderDetail.SheetHeight.Value;
                     HeaderView.txtSheetSize.Text = $"{width:0.##} × {height:0.##} {configuration.SimulationMeasurementUnit}";
                     ToolTip.SetTip(HeaderView.txtSheetSize, $"{FormatAlternateUnit(width)} × {FormatAlternateUnit(height, includeUnit: true)}");
                 }
-                double num = essiHeaderDetail_0.MaterialThickness.GetValueOrDefault();
-                if (essiHeaderDetail_0.MaterialThickness.HasValue)
+                double num = essiHeaderDetail.MaterialThickness.GetValueOrDefault();
+                if (essiHeaderDetail.MaterialThickness.HasValue)
                 {
                     HeaderView.txtSheetThicness.Text = $"{num:0.###} {configuration.SimulationMeasurementUnit}";
                     ToolTip.SetTip(HeaderView.txtSheetThicness, FormatAlternateUnit(num, includeUnit: true));
                 }
-                unitPoint_0 = essiHeaderDetail_0.OriginPoint;
+                start2 = essiHeaderDetail.OriginPoint;
             }
             InitializeProcessEffects();
-            HeaderView.SheetMetadata.IsVisible = essiHeaderDetail_0?.SheetWidth.HasValue == true && essiHeaderDetail_0.SheetHeight.HasValue;
-            HeaderView.ThicknessMetadata.IsVisible = essiHeaderDetail_0?.MaterialThickness.HasValue == true;
-            HeaderView.MaterialMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialName);
-            HeaderView.CurrentMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail_0?.MaterialType);
+            HeaderView.SheetMetadata.IsVisible = essiHeaderDetail?.SheetWidth.HasValue == true && essiHeaderDetail.SheetHeight.HasValue;
+            HeaderView.ThicknessMetadata.IsVisible = essiHeaderDetail?.MaterialThickness.HasValue == true;
+            HeaderView.MaterialMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail?.MaterialName);
+            HeaderView.CurrentMetadata.IsVisible = !string.IsNullOrWhiteSpace(essiHeaderDetail?.MaterialType);
             HeaderView.HeaderMetadata.IsVisible = HeaderView.HeaderMetadata.Children.Any(item => item.IsVisible);
             viewPort.SizeChanged += (_, _) =>
             {
@@ -474,11 +474,11 @@ namespace SteelsFab.Simulator.Core
         {
             if (configuration.IsLaserMachine && configuration.SimulationKerf < 0.0)
             {
-                double_26 = 3.0 * UnitScale;
+                width2 = 3.0 * UnitScale;
             }
             else if (configuration.SimulationKerf > 0.0)
             {
-                double_26 = configuration.SimulationKerf;
+                width2 = configuration.SimulationKerf;
             }
         }
 
@@ -497,13 +497,13 @@ namespace SteelsFab.Simulator.Core
         {
             SynchronizeAudio();
             preferences.IsMute = PlaybackControls.btnMute.IsChecked == true;
-            preferences.Save(configuration_0.IsMute);
+            preferences.Save(simulationProfile.IsMute);
         }
 
-        private static double DefaultPierceSeconds(string string_1)
+        private static double DefaultPierceSeconds(string text)
         {
             double result = 0.0;
-            switch (string_1.Trim().ToUpper(CultureInfo.CurrentCulture))
+            switch (text.Trim().ToUpper(CultureInfo.CurrentCulture))
             {
                 case "PLASMA":
                 case "PLASMA 400AMP":
@@ -526,11 +526,11 @@ namespace SteelsFab.Simulator.Core
 
         private void LoadMaterialSettings()
         {
-            Configuration configuration = configuration_0;
+            Configuration configuration = simulationProfile;
             double unitScale = configuration.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.INCH ? 1.0 / 25.4 : 1.0;
-            double_16 = 3000.0 * unitScale;
-            double_18 = 15000.0 * unitScale;
-            double_19 = 6350.0 * unitScale;
+            cuttingSpeed2 = 3000.0 * unitScale;
+            travelSpeed = 15000.0 * unitScale;
+            markingSpeed = 6350.0 * unitScale;
             ConfigurePreviewCuttingSpeed();
             DataSet dataSet = MaterialMaster.FetchByMaterialID(configuration.MaterialId);
             if (dataSet == null || dataSet.Tables.Count == 0)
@@ -546,26 +546,26 @@ namespace SteelsFab.Simulator.Core
             if (dataSet3 != null && dataSet3.Tables.Count != 0)
             {
                 DataSet dataSet4 = MachineMaster.FetchByMachineID(configuration.MachineId);
-                string string_ = dataSet4.Tables[0].Rows[0]["MachineType"].ToString()!;
+                string text = dataSet4.Tables[0].Rows[0]["MachineType"].ToString()!;
                 DataRow dataRow = dataSet3.Tables[0].Rows[0];
                 double cuttingSpeed = dataRow["CuttingSpeed"].ToString().ConvertToDoubleSafe();
                 if (cuttingSpeed > 0)
                 {
-                    double_16 = cuttingSpeed;
+                    cuttingSpeed2 = cuttingSpeed;
                 }
 
                 double piercingSeconds = dataRow["PeircingTime"].ToString().ConvertToDoubleSafe();
-                double_17 = piercingSeconds > 0 ? piercingSeconds : DefaultPierceSeconds(string_);
+                pierceSeconds = piercingSeconds > 0 ? piercingSeconds : DefaultPierceSeconds(text);
                 double num2 = dataRow["Thickness"].ToString().ConvertToDoubleSafe();
-                double_13 = dataRow["TorchPiercingHeight"].ToString().ConvertToDoubleSafe();
-                double_14 = dataRow["TorchCuttingHeight"].ToString().ConvertToDoubleSafe();
+                travelHeight = dataRow["TorchPiercingHeight"].ToString().ConvertToDoubleSafe();
+                cutHeight = dataRow["TorchCuttingHeight"].ToString().ConvertToDoubleSafe();
                 double num3 = 3.0 * UnitScale;
-                if (double_14 > num3)
+                if (cutHeight > num3)
                 {
-                    double_14 = num3 + (num2 / 2.0);
+                    cutHeight = num3 + (num2 / 2.0);
                 }
-                torchRig.CutHeight = double_14;
-                torchRig.TravelHeight = double_13;
+                torchRig.CutHeight = cutHeight;
+                torchRig.TravelHeight = travelHeight;
                 ConfigurePreviewCuttingSpeed();
                 UpdateDefaultKerf(configuration);
             }
@@ -573,9 +573,9 @@ namespace SteelsFab.Simulator.Core
 
         private void ConfigurePreviewCuttingSpeed()
         {
-            previewCuttingSpeed = double_16;
+            previewCuttingSpeed = cuttingSpeed2;
             Inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString(CultureInfo.CurrentCulture);
-            Inspector.lblUnit.Content = workspace.Resources[configuration_0.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
+            Inspector.lblUnit.Content = workspace.Resources[simulationProfile.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM
                 ? "SimMillimetresPerMinute" : "SimInchesPerMinute"];
         }
 
@@ -594,7 +594,7 @@ namespace SteelsFab.Simulator.Core
         private void ApplyPreviewCuttingSpeed()
         {
             if (double.TryParse(Inspector.txtCurrentCuttingSpeed.Text, out double speed) && !double.IsInfinity(speed)
-                && speed >= double_16 && speed != previewCuttingSpeed)
+                && speed >= cuttingSpeed2 && speed != previewCuttingSpeed)
             {
                 previewCuttingSpeed = speed;
                 UpdatePlaybackSpeed();
@@ -624,36 +624,36 @@ namespace SteelsFab.Simulator.Core
 
         private void ApplyKerf()
         {
-            double simulationKerf = configuration_0.SimulationKerf;
-            bool simulationKerfIsReal = configuration_0.SimulationKerfIsReal;
+            double simulationKerf = simulationProfile.SimulationKerf;
+            bool simulationKerfIsReal = simulationProfile.SimulationKerfIsReal;
             bool flag = false;
             if (Inspector.cmbSmoothnessFactor.SelectedItem is ComboBoxItem { Tag: double num })
             {
-                if (num != double_20)
+                if (num != num4)
                 {
-                    double_20 = num;
+                    num4 = num;
                     flag = true;
                 }
             }
 
-            double num2 = configuration_0.SimulationCuttingOffset;
+            double num2 = simulationProfile.SimulationCuttingOffset;
             if (Inspector.cmbSimulationKurf.SelectedItem is not string kerfOption)
             {
                 return;
             }
             bool flag2 = double.TryParse(kerfOption, out double result);
-            configuration_0.SimulationKerf = flag2 ? result : num2;
-            configuration_0.SimulationKerfIsReal = !flag2;
-            if (flag || !simulationKerf.EqualsInPrecision4(configuration_0.SimulationKerf) || simulationKerfIsReal != configuration_0.SimulationKerfIsReal)
+            simulationProfile.SimulationKerf = flag2 ? result : num2;
+            simulationProfile.SimulationKerfIsReal = !flag2;
+            if (flag || !simulationKerf.EqualsInPrecision4(simulationProfile.SimulationKerf) || simulationKerfIsReal != simulationProfile.SimulationKerfIsReal)
             {
                 if (num2 == 0.0)
                 {
                     num2 = UnitScale;
                 }
-                double_25 = num2;
+                unitScale2 = num2;
                 StopPlayback();
-                double_26 = num2;
-                UpdateDefaultKerf(configuration_0);
+                width2 = num2;
+                UpdateDefaultKerf(simulationProfile);
                 BuildPlaybackGeometry();
                 RebuildPlannedTrace();
                 BuildTimeline();

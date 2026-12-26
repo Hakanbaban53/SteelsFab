@@ -46,7 +46,7 @@ namespace SteelsFab.Simulator.Core
         private SimulationHeader HeaderView => workspace.Header;
         private UcSimulationMachineCodePreview MachineCodePreview => Inspector.machineCodePreview;
 
-        private double PlaybackSpeed => double_16 > 0 ? PlaybackMultiplier * Math.Max(1, previewCuttingSpeed / double_16) : PlaybackMultiplier;
+        private double PlaybackSpeed => cuttingSpeed2 > 0 ? PlaybackMultiplier * Math.Max(1, previewCuttingSpeed / cuttingSpeed2) : PlaybackMultiplier;
 
         private double PlaybackMultiplier => PlaybackControls.PlaybackRate.SelectedIndex switch
         {
@@ -145,7 +145,7 @@ namespace SteelsFab.Simulator.Core
             Rect sheet = SheetTopBounds;
             Vector origin = SheetOrigin;
             float surfaceZ = SheetStrokeZ;
-            Point previous = new(sheet.Left + unitPoint_0.X, sheet.Top + unitPoint_0.Y);
+            Point previous = new(sheet.Left + start2.X, sheet.Top + start2.Y);
             for (int contour = 0; contour < document.Motions.Length; contour++)
             {
                 Point entry = ToSurface(document.Entry(contour));
@@ -214,7 +214,7 @@ namespace SteelsFab.Simulator.Core
 
         private static string FormatAlternateUnit(double value, bool includeUnit = false)
         {
-            bool metric = configuration_0.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM;
+            bool metric = simulationProfile.SimulationMeasurementUnit == CommonEnums.EMeasurementUnit.MM;
             double converted = metric ? ConfigMeasurementUnitConverter.MmToInch(value) : ConfigMeasurementUnitConverter.InchToMm(value);
             return converted.ToString("0.###", CultureInfo.CurrentCulture) + (includeUnit ? (metric ? " INCH" : " MM") : "");
         }
@@ -338,11 +338,11 @@ namespace SteelsFab.Simulator.Core
                 MachineCodePreview.CurrentLineIndex = current - 1;
             }
             double x = torchPosition.X;
-            double y = rectangleF_0.Height + torchPosition.Y;
+            double y = rectangleF.Height + torchPosition.Y;
             if ((!changingProgressWithPointer && playbackState == PlaybackState.Ready) || double.IsNaN(x) || double.IsNaN(y))
             {
-                x = unitPoint_0.X;
-                y = unitPoint_0.Y;
+                x = start2.X;
+                y = start2.Y;
             }
             ViewportView.TorchPosition.Text = $"X {x:0.##} · Y {y:0.##}";
             string status = workspaceCompleted ? "SimComplete" : playbackState switch

@@ -20,13 +20,13 @@ namespace SteelsFab.CadCam.CAM.Connections
 
             public int Index { get; set; }
 
-            public double Double_0 { get; set; }
+            public double Num { get; set; }
 
-            public Enum13 Enum13_0 { get; set; }
+            public Enum13 Enum132 { get; set; }
 
-            public required IDrawObject IDrawObject_0 { get; set; }
+            public required IDrawObject DrawObject { get; set; }
 
-            public UnitPoint UnitPoint_0
+            public UnitPoint Point
             {
                 get => unitPoint;
                 set => unitPoint = value;
@@ -61,32 +61,32 @@ namespace SteelsFab.CadCam.CAM.Connections
                     list = [];
                     continue;
                 }
-                drawObject = @class.IDrawObject_0;
+                drawObject = @class.DrawObject;
                 startPointEndPointPair = connectedEndpoints;
                 segments.RemoveAt(@class.Index);
                 startPointEdnPointPairCollection.RemoveAt(@class.Index);
-                switch (@class.Enum13_0)
+                switch (@class.Enum132)
                 {
                     case 0:
-                        list.Add(@class.IDrawObject_0);
+                        list.Add(@class.DrawObject);
                         break;
                     case (Enum13)1:
-                        list.Insert(0, @class.IDrawObject_0);
+                        list.Insert(0, @class.DrawObject);
                         break;
                     case (Enum13)2:
-                        @class.IDrawObject_0.ShapeParam.ChangeParameterOrder();
-                        list.Add(@class.IDrawObject_0);
+                        @class.DrawObject.ShapeParam.ChangeParameterOrder();
+                        list.Add(@class.DrawObject);
                         startPointEndPointPair.ChangeParameterOrder();
                         break;
                     case (Enum13)3:
-                        @class.IDrawObject_0.ShapeParam.ChangeParameterOrder();
-                        list.Insert(0, @class.IDrawObject_0);
+                        @class.DrawObject.ShapeParam.ChangeParameterOrder();
+                        list.Insert(0, @class.DrawObject);
                         startPointEndPointPair.ChangeParameterOrder();
                         break;
                     default:
                         break;
                 }
-                unitPoints.Add(@class.UnitPoint_0);
+                unitPoints.Add(@class.Point);
             }
             if (!list.IsNullOrEmpty())
             {
@@ -125,7 +125,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                 if (num < connectionCandidates.Length)
                 {
                     ConnectionCandidate? connectionCandidate = connectionCandidates[num];
-                    if (connectionCandidate != null && unitPoints.Any(unitPoint => unitPoint.EqualsInPrecision4(connectionCandidate.UnitPoint_0)))
+                    if (connectionCandidate != null && unitPoints.Any(unitPoint => unitPoint.EqualsInPrecision4(connectionCandidate.Point)))
                     {
                         break;
                     }
@@ -193,10 +193,10 @@ namespace SteelsFab.CadCam.CAM.Connections
             ConnectionCandidate @class = new()
             {
                 Index = index,
-                Double_0 = num,
-                Enum13_0 = enum13,
-                IDrawObject_0 = drawObject,
-                UnitPoint_0 = point4
+                Num = num,
+                Enum132 = enum13,
+                DrawObject = drawObject,
+                Point = point4
             };
             return @class;
         }
@@ -212,7 +212,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                     {
                         @class = class2;
                     }
-                    else if (@class.Double_0 > class2.Double_0)
+                    else if (@class.Num > class2.Num)
                     {
                         @class = class2;
                     }

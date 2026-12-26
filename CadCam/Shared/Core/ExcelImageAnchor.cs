@@ -12,5 +12,5 @@ internal class ExcelImageAnchor
 
     public int Int32_5 { get; set; }
 
-    public required string String_0 { get; set; }
+    public required string ShapesImgFilePath { get; set; }
 }

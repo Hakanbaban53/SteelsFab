@@ -25,7 +25,7 @@ namespace SteelsFab.Simulator.Core
 
         private void InitializeProcessEffects()
         {
-            float size = (float)((configuration_0.IsLaserMachine ? .8 : 1.5) * UnitScale);
+            float size = (float)((simulationProfile.IsLaserMachine ? .8 : 1.5) * UnitScale);
             contactGlow = [new(-size, 0, 0), new(size, 0, 0), new(0, -size, 0), new(0, size, 0)];
         }
 
@@ -68,7 +68,7 @@ namespace SteelsFab.Simulator.Core
 
             lastSparkFrame = frame;
 
-            bool laser = configuration_0.IsLaserMachine;
+            bool laser = simulationProfile.IsLaserMachine;
             bool pierce = CurrentProcess == PlaybackSound.Piercing;
             bool ignition = CurrentProcess == PlaybackSound.Ignition;
             int count = ignition ? 3 : laser ? (pierce ? 7 : 3) : (pierce ? 14 : 6);
@@ -126,7 +126,7 @@ namespace SteelsFab.Simulator.Core
         {
             Vector3 direction = HasCutExit(CurrentProcess)
                 ? SimulationTorch.CutDirection(TorchZAxisRotationAngle, Torch1RotationAngle) : default;
-            Point? exit = CutExitPoint(CurrentProcess, entry, SheetTopBounds, double_12, direction);
+            Point? exit = CutExitPoint(CurrentProcess, entry, SheetTopBounds, thickness2, direction);
             cutExitCore.IsVisible = HasVisibleBeam && exit.HasValue;
             bool showSparks = cutExitCore.IsVisible && sparksOn;
             if (showSparks && !cutExitSparks.IsVisible)
@@ -145,7 +145,7 @@ namespace SteelsFab.Simulator.Core
             if (direction != cutExitDirection)
             {
                 cutExitDirection = direction;
-                float length = (float)((configuration_0.IsLaserMachine ? 1.8 : 3.6) * UnitScale);
+                float length = (float)((simulationProfile.IsLaserMachine ? 1.8 : 3.6) * UnitScale);
                 cutExitCore.Points = [Vector3.Zero, direction * length];
             }
         }

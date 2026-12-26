@@ -72,9 +72,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             CloseShapeCuttingSequence? closeShapeCuttingSequence = null;
             if (isBevelEdgeSelectionModeOn)
             {
-                cAMShapeTool = (from camshapeTool_0 in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
-                                where camshapeTool_0.UniqueID == camCanvas.CurrentBevelCamShapeId
-                                select camshapeTool_0).FirstOrDefault();
+                cAMShapeTool = (from camShape in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
+                                where camShape.UniqueID == camCanvas.CurrentBevelCamShapeId
+                                select camShape).FirstOrDefault();
                 if (cAMShapeTool == null)
                 {
                     SetEdgeSelectionMode(camCanvas, isBevelEdgeSelectionModeOn);

@@ -15,13 +15,13 @@ namespace SteelsFab.CadCam.CAM.Commands
     {
         private class MicroJointDeletion(CAMShapeTool camShape, CloseShapeTool contour, List<IDrawObject> drawObjects, List<IDrawObject> drawObjects7)
         {
-            public CAMShapeTool camshapeTool_0 = camShape;
+            public CAMShapeTool CamShape = camShape;
 
-            public CloseShapeTool closeShapeTool_0 = contour;
+            public CloseShapeTool Contour = contour;
 
-            public List<IDrawObject> list_0 = drawObjects;
+            public List<IDrawObject> DrawObjects = drawObjects;
 
-            public List<IDrawObject> list_1 = drawObjects7;
+            public List<IDrawObject> DrawObjects2 = drawObjects7;
         }
 
         public override void Execute()
@@ -60,9 +60,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CAMShapeTool>? list = null;
             if (segmentHit.CamShape.CommoncutGroupId > 0)
             {
-                list = [.. from CAMShapeTool camshapeTool_0 in camCanvas.DataModel.DrawingObjects
-                        where camshapeTool_0.CommoncutGroupId == segmentHit.CamShape.CommoncutGroupId
-                        select camshapeTool_0];
+                list = [.. from CAMShapeTool camShape in camCanvas.DataModel.DrawingObjects
+                        where camShape.CommoncutGroupId == segmentHit.CamShape.CommoncutGroupId
+                        select camShape];
             }
             else
             {
@@ -156,8 +156,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             microJointDeletions.ForEach(microJointDeletion =>
             {
-                MicroJointHelper.RemoveLeadPoints(microJointDeletion.closeShapeTool_0, camCanvas.ToolPath);
-                UndoRedoMicroJoint undoRedoMicroJoint = new(microJointDeletion.camshapeTool_0.UniqueID, microJointDeletion.closeShapeTool_0.Id, microJointDeletion.list_0, microJointDeletion.list_1);
+                MicroJointHelper.RemoveLeadPoints(microJointDeletion.Contour, camCanvas.ToolPath);
+                UndoRedoMicroJoint undoRedoMicroJoint = new(microJointDeletion.CamShape.UniqueID, microJointDeletion.Contour.Id, microJointDeletion.DrawObjects, microJointDeletion.DrawObjects2);
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoMicroJoint);
             });
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();

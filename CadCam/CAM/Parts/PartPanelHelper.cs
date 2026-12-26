@@ -517,9 +517,9 @@ namespace SteelsFab.CadCam.CAM.Parts
 
         public static Dictionary<IPartInfo, int> GetPartInfosFromCamShapes(IReadOnlyList<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0)
         {
-            List<string> texts2 = [.. from camshapeTool_0 in camShapes
-                                   where !string.IsNullOrEmpty(camshapeTool_0.Data as string)
-                                   select camshapeTool_0.Data as string];
+            List<string> texts2 = [.. from camShape in camShapes
+                                   where !string.IsNullOrEmpty(camShape.Data as string)
+                                   select camShape.Data as string];
             Dictionary<string, int> dictionary = [];
             dictionary = texts2.Distinct().ToDictionary(text6 => text6, text7 => Enumerable.Count(texts2, text => text.Equals(text7, StringComparison.OrdinalIgnoreCase)));
             Dictionary<IPartInfo, int> dictionary2 = [];
@@ -621,9 +621,9 @@ namespace SteelsFab.CadCam.CAM.Parts
                 partInfo.Data = empty;
                 ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
                 wpfcamCanvas0.PartsCollection.Add(partInfo);
-                foreach (CAMShapeTool camShape in from camshapeTool_0 in wpfcamCanvas0.GetCamShapes()
-                                                  where camshapeTool_0.Data != null && camshapeTool_0.Data.Equals(path)
-                                                  select camshapeTool_0)
+                foreach (CAMShapeTool camShape in from camShape2 in wpfcamCanvas0.GetCamShapes()
+                                                  where camShape2.Data != null && camShape2.Data.Equals(path)
+                                                  select camShape2)
                 {
                     camShape.Data = empty;
                 }

@@ -16,9 +16,9 @@ namespace SteelsFab.CadCam.CAM.Lead
     {
         private class LeadEdgePair
         {
-            public required LeadEdge Class283_0 { get; set; }
+            public required LeadEdge LeadEdge2 { get; set; }
 
-            public required LeadEdge Class283_1 { get; set; }
+            public required LeadEdge LeadEdge3 { get; set; }
         }
 
         private class LeadEdge
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
             private UnitPoint point;
 
-            public required IDrawObject IDrawObject_0 { get; set; }
+            public required IDrawObject EdgeLine { get; set; }
 
             public UnitPoint StartPoint
             {
@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 set => unitPoint = value;
             }
 
-            public UnitPoint UnitPoint_0
+            public UnitPoint Point
             {
                 get => point;
                 set => point = value;
@@ -121,9 +121,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         _ = dictionary.Remove(keyValuePair.Key);
                     }
-                    Dictionary<int, IDrawObject> dictionary2 = (from keyValuePair_0 in dictionary.ToList()
-                                                                orderby ShapeHelper.GetStartPoint(keyValuePair_0.Value).YWhole
-                                                                select keyValuePair_0).ToDictionary(entry => entry.Key, entry2 => entry2.Value);
+                    Dictionary<int, IDrawObject> dictionary2 = (from entry3 in dictionary.ToList()
+                                                                orderby ShapeHelper.GetStartPoint(entry3.Value).YWhole
+                                                                select entry3).ToDictionary(entry => entry.Key, entry2 => entry2.Value);
                     dictionary = dictionary2;
                 }
                 int num2 = -1;
@@ -12713,17 +12713,17 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             leadEdgePair = new LeadEdgePair
             {
-                Class283_0 = new LeadEdge
+                LeadEdge2 = new LeadEdge
                 {
-                    IDrawObject_0 = edgeLine,
+                    EdgeLine = edgeLine,
                     StartPoint = edgeLine.LineParam.StartPoint,
-                    UnitPoint_0 = edgeLine.LineParam.EndPoint
+                    Point = edgeLine.LineParam.EndPoint
                 },
-                Class283_1 = new LeadEdge
+                LeadEdge3 = new LeadEdge
                 {
-                    IDrawObject_0 = precedingLine,
+                    EdgeLine = precedingLine,
                     StartPoint = precedingLine.LineParam.StartPoint,
-                    UnitPoint_0 = precedingLine.LineParam.EndPoint
+                    Point = precedingLine.LineParam.EndPoint
                 }
             };
         }
@@ -12732,17 +12732,17 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             leadEdgePair = new LeadEdgePair
             {
-                Class283_0 = new LeadEdge
+                LeadEdge2 = new LeadEdge
                 {
-                    IDrawObject_0 = edgeLine,
+                    EdgeLine = edgeLine,
                     StartPoint = edgeLine.LineParam.StartPoint,
-                    UnitPoint_0 = edgeLine.LineParam.EndPoint
+                    Point = edgeLine.LineParam.EndPoint
                 },
-                Class283_1 = new LeadEdge
+                LeadEdge3 = new LeadEdge
                 {
-                    IDrawObject_0 = precedingCurve,
+                    EdgeLine = precedingCurve,
                     StartPoint = precedingCurve.CurveParam.StartPoint,
-                    UnitPoint_0 = precedingCurve.CurveParam.EndPoint
+                    Point = precedingCurve.CurveParam.EndPoint
                 }
             };
         }
@@ -12751,17 +12751,17 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             leadEdgePair = new LeadEdgePair
             {
-                Class283_0 = new LeadEdge
+                LeadEdge2 = new LeadEdge
                 {
-                    IDrawObject_0 = edgeCurve,
+                    EdgeLine = edgeCurve,
                     StartPoint = edgeCurve.CurveParam.StartPoint,
-                    UnitPoint_0 = edgeCurve.CurveParam.EndPoint
+                    Point = edgeCurve.CurveParam.EndPoint
                 },
-                Class283_1 = new LeadEdge
+                LeadEdge3 = new LeadEdge
                 {
-                    IDrawObject_0 = precedingLine,
+                    EdgeLine = precedingLine,
                     StartPoint = precedingLine.LineParam.StartPoint,
-                    UnitPoint_0 = precedingLine.LineParam.EndPoint
+                    Point = precedingLine.LineParam.EndPoint
                 }
             };
         }
@@ -12770,8 +12770,8 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (leadEdgePair != null && !drawObjects.IsNullOrEmpty())
             {
-                RestoreEdgeEndpoints(leadEdgePair.Class283_0);
-                RestoreEdgeEndpoints(leadEdgePair.Class283_1);
+                RestoreEdgeEndpoints(leadEdgePair.LeadEdge2);
+                RestoreEdgeEndpoints(leadEdgePair.LeadEdge3);
                 ClearSavedEdgeEndpoints();
             }
         }
@@ -12780,19 +12780,19 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             if (leadEdge != null)
             {
-                if (leadEdge.IDrawObject_0.ObjectType == CommonEnums.EShape.Line)
+                if (leadEdge.EdgeLine.ObjectType == CommonEnums.EShape.Line)
                 {
-                    LineParameter lineParameter = leadEdge.IDrawObject_0.ShapeParam as LineParameter
+                    LineParameter lineParameter = leadEdge.EdgeLine.ShapeParam as LineParameter
                         ?? throw new InvalidOperationException();
                     lineParameter.StartPoint = leadEdge.StartPoint;
-                    lineParameter.EndPoint = leadEdge.UnitPoint_0;
+                    lineParameter.EndPoint = leadEdge.Point;
                 }
-                else if (leadEdge.IDrawObject_0.ObjectType == CommonEnums.EShape.Curve)
+                else if (leadEdge.EdgeLine.ObjectType == CommonEnums.EShape.Curve)
                 {
-                    CurveParameter curveParameter = leadEdge.IDrawObject_0.ShapeParam as CurveParameter
+                    CurveParameter curveParameter = leadEdge.EdgeLine.ShapeParam as CurveParameter
                         ?? throw new InvalidOperationException();
                     curveParameter.StartPoint = leadEdge.StartPoint;
-                    curveParameter.EndPoint = leadEdge.UnitPoint_0;
+                    curveParameter.EndPoint = leadEdge.Point;
                 }
             }
         }

@@ -404,22 +404,12 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static List<CAMShapeTool> SortByNearestNeighbour(CommonEnums.AxisDirection firstAxisDirection, CommonEnums.AxisDirection secondAxisDirection, IEnumerable<CAMShapeTool> camShapes)
         {
             List<CAMShapeTool> source = [.. camShapes];
-            if (firstAxisDirection != CommonEnums.AxisDirection.Positive)
-            {
-                source = (secondAxisDirection != CommonEnums.AxisDirection.Positive) ? [.. from camshapeTool_0 in source
-                                                                                    orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Right.Round() descending
-                                                                                    select camshapeTool_0] : [.. from camshapeTool_0 in source
-                                                                                                                       orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round() descending
-                                                                                                                       select camshapeTool_0];
-            }
-            else
-            {
-                source = (secondAxisDirection != CommonEnums.AxisDirection.Positive) ? [.. from camshapeTool_0 in source
-                                                                                    orderby camshapeTool_0.BoundingBox.Bottom.Round() descending, camshapeTool_0.BoundingBox.Left.Round()
-                                                                                    select camshapeTool_0] : [.. from camshapeTool_0 in source
-                                                                                                                       orderby camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Left.Round()
-                                                                                                                       select camshapeTool_0];
-            }
+            IOrderedEnumerable<CAMShapeTool> rows = secondAxisDirection != CommonEnums.AxisDirection.Positive
+                ? source.OrderByDescending(shape => shape.BoundingBox.Bottom.Round())
+                : source.OrderBy(shape => shape.BoundingBox.Top.Round());
+            source = [.. firstAxisDirection != CommonEnums.AxisDirection.Positive
+                ? rows.ThenByDescending(shape => shape.BoundingBox.Right.Round())
+                : rows.ThenBy(shape => shape.BoundingBox.Left.Round())];
             if (source.Count <= 2)
             {
                 return source;
@@ -589,22 +579,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return [.. closeShapes];
             }
             List<CloseShapeTool> source = [.. closeShapes];
-            if (firstAxisDirection != CommonEnums.AxisDirection.Positive)
-            {
-                source = (secondAxisDirection != CommonEnums.AxisDirection.Positive) ? [.. from closeShapeTool_0 in source
-                                                                                    orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending
-                                                                                    select closeShapeTool_0] : [.. from closeShapeTool_0 in source
-                                                                                                                         orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending
-                                                                                                                         select closeShapeTool_0];
-            }
-            else
-            {
-                source = (secondAxisDirection != CommonEnums.AxisDirection.Positive) ? [.. from closeShapeTool_0 in source
-                                                                                    orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round()
-                                                                                    select closeShapeTool_0] : [.. from closeShapeTool_0 in source
-                                                                                                                         orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round()
-                                                                                                                         select closeShapeTool_0];
-            }
+            IOrderedEnumerable<CloseShapeTool> rows = secondAxisDirection != CommonEnums.AxisDirection.Positive
+                ? source.OrderByDescending(shape => shape.BoundingBox.Bottom.Round())
+                : source.OrderBy(shape => shape.BoundingBox.Top.Round());
+            source = [.. firstAxisDirection != CommonEnums.AxisDirection.Positive
+                ? rows.ThenByDescending(shape => shape.BoundingBox.Right.Round())
+                : rows.ThenBy(shape => shape.BoundingBox.Left.Round())];
             if (source.Count <= 2)
             {
                 return source;
@@ -719,9 +699,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(drawObjects);
             ArgumentNullException.ThrowIfNull(closeShape);
-            List<UnitPoint> source = [.. from unitPoint_0 in closeShape.GetPolylinePoints(isAllPoints: true)
-                                      where Math.Abs(unitPoint_0.Y - boundingRectangleCached.Top) < CommonConstants.MMScan
-                                      select unitPoint_0];
+            List<UnitPoint> source = [.. from point in closeShape.GetPolylinePoints(isAllPoints: true)
+                                      where Math.Abs(point.Y - boundingRectangleCached.Top) < CommonConstants.MMScan
+                                      select point];
             List<UnitPoint> list = [.. source.OrderByDescending(point4 => point4.XWhole)];
             List<IDrawObject> otherDrawObjects = [];
             foreach (UnitPoint item in list)
@@ -777,9 +757,9 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 lookup3.Add(otherDrawObject.Id, otherDrawObject.GetPolylinePoints(isAllPoints: true));
             }
-            otherDrawObjects = [.. from idrawObject_0 in otherDrawObjects
-                      orderby lookup3[idrawObject_0.Id].Min(point5 => point5.Y.RoundToThreePrecision()), lookup3[idrawObject_0.Id].Max(point6 => point6.X.RoundToThreePrecision()) descending
-                      select idrawObject_0];
+            otherDrawObjects = [.. from drawObject4 in otherDrawObjects
+                      orderby lookup3[drawObject4.Id].Min(point5 => point5.Y.RoundToThreePrecision()), lookup3[drawObject4.Id].Max(point6 => point6.X.RoundToThreePrecision()) descending
+                      select drawObject4];
             if (!flag)
             {
                 drawObjects.ForEach(drawObject3 =>
@@ -1175,30 +1155,30 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             return leadLocationStrategy switch
             {
-                CommonEnums.LeadLocationStrategy.BottomRight => [.. from unitPoint_0 in unitPoints
-                                                                 orderby unitPoint_0.YWhole.Round(num), unitPoint_0.XWhole.Round(num) descending
-                                                                 select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.RightBottom => [.. from unitPoint_0 in unitPoints
-                                                                 orderby unitPoint_0.XWhole.Round(num) descending, unitPoint_0.YWhole.Round(num)
-                                                                 select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.BottomLeft => [.. from unitPoint_0 in unitPoints
-                                                                orderby unitPoint_0.YWhole.Round(num), unitPoint_0.XWhole.Round(num)
-                                                                select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.LeftBottom => [.. from unitPoint_0 in unitPoints
-                                                                orderby unitPoint_0.XWhole.Round(num), unitPoint_0.YWhole.Round(num)
-                                                                select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.TopLeft => [.. from unitPoint_0 in unitPoints
-                                                             orderby unitPoint_0.YWhole.Round(num) descending, unitPoint_0.XWhole.Round(num)
-                                                             select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.LeftTop => [.. from unitPoint_0 in unitPoints
-                                                             orderby unitPoint_0.XWhole.Round(num), unitPoint_0.YWhole.Round(num) descending
-                                                             select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.TopRight => [.. from unitPoint_0 in unitPoints
-                                                              orderby unitPoint_0.YWhole.Round(num) descending, unitPoint_0.XWhole.Round(num) descending
-                                                              select unitPoint_0],
-                CommonEnums.LeadLocationStrategy.RightTop => [.. from unitPoint_0 in unitPoints
-                                                              orderby unitPoint_0.XWhole.Round(num) descending, unitPoint_0.YWhole.Round(num) descending
-                                                              select unitPoint_0],
+                CommonEnums.LeadLocationStrategy.BottomRight => [.. from point in unitPoints
+                                                                 orderby point.YWhole.Round(num), point.XWhole.Round(num) descending
+                                                                 select point],
+                CommonEnums.LeadLocationStrategy.RightBottom => [.. from point2 in unitPoints
+                                                                 orderby point2.XWhole.Round(num) descending, point2.YWhole.Round(num)
+                                                                 select point2],
+                CommonEnums.LeadLocationStrategy.BottomLeft => [.. from point3 in unitPoints
+                                                                orderby point3.YWhole.Round(num), point3.XWhole.Round(num)
+                                                                select point3],
+                CommonEnums.LeadLocationStrategy.LeftBottom => [.. from point4 in unitPoints
+                                                                orderby point4.XWhole.Round(num), point4.YWhole.Round(num)
+                                                                select point4],
+                CommonEnums.LeadLocationStrategy.TopLeft => [.. from point5 in unitPoints
+                                                             orderby point5.YWhole.Round(num) descending, point5.XWhole.Round(num)
+                                                             select point5],
+                CommonEnums.LeadLocationStrategy.LeftTop => [.. from point6 in unitPoints
+                                                             orderby point6.XWhole.Round(num), point6.YWhole.Round(num) descending
+                                                             select point6],
+                CommonEnums.LeadLocationStrategy.TopRight => [.. from point7 in unitPoints
+                                                              orderby point7.YWhole.Round(num) descending, point7.XWhole.Round(num) descending
+                                                              select point7],
+                CommonEnums.LeadLocationStrategy.RightTop => [.. from point8 in unitPoints
+                                                              orderby point8.XWhole.Round(num) descending, point8.YWhole.Round(num) descending
+                                                              select point8],
                 _ => unitPoints,
             };
         }

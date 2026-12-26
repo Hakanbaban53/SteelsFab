@@ -192,9 +192,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool flag9 = leadPoint is not OuterCloseShapeLeadPoint;
             if (Smethod0(closeShapeFromShapes, leadPoint, flag9))
             {
-                List<CAMShapeTool> camShapes = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
-                                                   where camshapeTool_0.UniqueID != leadPoint.RequireCamShape().UniqueID
-                                                   select camshapeTool_0];
+                List<CAMShapeTool> camShapes = [.. from CAMShapeTool camShape in CurrentCanvas.DataModel.DrawingObjects
+                                                   where camShape.UniqueID != leadPoint.RequireCamShape().UniqueID
+                                                   select camShape];
                 if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint, camShapes))
                 {
                     ((CamCanvas)CurrentCanvas).ToolPath[index] = leadPoint;

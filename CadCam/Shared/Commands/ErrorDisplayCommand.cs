@@ -1381,9 +1381,9 @@ namespace SteelsFab.CadCam.Shared.Commands
         public static List<IDrawObject>? CorrectObjectsForCloseshape(IList<IDrawObject> list0, double tolerance)
         {
             List<IDrawObject> collection = [.. list0.Where(drawObject4 => drawObject4.OperationMode.Mode is CommonEnums.EOperationMode.Marking or CommonEnums.EOperationMode.OpenShape)];
-            List<IDrawObject> list = [.. from idrawObject_2 in list0.GetFilterCloseShapeIDrawObjects()
-                                      where Utils.CalculatePerimeter(idrawObject_2) <= 0.0
-                                      select idrawObject_2];
+            List<IDrawObject> list = [.. from drawObject3 in list0.GetFilterCloseShapeIDrawObjects()
+                                      where Utils.CalculatePerimeter(drawObject3) <= 0.0
+                                      select drawObject3];
             list.ForEach(item =>
             {
                 _ = list0.Remove(item);

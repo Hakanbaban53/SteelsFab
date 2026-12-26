@@ -5627,9 +5627,9 @@ namespace SteelsFab.CadCam.CAM.Lead
                     dictionary.Add(leadPoint, boundingRectangleLight4);
                 }
             }
-            dictionary = (from keyValuePair_0 in dictionary
-                          orderby keyValuePair_0.Value.Right descending, keyValuePair_0.Value.Top descending
-                          select keyValuePair_0).ToDictionary(entry => entry.Key, entry2 => entry2.Value);
+            dictionary = (from entry4 in dictionary
+                          orderby entry4.Value.Right descending, entry4.Value.Top descending
+                          select entry4).ToDictionary(entry => entry.Key, entry2 => entry2.Value);
             return [.. dictionary.Select(entry3 => entry3.Key)];
         }
 

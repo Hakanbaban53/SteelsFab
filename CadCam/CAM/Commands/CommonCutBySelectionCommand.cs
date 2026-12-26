@@ -1164,9 +1164,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public static void UpdateCommonCutGroupID(IReadOnlyList<CAMShapeTool> camShapes)
         {
-            List<int> list = [.. from int_0 in camShapes.Select(camShape => camShape.CommoncutGroupId).Distinct()
-                              where int_0 != CommonConstants.DefaultCommonCutGroupId
-                              select int_0];
+            List<int> list = [.. from number in camShapes.Select(camShape => camShape.CommoncutGroupId).Distinct()
+                              where number != CommonConstants.DefaultCommonCutGroupId
+                              select number];
             Dictionary<int, int> dictionary = [];
             for (int num = 0; num < list.Count; num++)
             {

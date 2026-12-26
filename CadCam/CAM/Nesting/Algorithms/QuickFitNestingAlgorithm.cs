@@ -332,9 +332,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 }
             }
             copyArray = new SizeF(copyArray.Width.RoundToThreePrecision(), copyArray.Height.RoundToThreePrecision());
-            return [.. from camshapeTool_0 in otherCamShapes
-                    orderby camshapeTool_0.BoundingBox.Left.Round(), camshapeTool_0.BoundingBox.Top.Round(), camshapeTool_0.BoundingBox.Right.Round(), camshapeTool_0.BoundingBox.Bottom.Round()
-                    select camshapeTool_0];
+            return [.. from camShape2 in otherCamShapes
+                    orderby camShape2.BoundingBox.Left.Round(), camShape2.BoundingBox.Top.Round(), camShape2.BoundingBox.Right.Round(), camShape2.BoundingBox.Bottom.Round()
+                    select camShape2];
         }
 
         private protected static SizeF PackSideBySide(IEnumerable<CAMShapeTool> camShapes, ICanvas canvas)
@@ -1607,9 +1607,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 item.UpdateMeasurements();
             }
             RectangleF rectangleF = default;
-            List<CAMShapeTool> list = [.. from camshapeTool_0 in shapes
-                                       orderby camshapeTool_0.CenterOfGravityPoint.XWhole, camshapeTool_0.CenterOfGravityPoint.YWhole
-                                       select camshapeTool_0];
+            List<CAMShapeTool> list = [.. from camShape2 in shapes
+                                       orderby camShape2.CenterOfGravityPoint.XWhole, camShape2.CenterOfGravityPoint.YWhole
+                                       select camShape2];
             double width = sizeF.Width;
             double height = sizeF.Height;
             _ = Math.Floor(rectangleF5.Width / width);
