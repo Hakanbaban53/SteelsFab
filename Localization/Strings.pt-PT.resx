@@ -1476,6 +1476,12 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · Placa</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>estas aberturas sobrepõem-se. A planificação não recorta uma derivação contra a outra.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>a derivação é mais larga do que o corpo. Reduza o diâmetro.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · Segundo tubo</value>
   </data>
@@ -1509,9 +1515,6 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Quantidade</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>Calcular</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Verifique o ângulo, os comprimentos, o raio do cotovelo e os 1–64 segmentos intermédios.</value>
   </data>
@@ -1542,6 +1545,15 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.Copy" xml:space="preserve">
     <value>Copiar</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>Criar um tubo personalizado</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>Tubo personalizado</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>Dimensione o corpo principal e adicione as derivações que precisar</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>Cortar</value>
   </data>
@@ -1556,6 +1568,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>D2 tem de ser maior que D1 e a altura tem de ser positiva.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>A planificação está desatualizada.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>Peça da planificação</value>
@@ -1575,11 +1590,11 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Esquema de cotas</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>Dimensões</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>Arraste para rodar · Shift + arraste para deslocar</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>Duplicar derivação</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>Cada abertura tem de ficar dentro do comprimento do recipiente. Verifique L1, L2 e o ângulo do ramal.</value>
@@ -1631,6 +1646,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>Frente</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>Geral</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · Altura (mm)</value>
@@ -1734,6 +1752,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>Não existe planificação para esta peça.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>Ainda não há planificação.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>Nenhum modelo corresponde à pesquisa.</value>
   </data>
@@ -1752,23 +1773,17 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>Guias de orientação</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>Os parâmetros foram alterados. Selecione «Calcular» para atualizar a planificação.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>Peça</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>Dimensões da peça</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>Peças</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>Colar</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>Diâmetro do tubo (mm)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>Dimensões do tubo</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>Comprimento do tubo (mm)</value>
@@ -1791,20 +1806,23 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   <data name="Pipe.Rear" xml:space="preserve">
     <value>Trás</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>Remover derivação</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>Remover o ramal selecionado</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>Ligação em ângulo reto</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>Esta peça é cortada rodando o tubo. Ainda não há percurso de corte rotativo; exporte como DXF.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>Amostras por volta</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>Pesquisar modelos</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>Selecione «Calcular» para pré-visualizar a planificação.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>Diâmetro comum (mm)</value>

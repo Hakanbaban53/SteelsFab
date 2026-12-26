@@ -1713,6 +1713,12 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · Levha</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>bu ağızlar kesişiyor. Açınım kolları birbirine göre kesmiyor.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>kol gövdeden geniş. Kol çapını küçült.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · Karşı boru</value>
   </data>
@@ -1746,9 +1752,6 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Adet</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>Hesapla</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Açıyı, 1–64 ara parça sayısını, boyları ve dirsek yarıçapını kontrol edin.</value>
   </data>
@@ -1779,6 +1782,15 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.Copy" xml:space="preserve">
     <value>Kopyala</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>Özel boru oluştur</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>Özel boru</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>Ana gövdeyi ölçülendir, istediğin kadar kol ekle</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>Kes</value>
   </data>
@@ -1793,6 +1805,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>D2, D1’den büyük ve yükseklik pozitif olmalı.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>Açınım güncel değil.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>Açınım parçası</value>
@@ -1812,11 +1827,11 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Ölçü şeması</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>Ölçüler</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>Sürükle: döndür  ·  Shift + sürükle: kaydır</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>Kolu çoğalt</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>Kol ağzı gövde boyu içinde kalmalı. L1, L2 ve kol açısını kontrol edin.</value>
@@ -1868,6 +1883,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>Ön</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>Genel</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · Yükseklik (mm)</value>
@@ -1971,6 +1989,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>Bu parça için açınım yok.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>Henüz açınım yok.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>Aramanıza uygun şablon bulunamadı.</value>
   </data>
@@ -1989,23 +2010,17 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>Yön çizgileri</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>Ölçüler değişti. Açınımı güncellemek için Hesapla’ya basın.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>Parça</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>Parça ölçüleri</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>Parçalar</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>Yapıştır</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>Boru çapı (mm)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>Boru ölçüleri</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>Boru boyu (mm)</value>
@@ -2028,20 +2043,23 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   <data name="Pipe.Rear" xml:space="preserve">
     <value>Arka</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>Kolu sil</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>Seçili kolu kaldır</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>Dik boru bağlantısı</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>Bu parça boru döndürülerek kesilir. Döner kesim takım yolu henüz yok; DXF olarak dışa aktar.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>Tur başına örnek</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>Şablon ara</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>Açınımı görmek için Hesapla’ya basın.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>Ortak çap (mm)</value>

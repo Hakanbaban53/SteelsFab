@@ -1716,6 +1716,12 @@
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · Пластина</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>эти отверстия пересекаются. Развёртка не обрезает отводы друг по другу.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>отвод шире корпуса. Уменьшите его диаметр.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · Вторая труба</value>
   </data>
@@ -1749,9 +1755,6 @@
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Количество</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>Рассчитать</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Проверьте угол, длины, радиус гиба и число промежуточных секций от 1 до 64.</value>
   </data>
@@ -1782,6 +1785,15 @@
   <data name="Pipe.Copy" xml:space="preserve">
     <value>Копировать</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>Создать свою трубу</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>Своя труба</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>Задайте размеры основного корпуса и добавьте любое число отводов</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>Вырезать</value>
   </data>
@@ -1796,6 +1808,9 @@
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>D2 должен быть больше D1, а высота должна быть положительной.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>Развёртка устарела.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>Деталь развёртки</value>
@@ -1815,11 +1830,11 @@
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Схема размеров</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>Размеры</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>Перетащите для вращения · Shift + перетаскивание для сдвига</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>Дублировать отвод</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>Каждое отверстие должно располагаться в пределах длины сосуда. Проверьте L1, L2 и угол ответвления.</value>
@@ -1871,6 +1886,9 @@
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>Спереди</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>Общие</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · Высота (мм)</value>
@@ -1974,6 +1992,9 @@
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>Для этой детали нет развёртки.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>Развёртки пока нет.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>Шаблоны по запросу не найдены.</value>
   </data>
@@ -1992,23 +2013,17 @@
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>Ориентиры</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>Параметры изменились. Нажмите «Рассчитать», чтобы обновить развёртку.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>Деталь</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>Размеры детали</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>Детали</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>Вставить</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>Диаметр трубы (мм)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>Размеры трубы</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>Длина трубы (мм)</value>
@@ -2031,20 +2046,23 @@
   <data name="Pipe.Rear" xml:space="preserve">
     <value>Сзади</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>Удалить отвод</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>Удалить выбранное ответвление</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>Соединение под прямым углом</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>Эта деталь режется вращением трубы. Траектории вращательной резки пока нет; экспортируйте в DXF.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>Отсчётов на оборот</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>Поиск шаблонов</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>Нажмите «Рассчитать», чтобы увидеть развёртку.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>Общий диаметр (мм)</value>

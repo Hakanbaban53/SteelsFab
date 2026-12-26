@@ -1,0 +1,72 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
+
+  <Style Selector=":is(Border).part-card">
+    <Setter Property="Background" Value="{DynamicResource ThemeSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Padding" Value="12,6,12,8" />
+  </Style>
+  <Style Selector=":is(Border).part-card:focus-within">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+  </Style>
+  <!-- A choice inside a floating panel, which already draws the frame. -->
+  <Style Selector="ComboBox.plain">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+  </Style>
+  <Style Selector="Button.card-title">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.card-title:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector=":is(Button).round.small">
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+  </Style>
+  <Style Selector="Button.add-part">
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent">
+          <Rectangle Name="Outline" Stroke="{DynamicResource ThemeAccent}" StrokeThickness="1.5" StrokeDashArray="4,3"
+                     RadiusX="14" RadiusY="14" />
+          <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,6" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.add-part:pointerover /template/ Rectangle#Outline">
+    <Setter Property="Fill" Value="{DynamicResource ThemeHover}" />
+  </Style>
+  <Style Selector="Button.add-part:focus-visible /template/ Rectangle#Outline">
+    <Setter Property="StrokeDashArray" Value="1,0" />
+  </Style>
+  <Style Selector="TextBox.dimension">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="TextAlignment" Value="Right" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.dimension.invalid /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeDanger}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+</Styles>

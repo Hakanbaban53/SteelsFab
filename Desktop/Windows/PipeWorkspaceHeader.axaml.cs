@@ -23,17 +23,18 @@ namespace SteelsFab.Desktop.Windows
             InitializeComponent();
             DataContext = workspace;
             AutomationProperties.SetName(PipePageTabs, moduleTitle);
-            AutomationProperties.SetName(PipeCloseButton, closeEditor);
-            ToolTip.SetTip(PipeCloseButton, closeEditor);
+            Resources["PipeCloseEditor"] = closeEditor;
             Resources["PipeDraftPending"] = draftPending;
             Resources["PipeOpenDraft"] = openDraft;
             Resources["PipeSaveDraft"] = saveDraft;
+            // Phones keep only the icon of the catalog button, to leave room for the tabs.
+            SizeChanged += (_, e) => Classes.Set("narrow", e.NewSize.Width < 600);
         }
 
         internal void SetButtonSize(double size)
         {
-            PipeCatalogButton.Height = PipeOpenDraft.Height = PipeSaveDraft.Height = PipeCloseButton.Height = size;
-            PipeCloseButton.Width = size;
+            PipeCatalogButton.Height = PipeOpenDraft.Height = PipeSaveDraft.Height = size;
+            PipeOpenDraft.Width = PipeSaveDraft.Width = size;
         }
 
         private void PipePageTabs_SelectionChanged(object? sender, SelectionChangedEventArgs e)

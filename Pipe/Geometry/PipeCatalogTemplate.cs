@@ -23,6 +23,9 @@ namespace SteelsFab.Pipe.Geometry
             new("PlanePipes", "PlaneConnection", true, 0, PipeConnection.Template.Plane)
         ];
 
+        /// <summary>A vessel that starts with one branch, for the user to shape; it is not listed among the templates.</summary>
+        internal static readonly PipeCatalogTemplate Custom = new("CustomPipe", "CustomPipe", false, 9);
+
         internal string Name => name;
         internal string Title => PipeText(title);
         internal bool IsConnection => isConnection;

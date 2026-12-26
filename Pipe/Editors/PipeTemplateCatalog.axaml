@@ -1,30 +1,37 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="SteelsFab.Pipe.Editors.PipeTemplateCatalog" x:ClassModifier="internal"
-             Background="{DynamicResource PipeCatalogCanvas}">
-  <DockPanel>
-    <Border DockPanel.Dock="Top" Background="{DynamicResource PipeCatalogSurface}" Padding="16,12,16,8">
-      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-        <TextBlock Name="title" FontSize="25" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0"
-                   Foreground="{DynamicResource PipeCatalogInk}" />
-        <Grid Name="filters" Grid.Column="1" ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
-          <TextBlock Name="searchLabel" Foreground="{DynamicResource PipeCatalogMuted}" />
-          <TextBox Name="PipeTemplateSearch" Grid.Row="1" Margin="0,4,8,0" CornerRadius="6"
-                   Background="{DynamicResource PipeCatalogInput}" BorderBrush="{DynamicResource PipeCatalogBorder}"
-                   AutomationProperties.AutomationId="PipeTemplateSearch" />
-          <ComboBox Name="PipeTemplateFilter" Grid.Row="1" Grid.Column="1" Width="128" Margin="0,4,0,0" CornerRadius="6"
-                    Background="{DynamicResource PipeCatalogInput}" BorderBrush="{DynamicResource PipeCatalogBorder}"
-                    HorizontalContentAlignment="Stretch" AutomationProperties.AutomationId="PipeTemplateFilter" />
-          <TextBlock Name="PipeTemplateCount" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,0,0"
-                     Foreground="{DynamicResource PipeCatalogMuted}" AutomationProperties.AutomationId="PipeTemplateCount" />
+             FontSize="13" Background="{DynamicResource ThemeCanvas}" Foreground="{DynamicResource ThemeText}">
+  <UserControl.Styles>
+    <StyleInclude Source="PipeStyles.axaml" />
+  </UserControl.Styles>
+  <ScrollViewer Name="scroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="16" MaxWidth="1440" Spacing="12">
+      <TextBlock Name="title" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" />
+      <Button Name="custom" Classes="pill primary" Padding="18,14" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+              AutomationProperties.AutomationId="CustomPipe">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+          <Border Width="40" Height="40" CornerRadius="20" Background="#2FFFFFFF" VerticalAlignment="Center">
+            <PathIcon Data="{DynamicResource IconPlus}" Width="22" Height="22" />
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+            <TextBlock Name="customTitle" FontSize="17" FontWeight="Bold" TextWrapping="Wrap" />
+            <TextBlock Name="customHint" FontWeight="Normal" TextWrapping="Wrap" />
+          </StackPanel>
         </Grid>
-      </Grid>
-    </Border>
-    <ScrollViewer Name="scroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-      <Grid Margin="14">
-        <Grid Name="PipeTemplateGrid" MaxWidth="1440" AutomationProperties.AutomationId="PipeTemplateGrid" />
-        <TextBlock Name="empty" Margin="14" Foreground="{DynamicResource PipeCatalogMuted}" IsVisible="False" />
-      </Grid>
-    </ScrollViewer>
-  </DockPanel>
+      </Button>
+      <WrapPanel Name="filters" ItemSpacing="10" LineSpacing="8">
+        <TextBox Name="PipeTemplateSearch" Width="300" MinHeight="40" CornerRadius="20" Padding="16,6"
+                 VerticalContentAlignment="Center" AutomationProperties.AutomationId="PipeTemplateSearch" />
+        <StackPanel Name="categories" Orientation="Horizontal" AutomationProperties.AutomationId="PipeTemplateFilter">
+          <RadioButton Classes="segment" IsChecked="True" />
+          <RadioButton Classes="segment" />
+          <RadioButton Classes="segment" />
+        </StackPanel>
+        <TextBlock Name="PipeTemplateCount" Classes="caption" AutomationProperties.AutomationId="PipeTemplateCount" />
+      </WrapPanel>
+      <Grid Name="PipeTemplateGrid" AutomationProperties.AutomationId="PipeTemplateGrid" />
+      <TextBlock Name="empty" Margin="6" Foreground="{DynamicResource ThemeMuted}" IsVisible="False" />
+    </StackPanel>
+  </ScrollViewer>
 </UserControl>

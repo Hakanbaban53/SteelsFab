@@ -7,7 +7,6 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
-using SteelsFab.Appearance;
 
 namespace SteelsFab.Pipe.Editors
 {
@@ -23,8 +22,7 @@ namespace SteelsFab.Pipe.Editors
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             Preview = preview;
-            heading.Text = PipeEditorText.PipeText("3DAssembly");
-            viewport.Child = new Border { CornerRadius = new CornerRadius(5), ClipToBounds = true, Child = preview };
+            viewport.Child = preview;
             AutomationProperties.SetName(views, PipeEditorText.PipeText("3DViewDirection"));
             views.ItemsSource = new ViewPreset[]
             {
@@ -44,24 +42,24 @@ namespace SteelsFab.Pipe.Editors
                 }
             };
             preview.OrbitChanged += () => views.SelectedIndex = 0;
-            AutomationProperties.SetName(zoomOut, PipeEditorText.PipeText("ZoomOut"));
-            AutomationProperties.SetName(zoomIn, PipeEditorText.PipeText("ZoomIn"));
+            Describe(zoomOut, PipeEditorText.PipeText("ZoomOut"));
+            Describe(zoomIn, PipeEditorText.PipeText("ZoomIn"));
             zoomOut.Click += (_, _) => preview.ZoomBy(1 / 1.18f);
             zoomIn.Click += (_, _) => preview.ZoomBy(1.18f);
-            fit.Content = PipeEditorText.PipeText("Fit");
+            Describe(fit, PipeEditorText.PipeText("Fit"));
             fit.Click += (_, _) => preview.Fit();
-            wire.Content = PipeEditorText.PipeText("Wireframe");
+            Describe(wire, PipeEditorText.PipeText("Wireframe"));
             wire.IsCheckedChanged += (_, _) => preview.SetWireframe(wire.IsChecked == true);
-            reference.Content = PipeEditorText.PipeText("OrientationGuides");
+            Describe(reference, PipeEditorText.PipeText("OrientationGuides"));
             reference.IsChecked = preview.ShowOrientation;
             AutomationProperties.SetHelpText(reference, PipeEditorText.PipeText("ShowsTheDashedRotationReferenceOn"));
             reference.IsCheckedChanged += (_, _) => preview.SetOrientation(reference.IsChecked == true);
             SetOutdated(false);
             preview.ViewChanged += UpdateOrientation;
+            // A narrow screen is a touch screen, where the mouse and Shift instructions do not apply.
+            SizeChanged += (_, e) => Classes.Set("compact", e.NewSize.Width < 500);
             UpdateOrientation();
-            SizeChanged += (_, e) => Classes.Set("short", PipeEditorLayout.ShouldUsePreviewSideTools(e.NewSize));
-            ActualThemeVariantChanged += (_, _) => ApplyPalette();
-            ApplyPalette();
+            ActualThemeVariantChanged += (_, _) => UpdatePartLegend();
 
             void UpdateOrientation()
             {
@@ -70,17 +68,10 @@ namespace SteelsFab.Pipe.Editors
             }
         }
 
-        private void ApplyPalette()
+        private static void Describe(Control control, string name)
         {
-            ThemeColors colors = new(ActualThemeVariant == ThemeVariant.Dark);
-            Resources["PipePaneSurface"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Surface));
-            Resources["PipePaneCanvas"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Canvas));
-            Resources["PipePaneBorder"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Border));
-            Resources["PipePaneInput"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Input));
-            Resources["PipePaneText"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Text));
-            Resources["PipePaneMuted"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted));
-            Resources["PipePaneAccent"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(ThemeColors.AccentFill));
-            UpdatePartLegend();
+            ToolTip.SetTip(control, name);
+            AutomationProperties.SetName(control, name);
         }
 
         internal void SetPartLegend(IEnumerable<(string Name, int Material)> parts)
@@ -96,15 +87,22 @@ namespace SteelsFab.Pipe.Editors
             foreach ((string name, int material) in parts)
             {
                 System.Drawing.Color color = PipeCatalogArt.Metal(material, dark);
-                legend.Children.Add(new StackPanel
+                Border dot = new()
                 {
-                    Orientation = Orientation.Horizontal,
-                    Margin = new Thickness(0, 5, 8, 0),
-                    Spacing = 6,
-                    Children =
+                    Width = 9,
+                    Height = 9,
+                    CornerRadius = new CornerRadius(5),
+                    Background = new SolidColorBrush(Color.FromRgb(color.R, color.G, color.B))
+                };
+                legend.Children.Add(new Border
+                {
+                    Classes = { "floating", "chip" },
+                    Margin = new Thickness(0, 0, 6, 4),
+                    Child = new StackPanel
                     {
-                        new Border { Width = 4, Background = new SolidColorBrush(Color.FromRgb(color.R, color.G, color.B)) },
-                        new TextBlock { Text = name }
+                        Orientation = Orientation.Horizontal,
+                        Spacing = 6,
+                        Children = { dot, new TextBlock { Text = name, FontSize = 11 } }
                     }
                 });
             }

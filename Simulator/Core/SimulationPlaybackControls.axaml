@@ -31,12 +31,12 @@
     <Style Selector="Button#btnPlayPause:disabled /template/ Border#Fill">
       <Setter Property="Opacity" Value="0.45" />
     </Style>
-    <Style Selector="Button.simulation-icon, CheckBox#btnMute">
+    <Style Selector="Button.round, CheckBox#btnMute">
       <Setter Property="Margin" Value="3,0" />
       <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
     </Style>
-    <Style Selector="Button.simulation-icon.active, CheckBox#btnMute:checked">
+    <Style Selector="Button.round.active, CheckBox#btnMute:checked">
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
       <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
     </Style>
@@ -83,7 +83,7 @@
     <Border Name="PlaybackFrame" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
       <Grid Name="Transport" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" RowDefinitions="Auto,Auto">
         <Button Name="btnPlayPause" Content="{DynamicResource Play}" ToolTip.Tip="{Binding $self.Content}" AutomationProperties.AutomationId="btnPlayPause" />
-        <Button Name="btnStop" Grid.Column="1" Classes="simulation-icon" ToolTip.Tip="{DynamicResource Stop}"
+        <Button Name="btnStop" Grid.Column="1" Classes="round" ToolTip.Tip="{DynamicResource Stop}"
                 AutomationProperties.Name="{DynamicResource Stop}" AutomationProperties.AutomationId="btnStop">
           <PathIcon Data="{StaticResource SimIconStop}" Width="16" Height="16" />
         </Button>
@@ -93,7 +93,7 @@
                   AutomationProperties.Name="{DynamicResource SimProgress}" ToolTip.Tip="{DynamicResource SimProgress}" />
           <DockPanel Margin="8,0">
             <TextBlock Name="PlaybackPosition" DockPanel.Dock="Right" FontSize="12" FontFamily="Consolas,monospace" FlowDirection="LeftToRight" />
-            <TextBlock Name="PlaybackStatus" Classes="simulation-caption" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock Name="PlaybackStatus" Classes="caption" AutomationProperties.LiveSetting="Polite" />
           </DockPanel>
         </StackPanel>
         <ComboBox Name="PlaybackRate" Grid.Column="3" SelectedIndex="1" HorizontalAlignment="Center" Margin="3,0"
@@ -106,7 +106,7 @@
         </ComboBox>
         <CheckBox Name="btnMute" Grid.Column="4" ToolTip.Tip="{DynamicResource Mute}" AutomationProperties.Name="{DynamicResource Mute}"
                   AutomationProperties.AutomationId="btnMute" />
-        <Button Name="PanelToggle" Grid.Column="5" Classes="simulation-icon" AutomationProperties.AutomationId="PanelToggle">
+        <Button Name="PanelToggle" Grid.Column="5" Classes="round" AutomationProperties.AutomationId="PanelToggle">
           <PathIcon Data="{StaticResource SimIconList}" Width="20" Height="20" />
         </Button>
         <CheckBox Name="chkAutoViewMode" IsVisible="False" />

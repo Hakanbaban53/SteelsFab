@@ -2031,6 +2031,12 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · Plate</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>these openings overlap. The development does not cut one branch against the other.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>the branch is wider than the body. Make its diameter smaller.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · Second pipe</value>
   </data>
@@ -2064,9 +2070,6 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · Count</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>Calculate</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>Check the bend angle, 1–64 middle sections, lengths, and bend radius.</value>
   </data>
@@ -2097,6 +2100,15 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.Copy" xml:space="preserve">
     <value>Copy</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>Create a custom pipe</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>Custom pipe</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>Size the main body and add as many branches as you need</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>Cut</value>
   </data>
@@ -2111,6 +2123,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>D2 must exceed D1 and the height must be positive.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>The development is out of date.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>Development part</value>
@@ -2130,11 +2145,11 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>Dimension diagram</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>Dimensions</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>Drag to orbit  ·  Shift + drag to pan</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>Duplicate branch</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>Each opening must fit inside the vessel length. Check L1, L2 and the branch angle.</value>
@@ -2186,6 +2201,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>Front</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>General</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · Height (mm)</value>
@@ -2289,6 +2307,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>No development for this part.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>No development yet.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>No templates match your search.</value>
   </data>
@@ -2307,23 +2328,17 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>Orientation guides</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>Parameters changed. Select Calculate to update the development.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>Part</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>Part dimensions</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>Parts</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>Paste</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>Pipe diameter (mm)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>Pipe dimensions</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>Pipe length (mm)</value>
@@ -2346,20 +2361,23 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   <data name="Pipe.Rear" xml:space="preserve">
     <value>Rear</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>Remove branch</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>Remove selected branch</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>Right-angle connection</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>This part is cut by rotating the pipe. A rotary cutting toolpath is not available yet; export it as DXF.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>Samples per turn</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>Search templates</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>Select Calculate to preview the development.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>Shared diameter (mm)</value>

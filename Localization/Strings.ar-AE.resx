@@ -1455,6 +1455,12 @@ English to Arabic translation
   <data name="Pipe.BPlate" xml:space="preserve">
     <value>B · صفيحة</value>
   </data>
+  <data name="Pipe.BranchesOverlap" xml:space="preserve">
+    <value>هاتان الفتحتان متداخلتان. الإفراد لا يقص أحد الفرعين بالنسبة للآخر.</value>
+  </data>
+  <data name="Pipe.BranchTooWide" xml:space="preserve">
+    <value>الفرع أعرض من الجسم. صغّر قطره.</value>
+  </data>
   <data name="Pipe.BSecondPipe" xml:space="preserve">
     <value>B · الأنبوب الثاني</value>
   </data>
@@ -1488,9 +1494,6 @@ English to Arabic translation
   <data name="Pipe.CCount" xml:space="preserve">
     <value>C · العدد</value>
   </data>
-  <data name="Pipe.Calculate" xml:space="preserve">
-    <value>حساب</value>
-  </data>
   <data name="Pipe.CheckTheBendAngle164" xml:space="preserve">
     <value>تحقّق من زاوية الكوع والأطوال ونصف قطر الانحناء، ومن أن عدد المقاطع الوسطى بين 1 و64.</value>
   </data>
@@ -1521,6 +1524,15 @@ English to Arabic translation
   <data name="Pipe.Copy" xml:space="preserve">
     <value>نسخ</value>
   </data>
+  <data name="Pipe.CreateCustomPipe" xml:space="preserve">
+    <value>إنشاء أنبوب مخصص</value>
+  </data>
+  <data name="Pipe.CustomPipe" xml:space="preserve">
+    <value>أنبوب مخصص</value>
+  </data>
+  <data name="Pipe.CustomPipeHint" xml:space="preserve">
+    <value>حدّد أبعاد الجسم الرئيسي وأضف ما تشاء من الفروع</value>
+  </data>
   <data name="Pipe.Cut" xml:space="preserve">
     <value>قص</value>
   </data>
@@ -1535,6 +1547,9 @@ English to Arabic translation
   </data>
   <data name="Pipe.D2MustExceedD1AndThe" xml:space="preserve">
     <value>يجب أن يتجاوز D2 قيمة D1 وأن يكون الارتفاع موجبًا.</value>
+  </data>
+  <data name="Pipe.DevelopmentOutOfDate" xml:space="preserve">
+    <value>الإفراد غير محدّث.</value>
   </data>
   <data name="Pipe.DevelopmentPart" xml:space="preserve">
     <value>قطعة الفرد</value>
@@ -1554,11 +1569,11 @@ English to Arabic translation
   <data name="Pipe.DimensionDiagram" xml:space="preserve">
     <value>مخطط الأبعاد</value>
   </data>
-  <data name="Pipe.Dimensions" xml:space="preserve">
-    <value>الأبعاد</value>
-  </data>
   <data name="Pipe.DragToOrbitShiftDragTo" xml:space="preserve">
     <value>اسحب للتدوير · Shift مع السحب للتحريك</value>
+  </data>
+  <data name="Pipe.DuplicateBranch" xml:space="preserve">
+    <value>تكرار الفرع</value>
   </data>
   <data name="Pipe.EachOpeningMustFitInsideThe" xml:space="preserve">
     <value>يجب أن تقع كل فتحة ضمن طول الوعاء. تحقّق من L1 وL2 وزاوية الفرع.</value>
@@ -1610,6 +1625,9 @@ English to Arabic translation
   </data>
   <data name="Pipe.Front" xml:space="preserve">
     <value>أمام</value>
+  </data>
+  <data name="Pipe.General" xml:space="preserve">
+    <value>عام</value>
   </data>
   <data name="Pipe.HHeightMm" xml:space="preserve">
     <value>H · الارتفاع (مم)</value>
@@ -1713,6 +1731,9 @@ English to Arabic translation
   <data name="Pipe.NoDevelopmentForThisPart" xml:space="preserve">
     <value>لا يوجد فرد لهذه القطعة.</value>
   </data>
+  <data name="Pipe.NoDevelopmentYet" xml:space="preserve">
+    <value>لا يوجد إفراد بعد.</value>
+  </data>
   <data name="Pipe.NoTemplatesMatchYourSearch" xml:space="preserve">
     <value>لا توجد قوالب تطابق البحث.</value>
   </data>
@@ -1731,23 +1752,17 @@ English to Arabic translation
   <data name="Pipe.OrientationGuides" xml:space="preserve">
     <value>أدلة الاتجاه</value>
   </data>
-  <data name="Pipe.ParametersChangedSelectCalculateToUpdate" xml:space="preserve">
-    <value>تغيّرت القيم. اختر «حساب» لتحديث الفرد.</value>
-  </data>
   <data name="Pipe.Part" xml:space="preserve">
     <value>قطعة</value>
   </data>
-  <data name="Pipe.PartDimensions" xml:space="preserve">
-    <value>أبعاد القطعة</value>
+  <data name="Pipe.Parts" xml:space="preserve">
+    <value>الأجزاء</value>
   </data>
   <data name="Pipe.Paste" xml:space="preserve">
     <value>لصق</value>
   </data>
   <data name="Pipe.PipeDiameterMm" xml:space="preserve">
     <value>قطر الأنبوب (مم)</value>
-  </data>
-  <data name="Pipe.PipeDimensions" xml:space="preserve">
-    <value>أبعاد الأنبوب</value>
   </data>
   <data name="Pipe.PipeLengthMm" xml:space="preserve">
     <value>طول الأنبوب (مم)</value>
@@ -1770,20 +1785,23 @@ English to Arabic translation
   <data name="Pipe.Rear" xml:space="preserve">
     <value>خلف</value>
   </data>
+  <data name="Pipe.RemoveBranch" xml:space="preserve">
+    <value>حذف الفرع</value>
+  </data>
   <data name="Pipe.RemoveSelectedBranch" xml:space="preserve">
     <value>إزالة الفرع المحدد</value>
   </data>
   <data name="Pipe.RightAngleConnection" xml:space="preserve">
     <value>وصلة بزاوية قائمة</value>
   </data>
+  <data name="Pipe.RotaryCutNote" xml:space="preserve">
+    <value>تُقص هذه القطعة بتدوير الأنبوب. مسار القص الدوراني غير متاح بعد؛ صدّرها بصيغة DXF.</value>
+  </data>
   <data name="Pipe.SamplesPerTurn" xml:space="preserve">
     <value>عدد العينات لكل دورة</value>
   </data>
   <data name="Pipe.SearchTemplates" xml:space="preserve">
     <value>البحث في القوالب</value>
-  </data>
-  <data name="Pipe.SelectCalculateToPreviewTheDevelopment" xml:space="preserve">
-    <value>اختر «حساب» لمعاينة الفرد.</value>
   </data>
   <data name="Pipe.SharedDiameterMm" xml:space="preserve">
     <value>القطر المشترك (مم)</value>

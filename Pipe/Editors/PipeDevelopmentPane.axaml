@@ -3,45 +3,116 @@
              xmlns:local="using:SteelsFab.Pipe.Editors"
              xmlns:geometry="using:SteelsFab.Pipe.Geometry"
              x:Class="SteelsFab.Pipe.Editors.PipeDevelopmentPane" x:ClassModifier="internal"
-             Background="{DynamicResource PipePaneSurface}" Foreground="{DynamicResource PipePaneText}">
+             FontSize="13" Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}">
   <UserControl.Styles>
-    <StyleInclude Source="PipePreviewPaneStyles.axaml" />
-    <Style Selector="Button">
-      <Setter Property="MinHeight" Value="32" />
-      <Setter Property="Background" Value="{DynamicResource PipePaneInput}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource PipePaneBorder}" />
-      <Setter Property="CornerRadius" Value="6" />
-      <Setter Property="Padding" Value="10,2" />
+    <Style Selector="ListBox#pieces ListBoxItem">
+      <Setter Property="Background" Value="{DynamicResource ThemeRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="ListBox#pieces ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
+    </Style>
+    <Style Selector="ListBox#pieces ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <!-- Positions are styles, so that a short pane can move the actions beside the pattern. -->
+    <Style Selector="StackPanel#footer">
+      <Setter Property="DockPanel.Dock" Value="Bottom" />
+      <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+    <Style Selector="Button#copyToCad">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector="Button#sendToCam">
+      <Setter Property="Grid.Column" Value="2" />
+    </Style>
+    <Style Selector=":is(UserControl).short DockPanel#layout">
+      <Setter Property="Margin" Value="4" />
+    </Style>
+    <!-- The view switcher above the pane already names it. -->
+    <Style Selector=":is(UserControl).switched TextBlock#heading">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector=":is(UserControl).short TextBlock#heading, :is(UserControl).short ListBox#pieces, :is(UserControl).short StackPanel#notes">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector=":is(UserControl).short StackPanel#footer">
+      <Setter Property="DockPanel.Dock" Value="Right" />
+      <Setter Property="Width" Value="128" />
+      <Setter Property="Margin" Value="6,0,0,0" />
+    </Style>
+    <Style Selector=":is(UserControl).short Grid#actions > Button">
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector=":is(UserControl).short Grid#actions > Button#copyToCad">
+      <Setter Property="Grid.Row" Value="1" />
+    </Style>
+    <Style Selector=":is(UserControl).short Grid#actions > Button#sendToCam">
+      <Setter Property="Grid.Row" Value="2" />
     </Style>
   </UserControl.Styles>
-  <Grid RowDefinitions="Auto,Auto,*,Auto" ColumnDefinitions="*,Auto" Margin="10">
-    <TextBlock Name="heading" FontSize="15" FontWeight="Bold" Margin="0,2,0,7" />
-    <ScrollViewer Name="Tools" HorizontalScrollBarVisibility="Disabled">
-      <WrapPanel Name="Commands">
-        <ComboBox Name="pieces" Width="158" Height="32" Margin="0,3,7,3" CornerRadius="6"
-                  Background="{DynamicResource PipePaneInput}" BorderBrush="{DynamicResource PipePaneBorder}"
-                  AutomationProperties.AutomationId="DevelopmentPart">
-          <ComboBox.ItemTemplate>
-            <DataTemplate x:DataType="geometry:PipeDevelopment">
-              <TextBlock Text="{CompiledBinding Name}" />
-            </DataTemplate>
-          </ComboBox.ItemTemplate>
-        </ComboBox>
-        <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,3,4,3">
-          <Button Name="zoomOut" MinWidth="32" Content="−" />
-          <Button Name="zoomIn" MinWidth="32" Content="+" />
-          <Button Name="fit" AutomationProperties.AutomationId="FitDevelopment" />
-        </StackPanel>
-        <Button Name="export" Margin="0,3,4,3" AutomationProperties.AutomationId="ExportDevelopment" />
-        <Button Name="copyToCad" Margin="0,3,4,3" IsVisible="False" />
-        <Button Name="sendToCam" Margin="0,3,4,3" IsVisible="False" />
-      </WrapPanel>
-    </ScrollViewer>
-    <Border Classes="preview-frame" Grid.Row="2" Padding="3" CornerRadius="8" BorderThickness="1"
-            Background="{DynamicResource PipePaneCanvas}" BorderBrush="{DynamicResource PipePaneBorder}">
-      <local:PipeDevelopmentView Name="View" />
+  <DockPanel Name="layout" Margin="12,8,12,12">
+    <TextBlock Name="heading" DockPanel.Dock="Top" FontSize="15" FontWeight="Bold" Margin="0,0,0,8" />
+    <ListBox Name="pieces" DockPanel.Dock="Top" Margin="0,0,0,8" Padding="0,0,0,4" Background="Transparent" BorderThickness="0"
+             ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+             AutomationProperties.AutomationId="DevelopmentPart">
+      <ListBox.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+      </ListBox.ItemsPanel>
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="geometry:PipeDevelopment">
+          <TextBlock Text="{CompiledBinding Name}" />
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel Name="footer" Spacing="6">
+      <StackPanel Name="notes" Spacing="6">
+        <TextBlock Name="status" Classes="caption" TextWrapping="Wrap" />
+        <TextBlock Name="rotaryNote" Classes="caption" TextWrapping="Wrap" IsVisible="False" />
+      </StackPanel>
+      <Grid Name="actions" ColumnDefinitions="*,*,1.6*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8">
+        <Button Name="export" Classes="pill" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="ExportDevelopment">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <PathIcon Data="{DynamicResource IconExport}" Width="15" Height="15" />
+            <TextBlock Text="DXF" />
+          </StackPanel>
+        </Button>
+        <Button Name="copyToCad" Classes="pill" HorizontalAlignment="Stretch" IsVisible="False">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <PathIcon Data="{DynamicResource IconCopy}" Width="15" Height="15" />
+            <TextBlock Text="CAD" />
+          </StackPanel>
+        </Button>
+        <Button Name="sendToCam" Classes="pill primary" HorizontalAlignment="Stretch" IsVisible="False" />
+      </Grid>
+    </StackPanel>
+    <Border CornerRadius="14" BorderThickness="1" ClipToBounds="True" BorderBrush="{DynamicResource ThemeBorder}">
+      <Grid>
+        <local:PipeDevelopmentView Name="View" />
+        <Border Classes="floating" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Padding="3">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button Name="zoomOut" Classes="round small">
+              <PathIcon Data="{DynamicResource IconMinus}" Width="16" Height="16" />
+            </Button>
+            <Button Name="zoomIn" Classes="round small">
+              <PathIcon Data="{DynamicResource IconPlus}" Width="16" Height="16" />
+            </Button>
+            <Button Name="fit" Classes="round small" AutomationProperties.AutomationId="FitDevelopment">
+              <PathIcon Data="{DynamicResource IconFit}" Width="16" Height="16" />
+            </Button>
+          </StackPanel>
+        </Border>
+      </Grid>
     </Border>
-    <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Name="status" Foreground="{DynamicResource PipePaneMuted}" Margin="0,7,0,0"
-               TextTrimming="CharacterEllipsis" />
-  </Grid>
+  </DockPanel>
 </UserControl>

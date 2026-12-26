@@ -1,4 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StyleInclude Source="avares://SteelsFab.CadCam/Shared/Appearance/Overlays.axaml" />
   <Styles.Resources>
     <StreamGeometry x:Key="SimIconPlay">M 7,4 L 20,12 7,20 Z</StreamGeometry>
     <StreamGeometry x:Key="SimIconPause">M 6,4 H 10 V 20 H 6 Z M 14,4 H 18 V 20 H 14 Z</StreamGeometry>
@@ -6,7 +7,6 @@
     <StreamGeometry x:Key="SimIconSound">M 3,9 H 7 L 13,4 V 20 L 7,15 H 3 Z M 15,8 C 18,9.5 18,14.5 15,16 V 14 C 16.3,13 16.3,11 15,10 Z M 15,3.5 C 23,5.5 23,18.5 15,20.5 V 18.5 C 20,16.5 20,7.5 15,5.5 Z</StreamGeometry>
     <StreamGeometry x:Key="SimIconMuted">M 3,9 H 7 L 13,4 V 20 L 7,15 H 3 Z M 15,9.5 L 16.5,8 19,10.5 21.5,8 23,9.5 20.5,12 23,14.5 21.5,16 19,13.5 16.5,16 15,14.5 17.5,12 Z</StreamGeometry>
     <StreamGeometry x:Key="SimIconList">M 3,5 H 5 V 7 H 3 Z M 8,5 H 21 V 7 H 8 Z M 3,11 H 5 V 13 H 3 Z M 8,11 H 21 V 13 H 8 Z M 3,17 H 5 V 19 H 3 Z M 8,17 H 21 V 19 H 8 Z</StreamGeometry>
-    <StreamGeometry x:Key="SimIconFit">M 3,3 H 9 V 5 H 5 V 9 H 3 Z M 15,3 H 21 V 9 H 19 V 5 H 15 Z M 3,15 H 5 V 19 H 9 V 21 H 3 Z M 19,15 H 21 V 21 H 15 V 19 H 19 Z</StreamGeometry>
     <ControlTheme x:Key="SimulationProgressTrack" TargetType="RepeatButton">
       <Setter Property="Focusable" Value="False" />
       <Setter Property="Template">
@@ -19,36 +19,6 @@
     </ControlTheme>
   </Styles.Resources>
 
-  <Style Selector="Button.simulation-icon">
-    <Setter Property="Width" Value="44" />
-    <Setter Property="Height" Value="44" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource ThemeText}" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Border Name="Round" CornerRadius="22" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent">
-          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Border>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="Button.simulation-icon:pointerover /template/ Border#Round">
-    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
-  </Style>
-  <Style Selector="Button.simulation-icon:pressed /template/ Border#Round">
-    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
-  </Style>
-  <Style Selector="Button.simulation-icon:focus-visible /template/ Border#Round">
-    <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
-  </Style>
-  <Style Selector="Button.simulation-icon:disabled">
-    <Setter Property="Foreground" Value="{DynamicResource ThemeDisabled}" />
-  </Style>
-  <Style Selector="TextBlock.simulation-caption">
-    <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}" />
-    <Setter Property="FontSize" Value="11" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-  </Style>
   <Style Selector="Button.simulation-action">
     <Setter Property="MinHeight" Value="36" />
     <Setter Property="Padding" Value="10,4" />
@@ -87,25 +57,5 @@
   </Style>
   <Style Selector="Slider.simulation-slider /template/ Thumb:pointerover /template/ Border#Handle">
     <Setter Property="BorderBrush" Value="{DynamicResource ThemeText}" />
-  </Style>
-  <Style Selector="RadioButton.simulation-choice">
-    <Setter Property="MinWidth" Value="48" />
-    <Setter Property="MinHeight" Value="36" />
-    <Setter Property="Padding" Value="7,3" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Border Name="Segment" Background="Transparent" CornerRadius="18" Padding="{TemplateBinding Padding}">
-          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Border>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="RadioButton.simulation-choice:pointerover /template/ Border#Segment">
-    <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
-  </Style>
-  <Style Selector="RadioButton.simulation-choice:checked /template/ Border#Segment">
-    <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
-    <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeAccent}" />
-    <Setter Property="TextElement.FontWeight" Value="SemiBold" />
   </Style>
 </Styles>
