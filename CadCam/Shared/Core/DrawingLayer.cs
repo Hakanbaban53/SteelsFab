@@ -107,20 +107,21 @@ namespace SteelsFab.CadCam.Shared.Core
                 return;
             }
             List<IDrawObject> removed = [.. drawobjects];
-            if (removed.Count != 0)
+            if (removed.Count == 0)
             {
-                if (removed.Count == 1)
-                {
-                    DeleteObject(removed[0]);
-                    return;
-                }
-                RemoveGeometries(removed);
-                RemoveAllFromTree([.. removed]);
-                ClearDrawingObjectsLayerReference(removed);
-                mlstIdrawObjects = [.. mlstIdrawObjects.Except(removed)];
-                SelectedObjects = [.. SelectedObjects.Except(removed)];
-                IsDirty = true;
+                return;
             }
+            if (removed.Count == 1)
+            {
+                DeleteObject(removed[0]);
+                return;
+            }
+            RemoveGeometries(removed);
+            RemoveAllFromTree([.. removed]);
+            ClearDrawingObjectsLayerReference(removed);
+            mlstIdrawObjects = [.. mlstIdrawObjects.Except(removed)];
+            SelectedObjects = [.. SelectedObjects.Except(removed)];
+            IsDirty = true;
         }
 
         public void DeleteSelectedObjects(UndoRedoBuffer undoRedoBuffer)
@@ -241,13 +242,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 int count = drawObjects.Count;
                 RTreeNode[] nodes = new RTreeNode[count];
-                _ = Parallel.For(0, count, index =>
-                {
-                    IDrawObject drawObject = drawObjects[index];
-                    Envelope envelope = drawObject.GetEnvelope();
-                    RTreeNode rTreeNode = new(drawObject, envelope);
-                    nodes[index] = rTreeNode;
-                });
+                _ = Parallel.For(0, count, index => nodes[index] = new RTreeNode(drawObjects[index], drawObjects[index].GetEnvelope()));
                 RTree.Insert(nodes);
             }
         }
@@ -277,7 +272,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         private void TrackSelection(IDrawObject drawObject)
         {
-            if (drawObject.IsSelected && !SelectedObjects.Contains(drawObject))
+            if (drawObject.IsSelected)
             {
                 _ = SelectedObjects.Add(drawObject);
             }
