@@ -2,9 +2,11 @@ using SteelsFab.Data;
 using SteelsFab.CadCam.Shared.Core;
 using System;
 using System.Globalization;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using SteelsFab.CadCam.Shared.Graphics.Scene3D;
 
@@ -13,6 +15,8 @@ namespace SteelsFab.Simulator.Core
     internal partial class SimulationWorkspace : UserControl
     {
         private bool? inspectorOpen;
+        private bool drawerExpanded;
+        private (double Pointer, double Height)? drawerDrag;
 
         public SimulationWorkspace()
         {
@@ -22,6 +26,9 @@ namespace SteelsFab.Simulator.Core
             Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument().ConfigureAwait(true);
             SizeChanged += (_, _) => UpdateLayoutForSize();
             PlaybackControls.PanelToggle.Click += (_, _) => ToggleInspector();
+            PlaybackControls.DrawerHandle.PointerPressed += DrawerHandle_PointerPressed;
+            PlaybackControls.DrawerHandle.PointerMoved += DrawerHandle_PointerMoved;
+            PlaybackControls.DrawerHandle.PointerCaptureLost += (_, _) => FinishDrawerDrag();
         }
 
         internal bool IsCompact { get; private set; }
@@ -106,17 +113,20 @@ namespace SteelsFab.Simulator.Core
             bool shortWorkspace = height < 420;
             Inspector.IsVisible = isOpen;
             mainGrid.ColumnDefinitions[1].Width = new GridLength(!belowViewport && isOpen ? (IsCompact ? 236 : width < 920 ? 260 : 310) : 0);
-            mainGrid.RowDefinitions[3].Height = new GridLength(belowViewport && isOpen ? Math.Min(235, Math.Max(128, height * 0.34)) : 0);
             Grid.SetRow(Inspector, belowViewport ? 3 : 1);
             Grid.SetColumn(Inspector, belowViewport ? 0 : 1);
             Grid.SetColumnSpan(Inspector, belowViewport ? 2 : 1);
-            Inspector.InspectorFrame.BorderThickness = belowViewport ? new Thickness(0, 1, 0, 0) : new Thickness(1, 0, 0, 0);
-            PlaybackControls.Classes.Set("compact", IsCompact);
+            Inspector.InspectorFrame.BorderThickness = belowViewport ? default : new Thickness(1, 0, 0, 0);
+            Inspector.Height = !belowViewport ? double.NaN : drawerExpanded ? FullDrawerHeight : HalfDrawerHeight;
+            PlaybackControls.DrawerHandle.IsVisible = belowViewport && PlaybackControls.IsVisible;
             PlaybackControls.Classes.Set("short", shortWorkspace);
-            PlaybackControls.PlaybackStatus.IsVisible = !IsCompact;
+            PlaybackControls.SetLayout(IsCompact);
             Viewport.PlannedTraceLegend.Margin = new Thickness(0, 0, IsCompact ? 12 : ViewportGizmos.CubeSize, 13);
-            Header.SetLayout(width < 700, shortWorkspace);
-            PlaybackControls.PanelToggle.Content = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
+            Header.SetLayout(shortWorkspace);
+            object? panelLabel = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
+            ToolTip.SetTip(PlaybackControls.PanelToggle, panelLabel);
+            PlaybackControls.PanelToggle.Classes.Set("active", isOpen);
+            Avalonia.Automation.AutomationProperties.SetName(PlaybackControls.PanelToggle, panelLabel as string);
             if (wasCompact != IsCompact)
             {
                 LayoutModeChanged?.Invoke(IsCompact);
@@ -126,6 +136,57 @@ namespace SteelsFab.Simulator.Core
         private void ToggleInspector()
         {
             inspectorOpen = !Inspector.IsVisible;
+            drawerExpanded = false;
+            UpdateLayoutForSize();
+        }
+
+        private double HalfDrawerHeight => Math.Clamp(Bounds.Height * 0.38, 128, 300);
+
+        private double FullDrawerHeight => Math.Max(HalfDrawerHeight, Bounds.Height - Header.Bounds.Height - PlaybackControls.Bounds.Height);
+
+        private double DrawerHeight => Inspector.IsVisible ? Inspector.Height : 0;
+
+        private void DrawerHandle_PointerPressed(object? sender, PointerPressedEventArgs e)
+        {
+            if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            {
+                return;
+            }
+
+            drawerDrag = (e.GetPosition(this).Y, DrawerHeight);
+            e.Pointer.Capture(PlaybackControls.DrawerHandle);
+            e.Handled = true;
+        }
+
+        private void DrawerHandle_PointerMoved(object? sender, PointerEventArgs e)
+        {
+            if (drawerDrag is not { } drag)
+            {
+                return;
+            }
+
+            double height = Math.Clamp(drag.Height + drag.Pointer - e.GetPosition(this).Y, 0, FullDrawerHeight);
+            Inspector.Height = height;
+            Inspector.IsVisible = height > 0;
+        }
+
+        // Releasing the handle settles the drawer closed, half open or covering the view. A tap opens or closes it.
+        private void FinishDrawerDrag()
+        {
+            if (drawerDrag is not { } drag)
+            {
+                return;
+            }
+
+            drawerDrag = null;
+            const double tap = 8, slack = 40;
+            double current = DrawerHeight;
+            double[] stops = [0, HalfDrawerHeight, FullDrawerHeight];
+            double target = Math.Abs(current - drag.Height) < tap ? (drag.Height > 0 ? 0 : stops[1])
+                : current > drag.Height ? stops.First(stop => stop >= current - slack)
+                : stops.Last(stop => stop <= current + slack);
+            inspectorOpen = target > 0;
+            drawerExpanded = target > stops[1];
             UpdateLayoutForSize();
         }
     }

@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 
 namespace SteelsFab.Simulator.Core
@@ -10,11 +9,9 @@ namespace SteelsFab.Simulator.Core
             InitializeComponent();
         }
 
-        internal void SetLayout(bool compactMetadata, bool shortHeader)
+        internal void SetLayout(bool shortHeader)
         {
             Classes.Set("short", shortHeader);
-            DockPanel.SetDock(HeaderMetadata, compactMetadata ? Dock.Bottom : Dock.Right);
-            HeaderMetadata.Margin = compactMetadata && !shortHeader ? new Thickness(0, 5, 0, 0) : default;
         }
     }
 }
