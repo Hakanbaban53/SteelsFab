@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     bool outerCloseShapeLeadPoint = GetOuterCloseShapeLeadPoint(bevelCuttingType0, drawObjects, startIndex, closeShapeTool, closeShape, nestedShapes, ref leadPoint, ref isAllowedToValidate, ref leadRejected, canUseAlternativeLeadSettings, leadLocationStrategy0, tryLeadAt0, useFallback: false);
                     if (moveOnly && outerCloseShapeLeadPoint)
                     {
-                        List<IDrawObject>? thirdDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, bool3: false);
+                        List<IDrawObject>? thirdDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, isPreview: false);
                         if (thirdDrawObjects == null)
                         {
                             outerCloseShapeLeadPoint = false;
@@ -243,7 +243,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         placed = GetOuterCloseShapeLeadPoint(bevelCuttingType0, drawObjects, otherDrawObjectIndex, closeShapeTool, closeShape, nestedShapes, ref leadPoint, ref isAllowedToValidate, ref leadRejected, canUseAlternativeLeadSettings, leadLocationStrategy0, tryLeadAt0);
                         if (moveOnly && placed)
                         {
-                            List<IDrawObject>? fourthDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, bool3: false);
+                            List<IDrawObject>? fourthDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, isPreview: false);
                             if (fourthDrawObjects == null)
                             {
                                 placed = false;
@@ -1676,7 +1676,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint4.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
                         if (hasSideAndBevelTransition)
                         {
-                            List<IDrawObject>? thirdDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint4.DrawObjects, leadPoint4.CuttingDirection, isOuterShape: true, bool3: false);
+                            List<IDrawObject>? thirdDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint4.DrawObjects, leadPoint4.CuttingDirection, isOuterShape: true, isPreview: false);
                             if (thirdDrawObjects == null)
                             {
                                 isValidLeadInOutPoints = false;
@@ -1838,7 +1838,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (hasSideAndBevelTransition && updated)
             {
-                _ = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint.DrawObjects, leadPoint.LeadCuttingDirection.ManualCuttingDirection, isOuterShape: true, bool3: false) ?? throw new LeadPointFailedException();
+                _ = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint.DrawObjects, leadPoint.LeadCuttingDirection.ManualCuttingDirection, isOuterShape: true, isPreview: false) ?? throw new LeadPointFailedException();
             }
             MOldLeadPoint = null;
             return updated;
@@ -2262,12 +2262,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                                                 leadOutArcCenterPoint = HitUtil.LineEndpoint(leadPoint1.LiloPointOnShape, ConversionHelper.DegressToRadians(shapeAngle2 - 90.0), leadOutRadius, bool0: false);
                                             }
                                             double arcOutBaseAngle = LineHelper.LineAngle(leadOutArcCenterPoint, leadPoint1.LiloPointOnShape);
-                                            double num13 = arcOutBaseAngle + arcOutSweep;
+                                            double secondLeadOutSweepAngle = arcOutBaseAngle + arcOutSweep;
                                             if (leadPoint1.LeadCuttingDirection.ManualCuttingDirection != leadPoint1.CuttingDirection)
                                             {
-                                                num13 = arcOutBaseAngle - arcOutSweep;
+                                                secondLeadOutSweepAngle = arcOutBaseAngle - arcOutSweep;
                                             }
-                                            leadPoint1.LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, leadOutRadius, num13, bool0: true);
+                                            leadPoint1.LeadOutPoint = CircleHelper.PointOnCircle(leadOutArcCenterPoint, leadOutRadius, secondLeadOutSweepAngle, bool0: true);
                                             leadPoint1.LeadOutArcCenterPoint = leadOutArcCenterPoint;
                                         }
                                     }
@@ -3161,7 +3161,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint1.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
                         if (hasSideAndBevelTransition)
                         {
-                            List<IDrawObject>? fourthDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, isOuterShape: true, bool3: false);
+                            List<IDrawObject>? fourthDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint1.DrawObjects, leadPoint1.CuttingDirection, isOuterShape: true, isPreview: false);
                             if (fourthDrawObjects is not null && isValidLeadInOutPoints)
                             {
                                 leadPoint1.DrawObjects.Clear();
@@ -3325,7 +3325,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 bool placed = false;
                 if ((placed = TrySetBevelOuterLeads(bevelCuttingType0, drawObjects, thirdDrawObjectIndex, startPoint, contour, contourToReorder, nestedShapes, ref leadPoint, ref isAllowedToValidate, ref leadRejected, canUseAlternativeLeadSettings, moveOnly, onMove: onMove)) && (drawObjects.Count != 1 || drawObjects[0].ObjectType != CommonEnums.EShape.Circle))
                 {
-                    placed = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: true, hasPartialBevel: false, bool4: false);
+                    placed = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: true, hasPartialBevel: false, isPreview: false);
                 }
                 if (!placed)
                 {
@@ -3482,7 +3482,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (updated)
                 {
                     isCircle = drawObjects.Count == 1 && drawObjects[0].ObjectType == CommonEnums.EShape.Circle;
-                    updated = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: true, hasPartialBevel: false, bool4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: true, hasPartialBevel: false, bool4: false);
+                    updated = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: true, hasPartialBevel: false, isPreview: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: true, hasPartialBevel: false, isPreview: false);
                 }
                 ClearSavedEdgeEndpoints();
                 MOldLeadPoint = null;
@@ -3616,7 +3616,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             MOldLeadPoint = null;
             if (useFallback && placed)
             {
-                List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, bool3: false);
+                List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, isPreview: false);
                 if (list is not null && placed)
                 {
                     leadPoint.DrawObjects.Clear();
@@ -4101,7 +4101,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 list.AddRange(contourToReorder.CloseShapeParam.DrawingObjects.Take(num));
                 leadPoint.DrawObjects.Clear();
                 leadPoint.DrawObjects.AddRange(list);
-                updated = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: false, hasPartialBevel: false, bool4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: false, hasPartialBevel: false, bool4: false);
+                updated = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: false, hasPartialBevel: false, isPreview: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, updateLeadPointInput0.BevelType, isOuterShape: false, hasPartialBevel: false, isPreview: false);
                 if (!updated)
                 {
                     RestoreSavedEdgeEndpoints(firstDrawObjects);
@@ -4232,7 +4232,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             isValid = !flag || LeadValidationHelper.IsValidLeadInOutPoints(contour, ref leadPoint, allowIntersection: false);
             if (isValid && hasNoIntersection)
             {
-                List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, bool3: false);
+                List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: true, isPreview: false);
                 if (list is not null && isValid)
                 {
                     leadPoint.DrawObjects.Clear();
@@ -5437,7 +5437,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             double leadInLength = 0.0;
             double leadOutRadius = 0.0;
             double leadOutLength = 0.0;
-            double value6 = 0.0;
+            double oldLeadOutRadius = 0.0;
             double leadOutAngle2 = 0.0;
             if (useAlternativeSettings)
             {
@@ -5457,7 +5457,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> drawingObjects = contour.CloseShapeParam.DrawingObjects;
             if (leadPoint.IsModified)
             {
-                GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint, drawingObjects, ref leadInRadius, ref leadInLength, ref leadInLength2, ref value6, ref leadOutRadius, ref leadOutLength, ref secondLeadOutLength, ref leadOutAngle2);
+                GetLeadInOutObjectValuesFromOldLeadPoint(leadPoint, drawingObjects, ref leadInRadius, ref leadInLength, ref leadInLength2, ref oldLeadOutRadius, ref leadOutRadius, ref leadOutLength, ref secondLeadOutLength, ref leadOutAngle2);
             }
             UnitPoint unitPoint = CuttingOrderHelper.GetCornerPointByStrategy(leadLocationStrategy, curve);
             if (unitPoint == UnitPoint.Empty)
@@ -6094,7 +6094,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     if (hasSideAndBevelTransition && flag)
                     {
-                        List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: false, bool3: false);
+                        List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint.DrawObjects, leadPoint.CuttingDirection, isOuterShape: false, isPreview: false);
                         if (list is not null && flag)
                         {
                             leadPoint.DrawObjects.Clear();
@@ -6853,12 +6853,12 @@ namespace SteelsFab.CadCam.CAM.Lead
                             double leadInBaseAngle = LineHelper.LineAngle(leadInArcCenterPoint, secondLeadPoint.LiloPointOnShape);
                             if (leadInLength != 0.0 && leadInRadius != 0.0)
                             {
-                                double num10 = leadInBaseAngle - leadInSweep;
+                                double secondLeadInSweepAngle = leadInBaseAngle - leadInSweep;
                                 if (secondLeadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                                 {
-                                    num10 = leadInBaseAngle + leadInSweep;
+                                    secondLeadInSweepAngle = leadInBaseAngle + leadInSweep;
                                 }
-                                secondLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadInArcCenterPoint, leadInRadius, num10, bool0: true);
+                                secondLeadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadInArcCenterPoint, leadInRadius, secondLeadInSweepAngle, bool0: true);
                                 secondLeadPoint.LeadInArcCenterPoint = leadInArcCenterPoint;
                             }
                             else
@@ -10656,7 +10656,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2));
                         leadPoint.DrawObjects.Clear();
                         leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                        if (flag = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape: true, hasPartialBevel: false, bool4: false))
+                        if (flag = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape: true, hasPartialBevel: false, isPreview: false))
                         {
                             break;
                         }
@@ -10781,7 +10781,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2));
                 leadPoint.DrawObjects.Clear();
                 leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                if (!(_ = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape: true, hasPartialBevel: false, bool4: false)))
+                if (!(_ = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape: true, hasPartialBevel: false, isPreview: false)))
                 {
                     if (lineAngle == 315.0)
                     {
@@ -11029,7 +11029,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(otherDrawObjects);
                             leadPoint.DrawObjects.Clear();
                             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                            if (!(isStraightValid = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, bool4: false)))
+                            if (!(isStraightValid = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, isPreview: false)))
                             {
                                 ArgumentNullException.ThrowIfNull(contour);
                                 contourToReorder.CloseShapeParam.DrawingObjects.Clear();
@@ -11173,7 +11173,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(list);
                             leadPoint.DrawObjects.Clear();
                             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                            if (!(isBisectorValid = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, bool4: false)))
+                            if (!(isBisectorValid = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, isPreview: false)))
                             {
                                 ArgumentNullException.ThrowIfNull(contour);
                                 contourToReorder.CloseShapeParam.DrawingObjects.Clear();
@@ -11276,7 +11276,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             contourToReorder.CloseShapeParam.DrawingObjects.AddRange(fourthDrawObjects);
                             leadPoint.DrawObjects.Clear();
                             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                            if (!(isPolyValid = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, bool4: false)))
+                            if (!(isPolyValid = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, isPreview: false)))
                             {
                                 if (j == 315)
                                 {
@@ -11404,7 +11404,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                             leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
                             if (flag)
                             {
-                                if (!(flag = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, bool4: false)))
+                                if (!(flag = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, isPreview: false)))
                                 {
                                     if (startAngle == 315.0)
                                     {
@@ -11586,7 +11586,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 list.AddRange(contourToReorder.CloseShapeParam.DrawingObjects.Take(num));
                 leadPoint.DrawObjects.Clear();
                 leadPoint.DrawObjects.AddRange(list);
-                if (!(placed = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, bool4: false)))
+                if (!(placed = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, bevelCuttingType0, isOuterShape: false, hasPartialBevel: false, isPreview: false)))
                 {
                     RestoreSavedEdgeEndpoints(drawObjects);
                     contourToReorder.CloseShapeParam.DrawingObjects.Clear();
@@ -11691,8 +11691,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (leadOutLength != 0.0 && leadOutRadius != 0.0)
                 {
                     LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(precedingCurve, bool0: false);
-                    double num6 = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0 - 45.0;
-                    double leadOutDirection = num6;
+                    double leadOutAngle = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0 - 45.0;
+                    double leadOutDirection = leadOutAngle;
                     leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, leadOutDirection, bool0: true);
                     leadPoint.LeadOutLength = leadOutLength;
                     leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
@@ -11826,8 +11826,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 else
                 {
                     LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(precedingCurve, bool0: false);
-                    double num7 = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0 - 45.0;
-                    double leadOutDirection = num7;
+                    double leadOutAngle = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0 - 45.0;
+                    double leadOutDirection = leadOutAngle;
                     leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, leadOutDirection, bool0: true);
                     leadPoint.LeadOutLength = leadOutLength;
                     leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
@@ -11946,8 +11946,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (arcLeadInLength != 0.0 && leadInRadius != 0.0)
                 {
                     LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(edgeCurve, bool0: true);
-                    double num7 = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0;
-                    double leadInDirection = num7;
+                    double leadInAngle = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0;
+                    double leadInDirection = leadInAngle;
                     leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, leadInDirection, bool0: true);
                     leadPoint.LeadInLength = leadInLength;
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
@@ -12041,8 +12041,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (leadInLength != 0.0 && leadInRadius != 0.0)
                 {
                     LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(edgeCurve, bool0: true);
-                    double num5 = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0;
-                    double leadInDirection = num5;
+                    double leadInAngle = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0;
+                    double leadInDirection = leadInAngle;
                     leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, leadInDirection, bool0: true);
                     leadPoint.LeadInLength = leadInLength;
                     leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
@@ -12055,8 +12055,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 if (leadOutLength != 0.0 && leadOutRadius != 0.0)
                 {
                     LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(precedingCurve, bool0: false);
-                    double num7 = lineSegmentFragmentFromCurve2.LineParam.Angle + 90.0 - 45.0;
-                    double leadOutDirection = num7;
+                    double leadOutAngle = lineSegmentFragmentFromCurve2.LineParam.Angle + 90.0 - 45.0;
+                    double leadOutDirection = leadOutAngle;
                     leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, leadOutDirection, bool0: true);
                     leadPoint.LeadOutLength = leadOutLength;
                     leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
@@ -12336,7 +12336,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         contourToReorder.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam2));
                         leadPoint.DrawObjects.Clear();
                         leadPoint.DrawObjects.AddRange(contourToReorder.CloseShapeParam.DrawingObjects);
-                        if (flag = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape: false, hasPartialBevel: false, bool4: false))
+                        if (flag = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape: false, hasPartialBevel: false, isPreview: false))
                         {
                             break;
                         }

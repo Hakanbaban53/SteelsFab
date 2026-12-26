@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.CAM.Parts
     internal static class PartPanelHelper
     {
 
-        public static SinglePartInfo? CreateSinglePart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, int totalParts, string title, string data, string drawingFillColor, ExtraInfo extraInfo0, bool bool0 = true)
+        public static SinglePartInfo? CreateSinglePart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, int totalParts, string title, string data, string drawingFillColor, ExtraInfo extraInfo0, bool isMirrored = true)
         {
             SinglePartInfo singlePartInfo = new();
             camshapeTool0 ??= StaticCanvas.GetCamShapeFromFile(data);
@@ -28,7 +28,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 camshapeTool0.UpdateMeasurements();
                 Configuration configuration = Configuration.GetConfiguration();
                 CAMShapeTool? cAMShapeTool = camshapeTool0;
-                if (bool0)
+                if (isMirrored)
                 {
                     cAMShapeTool = (camshapeTool1 != null) ? ((CAMShapeTool)camshapeTool1.Clone()) : (camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer) as CAMShapeTool);
                 }
@@ -53,7 +53,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return singlePartInfo;
         }
 
-        public static SinglePartInfo? CreateSinglePart(int totalParts, string title, string data, CAMShapeTool? camshapeTool0, string? drawingFillColor, bool bool0 = true)
+        public static SinglePartInfo? CreateSinglePart(int totalParts, string title, string data, CAMShapeTool? camshapeTool0, string? drawingFillColor, bool isMirrored = true)
         {
             SinglePartInfo singlePartInfo = new();
             camshapeTool0 ??= StaticCanvas.GetCamShapeFromFile(data);
@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 camshapeTool0.UpdateMeasurements();
                 Configuration configuration = Configuration.GetConfiguration();
                 CAMShapeTool? cAMShapeTool = camshapeTool0;
-                if (bool0)
+                if (isMirrored)
                 {
                     cAMShapeTool = (CAMShapeTool?)camshapeTool0.Offset(configuration.CuttingOffset / 2.0, isInsideOffset: false, camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
                 }
@@ -193,12 +193,12 @@ namespace SteelsFab.CadCam.CAM.Parts
             IEnumerable<CAMShapeTool> enumerable = shapes.Distinct(new CAMShapeToolDataComparer());
             foreach (CAMShapeTool item in enumerable)
             {
-                string? text6 = Convert.ToString(item.Data, System.Globalization.CultureInfo.CurrentCulture);
-                IPartInfo? partInfoFromData = GetPartInfoFromData(text6, wpfcamCanvas0);
+                string? data = Convert.ToString(item.Data, System.Globalization.CultureInfo.CurrentCulture);
+                IPartInfo? partInfoFromData = GetPartInfoFromData(data, wpfcamCanvas0);
                 if (partInfoFromData != null)
                 {
                     if (partInfoFromData.RemainingParts < shapes.Count(camShape =>
-                        Convert.ToString(camShape.Data, System.Globalization.CultureInfo.CurrentCulture) == text6))
+                        Convert.ToString(camShape.Data, System.Globalization.CultureInfo.CurrentCulture) == data))
                     {
                         return false;
                     }
@@ -259,15 +259,15 @@ namespace SteelsFab.CadCam.CAM.Parts
                 DrawingFillColor = camshapeTool0.DrawingFillColor
             };
             int num = -1;
-            foreach (KeyValuePair<IPartInfo, int> item2 in dictionary)
+            foreach (KeyValuePair<IPartInfo, int> partEntry in dictionary)
             {
-                if (item2.Key != null)
+                if (partEntry.Key != null)
                 {
-                    IPartInfo key = item2.Key;
-                    int num2 = (key.RemainingParts + item2.Value) / item2.Value;
-                    if (num > num2 || num == -1)
+                    IPartInfo key = partEntry.Key;
+                    int possibleCount = (key.RemainingParts + partEntry.Value) / partEntry.Value;
+                    if (num > possibleCount || num == -1)
                     {
-                        num = num2;
+                        num = possibleCount;
                     }
                 }
             }
@@ -275,10 +275,10 @@ namespace SteelsFab.CadCam.CAM.Parts
             return connectedPartInfo;
         }
 
-        public static CommonCutPartInfo CreateCommonCutPart(CAMShapeTool camshapeTool0, IReadOnlyList<object?> list0, List<CommonCutType> commonCutTypes, CamCanvas wpfcamCanvas0)
+        public static CommonCutPartInfo CreateCommonCutPart(CAMShapeTool camshapeTool0, IReadOnlyList<object?> dataValues, List<CommonCutType> commonCutTypes, CamCanvas wpfcamCanvas0)
         {
             Dictionary<IPartInfo, int> dictionary = [];
-            foreach (string? item in list0.Cast<string?>())
+            foreach (string? item in dataValues.Cast<string?>())
             {
                 IPartInfo? partInfoFromData = GetPartInfoFromData(item, wpfcamCanvas0);
                 if (partInfoFromData != null)
@@ -301,15 +301,15 @@ namespace SteelsFab.CadCam.CAM.Parts
                 CommonCutTypes = commonCutTypes
             };
             int num = -1;
-            foreach (KeyValuePair<IPartInfo, int> item2 in dictionary)
+            foreach (KeyValuePair<IPartInfo, int> partEntry in dictionary)
             {
-                if (item2.Key != null)
+                if (partEntry.Key != null)
                 {
-                    IPartInfo key = item2.Key;
-                    int num2 = key.RemainingParts / item2.Value;
-                    if (num > num2 || num == -1)
+                    IPartInfo key = partEntry.Key;
+                    int possibleCount = key.RemainingParts / partEntry.Value;
+                    if (num > possibleCount || num == -1)
                     {
-                        num = num2;
+                        num = possibleCount;
                     }
                 }
             }
@@ -330,10 +330,10 @@ namespace SteelsFab.CadCam.CAM.Parts
                 if (parentPart.Key != null)
                 {
                     IPartInfo key = parentPart.Key;
-                    int num2 = key.RemainingParts / parentPart.Value;
-                    if (num > num2 || num == -1)
+                    int possibleCount = key.RemainingParts / parentPart.Value;
+                    if (num > possibleCount || num == -1)
                     {
-                        num = num2;
+                        num = possibleCount;
                     }
                 }
             }
@@ -412,7 +412,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return true;
         }
 
-        public static void LoadPartsToCamCanvas(IReadOnlyList<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0, bool bool0 = true)
+        public static void LoadPartsToCamCanvas(IReadOnlyList<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0, bool isReplacing = true)
         {
             Dictionary<string, int> dictionary = [];
             ArgumentNullException.ThrowIfNull(camShapes);
@@ -454,7 +454,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 if (!flag)
                 {
-                    SinglePartInfo? singlePartInfo2 = CreateSinglePart(dictionary[cAMShapeTool.Id], shapeName, text, null, cAMShapeTool.DrawingFillColor, bool0);
+                    SinglePartInfo? singlePartInfo2 = CreateSinglePart(dictionary[cAMShapeTool.Id], shapeName, text, null, cAMShapeTool.DrawingFillColor, isReplacing);
                     if (singlePartInfo2 != null)
                     {
                         singlePartInfo2.NestedParts = singlePartInfo2.TotalParts;
@@ -464,10 +464,10 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
         }
 
-        public static IPartInfo? GetPartInfoFromData(string? string0, CamCanvas wpfcamCanvas0)
+        public static IPartInfo? GetPartInfoFromData(string? data, CamCanvas wpfcamCanvas0)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            return string0 == null ? null : wpfcamCanvas0.PartsCollection.SingleOrDefault(part => string.Equals(part.Data, string0, StringComparison.OrdinalIgnoreCase));
+            return data == null ? null : wpfcamCanvas0.PartsCollection.SingleOrDefault(part => string.Equals(part.Data, data, StringComparison.OrdinalIgnoreCase));
         }
 
         public static void UpdateDependentPartsQuantities(IPartInfo ipartInfo0)
@@ -494,12 +494,12 @@ namespace SteelsFab.CadCam.CAM.Parts
             }
         }
 
-        public static Dictionary<SinglePartInfo, int> GetSingleParts(IPartInfo ipartInfo0, int int0)
+        public static Dictionary<SinglePartInfo, int> GetSingleParts(IPartInfo ipartInfo0, int multiplier)
         {
             Dictionary<SinglePartInfo, int> dictionary = [];
             if (ipartInfo0 is SinglePartInfo part)
             {
-                dictionary.AddToDictionaryToIncrease(part, int0);
+                dictionary.AddToDictionaryToIncrease(part, multiplier);
             }
             else
             {
@@ -508,7 +508,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 {
                     foreach (KeyValuePair<SinglePartInfo, int> singlePart in GetSingleParts(parentPart.Key, parentPart.Value))
                     {
-                        dictionary.AddToDictionaryToIncrease(singlePart.Key, singlePart.Value * int0);
+                        dictionary.AddToDictionaryToIncrease(singlePart.Key, singlePart.Value * multiplier);
                     }
                 }
             }
@@ -521,17 +521,17 @@ namespace SteelsFab.CadCam.CAM.Parts
                                    where !string.IsNullOrEmpty(camShape.Data as string)
                                    select camShape.Data as string];
             Dictionary<string, int> dictionary = [];
-            dictionary = texts2.Distinct().ToDictionary(text6 => text6, text7 => Enumerable.Count(texts2, text => text.Equals(text7, StringComparison.OrdinalIgnoreCase)));
-            Dictionary<IPartInfo, int> dictionary2 = [];
+            dictionary = texts2.Distinct().ToDictionary(data => data, groupKey => Enumerable.Count(texts2, text => text.Equals(groupKey, StringComparison.OrdinalIgnoreCase)));
+            Dictionary<IPartInfo, int> partCounts = [];
             foreach (KeyValuePair<string, int> item in dictionary)
             {
                 IPartInfo? partInfoFromData = GetPartInfoFromData(item.Key, wpfcamCanvas0);
                 if (partInfoFromData != null)
                 {
-                    dictionary2.Add(partInfoFromData, item.Value);
+                    partCounts.Add(partInfoFromData, item.Value);
                 }
             }
-            return dictionary2;
+            return partCounts;
         }
 
         public static Dictionary<SinglePartInfo, int> GetSinglePartInfosFromCamShapes(IReadOnlyList<CAMShapeTool> camShapes, CamCanvas wpfcamCanvas0)
@@ -554,7 +554,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             return dictionary;
         }
 
-        public static void MergePartsCollection(IReadOnlyList<IPartInfo> partInfos, CamCanvas wpfcamCanvas0, double double0)
+        public static void MergePartsCollection(IReadOnlyList<IPartInfo> partInfos, CamCanvas wpfcamCanvas0, double spacingValue)
         {
             ArgumentNullException.ThrowIfNull(partInfos);
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
@@ -602,7 +602,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                     }
                     else if (partInfo.ParentParts == null)
                     {
-                        IDrawObject? drawObject = cAMShapeTool.Offset(double0 / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone());
+                        IDrawObject? drawObject = cAMShapeTool.Offset(spacingValue / 2.0, isInsideOffset: true, (CloseShapeTool)cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().Clone());
                         if (drawObject != null)
                         {
                             drawObjects.AddRange(((CAMShapeTool)drawObject).GetDrawingObjects());

@@ -142,7 +142,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<IDrawObject> collection = CAxisHelper.CalculateCAxis(secondCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), bevelType, firstCloseShape.IsOuterShape, CuttingDirection, ref isReversed, hasPartialBevel: true);
                 if (isReversed)
                 {
-                    CAxisHelper.SetCAxisStatus(bool2: false);
+                    CAxisHelper.SetCAxisStatus(isEnabled: false);
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
                     CAxisHelper.SetInvalidShape(RequireCamShape());
                     return null;
@@ -251,7 +251,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 List<IDrawObject> collection = CAxisHelper.CalculateCAxis(secondCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), transitType, firstCloseShape.IsOuterShape, CuttingDirection, ref isReversed, hasPartialBevel: true);
                 if (isReversed)
                 {
-                    CAxisHelper.SetCAxisStatus(bool2: false);
+                    CAxisHelper.SetCAxisStatus(isEnabled: false);
                     CAxisHelper.SetInvalidCAxisWarningMessageStatus();
                     CAxisHelper.SetInvalidShape(RequireCamShape());
                     return null;
@@ -1745,7 +1745,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             List<IDrawObject> cAxis = CAxisHelper.CalculateCAxis(drawObjects.CloneWithSameId(), bevelCuttingType, !isInner, eRotationDirection, ref isReversed);
             if (isReversed)
             {
-                CAxisHelper.SetCAxisStatus(bool2: false);
+                CAxisHelper.SetCAxisStatus(isEnabled: false);
                 CAxisHelper.SetInvalidCAxisWarningMessageStatus();
                 CAxisHelper.SetInvalidShape(RequireCamShape());
                 return null;

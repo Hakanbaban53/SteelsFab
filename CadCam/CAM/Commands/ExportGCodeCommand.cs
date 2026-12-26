@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 else
                 {
                     SheetHelper.ExecuteOnSheets(canvas, (_, sheet, index, multiple) => Collect(sheet, index, multiple),
-                        (_, sheet, index) => Collect(sheet, index, true), bool0: true);
+                        (_, sheet, index) => Collect(sheet, index, true), isSequential: true);
                 }
 
                 if (invalidSheets.Count > 0)

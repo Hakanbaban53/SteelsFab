@@ -11,15 +11,15 @@ namespace SteelsFab.CadCam.CAM.Reports
 {
     internal static class BarcodeHelper
     {
-        public static unsafe void GenerateBarcode(string string0, string imagePath)
+        public static unsafe void GenerateBarcode(string barcodeText, string imagePath)
         {
-            if (string.IsNullOrEmpty(string0))
+            if (string.IsNullOrEmpty(barcodeText))
             {
                 return;
             }
             try
             {
-                PixelData pixels = new BarcodeWriterPixelData { Format = BarcodeFormat.CODE_128 }.Write(string0);
+                PixelData pixels = new BarcodeWriterPixelData { Format = BarcodeFormat.CODE_128 }.Write(barcodeText);
                 fixed (byte* address = pixels.Pixels)
                 {
                     using Bitmap bitmap = new(PixelFormat.Bgra8888, AlphaFormat.Opaque, (nint)address,

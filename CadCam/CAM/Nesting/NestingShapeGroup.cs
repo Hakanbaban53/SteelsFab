@@ -8,7 +8,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
 {
     internal class NestingShapeGroup
     {
-        private double value2;
+        private double cachedTotalArea;
 
         public bool IsPairCreated { get; set; }
         private SizeF sizeF;
@@ -23,11 +23,11 @@ namespace SteelsFab.CadCam.CAM.Nesting
         {
             get
             {
-                if (value2 == 0.0)
+                if (cachedTotalArea == 0.0)
                 {
-                    value2 = TotalArea();
+                    cachedTotalArea = TotalArea();
                 }
-                return value2;
+                return cachedTotalArea;
             }
         }
 
@@ -40,7 +40,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
         public NestingShapeGroup(List<CAMShapeTool> shapes)
         {
             Shapes = shapes;
-            value2 = TotalArea();
+            cachedTotalArea = TotalArea();
         }
 
         private double TotalArea()
@@ -56,7 +56,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
         public NestingShapeGroup(CAMShapeTool camshapeTool0, int possibleQuantity)
         {
             Shapes = [camshapeTool0];
-            value2 = TotalArea();
+            cachedTotalArea = TotalArea();
             PossibleQuantity = possibleQuantity;
         }
 
@@ -68,7 +68,7 @@ namespace SteelsFab.CadCam.CAM.Nesting
                 if (PossibleQuantity > 1)
                 {
                     Shapes = NestingHelper.GetCamshapePair(Shapes[0], distanceBetweenShapes, sheet, PossibleQuantity, cancellationToken0);
-                    value2 = TotalArea();
+                    cachedTotalArea = TotalArea();
                 }
             }
         }

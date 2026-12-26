@@ -52,7 +52,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _isExcluded = value;
-                RaisePropertyChanged("Exclude");
+                RaisePropertyChanged(nameof(Exclude));
             }
         }
 
@@ -67,8 +67,8 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _totalParts = value;
-                RaisePropertyChanged("TotalParts");
-                RaisePropertyChanged("RemainingParts");
+                RaisePropertyChanged(nameof(TotalParts));
+                RaisePropertyChanged(nameof(RemainingParts));
             }
         }
 
@@ -78,8 +78,8 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _nestedParts = value;
-                RaisePropertyChanged("NestedParts");
-                RaisePropertyChanged("RemainingParts");
+                RaisePropertyChanged(nameof(NestedParts));
+                RaisePropertyChanged(nameof(RemainingParts));
             }
         }
 
@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _title = value;
-                RaisePropertyChanged("Title");
+                RaisePropertyChanged(nameof(Title));
             }
         }
 
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _drawingFillColor = value;
-                RaisePropertyChanged("DrawingFillColor");
+                RaisePropertyChanged(nameof(DrawingFillColor));
             }
         }
 
@@ -109,7 +109,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _data = value;
-                RaisePropertyChanged("Data");
+                RaisePropertyChanged(nameof(Data));
             }
         }
 
@@ -124,7 +124,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _part = value;
-                RaisePropertyChanged("Part");
+                RaisePropertyChanged(nameof(Part));
             }
         }
 
@@ -134,7 +134,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _parentParts = value;
-                RaisePropertyChanged("ParentParts");
+                RaisePropertyChanged(nameof(ParentParts));
             }
         }
 
@@ -144,7 +144,7 @@ namespace SteelsFab.CadCam.CAM.Parts
             set
             {
                 _dependentParts = value;
-                RaisePropertyChanged("DependentParts");
+                RaisePropertyChanged(nameof(DependentParts));
             }
         }
 
@@ -153,9 +153,9 @@ namespace SteelsFab.CadCam.CAM.Parts
         [field: NonSerialized]
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public void RaisePropertyChanged(string string0)
+        public void RaisePropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public virtual void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount)

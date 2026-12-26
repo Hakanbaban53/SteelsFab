@@ -227,7 +227,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return true;
         }
 
-        public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo0, CamCanvas wpfcamCanvas0, bool bool0 = false)
+        public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo0, CamCanvas wpfcamCanvas0, bool keepView = false)
         {
             ArgumentNullException.ThrowIfNull(sheetInfo0);
             sheetInfo0.ApplyStoredContourOffsets();
@@ -238,7 +238,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 wpfcamCanvas0.UpdateOriginPoint(sheetInfo0.OriginPoint);
                 wpfcamCanvas0.CurrentSheetReplicateCount = sheetInfo0.ReplicationCount;
                 wpfcamCanvas0.SetSizeOfCanvas(new Shared.Graphics.Geometry.SizeF(sheetInfo0.SheetSize));
-                if (bool0)
+                if (keepView)
                 {
                     wpfcamCanvas0.UpdateSheetName(wpfcamCanvas0.CurrentSheetName, sheetInfo0.FileName ?? wpfcamCanvas0.CurrentSheetName);
                 }
@@ -264,7 +264,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
             });
         }
 
-        public static void ExecuteOnSheets(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool bool0 = false)
+        public static void ExecuteOnSheets(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool isSequential = false)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             ArgumentNullException.ThrowIfNull(action1);
@@ -291,7 +291,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
                         LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
                         action2(wpfcamCanvas0, sheetInfo, i);
-                        if (!bool0)
+                        if (!isSequential)
                         {
                             _ = SaveSheet(sheetInfo);
                         }
@@ -306,7 +306,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
                     LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
                     action1(wpfcamCanvas0, sheetInfo, num, arg4: true);
-                    if (!bool0)
+                    if (!isSequential)
                     {
                         _ = SaveSheet(sheetInfo);
                     }
@@ -321,14 +321,14 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 LoadSheetMarginsToCanvas(wpfcamCanvas0, sheet);
                 LoadPartSpacingToCanvas(wpfcamCanvas0, sheet);
                 action1(wpfcamCanvas0, sheet, 0, arg4: false);
-                if (!bool0)
+                if (!isSequential)
                 {
                     _ = SaveSheet(sheet);
                 }
             }
         }
 
-        public static void ExecuteOnSheetsInSquence(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool bool0 = false)
+        public static void ExecuteOnSheetsInSquence(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool isSequential = false)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             ArgumentNullException.ThrowIfNull(action1);
@@ -355,7 +355,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                         LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
                         LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
                         action1(wpfcamCanvas0, sheetInfo, i, arg4: true);
-                        if (!bool0)
+                        if (!isSequential)
                         {
                             _ = SaveSheet(sheetInfo);
                         }
@@ -369,7 +369,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                     LoadSheetMarginsToCanvas(wpfcamCanvas0, sheetInfo);
                     LoadPartSpacingToCanvas(wpfcamCanvas0, sheetInfo);
                     action2(wpfcamCanvas0, sheetInfo, num);
-                    if (!bool0)
+                    if (!isSequential)
                     {
                         _ = SaveSheet(sheetInfo);
                     }
@@ -385,7 +385,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 LoadSheetMarginsToCanvas(wpfcamCanvas0, sheet);
                 LoadPartSpacingToCanvas(wpfcamCanvas0, sheet);
                 action1(wpfcamCanvas0, sheet, 0, arg4: false);
-                if (!bool0)
+                if (!isSequential)
                 {
                     _ = SaveSheet(sheet);
                 }
@@ -443,9 +443,9 @@ namespace SteelsFab.CadCam.CAM.Sheets
             _ = SaveSheet(sheetInfo2);
         }
 
-        public static double CalculateWeight(double camCanvasWidth, double double1, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
+        public static double CalculateWeight(double camCanvasWidth, double height, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
         {
-            return CalculateWeight(camCanvasWidth * double1, materialThickness, materialDensity, eMeasurementUnit0);
+            return CalculateWeight(camCanvasWidth * height, materialThickness, materialDensity, eMeasurementUnit0);
         }
 
         public static double CalculateWeight(double area, double materialThickness, double materialDensity, CommonEnums.EMeasurementUnit eMeasurementUnit0)
@@ -532,13 +532,13 @@ namespace SteelsFab.CadCam.CAM.Sheets
             return wpfcamCanvas0.DataModel.UndoRedoBuffer;
         }
 
-        public static string TakeSheetBackup(CommonCanvas wpfcommonCanvas0, string string0)
+        public static string TakeSheetBackup(CommonCanvas wpfcommonCanvas0, string sourcePath)
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(GetFileName());
             string empty;
             do
             {
-                string fileNameWithoutExtension2 = Path.GetFileNameWithoutExtension(string0);
+                string fileNameWithoutExtension2 = Path.GetFileNameWithoutExtension(sourcePath);
                 string text = fileNameWithoutExtension;
                 if (fileNameWithoutExtension2.Split('_').Length > 1)
                 {
@@ -553,7 +553,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
                 }
             }
             while (File.Exists(empty));
-            File.Copy(string0, empty);
+            File.Copy(sourcePath, empty);
             if (!LoadSheet(empty, out SheetInfo? sheetInfo))
             {
                 return empty;

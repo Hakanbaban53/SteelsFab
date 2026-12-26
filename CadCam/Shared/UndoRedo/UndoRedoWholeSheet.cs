@@ -39,7 +39,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     string currentSheetName = canvas.CurrentSheetName;
                     string fileName = SheetHelper.GetFileName();
                     _ = SheetHelper.SaveSheet(canvas, fileName);
-                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, canvas, bool0: true);
+                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, canvas, keepView: true);
                     ManualNesting.SetSheetRectange(canvas);
                     OldSheetInfoPath = string.Empty;
                     canvas.DataModel.UndoRedoBuffer.EnableCapture();

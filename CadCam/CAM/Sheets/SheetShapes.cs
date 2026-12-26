@@ -21,15 +21,15 @@ namespace SteelsFab.CadCam.CAM.Sheets
             Shapes = shapes;
         }
 
-        public SheetShapes(int sheetID, RectangleF rectangleF0)
+        public SheetShapes(int sheetID, RectangleF shape)
         {
             SheetID = sheetID;
-            Shapes = [rectangleF0];
+            Shapes = [shape];
         }
 
-        public void Add(RectangleF rectangleF0)
+        public void Add(RectangleF shape)
         {
-            Shapes.Add(rectangleF0);
+            Shapes.Add(shape);
         }
     }
 }

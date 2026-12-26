@@ -774,7 +774,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (HasSideAndBevelTransition(OriginalDrawObject as CloseShapeTool))
                 {
-                    List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(currentLeadPoint.DrawObjects, currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection, isOuterShape: true, bool3: false);
+                    List<IDrawObject>? list = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(currentLeadPoint.DrawObjects, currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection, isOuterShape: true, isPreview: false);
                     return list;
                 }
                 ShapeHelper.ReverseShapes(ref drawObjects);

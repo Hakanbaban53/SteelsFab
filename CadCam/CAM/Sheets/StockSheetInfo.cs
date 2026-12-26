@@ -13,12 +13,12 @@ namespace SteelsFab.CadCam.CAM.Sheets
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private double? value2;
+        private double? cachedWeight;
 
-        private double value3;
+        private double heightValue;
 
-        private double value4;
-        private double value5;
+        private double widthValue;
+        private double thicknessValue;
 
         public int StockSheetInfoId { get; set; }
 
@@ -66,32 +66,32 @@ namespace SteelsFab.CadCam.CAM.Sheets
 
         public double Height
         {
-            get => value3;
+            get => heightValue;
             set
             {
                 double height = value.Round(2);
-                if (value3 == height)
+                if (heightValue == height)
                 {
                     return;
                 }
 
-                value3 = height;
+                heightValue = height;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Height)));
             }
         }
 
         public double Width
         {
-            get => value4;
+            get => widthValue;
             set
             {
                 double width = value.Round(2);
-                if (value4 == width)
+                if (widthValue == width)
                 {
                     return;
                 }
 
-                value4 = width;
+                widthValue = width;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Width)));
             }
         }
@@ -106,17 +106,17 @@ namespace SteelsFab.CadCam.CAM.Sheets
         {
             get
             {
-                if (!value2.HasValue)
+                if (!cachedWeight.HasValue)
                 {
-                    value2 = Math.Abs(ComputeWeight() * Quantity);
+                    cachedWeight = Math.Abs(ComputeWeight() * Quantity);
                 }
-                return value2.Value.Round(2);
+                return cachedWeight.Value.Round(2);
             }
         }
 
         public double Cost
         {
-            get => value5; set => value5 = value.Round(2);
+            get => thicknessValue; set => thicknessValue = value.Round(2);
         }
 
         public double TotalCost => (Cost * Weight).Round(2);
@@ -248,7 +248,7 @@ namespace SteelsFab.CadCam.CAM.Sheets
         protected virtual double ComputeWeight()
         {
             _ = MaterialMasterDataProvider.Instance;
-            double value = SheetHelper.CalculateWeight(materialDensity: (MeasurementUnit != CommonEnums.EMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId), camCanvasWidth: Width, double1: Height, materialThickness: MaterialThickness, eMeasurementUnit0: MeasurementUnit);
+            double value = SheetHelper.CalculateWeight(materialDensity: (MeasurementUnit != CommonEnums.EMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId), camCanvasWidth: Width, height: Height, materialThickness: MaterialThickness, eMeasurementUnit0: MeasurementUnit);
             return Math.Round(value, 2);
         }
     }

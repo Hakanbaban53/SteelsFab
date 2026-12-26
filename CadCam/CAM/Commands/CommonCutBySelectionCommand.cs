@@ -745,12 +745,12 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private static bool IsLineStart(LineTool line, UnitPoint secondUnitPoint)
         {
-            UnitPoint unitPoint = (from unitPoint3 in line.LineParam.Points
-                                   orderby unitPoint3.XWhole.RoundToThreePrecision(), unitPoint3.YWhole.RoundToThreePrecision()
-                                   select unitPoint3).First();
-            UnitPoint firstUnitPoint = (from unitPoint3 in line.LineParam.Points
-                                        orderby unitPoint3.XWhole.RoundToThreePrecision() descending, unitPoint3.YWhole.RoundToThreePrecision() descending
-                                        select unitPoint3).First();
+            UnitPoint unitPoint = (from candidatePoint in line.LineParam.Points
+                                   orderby candidatePoint.XWhole.RoundToThreePrecision(), candidatePoint.YWhole.RoundToThreePrecision()
+                                   select candidatePoint).First();
+            UnitPoint firstUnitPoint = (from candidatePoint in line.LineParam.Points
+                                        orderby candidatePoint.XWhole.RoundToThreePrecision() descending, candidatePoint.YWhole.RoundToThreePrecision() descending
+                                        select candidatePoint).First();
             return PointHelper.Distance(unitPoint, secondUnitPoint).LessThanInPrecision(PointHelper.Distance(firstUnitPoint, secondUnitPoint), 2);
         }
 

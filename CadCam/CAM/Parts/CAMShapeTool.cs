@@ -213,8 +213,8 @@ namespace SteelsFab.CadCam.CAM.Parts
             RectangleF rectangleF = new(new PointF(unitPoint.XWhole, unitPoint.YWhole), BoundingBox.Size);
             if (rectangleF.Location.X != pointF0.X || rectangleF.Location.Y != pointF0.Y)
             {
-                UnitPoint unitPoint2 = new(0.0 - rectangleF.Location.X + pointF0.X, 0.0 - rectangleF.Location.Y + pointF0.Y);
-                MoveShape(unitPoint2);
+                UnitPoint moveOffset = new(0.0 - rectangleF.Location.X + pointF0.X, 0.0 - rectangleF.Location.Y + pointF0.Y);
+                MoveShape(moveOffset);
             }
         }
 
@@ -764,9 +764,9 @@ namespace SteelsFab.CadCam.CAM.Parts
         {
             double length = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
-            double num2 = LineHelper.LineAngleR(unitPoint, secondUnitPoint, 0.0);
-            UnitPoint point = HitUtil.LineEndpointFloating(unitPoint, num2 + num + Math.PI, length, roundToWhole: false);
-            UnitPoint otherPoint = HitUtil.LineEndpointFloating(unitPoint, num2 - num + Math.PI, length, roundToWhole: false);
+            double segmentAngle = LineHelper.LineAngleR(unitPoint, secondUnitPoint, 0.0);
+            UnitPoint point = HitUtil.LineEndpointFloating(unitPoint, segmentAngle + num + Math.PI, length, roundToWhole: false);
+            UnitPoint otherPoint = HitUtil.LineEndpointFloating(unitPoint, segmentAngle - num + Math.PI, length, roundToWhole: false);
             context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(point));
             context.DrawLine(pen, CanvasContour.ToContourPoint(unitPoint), CanvasContour.ToContourPoint(otherPoint));
         }
@@ -1351,8 +1351,8 @@ namespace SteelsFab.CadCam.CAM.Parts
         public override double Area()
         {
             double num = CAMShapeParam.RequireClosedShapeOuterLayer().Area();
-            double num2 = CAMShapeParam.ClosedShapeInnerObjects.Sum(closeShape => closeShape.Area());
-            return num - num2;
+            double innerArea = CAMShapeParam.ClosedShapeInnerObjects.Sum(closeShape => closeShape.Area());
+            return num - innerArea;
         }
 
         public override UnitPoint Minimum()
@@ -1548,9 +1548,9 @@ namespace SteelsFab.CadCam.CAM.Parts
             return closeShapeTool;
         }
 
-        public CloseShapeTool? OffsetPart(double offsetBy, bool bool0)
+        public CloseShapeTool? OffsetPart(double offsetBy, bool isOuterOnly)
         {
-            if (!bool0)
+            if (!isOuterOnly)
             {
                 return OffsetPart(offsetBy);
             }

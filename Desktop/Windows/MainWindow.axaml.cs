@@ -4642,7 +4642,7 @@ namespace SteelsFab.Desktop.Windows
             {
                 Dispatcher.UIThread.EnsureUIThread(() =>
                 {
-                    PartPanelHelper.LoadPartsToCamCanvas(camCanvas.GetCurrentCamShapes(), camCanvas, bool0: false);
+                    PartPanelHelper.LoadPartsToCamCanvas(camCanvas.GetCurrentCamShapes(), camCanvas, isReplacing: false);
                 });
             }
             SelectedPanel.IsSelected = true;

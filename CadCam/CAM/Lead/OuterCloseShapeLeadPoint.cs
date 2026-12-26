@@ -201,11 +201,11 @@ namespace SteelsFab.CadCam.CAM.Lead
                 _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath, this);
                 return;
             }
-            int number7 = toolPath.IndexOf(this);
+            int deletedIndex = toolPath.IndexOf(this);
             OuterCloseShapeLeadPoint? outerCloseShapeLeadPoint = Clone() as LeadPoint as OuterCloseShapeLeadPoint;
             if (DeleteLeadInLeadOutHelper.DeleteLeadOut(outerCloseShapeLeadPoint))
             {
-                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, outerCloseShapeLeadPoint, number7);
+                LeadHelper.ReplaceLeadPointWithUndo(camCanvas, toolPath, this, outerCloseShapeLeadPoint, deletedIndex);
             }
         }
 

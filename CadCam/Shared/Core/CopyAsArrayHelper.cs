@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 progress?.Invoke();
                 CAMShapeTool copy = (CAMShapeTool)part.Clone();
-                CloseShapeTool grown = copy.OffsetPart(offset, bool0: true)
+                CloseShapeTool grown = copy.OffsetPart(offset, isOuterOnly: true)
                     ?? throw new InvalidOperationException("The part offset could not be created.");
                 if (hasBottomBevel && part.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape != null)
                 {

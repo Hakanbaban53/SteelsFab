@@ -69,7 +69,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             SheetHelper.ExecuteOnSheets(camCanvas,
                 (canvas, sheet, index, isMultiple) => ExportSheet(canvas, sheet, stem, index, isMultiple),
                 (canvas, sheet, index) => ExportSheet(canvas, sheet, stem, index, canvas.MultiSheetFileNames.Count > 1),
-                bool0: true);
+                isSequential: true);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }

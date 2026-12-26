@@ -77,10 +77,10 @@ namespace SteelsFab.CadCam.CAM.Parts
                 if (parentPart.Key != null)
                 {
                     IPartInfo key = parentPart.Key;
-                    int num2 = (key.RemainingParts + parentPart.Value) / parentPart.Value;
-                    if (num > num2 || num == -1)
+                    int possibleCount = (key.RemainingParts + parentPart.Value) / parentPart.Value;
+                    if (num > possibleCount || num == -1)
                     {
-                        num = num2;
+                        num = possibleCount;
                     }
                 }
             }

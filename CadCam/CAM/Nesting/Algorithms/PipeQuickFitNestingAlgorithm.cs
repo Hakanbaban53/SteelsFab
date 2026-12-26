@@ -45,11 +45,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             }
                             if (camshapeTool0.CurrentLocation.Right > currentLocation.Right)
                             {
-                                double num2 = camshapeTool0.CurrentLocation.Right - currentLocation.Right;
-                                double num3 = 0.0 - camshapeTool0.CurrentLocation.Bottom + currentLocation.Bottom;
-                                double num4 = num2 * currentLocation.Height;
-                                double num5 = (camshapeTool0.CurrentLocation.Width - num2) * num3;
-                                if (!(num4 <= num5))
+                                double overhangWidth = camshapeTool0.CurrentLocation.Right - currentLocation.Right;
+                                double overhangHeight = 0.0 - camshapeTool0.CurrentLocation.Bottom + currentLocation.Bottom;
+                                double rightStripArea = overhangWidth * currentLocation.Height;
+                                double topStripArea = (camshapeTool0.CurrentLocation.Width - overhangWidth) * overhangHeight;
+                                if (!(rightStripArea <= topStripArea))
                                 {
                                     return false;
                                 }
@@ -213,11 +213,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     {
                         if (lookup3.TryGetValue(index, out RectangleF value))
                         {
-                            bool flag3 = true;
+                            bool canPlaceGroup = true;
                             NestingShapeGroup otherNestingShapeGroup = nestingShapeGroups[index];
                             placedGroups.Add(otherNestingShapeGroup);
                             UpdatePossibleQuantity(lstCloseShapes, otherNestingShapeGroup);
-                            if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && flag3)
+                            if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && canPlaceGroup)
                             {
                                 int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
                                 PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);

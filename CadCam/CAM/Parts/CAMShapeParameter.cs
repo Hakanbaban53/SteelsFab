@@ -121,10 +121,10 @@ namespace SteelsFab.CadCam.CAM.Parts
             {
                 AttachBevelContour(BevelCuttingType.Bottom, cloneParameter.ClosedShapeOuterLayer, bottomBevel);
             }
-            for (int num3 = 0; num3 < ClosedShapeInnerObjects.Count; num3++)
+            for (int innerIndex = 0; innerIndex < ClosedShapeInnerObjects.Count; innerIndex++)
             {
-                CloseShapeTool thirdCloseShape = ClosedShapeInnerObjects[num3];
-                CloseShapeTool firstCloseShape = cloneParameter.ClosedShapeInnerObjects[num3];
+                CloseShapeTool thirdCloseShape = ClosedShapeInnerObjects[innerIndex];
+                CloseShapeTool firstCloseShape = cloneParameter.ClosedShapeInnerObjects[innerIndex];
                 if (thirdCloseShape.TopBevelCloseShape != null)
                 {
                     AttachBevelContour(BevelCuttingType.Top, firstCloseShape, thirdCloseShape.TopBevelCloseShape);

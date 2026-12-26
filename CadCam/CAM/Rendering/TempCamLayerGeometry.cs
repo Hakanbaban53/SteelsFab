@@ -83,11 +83,11 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 System.Numerics.Vector2 point = RenderTarget.ToScreenPoint(movingStartPoint.XWhole, movingStartPoint.YWhole);
                 double num = ConversionHelper.DegressToRadians(0.0 - manualNestingMovingCamShapeData.RotationAngle);
                 UnitPoint shadowRotationReferencePoint = manualNestingMovingCamShapeData.ShadowRotationReferencePoint;
-                System.Numerics.Vector2 point2 = RenderTarget.ToScreenPoint(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole);
-                Matrix3x2 matrix3x = Matrix3x2.CreateRotation((float)num, point2);
+                System.Numerics.Vector2 rotationCenter = RenderTarget.ToScreenPoint(shadowRotationReferencePoint.XWhole, shadowRotationReferencePoint.YWhole);
+                Matrix3x2 matrix3x = Matrix3x2.CreateRotation((float)num, rotationCenter);
                 UnitPoint unitPoint = movingStartPoint + manualNestingMovingCamShapeData.ShadowOffset;
-                System.Numerics.Vector2 point3 = RenderTarget.ToScreenPoint(unitPoint.XWhole, unitPoint.YWhole);
-                Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation(point3 - point);
+                System.Numerics.Vector2 screenPoint = RenderTarget.ToScreenPoint(unitPoint.XWhole, unitPoint.YWhole);
+                Matrix3x2 matrix3x2 = Matrix3x2.CreateTranslation(screenPoint - point);
                 transform2 = transform * matrix3x2 * matrix3x;
             }
             renderTargetD2D.Transform = transform2;

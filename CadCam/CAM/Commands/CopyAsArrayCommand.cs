@@ -377,7 +377,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 CAMShapeTool placed = candidate;
                 if (placed.OffsettedPart == null)
                 {
-                    placed.OffsettedPart = placed.OffsetPart(halfSpacing, bool0: true);
+                    placed.OffsettedPart = placed.OffsetPart(halfSpacing, isOuterOnly: true);
                     BevelOffset.OffsetBevelCloseShape(placed.OffsettedPart, BevelCuttingType.Bottom, halfSpacing, isInsideOffset: false);
                 }
                 (placed.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();
@@ -387,7 +387,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     CAMShapeTool existing = (CAMShapeTool)existingShapes[i];
                     if (existing.OffsettedPart == null)
                     {
-                        existing.OffsettedPart = existing.OffsetPart(offsetBy, bool0: true);
+                        existing.OffsettedPart = existing.OffsetPart(offsetBy, isOuterOnly: true);
                         BevelOffset.OffsetBevelCloseShape(existing.OffsettedPart, BevelCuttingType.Bottom, halfSpacing, isInsideOffset: false);
                     }
                     (existing.OffsettedPart ?? throw new UnreachableException("OffsettedPart has no value.")).UpdateMeasurementsAndLocation();

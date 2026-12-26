@@ -504,21 +504,21 @@ namespace SteelsFab.CadCam.CAM.Rendering
             {
                 Preview3DBevelHelper.PointsData pointsData = firstPointsDatas[num];
                 Preview3DBevelHelper.PointsData pointsData2 = secondPointsDatas[num];
-                int num2 = num + 1;
-                int num3 = num - 1;
+                int nextIndex = num + 1;
+                int previousIndex = num - 1;
                 List<Point>? vertices = null;
                 if (pointsData.ObjectType == CommonEnums.EShape.Circle)
                 {
-                    int num4 = 1;
-                    int num5 = pointsData.Points.Count / 1;
-                    for (int index = 0; index < num4; index++)
+                    int segmentCount = 1;
+                    int pointsPerSegment = pointsData.Points.Count / 1;
+                    for (int index = 0; index < segmentCount; index++)
                     {
                         vertices = [];
-                        int count = (num5 * index) - 1;
-                        int count2 = num5 + 1;
+                        int count = (pointsPerSegment * index) - 1;
+                        int count2 = pointsPerSegment + 1;
                         vertices.AddRange(from point in pointsData.Points.Skip(count).Take(count2)
                                           select ToContourPoint(point));
-                        if (index == num4 - 1)
+                        if (index == segmentCount - 1)
                         {
                             vertices.Add(ToContourPoint(pointsData.Points[0]));
                             vertices.Add(ToContourPoint(pointsData2.Points[0]));
@@ -533,20 +533,20 @@ namespace SteelsFab.CadCam.CAM.Rendering
                     }
                     continue;
                 }
-                bool flag = num3 > -1 && secondPointsDatas[num3].ObjectType == CommonEnums.EShape.Point;
+                bool flag = previousIndex > -1 && secondPointsDatas[previousIndex].ObjectType == CommonEnums.EShape.Point;
                 vertices = [.. pointsData.Points.Select(ToContourPoint)];
-                if (num2 < firstPointsDatas.Count)
+                if (nextIndex < firstPointsDatas.Count)
                 {
-                    if (secondPointsDatas[num2].ObjectType == CommonEnums.EShape.Point)
+                    if (secondPointsDatas[nextIndex].ObjectType == CommonEnums.EShape.Point)
                     {
-                        vertices.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
-                        vertices.Add(ToContourPoint(secondPointsDatas[num2].Points[0]));
+                        vertices.AddRange([.. firstPointsDatas[nextIndex].Points.Select(ToContourPoint)]);
+                        vertices.Add(ToContourPoint(secondPointsDatas[nextIndex].Points[0]));
                         num++;
                     }
-                    else if (secondPointsDatas[num2].ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
+                    else if (secondPointsDatas[nextIndex].ObjectType is CommonEnums.EShape.Arc or CommonEnums.EShape.Curve)
                     {
-                        vertices.AddRange([.. firstPointsDatas[num2].Points.Select(ToContourPoint)]);
-                        List<Point> otherPoints = [.. secondPointsDatas[num2].Points.Select(ToContourPoint)];
+                        vertices.AddRange([.. firstPointsDatas[nextIndex].Points.Select(ToContourPoint)]);
+                        List<Point> otherPoints = [.. secondPointsDatas[nextIndex].Points.Select(ToContourPoint)];
                         otherPoints.Reverse();
                         vertices.AddRange(otherPoints);
                         num++;
@@ -559,11 +559,11 @@ namespace SteelsFab.CadCam.CAM.Rendering
                 {
                     if (vertices.First() == vertices.Last())
                     {
-                        vertices.Add(ToContourPoint(secondPointsDatas[num3].Points[0]));
+                        vertices.Add(ToContourPoint(secondPointsDatas[previousIndex].Points[0]));
                     }
                     else
                     {
-                        List<Point> thirdPoints = [.. secondPointsDatas[num3].Points.Select(ToContourPoint)];
+                        List<Point> thirdPoints = [.. secondPointsDatas[previousIndex].Points.Select(ToContourPoint)];
                         thirdPoints.Reverse();
                         vertices.AddRange(thirdPoints);
                     }
@@ -582,17 +582,17 @@ namespace SteelsFab.CadCam.CAM.Rendering
             {
                 Preview3DBevelHelper.PointsData pointsData = firstPointsDatas[num];
                 Preview3DBevelHelper.PointsData pointsData2 = secondPointsDatas[num];
-                int num2 = num + 1;
+                int nextIndex = num + 1;
                 List<Point> list = [.. pointsData.Points.Select(ToContourPoint)];
                 if (pointsData.ObjectType == CommonEnums.EShape.Circle)
                 {
                     list.Add(list[0]);
                 }
-                if (num2 < firstPointsDatas.Count && secondPointsDatas[num2].ObjectType == CommonEnums.EShape.Point)
+                if (nextIndex < firstPointsDatas.Count && secondPointsDatas[nextIndex].ObjectType == CommonEnums.EShape.Point)
                 {
-                    list.AddRange([.. from point2 in firstPointsDatas[num2].Points.Skip(1)
+                    list.AddRange([.. from point2 in firstPointsDatas[nextIndex].Points.Skip(1)
                                    select ToContourPoint(point2)]);
-                    list.Add(ToContourPoint(secondPointsDatas[num2].Points[0]));
+                    list.Add(ToContourPoint(secondPointsDatas[nextIndex].Points[0]));
                     num++;
                 }
                 if (pointsData2.ObjectType == CommonEnums.EShape.Point)
@@ -693,9 +693,9 @@ namespace SteelsFab.CadCam.CAM.Rendering
         {
             double length = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
-            double num2 = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, num2 + num + Math.PI, length, roundToWhole: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(firstUnitPoint, num2 - num + Math.PI, length, roundToWhole: false);
+            double segmentAngle = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, 0.0);
+            UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, segmentAngle + num + Math.PI, length, roundToWhole: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(firstUnitPoint, segmentAngle - num + Math.PI, length, roundToWhole: false);
             return [
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstUnitPoint, p)),
                 ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstUnitPoint, p2)),

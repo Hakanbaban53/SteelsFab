@@ -1585,7 +1585,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                         leadPoint4.DrawObjects.AddRange(closeShapeTool.CloseShapeParam.DrawingObjects);
                         if (hasSideAndBevelTransition)
                         {
-                            List<IDrawObject>? thirdDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint4.DrawObjects, leadPoint4.CuttingDirection, isOuterShape: true, bool3: false);
+                            List<IDrawObject>? thirdDrawObjects = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(leadPoint4.DrawObjects, leadPoint4.CuttingDirection, isOuterShape: true, isPreview: false);
                             if (thirdDrawObjects == null)
                             {
                                 isValidLeadInOutPoints = false;

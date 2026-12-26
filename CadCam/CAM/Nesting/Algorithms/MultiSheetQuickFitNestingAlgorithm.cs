@@ -75,11 +75,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             }
                             if (camshapeTool0.CurrentLocation.Right > currentLocation.Right)
                             {
-                                double num2 = camshapeTool0.CurrentLocation.Right - currentLocation.Right;
-                                double num3 = 0.0 - camshapeTool0.CurrentLocation.Bottom + currentLocation.Bottom;
-                                double num4 = num2 * currentLocation.Height;
-                                double num5 = (camshapeTool0.CurrentLocation.Width - num2) * num3;
-                                if (!(num4 <= num5))
+                                double overhangWidth = camshapeTool0.CurrentLocation.Right - currentLocation.Right;
+                                double overhangHeight = 0.0 - camshapeTool0.CurrentLocation.Bottom + currentLocation.Bottom;
+                                double rightStripArea = overhangWidth * currentLocation.Height;
+                                double topStripArea = (camshapeTool0.CurrentLocation.Width - overhangWidth) * overhangHeight;
+                                if (!(rightStripArea <= topStripArea))
                                 {
                                     return false;
                                 }
@@ -249,11 +249,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     {
                         if (usedAreas.TryGetValue(index, out RectangleF value))
                         {
-                            bool flag3 = true;
+                            bool canPlaceGroup = true;
                             NestingShapeGroup otherNestingShapeGroup = nestingShapeGroups[index];
                             placedGroups.Add(otherNestingShapeGroup);
                             UpdatePossibleQuantity(lstCloseShapes, otherNestingShapeGroup);
-                            if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && flag3)
+                            if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && canPlaceGroup)
                             {
                                 int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
                                 PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
@@ -413,14 +413,14 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 Dictionary<int, RectangleF> usedAreas = [];
                 while (camShapes.Count > 0)
                 {
-                    for (int num5 = 0; num5 < nestingShapeGroups.Count; num5++)
+                    for (int groupIndex = 0; groupIndex < nestingShapeGroups.Count; groupIndex++)
                     {
                         ThrowIfCancelledOn(camCanvas);
                         completeSets.Clear();
                         incompleteSets.Clear();
                         currentStrips.Clear();
-                        bool flag2 = true;
-                        NestingShapeGroup nextGroup = nestingShapeGroups[num5];
+                        bool hasNoEarlierGroup = true;
+                        NestingShapeGroup nextGroup = nestingShapeGroups[groupIndex];
                         placedGroups.Add(nextGroup);
                         UpdatePossibleQuantity(lstCloseShapes, nextGroup);
                         if (nextGroup.PossibleQuantity == 0 || !FitsSheet(nextGroup.Shapes[0]))
@@ -453,7 +453,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             }
                             shapes = ArrangeSetWithFallback(shapes, nextGroup.PossibleQuantity, sheetArea, camCanvas, out arraySize);
                             NestRemainderArea(arraySize.Height, arraySize.Width, shapes, camCanvas, ref placedCount);
-                            flag2 = false;
+                            hasNoEarlierGroup = false;
                             ConsumeGroupByShapeId(placedCount, nextGroup, ref lstCloseShapes);
                             camCanvas.DoInvalidate();
                             nextGroup.PossibleQuantity -= nextGroup.PossibleQuantity - placedCount;
@@ -465,9 +465,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                                     _ = camShapes.RemoveAll(camShape7 => camShape7.Id == nestingShapeGroup.Shapes[0].Id);
                                 });
                             }
-                            usedAreas[num5] = RectangleF.Null;
+                            usedAreas[groupIndex] = RectangleF.Null;
                         }
-                        if (nextGroup.PossibleQuantity > 0 && flag2)
+                        if (nextGroup.PossibleQuantity > 0 && hasNoEarlierGroup)
                         {
                             int placedCount = nextGroup.PossibleQuantity;
                             PlaceRepeatedGroup(ref nextGroup, camCanvas, ref placedCount);
@@ -475,12 +475,12 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             ConsumeGroupByShapeId(placedCount, nextGroup, ref lstCloseShapes);
                             nextGroup.PossibleQuantity -= nextGroup.PossibleQuantity - placedCount;
                         }
-                        if (nextGroup.PossibleQuantity > 0 && flag2)
+                        if (nextGroup.PossibleQuantity > 0 && hasNoEarlierGroup)
                         {
                             RectangleF boundingRectangleCached = RectangleHelper.GetBoundingRectangleCached(placedShapes);
-                            RecordUsedArea(ref usedAreas, num5, boundingRectangleCached);
-                            double num6 = boundingRectangleCached.Right + num;
-                            RectangleF rectangleF = new(num6, sheetArea.Top, sheetArea.Right - num6, sheetArea.Height);
+                            RecordUsedArea(ref usedAreas, groupIndex, boundingRectangleCached);
+                            double remainingLeft = boundingRectangleCached.Right + num;
+                            RectangleF rectangleF = new(remainingLeft, sheetArea.Top, sheetArea.Right - remainingLeft, sheetArea.Height);
                             int placedCount = nextGroup.PossibleQuantity;
                             if (shapes.Count == 1 && shapes[0].CAMShapeParam.RequireClosedShapeOuterLayer().IsCircle)
                             {
@@ -524,11 +524,11 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                 {
                     if (usedAreas.TryGetValue(index, out RectangleF value))
                     {
-                        bool flag3 = true;
+                        bool canPlaceGroup = true;
                         NestingShapeGroup otherNestingShapeGroup = nestingShapeGroups[index];
                         placedGroups.Add(otherNestingShapeGroup);
                         UpdatePossibleQuantity(lstCloseShapes, otherNestingShapeGroup);
-                        if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && flag3)
+                        if (otherNestingShapeGroup.PossibleQuantity != 0 && otherNestingShapeGroup.PossibleQuantity > 0 && canPlaceGroup)
                         {
                             int possibleQuantity = otherNestingShapeGroup.PossibleQuantity;
                             PlaceRepeatedGroupInArea(ref otherNestingShapeGroup, camCanvas, ref possibleQuantity, value);
@@ -544,12 +544,12 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     camCanvas.CurrentSheetReplicateCount = FillRemainingSpace(camCanvas, ref lstCloseShapes);
                     ReportPlaced(camCanvas.DataModel.ActiveDrawingObjects.Count * (camCanvas.CurrentSheetReplicateCount - 1));
                     camCanvas.DataModel.DeselectedAllShapes();
-                    bool flag4 = true;
+                    bool isFirstPending = true;
                     if (multiSheetFileNames.Count > sheetNumber - 1)
                     {
                         OverwriteSheet(multiSheetFileNames[sheetNumber - 1], camCanvas);
                         camCanvas.CurrentSheetName = multiSheetFileNames[sheetNumber - 1];
-                        flag4 = false;
+                        isFirstPending = false;
                     }
                     else
                     {
@@ -565,7 +565,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                         List<CAMShapeTool> otherCamShapes = [];
                         List<NestingStrip> nestingStrips = [];
                         List<CAMShapeTool> thirdCamShapes = [];
-                        if (flag4)
+                        if (isFirstPending)
                         {
                             NestingHelper.MoveShapesToZeroLocation(camCanvas.ActiveWithInformerDrawingObjects.Cast<CAMShapeTool>());
                             otherCamShapes = SeedNextSheet(camCanvas, nestingShapeGroups, ref lstCloseShapes, out nestingStrips, out thirdCamShapes);

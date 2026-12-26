@@ -352,7 +352,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 return false;
             }
-            CAxisHelper.SetCAxisStatus(bool2: true);
+            CAxisHelper.SetCAxisStatus(isEnabled: true);
             if (LeadHelper.HasLeadInPoint(leadPoint))
             {
                 LeadHelper.SetPiercingHoleForLead(leadPoint, cuttingOffset, configuration.IsLaserMachine);
@@ -401,7 +401,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             bool flag;
             bool isOuterShape = !isInnerCloseShape;
-            flag = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, bool4: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, bool4: false);
+            flag = (leadPoint.LeadCuttingDirection.ManualCuttingDirection == leadPoint.CuttingDirection) ? CAxisHelper.CalculateCAxisForLeadPoint(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, isPreview: false) : CAxisHelper.CalculateCAxisForLeadPointV2(leadPoint, leadPoint.Type, isOuterShape, hasPartialBevel: false, isPreview: false);
             CAxisHelper.SetCAxisStatus(flag);
             if (LeadHelper.HasLeadInPoint(leadPoint))
             {
@@ -1191,7 +1191,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             if (list != null && currentLeadPoint.LeadCuttingDirection != null && currentLeadPoint.LeadCuttingDirection.ManualCuttingDirection != currentLeadPoint.CuttingDirection)
             {
                 bool isOuterShape = currentLeadPoint.CuttingDirection == CommonEnums.ERotationDirection.CW;
-                if (!CAxisHelper.CalculateCAxisForLeadPointV2(currentLeadPoint, currentLeadPoint.Type, isOuterShape, hasPartialBevel: false, bool4: false, bool5: true))
+                if (!CAxisHelper.CalculateCAxisForLeadPointV2(currentLeadPoint, currentLeadPoint.Type, isOuterShape, hasPartialBevel: false, isPreview: false, isSilent: true))
                 {
                     return [];
                 }

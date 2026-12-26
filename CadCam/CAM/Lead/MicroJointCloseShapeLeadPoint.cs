@@ -74,7 +74,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag;
             if (flag = HasSideAndBevelTransition(closeShapeTool))
             {
-                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
+                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, isPreview: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
             }
             List<List<IDrawObject>> drawObjects = MicroJointHelper.SplitAtMicroJoints(DrawObjects);
@@ -120,7 +120,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             bool flag;
             if (flag = HasSideAndBevelTransition(closeShapeTool))
             {
-                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
+                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShapeTool.IsOuterShape, isPreview: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
             }
             List<List<IDrawObject>> drawObjects = MicroJointHelper.SplitAtMicroJoints(DrawObjects);

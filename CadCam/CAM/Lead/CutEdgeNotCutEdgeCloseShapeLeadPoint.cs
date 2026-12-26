@@ -93,7 +93,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             if (HasSideAndBevelTransition(closeShape))
             {
-                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShape.IsOuterShape, bool3: true) ?? throw new LeadPointFailedException();
+                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjects(DrawObjects, CuttingDirection, closeShape.IsOuterShape, isPreview: true) ?? throw new LeadPointFailedException();
                 DrawObjects = list;
             }
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();

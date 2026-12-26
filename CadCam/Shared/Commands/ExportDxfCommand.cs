@@ -66,7 +66,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                 bool isMultiple = camCanvas3.MultiSheetFileNames.Count > 1;
                 string fileNameToSave = GenerateFileNameToSave(camCanvas3, outputFilePrefix, sheetIndex2, isMultiple, "dxf", sheetInfo2);
                 WriteDxfFile(camCanvas3, fileNameToSave);
-            }, bool0: true);
+            }, isSequential: true);
             Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }

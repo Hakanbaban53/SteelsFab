@@ -165,7 +165,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 camCanvas3.ToolPath = sheetInfo2.ToolPath;
                 camCanvas3.LoadRemnantFromSheetInfo(sheetInfo2);
                 Workspace.RebuildCanvasGeometry();
-            }, bool0: true);
+            }, isSequential: true);
             if (usesSuggestedName && configuration.PdfExportSettings.FileCounter == fileCounter)
             {
                 configuration.PdfExportSettings.FileCounter++;
