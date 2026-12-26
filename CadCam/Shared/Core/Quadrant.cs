@@ -8,11 +8,11 @@ namespace SteelsFab.CadCam.Shared.Core
     internal class Quadrant
     {
 
-        private UnitPoint unitPoint_0;
+        private UnitPoint center;
 
-        private RectangleF rectangleF;
+        private RectangleF area;
 
-        private double double_0;
+        private double smallestSize;
 
         public string Id { get; private set; }
 
@@ -37,34 +37,34 @@ namespace SteelsFab.CadCam.Shared.Core
             QuadrantDrawingObjects = [];
         }
 
-        public Quadrant(UnitPoint unitPoint1, RectangleF rectangleF1)
+        public Quadrant(UnitPoint centerPoint, RectangleF bounds)
             : this()
         {
-            unitPoint_0 = unitPoint1;
-            rectangleF = rectangleF1;
+            center = centerPoint;
+            area = bounds;
             Level = 0;
             IsInitialQuadrant = true;
         }
 
-        public Quadrant(int int2, int int3, RectangleF rectangleF1)
+        public Quadrant(int row, int column, RectangleF bounds)
             : this()
         {
-            rectangleF = rectangleF1;
-            unitPoint_0 = new UnitPoint(rectangleF1.Location);
-            Location = new QuadrantLocation(int2, int3);
+            area = bounds;
+            center = new UnitPoint(bounds.Location);
+            Location = new QuadrantLocation(row, column);
         }
 
-        private Quadrant(int int_2, double double_1, UnitPoint unitPoint_1, RectangleF rectangleF_1)
-            : this(unitPoint_1, rectangleF_1)
+        private Quadrant(int parentLevel, double minimumSize, UnitPoint centerPoint, RectangleF bounds)
+            : this(centerPoint, bounds)
         {
-            double_0 = double_1;
-            Level = int_2 + 1;
+            smallestSize = minimumSize;
+            Level = parentLevel + 1;
             IsInitialQuadrant = false;
         }
 
         public bool CanCreateChildQuadrants()
         {
-            return !unitPoint_0.IsEmpty && !rectangleF.IsEmpty && (rectangleF.Width / 2.0 >= double_0 || rectangleF.Height / 2.0 >= double_0);
+            return !center.IsEmpty && !area.IsEmpty && (area.Width / 2.0 >= smallestSize || area.Height / 2.0 >= smallestSize);
         }
 
         public bool CanAddDrawingObject(IDrawObject drawObject)
@@ -77,54 +77,54 @@ namespace SteelsFab.CadCam.Shared.Core
             return !ChildQuadrants.IsNullOrEmpty();
         }
 
-        public Quadrant GetNewChildQuadrant(CommonEnums.Quadrant quadrant1)
+        public Quadrant GetNewChildQuadrant(CommonEnums.Quadrant position)
         {
-            return Method0(quadrant1);
+            return CreateChild(position);
         }
 
-        public void AddChildQuadrant(Quadrant quadrant1)
+        public void AddChildQuadrant(Quadrant child)
         {
-            ChildQuadrants.Add(quadrant1);
+            ChildQuadrants.Add(child);
         }
 
-        public void AddObject(QuadrantDrawingObject? quadrantDrawingObject0)
+        public void AddObject(QuadrantDrawingObject? item)
         {
-            if (quadrantDrawingObject0 != null)
+            if (item != null)
             {
-                QuadrantDrawingObjects.Add(quadrantDrawingObject0.DrawingObject, quadrantDrawingObject0);
+                QuadrantDrawingObjects.Add(item.DrawingObject, item);
             }
         }
 
         public RectangleF GetBoundingBox()
         {
-            return rectangleF;
+            return area;
         }
 
         public List<LineTool> GetInnerQuadrantLines()
         {
             List<LineTool> list = [];
-            double num = rectangleF.Width / 2.0;
-            double num2 = rectangleF.Height / 2.0;
-            list.Add(LineTool.GetLine(new LineParameter(unitPoint_0, new UnitPoint(unitPoint_0.X + num, unitPoint_0.Y))));
-            list.Add(LineTool.GetLine(new LineParameter(unitPoint_0, new UnitPoint(unitPoint_0.X, unitPoint_0.Y + num2))));
-            list.Add(LineTool.GetLine(new LineParameter(unitPoint_0, new UnitPoint(unitPoint_0.X - num, unitPoint_0.Y))));
-            list.Add(LineTool.GetLine(new LineParameter(unitPoint_0, new UnitPoint(unitPoint_0.X, unitPoint_0.Y - num2))));
+            double halfWidth = area.Width / 2.0;
+            double halfHeight = area.Height / 2.0;
+            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X + halfWidth, center.Y))));
+            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X, center.Y + halfHeight))));
+            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X - halfWidth, center.Y))));
+            list.Add(LineTool.GetLine(new LineParameter(center, new UnitPoint(center.X, center.Y - halfHeight))));
             return list;
         }
 
         public List<List<LineTool>> GetOuterQuadrantLines()
         {
             List<List<LineTool>> list = [];
-            double num = rectangleF.Width / 2.0;
-            double num2 = rectangleF.Height / 2.0;
-            UnitPoint unitPoint = new(unitPoint_0.X + num, unitPoint_0.Y);
-            UnitPoint otherUnitPoint = new(unitPoint_0.X, unitPoint_0.Y + num2);
-            UnitPoint thirdUnitPoint = new(unitPoint_0.X - num, unitPoint_0.Y);
-            UnitPoint fourthUnitPoint = new(unitPoint_0.X, unitPoint_0.Y - num2);
-            UnitPoint unitPoint5 = new(unitPoint_0.X + num, unitPoint_0.Y + num2);
-            UnitPoint unitPoint6 = new(unitPoint_0.X - num, unitPoint_0.Y + num2);
-            UnitPoint unitPoint7 = new(unitPoint_0.X - num, unitPoint_0.Y - num2);
-            UnitPoint unitPoint8 = new(unitPoint_0.X + num, unitPoint_0.Y - num2);
+            double halfWidth = area.Width / 2.0;
+            double halfHeight = area.Height / 2.0;
+            UnitPoint unitPoint = new(center.X + halfWidth, center.Y);
+            UnitPoint otherUnitPoint = new(center.X, center.Y + halfHeight);
+            UnitPoint thirdUnitPoint = new(center.X - halfWidth, center.Y);
+            UnitPoint fourthUnitPoint = new(center.X, center.Y - halfHeight);
+            UnitPoint unitPoint5 = new(center.X + halfWidth, center.Y + halfHeight);
+            UnitPoint unitPoint6 = new(center.X - halfWidth, center.Y + halfHeight);
+            UnitPoint unitPoint7 = new(center.X - halfWidth, center.Y - halfHeight);
+            UnitPoint unitPoint8 = new(center.X + halfWidth, center.Y - halfHeight);
             List<LineTool> lines =
             [
                 LineTool.GetLine(new LineParameter(unitPoint, unitPoint5)),
@@ -159,12 +159,12 @@ namespace SteelsFab.CadCam.Shared.Core
         public List<RectangleF> GetQuadrantBoundingBoxes()
         {
             List<RectangleF> list = [];
-            double num = rectangleF.Width / 2.0;
-            double num2 = rectangleF.Height / 2.0;
-            list.Add(new RectangleF(unitPoint_0.X, unitPoint_0.Y, num, num2));
-            list.Add(new RectangleF(unitPoint_0.X - num, unitPoint_0.Y, num, num2));
-            list.Add(new RectangleF(unitPoint_0.X - num, unitPoint_0.Y - num2, num, num2));
-            list.Add(new RectangleF(unitPoint_0.X, unitPoint_0.Y - num2, num, num2));
+            double halfWidth = area.Width / 2.0;
+            double halfHeight = area.Height / 2.0;
+            list.Add(new RectangleF(center.X, center.Y, halfWidth, halfHeight));
+            list.Add(new RectangleF(center.X - halfWidth, center.Y, halfWidth, halfHeight));
+            list.Add(new RectangleF(center.X - halfWidth, center.Y - halfHeight, halfWidth, halfHeight));
+            list.Add(new RectangleF(center.X, center.Y - halfHeight, halfWidth, halfHeight));
             return list;
         }
 
@@ -177,32 +177,32 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public void SetSmallestQuadrantSize(double double1)
         {
-            double_0 = double1;
+            smallestSize = double1;
         }
 
-        private Quadrant Method0(CommonEnums.Quadrant quadrant)
+        private Quadrant CreateChild(CommonEnums.Quadrant position)
         {
-            RectangleF rectangleF_ = RectangleF.Empty;
-            double num = rectangleF.Width / 2.0;
-            double num2 = rectangleF.Height / 2.0;
-            switch (quadrant)
+            RectangleF childArea = RectangleF.Empty;
+            double halfWidth = area.Width / 2.0;
+            double halfHeight = area.Height / 2.0;
+            switch (position)
             {
                 case CommonEnums.Quadrant.First:
-                    rectangleF_ = new RectangleF(unitPoint_0.X, unitPoint_0.Y, num, num2);
+                    childArea = new RectangleF(center.X, center.Y, halfWidth, halfHeight);
                     break;
                 case CommonEnums.Quadrant.Second:
-                    rectangleF_ = new RectangleF(unitPoint_0.X - num, unitPoint_0.Y, num, num2);
+                    childArea = new RectangleF(center.X - halfWidth, center.Y, halfWidth, halfHeight);
                     break;
                 case CommonEnums.Quadrant.Third:
-                    rectangleF_ = new RectangleF(unitPoint_0.X - num, unitPoint_0.Y - num2, num, num2);
+                    childArea = new RectangleF(center.X - halfWidth, center.Y - halfHeight, halfWidth, halfHeight);
                     break;
                 case CommonEnums.Quadrant.Fourth:
-                    rectangleF_ = new RectangleF(unitPoint_0.X, unitPoint_0.Y - num2, num, num2);
+                    childArea = new RectangleF(center.X, center.Y - halfHeight, halfWidth, halfHeight);
                     break;
                 default:
                     break;
             }
-            return new Quadrant(Level, double_0, RectangleHelper.RectangleCenterPoint(rectangleF_), rectangleF_);
+            return new Quadrant(Level, smallestSize, RectangleHelper.RectangleCenterPoint(childArea), childArea);
         }
     }
 }
