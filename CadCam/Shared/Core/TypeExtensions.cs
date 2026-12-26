@@ -347,11 +347,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static bool IsDefault<T>(this T gparam) where T : struct
-        {
-            return gparam.Equals(default(T));
-        }
-
         public static bool IsCancelled(this CancellationToken cancellationToken)
         {
             return cancellationToken.CanBeCanceled && cancellationToken.IsCancellationRequested;
