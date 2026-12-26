@@ -7,51 +7,6 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static class LineToArcHelper
     {
-        public static Arc3Tool? LineToArc(LineParameter firstLine, LineParameter secondLine)
-        {
-            Arc3Tool? result = null;
-            UnitPoint start;
-            UnitPoint corner;
-            UnitPoint end;
-            ArgumentNullException.ThrowIfNull(firstLine);
-            ArgumentNullException.ThrowIfNull(secondLine);
-            if (firstLine.StartPoint == secondLine.StartPoint)
-            {
-                start = firstLine.EndPoint;
-                corner = firstLine.StartPoint;
-                end = secondLine.EndPoint;
-            }
-            else if (firstLine.StartPoint == secondLine.EndPoint)
-            {
-                start = firstLine.EndPoint;
-                corner = firstLine.StartPoint;
-                end = secondLine.StartPoint;
-            }
-            else if (firstLine.EndPoint == secondLine.StartPoint)
-            {
-                start = firstLine.StartPoint;
-                corner = firstLine.EndPoint;
-                end = secondLine.EndPoint;
-            }
-            else
-            {
-                if (!(firstLine.EndPoint == secondLine.EndPoint))
-                {
-                    _ = Common.ShowMessage(firstLine.ToString() + "\n" + secondLine.ToString() + "\nLine 1 and Line 2 above are not connected lines");
-                    return result;
-                }
-                start = firstLine.StartPoint;
-                corner = firstLine.EndPoint;
-                end = secondLine.StartPoint;
-            }
-            return CreateArc(start, corner, end);
-        }
-
-        private static Arc3Tool CreateArc(UnitPoint start, UnitPoint middle, UnitPoint end)
-        {
-            return (Arc3Tool)ShapeFactory.CreateShape(CommonEnums.EShape.Arc3, new Arc3Parameter(CommonEnums.EArc3Type.kArc3P123, start, middle, end));
-        }
-
         [return: NotNullIfNotNull(nameof(points))]
         public static IReadOnlyList<PointF>? DouglasPeuckerReduction(IReadOnlyList<PointF>? points, double tolerance)
         {

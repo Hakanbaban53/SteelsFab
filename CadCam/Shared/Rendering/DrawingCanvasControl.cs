@@ -83,8 +83,6 @@ namespace SteelsFab.CadCam.Shared.Rendering
             set => thirdVector = value;
         }
 
-        public float StrokeWidth => 1f / GetZoomValue();
-
         public event delegateOnMeasurementChange? OnMeasurementChange;
 
         public event EventHandler? ViewportPanned;
@@ -616,6 +614,5 @@ namespace SteelsFab.CadCam.Shared.Rendering
         public virtual void ResetToNew()
         {
         }
-
     }
 }

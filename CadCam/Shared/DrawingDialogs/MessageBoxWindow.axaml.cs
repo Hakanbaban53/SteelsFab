@@ -11,7 +11,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         private readonly DialogMessage message;
 
         internal Result Outcome { get; private set; }
-        public bool IsDoNotShowChecked => message.IsDoNotShowChecked;
 
         public MessageBoxWindow() : this(string.Empty, string.Empty, Buttons.Ok, IconKind.None)
         {

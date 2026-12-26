@@ -6,8 +6,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class DrawingItem
     {
-        public string? GroupId { get; set; }
-
         public required string ShapeType { get; set; }
 
         public string? ShapeTypeAsPerCulture { get; set; }

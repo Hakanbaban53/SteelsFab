@@ -532,30 +532,6 @@ namespace SteelsFab.CadCam.CAM.Bevel
             return currentBevel?.Clone();
         }
 
-        internal static CloseShapeTool? CreateCloseShapeFromLeadPoints(BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint)
-        {
-            if (bevelCloseShapeLeadPoint == null)
-            {
-                return null;
-            }
-            if (bevelCloseShapeLeadPoint.BevelLeadPoints != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0)
-            {
-                List<IDrawObject> drawObjects = [];
-                bevelCloseShapeLeadPoint.BevelLeadPoints.ForEach(bevelLeadPoint =>
-                {
-                    drawObjects.AddRange(bevelLeadPoint.DrawObjects.CloneWithSameId());
-                });
-                CloseShapeTool? closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(drawObjects);
-                if (closeShapeTool is null)
-                {
-                    return null;
-                }
-                closeShapeTool.IsOuterShape = ((CloseShapeTool?)bevelCloseShapeLeadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value.")).IsOuterShape;
-                return closeShapeTool;
-            }
-            return null;
-        }
-
         internal static List<IDrawObject>? GetLeadPointDrawObjects(BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint)
         {
             if (bevelCloseShapeLeadPoint == null)
@@ -1303,6 +1279,5 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             return true;
         }
-
     }
 }

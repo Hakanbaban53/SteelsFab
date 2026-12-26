@@ -1568,16 +1568,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             return list;
         }
 
-        public static bool IsToolPathExist(CamCanvas? camCanvas)
-        {
-            if (camCanvas == null)
-            {
-                return false;
-            }
-            List<CAMShapeTool> camShapes = [.. camCanvas.DataModel.SelectedObjects.Where(drawObject => drawObject.ObjectType != CommonEnums.EShape.Dimension).OfType<CAMShapeTool>()];
-            return IsToolPathExist(camShapes, camCanvas.ToolPath);
-        }
-
         public static bool IsToolPathExist(IReadOnlyList<CAMShapeTool>? camShapes, ToolPath toolPath)
         {
             if (camShapes == null)
@@ -2454,6 +2444,5 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
             }
         }
-
     }
 }

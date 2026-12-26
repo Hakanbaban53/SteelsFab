@@ -19,12 +19,6 @@ namespace SteelsFab.CadCam.CAM.Lead
         [ProtoMember(2, AsReference = true)]
         public CloseShapeTool? OriginalSideCloseShape { get; set; }
 
-        internal CloseShapeTool RequireOriginalSideCloseShape()
-        {
-            return OriginalSideCloseShape
-                ?? throw new InvalidOperationException("The lead point has no original side shape.");
-        }
-
         [ProtoMember(3)]
         public UnitPoint OriginalLiPointOnShape { get; set; }
 
@@ -1682,6 +1676,5 @@ namespace SteelsFab.CadCam.CAM.Lead
             leadPoint.IsOuterLead = false;
             return flag;
         }
-
     }
 }

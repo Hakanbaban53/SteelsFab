@@ -367,11 +367,6 @@ namespace SteelsFab.CadCam.Shared.Core
             });
         }
 
-        public List<IDrawObject> GetDrawingObjects()
-        {
-            return [.. JointToolParameter.DrawingObjects];
-        }
-
         public override double Area()
         {
             return JointToolParameter.DrawingObjects.Count != 1 ? CloseShapeTool.PolygonArea(PolylinePoints, out mIsCogAreaPositive) : JointToolParameter.DrawingObjects[0].Area();
@@ -601,8 +596,5 @@ namespace SteelsFab.CadCam.Shared.Core
             polyline.AddVertex(new Vertex(end.XWhole, end.YWhole, layer));
             return polyline;
         }
-
-
-
     }
 }

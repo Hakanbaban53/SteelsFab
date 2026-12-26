@@ -224,15 +224,5 @@ namespace SteelsFab.CadCam.Shared.Core
             ArgumentNullException.ThrowIfNull(commonCanvas);
             commonCanvas.DataModel.TemporaryLayer.GuideObjects.Where(drawObject => drawObject.ObjectType == shape || drawObject is GuideLineTool).ToList().ForEach(commonCanvas.DataModel.TemporaryLayer.DeleteGuideObject);
         }
-
-        public static void RemoveGuideFromCanvas(CommonCanvas commonCanvas, GuideTool? guideTool)
-        {
-            if (guideTool != null)
-            {
-                ArgumentNullException.ThrowIfNull(commonCanvas);
-                commonCanvas.DataModel.TemporaryLayer.DeleteGuideObject(guideTool);
-            }
-        }
-
     }
 }

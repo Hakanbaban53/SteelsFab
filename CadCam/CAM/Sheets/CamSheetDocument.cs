@@ -17,8 +17,6 @@ namespace SteelsFab.CadCam.CAM.Sheets
 {
     internal sealed class CamSheetDocument
     {
-        public const double DefaultWidth = SheetInfo.DefaultWidth;
-        public const double DefaultHeight = SheetInfo.DefaultHeight;
         private readonly SheetInfo sheet;
 
         private CamSheetDocument(SheetInfo sheet)
@@ -39,7 +37,6 @@ namespace SteelsFab.CadCam.CAM.Sheets
         public double Width => sheet.SheetSize.Width;
         public double Height => sheet.SheetSize.Height;
         public bool IsDirty { get; private set; }
-        public int ReplicationCount => sheet.ReplicationCount;
         public IReadOnlyList<IPartInfo> Parts => sheet.PartsColletion is { } parts ? parts : Array.Empty<IPartInfo>();
         public UnitPoint Origin => sheet.OriginPoint;
         public bool CanUndo => CanApply(sheet.UndoRedoBuffer?.GetLastUndoCommand());

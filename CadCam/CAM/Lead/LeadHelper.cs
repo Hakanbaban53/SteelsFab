@@ -3063,7 +3063,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                         otherCamShapes = (!reverseOrder) ? CuttingOrderHelper.OrderInnerCamShapesByStrategy(configurationSettings.InnerCuttingStrategy, configurationSettings.InnerXAxisDirection, configurationSettings.InnerYAxisDirection, [.. otherCamShapes]) : CuttingOrderHelper.OrderInnerCamShapesByStrategy(configurationSettings.CuttingStrategy, configurationSettings.XAxisDirection, configurationSettings.YAxisDirection, [.. otherCamShapes]);
                         if (cuttingPathStragtegyMode == CommonEnums.CuttingPathStragtegyMode.AllSheetsmarkThenCut)
                         {
-                            _ = GetLeadStrategyInput(newLeadPointInput, reverseOrder);
                             List<LeadPoint>? leadPointsForParts = CreateLeadPointsForParts(otherCamShapes, newLeadPointInput, secondCamShapes, camCanvas, camShapes);
                             List<CAMShapeTool> thirdCamShapes = MoveInnerMarkingsToMarkingList(otherCamShapes);
                             StartMarkingsAtLeadPoints(thirdCamShapes, leadPointsForParts ?? []);
@@ -3077,7 +3076,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                         }
                         else
                         {
-                            _ = GetLeadStrategyInput(newLeadPointInput, reverseOrder);
                             List<LeadPoint>? markingLeadPointsForParts = CreateMarkingLeadPointsForParts(newLeadPointInput, otherCamShapes);
                             if (markingLeadPointsForParts != null && markingLeadPointsForParts.Count > 0)
                             {
@@ -3402,33 +3400,6 @@ namespace SteelsFab.CadCam.CAM.Lead
                 }
             }
             return list;
-        }
-
-        private static LeadStrategyInput GetLeadStrategyInput(NewLeadPointInput newLeadPointInput, bool isInner)
-        {
-            CommonEnums.CuttingStrategy cuttingStrategy;
-            CommonEnums.AxisDirection otherAxisDirection;
-            CommonEnums.AxisDirection axisDirection;
-            if (isInner)
-            {
-                cuttingStrategy = newLeadPointInput.Configuration.CuttingStrategy;
-                otherAxisDirection = newLeadPointInput.Configuration.XAxisDirection;
-                axisDirection = newLeadPointInput.Configuration.YAxisDirection;
-            }
-            else
-            {
-                cuttingStrategy = newLeadPointInput.Configuration.InnerCuttingStrategy;
-                otherAxisDirection = newLeadPointInput.Configuration.InnerXAxisDirection;
-                axisDirection = newLeadPointInput.Configuration.InnerYAxisDirection;
-            }
-            return BuildLeadStrategyInput(cuttingStrategy, otherAxisDirection, axisDirection);
-        }
-
-        private static LeadStrategyInput BuildLeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy, CommonEnums.AxisDirection firstAxisDirection, CommonEnums.AxisDirection secondAxisDirection)
-        {
-            CommonEnums.AxisDirection axisDirection = (firstAxisDirection == CommonEnums.AxisDirection.Positive) ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive;
-            CommonEnums.AxisDirection otherAxisDirection = (secondAxisDirection == CommonEnums.AxisDirection.Positive) ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive;
-            return new LeadStrategyInput(cuttingStrategy, axisDirection, otherAxisDirection);
         }
 
         private static List<CAMShapeTool> MoveInnerMarkingsToMarkingList(List<CAMShapeTool> camShapes)

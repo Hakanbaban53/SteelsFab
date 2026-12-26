@@ -6,8 +6,6 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private UnitPoint unitPoint;
 
-        public LineTool? ReferenceShape { get; set; }
-
         public UnitPoint ReferencePoint
         {
             get => unitPoint;

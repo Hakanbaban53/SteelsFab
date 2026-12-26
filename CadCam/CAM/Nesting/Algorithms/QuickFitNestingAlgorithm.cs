@@ -1429,11 +1429,6 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
             public List<NestingCell> Cells { get; set; } = [];
 
-            public void AddCells(List<NestingCell> nestingCells)
-            {
-                nestingCells.ForEach(Add);
-            }
-
             public void Add(NestingCell cell)
             {
                 Cells.Add(cell);
@@ -1452,11 +1447,6 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             }
 
             public List<CAMShapeTool> Shapes { get; set; } = [];
-
-            public void AddShapes(List<CAMShapeTool> camShapes)
-            {
-                camShapes.ForEach(Add);
-            }
 
             public void Add(CAMShapeTool camShape)
             {

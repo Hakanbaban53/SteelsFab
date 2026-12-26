@@ -125,7 +125,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
         private UnitPoint point;
         private RectangleF cachedCanvasRect;
 
-        private RectangleF cachedSheetArea;
 
         public abstract CommonEnums.CanvasType Type { get; }
 
@@ -269,12 +268,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
         }
 
         public CancellationToken CancellationToken { get; set; }
-
-        public RectangleF CanvasRectangle
-        {
-            get => cachedSheetArea;
-            set => cachedSheetArea = value;
-        }
 
         public event MouseLeftButtonUpCallBackDelegate? HandleMouseLeftButtonUpCallBack;
 
@@ -1054,14 +1047,6 @@ namespace SteelsFab.CadCam.Shared.Canvases
                 case CommonEnums.EOperationStatus.SelectObject2:
                 default:
                     break;
-            }
-        }
-
-        private void ClearSelectedPartGroups(object sender, EventArgs e)
-        {
-            foreach (IDrawObject selectedObject in DataModel.SelectedObjects)
-            {
-                ((CAMShapeTool)selectedObject).GroupId = -1;
             }
         }
 
@@ -3418,6 +3403,5 @@ namespace SteelsFab.CadCam.Shared.Canvases
         {
             isFirstPaint = true;
         }
-
     }
 }

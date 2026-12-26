@@ -22,7 +22,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static double AxisForFlip { get; internal set; } = -1.0;
         private static UnitPoint unitPoint;
         private static UnitPoint point;
-        private static UnitPoint cachedPoint;
 
         public static UnitPoint OffsetPoint
         {
@@ -37,14 +36,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         }
 
         public static double RotationAngle { get; set; }
-
-        public static UnitPoint OriginPoint
-        {
-            get => cachedPoint;
-            set => cachedPoint = value;
-        }
-
-        public static double XScaleFactor { get; set; }
 
         public static CommonEnums.EFlipType FlipType { get; set; }
 
@@ -216,6 +207,5 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             ArgumentNullException.ThrowIfNull(canvasLayer);
             return canvasLayer.Objects.Any(drawObject => drawObject.ObjectType == CommonEnums.EShape.Dimension);
         }
-
     }
 }

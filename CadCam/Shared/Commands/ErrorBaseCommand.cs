@@ -68,19 +68,15 @@ namespace SteelsFab.CadCam.Shared.Commands
 
             public ErrorTools ErrorTools { get; set; }
 
-            public List<List<IShapeParameter>>? SelftIntersectingObjects { get; set; }
-
             public DetectErrorResult()
             {
                 ErrorTools = new ErrorTools();
             }
         }
 
-        private class CheckedEdgePair(IDrawObject first, IDrawObject second)
+        private class CheckedEdgePair(IDrawObject first)
         {
             public IDrawObject First { get; set; } = first;
-
-            public IDrawObject Second { get; set; } = second;
         }
 
         private class EdgeIntersection
@@ -889,7 +885,7 @@ namespace SteelsFab.CadCam.Shared.Commands
             List<UnitPoint> otherPolyPointsToCheck = secondQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck;
             if (!polyPointsToCheck.IsNullOrEmpty() && !otherPolyPointsToCheck.IsNullOrEmpty())
             {
-                CheckedEdgePair item = new(firstQuadrantDrawingObject.DrawingObject, secondQuadrantDrawingObject.DrawingObject);
+                CheckedEdgePair item = new(firstQuadrantDrawingObject.DrawingObject);
                 lock (checkedEdgePairsLock)
                 {
                     if (!checkedEdgePairs.Contains(item))

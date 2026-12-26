@@ -1,6 +1,5 @@
 using System.Data;
 using SteelsFab.Data.Model;
-using SteelsFab.Data.CommonHelpers;
 
 namespace SteelsFab.Data.Providers
 {
@@ -27,7 +26,6 @@ namespace SteelsFab.Data.Providers
                 materialLeadSettingsRow.IsCalculatedUsingFormulas = false;
             }
         }
-
 
         internal static void Flush()
         {
@@ -65,19 +63,5 @@ namespace SteelsFab.Data.Providers
             materialLeadSettingsRow.MaterialThicknessId = -1L;
             return materialLeadSettingsRow;
         }
-
-        /// <summary>Saves pending changes to standard lead settings.</summary>
-        public static void Update()
-        {
-            try
-            {
-                _ = MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialLeadSettings);
-            }
-            catch (DBConcurrencyException dbConcurrencyException)
-            {
-                ExceptionHelper.LogError(dbConcurrencyException);
-            }
-        }
-
     }
 }

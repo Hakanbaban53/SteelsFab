@@ -9,11 +9,6 @@ namespace SteelsFab.CadCam.Shared.Core
             ApplicationMode = CommonEnums.EApplicationMode.CAD;
         }
 
-        public static bool IsCam()
-        {
-            return ApplicationMode == CommonEnums.EApplicationMode.CAM;
-        }
-
         public static bool IsCad()
         {
             return ApplicationMode == CommonEnums.EApplicationMode.CAD;

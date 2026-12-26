@@ -26,8 +26,6 @@ namespace SteelsFab.CadCam.CAM.Lead
             DoesNotMeet
         }
 
-        public const double ZeroLeadinArcRadius = 0.0001;
-
         [ProtoMember(1, AsReference = true)]
         private IDrawObject? _LeadInObject;
 
@@ -2317,6 +2315,5 @@ namespace SteelsFab.CadCam.CAM.Lead
         {
             return OriginalDrawObject as CloseShapeTool;
         }
-
     }
 }

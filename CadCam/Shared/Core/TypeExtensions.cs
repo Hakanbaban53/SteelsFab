@@ -17,7 +17,6 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static partial class TypeExtensions
     {
-
         private static List<IDrawObject> ToProductionObjects(List<IDrawObject> drawObjects)
         {
             List<IDrawObject> list = [];
@@ -348,12 +347,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return list;
         }
 
-        public static HashSet<T> ToHashSet<T>(this IEnumerable<T> items)
-        {
-            HashSet<T> hashSet = [.. items];
-            return hashSet;
-        }
-
         public static bool IsDefault<T>(this T gparam) where T : struct
         {
             return gparam.Equals(default(T));
@@ -511,6 +504,5 @@ namespace SteelsFab.CadCam.Shared.Core
                 ExceptionHelper.LogError(exception);
             }
         }
-
     }
 }

@@ -8,8 +8,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private readonly DetectErrorInput content;
 
-        public bool IsOkClicked => content.IsOkClicked;
-
         public FrmDetectErrorDialog() : this(new DetectErrorInputParam())
         {
         }

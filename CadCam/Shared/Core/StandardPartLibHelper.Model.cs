@@ -85,10 +85,6 @@ namespace SteelsFab.CadCam.Shared.Core
             public List<PartLibShapeBlock> Blocks { get; set; } = [];
         }
 
-        public const string dtDouble = "double";
-
-        public const string dtInt = "int";
-
         public static PartLibShape ReadPart(Stream input)
         {
             PartLibShape template = ProtobufDrawingFile.Read<PartLibShape>(input);

@@ -8,33 +8,13 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
     {
         public static class FileExtension
         {
-            public const string DXF = ".DXF";
-
-            public const string ESSI = ".MPG";
-
-            public const string PDF = ".PDF";
-
             public const string GCODE = ".CAM";
 
             public const string XyGCode = ".gcode";
 
             public const string CAM = ".CCM";
 
-            public const string EXCEL = ".XLSX";
-
-            public const string CCA = ".CCA";
-
-            public const string NEST = ".NEST";
-
-            public const string SSH = ".SSH";
-
-            public const string PART = ".PART";
-
-            public const string PIPE = ".PIPE";
-
             public const string NC = ".NC";
-
-            public const string LXD = ".LXD";
 
             public static IReadOnlyList<string> GetAllExtensions()
             {
@@ -63,15 +43,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public static class MachineTypes
         {
-            public const string Plasma = "PLASMA";
-
-            public const string Grating = "GRATING";
-
             public const string Oxygen = "OXYGEN";
-
-            public const string FIB210 = "FIB210";
-
-            public const string FIB3000 = "FIB3000";
 
             public static bool IsLaserMachine(string? machineType)
             {
@@ -82,42 +54,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 };
             }
         }
-
-        public const string G21 = "G21";
-
-        public const string G90 = "G90";
-
-        public const string G41 = "G41";
-
-        public const string M03 = "M03";
-
-        public const string M05 = "M05";
-
-        public const string M07 = "M07";
-
-        public const string M08 = "M08";
-
-        public const string M09 = "M09";
-
-        public const string M10 = "M10";
-
-        public const string G03 = "G03";
-
-        public const string G00 = "G00";
-
-        public const string G01 = "G01";
-
-        public const string G02 = "G02";
-
-        public const int PolygonSides = 6;
-
-        public const string MarkGroupId = "MarkGroupId";
-
-        public const string MILDSTEEL = "MILDSTEEL";
-
-        public const string STAINLESS = "STAINLESSSTEEL";
-
-        public const string ALUMINUM = "ALUMINUM";
 
         public static bool IsRulerVisibleOnStartup { get; private set; } = Configuration.GetConfiguration().IsRulerVisible;
 

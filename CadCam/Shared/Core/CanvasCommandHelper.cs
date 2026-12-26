@@ -1220,12 +1220,6 @@ namespace SteelsFab.CadCam.Shared.Core
             return false;
         }
 
-        public void HandleRotate(double degree, UnitPoint unitPoint)
-        {
-            HandleRotate(degree, unitPoint, Canvas.DataModel.SelectedObjects);
-            Canvas.DataModel.SetUndoRedoRotatedShapes([.. Canvas.DataModel.SelectedObjects.Select(drawObject => (drawObject is not CAMShapeTool camShape) ? drawObject.Id : camShape.UniqueID)], degree, unitPoint);
-        }
-
         public void HandleRotate(double degree, UnitPoint unitPoint, IEnumerable<IDrawObject> items)
         {
             ArgumentNullException.ThrowIfNull(items);

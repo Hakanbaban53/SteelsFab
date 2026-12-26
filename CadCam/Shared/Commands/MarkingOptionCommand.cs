@@ -12,8 +12,6 @@ namespace SteelsFab.CadCam.Shared.Commands
     {
         public bool IsCAD { get; set; } = applicationMode == CommonEnums.EApplicationMode.CAD;
 
-        public CommonEnums.EApplicationMode ApplicationMode { get; set; } = applicationMode;
-
         public override void Execute()
         {
             if (!CanExecute())

@@ -27,18 +27,6 @@ namespace SteelsFab.CadCam.Shared.Core
             PIPE
         }
 
-        public const string PipeConfigurationFile = "PipeConfigSetting.xml";
-
-        public const string CAMConfigurationFile = "CamConfigSetting.xml";
-
-        public const string CADConfigurationFile = "CadConfigSetting.xml";
-
-        public const string ConfigurationFile = "AppConfigSetting.xml";
-
-        public const int NewAddedObjectsMaxCountCadCanavs = 50;
-
-        public const int MaxSelectedCountToShowSnapPoint = 100;
-
         private static Configuration? objConfiguration;
         private static Configuration? objPipeConfiguration;
 
@@ -1369,11 +1357,6 @@ namespace SteelsFab.CadCam.Shared.Core
             {
                 ExceptionHelper.LogError(exception);
             }
-        }
-
-        public static Configuration Load()
-        {
-            return GetConfiguration();
         }
 
         private void ActivateMeasurementContext()

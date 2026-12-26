@@ -131,11 +131,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     ? ((KeyValuePair<int, double>)cmbThickness.SelectedItem).Key
                     : -1;
 
-        public int SelectedTabIndex
-        {
-            get => tabControl.SelectedIndex; set => tabControl.SelectedIndex = value;
-        }
-
         private List<CommonEnums.PipeOptionDialogTabs>? OptionDialogTabs { get; set; }
 
         public CamCanvas? CamCanvas { get; set; }
@@ -459,6 +454,5 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 _ = btnUpdate.Focus();
             }
         }
-
     }
 }

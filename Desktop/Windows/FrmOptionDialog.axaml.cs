@@ -1,4 +1,3 @@
-using SteelsFab.CadCam.CAM.Canvases;
 using SteelsFab.CadCam.Shared.Core;
 using SteelsFab.CadCam.Shared.DrawingDialogs;
 using System;
@@ -15,34 +14,7 @@ namespace SteelsFab.Desktop.Windows
     {
         private readonly List<EventHandler> eventHandlers = [];
 
-        private Mode mode;
         internal UcOptionDialog OptionsView { get; }
-
-        public CamCanvas? CamCanvas
-        {
-            get => OptionsView.CamCanvas;
-            set => OptionsView.CamCanvas = value;
-        }
-
-        public Mode DialogMode
-        {
-            get => mode;
-            set
-            {
-                mode = value;
-                if (value == Mode.OptionDialog)
-                {
-                    OptionsView.MakeSheetOptionsDisable();
-                }
-
-                if (value == Mode.NewJobDialog)
-                {
-                    Title = LocalizedText.Get("Wpf.mainwindow.NewJob");
-                    OptionsView.IsContinuous = false;
-                    OptionsView.IsJobPreparation = true;
-                }
-            }
-        }
 
         public event EventHandler SettingsChanged
         {

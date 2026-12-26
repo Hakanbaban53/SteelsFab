@@ -30,8 +30,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public string ExportFileNameOnly { get; set; } = string.Empty;
 
-        public bool IsQuickExport { get; set; }
-
         public bool ExportEssiOnly { get; set; }
 
         public override void Execute()
@@ -2443,6 +2441,5 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             return (CurrentCanvas as CamCanvas)?.GetCurrentCamShapes()?.Exists(shape => shape != null && BevelShapeHelper.HasAnyBevelCloseShape(shape)) == true;
         }
-
     }
 }

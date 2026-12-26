@@ -89,19 +89,6 @@ namespace SteelsFab.CadCam.Shared.Core
             value = 100.0 / zoomingFactorInPercentage;
         }
 
-        public void ZoomBy(double zoomDelta)
-        {
-            value += zoomDelta;
-            if (value <= 0.20000000298023224)
-            {
-                value = 0.20000000298023224;
-            }
-            if (value >= 15.0)
-            {
-                value = 15.0;
-            }
-        }
-
         public void ZoomNormal()
         {
             value = 1.0;

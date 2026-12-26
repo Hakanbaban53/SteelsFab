@@ -14,8 +14,6 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         public string Id { get; set; }
 
-        public int Level { get; set; }
-
         public CommonCutType CommonCutType { get; set; }
 
         public CAMShapeTool AssociatedCamShape { get; set; }

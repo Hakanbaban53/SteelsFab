@@ -119,12 +119,6 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             UseManualLeadSetting();
         }
 
-        public void Load(int materialThicknessId)
-        {
-            MaterialThicknessId = materialThicknessId;
-            UseLeadSettingFromDatabase();
-        }
-
         public void Load(int selectedMachineId, int selectedMaterialId, int selectedMaterialTypeId, int materialThicknessId)
         {
             MaterialThicknessId = materialThicknessId;
@@ -430,6 +424,5 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                     || firstLeadSettings.OuterLeadOutArcRadius != secondLeadSettings.OuterLeadOutArcRadius
                     || firstLeadSettings.OuterLeadOutLength != secondLeadSettings.OuterLeadOutLength);
         }
-
     }
 }

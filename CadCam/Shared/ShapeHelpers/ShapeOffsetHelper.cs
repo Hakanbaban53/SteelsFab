@@ -26,9 +26,6 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
 
         public class VertexConnection2
         {
-            public int Index { get; set; }
-
-            public double Distance { get; set; }
         }
 
         public static CAMShapeTool? OffsetCamShape(double offsetBy, CAMShapeTool camShapeTool, bool cloneFirst = false, bool allowInnerCountChange = false)
@@ -1507,6 +1504,5 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 drawObjects[i].ShapeParam.ChangeParameterOrder();
             }
         }
-
     }
 }

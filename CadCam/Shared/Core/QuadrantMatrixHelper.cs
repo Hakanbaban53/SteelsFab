@@ -75,7 +75,7 @@ namespace SteelsFab.CadCam.Shared.Core
                     quadrants.Add((quadrant.Location ?? throw new UnreachableException("Location has no value.")).Key, quadrant);
                 }
             }
-            return new QuadrantMatrix(rowCount, columnCount, quadrants);
+            return new QuadrantMatrix(quadrants);
         }
 
         private static void AssignObjects(Dictionary<string, Quadrant> quadrants, IReadOnlyList<QuadrantDrawingObject> drawingObjects)

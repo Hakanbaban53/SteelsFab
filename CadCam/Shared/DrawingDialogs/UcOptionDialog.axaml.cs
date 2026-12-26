@@ -151,11 +151,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     ? ((KeyValuePair<int, double>)CmbThickness.SelectedItem).Key
                     : -1;
 
-        public int SelectedTabIndex
-        {
-            get => tabControl.SelectedIndex; set => tabControl.SelectedIndex = value;
-        }
-
         public bool IsContinuous { get; set; }
 
         public double DistanceBwShapes => ReadNumber(TxtDistanceBetweenShapes.Text).Value;
@@ -191,14 +186,6 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 OnPropertyChanged(nameof(IsNewTorch));
             }
         }
-
-        public double SheetLeftMargin => ReadNumber(TxtSheetLeftMargin.Text).Value;
-
-        public double SheetRightMargin => ReadNumber(TxtSheetRightMargin.Text).Value;
-
-        public double SheetTopMargin => ReadNumber(TxtSheetTopMargin.Text).Value;
-
-        public double SheetBottomMargin => ReadNumber(TxtSheetBottomMargin.Text).Value;
 
         private string? CurrentLanguage { get; set; }
 
@@ -2385,6 +2372,5 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             ChkManualLeadInput.IsCheckedChanged -= ChkManualLeadInputChecked;
             ChkUseLeadSettingsFromDB.IsCheckedChanged -= ChkUseLeadSettingsFromDBUnchecked;
         }
-
     }
 }

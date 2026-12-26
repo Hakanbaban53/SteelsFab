@@ -105,20 +105,6 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return ContainsIn4Precision(ref rectangleLight.Left, ref rectangleLight.Top) && ContainsIn4Precision(ref rectangleLight.Right, ref rectangleLight.Bottom);
         }
 
-        public bool IntersectsWith(RectangleLight rectangleLight)
-        {
-            ArgumentNullException.ThrowIfNull(rectangleLight);
-            return rectangleLight.Left < Right && Left < rectangleLight.Right && rectangleLight.Top < Bottom && Top < rectangleLight.Bottom;
-        }
-
-        public static RectangleLight Intersect(RectangleLight rectangleLight, RectangleLight otherRectangleLight)
-        {
-            ArgumentNullException.ThrowIfNull(rectangleLight);
-            return rectangleLight.IntersectsWith(otherRectangleLight)
-                ? FromLTRB(Math.Max(rectangleLight.Left, otherRectangleLight.Left), Math.Max(rectangleLight.Top, otherRectangleLight.Top), Math.Min(rectangleLight.Right, otherRectangleLight.Right), Math.Min(rectangleLight.Bottom, otherRectangleLight.Bottom))
-                : Empty;
-        }
-
         public void Offset(double unitPointX, double yWhole)
         {
             Left += unitPointX;
@@ -178,11 +164,6 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 }
             }
             return FromLTRB(left, top, right, bottom);
-        }
-
-        public double Area()
-        {
-            return Height * Width;
         }
 
         public override string ToString()

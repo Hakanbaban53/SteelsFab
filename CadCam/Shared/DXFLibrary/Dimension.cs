@@ -79,12 +79,6 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public bool SuppressText { get; set; }
 
-        public double ExtrusionX { get; set; }
-
-        public double ExtrusionY { get; set; }
-
-        public double ExtrusionZ { get; set; } = 1.0;
-
         public System.Drawing.PointF Step1Point
         {
             get => sixthPointF;
