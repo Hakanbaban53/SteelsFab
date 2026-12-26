@@ -7902,4 +7902,5 @@ Die in der Zeichnung angezeigte Reparatur anwenden?</value>
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Update-Download abgebrochen</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Update konnte nicht heruntergeladen werden</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Installationsprogramm konnte nicht gestartet werden</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Rohr  ·  Simulation</value></data>
 </root>

@@ -7934,4 +7934,5 @@ Kontur uzunluğu: {4:G6} → {5:G6} {3}.
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Güncelleme indirmesi iptal edildi</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Güncelleme indirilemedi</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Yükleyici başlatılamadı</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Boru  ·  Simülatör</value></data>
 </root>

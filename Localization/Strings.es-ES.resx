@@ -7651,4 +7651,5 @@ Longitud del contorno: {4:G6} → {5:G6} {3}.
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Descarga cancelada</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>No se pudo descargar la actualización</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>No se pudo iniciar el instalador</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Tubería  ·  Simulador</value></data>
 </root>

@@ -7953,4 +7953,5 @@ in → {2:G6} × {3:G6} {4}</value>
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Загрузка отменена</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Не удалось загрузить обновление</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Не удалось запустить установщик</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Трубы  ·  Симулятор</value></data>
 </root>

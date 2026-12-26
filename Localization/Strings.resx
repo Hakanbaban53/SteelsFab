@@ -9103,4 +9103,5 @@ Excluded items {4} · Items with converted splines {5}</value>
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Update download cancelled</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Could not download the update</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Could not start the installer</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Pipe  ·  Simulator</value></data>
 </root>

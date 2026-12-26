@@ -1,17 +1,63 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:product="using:SteelsFab.Data"
+        xmlns:icons="using:SteelsFab.Appearance"
         x:Class="SteelsFab.Desktop.Windows.StartupSplash"
-        Title="{x:Static product:ProductIdentity.Name}" WindowStartupLocation="CenterScreen"
+        Title="{x:Static product:ProductIdentity.Name}" WindowStartupLocation="CenterScreen" Background="#151A23"
         Width="940" Height="400" CanResize="False" ShowInTaskbar="False" WindowDecorations="None">
   <Canvas>
-    <Image Source="/Assets/startup-splash.jpg" Width="940" Height="400" Stretch="Fill" />
-    <Rectangle Canvas.Left="49" Canvas.Top="142" Width="36" Height="2" Fill="#DB954D" />
-    <Viewbox Canvas.Left="49" Canvas.Top="160" MaxWidth="340" StretchDirection="DownOnly">
-      <TextBlock Text="{x:Static product:ProductIdentity.Name}" FontFamily="Segoe UI" FontWeight="SemiBold"
-                 FontSize="47" Foreground="#FAF0E3" />
-    </Viewbox>
-    <TextBlock Canvas.Left="49" Canvas.Top="229" Text="{x:Static product:ProductIdentity.Version}"
-               FontFamily="Segoe UI" FontSize="17" Foreground="#DAC5AD" />
+    <!-- Plate grid -->
+    <Rectangle Width="940" Height="400">
+      <Rectangle.Fill>
+        <DrawingBrush TileMode="Tile" SourceRect="0,0,40,40" DestinationRect="20,20,40,40">
+          <DrawingBrush.Drawing>
+            <GeometryDrawing Geometry="M0,40 V0 H40">
+              <GeometryDrawing.Pen>
+                <Pen Brush="#09E8EEF7" />
+              </GeometryDrawing.Pen>
+            </GeometryDrawing>
+          </DrawingBrush.Drawing>
+        </DrawingBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+
+    <!-- Nested parts: flange, gusset, slotted plate, bracket and their lead-ins -->
+    <Path Stroke="#3B4B66" StrokeThickness="1.6"
+          Data="M704,128 a74,74 0 1 0 148,0 a74,74 0 1 0 -148,0 Z M750,128 a28,28 0 1 0 56,0 a28,28 0 1 0 -56,0 Z
+                M821.0,128.0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z M796.0,171.3 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z M746.0,171.3 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z M721.0,128.0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z M746.0,84.7 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z M796.0,84.7 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 Z
+                M914,176 V322 Q914,332 904,332 H782 V312 L894,186 Q914,164 914,176 Z M867,292 a13,13 0 1 0 26,0 a13,13 0 1 0 -26,0 Z
+                M712,250 H760 Q772,250 772,262 V356 Q772,368 760,368 H712 Q700,368 700,356 V262 Q700,250 712,250 Z
+                M728,274 a8,8 0 0 1 16,0 V300 a8,8 0 0 1 -16,0 Z M728,322 a8,8 0 0 1 16,0 V344 a8,8 0 0 1 -16,0 Z
+                M872,-10 H962 V128 H934 V30 Q934,22 926,22 H872 Z
+                M-20,340 H44 L74,370 V420 H-20 Z M12,378 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0 Z
+                M852,128 q3.6,16 18,16 M700,300 q-3.6,14 -18,14 M914,240 q3.2,14 16,14" />
+    <Path Fill="#3B4B66" Data="M866.5,144 a3.5,3.5 0 1 0 7.0,0 a3.5,3.5 0 1 0 -7.0,0 Z M678.5,314 a3.5,3.5 0 1 0 7.0,0 a3.5,3.5 0 1 0 -7.0,0 Z M926.5,254 a3.5,3.5 0 1 0 7.0,0 a3.5,3.5 0 1 0 -7.0,0 Z" />
+
+    <!-- Cut in progress on the flange -->
+    <Path Stroke="#F29F3D" StrokeThickness="3" StrokeLineCap="Round" Data="M713.9,165.0 A74,74 0 0 1 797.2,56.5" />
+    <Ellipse Canvas.Left="775.2" Canvas.Top="34.5" Width="44" Height="44">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="#8CF29F3D" />
+          <GradientStop Offset="1" Color="#00F29F3D" />
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+    <Ellipse Canvas.Left="793.2" Canvas.Top="52.5" Width="8" Height="8" Fill="#FFE2B8" />
+
+    <!-- The logo keeps its direction when the window is mirrored for right-to-left languages -->
+    <Border Canvas.Left="64" Canvas.Top="100" Width="200" Height="200" CornerRadius="44" Background="#F29F3D"
+            FlowDirection="LeftToRight">
+      <icons:AvaloniaCommandIcon IconName="app-logo" Width="152" Height="152" Margin="31,23,0,0"
+                                 HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#151A23" />
+    </Border>
+
+    <StackPanel Canvas.Left="304" Canvas.Top="108">
+      <TextBlock Text="Steel's" FontSize="70" FontWeight="Bold" LineHeight="76" Foreground="#E8EEF7" />
+      <TextBlock Text="Fabricator" FontSize="70" LineHeight="76" Foreground="#E8EEF7" />
+      <TextBlock Name="Tagline" Margin="3,8,0,0" FontSize="22" FontWeight="Medium" Foreground="#F29F3D" />
+    </StackPanel>
+    <TextBlock Canvas.Right="28" Canvas.Bottom="14" Text="{x:Static product:ProductIdentity.Version}"
+               FontSize="16" FontWeight="Medium" Foreground="#8E9BB0" />
   </Canvas>
 </Window>

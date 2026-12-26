@@ -119,17 +119,21 @@ namespace SteelsFab.Desktop.Windows
             Dispatcher.UIThread.UnhandledException += (_, e) => ExceptionHelper.LogError(e.Exception);
             desktop.Exit += OnExit;
             AppTheme.Initialize(this);
-            StartupSplash splash = new();
-            splash.Show();
-            Dispatcher.UIThread.Post(() => OpenMainWindow(desktop, splash), DispatcherPriority.Background);
+            Dispatcher.UIThread.Post(() => OpenMainWindow(desktop), DispatcherPriority.Background);
         }
 
-        private void OpenMainWindow(IClassicDesktopStyleApplicationLifetime desktop, StartupSplash splash)
+        private async void OpenMainWindow(IClassicDesktopStyleApplicationLifetime desktop)
         {
+            StartupSplash? splash = null;
             try
             {
                 InitializeWorkspaceRuntime();
                 SetStartupCulture();
+                // Created after the culture is set so that it opens in the chosen language.
+                splash = new StartupSplash();
+                splash.Show();
+                // Let the splash paint before the main window blocks the UI thread.
+                await Dispatcher.UIThread.InvokeAsync(static () => { }, DispatcherPriority.Background);
                 AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
                 instanceMutex = new Mutex(initiallyOwned: false, Path.GetFileName(ApplicationPaths.InstanceDirectory));
 
@@ -166,10 +170,7 @@ namespace SteelsFab.Desktop.Windows
             }
             finally
             {
-                if (splash.IsVisible)
-                {
-                    splash.Close();
-                }
+                splash?.Close();
             }
         }
 

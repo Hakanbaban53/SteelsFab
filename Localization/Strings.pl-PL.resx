@@ -7952,4 +7952,5 @@ Zastosować naprawę pokazaną na rysunku?</value>
   <data name="Wpf.update.UpdateDownloadCancelled" xml:space="preserve"><value>Anulowano pobieranie</value></data>
   <data name="Wpf.update.UpdateDownloadFailed" xml:space="preserve"><value>Nie można pobrać aktualizacji</value></data>
   <data name="Wpf.update.UpdateInstallFailed" xml:space="preserve"><value>Nie można uruchomić instalatora</value></data>
+  <data name="Splash.Tagline" xml:space="preserve"><value>CAD/CAM  ·  Rury  ·  Symulacja</value></data>
 </root>
