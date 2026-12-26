@@ -49,6 +49,25 @@ namespace SteelsFab.Tests
     public sealed class CadGeometryTests
     {
         /// <summary>Verifies free-standing dimension points survive cloning and protobuf serialization.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void PartWithCornerLoopsStillContainsItsInterior(bool isArc)
+        {
+            ProtoBufInitializer.Init();
+            UnitPoint[] corners = [new(0, 0), new(200, 0), new(200, 200), new(0, 200)];
+            CAMShapeTool part = new([.. corners.Select((start, index) =>
+                (IDrawObject)LineTool.GetLine(new LineParameter(start, corners[(index + 1) % corners.Length])))]);
+            CloseShapeTool outer = part.CAMShapeParam.RequireClosedShapeOuterLayer();
+
+            Assert.True(LoopHelper.CreateLoopsAutomatic(outer, new LoopSetting { Radius = 5, IsArc = isArc }, []));
+            part.UpdateMeasurementsAndLocation();
+            part.InvalidateOverlayGeometry();
+
+            Assert.True(part.ContainsMaterialPoint(new(103, 108)));
+            Assert.False(part.ContainsMaterialPoint(new(300, 108)));
+        }
+
         [Fact]
         public void OwnerlessDimensionDetailsKeepTheirPoints()
         {

@@ -131,7 +131,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             Polygonizer polygonizer = new();
             foreach (List<Avalonia.Point> contour in TextHelper.FlattenOutline(boundary, Matrix.Identity, tolerance))
             {
-                polygonizer.Add(RegionFactory.CreateLineString([.. contour.Select(point => new Coordinate(point.X, point.Y))]));
+                LineString ring = RegionFactory.CreateLineString([.. contour.Select(point => new Coordinate(point.X, point.Y))]);
+                // A ring that touches itself, such as a contour with corner loops, must be noded or it yields no face.
+                polygonizer.Add(ring.IsSimple ? ring : ring.Union());
             }
 
             IEnumerable<Region> regions = polygonizer.GetPolygons().Where(polygon =>
