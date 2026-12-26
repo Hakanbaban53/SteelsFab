@@ -1285,6 +1285,129 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
 
         private protected readonly List<NestingStrip> currentStrips = [];
 
+        /// <summary>
+        /// Picks the shapes of the finished sheet that are still needed and returns the copies the next sheet starts with,
+        /// together with their strips and gap fills. They are taken out of <paramref name="lstCloseShapes"/>.
+        /// </summary>
+        private protected List<CAMShapeTool> SeedNextSheet(CamCanvas camCanvas, List<NestingShapeGroup> nestingShapeGroups, ref List<CAMShapeTool> lstCloseShapes, out List<NestingStrip> nestingStrips, out List<CAMShapeTool> gapFills)
+        {
+            List<CAMShapeTool> remaining = [.. lstCloseShapes];
+            List<CAMShapeTool> seeded = [];
+            nestingStrips = [];
+            gapFills = [];
+            placedGroups.Clear();
+            List<CAMShapeTool> sheetShapes = UniqueShapes([.. camCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()]);
+            sheetShapes = [.. sheetShapes.Select(shape => (CAMShapeTool)shape.Clone())];
+            sheetShapes.ForEach(shape =>
+            {
+                shape.RotateShape(shape.RotationAngle, shape.BoundingBoxCenter);
+            });
+            sheetShapes = UniqueShapes(sheetShapes);
+            List<CAMShapeTool> ordered = [];
+            foreach (NestingShapeGroup nestingShapeGroup in nestingShapeGroups)
+            {
+                CAMShapeTool first = nestingShapeGroup.Shapes[0];
+                int index = sheetShapes.FindIndex(shape => shape.Id == first.Id);
+                if (index != -1)
+                {
+                    ordered.Add(sheetShapes[index]);
+                }
+            }
+            for (int i = 0; i < ordered.Count; i++)
+            {
+                CAMShapeTool part = ordered[i];
+                int available = remaining.Count(shape => shape.Id == part.Id);
+                if (available == 0)
+                {
+                    break;
+                }
+                bool exhausted = false;
+                bool addedAny = false;
+                int gapFillCount = gapFillShapes.Count(shape => shape.Id == part.Id);
+                if (gapFillCount > available)
+                {
+                    gapFillCount = available;
+                    exhausted = true;
+                }
+                if (gapFillCount > 0 && i > 0)
+                {
+                    addedAny = true;
+                    List<CAMShapeTool> gapClones = [.. gapFillShapes.Where(shape => shape.Id == part.Id).Take(gapFillCount).Select(shape => (CAMShapeTool)shape.Clone())];
+                    gapFills.AddRange(gapClones);
+                    seeded.AddRange(gapClones);
+                    List<CAMShapeTool> samePart = [.. remaining.Where(shape => shape.Id == part.Id)];
+                    _ = remaining.RemoveAll(shape => shape.Id == part.Id);
+                    samePart.RemoveRange(0, gapFillCount);
+                    remaining.AddRange(samePart);
+                    if (exhausted)
+                    {
+                        break;
+                    }
+                    available -= gapFillCount;
+                }
+                foreach (NestingStrip strip in usedStrips.Where(strip => strip.Cells[0].Shapes[0].Id == part.Id).ToList())
+                {
+                    NestingStrip copiedStrip = new();
+                    foreach (NestingCell cell in strip.Cells)
+                    {
+                        NestingCell copiedCell = new();
+                        for (int j = 0; j < cell.Shapes.Count; j++)
+                        {
+                            CAMShapeTool cellShape = cell.Shapes[j];
+                            if (!remaining.Any(shape => shape.Id == cellShape.Id))
+                            {
+                                break;
+                            }
+                            addedAny = true;
+                            copiedCell.Add((CAMShapeTool)cellShape.Clone());
+                            _ = remaining.Remove(remaining.First(shape => shape.Id == cellShape.Id));
+                            seeded.Add((CAMShapeTool)cellShape.Clone());
+                            if (cellShape.Id == part.Id)
+                            {
+                                available--;
+                            }
+                            if (available == 0 && j < cell.Shapes.Count - 1 && cell.Shapes[j + 1].Id == part.Id)
+                            {
+                                exhausted = true;
+                                break;
+                            }
+                        }
+                        if (copiedCell.Shapes.Count > 0)
+                        {
+                            copiedStrip.Add(copiedCell);
+                        }
+                        if (!exhausted)
+                        {
+                            exhausted = available == 0;
+                        }
+                        if (exhausted)
+                        {
+                            break;
+                        }
+                    }
+                    if (copiedStrip.Cells.Count > 0)
+                    {
+                        nestingStrips.Add(copiedStrip);
+                    }
+                    if (exhausted)
+                    {
+                        break;
+                    }
+                }
+                if (addedAny)
+                {
+                    FillRemainingPartGaps(camCanvas, seeded, part, remaining);
+                }
+                placedGroups.Add(remainingGroups.First(nestingShapeGroup => nestingShapeGroup.Shapes[0].Id == part.Id));
+                if (exhausted)
+                {
+                    break;
+                }
+            }
+            lstCloseShapes = remaining;
+            return seeded;
+        }
+
         private protected bool TryAddStrip(ref CamCanvas camCanvas, ref List<CAMShapeTool> shapes, ref int possibleQuantity, RectangleF rectangleF_2, SizeF sizeF)
         {
             if (shapes.Count == 0)
