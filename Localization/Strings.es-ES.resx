@@ -4561,7 +4561,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Cambiar la dirección de corte</value>
   </data>
   <data name="Wpf.mainwindow.CuttingOffset" xml:space="preserve">
-    <value>CuttingOffset</value>
+    <value>Compensación de corte</value>
   </data>
   <data name="Wpf.mainwindow.CuttingPathStrategy" xml:space="preserve">
     <value>Cutting Path Strategy</value>
@@ -5521,7 +5521,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Oxígeno</value>
   </data>
   <data name="Wpf.materialmanagement.PeircingTime" xml:space="preserve">
-    <value>Tiempo Peircing</value>
+    <value>Tiempo de perforación</value>
   </data>
   <data name="Wpf.materialmanagement.Propane" xml:space="preserve">
     <value>Propano</value>
@@ -6340,7 +6340,7 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
     <value>Cortar Amperaje</value>
   </data>
   <data name="Wpf.ucoptiondialog.CuttingOffset" xml:space="preserve">
-    <value>CuttingOffset</value>
+    <value>Compensación de corte</value>
   </data>
   <data name="Wpf.ucoptiondialog.CuttingPath" xml:space="preserve">
     <value>CuttingPath</value>

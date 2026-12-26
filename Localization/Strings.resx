@@ -5983,7 +5983,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Change Cutting Direction</value>
   </data>
   <data name="Wpf.mainwindow.CuttingOffset" xml:space="preserve">
-    <value>CuttingOffset</value>
+    <value>Cutting Offset</value>
   </data>
   <data name="Wpf.mainwindow.CuttingPathStrategy" xml:space="preserve">
     <value>Cutting Path Strategy</value>
@@ -6949,7 +6949,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Oxygen</value>
   </data>
   <data name="Wpf.materialmanagement.PeircingTime" xml:space="preserve">
-    <value>Peircing Time</value>
+    <value>Piercing Time</value>
   </data>
   <data name="Wpf.materialmanagement.Propane" xml:space="preserve">
     <value>Propane</value>
@@ -7792,7 +7792,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Cutting Amperage</value>
   </data>
   <data name="Wpf.ucoptiondialog.CuttingOffset" xml:space="preserve">
-    <value>CuttingOffset</value>
+    <value>Cutting Offset</value>
   </data>
   <data name="Wpf.ucoptiondialog.CuttingPath" xml:space="preserve">
     <value>CuttingPath</value>
@@ -7939,7 +7939,7 @@ Check largest shape size out of list of shapes selected for nesting!</value>
     <value>Lead-in and lead-out</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInLineThickness" xml:space="preserve">
-    <value>Leadin Line Thickness</value>
+    <value>Lead-in Line Thickness</value>
   </data>
   <data name="Wpf.ucoptiondialog.LeadInOutCuttingTime" xml:space="preserve">
     <value>Lead In/Lead Out Cutting Time</value>

@@ -203,7 +203,7 @@
       <TabItem Classes="settings-category" Name="tabTolerances" Header="{DynamicResource Tolerances}">
         <local2:ToleranceSettings x:Name="toleranceSettings" />
       </TabItem>
-      <TabItem Classes="settings-category" Name="tabFileManagement" Header="{DynamicResource FileManagement}" Margin="-4,-2,0,0">
+      <TabItem Classes="settings-category" Name="tabFileManagement" Header="{DynamicResource FileManagement}">
         <local2:FileNamingSettings x:Name="fileNamingSettings" />
       </TabItem>
     </TabControl>

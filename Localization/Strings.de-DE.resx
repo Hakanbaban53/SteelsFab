@@ -4809,7 +4809,7 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
     <value>Schnittrichtung ändern</value>
   </data>
   <data name="Wpf.mainwindow.CuttingOffset" xml:space="preserve">
-    <value>CuttingOffset</value>
+    <value>Schnittversatz</value>
   </data>
   <data name="Wpf.mainwindow.CuttingPathStrategy" xml:space="preserve">
     <value>Cutting Path Strategy</value>

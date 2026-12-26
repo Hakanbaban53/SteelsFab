@@ -4564,7 +4564,7 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
     <value>Alterar direção de corte</value>
   </data>
   <data name="Wpf.mainwindow.CuttingOffset" xml:space="preserve">
-    <value>CuttingOffset</value>
+    <value>Compensação de corte</value>
   </data>
   <data name="Wpf.mainwindow.CuttingPathStrategy" xml:space="preserve">
     <value>Cutting Path Strategy</value>

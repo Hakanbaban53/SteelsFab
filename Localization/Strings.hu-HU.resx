@@ -5770,7 +5770,7 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
     <value>Az oxigén</value>
   </data>
   <data name="Wpf.materialmanagement.PeircingTime" xml:space="preserve">
-    <value>Peircing idő</value>
+    <value>Piercing idő</value>
   </data>
   <data name="Wpf.materialmanagement.Propane" xml:space="preserve">
     <value>Propán</value>
