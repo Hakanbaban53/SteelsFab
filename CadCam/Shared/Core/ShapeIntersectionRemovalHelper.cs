@@ -486,31 +486,31 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (checkMovingOuter)
                 {
                     bool flag = false;
-                    bool flag2 = false;
+                    bool hasOutsidePoint = false;
                     foreach (IDrawObject drawingObject in closeShape.CloseShapeParam.DrawingObjects)
                     {
                         if (!IsPointInside(closeShapeTool, drawingObject.ShapeParam.Points[0], fixedCircle))
                         {
-                            flag2 = true;
+                            hasOutsidePoint = true;
                         }
                         else
                         {
                             flag = true;
                         }
-                        if (flag2 && flag)
+                        if (hasOutsidePoint && flag)
                         {
                             break;
                         }
                     }
-                    if (flag2 && flag)
+                    if (hasOutsidePoint && flag)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                     }
-                    if (flag2 && !flag)
+                    if (hasOutsidePoint && !flag)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
                     }
-                    if (!flag2 && flag)
+                    if (!hasOutsidePoint && flag)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                     }
@@ -531,32 +531,32 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (checkFixedOuter)
                 {
-                    bool flag3 = false;
-                    bool flag4 = false;
+                    bool hasInnerPoint = false;
+                    bool hasOuterPoint = false;
                     foreach (IDrawObject drawingObject2 in offsettedPart.CloseShapeParam.DrawingObjects)
                     {
                         if (!IsPointInside(boundary, drawingObject2.ShapeParam.Points[0], movingCircle))
                         {
-                            flag4 = true;
+                            hasOuterPoint = true;
                         }
                         else
                         {
-                            flag3 = true;
+                            hasInnerPoint = true;
                         }
-                        if (flag4 && flag3)
+                        if (hasOuterPoint && hasInnerPoint)
                         {
                             break;
                         }
                     }
-                    if (flag4 && flag3)
+                    if (hasOuterPoint && hasInnerPoint)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                     }
-                    if (flag4 && !flag3)
+                    if (hasOuterPoint && !hasInnerPoint)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
                     }
-                    if (!flag4 && flag3)
+                    if (!hasOuterPoint && hasInnerPoint)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                     }
@@ -575,24 +575,24 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (checkMovingOuter)
             {
-                bool flag5 = true;
-                bool flag6 = false;
+                bool isMovingAllInside = true;
+                bool hasMovingInside = false;
                 foreach (IDrawObject drawingObject3 in closeShape.CloseShapeParam.DrawingObjects)
                 {
                     if (!closeShapeTool.IsPointInside(drawingObject3.ShapeParam.Points[0]))
                     {
-                        flag5 = false;
+                        isMovingAllInside = false;
                     }
                     else
                     {
-                        flag6 = true;
+                        hasMovingInside = true;
                     }
                 }
-                if (flag6 && !flag5)
+                if (hasMovingInside && !isMovingAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                 }
-                if (flag6 && flag5)
+                if (hasMovingInside && isMovingAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
@@ -607,24 +607,24 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (checkFixedOuter)
             {
-                bool flag7 = true;
-                bool flag8 = false;
+                bool isFixedAllInside = true;
+                bool hasFixedInside = false;
                 foreach (IDrawObject drawingObject4 in offsettedPart.CloseShapeParam.DrawingObjects)
                 {
                     if (!boundary.IsPointInside(drawingObject4.ShapeParam.Points[0]))
                     {
-                        flag7 = false;
+                        isFixedAllInside = false;
                     }
                     else
                     {
-                        flag8 = true;
+                        hasFixedInside = true;
                     }
                 }
-                if (flag8 && !flag7)
+                if (hasFixedInside && !isFixedAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                 }
-                if (flag8 && flag7)
+                if (hasFixedInside && isFixedAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
@@ -723,31 +723,31 @@ namespace SteelsFab.CadCam.Shared.Core
                 if (checkMovingOuter)
                 {
                     bool flag = false;
-                    bool flag2 = false;
+                    bool hasOutsidePoint = false;
                     foreach (IDrawObject drawingObject in secondCloseShape.CloseShapeParam.DrawingObjects)
                     {
                         if (!IsPointInside(firstCloseShape, drawingObject.ShapeParam.Points[0], fixedCircle))
                         {
-                            flag2 = true;
+                            hasOutsidePoint = true;
                         }
                         else
                         {
                             flag = true;
                         }
-                        if (flag2 && flag)
+                        if (hasOutsidePoint && flag)
                         {
                             break;
                         }
                     }
-                    if (flag2 && flag)
+                    if (hasOutsidePoint && flag)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                     }
-                    if (flag2 && !flag)
+                    if (hasOutsidePoint && !flag)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
                     }
-                    if (!flag2 && flag)
+                    if (!hasOutsidePoint && flag)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                     }
@@ -767,32 +767,32 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 if (checkFixedOuter)
                 {
-                    bool flag3 = false;
-                    bool flag4 = false;
+                    bool hasInnerPoint = false;
+                    bool hasOuterPoint = false;
                     foreach (IDrawObject drawingObject2 in firstCloseShape.CloseShapeParam.DrawingObjects)
                     {
                         if (!IsPointInside(secondCloseShape, drawingObject2.ShapeParam.Points[0], movingCircle))
                         {
-                            flag4 = true;
+                            hasOuterPoint = true;
                         }
                         else
                         {
-                            flag3 = true;
+                            hasInnerPoint = true;
                         }
-                        if (flag4 && flag3)
+                        if (hasOuterPoint && hasInnerPoint)
                         {
                             break;
                         }
                     }
-                    if (flag4 && flag3)
+                    if (hasOuterPoint && hasInnerPoint)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                     }
-                    if (flag4 && !flag3)
+                    if (hasOuterPoint && !hasInnerPoint)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection);
                     }
-                    if (!flag4 && flag3)
+                    if (!hasOuterPoint && hasInnerPoint)
                     {
                         return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                     }
@@ -811,24 +811,24 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (checkMovingOuter)
             {
-                bool flag5 = true;
-                bool flag6 = false;
+                bool isMovingAllInside = true;
+                bool hasMovingInside = false;
                 foreach (IDrawObject drawingObject3 in secondCloseShape.CloseShapeParam.DrawingObjects)
                 {
                     if (!firstCloseShape.IsPointInside(drawingObject3.ShapeParam.Points[0]))
                     {
-                        flag5 = false;
+                        isMovingAllInside = false;
                     }
                     else
                     {
-                        flag6 = true;
+                        hasMovingInside = true;
                     }
                 }
-                if (flag6 && !flag5)
+                if (hasMovingInside && !isMovingAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                 }
-                if (flag6 && flag5)
+                if (hasMovingInside && isMovingAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }
@@ -843,24 +843,24 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (checkFixedOuter)
             {
-                bool flag7 = true;
-                bool flag8 = false;
+                bool isFixedAllInside = true;
+                bool hasFixedInside = false;
                 foreach (IDrawObject drawingObject4 in firstCloseShape.CloseShapeParam.DrawingObjects)
                 {
                     if (!secondCloseShape.IsPointInside(drawingObject4.ShapeParam.Points[0]))
                     {
-                        flag7 = false;
+                        isFixedAllInside = false;
                     }
                     else
                     {
-                        flag8 = true;
+                        hasFixedInside = true;
                     }
                 }
-                if (flag8 && !flag7)
+                if (hasFixedInside && !isFixedAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection);
                 }
-                if (flag8 && flag7)
+                if (hasFixedInside && isFixedAllInside)
                 {
                     return new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
                 }

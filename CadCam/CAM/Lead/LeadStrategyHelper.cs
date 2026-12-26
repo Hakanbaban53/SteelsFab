@@ -3505,7 +3505,7 @@ namespace SteelsFab.CadCam.CAM.Lead
             _ = Configuration.GetConfiguration();
             bool updated;
             ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
-            List<IDrawObject> drawObjects = updateLeadPointInput0.RequireOldLeadPoint().DrawObjects.CloneWithSameId(bool0: true);
+            List<IDrawObject> drawObjects = updateLeadPointInput0.RequireOldLeadPoint().DrawObjects.CloneWithSameId(includeBevels: true);
             if (!updateLeadPointInput0.MousePoint.IsEmpty && contour.CloseShapeParam.DrawingObjects.Count == 1)
             {
                 CommonEnums.EShape objectType = contour.CloseShapeParam.DrawingObjects[0].ObjectType;
@@ -10128,8 +10128,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             lineAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, precedingCurve.CurveParam.CenterPoint);
                         }
-                        double num7 = lineAngle;
-                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, num7, bool0: true);
+                        double outDirection = lineAngle;
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, outDirection, bool0: true);
                         leadPoint.LeadOutLength = leadOutLength;
                         leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
                     }
@@ -10239,8 +10239,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     }
                     if (!isUpdate || leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
                     {
-                        double num7 = lineAngle;
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, num7, bool0: true);
+                        double inDirection = lineAngle;
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, inDirection, bool0: true);
                         leadPoint.LeadInLength = leadInLength;
                         leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
                     }
@@ -10343,8 +10343,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             radialInAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, edgeCurve.CurveParam.CenterPoint);
                         }
-                        double num5 = radialInAngle;
-                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, num5, bool0: true);
+                        double inDirection = radialInAngle;
+                        leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, inDirection, bool0: true);
                         leadPoint.LeadInLength = leadInLength;
                         leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
                     }
@@ -10360,8 +10360,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                         {
                             radialOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, precedingCurve.CurveParam.CenterPoint);
                         }
-                        double num7 = radialOutAngle - 45.0;
-                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, num7, bool0: true);
+                        double outDirection = radialOutAngle - 45.0;
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, outDirection, bool0: true);
                         leadPoint.LeadOutLength = leadOutLength;
                         leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
                     }
@@ -10504,8 +10504,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
             {
-                double num5 = bisectorAngle;
-                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, num5, bool0: true);
+                double inDirection = bisectorAngle;
+                leadPoint.LeadInPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadInLength, inDirection, bool0: true);
                 leadPoint.LeadInLength = leadInLength;
                 leadPoint.LeadInAngle = LineHelper.LineAngle(leadPoint.LeadInPoint, leadPoint.LiloPointOnShape);
             }
@@ -10523,8 +10523,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
             {
-                double num7 = bisectorAngle - 45.0;
-                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, num7, bool0: true);
+                double outDirection = bisectorAngle - 45.0;
+                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, outDirection, bool0: true);
                 leadPoint.LeadOutLength = leadOutLength;
                 leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
             }
@@ -10731,8 +10731,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             }
             else if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CW)
             {
-                double num6 = lineAngle - 45.0;
-                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, num6, bool0: true);
+                double outDirection = lineAngle - 45.0;
+                leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, outDirection, bool0: true);
                 leadPoint.LeadOutLength = leadOutLength;
                 leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
             }
@@ -12141,8 +12141,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                     {
                         LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(precedingCurve, bool0: false);
                         double outLineAngle = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0 - 45.0;
-                        double num6 = outLineAngle;
-                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, num6, bool0: true);
+                        double outDirection = outLineAngle;
+                        leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, outDirection, bool0: true);
                         leadPoint.LeadOutLength = leadOutLength;
                         leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
                     }
@@ -12427,8 +12427,8 @@ namespace SteelsFab.CadCam.CAM.Lead
             {
                 if (leadPoint.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.ERotationDirection.CCW)
                 {
-                    double num6 = lineAngle + 180.0 - 45.0;
-                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, num6, bool0: true);
+                    double outDirection = lineAngle + 180.0 - 45.0;
+                    leadPoint.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint.LiloPointOnShape, leadOutLength, outDirection, bool0: true);
                     leadPoint.LeadOutLength = leadOutLength;
                     leadPoint.LeadOutAngle = LineHelper.LineAngle(leadPoint.LiloPointOnShape, leadPoint.LeadOutPoint);
                 }

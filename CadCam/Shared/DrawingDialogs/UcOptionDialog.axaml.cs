@@ -836,7 +836,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             configuration.BottomBevelColor = CpBottomBevelColor.Color;
             configuration.CutEdgeColor = CpCutEdgeColor.Color;
             configuration.NotCutEdgeColor = CpNotCutEdgeColor.Color;
-            configuration.SnapPointSettings ??= new SnapPointSettings(bool0: true);
+            configuration.SnapPointSettings ??= new SnapPointSettings(vertexEnabled: true);
             configuration.SnapPointSettings.VertexSnapPointEnable = CbVertexSnapPoint.IsChecked == true;
             configuration.SnapPointSettings.MidPointSnapPointEnable = CbMidSnapPoint.IsChecked == true;
             configuration.SnapPointSettings.IntersectSnapPointEnable = CbIntersectSnapPoint.IsChecked == true;
@@ -1217,7 +1217,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             else
             {
                 SetAllSnapPoints(isChecked: true);
-                configuration.SnapPointSettings = new SnapPointSettings(bool0: true)
+                configuration.SnapPointSettings = new SnapPointSettings(vertexEnabled: true)
                 {
                     VertexSnapPointEnable = CbVertexSnapPoint.IsChecked == true,
                     MidPointSnapPointEnable = CbMidSnapPoint.IsChecked == true,

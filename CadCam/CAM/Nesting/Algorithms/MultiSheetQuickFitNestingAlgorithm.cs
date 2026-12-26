@@ -381,13 +381,13 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     {
                         camCanvas.StockSheetId = sheetInfo.StockSheetId;
                         System.Drawing.SizeF sizeF = sheetInfo.SheetSize;
-                        double num3 = (double)sizeF.Width - leftMargin - rightMargin;
-                        double num4 = (double)sizeF.Height - topMargin - bottomMargin;
+                        double innerWidth = (double)sizeF.Width - leftMargin - rightMargin;
+                        double innerHeight = (double)sizeF.Height - topMargin - bottomMargin;
                         Dispatcher.UIThread.EnsureUIThreadSync(() =>
                         {
                             camCanvas.SetSizeOfCanvas(new SizeF(sizeF.Width, sizeF.Height));
                         });
-                        sheetArea = new RectangleF(0.0, 0.0, num3, num4);
+                        sheetArea = new RectangleF(0.0, 0.0, innerWidth, innerHeight);
                     }
                     camCanvas.RemanantMarkingTexts = sheetInfo.RemnantTextMarkTools;
                     UnitPoint offSet = new(0.0 - leftMargin, 0.0 - topMargin);

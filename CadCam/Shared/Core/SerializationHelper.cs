@@ -11,11 +11,11 @@ namespace SteelsFab.CadCam.Shared.Core
     internal static class SerializationHelper
     {
 
-        public static bool ProtoSerialize<T>(T gparam0, string string0)
+        public static bool ProtoSerialize<T>(T gparam0, string filePath)
         {
             try
             {
-                using FileStream fileStream = new(string0, FileMode.Create, FileAccess.Write, FileShare.Read);
+                using FileStream fileStream = new(filePath, FileMode.Create, FileAccess.Write, FileShare.Read);
                 ProtobufDrawingFile.Write(fileStream, gparam0);
                 fileStream.Close();
             }
@@ -27,12 +27,12 @@ namespace SteelsFab.CadCam.Shared.Core
             return true;
         }
 
-        public static T? ProtoDeserialize<T>(string string0, FileMode fileMode0 = FileMode.Open, FileAccess fileAccess0 = FileAccess.Read, FileShare fileShare0 = FileShare.Read)
+        public static T? ProtoDeserialize<T>(string filePath, FileMode fileMode0 = FileMode.Open, FileAccess fileAccess0 = FileAccess.Read, FileShare fileShare0 = FileShare.Read)
         {
             T? result = default;
             try
             {
-                using FileStream fileStream = File.Open(string0, fileMode0, fileAccess0, fileShare0);
+                using FileStream fileStream = File.Open(filePath, fileMode0, fileAccess0, fileShare0);
                 if (fileStream.Length == 0L)
                 {
                     fileStream.Close();

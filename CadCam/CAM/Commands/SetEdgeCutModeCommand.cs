@@ -171,7 +171,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         /// <summary>Marks the edge and, on a common cut outline, the matching edges of the other parts of the group.</summary>
         private void Mark(CamCanvas canvas, CAMShapeTool shape, CAMShapeTool borderShape, CloseShapeTool contour, IDrawObject edge)
         {
-            List<IDrawObject> original = contour.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
+            List<IDrawObject> original = contour.CloseShapeParam.DrawingObjects.CloneWithSameId(includeBevels: true);
             if (!(marksCutEdge ? CutEdgeNotCutEdgeHelper.SetCutEdge(edge, contour) : CutEdgeNotCutEdgeHelper.SetNotCutEdge(edge, contour)))
             {
                 Restore(contour, original);
@@ -185,7 +185,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (CAMShapeTool neighbour in neighbours)
             {
                 CloseShapeTool outer = neighbour.CAMShapeParam.RequireClosedShapeOuterLayer();
-                List<IDrawObject> neighbourOriginal = outer.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
+                List<IDrawObject> neighbourOriginal = outer.CloseShapeParam.DrawingObjects.CloneWithSameId(includeBevels: true);
                 MarkSharedLines(outer, edge);
                 if (!CutEdgeNotCutEdgeHelper.SetContourMode(isAutomatic: true, marksCutEdge ? CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge : CommonEnums.CutEdgeNotCutEdgeMode.CutEdge, outer))
                 {

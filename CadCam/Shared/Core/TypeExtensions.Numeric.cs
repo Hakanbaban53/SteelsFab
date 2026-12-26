@@ -6,19 +6,19 @@ namespace SteelsFab.CadCam.Shared.Core
 {
     internal static partial class TypeExtensions
     {
-        public static bool IsNull(this double double1)
+        public static bool IsNull(this double value)
         {
-            return double.IsPositiveInfinity(double1);
+            return double.IsPositiveInfinity(value);
         }
 
-        public static bool EqualsInPrecision4Rounded(this double double1, double rotation)
+        public static bool EqualsInPrecision4Rounded(this double value, double rotation)
         {
-            return Math.Round(double1).AngleEqualsInPrecision4(Math.Round(rotation));
+            return Math.Round(value).AngleEqualsInPrecision4(Math.Round(rotation));
         }
 
-        public static bool EqualsInPrecision4(this double double1, double double2)
+        public static bool EqualsInPrecision4(this double value, double other)
         {
-            return Math.Abs(double1 - double2) <= 0.001;
+            return Math.Abs(value - other) <= 0.001;
         }
 
         public static bool EqualsInPrecision4(this UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)
@@ -26,107 +26,107 @@ namespace SteelsFab.CadCam.Shared.Core
             return PointHelper.Distance(firstUnitPoint, secondUnitPoint) <= 0.001;
         }
 
-        public static bool EqualsInPrecision(this UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double1)
+        public static bool EqualsInPrecision(this UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double tolerance)
         {
-            return PointHelper.Distance(firstUnitPoint, secondUnitPoint) <= double1;
+            return PointHelper.Distance(firstUnitPoint, secondUnitPoint) <= tolerance;
         }
 
-        public static bool EqualsInPrecision(this double double1, double double2, double double3)
+        public static bool EqualsInPrecision(this double value, double other, double tolerance)
         {
-            return Math.Abs(double1 - double2) <= double3;
+            return Math.Abs(value - other) <= tolerance;
         }
 
-        public static bool GreaterOrEqualsInPrecision(this double double1, double num, double tolerance)
+        public static bool GreaterOrEqualsInPrecision(this double value, double num, double tolerance)
         {
-            return double1 > num || double1.EqualsInPrecision(num, tolerance);
+            return value > num || value.EqualsInPrecision(num, tolerance);
         }
 
-        public static bool LessOrEqualsInPrecision(this double double1, double double2, double tolerance)
+        public static bool LessOrEqualsInPrecision(this double value, double other, double tolerance)
         {
-            return double1 < double2 || double1.EqualsInPrecision(double2, tolerance);
+            return value < other || value.EqualsInPrecision(other, tolerance);
         }
 
-        public static bool GreaterOrEqualsInPrecision4(this double double1, double num)
+        public static bool GreaterOrEqualsInPrecision4(this double value, double num)
         {
-            return double1 > num || double1.EqualsInPrecision4(num);
+            return value > num || value.EqualsInPrecision4(num);
         }
 
-        public static bool GreaterThanInP4(this double double1, double double2)
+        public static bool GreaterThanInP4(this double value, double other)
         {
-            return Math.Round(double1, 4) > Math.Round(double2, 4);
+            return Math.Round(value, 4) > Math.Round(other, 4);
         }
 
-        public static bool LessThanInP4(this double double1, double double2)
+        public static bool LessThanInP4(this double value, double other)
         {
-            return Math.Round(double1, 4) < Math.Round(double2, 4);
+            return Math.Round(value, 4) < Math.Round(other, 4);
         }
 
-        public static bool GreaterThanInPrecision(this double double1, double double2, int precision)
+        public static bool GreaterThanInPrecision(this double value, double other, int precision)
         {
-            return Math.Round(double1, precision) > Math.Round(double2, precision);
+            return Math.Round(value, precision) > Math.Round(other, precision);
         }
 
-        public static bool LessThanInPrecision(this double double1, double double2, int precision)
+        public static bool LessThanInPrecision(this double value, double other, int precision)
         {
-            return Math.Round(double1, precision) < Math.Round(double2, precision);
+            return Math.Round(value, precision) < Math.Round(other, precision);
         }
 
-        public static bool LessOrEqualsInPrecision4(this double double1, double double2)
+        public static bool LessOrEqualsInPrecision4(this double value, double other)
         {
-            return double1 < double2 || double1.EqualsInPrecision4(double2);
+            return value < other || value.EqualsInPrecision4(other);
         }
 
-        public static bool AbsoluteEqualsInPrecision(this double double1, double double2, double intersectionTestTolerance)
+        public static bool AbsoluteEqualsInPrecision(this double value, double other, double intersectionTestTolerance)
         {
-            return Math.Abs(double1 - double2) <= intersectionTestTolerance;
+            return Math.Abs(value - other) <= intersectionTestTolerance;
         }
 
-        public static bool AngleEqualsInPrecision4(this double double1, double double2)
+        public static bool AngleEqualsInPrecision4(this double value, double other)
         {
-            if (double1.EqualsInPrecision4(double2))
+            if (value.EqualsInPrecision4(other))
             {
                 return true;
             }
-            double1 %= 360.0;
-            double2 %= 360.0;
-            return double1.EqualsInPrecision4(double2) || (double1.EqualsInPrecision4(360.0)
-                ? 0.0.EqualsInPrecision4(double2)
-                : double2.EqualsInPrecision4(360.0) && 0.0.EqualsInPrecision4(double1));
+            value %= 360.0;
+            other %= 360.0;
+            return value.EqualsInPrecision4(other) || (value.EqualsInPrecision4(360.0)
+                ? 0.0.EqualsInPrecision4(other)
+                : other.EqualsInPrecision4(360.0) && 0.0.EqualsInPrecision4(value));
         }
 
-        public static double ConvertToDouble(this float float0)
+        public static double ConvertToDouble(this float value)
         {
-            return ParseDouble(float0.ToString(CultureInfo.CurrentCulture));
+            return ParseDouble(value.ToString(CultureInfo.CurrentCulture));
         }
 
-        private static double ParseDouble(string text6)
+        private static double ParseDouble(string text)
         {
-            return double.TryParse(text6, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
+            return double.TryParse(text, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
                 ? result
-                : Convert.ToDouble(text6, CultureInfo.CurrentUICulture.NumberFormat);
+                : Convert.ToDouble(text, CultureInfo.CurrentUICulture.NumberFormat);
         }
 
-        public static double ConvertToDoubleSafe(this string? string0)
+        public static double ConvertToDoubleSafe(this string? text)
         {
-            return double.TryParse(string0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
-                || double.TryParse(string0, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.CurrentUICulture.NumberFormat, out result)
+            return double.TryParse(text, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
+                || double.TryParse(text, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.CurrentUICulture.NumberFormat, out result)
                 ? result
                 : 0.0;
         }
 
-        public static double ConvertToDoubleSafe(this object? object0)
+        public static double ConvertToDoubleSafe(this object? value)
         {
-            if (object0 == null)
+            if (value == null)
             {
                 return 0.0;
             }
-            if (double.TryParse(Convert.ToString(object0, CultureInfo.InvariantCulture), NumberStyles.Any, CultureInfo.InvariantCulture, out double result))
+            if (double.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), NumberStyles.Any, CultureInfo.InvariantCulture, out double result))
             {
                 return result;
             }
             try
             {
-                return Convert.ToDouble(object0, CultureInfo.InvariantCulture);
+                return Convert.ToDouble(value, CultureInfo.InvariantCulture);
             }
             catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
@@ -134,19 +134,19 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static float ConvertToSingleSafe(this object? object0)
+        public static float ConvertToSingleSafe(this object? value)
         {
-            if (object0 == null)
+            if (value == null)
             {
                 return 0f;
             }
-            if (float.TryParse(object0.ToString(), NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out float result))
+            if (float.TryParse(value.ToString(), NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out float result))
             {
                 return result;
             }
             try
             {
-                return Convert.ToSingle(object0, CultureInfo.CurrentUICulture.NumberFormat);
+                return Convert.ToSingle(value, CultureInfo.CurrentUICulture.NumberFormat);
             }
             catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
@@ -154,27 +154,27 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static int ConvertToInt32Safe(this string? string0)
+        public static int ConvertToInt32Safe(this string? text)
         {
-            return int.TryParse(string0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out int result)
-                || int.TryParse(string0, NumberStyles.Integer, CultureInfo.CurrentUICulture.NumberFormat, out result)
+            return int.TryParse(text, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out int result)
+                || int.TryParse(text, NumberStyles.Integer, CultureInfo.CurrentUICulture.NumberFormat, out result)
                 ? result
                 : 0;
         }
 
-        public static int ConvertToInt32Safe(this object? object0)
+        public static int ConvertToInt32Safe(this object? value)
         {
-            if (object0 == null)
+            if (value == null)
             {
                 return 0;
             }
-            if (int.TryParse(object0.ToString(), NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out int result))
+            if (int.TryParse(value.ToString(), NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out int result))
             {
                 return result;
             }
             try
             {
-                return Convert.ToInt32(object0, CultureInfo.CurrentUICulture.NumberFormat);
+                return Convert.ToInt32(value, CultureInfo.CurrentUICulture.NumberFormat);
             }
             catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
@@ -182,19 +182,19 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static short ConvertToInt16Safe(this object? object0)
+        public static short ConvertToInt16Safe(this object? value)
         {
-            if (object0 == null)
+            if (value == null)
             {
                 return 0;
             }
-            if (short.TryParse(object0.ToString(), NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out short result))
+            if (short.TryParse(value.ToString(), NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out short result))
             {
                 return result;
             }
             try
             {
-                return Convert.ToInt16(object0, CultureInfo.CurrentUICulture.NumberFormat);
+                return Convert.ToInt16(value, CultureInfo.CurrentUICulture.NumberFormat);
             }
             catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
@@ -202,9 +202,9 @@ namespace SteelsFab.CadCam.Shared.Core
             }
         }
 
-        public static double RoundToSystemPrecision(this double double1)
+        public static double RoundToSystemPrecision(this double value)
         {
-            return Math.Round(double1, 6);
+            return Math.Round(value, 6);
         }
 
         public static double RoundToSmallPrecision(this double double1)

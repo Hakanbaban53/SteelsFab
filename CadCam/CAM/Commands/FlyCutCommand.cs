@@ -262,7 +262,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                List<IDrawObject> originalSegments = contour.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
+                List<IDrawObject> originalSegments = contour.CloseShapeParam.DrawingObjects.CloneWithSameId(includeBevels: true);
                 if (!CutEdgeNotCutEdgeHelper.SetCutEdge(segment, contour))
                 {
                     contour.CloseShapeParam.DrawingObjects.Clear();

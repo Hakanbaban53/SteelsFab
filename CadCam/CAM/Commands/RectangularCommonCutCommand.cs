@@ -868,9 +868,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             List<IDrawObject> drawObjects = CommonCutGeometry.StartAtLeftmostLine(cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             bool flag = false;
-            foreach (int item2 in itemIndexes)
+            foreach (int shapeIndex in itemIndexes)
             {
-                IDrawObject drawObject = list[item2];
+                IDrawObject drawObject = list[shapeIndex];
                 RectangleF rectangleF = AreaFromMouse(row);
                 RectangleF inflatedArea = rectangleF;
                 inflatedArea.Inflate(1.0, 1.0);

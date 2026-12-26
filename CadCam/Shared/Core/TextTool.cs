@@ -106,12 +106,12 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(TextParam.Points.Min(point4 => point4.XWhole), TextParam.Points.Min(point5 => point5.YWhole));
+            return new UnitPoint(TextParam.Points.Min(point => point.XWhole), TextParam.Points.Min(vertex => vertex.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(TextParam.Points.Max(point4 => point4.XWhole), TextParam.Points.Max(point5 => point5.YWhole));
+            return new UnitPoint(TextParam.Points.Max(point => point.XWhole), TextParam.Points.Max(vertex => vertex.YWhole));
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)

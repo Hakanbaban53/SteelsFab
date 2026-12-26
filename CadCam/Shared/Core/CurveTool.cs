@@ -215,12 +215,12 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
                 else
                 {
-                    for (double num12 = startRadians - angleStep; num12 > endRadians; num12 -= angleStep)
+                    for (double loweringRadians = startRadians - angleStep; loweringRadians > endRadians; loweringRadians -= angleStep)
                     {
                         item = new UnitPoint
                         {
-                            X = (Math.Cos(num12) * radius) + xWhole,
-                            Y = (Math.Sin(num12) * radius) + yWhole
+                            X = (Math.Cos(loweringRadians) * radius) + xWhole,
+                            Y = (Math.Sin(loweringRadians) * radius) + yWhole
                         };
                         list.Add(item);
                     }
@@ -228,33 +228,33 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (num > endAngle)
             {
-                for (double num13 = startRadians + angleStep; num13 <= Math.PI * 2.0; num13 += angleStep)
+                for (double upperRadians = startRadians + angleStep; upperRadians <= Math.PI * 2.0; upperRadians += angleStep)
                 {
                     item = new UnitPoint
                     {
-                        X = (Math.Cos(num13) * radius) + xWhole,
-                        Y = (Math.Sin(num13) * radius) + yWhole
+                        X = (Math.Cos(upperRadians) * radius) + xWhole,
+                        Y = (Math.Sin(upperRadians) * radius) + yWhole
                     };
                     list.Add(item);
                 }
-                for (double num14 = angleStep; num14 < endRadians; num14 += angleStep)
+                for (double lowerRadians = angleStep; lowerRadians < endRadians; lowerRadians += angleStep)
                 {
                     item = new UnitPoint
                     {
-                        X = (Math.Cos(num14) * radius) + xWhole,
-                        Y = (Math.Sin(num14) * radius) + yWhole
+                        X = (Math.Cos(lowerRadians) * radius) + xWhole,
+                        Y = (Math.Sin(lowerRadians) * radius) + yWhole
                     };
                     list.Add(item);
                 }
             }
             else
             {
-                for (double num15 = startRadians + angleStep; num15 < endRadians; num15 += angleStep)
+                for (double spanRadians = startRadians + angleStep; spanRadians < endRadians; spanRadians += angleStep)
                 {
                     item = new UnitPoint
                     {
-                        X = (Math.Cos(num15) * radius) + xWhole,
-                        Y = (Math.Sin(num15) * radius) + yWhole
+                        X = (Math.Cos(spanRadians) * radius) + xWhole,
+                        Y = (Math.Sin(spanRadians) * radius) + yWhole
                     };
                     list.Add(item);
                 }
@@ -334,24 +334,24 @@ namespace SteelsFab.CadCam.Shared.Core
                         };
                         list.Add(item);
                     }
-                    for (double num9 = (Math.PI * 2.0) - angleStep; num9 > endRadians; num9 -= angleStep)
+                    for (double topRadians = (Math.PI * 2.0) - angleStep; topRadians > endRadians; topRadians -= angleStep)
                     {
                         item = new UnitPoint
                         {
-                            X = (Math.Cos(num9) * radius) + xWhole,
-                            Y = (Math.Sin(num9) * radius) + yWhole
+                            X = (Math.Cos(topRadians) * radius) + xWhole,
+                            Y = (Math.Sin(topRadians) * radius) + yWhole
                         };
                         list.Add(item);
                     }
                 }
                 else
                 {
-                    for (double num10 = startRadians - angleStep; num10 > endRadians; num10 -= angleStep)
+                    for (double downRadians = startRadians - angleStep; downRadians > endRadians; downRadians -= angleStep)
                     {
                         item = new UnitPoint
                         {
-                            X = (Math.Cos(num10) * radius) + xWhole,
-                            Y = (Math.Sin(num10) * radius) + yWhole
+                            X = (Math.Cos(downRadians) * radius) + xWhole,
+                            Y = (Math.Sin(downRadians) * radius) + yWhole
                         };
                         list.Add(item);
                     }
@@ -359,33 +359,33 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             else if (num > endAngle)
             {
-                for (double num11 = startRadians + angleStep; num11 <= Math.PI * 2.0; num11 += angleStep)
+                for (double upperRadians = startRadians + angleStep; upperRadians <= Math.PI * 2.0; upperRadians += angleStep)
                 {
                     item = new UnitPoint
                     {
-                        X = (Math.Cos(num11) * radius) + xWhole,
-                        Y = (Math.Sin(num11) * radius) + yWhole
+                        X = (Math.Cos(upperRadians) * radius) + xWhole,
+                        Y = (Math.Sin(upperRadians) * radius) + yWhole
                     };
                     list.Add(item);
                 }
-                for (double num12 = angleStep; num12 < endRadians; num12 += angleStep)
+                for (double lowerRadians = angleStep; lowerRadians < endRadians; lowerRadians += angleStep)
                 {
                     item = new UnitPoint
                     {
-                        X = (Math.Cos(num12) * radius) + xWhole,
-                        Y = (Math.Sin(num12) * radius) + yWhole
+                        X = (Math.Cos(lowerRadians) * radius) + xWhole,
+                        Y = (Math.Sin(lowerRadians) * radius) + yWhole
                     };
                     list.Add(item);
                 }
             }
             else
             {
-                for (double num13 = startRadians + angleStep; num13 < endRadians; num13 += angleStep)
+                for (double spanRadians = startRadians + angleStep; spanRadians < endRadians; spanRadians += angleStep)
                 {
                     item = new UnitPoint
                     {
-                        X = (Math.Cos(num13) * radius) + xWhole,
-                        Y = (Math.Sin(num13) * radius) + yWhole
+                        X = (Math.Cos(spanRadians) * radius) + xWhole,
+                        Y = (Math.Sin(spanRadians) * radius) + yWhole
                     };
                     list.Add(item);
                 }

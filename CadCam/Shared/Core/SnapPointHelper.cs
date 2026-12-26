@@ -133,11 +133,11 @@ namespace SteelsFab.CadCam.Shared.Core
                     }
                     return UnitPoint.Empty;
                 }
-                UnitPoint unitPoint6 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, isClockwise: false);
-                UnitPoint unitPoint7 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, isClockwise: true);
-                return PointHelper.Distance(mousePoint, unitPoint6).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, unitPoint7))
-                    ? unitPoint6
-                    : unitPoint7;
+                UnitPoint tangentPoint = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, isClockwise: false);
+                UnitPoint otherTangentPoint = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, isClockwise: true);
+                return PointHelper.Distance(mousePoint, tangentPoint).LessOrEqualsInPrecision4(PointHelper.Distance(mousePoint, otherTangentPoint))
+                    ? tangentPoint
+                    : otherTangentPoint;
             }
             return UnitPoint.Empty;
         }
@@ -392,10 +392,10 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                             else if (drawObject.ObjectType == CommonEnums.EShape.Circle && item.ObjectType == CommonEnums.EShape.Circle)
                             {
-                                List<UnitPoint>? list3 = CircleCirclePoints((CircleTool)drawObject, (CircleTool)item);
-                                if (list3 != null && list3.Count != 0)
+                                List<UnitPoint>? circlePoints = CircleCirclePoints((CircleTool)drawObject, (CircleTool)item);
+                                if (circlePoints != null && circlePoints.Count != 0)
                                 {
-                                    list.AddRange(list3);
+                                    list.AddRange(circlePoints);
                                 }
                             }
                             else if (drawObject.ObjectType == CommonEnums.EShape.Circle && secondLine != null)
@@ -478,10 +478,10 @@ namespace SteelsFab.CadCam.Shared.Core
                                     }
                                     else if ((drawObject.ObjectType == CommonEnums.EShape.Rectangle || drawObject.ObjectType == CommonEnums.EShape.Polygon || drawObject.ObjectType == CommonEnums.EShape.PolyLine) && item.ObjectType == CommonEnums.EShape.Ellipse)
                                     {
-                                        List<UnitPoint> list4 = EllipsePolyLinePoints((EllipseTool)item, drawObject.GetPolyLine(), onEllipseOnly: false, onShapeOnly: true);
-                                        if (list4 != null && list4.Count != 0)
+                                        List<UnitPoint> itemEllipsePoints = EllipsePolyLinePoints((EllipseTool)item, drawObject.GetPolyLine(), onEllipseOnly: false, onShapeOnly: true);
+                                        if (itemEllipsePoints != null && itemEllipsePoints.Count != 0)
                                         {
-                                            list.AddRange(list4);
+                                            list.AddRange(itemEllipsePoints);
                                         }
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && item.ObjectType == CommonEnums.EShape.Ellipse)
@@ -518,10 +518,10 @@ namespace SteelsFab.CadCam.Shared.Core
                                     }
                                     else if (drawObject.ObjectType == CommonEnums.EShape.Ellipse && (item.ObjectType == CommonEnums.EShape.Rectangle || item.ObjectType == CommonEnums.EShape.Polygon || item.ObjectType == CommonEnums.EShape.PolyLine))
                                     {
-                                        List<UnitPoint> list5 = EllipsePolyLinePoints((EllipseTool)drawObject, item.GetPolyLine(), onEllipseOnly: true, onShapeOnly: false);
-                                        if (list5 != null && list5.Count != 0)
+                                        List<UnitPoint> objectEllipsePoints = EllipsePolyLinePoints((EllipseTool)drawObject, item.GetPolyLine(), onEllipseOnly: true, onShapeOnly: false);
+                                        if (objectEllipsePoints != null && objectEllipsePoints.Count != 0)
                                         {
-                                            list.AddRange(list5);
+                                            list.AddRange(objectEllipsePoints);
                                         }
                                     }
                                 }
@@ -538,10 +538,10 @@ namespace SteelsFab.CadCam.Shared.Core
                             }
                             else
                             {
-                                List<UnitPoint> list6 = PolyLinePolyLinePoints(drawObject.GetPolyLine(), item.GetPolyLine());
-                                if (list6 != null && list6.Count != 0)
+                                List<UnitPoint> polylinePoints = PolyLinePolyLinePoints(drawObject.GetPolyLine(), item.GetPolyLine());
+                                if (polylinePoints != null && polylinePoints.Count != 0)
                                 {
-                                    list.AddRange(list6);
+                                    list.AddRange(polylinePoints);
                                 }
                             }
                         }

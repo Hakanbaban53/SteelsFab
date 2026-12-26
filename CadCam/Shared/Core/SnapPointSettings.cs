@@ -4,37 +4,37 @@ using ProtoBuf;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [ProtoContract(SkipConstructor = true)]
-    internal class SnapPointSettings(bool bool0)
+    internal class SnapPointSettings(bool vertexEnabled)
     {
         [ProtoMember(1)]
-        private bool? _VertexSnapPointEnable = bool0;
+        private bool? _VertexSnapPointEnable = vertexEnabled;
 
         [ProtoMember(2)]
-        private bool? _MidPointSnapPointEnable = bool0;
+        private bool? _MidPointSnapPointEnable = vertexEnabled;
 
         [ProtoMember(3)]
-        private bool? _IntersectSnapPointEnable = bool0;
+        private bool? _IntersectSnapPointEnable = vertexEnabled;
 
         [ProtoMember(4)]
-        private bool? _CenterSnapPointEnable = bool0;
+        private bool? _CenterSnapPointEnable = vertexEnabled;
 
         [ProtoMember(5)]
-        private bool? _QuadrantSnapPointEnable = bool0;
+        private bool? _QuadrantSnapPointEnable = vertexEnabled;
 
         [ProtoMember(6)]
-        private bool? _DivisionSnapPointEnable = bool0;
+        private bool? _DivisionSnapPointEnable = vertexEnabled;
 
         [ProtoMember(7)]
-        private bool? _PerpendicularSnapPointEnable = bool0;
+        private bool? _PerpendicularSnapPointEnable = vertexEnabled;
 
         [ProtoMember(8)]
-        private bool? _TangentSnapPointEnable = bool0;
+        private bool? _TangentSnapPointEnable = vertexEnabled;
 
         [ProtoMember(9)]
         private bool? _NearestSnapPointEnable = false;
 
         [ProtoMember(10)]
-        private bool? _NodeSnapPointEnable = bool0;
+        private bool? _NodeSnapPointEnable = vertexEnabled;
 
         [ProtoMember(11)]
         private bool? _TemporaryTrackSnapPointEnable = false;

@@ -506,7 +506,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         [field: ProtoMember(63, AsReference = true)]
         [LegacyName("mSnapPointSettings")]
-        public SnapPointSettings SnapPointSettings { get; set; } = new(bool0: true);
+        public SnapPointSettings SnapPointSettings { get; set; } = new(vertexEnabled: true);
 
         [field: ProtoMember(89)]
         [LegacyName("mRulerStyle")]

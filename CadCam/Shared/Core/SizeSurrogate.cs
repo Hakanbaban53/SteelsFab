@@ -27,8 +27,8 @@ namespace SteelsFab.CadCam.Shared.Core
             string s = array[0].Replace(',', '.');
             string s2 = array[1].Replace(',', '.');
             _ = float.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out float result);
-            _ = float.TryParse(s2, NumberStyles.Any, CultureInfo.InvariantCulture, out float result2);
-            return new SizeF(result, result2);
+            _ = float.TryParse(s2, NumberStyles.Any, CultureInfo.InvariantCulture, out float height);
+            return new SizeF(result, height);
         }
     }
 }

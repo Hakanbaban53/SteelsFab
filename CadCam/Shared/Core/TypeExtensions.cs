@@ -172,10 +172,10 @@ namespace SteelsFab.CadCam.Shared.Core
             })];
         }
 
-        public static void WriteGcodeLine(this StreamWriter streamWriter0, string string0)
+        public static void WriteGcodeLine(this StreamWriter streamWriter0, string line)
         {
             ArgumentNullException.ThrowIfNull(streamWriter0);
-            streamWriter0.WriteLine(string0);
+            streamWriter0.WriteLine(line);
         }
 
         public static bool IsNullOrEmpty([NotNullWhen(false)] this StringBuilder? stringBuilder)
@@ -183,9 +183,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return stringBuilder == null || stringBuilder.Length <= 0;
         }
 
-        public static double ToPercentage(this double double1, int int0)
+        public static double ToPercentage(this double value, int decimals)
         {
-            return Math.Round(double1 * 100.0, int0);
+            return Math.Round(value * 100.0, decimals);
         }
 
         [return: NotNullIfNotNull(nameof(idrawObject0))]
@@ -201,13 +201,13 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [return: NotNullIfNotNull(nameof(drawObjects))]
-        public static List<IDrawObject>? CloneWithSameId(this List<IDrawObject>? drawObjects, bool bool0)
+        public static List<IDrawObject>? CloneWithSameId(this List<IDrawObject>? drawObjects, bool includeBevels)
         {
             if (drawObjects == null)
             {
                 return null;
             }
-            if (!bool0)
+            if (!includeBevels)
             {
                 return drawObjects.CloneWithSameId();
             }
@@ -261,13 +261,13 @@ namespace SteelsFab.CadCam.Shared.Core
         }
 
         [return: NotNullIfNotNull(nameof(closeShape))]
-        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShape, bool bool0)
+        public static CloseShapeTool? CloneWithSameId(this CloseShapeTool? closeShape, bool includeBevels)
         {
             if (closeShape == null)
             {
                 return null;
             }
-            if (!bool0)
+            if (!includeBevels)
             {
                 return closeShape.CloneWithSameId();
             }
@@ -279,7 +279,7 @@ namespace SteelsFab.CadCam.Shared.Core
             closeShapeTool.SetTopBevelCloseShape(topBevelCloseShape);
             CloseShapeTool? bottomBevelCloseShape = closeShape.BottomBevelCloseShape.CloneWithSameId();
             closeShapeTool.SetBottomBevelCloseShape(bottomBevelCloseShape);
-            List<IDrawObject> list = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0);
+            List<IDrawObject> list = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId(includeBevels);
             if (list != null)
             {
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
@@ -298,11 +298,11 @@ namespace SteelsFab.CadCam.Shared.Core
             CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool0.Clone();
             cAMShapeTool.Id = camshapeTool0.Id;
             cAMShapeTool.UniqueID = camshapeTool0.UniqueID;
-            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloneWithSameId(bool0: true);
+            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.RequireClosedShapeOuterLayer().CloneWithSameId(includeBevels: true);
             cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer = closedShapeOuterLayer;
             for (int i = 0; i < camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)
             {
-                CloseShapeTool value = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects[i].CloneWithSameId(bool0: true);
+                CloseShapeTool value = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects[i].CloneWithSameId(includeBevels: true);
                 cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[i] = value;
             }
             cAMShapeTool.UpdateMeasurementsAndLocation();
@@ -314,14 +314,14 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static IEnumerable<T> OrderByNatural<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
         {
-            int number7 = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderBy(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(number7, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int longestRun = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
+            return ienumerable0.OrderBy(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(longestRun, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
         }
 
         public static IEnumerable<T> OrderByNaturalDescending<T>(this IEnumerable<T> ienumerable0, Func<T, string> func3, StringComparer? stringComparer0 = null)
         {
-            int number7 = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
-            return ienumerable0.OrderByDescending(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(number7, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
+            int longestRun = ienumerable0.SelectMany(t => DigitSequence().Matches(func3(t)).Cast<Match>().Select((Func<Match, int?>)(match => match.Value.Length))).Max() ?? 0;
+            return ienumerable0.OrderByDescending(t2 => DigitSequence().Replace(func3(t2), match2 => match2.Value.PadLeft(longestRun, '0')), stringComparer0 ?? StringComparer.CurrentCulture);
         }
 
         public static bool IsNullOrEmpty([NotNullWhen(false)] this ConnectionDataContainer? connectionDataContainer0)

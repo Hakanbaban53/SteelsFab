@@ -226,35 +226,35 @@ namespace SteelsFab.CadCam.Shared.Core
                 endAngle -= 360.0;
             }
             bool flag;
-            bool flag2;
-            bool flag3;
-            bool flag4;
+            bool includesLeft;
+            bool includesTop;
+            bool includesRight;
             if (startAngle < endAngle)
             {
                 flag = startAngle <= 90.0 && endAngle >= 90.0;
-                flag2 = startAngle <= 180.0 && endAngle >= 180.0;
-                flag3 = startAngle <= 270.0 && endAngle >= 270.0;
-                flag4 = startAngle == 0.0 || endAngle == 0.0;
+                includesLeft = startAngle <= 180.0 && endAngle >= 180.0;
+                includesTop = startAngle <= 270.0 && endAngle >= 270.0;
+                includesRight = startAngle == 0.0 || endAngle == 0.0;
             }
             else
             {
                 flag = !(90.0 >= endAngle) || !(90.0 <= startAngle);
-                flag2 = !(180.0 >= endAngle) || !(180.0 <= startAngle);
-                flag3 = !(270.0 >= endAngle) || !(270.0 <= startAngle);
-                flag4 = !(360.0 >= endAngle) || !(360.0 <= startAngle);
+                includesLeft = !(180.0 >= endAngle) || !(180.0 <= startAngle);
+                includesTop = !(270.0 >= endAngle) || !(270.0 <= startAngle);
+                includesRight = !(360.0 >= endAngle) || !(360.0 <= startAngle);
             }
             if (eArc3PDirection == CommonEnums.EArc3PDirection.kCW)
             {
                 flag = !flag;
-                flag2 = !flag2;
-                flag3 = !flag3;
-                flag4 = !flag4;
+                includesLeft = !includesLeft;
+                includesTop = !includesTop;
+                includesRight = !includesRight;
             }
-            double value6 = flag4 ? (centerPoint.XWhole + radius) : Math.Max(startPoint.XWhole, endPoint.XWhole);
-            double value7 = flag ? (centerPoint.YWhole + radius) : Math.Max(startPoint.YWhole, endPoint.YWhole);
-            double xWhole = flag2 ? (centerPoint.XWhole - radius) : Math.Min(startPoint.XWhole, endPoint.XWhole);
-            double yWhole = flag3 ? (centerPoint.YWhole - radius) : Math.Min(startPoint.YWhole, endPoint.YWhole);
-            return GetEnvelope(xWhole, yWhole, value6, value7);
+            double maximumX = includesRight ? (centerPoint.XWhole + radius) : Math.Max(startPoint.XWhole, endPoint.XWhole);
+            double maximumY = flag ? (centerPoint.YWhole + radius) : Math.Max(startPoint.YWhole, endPoint.YWhole);
+            double xWhole = includesLeft ? (centerPoint.XWhole - radius) : Math.Min(startPoint.XWhole, endPoint.XWhole);
+            double yWhole = includesTop ? (centerPoint.YWhole - radius) : Math.Min(startPoint.YWhole, endPoint.YWhole);
+            return GetEnvelope(xWhole, yWhole, maximumX, maximumY);
         }
 
         internal static Envelope GetEnvelope(CurveParameter curveParam)
@@ -273,16 +273,16 @@ namespace SteelsFab.CadCam.Shared.Core
             }
 
             double yWhole;
-            double num4;
+            double secondY;
             if (curveParam.StartPoint.YWhole < curveParam.EndPoint.YWhole)
             {
                 yWhole = curveParam.StartPoint.YWhole;
-                num4 = curveParam.EndPoint.YWhole;
+                secondY = curveParam.EndPoint.YWhole;
             }
             else
             {
                 yWhole = curveParam.EndPoint.YWhole;
-                num4 = curveParam.StartPoint.YWhole;
+                secondY = curveParam.StartPoint.YWhole;
             }
             if (curveParam.IsAngleOnCurve(0.0, 0.1))
             {
@@ -294,13 +294,13 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             if (curveParam.IsAngleOnCurve(90.0, 0.1))
             {
-                num4 = curveParam.CenterPoint.YWhole + curveParam.Radius;
+                secondY = curveParam.CenterPoint.YWhole + curveParam.Radius;
             }
             if (curveParam.IsAngleOnCurve(270.0, 0.1))
             {
                 yWhole = curveParam.CenterPoint.YWhole - curveParam.Radius;
             }
-            return GetEnvelope(num, yWhole, xWhole, num4);
+            return GetEnvelope(num, yWhole, xWhole, secondY);
         }
 
         internal static Envelope GetPointsEnvelope(IList<UnitPoint> unitPoints)

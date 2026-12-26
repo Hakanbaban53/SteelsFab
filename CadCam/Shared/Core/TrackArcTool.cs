@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
         public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter0)
         {
-            return CreateTrackArc(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, flag9: true);
+            return CreateTrackArc(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, isSelected: false, isExtension: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -86,7 +86,7 @@ namespace SteelsFab.CadCam.Shared.Core
             return [];
         }
 
-        private static TrackArcTool CreateTrackArc(CommonEnums.TrackingTypes trackingType, ArcParameter arcParameter, bool isSelected, bool flag9)
+        private static TrackArcTool CreateTrackArc(CommonEnums.TrackingTypes trackingType, ArcParameter arcParameter, bool isSelected, bool isExtension)
         {
             ArgumentNullException.ThrowIfNull(arcParameter);
             TrackArcTool trackArcTool = new(arcParameter)
@@ -95,7 +95,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 TrackingType = trackingType
             };
             TrackArcTool trackArcTool2 = trackArcTool;
-            if (!flag9)
+            if (!isExtension)
             {
                 trackArcTool2.SetMouseHover(isTrue: false);
             }
@@ -140,17 +140,17 @@ namespace SteelsFab.CadCam.Shared.Core
                 ArcParam.StartPoint = empty;
             }
             double num = ArcHelper.GetArcLenght(ArcParam).RoundToSmallPrecision();
-            double num2 = wPFCadCanvas.ConfigurationSettings.SnapPointSettings.PolarDistance.RoundToSmallPrecision();
-            if (num2.GreaterThanInP4(0.0))
+            double polarDistance = wPFCadCanvas.ConfigurationSettings.SnapPointSettings.PolarDistance.RoundToSmallPrecision();
+            if (polarDistance.GreaterThanInP4(0.0))
             {
-                decimal num3 = Convert.ToDecimal(num);
-                decimal num4 = Convert.ToDecimal(num2);
-                decimal num5 = num3 % num4;
-                if (Convert.ToDouble(num5).GreaterThanInP4(0.0))
+                decimal angleDecimal = Convert.ToDecimal(num);
+                decimal stepDecimal = Convert.ToDecimal(polarDistance);
+                decimal remainder = angleDecimal % stepDecimal;
+                if (Convert.ToDouble(remainder).GreaterThanInP4(0.0))
                 {
-                    num3 -= num5;
+                    angleDecimal -= remainder;
                 }
-                num = Convert.ToDouble(num3).RoundToSmallPrecision();
+                num = Convert.ToDouble(angleDecimal).RoundToSmallPrecision();
             }
             SetMouseHover(isTrue: true);
             draw();

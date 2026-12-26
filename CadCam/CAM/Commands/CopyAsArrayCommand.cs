@@ -346,7 +346,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CAMShapeTool copy = (CAMShapeTool)original.Clone();
                         copy.Move(offset);
-                        copy.OffsettedPart = original.OffsettedPart?.CloneWithSameId(bool0: true);
+                        copy.OffsettedPart = original.OffsettedPart?.CloneWithSameId(includeBevels: true);
                         if (copy.OffsettedPart != null)
                         {
                             copy.OffsettedPart.Move(offset);

@@ -656,12 +656,12 @@ namespace SteelsFab.CadCam.Shared.Core
                     {
                         UnitPoint mirroredPoint2 = GetMirroredPoint(firstLeadPoint.LiloPointOnShape, axisForFlip, eFlipType0);
                         LeadPointValidityInput leadPointValidityInput = new(allowValidation);
-                        double num3 = wpfcamCanvas0.CoOrdinateSys.GetHitWidth();
-                        if (num3 > 3.0)
+                        double cappedHitWidth = wpfcamCanvas0.CoOrdinateSys.GetHitWidth();
+                        if (cappedHitWidth > 3.0)
                         {
-                            num3 = 3.0;
+                            cappedHitWidth = 3.0;
                         }
-                        LeadPoint? otherMovedLeadPoint = LeadHelper.CreateMovedLeadPoint(firstLeadPoint, camshapeTool0, mirroredPoint2, toolPath, num3, isInnerContour: true, [], leadPointValidityInput);
+                        LeadPoint? otherMovedLeadPoint = LeadHelper.CreateMovedLeadPoint(firstLeadPoint, camshapeTool0, mirroredPoint2, toolPath, cappedHitWidth, isInnerContour: true, [], leadPointValidityInput);
                         if (otherMovedLeadPoint == null)
                         {
                             return result;
