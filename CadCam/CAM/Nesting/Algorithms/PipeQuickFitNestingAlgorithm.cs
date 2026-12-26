@@ -127,30 +127,30 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             }
             ThrowIfCancelled();
             List<CAMShapeTool> list;
-            list = Method34_pipe(canvas, lstNestingShapeGroup, lstCloseShapes, nestingTaskContext);
+            list = NestOnPipe(canvas, lstNestingShapeGroup, lstCloseShapes, nestingTaskContext);
             NestingHelper.ResetClass();
             return list;
         }
 
-        private void Method30(bool bool_1)
+        private void TurnPipeSheet(bool rotateParts)
         {
             if (ApplicationInfo.ApplicationMode == CommonEnums.EApplicationMode.PipeCam)
             {
-                Method31();
-                if (bool_1)
+                SwapSideMargins();
+                if (rotateParts)
                 {
-                    Method32_pipe();
+                    RotatePartsHalfTurn();
                 }
             }
         }
 
-        private void Method31()
+        private void SwapSideMargins()
         {
             (rightMargin, leftMargin) = (leftMargin, rightMargin);
             sheetOrigin = new UnitPoint(leftMargin, bottomMargin);
         }
 
-        private void Method32_pipe()
+        private void RotatePartsHalfTurn()
         {
             double sheetWidth = NestingCanvas.ConfigurationSettings.SheetWidth;
             double sheetHeight = NestingCanvas.ConfigurationSettings.SheetHeight;
@@ -159,7 +159,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             RotationHelper.RotateParts(NestingCanvas, list, 180.0, unitPoint, bool0: false, bool1: false, bool2: false);
         }
 
-        private List<CAMShapeTool> Method34_pipe(ICanvas canvas, List<NestingShapeGroup> lstNestingShapeGroup, List<CAMShapeTool> lstCloseShapes, NestingTaskContext nestingTaskContext)
+        private List<CAMShapeTool> NestOnPipe(ICanvas canvas, List<NestingShapeGroup> lstNestingShapeGroup, List<CAMShapeTool> lstCloseShapes, NestingTaskContext nestingTaskContext)
         {
             if (canvas is not CamCanvas camCanvas)
             {
@@ -188,7 +188,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
             {
                 if (lstCloseShapes.Count > 0)
                 {
-                    Method30(bool_1: false);
+                    TurnPipeSheet(rotateParts: false);
                     if (camShapes.Count == 0)
                     {
                         camShapes = UniqueShapesAtOrigin(lstCloseShapes);
@@ -243,7 +243,7 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                     camCanvas.DataModel.DeselectedAllShapes();
                     List<CAMShapeTool> thirdCamShapes = SeedNextSheet(camCanvas, lstNestingShapeGroup, ref lstCloseShapes, out List<NestingStrip> nestingStrips, out List<CAMShapeTool> fourthCamShapes);
                     NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: false);
-                    Method30(bool_1: true);
+                    TurnPipeSheet(rotateParts: true);
                     camCanvas.CurrentSheetName = SaveSheetToTemporaryFile(camCanvas);
                     sheetNumber++;
                     if (remainingGroups.Count > 0)
@@ -273,9 +273,9 @@ namespace SteelsFab.CadCam.CAM.Nesting.Algorithms
                             continue;
                         }
                         camCanvas.DataModel.DeselectedAllShapes();
-                        Method30(bool_1: false);
+                        TurnPipeSheet(rotateParts: false);
                         NestingHelper.MoveShapesBySheetLeftBottomMargins(camCanvas, sheetOrigin, bool0: false);
-                        Method30(bool_1: true);
+                        TurnPipeSheet(rotateParts: true);
                         camCanvas.CurrentSheetName = SaveSheetToTemporaryFile(camCanvas);
                         sheetNumber++;
                     }
