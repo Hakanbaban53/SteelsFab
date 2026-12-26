@@ -76,6 +76,10 @@
     <Style Selector="TabControl.settings-workspace.job-setup.narrow /template/ ScrollViewer#CategoryScroll">
       <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
     </Style>
+    <!-- The job setup tabs must fit on one row; the default header size wraps the last one. -->
+    <Style Selector="TabControl#tabControl:not(.settings-workspace) > TabItem">
+      <Setter Property="FontSize" Value="17" />
+    </Style>
     <Style Selector="TabControl.settings-workspace.job-setup TabItem.settings-category">
       <Setter Property="Padding" Value="9,5" />
     </Style>
