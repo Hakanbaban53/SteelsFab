@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class ManualLoopCommand : BaseCommand
     {
-        private readonly bool bool_3 = true;
+        private readonly bool isManualPlacement = true;
 
         public ManualLoopCommand()
         {
@@ -60,13 +60,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             MousePoint = mousePoint;
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                if (bool_3)
+                if (isManualPlacement)
                 {
-                    Method_1();
+                    LoopAtClick();
                 }
                 else
                 {
-                    Method0();
+                    LoopContourCorner();
                 }
             }
             if (CaptureSnapPoint)
@@ -86,112 +86,112 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas is CamCanvas;
         }
 
-        private void Method0()
+        private void LoopContourCorner()
         {
-            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            if (CurrentCanvas is not CamCanvas camCanvas)
             {
                 return;
             }
 
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, MousePoint);
-            if (@class == null || @class.Boolean_0)
+            ShapeFinder.ShapeHit? contourHit = ShapeFinder.FindBorderHit(camCanvas, MousePoint);
+            if (contourHit == null || contourHit.Boolean_0)
             {
                 return;
             }
-            if (!bool_3)
+            if (!isManualPlacement)
             {
-                List<CAMShapeTool> list = [@class.CAMShapeTool_0];
-                if (LoopHelper.IsToolPathExist(list, wPFCamCanvas.ToolPath))
+                List<CAMShapeTool> clickedShapes = [contourHit.CAMShapeTool_0];
+                if (LoopHelper.IsToolPathExist(clickedShapes, camCanvas.ToolPath))
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                    wPFCamCanvas.DataModel.RemoveSelectedObjects();
-                    wPFCamCanvas.DoInvalidate();
+                    camCanvas.DataModel.RemoveSelectedObjects();
+                    camCanvas.DoInvalidate();
                     return;
                 }
             }
-            double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
-            if (num > 3.0)
+            double hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
+            if (hitWidth > 3.0)
             {
-                num = 3.0;
+                hitWidth = 3.0;
             }
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, wPFCamCanvas, null, num);
-            if (class2 == null || class2.Boolean_0)
+            ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(contourHit, MousePoint, camCanvas, null, hitWidth);
+            if (segmentHit == null || segmentHit.Boolean_0)
             {
                 return;
             }
-            CloseShapeTool closeShapeTool_ = class2.CloseShapeTool_0;
-            CloseShapeTool? closeShapeTool = null;
-            closeShapeTool = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool0: true);
-            List<IDrawObject> drawingObjects = (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects;
-            CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
-            closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
-            closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(collection);
-            int int32_ = class2.Int32_0;
-            CAMShapeTool camShape = class2.CAMShapeTool_0;
-            List<CAMShapeTool> list_ = [.. from cAMShapeTool in wPFCamCanvas.GetCamShapes()
+            CloseShapeTool contour = segmentHit.CloseShapeTool_0;
+            CloseShapeTool? original = null;
+            original = (contourHit.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+            List<IDrawObject> drawingObjects = (original ?? throw new UnreachableException("original has no value.")).CloseShapeParam.DrawingObjects;
+            CloseShapeTool? topBevelCloseShape = original.TopBevelCloseShape;
+            CloseShapeTool? bottomBevelCloseShape = original.BottomBevelCloseShape;
+            List<IDrawObject> arranged = ShapeHelper.ArrangeShapesInContinuousOrder(contour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+            contour.CloseShapeParam.DrawingObjects.Clear();
+            contour.CloseShapeParam.DrawingObjects.AddRange(arranged);
+            int segment = segmentHit.Int32_0;
+            CAMShapeTool camShape = segmentHit.CAMShapeTool_0;
+            List<CAMShapeTool> otherShapes = [.. from cAMShapeTool in camCanvas.GetCamShapes()
                                         where cAMShapeTool.UniqueID != camShape.UniqueID
                                         select cAMShapeTool];
-            int32_ = Smethod0(closeShapeTool_, int32_, MousePoint);
-            bool flag = LoopHelper.CreateLoopsManually(@class.BevelCuttingType_0, closeShapeTool_, loopSetting, int32_, list_);
-            ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool0: true);
-            wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            if (flag)
+            segment = SnapToGeneratedSegment(contour, segment, MousePoint);
+            bool isLooped = LoopHelper.CreateLoopsManually(contourHit.BevelCuttingType_0, contour, loopSetting, segment, otherShapes);
+            ShapeHelper.ConvertCurveToArc(contour.CloseShapeParam.DrawingObjects, bool0: true);
+            camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            if (isLooped)
             {
-                if (@class.BevelCuttingType_0 == BevelCuttingType.Side)
+                if (contourHit.BevelCuttingType_0 == BevelCuttingType.Side)
                 {
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(camShape.UniqueID, closeShapeTool_.Id, drawingObjects));
+                    camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(camShape.UniqueID, contour.Id, drawingObjects));
                 }
                 else
                 {
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camShape.UniqueID, camShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                    camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset(camShape.UniqueID, camShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
                 }
                 camShape.InvalidateOverlayGeometry();
             }
             camShape.ShapeParam.SetDirty(isDirty: true);
-            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            wPFCamCanvas.DoInvalidate();
+            camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            camCanvas.DoInvalidate();
         }
 
-        private void Method_1()
+        private void LoopAtClick()
         {
-            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            ToolPath toolPath = wPFCamCanvas.ToolPath;
+            CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
+            ToolPath toolPath = camCanvas.ToolPath;
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
-            double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
-            if (num > 3.0)
+            double hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
+            if (hitWidth > 3.0)
             {
-                num = 3.0;
+                hitWidth = 3.0;
             }
-            SelectedLeadPoint? leadPointBasedOnLeadDrawingObjects = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(wPFCamCanvas, MousePoint);
-            if (leadPointBasedOnLeadDrawingObjects == null)
+            SelectedLeadPoint? leadPoint = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(camCanvas, MousePoint);
+            if (leadPoint == null)
             {
-                Method0();
+                LoopContourCorner();
             }
             else
             {
-                if (leadPointBasedOnLeadDrawingObjects.LeadPoint is LastCutCloseShapeLeadPoint && ((LastCutEdgeLeadPoint)(leadPointBasedOnLeadDrawingObjects.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value."))).HasLastCut)
+                if (leadPoint.LeadPoint is LastCutCloseShapeLeadPoint && ((LastCutEdgeLeadPoint)(leadPoint.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value."))).HasLastCut)
                 {
                     return;
                 }
-                CAMShapeTool? camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
-                ShapeFinder.ShapeHit? @class = LeadSelectionHelper.GetSelectedContour(leadPointBasedOnLeadDrawingObjects, MousePoint);
-                if (@class == null || @class.Boolean_0)
+                CAMShapeTool? camShape = leadPoint.LeadPoint.CamShape;
+                ShapeFinder.ShapeHit? contourHit = LeadSelectionHelper.GetSelectedContour(leadPoint, MousePoint);
+                if (contourHit == null || contourHit.Boolean_0)
                 {
                     return;
                 }
-                bool flag = true;
-                bool flag2 = false;
-                CloseShapeTool? closeShapeTool = null;
-                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, wPFCamCanvas, null, num);
-                if (class2 == null)
+                bool isEnabled = true;
+                bool isSegmentHit = false;
+                CloseShapeTool? contour = null;
+                ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(contourHit, MousePoint, camCanvas, null, hitWidth);
+                if (segmentHit == null)
                 {
-                    if (leadPointBasedOnLeadDrawingObjects.LeadPoint is OuterCloseShapeLeadPoint)
+                    if (leadPoint.LeadPoint is OuterCloseShapeLeadPoint)
                     {
-                        CloseShapeTool? closeShapeTool_ = leadPointBasedOnLeadDrawingObjects.LeadPoint.OriginalDrawObject as CloseShapeTool;
-                        if (LeadPoint.HasSideAndBevelTransition(closeShapeTool_))
+                        CloseShapeTool? outerContour = leadPoint.LeadPoint.OriginalDrawObject as CloseShapeTool;
+                        if (LeadPoint.HasSideAndBevelTransition(outerContour))
                         {
                             return;
                         }
@@ -199,169 +199,169 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    if (class2.Boolean_0)
+                    if (segmentHit.Boolean_0)
                     {
                         return;
                     }
-                    closeShapeTool = class2.CloseShapeTool_0;
-                    flag2 = true;
+                    contour = segmentHit.CloseShapeTool_0;
+                    isSegmentHit = true;
                 }
-                List<CAMShapeTool> list_ = [.. from cAMShapeTool in wPFCamCanvas.GetCamShapes()
-                                            where cAMShapeTool.UniqueID != (camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID
+                List<CAMShapeTool> otherShapes = [.. from cAMShapeTool in camCanvas.GetCamShapes()
+                                            where cAMShapeTool.UniqueID != (camShape ?? throw new UnreachableException("camShape has no value.")).UniqueID
                                             select cAMShapeTool];
-                if (flag && flag2)
+                if (isEnabled && isSegmentHit)
                 {
-                    bool flag3;
-                    if (!(flag3 = Method2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, num, list_)))
+                    bool isLeadLooped;
+                    if (!(isLeadLooped = TryLoopLead(camCanvas, leadPoint, MousePoint, hitWidth, otherShapes)))
                     {
                         return;
                     }
-                    CloseShapeTool? closeShape = null;
-                    closeShape = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
-                    List<IDrawObject> drawingObjects = (closeShape ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
-                    CloseShapeTool? topBevelCloseShape = closeShape.TopBevelCloseShape;
-                    CloseShapeTool? bottomBevelCloseShape = closeShape.BottomBevelCloseShape;
-                    List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder((closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
-                    closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-                    closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(collection);
-                    int int32_ = (class2 ?? throw new UnreachableException("class2 has no value.")).Int32_0;
-                    int32_ = Smethod0(closeShapeTool, int32_, MousePoint);
-                    bool loopsManually = LoopHelper.CreateLoopsManually(@class.BevelCuttingType_0, closeShapeTool, loopSetting, int32_, list_);
-                    ShapeHelper.ConvertCurveToArc(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    if (flag3)
+                    CloseShapeTool? original = null;
+                    original = (contourHit.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+                    List<IDrawObject> drawingObjects = (original ?? throw new UnreachableException("original has no value.")).CloseShapeParam.DrawingObjects;
+                    CloseShapeTool? topBevelCloseShape = original.TopBevelCloseShape;
+                    CloseShapeTool? bottomBevelCloseShape = original.BottomBevelCloseShape;
+                    List<IDrawObject> arranged = ShapeHelper.ArrangeShapesInContinuousOrder((contour ?? throw new UnreachableException("contour has no value.")).CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
+                    contour.CloseShapeParam.DrawingObjects.Clear();
+                    contour.CloseShapeParam.DrawingObjects.AddRange(arranged);
+                    int segment = (segmentHit ?? throw new UnreachableException("segmentHit has no value.")).Int32_0;
+                    segment = SnapToGeneratedSegment(contour, segment, MousePoint);
+                    bool isContourLooped = LoopHelper.CreateLoopsManually(contourHit.BevelCuttingType_0, contour, loopSetting, segment, otherShapes);
+                    ShapeHelper.ConvertCurveToArc(contour.CloseShapeParam.DrawingObjects, bool0: true);
+                    camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                    if (isLeadLooped)
                     {
-                        LeadHelper.ReplaceSelectedLeadPoint(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
+                        LeadHelper.ReplaceSelectedLeadPoint(camCanvas, toolPath, leadPoint);
                     }
-                    if (loopsManually)
+                    if (isContourLooped)
                     {
-                        if (@class.BevelCuttingType_0 == BevelCuttingType.Side)
+                        if (contourHit.BevelCuttingType_0 == BevelCuttingType.Side)
                         {
-                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify((camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID, closeShapeTool.Id, drawingObjects));
+                            camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify((camShape ?? throw new UnreachableException("camShape has no value.")).UniqueID, contour.Id, drawingObjects));
                         }
                         else
                         {
-                            wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset((camShape ?? throw new UnreachableException("camshapeTool_0 has no value.")).UniqueID, camShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
+                            camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelContourOffset((camShape ?? throw new UnreachableException("camShape has no value.")).UniqueID, camShape.CAMShapeParam.RequireClosedShapeOuterLayer().Id, topBevelCloseShape, bottomBevelCloseShape, drawingObjects));
                         }
                         camShape.InvalidateOverlayGeometry();
                     }
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                    camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
-                else if (flag)
+                else if (isEnabled)
                 {
-                    bool flag5;
-                    if (!(flag5 = Method2(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, num, list_)))
+                    bool isLeadLooped;
+                    if (!(isLeadLooped = TryLoopLead(camCanvas, leadPoint, MousePoint, hitWidth, otherShapes)))
                     {
                         return;
                     }
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    if (flag5)
+                    camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                    if (isLeadLooped)
                     {
-                        LeadHelper.ReplaceSelectedLeadPoint(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
+                        LeadHelper.ReplaceSelectedLeadPoint(camCanvas, toolPath, leadPoint);
                     }
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                    camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
-                wPFCamCanvas.DoInvalidate();
+                camCanvas.DoInvalidate();
             }
         }
 
-        private static bool Method2(CamCanvas camCanvas, SelectedLeadPoint? selectedLeadPoint, UnitPoint unitPoint, double double_0, List<CAMShapeTool> camShapes)
+        private static bool TryLoopLead(CamCanvas camCanvas, SelectedLeadPoint? selectedLeadPoint, UnitPoint unitPoint, double hitWidth, List<CAMShapeTool> camShapes)
         {
             if (selectedLeadPoint == null)
             {
                 return false;
             }
-            CloseShapeTool? closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(selectedLeadPoint.LeadPoint.OriginalDrawObject as CloseShapeTool);
-            if (closeShapeTool == null)
+            CloseShapeTool? contour = ShapeHelper.CloneCloseShapeWithSameId(selectedLeadPoint.LeadPoint.OriginalDrawObject as CloseShapeTool);
+            if (contour == null)
             {
                 return false;
             }
 
-            bool flag = false;
+            bool isChildLead = false;
             BevelCuttingType bevelCuttingType;
             if (selectedLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint and not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)
             {
                 bevelCuttingType = selectedLeadPoint.LeadPoint.Type;
-                closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
+                contour.CloseShapeParam.DrawingObjects.Clear();
                 if (selectedLeadPoint.LeadPoint.LeadPointType == CommonEnums.LeadPointType.TransitBevelLeadpoint)
                 {
-                    closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(((CloseShapeTool)(selectedLeadPoint.LeadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value."))).TopBevelCloseShape);
+                    contour = ShapeHelper.CloneCloseShapeWithSameId(((CloseShapeTool)(selectedLeadPoint.LeadPoint.OriginalDrawObject ?? throw new UnreachableException("OriginalDrawObject has no value."))).TopBevelCloseShape);
                 }
-                (closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value.")).CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint.LeadPoint.DrawObjects);
+                (contour ?? throw new UnreachableException("contour has no value.")).CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint.LeadPoint.DrawObjects);
             }
             else
             {
-                flag = true;
+                isChildLead = true;
                 bevelCuttingType = (selectedLeadPoint.ChildLeadPoint ?? throw new UnreachableException("ChildLeadPoint has no value.")).Type;
-                closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-                closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint.ChildLeadPoint.DrawObjects);
+                contour.CloseShapeParam.DrawingObjects.Clear();
+                contour.CloseShapeParam.DrawingObjects.AddRange(selectedLeadPoint.ChildLeadPoint.DrawObjects);
             }
-            int num = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, double_0);
-            if (num < 0)
+            int segment = ShapeFinder.FindSegmentIndex(contour, unitPoint, hitWidth);
+            if (segment < 0)
             {
                 return false;
             }
-            num = Smethod0(closeShapeTool, num, unitPoint);
-            if (flag && !Smethod2(closeShapeTool, num))
+            segment = SnapToGeneratedSegment(contour, segment, unitPoint);
+            if (isChildLead && !CanLoopAt(contour, segment))
             {
                 return false;
             }
-            bool result;
-            if (result = LoopHelper.CreateLoopsManually(bevelCuttingType, closeShapeTool, camCanvas.ConfigurationSettings.LoopSetting, num, camShapes))
+            bool isLooped;
+            if (isLooped = LoopHelper.CreateLoopsManually(bevelCuttingType, contour, camCanvas.ConfigurationSettings.LoopSetting, segment, camShapes))
             {
-                if (!LoopHelper.AreSelectedLeadLoopsAtLeadPoint(selectedLeadPoint, closeShapeTool))
+                if (!LoopHelper.AreSelectedLeadLoopsAtLeadPoint(selectedLeadPoint, contour))
                 {
                     return false;
                 }
-                ShapeHelper.ConvertArcToCurve(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
-                LoopHelper.UpdateSelectedLeadDrawing(selectedLeadPoint, closeShapeTool);
+                ShapeHelper.ConvertArcToCurve(contour.CloseShapeParam.DrawingObjects, bool0: true);
+                LoopHelper.UpdateSelectedLeadDrawing(selectedLeadPoint, contour);
                 LoopHelper.RebuildChildLeadLoops(selectedLeadPoint.LeadPoint);
             }
-            return result;
+            return isLooped;
         }
 
-        private static int Smethod0(CloseShapeTool closeShape, int int_0, UnitPoint unitPoint)
+        private static int SnapToGeneratedSegment(CloseShapeTool closeShape, int segment, UnitPoint unitPoint)
         {
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
-            IDrawObject idrawObject_ = drawingObjects[int_0];
-            if (Smethod1(idrawObject_))
+            IDrawObject current = drawingObjects[segment];
+            if (IsGeneratedCurve(current))
             {
-                return int_0;
+                return segment;
             }
-            int num = (int_0 == 0) ? (drawingObjects.Count - 1) : (int_0 - 1);
-            UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_);
-            UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_);
-            double num2 = PointHelper.Distance(startPoint, unitPoint);
-            double num3 = PointHelper.Distance(endPoint, unitPoint);
-            if (num2 < num3)
+            int previousIndex = (segment == 0) ? (drawingObjects.Count - 1) : (segment - 1);
+            UnitPoint startPoint = ShapeHelper.GetStartPoint(current);
+            UnitPoint endPoint = ShapeHelper.GetEndPoint(current);
+            double startDistance = PointHelper.Distance(startPoint, unitPoint);
+            double endDistance = PointHelper.Distance(endPoint, unitPoint);
+            if (startDistance < endDistance)
             {
-                IDrawObject drawObject = drawingObjects[num];
-                _ = Smethod1(drawObject);
-                return num;
+                IDrawObject previous = drawingObjects[previousIndex];
+                _ = IsGeneratedCurve(previous);
+                return previousIndex;
             }
-            int nextIndex = ShapeHelper.GetNextIndex(int_0, drawingObjects.Count);
-            IDrawObject otherDrawObject = drawingObjects[nextIndex];
-            return Smethod1(otherDrawObject) ? nextIndex : int_0;
+            int nextIndex = ShapeHelper.GetNextIndex(segment, drawingObjects.Count);
+            IDrawObject next = drawingObjects[nextIndex];
+            return IsGeneratedCurve(next) ? nextIndex : segment;
         }
 
-        private static bool Smethod1(IDrawObject drawObject)
+        private static bool IsGeneratedCurve(IDrawObject drawObject)
         {
             return drawObject.ShapeParam.IsGeneratedObject() && (drawObject is CurveTool || drawObject is ArcTool);
         }
 
-        private static bool Smethod2(CloseShapeTool closeShape, int num)
+        private static bool CanLoopAt(CloseShapeTool closeShape, int segment)
         {
-            if (closeShape != null && num >= 0)
+            if (closeShape != null && segment >= 0)
             {
-                IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[num];
+                IDrawObject drawObject = closeShape.CloseShapeParam.DrawingObjects[segment];
                 if (!drawObject.ShapeParam.IsGenerated)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(num, closeShape.CloseShapeParam.DrawingObjects.Count);
+                    int nextIndex = ShapeHelper.GetNextIndex(segment, closeShape.CloseShapeParam.DrawingObjects.Count);
                     if (nextIndex < 0)
                     {
                         return false;
                     }
-                    if (nextIndex == 0 && num == closeShape.CloseShapeParam.DrawingObjects.Count - 1)
+                    if (nextIndex == 0 && segment == closeShape.CloseShapeParam.DrawingObjects.Count - 1)
                     {
                         return false;
                     }
