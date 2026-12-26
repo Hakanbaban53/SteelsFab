@@ -20,9 +20,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private List<CompositeDimensionTool> compositeDimensions = [];
 
-        private List<IDrawObject> list_2 = [];
+        private List<IDrawObject> previews = [];
 
-        private double double_0 = double.NaN;
+        private double lastGuideAngle = double.NaN;
 
         private UcDrawingInputControlBase? ucDrawingInputControlBase;
         private bool enteringAngle;
@@ -43,11 +43,11 @@ namespace SteelsFab.CadCam.CAD.Commands
             CaptureSnapPoint = true;
         }
 
-        public RotateCadCommand(UcDrawingInputControlBase ucDrawingInputControlBase1)
+        public RotateCadCommand(UcDrawingInputControlBase inputControl)
         {
             CaptureSnapPoint = true;
             CanCompleteExecution = true;
-            ucDrawingInputControlBase = ucDrawingInputControlBase1;
+            ucDrawingInputControlBase = inputControl;
         }
 
         public override void Execute()
@@ -55,7 +55,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             if (CanExecute())
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                Method_1();
+                CloneSelectionForPreview();
             }
         }
 
@@ -67,10 +67,10 @@ namespace SteelsFab.CadCam.CAD.Commands
                 switch (commandSenderType)
                 {
                     case CommandEnums.CommandSenderType.MouseDown:
-                        Method3();
+                        HandleClick();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        Method8();
+                        PreviewRotation();
                         break;
                     case CommandEnums.CommandSenderType.MouseDownRight:
                         _ = EnterAngleAsync();
@@ -91,7 +91,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 MousePoint = mousePoint;
                 if (keySenderType == CommandEnums.KeySenderType.KeyDown)
                 {
-                    Method10(key);
+                    HandleKey(key);
                 }
                 CurrentCanvas.DoInvalidate();
             }
@@ -99,12 +99,12 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void Complete()
         {
-            Method10(Key.Enter);
+            HandleKey(Key.Enter);
         }
 
         public override void Cancel()
         {
-            Method15();
+            Reset();
         }
 
         public override bool CanExecute()
@@ -125,22 +125,22 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         public override void ShowCommandStatus()
         {
-            string string_ = string.Empty;
+            string message = string.Empty;
             string statusBarMessage = CurrentCanvas.GetStatusBarMessage("ROTATECAD");
             switch (CurrentCommandStatusExtended)
             {
                 case CommandEnums.CommandStatusExtended.OperationFailed:
-                    string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+                    message = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
                     break;
                 case CommandEnums.CommandStatusExtended.Step1:
-                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
+                    message = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     string prompt = CurrentCanvas.PresentPropertyGrid == null ? "RIGHT_CLICK_THE_MOUSE" : "INPUT_ROTATE_ANGLE";
-                    string_ = CurrentCanvas.GetStatusBarMessage(prompt) + " | " + CurrentCanvas.GetStatusBarMessage("REFERENCE_POINT") + " = " + ReferencePoint.X.RoundToThreePrecision() + " : " + ReferencePoint.Y.RoundToThreePrecision() + " | " + CurrentCanvas.GetStatusBarMessage("ROTATION_ANGLE") + ": " + ReferenceLineAngle;
+                    message = CurrentCanvas.GetStatusBarMessage(prompt) + " | " + CurrentCanvas.GetStatusBarMessage("REFERENCE_POINT") + " = " + ReferencePoint.X.RoundToThreePrecision() + " : " + ReferencePoint.Y.RoundToThreePrecision() + " | " + CurrentCanvas.GetStatusBarMessage("ROTATION_ANGLE") + ": " + ReferenceLineAngle;
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
-                    string_ = CurrentCanvas.GetStatusBarMessage("INPUT_ROTATE_ANGLE");
+                    message = CurrentCanvas.GetStatusBarMessage("INPUT_ROTATE_ANGLE");
                     break;
                 case CommandEnums.CommandStatusExtended.None:
                 case CommandEnums.CommandStatusExtended.Select:
@@ -149,41 +149,41 @@ namespace SteelsFab.CadCam.CAD.Commands
                 default:
                     break;
             }
-            CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
+            CurrentCanvas.SetStatusBarMessage(statusBarMessage, message);
         }
 
-        private void Method_1()
+        private void CloneSelectionForPreview()
         {
-            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension)];
-            if (list.IsNullOrEmpty())
+            List<IDrawObject> selection = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.EShape.Dimension)];
+            if (selection.IsNullOrEmpty())
             {
                 return;
             }
             List<CompositeDimensionTool>? allDimensionShapes = CurrentCanvas.GetAllDimensionShapes();
-            HashSet<CompositeDimensionTool> dictionary = [];
-            for (int i = 0; i < list.Count; i++)
+            HashSet<CompositeDimensionTool> dimensions = [];
+            for (int i = 0; i < selection.Count; i++)
             {
-                IDrawObject drawObject = list[i];
-                IDrawObject item = drawObject.Clone();
-                List<CompositeDimensionTool> associatedDimensions = DimensionHelper.FindAssociatedDimensions(drawObject, allDimensionShapes);
+                IDrawObject original = selection[i];
+                IDrawObject preview = original.Clone();
+                List<CompositeDimensionTool> associatedDimensions = DimensionHelper.FindAssociatedDimensions(original, allDimensionShapes);
                 if (!associatedDimensions.IsNullOrEmpty())
                 {
                     foreach (CompositeDimensionTool compositeDimension in associatedDimensions)
                     {
-                        _ = dictionary.Add(compositeDimension);
+                        _ = dimensions.Add(compositeDimension);
                     }
                 }
-                drawObjects.Add(drawObject);
-                list_2.Add(item);
+                drawObjects.Add(original);
+                previews.Add(preview);
             }
-            if (!dictionary.IsNullOrEmpty())
+            if (!dimensions.IsNullOrEmpty())
             {
-                compositeDimensions.AddRange(dictionary);
+                compositeDimensions.AddRange(dimensions);
             }
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, list_2);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.TemporaryLayer, previews);
         }
 
-        private void Method3()
+        private void HandleClick()
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
@@ -195,14 +195,14 @@ namespace SteelsFab.CadCam.CAD.Commands
                 if (GuideLine is { } guideLine)
                 {
                     ReferencePoint = guideLine.LineParam.StartPoint;
-                    double_0 = LineHelper.LineAngle(guideLine.LineParam.StartPoint, guideLine.LineParam.EndPoint);
+                    lastGuideAngle = LineHelper.LineAngle(guideLine.LineParam.StartPoint, guideLine.LineParam.EndPoint);
                 }
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
                 ucDrawingInputControlBase?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, null);
             }
             else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
-                Method14();
+                ApplyRotation();
             }
         }
 
@@ -218,7 +218,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             try
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                Rotation rotation = new() { Degree = Math.Round(double_0, 0) };
+                Rotation rotation = new() { Degree = Math.Round(lastGuideAngle, 0) };
                 bool accepted = CurrentCanvas.PresentPropertyGrid != null
                     ? await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation).ConfigureAwait(true)
                     : new FrmInputDialog { SelectedObject = rotation }.ShowModal();
@@ -233,7 +233,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     return false;
                 }
                 RotationAngle = rotation.Degree;
-                Method14();
+                ApplyRotation();
                 return true;
             }
             finally
@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void Method8()
+        private void PreviewRotation()
         {
             if (!CurrentCanvas.DataModel.SelectedObjects.Any())
             {
@@ -282,35 +282,35 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
             double angle = guideLine.LineParam.Angle;
-            double num = angle - double_0;
-            double_0 = angle;
+            double delta = angle - lastGuideAngle;
+            lastGuideAngle = angle;
             ReferenceLineAngle = Math.Round(angle, 0);
-            RotationAngle += num;
+            RotationAngle += delta;
             ShowCommandStatus(CurrentCommandStatusExtended);
             CurrentCanvas.DoInvalidate();
         }
 
-        private void Method10(Key key)
+        private void HandleKey(Key key)
         {
             if (key == Key.Enter && ucDrawingInputControlBase != null)
             {
                 ucDrawingInputControlBase.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
                 if (ucDrawingInputControlBase.CanCompleteOnKeyDown())
                 {
-                    Method8();
-                    Method3();
+                    PreviewRotation();
+                    HandleClick();
                 }
                 else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase.CanStartOnKeyDown())
                 {
                     UnitPoint mousePoint = MousePoint;
-                    Method3();
+                    HandleClick();
                     MousePoint = mousePoint;
-                    Method8();
+                    PreviewRotation();
                 }
             }
         }
 
-        private void Method14()
+        private void ApplyRotation()
         {
             ucDrawingInputControlBase = null;
             DeleteGuideLine();
@@ -338,7 +338,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             compositeDimensions = [];
         }
 
-        private void Method15()
+        private void Reset()
         {
             DeleteGuideLine();
             ucDrawingInputControlBase = null;
@@ -349,7 +349,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
             drawObjects = [];
             compositeDimensions = [];
-            list_2 = [];
+            previews = [];
         }
 
     }
