@@ -510,7 +510,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             string stockDirectory = ApplicationExtensions.SheetStockHoldingDirectory();
             DirectoryInfo stagingDirectory = new(staging);
-            List<FileInfo> descriptions = [.. stagingDirectory.GetFiles(string.Format(System.Globalization.CultureInfo.CurrentCulture, "*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
+            List<FileInfo> descriptions = [.. stagingDirectory.GetFiles("*.ssh")];
             int processed = 0;
             int count = descriptions.Count;
             foreach (FileInfo description in descriptions)
@@ -567,7 +567,5 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
         {
             return Path.ChangeExtension(stem + "-" + number, extension);
         }
-
-
     }
 }
