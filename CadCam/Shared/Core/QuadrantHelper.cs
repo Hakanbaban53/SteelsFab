@@ -12,6 +12,19 @@ namespace SteelsFab.CadCam.Shared.Core
     {
         private static double intersectionTolerance;
 
+        /// <summary>Quadrant of each index in the lists of quadrant boxes and outer lines.</summary>
+        private static readonly CommonEnums.Quadrant[] QuadrantOrder =
+            [CommonEnums.Quadrant.First, CommonEnums.Quadrant.Second, CommonEnums.Quadrant.Third, CommonEnums.Quadrant.Fourth];
+
+        /// <summary>The two quadrants each inner line separates.</summary>
+        private static readonly CommonEnums.Quadrant[][] InnerLineNeighbors =
+        [
+            [CommonEnums.Quadrant.First, CommonEnums.Quadrant.Fourth],
+            [CommonEnums.Quadrant.First, CommonEnums.Quadrant.Second],
+            [CommonEnums.Quadrant.Second, CommonEnums.Quadrant.Third],
+            [CommonEnums.Quadrant.Third, CommonEnums.Quadrant.Fourth]
+        ];
+
         public static Quadrant? DistributeDrawingObjectsAccordingToQuadrants(double toleranceValue, IReadOnlyList<QuadrantDrawingObject>? quadrantDrawingObjects)
         {
             if (quadrantDrawingObjects.IsNullOrEmpty())
@@ -105,51 +118,19 @@ namespace SteelsFab.CadCam.Shared.Core
         {
             int count = objects.Count;
             bool[] assigned = new bool[count];
-            QuadrantDrawingObject[] first = new QuadrantDrawingObject[count];
-            QuadrantDrawingObject[] second = new QuadrantDrawingObject[count];
-            QuadrantDrawingObject[] third = new QuadrantDrawingObject[count];
-            QuadrantDrawingObject[] fourth = new QuadrantDrawingObject[count];
+            QuadrantDrawingObject[][] slots = [.. Enumerable.Range(0, QuadrantOrder.Length).Select(_ => new QuadrantDrawingObject[count])];
             _ = Parallel.For(0, count, index =>
             {
                 QuadrantDrawingObject item = objects[index];
-                List<CommonEnums.Quadrant> positions = FindQuadrants(item, quadrantBounds, innerLines, outerLines);
-                if (!positions.IsNullOrEmpty())
+                foreach (CommonEnums.Quadrant position in FindQuadrants(item, quadrantBounds, innerLines, outerLines))
                 {
                     assigned[index] = true;
-                    for (int i = 0; i < positions.Count; i++)
-                    {
-                        switch (positions[i])
-                        {
-                            case CommonEnums.Quadrant.First:
-                                first[index] = item;
-                                break;
-                            case CommonEnums.Quadrant.Second:
-                                second[index] = item;
-                                break;
-                            case CommonEnums.Quadrant.Third:
-                                third[index] = item;
-                                break;
-                            case CommonEnums.Quadrant.Fourth:
-                                fourth[index] = item;
-                                break;
-                            default:
-                                break;
-                        }
-                    }
+                    slots[(int)position][index] = item;
                 }
             });
-            if (assigned.Any(isAssigned => !isAssigned))
-            {
-                throw new QuadrantDistributionException("Some drawing objects are missed out.");
-            }
-            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> objectsByQuadrant = new()
-            {
-                { CommonEnums.Quadrant.First, first.ToList() },
-                { CommonEnums.Quadrant.Second, second.ToList() },
-                { CommonEnums.Quadrant.Third, third.ToList() },
-                { CommonEnums.Quadrant.Fourth, fourth.ToList() }
-            };
-            return objectsByQuadrant;
+            return assigned.Any(isAssigned => !isAssigned)
+                ? throw new QuadrantDistributionException("Some drawing objects are missed out.")
+                : QuadrantOrder.ToDictionary(position => position, position => slots[(int)position].ToList());
         }
 
         private static List<CommonEnums.Quadrant> FindQuadrants(QuadrantDrawingObject item, List<RectangleF> quadrantBounds, List<LineTool> innerLines, List<List<LineTool>> outerLines)
@@ -187,44 +168,12 @@ namespace SteelsFab.CadCam.Shared.Core
                 RectangleF quadrant = quadrantBounds[i];
                 if (quadrant.FullyContains(boundingBox) && RectangleHelper.IsPointInsideRectangle(quadrant, start) && RectangleHelper.IsPointInsideRectangle(quadrant, end))
                 {
-                    switch (i)
-                    {
-                        case 0:
-                            positions.Add(CommonEnums.Quadrant.First);
-                            break;
-                        case 1:
-                            positions.Add(CommonEnums.Quadrant.Second);
-                            break;
-                        case 2:
-                            positions.Add(CommonEnums.Quadrant.Third);
-                            break;
-                        case 3:
-                            positions.Add(CommonEnums.Quadrant.Fourth);
-                            break;
-                        default:
-                            break;
-                    }
+                    positions.Add(QuadrantOrder[i]);
                 }
                 if (quadrant.IsOverlapppingAtAnySide(boundingBox, tolerance) && (RectangleHelper.IsPointOnOrInsideRectangle(quadrant, start, tolerance) || RectangleHelper.IsPointOnOrInsideRectangle(quadrant, end, tolerance)))
                 {
                     needsLineCheck = true;
-                    switch (i)
-                    {
-                        case 0:
-                            positions.Add(CommonEnums.Quadrant.First);
-                            break;
-                        case 1:
-                            positions.Add(CommonEnums.Quadrant.Second);
-                            break;
-                        case 2:
-                            positions.Add(CommonEnums.Quadrant.Third);
-                            break;
-                        case 3:
-                            positions.Add(CommonEnums.Quadrant.Fourth);
-                            break;
-                        default:
-                            break;
-                    }
+                    positions.Add(QuadrantOrder[i]);
                 }
             }
             return positions;
@@ -235,31 +184,9 @@ namespace SteelsFab.CadCam.Shared.Core
             List<CommonEnums.Quadrant> positions = [];
             for (int i = 0; i < innerLines.Count; i++)
             {
-                LineTool innerLine = innerLines[i];
-                CollisionStatus? innerCollision = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, innerLine, intersectionTolerance);
-                if (innerCollision is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || HasPointOnOther(drawObject, innerLine, polyPoints))
+                if (Touches(drawObject, innerLines[i], polyPoints))
                 {
-                    switch (i)
-                    {
-                        case 0:
-                            positions.Add(CommonEnums.Quadrant.First);
-                            positions.Add(CommonEnums.Quadrant.Fourth);
-                            break;
-                        case 1:
-                            positions.Add(CommonEnums.Quadrant.First);
-                            positions.Add(CommonEnums.Quadrant.Second);
-                            break;
-                        case 2:
-                            positions.Add(CommonEnums.Quadrant.Second);
-                            positions.Add(CommonEnums.Quadrant.Third);
-                            break;
-                        case 3:
-                            positions.Add(CommonEnums.Quadrant.Third);
-                            positions.Add(CommonEnums.Quadrant.Fourth);
-                            break;
-                        default:
-                            break;
-                    }
+                    positions.AddRange(InnerLineNeighbors[i]);
                 }
             }
             if (positions.Count >= 2)
@@ -268,34 +195,18 @@ namespace SteelsFab.CadCam.Shared.Core
             }
             for (int j = 0; j < outerLines.Count; j++)
             {
-                for (int k = 0; k < outerLines[j].Count; k++)
+                if (outerLines[j].Any(line => Touches(drawObject, line, polyPoints)))
                 {
-                    LineTool line = outerLines[j][k];
-                    CollisionStatus? outerCollision = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, line, intersectionTolerance);
-                    if (outerCollision is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || HasPointOnOther(drawObject, line, polyPoints))
-                    {
-                        switch (j)
-                        {
-                            case 0:
-                                positions.Add(CommonEnums.Quadrant.First);
-                                break;
-                            case 1:
-                                positions.Add(CommonEnums.Quadrant.Second);
-                                break;
-                            case 2:
-                                positions.Add(CommonEnums.Quadrant.Third);
-                                break;
-                            case 3:
-                                positions.Add(CommonEnums.Quadrant.Fourth);
-                                break;
-                            default:
-                                break;
-                        }
-                        break;
-                    }
+                    positions.Add(QuadrantOrder[j]);
                 }
             }
             return positions;
+        }
+
+        private static bool Touches(IDrawObject drawObject, LineTool line, List<UnitPoint>? polyPoints)
+        {
+            CollisionStatus? collision = IntersectionHelper.QuickCheckIntersectionOnly(drawObject, line, intersectionTolerance);
+            return collision is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || HasPointOnOther(drawObject, line, polyPoints);
         }
 
         private static bool HasPointOnOther(IDrawObject drawObject, IDrawObject other, List<UnitPoint>? polyPoints)
