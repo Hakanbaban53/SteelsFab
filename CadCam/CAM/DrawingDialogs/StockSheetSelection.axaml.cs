@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
                 StockWorkspace.IsEnabled = false;
                 System.Collections.ObjectModel.Collection<StockSheetInfo> entries = stockManager.StockSheetInfos;
                 bool? saved = await export(Method_1(configuration),
-                    path => Task.Run(() => new ExcelStockSheetReportHelper().CreateSheetPlan(path, entries, headers))).ConfigureAwait(true);
+                    path => Task.Run(() => ExcelStockSheetReportHelper.CreateSheetPlan(path, entries, headers))).ConfigureAwait(true);
                 if (saved == null)
                 {
                     return;

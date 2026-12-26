@@ -228,7 +228,7 @@ namespace SteelsFab.Tests
                 string[] columns = ["Code", "Machine", "Material", "Thickness", "Length", "Width", "Quantity",
                     "TotalWeight", "UnitPrice", "TotalPrice", "Date", "UserNote", "Block"];
                 Dictionary<string, string> headers = columns.ToDictionary(key => key, StringComparer.Ordinal);
-                Assert.True(new ExcelStockSheetReportHelper().CreateSheetPlan(path, [entry], headers));
+                Assert.True(ExcelStockSheetReportHelper.CreateSheetPlan(path, [entry], headers));
 
                 using SpreadsheetDocument report = SpreadsheetDocument.Open(path, isEditable: false);
                 WorkbookPart workbook = Assert.IsType<WorkbookPart>(report.WorkbookPart);
