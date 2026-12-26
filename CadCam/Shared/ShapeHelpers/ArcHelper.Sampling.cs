@@ -23,99 +23,99 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             endAngle %= 360.0;
             List<UnitPoint> list = [];
             double absoluteSweep = Math.Abs(sweep);
-            double num4 = absoluteSweep / samplePoints * (Math.PI / 180.0);
-            if (num4 < 0.0)
+            double angleStep = absoluteSweep / samplePoints * (Math.PI / 180.0);
+            if (angleStep < 0.0)
             {
-                num4 = Math.PI / 180.0;
+                angleStep = Math.PI / 180.0;
             }
-            int num5 = samplePoints - 2;
-            double num6 = num * (Math.PI / 180.0);
-            double num7 = endAngle * (Math.PI / 180.0);
+            int pointLimit = samplePoints - 2;
+            double startRadians = num * (Math.PI / 180.0);
+            double endRadians = endAngle * (Math.PI / 180.0);
             if (clockwise)
             {
                 if (num < endAngle)
                 {
-                    double num8 = num6 - num4;
-                    while (num8 >= 0.0 && list.Count != num5)
+                    double loweringRadians = startRadians - angleStep;
+                    while (loweringRadians >= 0.0 && list.Count != pointLimit)
                     {
                         UnitPoint item = new()
                         {
-                            X = (Math.Cos(num8) * radius) + xWhole,
-                            Y = (Math.Sin(num8) * radius) + yWhole
+                            X = (Math.Cos(loweringRadians) * radius) + xWhole,
+                            Y = (Math.Sin(loweringRadians) * radius) + yWhole
                         };
                         list.Add(item);
-                        num8 -= num4;
+                        loweringRadians -= angleStep;
                     }
-                    double num9 = (Math.PI * 2.0) - num4;
-                    while (num9 > num7 && list.Count != num5)
+                    double topRadians = (Math.PI * 2.0) - angleStep;
+                    while (topRadians > endRadians && list.Count != pointLimit)
                     {
                         UnitPoint unitPoint = new()
                         {
-                            X = (Math.Cos(num9) * radius) + xWhole,
-                            Y = (Math.Sin(num9) * radius) + yWhole
+                            X = (Math.Cos(topRadians) * radius) + xWhole,
+                            Y = (Math.Sin(topRadians) * radius) + yWhole
                         };
                         list.Add(unitPoint);
-                        num9 -= num4;
+                        topRadians -= angleStep;
                     }
                 }
                 else
                 {
-                    double num10 = num6 - num4;
-                    while (num10 > num7 && list.Count != num5)
+                    double downRadians = startRadians - angleStep;
+                    while (downRadians > endRadians && list.Count != pointLimit)
                     {
                         UnitPoint otherUnitPoint = new()
                         {
-                            X = (Math.Cos(num10) * radius) + xWhole,
-                            Y = (Math.Sin(num10) * radius) + yWhole
+                            X = (Math.Cos(downRadians) * radius) + xWhole,
+                            Y = (Math.Sin(downRadians) * radius) + yWhole
                         };
                         list.Add(otherUnitPoint);
-                        num10 -= num4;
+                        downRadians -= angleStep;
                     }
                 }
             }
             else if (num > endAngle)
             {
-                for (double num11 = num6 + num4; num11 <= Math.PI * 2.0; num11 += num4)
+                for (double upperRadians = startRadians + angleStep; upperRadians <= Math.PI * 2.0; upperRadians += angleStep)
                 {
-                    if (list.Count == num5)
+                    if (list.Count == pointLimit)
                     {
                         break;
                     }
                     UnitPoint thirdUnitPoint = new()
                     {
-                        X = (Math.Cos(num11) * radius) + xWhole,
-                        Y = (Math.Sin(num11) * radius) + yWhole
+                        X = (Math.Cos(upperRadians) * radius) + xWhole,
+                        Y = (Math.Sin(upperRadians) * radius) + yWhole
                     };
                     list.Add(thirdUnitPoint);
                 }
-                for (double num12 = num4; num12 < num7; num12 += num4)
+                for (double lowerRadians = angleStep; lowerRadians < endRadians; lowerRadians += angleStep)
                 {
-                    if (list.Count == num5)
+                    if (list.Count == pointLimit)
                     {
                         break;
                     }
                     UnitPoint fourthUnitPoint = new()
                     {
-                        X = (Math.Cos(num12) * radius) + xWhole,
-                        Y = (Math.Sin(num12) * radius) + yWhole
+                        X = (Math.Cos(lowerRadians) * radius) + xWhole,
+                        Y = (Math.Sin(lowerRadians) * radius) + yWhole
                     };
                     list.Add(fourthUnitPoint);
                 }
             }
             else
             {
-                for (double num13 = num6 + num4; num13 < num7; num13 += num4)
+                for (double spanRadians = startRadians + angleStep; spanRadians < endRadians; spanRadians += angleStep)
                 {
-                    if (list.Count == num5)
+                    if (list.Count == pointLimit)
                     {
                         break;
                     }
-                    UnitPoint item6 = new()
+                    UnitPoint sample = new()
                     {
-                        X = (Math.Cos(num13) * radius) + xWhole,
-                        Y = (Math.Sin(num13) * radius) + yWhole
+                        X = (Math.Cos(spanRadians) * radius) + xWhole,
+                        Y = (Math.Sin(spanRadians) * radius) + yWhole
                     };
-                    list.Add(item6);
+                    list.Add(sample);
                 }
             }
             list.Insert(0, start);

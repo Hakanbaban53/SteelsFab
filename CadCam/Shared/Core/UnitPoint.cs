@@ -198,21 +198,21 @@ namespace SteelsFab.CadCam.Shared.Core
             localisNull = true;
         }
 
-        public static bool operator !=(UnitPoint point4, UnitPoint point5)
+        public static bool operator !=(UnitPoint left, UnitPoint right)
         {
-            return !(point4 == point5);
+            return !(left == right);
         }
 
-        public static bool operator ==(UnitPoint point4, UnitPoint point5)
+        public static bool operator ==(UnitPoint left, UnitPoint right)
         {
-            return point4.X == point5.X ? point4.Y == point5.Y : point4.IsEmpty && point5.IsEmpty;
+            return left.X == right.X ? left.Y == right.Y : left.IsEmpty && right.IsEmpty;
         }
 
-        public static UnitPoint operator +(UnitPoint point4, UnitPoint point5)
+        public static UnitPoint operator +(UnitPoint left, UnitPoint right)
         {
-            point4.XWhole += point5.XWhole;
-            point4.YWhole += point5.YWhole;
-            return point4;
+            left.XWhole += right.XWhole;
+            left.YWhole += right.YWhole;
+            return left;
         }
 
         public static UnitPoint Multiply(UnitPoint point, SizeF scale)
@@ -230,32 +230,32 @@ namespace SteelsFab.CadCam.Shared.Core
             return point / divisor;
         }
 
-        public static UnitPoint operator *(UnitPoint point4, SizeF sizeF)
+        public static UnitPoint operator *(UnitPoint point, SizeF sizeF)
         {
-            point4.X *= sizeF.Width;
-            point4.Y *= sizeF.Height;
-            return point4;
+            point.X *= sizeF.Width;
+            point.Y *= sizeF.Height;
+            return point;
         }
 
-        public static UnitPoint operator *(UnitPoint point4, double value6)
+        public static UnitPoint operator *(UnitPoint point, double factor)
         {
-            point4.X *= value6;
-            point4.Y *= value6;
-            return point4;
+            point.X *= factor;
+            point.Y *= factor;
+            return point;
         }
 
-        public static UnitPoint operator /(UnitPoint point4, double value6)
+        public static UnitPoint operator /(UnitPoint point, double divisor)
         {
-            point4.X /= value6;
-            point4.Y /= value6;
-            return point4;
+            point.X /= divisor;
+            point.Y /= divisor;
+            return point;
         }
 
-        public static UnitPoint operator -(UnitPoint point4, UnitPoint point5)
+        public static UnitPoint operator -(UnitPoint left, UnitPoint right)
         {
-            point4.XWhole -= point5.XWhole;
-            point4.YWhole -= point5.YWhole;
-            return point4;
+            left.XWhole -= right.XWhole;
+            left.YWhole -= right.YWhole;
+            return left;
         }
 
         private static UnitPoint CreateEmpty()
@@ -272,10 +272,10 @@ namespace SteelsFab.CadCam.Shared.Core
             return missing;
         }
 
-        public UnitPoint(double double0, double double1)
+        public UnitPoint(double x, double y)
         {
-            mdblX = double0;
-            mdblY = double1;
+            mdblX = x;
+            mdblY = y;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
@@ -292,10 +292,10 @@ namespace SteelsFab.CadCam.Shared.Core
             localisZero = null;
         }
 
-        public UnitPoint(UnitPoint unitPoint0)
+        public UnitPoint(UnitPoint source)
         {
-            mdblX = unitPoint0.XWhole;
-            mdblY = unitPoint0.YWhole;
+            mdblX = source.XWhole;
+            mdblY = source.YWhole;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
@@ -332,9 +332,9 @@ namespace SteelsFab.CadCam.Shared.Core
             return unitPoint.XWhole == XWhole && unitPoint.YWhole == YWhole;
         }
 
-        public readonly bool IsConnected(UnitPoint unitPoint, double double0)
+        public readonly bool IsConnected(UnitPoint unitPoint, double tolerance)
         {
-            return PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true) <= double0;
+            return PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, XWhole, YWhole, bool0: true) <= tolerance;
         }
 
         public readonly bool IsConnected(UnitPoint unitPoint, double arrangeTolerance, ref double distance)
@@ -416,8 +416,8 @@ namespace SteelsFab.CadCam.Shared.Core
         public readonly double Distance(UnitPoint unitPoint)
         {
             double num = XWhole - unitPoint.XWhole;
-            double num2 = YWhole - unitPoint.YWhole;
-            return Math.Sqrt((num * num) + (num2 * num2));
+            double deltaY = YWhole - unitPoint.YWhole;
+            return Math.Sqrt((num * num) + (deltaY * deltaY));
         }
 
         public readonly double Dot(UnitPoint unitPoint)

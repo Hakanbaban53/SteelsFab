@@ -445,14 +445,14 @@ namespace SteelsFab.CadCam.Shared.Commands
                     case Arc3Tool arc3 when arc3.ObjectType == CommonEnums.EShape.Arc3:
                         {
                             ArcTool arc = ArcTool.GetArc(arc3.Arc3Param.GetArcParameter());
-                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(arc, bool0: true);
+                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(arc, keepId: true);
                             drawObject.ShapeParam.OriginalDrawing = item;
                             list.Add(drawObject);
                             break;
                         }
                     case ArcTool arc2 when arc2.ObjectType == CommonEnums.EShape.Arc:
                         {
-                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(arc2, bool0: true);
+                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(arc2, keepId: true);
                             drawObject.ShapeParam.OriginalDrawing = item;
                             list.Add(drawObject);
                             break;

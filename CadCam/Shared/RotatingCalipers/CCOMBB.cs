@@ -19,8 +19,8 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             double num = (secondUnitPoint.XWhole * fourthUnitPoint.YWhole) - (secondUnitPoint.YWhole * fourthUnitPoint.XWhole);
             double deltaX = thirdUnitPoint.XWhole - firstUnitPoint.XWhole;
             double deltaY = thirdUnitPoint.YWhole - firstUnitPoint.YWhole;
-            double num4 = ((deltaX * fourthUnitPoint.YWhole) - (deltaY * fourthUnitPoint.XWhole)) / num;
-            return new UnitPoint(firstUnitPoint.XWhole + (num4 * secondUnitPoint.XWhole), firstUnitPoint.YWhole + (num4 * secondUnitPoint.YWhole));
+            double ratio = ((deltaX * fourthUnitPoint.YWhole) - (deltaY * fourthUnitPoint.XWhole)) / num;
+            return new UnitPoint(firstUnitPoint.XWhole + (ratio * secondUnitPoint.XWhole), firstUnitPoint.YWhole + (ratio * secondUnitPoint.YWhole));
         }
 
         public List<UnitPoint> CalcOmbb(IReadOnlyList<UnitPoint> unitPoints)
@@ -37,9 +37,9 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             UnitPoint unitPoint = new(double.PositiveInfinity, double.PositiveInfinity);
             UnitPoint otherUnitPoint = new(double.NegativeInfinity, double.NegativeInfinity);
             int num = 0;
-            int num2 = 0;
-            int num3 = 0;
-            int num4 = 0;
+            int bottomIndex = 0;
+            int rightIndex = 0;
+            int topIndex = 0;
             for (int j = 0; j < unitPoints.Count; j++)
             {
                 UnitPoint thirdUnitPoint = unitPoints[j];
@@ -51,104 +51,104 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
                 if (thirdUnitPoint.XWhole > otherUnitPoint.XWhole)
                 {
                     otherUnitPoint.XWhole = thirdUnitPoint.XWhole;
-                    num2 = j;
+                    bottomIndex = j;
                 }
                 if (thirdUnitPoint.YWhole < unitPoint.YWhole)
                 {
                     unitPoint.YWhole = thirdUnitPoint.YWhole;
-                    num4 = j;
+                    topIndex = j;
                 }
                 if (thirdUnitPoint.YWhole > otherUnitPoint.YWhole)
                 {
                     otherUnitPoint.YWhole = thirdUnitPoint.YWhole;
-                    num3 = j;
+                    rightIndex = j;
                 }
             }
-            UnitPoint point4 = new(0.0, -1.0);
-            UnitPoint point5 = new(0.0, 1.0);
+            UnitPoint downDirection = new(0.0, -1.0);
+            UnitPoint upDirection = new(0.0, 1.0);
             UnitPoint fourthUnitPoint = new(-1.0, 0.0);
             UnitPoint secondUnitPoint = new(1.0, 0.0);
             double[] array = new double[4];
             for (int k = 0; k < unitPoints.Count; k++)
             {
-                UnitPoint unitPoint4 = points2[num];
-                UnitPoint unitPoint5 = points2[num2];
-                UnitPoint unitPoint6 = points2[num3];
-                UnitPoint unitPoint7 = points2[num4];
-                array[0] = Math.Acos(Math.Round((point4.XWhole * unitPoint4.XWhole) + (point4.YWhole * unitPoint4.YWhole), number));
-                array[1] = Math.Acos(Math.Round((point5.XWhole * unitPoint5.XWhole) + (point5.YWhole * unitPoint5.YWhole), number));
-                array[2] = Math.Acos(Math.Round((fourthUnitPoint.XWhole * unitPoint6.XWhole) + (fourthUnitPoint.YWhole * unitPoint6.YWhole), number));
-                array[3] = Math.Acos(Math.Round((secondUnitPoint.XWhole * unitPoint7.XWhole) + (secondUnitPoint.YWhole * unitPoint7.YWhole), number));
-                double num5 = array[0];
-                if (double.IsNaN(num5))
+                UnitPoint leftmostVertex = points2[num];
+                UnitPoint rightmostVertex = points2[bottomIndex];
+                UnitPoint lowestVertex = points2[rightIndex];
+                UnitPoint highestVertex = points2[topIndex];
+                array[0] = Math.Acos(Math.Round((downDirection.XWhole * leftmostVertex.XWhole) + (downDirection.YWhole * leftmostVertex.YWhole), number));
+                array[1] = Math.Acos(Math.Round((upDirection.XWhole * rightmostVertex.XWhole) + (upDirection.YWhole * rightmostVertex.YWhole), number));
+                array[2] = Math.Acos(Math.Round((fourthUnitPoint.XWhole * lowestVertex.XWhole) + (fourthUnitPoint.YWhole * lowestVertex.YWhole), number));
+                array[3] = Math.Acos(Math.Round((secondUnitPoint.XWhole * highestVertex.XWhole) + (secondUnitPoint.YWhole * highestVertex.YWhole), number));
+                double smallestAngle = array[0];
+                if (double.IsNaN(smallestAngle))
                 {
-                    AddBoundingBoxCandidate(unitPoints[num], point4, unitPoints[num2], point5, unitPoints[num3], fourthUnitPoint, unitPoints[num4], secondUnitPoint);
+                    AddBoundingBoxCandidate(unitPoints[num], downDirection, unitPoints[bottomIndex], upDirection, unitPoints[rightIndex], fourthUnitPoint, unitPoints[topIndex], secondUnitPoint);
                     continue;
                 }
-                int num6 = 0;
-                int num7 = 1;
+                int smallestSide = 0;
+                int angleIndex = 1;
                 while (true)
                 {
-                    if (num7 < array.Length)
+                    if (angleIndex < array.Length)
                     {
-                        double num8 = array[num7];
-                        if (!double.IsNaN(num8))
+                        double candidateAngle = array[angleIndex];
+                        if (!double.IsNaN(candidateAngle))
                         {
-                            if (num8 < num5)
+                            if (candidateAngle < smallestAngle)
                             {
-                                num5 = num8;
-                                num6 = num7;
+                                smallestAngle = candidateAngle;
+                                smallestSide = angleIndex;
                             }
-                            num7++;
+                            angleIndex++;
                             continue;
                         }
 
                         break;
                     }
-                    switch (num6)
+                    switch (smallestSide)
                     {
                         case 0:
-                            point4 = points2[num].Clone();
-                            point5 = point4.Clone();
-                            point5.Negate();
-                            fourthUnitPoint = point4.Orthogonal();
+                            downDirection = points2[num].Clone();
+                            upDirection = downDirection.Clone();
+                            upDirection.Negate();
+                            fourthUnitPoint = downDirection.Orthogonal();
                             secondUnitPoint = fourthUnitPoint.Clone();
                             secondUnitPoint.Negate();
                             num = (num + 1) % unitPoints.Count;
                             break;
                         case 1:
-                            point5 = points2[num2].Clone();
-                            point4 = point5.Clone();
-                            point4.Negate();
-                            fourthUnitPoint = point4.Orthogonal();
+                            upDirection = points2[bottomIndex].Clone();
+                            downDirection = upDirection.Clone();
+                            downDirection.Negate();
+                            fourthUnitPoint = downDirection.Orthogonal();
                             secondUnitPoint = fourthUnitPoint.Clone();
                             secondUnitPoint.Negate();
-                            num2 = (num2 + 1) % unitPoints.Count;
+                            bottomIndex = (bottomIndex + 1) % unitPoints.Count;
                             break;
                         case 2:
-                            fourthUnitPoint = points2[num3].Clone();
+                            fourthUnitPoint = points2[rightIndex].Clone();
                             secondUnitPoint = fourthUnitPoint.Clone();
                             secondUnitPoint.Negate();
-                            point4 = secondUnitPoint.Orthogonal();
-                            point5 = point4.Clone();
-                            point5.Negate();
-                            num3 = (num3 + 1) % unitPoints.Count;
+                            downDirection = secondUnitPoint.Orthogonal();
+                            upDirection = downDirection.Clone();
+                            upDirection.Negate();
+                            rightIndex = (rightIndex + 1) % unitPoints.Count;
                             break;
                         case 3:
-                            secondUnitPoint = points2[num4].Clone();
+                            secondUnitPoint = points2[topIndex].Clone();
                             fourthUnitPoint = secondUnitPoint.Clone();
                             fourthUnitPoint.Negate();
-                            point4 = secondUnitPoint.Orthogonal();
-                            point5 = point4.Clone();
-                            point5.Negate();
-                            num4 = (num4 + 1) % unitPoints.Count;
+                            downDirection = secondUnitPoint.Orthogonal();
+                            upDirection = downDirection.Clone();
+                            upDirection.Negate();
+                            topIndex = (topIndex + 1) % unitPoints.Count;
                             break;
                         default:
                             break;
                     }
                     break;
                 }
-                AddBoundingBoxCandidate(unitPoints[num], point4, unitPoints[num2], point5, unitPoints[num3], fourthUnitPoint, unitPoints[num4], secondUnitPoint);
+                AddBoundingBoxCandidate(unitPoints[num], downDirection, unitPoints[bottomIndex], upDirection, unitPoints[rightIndex], fourthUnitPoint, unitPoints[topIndex], secondUnitPoint);
             }
             return points;
         }
@@ -158,14 +158,14 @@ namespace SteelsFab.CadCam.Shared.RotatingCalipers
             UnitPoint item = IntersectLines(firstUnitPoint2, secondUnitPoint2, thirdUnitPoint, fourthUnitPoint);
             UnitPoint unitPoint = IntersectLines(firstUnitPoint3, secondUnitPoint3, thirdUnitPoint, fourthUnitPoint);
             UnitPoint otherUnitPoint = IntersectLines(firstUnitPoint, secondUnitPoint, firstUnitPoint2, secondUnitPoint2);
-            UnitPoint item2 = IntersectLines(firstUnitPoint, secondUnitPoint, firstUnitPoint3, secondUnitPoint3);
+            UnitPoint thirdCorner = IntersectLines(firstUnitPoint, secondUnitPoint, firstUnitPoint3, secondUnitPoint3);
             double num = item.Distance(unitPoint);
             double distance = item.Distance(otherUnitPoint);
-            double num3 = num * distance;
-            if (num3 < value)
+            double candidateArea = num * distance;
+            if (candidateArea < value)
             {
-                points = [item, otherUnitPoint, item2, unitPoint];
-                value = num3;
+                points = [item, otherUnitPoint, thirdCorner, unitPoint];
+                value = candidateArea;
             }
         }
     }

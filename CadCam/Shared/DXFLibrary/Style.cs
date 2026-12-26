@@ -6,32 +6,32 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
     {
         private static readonly int[] SupportedGroupCodes = [2, 3, 4, 40, 41, 42, 50, 70, 71];
 
-        public Style(string string2, bool bool0, double double0, double double1, double double2, bool bool1, bool bool2, string string3)
+        public Style(string styleName, bool isShapeFile, double textHeight, double widthFactor, double obliqueAngle, bool isBackward, bool isUpsideDown, string fontFile)
             : base(CommonEnums.EDXFSections.STYLE.ToString())
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddData(2, string2);
-            AddData(3, string3);
-            AddData(40, double0);
-            AddData(41, double1);
-            AddData(42, double0);
-            AddData(50, double2);
+            AddData(2, styleName);
+            AddData(3, fontFile);
+            AddData(40, textHeight);
+            AddData(41, widthFactor);
+            AddData(42, textHeight);
+            AddData(50, obliqueAngle);
             short num = 0;
-            if (bool0)
+            if (isShapeFile)
             {
                 num++;
             }
             AddData(70, num);
-            short num2 = 0;
-            if (bool1)
+            short generationFlags = 0;
+            if (isBackward)
             {
-                num2 += 2;
+                generationFlags += 2;
             }
-            if (bool2)
+            if (isUpsideDown)
             {
-                num2 += 4;
+                generationFlags += 4;
             }
-            AddData(71, num2);
+            AddData(71, generationFlags);
         }
     }
 }

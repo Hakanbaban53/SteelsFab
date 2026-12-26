@@ -7,17 +7,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 {
     internal class DoubleProperty : INotifyPropertyChanged
     {
-        private double value2;
+        private double currentValue;
 
         private CommandEnums.InputPropertyStatus inputPropertyStatus;
 
         public double Value
         {
-            get => value2;
+            get => currentValue;
             private set
             {
-                value2 = value;
-                OnPropertyChanged("Value");
+                currentValue = value;
+                OnPropertyChanged(nameof(Value));
             }
         }
 
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             private set
             {
                 inputPropertyStatus = value;
-                OnPropertyChanged("Status");
+                OnPropertyChanged(nameof(Status));
             }
         }
 
@@ -41,9 +41,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Status = CommandEnums.InputPropertyStatus.Unlocked;
         }
 
-        protected void OnPropertyChanged(string string0)
+        protected void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus1)
@@ -51,13 +51,13 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Status = inputPropertyStatus1;
         }
 
-        public virtual void SetValue(double double1)
+        public virtual void SetValue(double newValue)
         {
-            if (Status == CommandEnums.InputPropertyStatus.Unlocked && double.IsFinite(double1))
+            if (Status == CommandEnums.InputPropertyStatus.Unlocked && double.IsFinite(newValue))
             {
                 // Keep the model value at drawing precision. The input converter controls
                 // the three-decimal display and must not round the geometry itself.
-                Value = double1;
+                Value = newValue;
             }
         }
 

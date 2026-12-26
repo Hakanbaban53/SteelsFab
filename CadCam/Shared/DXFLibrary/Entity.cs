@@ -25,11 +25,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             set => AddReplace(8, value);
         }
 
-        protected Entity(string string3, string string4)
+        protected Entity(string entityType, string layerName)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            StartGroup = new DxfGroup(0, string3);
-            _ = AddGroup(new DxfGroup(8, string4));
+            StartGroup = new DxfGroup(0, entityType);
+            _ = AddGroup(new DxfGroup(8, layerName));
         }
 
         protected Entity()

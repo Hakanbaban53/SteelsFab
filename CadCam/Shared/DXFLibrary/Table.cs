@@ -131,13 +131,13 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         private static Style ReadStyle(Reader reader)
         {
-            string text6 = string.Empty;
+            string styleName = string.Empty;
             string empty = string.Empty;
-            bool flag9 = false;
-            bool flag10 = false;
+            bool isBackward = false;
+            bool isUpsideDown = false;
             double result = 0.0;
-            double result2 = 0.0;
-            double result3 = 0.0;
+            double widthFactor = 0.0;
+            double obliqueAngle = 0.0;
             while (true)
             {
                 if (reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.STYLE))
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.NAME2, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
                     reader.IncreaseCurrentLineNumberBy1();
-                    text6 = reader.ReadCurrentLine();
+                    styleName = reader.ReadCurrentLine();
                 }
                 else if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.STYLEFONTFILE, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                 {
@@ -162,19 +162,19 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 else if (reader.ReadCurrentLine() == "41")
                 {
                     reader.IncreaseCurrentLineNumberBy1();
-                    _ = Reader.TryReadDouble(reader.ReadCurrentLine(), out result2);
-                    if (result2 is < 0.01 or > 100.0)
+                    _ = Reader.TryReadDouble(reader.ReadCurrentLine(), out widthFactor);
+                    if (widthFactor is < 0.01 or > 100.0)
                     {
-                        result2 = 1.0;
+                        widthFactor = 1.0;
                     }
                 }
                 else if (reader.ReadCurrentLine() == "50")
                 {
                     reader.IncreaseCurrentLineNumberBy1();
-                    _ = Reader.TryReadDouble(reader.ReadCurrentLine(), out result3);
-                    if (result3 is < -85.0 or > 85.0)
+                    _ = Reader.TryReadDouble(reader.ReadCurrentLine(), out obliqueAngle);
+                    if (obliqueAngle is < -85.0 or > 85.0)
                     {
-                        result3 = 0.0;
+                        obliqueAngle = 0.0;
                     }
                 }
                 else if (reader.ReadCurrentLine() == "71")
@@ -182,16 +182,16 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     reader.IncreaseCurrentLineNumberBy1();
                     if (reader.ReadCurrentLine() == "6")
                     {
-                        flag9 = true;
-                        flag10 = true;
+                        isBackward = true;
+                        isUpsideDown = true;
                     }
                     else if (reader.ReadCurrentLine() == "2")
                     {
-                        flag9 = true;
+                        isBackward = true;
                     }
                     else if (reader.ReadCurrentLine() == "4")
                     {
-                        flag10 = true;
+                        isUpsideDown = true;
                     }
                 }
                 else if (!(reader.ReadCurrentLine() == "42") && !(reader.ReadCurrentLine() == "70") && !(reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.SUBCLASSMARKER100, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)))
@@ -207,14 +207,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 }
                 reader.IncreaseCurrentLineNumberBy1();
             }
-            return new Style(text6, bool0: false, result, result2, result3, flag9, flag10, empty);
+            return new Style(styleName, isShapeFile: false, result, widthFactor, obliqueAngle, isBackward, isUpsideDown, empty);
         }
 
         private static Layer ReadLayer(Reader reader)
         {
             string lineType = string.Empty;
             string empty = string.Empty;
-            short number7 = 0;
+            short colorNumber = 0;
             while (true)
             {
                 if (!reader.IsSectionByCurrentLine(CommonEnums.EDXFSections.LAYER))
@@ -232,7 +232,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                     else if (reader.ReadCurrentLine() == Convert.ToString(Convert.ToInt16(CommonEnums.EDXFCodes.COLOR62, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture))
                     {
                         reader.IncreaseCurrentLineNumberBy1();
-                        number7 = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        colorNumber = Convert.ToInt16(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                     }
                     else if (reader.ReadCurrentLine() == "6")
                     {
@@ -251,7 +251,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 reader.ThrowExceptionIfEOFBeforeExpected();
                 reader.IncreaseCurrentLineNumberBy1();
             }
-            return new Layer(empty, number7, lineType);
+            return new Layer(empty, colorNumber, lineType);
         }
     }
 }

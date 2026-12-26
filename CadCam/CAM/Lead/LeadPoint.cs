@@ -2090,12 +2090,12 @@ namespace SteelsFab.CadCam.CAM.Lead
             IDrawObject drawObject = ShapeHelper.CloneDrawingObjectWithSameId(firstDrawObject);
             if (drawObject is ArcTool drawArc)
             {
-                drawObject = ArcHelper.ConvertArcToCurve(drawArc, bool0: true);
+                drawObject = ArcHelper.ConvertArcToCurve(drawArc, keepId: true);
             }
             IDrawObject otherFirstDrawObject = ShapeHelper.CloneDrawingObjectWithSameId(secondDrawObject);
             if (otherFirstDrawObject is ArcTool drawArc2)
             {
-                otherFirstDrawObject = ArcHelper.ConvertArcToCurve(drawArc2, bool0: true);
+                otherFirstDrawObject = ArcHelper.ConvertArcToCurve(drawArc2, keepId: true);
             }
             List<List<IDrawObject>>? connectedLoops = LoopHelper.GetConnectedLoops(loops, drawObject);
             if (connectedLoops == null || connectedLoops.Count == 0)

@@ -470,27 +470,27 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        private void OnFirstPointButton(object data3)
+        private void OnFirstPointButton(object sender)
         {
             if (currentCanvas != null)
             {
                 CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
-                HideForPointSelection(((UcDimensionInputControl)data3).BtnFirstPoint);
+                HideForPointSelection(((UcDimensionInputControl)sender).BtnFirstPoint);
             }
         }
 
-        private void OnSecondPointButton(object data3)
+        private void OnSecondPointButton(object sender)
         {
             if (currentCanvas != null)
             {
                 CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
-                HideForPointSelection(((UcDimensionInputControl)data3).BtnSecondPoint);
+                HideForPointSelection(((UcDimensionInputControl)sender).BtnSecondPoint);
             }
         }
 
-        private void OnThirdPointButton(object data3)
+        private void OnThirdPointButton(object sender)
         {
             if (currentCanvas != null)
             {
@@ -503,7 +503,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     CurrentCanvas.CurrentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
                 }
                 ((DimensionBaseCommand)CurrentCanvas.CurrentCommand).UpdateRuntimeDimensionTool();
-                HideForPointSelection(((UcDimensionInputControl)data3).BtnThirdPoint);
+                HideForPointSelection(((UcDimensionInputControl)sender).BtnThirdPoint);
             }
         }
 
@@ -660,12 +660,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 bool flag = selectedObjectShapeParamList.All(x => x.FontSize.Equals(firstObjectfromList.FontSize));
                 textToolInputDataParameter.FontSize = flag ? firstObjectfromList.FontSize : double.NaN;
-                bool flag2 = selectedObjectShapeParamList.All(x => x.TextWidth.Equals(firstObjectfromList.TextWidth));
-                textToolInputDataParameter.TextWidth = flag2 ? firstObjectfromList.TextWidth : double.NaN;
-                bool flag3 = selectedObjectShapeParamList.All(x => x.ObliqueAngle.Equals(firstObjectfromList.ObliqueAngle));
-                textToolInputDataParameter.SkewAngle = flag3 ? firstObjectfromList.ObliqueAngle : double.NaN;
-                bool flag4 = selectedObjectShapeParamList.All(x => x.Angle.Equals(firstObjectfromList.Angle));
-                textToolInputDataParameter.FontAngle = flag4 ? firstObjectfromList.Angle : double.NaN;
+                bool hasSameWidth = selectedObjectShapeParamList.All(x => x.TextWidth.Equals(firstObjectfromList.TextWidth));
+                textToolInputDataParameter.TextWidth = hasSameWidth ? firstObjectfromList.TextWidth : double.NaN;
+                bool hasSameSkew = selectedObjectShapeParamList.All(x => x.ObliqueAngle.Equals(firstObjectfromList.ObliqueAngle));
+                textToolInputDataParameter.SkewAngle = hasSameSkew ? firstObjectfromList.ObliqueAngle : double.NaN;
+                bool hasSameAngle = selectedObjectShapeParamList.All(x => x.Angle.Equals(firstObjectfromList.Angle));
+                textToolInputDataParameter.FontAngle = hasSameAngle ? firstObjectfromList.Angle : double.NaN;
                 if (selectedObjectShapeParamList.All(x => x.FontStyle.Equals(firstObjectfromList.FontStyle)))
                 {
                     textToolInputDataParameter.FontStyleValue = firstObjectfromList.FontStyle.ToString();
@@ -768,8 +768,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     }
                     bool flag = selectedObjectShapeParamList.All(x => x.XRadius.EqualsInPrecision4(firstEllipseParam.XRadius));
                     ellipseParameter2.XRadius = flag ? firstEllipseParam.XRadius : double.PositiveInfinity;
-                    bool flag2 = selectedObjectShapeParamList.All(x => x.YRadius.EqualsInPrecision4(firstEllipseParam.YRadius));
-                    ellipseParameter2.YRadius = flag2 ? firstEllipseParam.YRadius : double.PositiveInfinity;
+                    bool hasSameRadius = selectedObjectShapeParamList.All(x => x.YRadius.EqualsInPrecision4(firstEllipseParam.YRadius));
+                    ellipseParameter2.YRadius = hasSameRadius ? firstEllipseParam.YRadius : double.PositiveInfinity;
                 }
                 else
                 {
@@ -831,8 +831,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     bool flag = selectedObjectShapeParamList.All(x => x.StartPoint.EqualsInPrecision4(firstrectangleParam.StartPoint));
-                    bool flag2 = selectedObjectShapeParamList.All(x => x.Angle.EqualsInPrecision4(firstrectangleParam.Angle));
-                    rectangleInputParameter.Angle = flag2 ? firstrectangleParam.Angle : double.PositiveInfinity;
+                    bool hasSameAngle = selectedObjectShapeParamList.All(x => x.Angle.EqualsInPrecision4(firstrectangleParam.Angle));
+                    rectangleInputParameter.Angle = hasSameAngle ? firstrectangleParam.Angle : double.PositiveInfinity;
                     if (flag)
                     {
                         rectangleInputParameter.StartPoint = firstrectangleParam.StartPoint;
@@ -869,10 +869,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                         }
                         rectangleInputParameter.EndPoint = new UnitPoint(positiveInfinity3, positiveInfinity4);
                     }
-                    bool flag3 = selectedObjectShapeParamList.All(x => x.Height.EqualsInPrecision4(firstrectangleParam.Height));
-                    rectangleInputParameter.Height = flag3 ? firstrectangleParam.Height : double.PositiveInfinity;
-                    bool flag4 = selectedObjectShapeParamList.All(x => x.Width.EqualsInPrecision4(firstrectangleParam.Width));
-                    rectangleInputParameter.Width = flag4 ? firstrectangleParam.Width : double.PositiveInfinity;
+                    bool hasSameHeight = selectedObjectShapeParamList.All(x => x.Height.EqualsInPrecision4(firstrectangleParam.Height));
+                    rectangleInputParameter.Height = hasSameHeight ? firstrectangleParam.Height : double.PositiveInfinity;
+                    bool hasSameWidth = selectedObjectShapeParamList.All(x => x.Width.EqualsInPrecision4(firstrectangleParam.Width));
+                    rectangleInputParameter.Width = hasSameWidth ? firstrectangleParam.Width : double.PositiveInfinity;
                     return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.EShape.Rectangle, new RectangleInputParameter(rectangleInputParameter));
                 }
                 RectangleParameter rectParam = new(firstrectangleParam);
@@ -978,12 +978,12 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                     int num = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).Radius.EqualsInPrecision4(firstArcParam.Radius));
                     bool flag = num == selectedObjectShapeParamList.Count;
                     arcInputParameter.Radius = flag ? firstArcParam.Radius : double.NaN;
-                    int num2 = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).StartAngle.EqualsInPrecision4(firstArcParam.StartAngle));
-                    bool flag2 = num2 == selectedObjectShapeParamList.Count;
-                    arcInputParameter.StartAngle = flag2 ? firstArcParam.StartAngle : double.NaN;
-                    int num3 = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).EndAngle.EqualsInPrecision4(firstArcParam.EndAngle));
-                    bool flag3 = num3 == selectedObjectShapeParamList.Count;
-                    arcInputParameter.EndAngle = flag3 ? firstArcParam.EndAngle : double.NaN;
+                    int startMatches = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).StartAngle.EqualsInPrecision4(firstArcParam.StartAngle));
+                    bool hasSameStart = startMatches == selectedObjectShapeParamList.Count;
+                    arcInputParameter.StartAngle = hasSameStart ? firstArcParam.StartAngle : double.NaN;
+                    int endMatches = Enumerable.Count(selectedObjectShapeParamList, x => ((x is ArcParameter) ? (ArcParameter)x : ((Arc3Parameter)x).GetArcParameter()).EndAngle.EqualsInPrecision4(firstArcParam.EndAngle));
+                    bool hasSameEnd = endMatches == selectedObjectShapeParamList.Count;
+                    arcInputParameter.EndAngle = hasSameEnd ? firstArcParam.EndAngle : double.NaN;
                     return DrawingInputControlHelper.GetPropertyInputControlV2(drawingObjectType, new ArcInputParameter(arcInputParameter));
                 }
                 ArcInputParameter drawingObjectParameter = new(firstArcParam);

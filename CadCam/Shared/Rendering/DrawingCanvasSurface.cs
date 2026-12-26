@@ -627,15 +627,15 @@ namespace SteelsFab.CadCam.Shared.Rendering
             return result;
         }
 
-        public void SetFitToWindow(Graphics.Geometry.RectangleF rectangleF1)
+        public void SetFitToWindow(Graphics.Geometry.RectangleF bounds)
         {
             if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
             {
-                pendingFit = rectangleF1;
+                pendingFit = bounds;
                 return;
             }
             pendingFit = null;
-            if (CanvasViewport.Fit(rectangleF1, ClientSize.Width, ClientSize.Height) is { } transform)
+            if (CanvasViewport.Fit(bounds, ClientSize.Width, ClientSize.Height) is { } transform)
             {
                 SetViewTransform(transform);
                 _ = UpdateViewPort();

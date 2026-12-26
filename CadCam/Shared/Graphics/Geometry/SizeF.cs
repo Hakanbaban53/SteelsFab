@@ -141,10 +141,10 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             localisNull = null;
         }
 
-        public SizeF(double double0, double double1)
+        public SizeF(double widthValue, double heightValue)
         {
-            width = double0;
-            height = double1;
+            width = widthValue;
+            height = heightValue;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;

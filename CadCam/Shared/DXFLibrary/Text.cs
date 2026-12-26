@@ -45,27 +45,27 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public short VerticalAlignment { get; set; }
 
-        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17, double double18, string string6, short short3, string string7, double double19, double double20, double double21, short short4, short short5)
-            : this(string5, double11, double12, double15, double16, double17, double18, string6, short3, string7)
+        public Text(string textString, double insertX, double insertY, double alignmentX, double alignmentY, double textHeight, double scaleX, double rotation, double obliqueAngle, string layerName, short short3, string styleName, double extrusionX, double extrusionY, double extrusionZ, short short4, short short5)
+            : this(textString, insertX, insertY, textHeight, scaleX, rotation, obliqueAngle, layerName, short3, styleName)
         {
-            AddReplace(11, double13);
-            AddReplace(21, double14);
+            AddReplace(11, alignmentX);
+            AddReplace(21, alignmentY);
             AddReplace(72, short4);
             AddReplace(73, short5);
-            AddReplace(210, double19);
-            AddReplace(220, double20);
-            AddReplace(230, double21);
+            AddReplace(210, extrusionX);
+            AddReplace(220, extrusionY);
+            AddReplace(230, extrusionZ);
         }
 
-        public Text(string string5, double fourthPointX, double fourthPointY, double absoluteDeltaY, double xScaleFactor, double angle, double obliqueAngle, string string6, short short3, string styleName)
-            : this(string5, fourthPointX, fourthPointY, absoluteDeltaY, xScaleFactor, angle, obliqueAngle, string6, short3)
+        public Text(string textString, double fourthPointX, double fourthPointY, double absoluteDeltaY, double xScaleFactor, double angle, double obliqueAngle, string layerName, short short3, string styleName)
+            : this(textString, fourthPointX, fourthPointY, absoluteDeltaY, xScaleFactor, angle, obliqueAngle, layerName, short3)
         {
             StyleName = styleName;
             AddReplace(7, styleName);
         }
 
-        public Text(string textString, double fourthPointX, double fourthPointY, double fontSize, double xScaleFactor, double angle, double obliqueAngle, string string6, short short3)
-            : base(CommonEnums.EDXFSections.TEXT.ToString(), string6)
+        public Text(string textString, double fourthPointX, double fourthPointY, double fontSize, double xScaleFactor, double angle, double obliqueAngle, string layerName, short short3)
+            : base(CommonEnums.EDXFSections.TEXT.ToString(), layerName)
         {
             TextString = textString;
             StyleName = string.Empty;
@@ -80,11 +80,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(62, short3);
         }
 
-        public Text(string textString, double double11, double double12, double secondAlignmentX, double secondAlignmentY, double height, double xScaleFactor, double angle, double obliqueAngle, short short3, string styleName, double extrusionX, double extrusionY, double extrusionZ, short short4, short short5)
+        public Text(string textString, double insertX, double insertY, double secondAlignmentX, double secondAlignmentY, double height, double xScaleFactor, double angle, double obliqueAngle, short short3, string styleName, double extrusionX, double extrusionY, double extrusionZ, short short4, short short5)
         {
             TextString = textString;
-            X = double11;
-            Y = double12;
+            X = insertX;
+            Y = insertY;
             SecondAlignmentX = secondAlignmentX;
             SecondAlignmentY = secondAlignmentY;
             Height = height;
@@ -109,16 +109,16 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             double obliqueAngle = 0.0;
             double xScaleFactor = 1.0;
             double height = 0.0;
-            double value10 = 0.0;
-            double value11 = 0.0;
+            double insertX = 0.0;
+            double insertY = 0.0;
             double extrusionX = 0.0;
             double extrusionY = 0.0;
             double extrusionZ = 1.0;
             double secondAlignmentX = 0.0;
             double secondAlignmentY = 0.0;
-            short number7 = 0;
-            short number8 = 0;
-            short number9 = 0;
+            short colorNumber = 0;
+            short horizontalAlignment = 0;
+            short verticalAlignment = 0;
             while (true)
             {
                 string current = reader0.ReadCurrentLine();
@@ -141,7 +141,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 {
                     case (int)CommonEnums.EDXFCodes.Y20:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value11 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        insertY = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.Y21:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.X10:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value10 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        insertX = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.X11:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.COLOR62:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        number7 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        colorNumber = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTANGLE50:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -188,11 +188,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.HZTEXTJUST72:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        number8 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        horizontalAlignment = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.VTTEXTJUST73:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        number9 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        verticalAlignment = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.HANDLE5:
                     case (int)CommonEnums.EDXFCodes.THICKNESS39:
@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         extrusionX = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.STARTELEMENT0:
-                        return new Text(textString, value10, value11, secondAlignmentX, secondAlignmentY, height, xScaleFactor, angle, obliqueAngle, number7, empty, extrusionX, extrusionY, extrusionZ, number8, number9);
+                        return new Text(textString, insertX, insertY, secondAlignmentX, secondAlignmentY, height, xScaleFactor, angle, obliqueAngle, colorNumber, empty, extrusionX, extrusionY, extrusionZ, horizontalAlignment, verticalAlignment);
                 }
                 if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                 {

@@ -68,11 +68,11 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 
         public bool IsNull => pt.IsNull && sz.IsNull;
 
-        public RectangleF(double double0, double double1, double double2, double double3)
+        public RectangleF(double left, double top, double rectangleWidth, double rectangleHeight)
         {
             ID = int.MinValue;
-            pt = new PointF(double0, double1);
-            sz = new SizeF(double2, double3);
+            pt = new PointF(left, top);
+            sz = new SizeF(rectangleWidth, rectangleHeight);
         }
 
         public RectangleF(PointF pointF0, SizeF sizeF0)
@@ -82,56 +82,56 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             sz = sizeF0;
         }
 
-        public RectangleF(System.Drawing.RectangleF rectangleF0)
+        public RectangleF(System.Drawing.RectangleF source)
         {
             ID = int.MinValue;
-            pt = new PointF(rectangleF0.Location);
-            sz = new SizeF(rectangleF0.Size);
+            pt = new PointF(source.Location);
+            sz = new SizeF(source.Size);
         }
 
-        public RectangleF(int int0, double double0, double double1, double double2, double double3)
-            : this(double0, double1, double2, double3)
+        public RectangleF(int identifier, double left, double top, double rectangleWidth, double rectangleHeight)
+            : this(left, top, rectangleWidth, rectangleHeight)
         {
-            ID = int0;
+            ID = identifier;
         }
 
-        public RectangleF(int int0, PointF pointF0, SizeF sizeF0)
+        public RectangleF(int identifier, PointF pointF0, SizeF sizeF0)
             : this(pointF0, sizeF0)
         {
-            ID = int0;
+            ID = identifier;
         }
 
-        public RectangleF(int int0, System.Drawing.RectangleF rectangleF0)
-            : this(rectangleF0)
+        public RectangleF(int identifier, System.Drawing.RectangleF source)
+            : this(source)
         {
-            ID = int0;
+            ID = identifier;
         }
 
-        public static RectangleF FromLTRB(double double0, double double1, double double2, double double3)
+        public static RectangleF FromLTRB(double left, double top, double right, double bottom)
         {
-            return new RectangleF(double0, double1, double2 - double0, double3 - double1);
+            return new RectangleF(left, top, right - left, bottom - top);
         }
 
-        public readonly bool Contains(int int0, int int1)
+        public readonly bool Contains(int x, int y)
         {
-            return Contains(new PointF(int0, int1));
+            return Contains(new PointF(x, y));
         }
 
         public readonly bool Contains(PointF pointF0)
         {
             double num = Math.Round(pointF0.X, 4);
-            double num2 = Math.Round(pointF0.Y, 4);
-            return num >= Math.Round(Left, 4) && num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
+            double roundedY = Math.Round(pointF0.Y, 4);
+            return num >= Math.Round(Left, 4) && roundedY >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && roundedY <= Math.Round(Bottom, 4);
         }
 
-        public readonly bool Contains(RectangleF rectangleF0)
+        public readonly bool Contains(RectangleF other)
         {
-            return Contains(rectangleF0.Location) && Contains(PointF.Add(rectangleF0.Location, rectangleF0.Size));
+            return Contains(other.Location) && Contains(PointF.Add(other.Location, other.Size));
         }
 
-        public readonly bool ContainsIn4Precision(RectangleF rectangleF0)
+        public readonly bool ContainsIn4Precision(RectangleF other)
         {
-            return ContainsIn4Precision(rectangleF0.Location) && ContainsIn4Precision(PointF.Add(rectangleF0.Location, rectangleF0.Size));
+            return ContainsIn4Precision(other.Location) && ContainsIn4Precision(PointF.Add(other.Location, other.Size));
         }
 
         public readonly bool ContainsIn4Precision(PointF pointF0)
@@ -139,15 +139,15 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return ContainsIn4Precision(pointF0.X, pointF0.Y);
         }
 
-        public readonly bool ContainsIn4Precision(double double0, double double1)
+        public readonly bool ContainsIn4Precision(double x, double y)
         {
-            double num = Math.Round(double0, 4);
+            double num = Math.Round(x, 4);
             if (num < Math.Round(Left, 4))
             {
                 return false;
             }
-            double num2 = Math.Round(double1, 4);
-            return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
+            double roundedY = Math.Round(y, 4);
+            return roundedY >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && roundedY <= Math.Round(Bottom, 4);
         }
 
         public readonly bool FullyContains(RectangleF boundingBox, double tolerance = 0.001)
@@ -160,14 +160,14 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return boundingBox.Left.EqualsInPrecision(Left, num) || boundingBox.Left.EqualsInPrecision(Right, num) || boundingBox.Right.EqualsInPrecision(Left, num) || boundingBox.Right.EqualsInPrecision(Right, num) || boundingBox.Top.EqualsInPrecision(Top, num) || boundingBox.Top.EqualsInPrecision(Bottom, num) || boundingBox.Bottom.EqualsInPrecision(Top, num) || boundingBox.Bottom.EqualsInPrecision(Bottom, num);
         }
 
-        public static bool operator ==(RectangleF rectangleF, RectangleF rectangleF5)
+        public static bool operator ==(RectangleF rectangleF, RectangleF other)
         {
-            return rectangleF.Equals(rectangleF5);
+            return rectangleF.Equals(other);
         }
 
-        public static bool operator !=(RectangleF rectangleF, RectangleF rectangleF5)
+        public static bool operator !=(RectangleF rectangleF, RectangleF other)
         {
-            return !rectangleF.Equals(rectangleF5);
+            return !rectangleF.Equals(other);
         }
 
         public override readonly int GetHashCode()
@@ -190,15 +190,15 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return pt == rectangleF.pt && sz == rectangleF.sz;
         }
 
-        public readonly bool IntersectsWith(RectangleF rectangleF0)
+        public readonly bool IntersectsWith(RectangleF other)
         {
-            return RectangleHelper.IntersectsWith(this, rectangleF0);
+            return RectangleHelper.IntersectsWith(this, other);
         }
 
-        public static RectangleF Intersect(RectangleF rectangleF, RectangleF rectangleF1)
+        public static RectangleF Intersect(RectangleF rectangleF, RectangleF other)
         {
-            return rectangleF.IntersectsWith(rectangleF1)
-                ? FromLTRB(Math.Max(rectangleF.Left, rectangleF1.Left), Math.Max(rectangleF.Top, rectangleF1.Top), Math.Min(rectangleF.Right, rectangleF1.Right), Math.Min(rectangleF.Bottom, rectangleF1.Bottom))
+            return rectangleF.IntersectsWith(other)
+                ? FromLTRB(Math.Max(rectangleF.Left, other.Left), Math.Max(rectangleF.Top, other.Top), Math.Min(rectangleF.Right, other.Right), Math.Min(rectangleF.Bottom, other.Bottom))
                 : Empty;
         }
 
@@ -221,13 +221,13 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return new System.Drawing.RectangleF((float)rectangleF.X, (float)rectangleF.Y, (float)rectangleF.Width, (float)rectangleF.Height);
         }
 
-        public static RectangleF Union(RectangleF rectangleF0, RectangleF rectangleF1)
+        public static RectangleF Union(RectangleF first, RectangleF second)
         {
-            double num = Math.Min(rectangleF0.X, rectangleF1.X);
-            double num2 = Math.Max(rectangleF0.X + rectangleF0.Width, rectangleF1.X + rectangleF1.Width);
-            double num3 = Math.Min(rectangleF0.Y, rectangleF1.Y);
-            double num4 = Math.Max(rectangleF0.Y + rectangleF0.Height, rectangleF1.Y + rectangleF1.Height);
-            return new RectangleF(num, num3, num2 - num, num4 - num3);
+            double num = Math.Min(first.X, second.X);
+            double right = Math.Max(first.X + first.Width, second.X + second.Width);
+            double top = Math.Min(first.Y, second.Y);
+            double bottom = Math.Max(first.Y + first.Height, second.Y + second.Height);
+            return new RectangleF(num, top, right - num, bottom - top);
         }
 
         public readonly double Area()
@@ -243,12 +243,12 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             Width = Math.Round(Width);
         }
 
-        internal void Round(int number7)
+        internal void Round(int decimals)
         {
-            X = Math.Round(X, number7);
-            Y = Math.Round(Y, number7);
-            Height = Math.Round(Height, number7);
-            Width = Math.Round(Width, number7);
+            X = Math.Round(X, decimals);
+            Y = Math.Round(Y, decimals);
+            Height = Math.Round(Height, decimals);
+            Width = Math.Round(Width, decimals);
         }
     }
 }

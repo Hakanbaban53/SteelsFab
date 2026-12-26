@@ -28,15 +28,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public short Color { get; set; }
 
-        public Ellipse(double centerPointX, double centerPointY, double double7, double double8, double double9, double start, double end, string string3, short short1)
-            : base(CommonEnums.EDXFSections.ELLIPSE.ToString(), string3)
+        public Ellipse(double centerPointX, double centerPointY, double majorAxisX, double majorAxisY, double axisRatio, double start, double end, string layerName, short short1)
+            : base(CommonEnums.EDXFSections.ELLIPSE.ToString(), layerName)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, centerPointX);
             AddReplace(20, centerPointY);
-            AddReplace(11, double7);
-            AddReplace(21, double8);
-            AddReplace(40, double9);
+            AddReplace(11, majorAxisX);
+            AddReplace(21, majorAxisY);
+            AddReplace(40, axisRatio);
             AddReplace(41, start);
             AddReplace(42, end);
             AddReplace(62, short1);

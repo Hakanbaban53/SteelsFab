@@ -35,35 +35,35 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 
         public bool IsNull => double.IsPositiveInfinity(Left) && double.IsPositiveInfinity(Top) && double.IsPositiveInfinity(Right) && double.IsPositiveInfinity(Bottom);
 
-        public RectangleLight(double double0, double top, double double2, double double3)
+        public RectangleLight(double left, double top, double rectangleWidth, double rectangleHeight)
         {
-            Left = double0;
+            Left = left;
             Top = top;
-            Right = double0 + double2;
-            Bottom = top + double3;
+            Right = left + rectangleWidth;
+            Bottom = top + rectangleHeight;
         }
 
-        public RectangleLight(int _, double xWhole, double top, double double2, double bottom)
+        public RectangleLight(int _, double xWhole, double top, double right, double bottom)
         {
             Left = xWhole;
             Top = top;
-            Right = double2;
+            Right = right;
             Bottom = bottom;
         }
 
-        public static RectangleLight New(double double0, double top, double double2, double double3)
+        public static RectangleLight New(double left, double top, double rectangleWidth, double rectangleHeight)
         {
-            return new RectangleLight(double0, top, double2, double3);
+            return new RectangleLight(left, top, rectangleWidth, rectangleHeight);
         }
 
-        public static RectangleLight New(RectangleF rectangleF0)
+        public static RectangleLight New(RectangleF source)
         {
-            return new RectangleLight(rectangleF0.X, rectangleF0.Y, rectangleF0.Width, rectangleF0.Height);
+            return new RectangleLight(source.X, source.Y, source.Width, source.Height);
         }
 
-        public static RectangleLight FromLTRB(double xWhole, double top, double double2, double bottom)
+        public static RectangleLight FromLTRB(double xWhole, double top, double right, double bottom)
         {
-            return new RectangleLight(1, xWhole, top, double2, bottom);
+            return new RectangleLight(1, xWhole, top, right, bottom);
         }
 
         public bool Contains(double otherUnitPointX, double otherUnitPointY)
@@ -77,9 +77,9 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return Contains(rectangleLight0.Left, rectangleLight0.Top) && Contains(rectangleLight0.Right, rectangleLight0.Bottom);
         }
 
-        public bool Contains(ref double double0, ref double double1)
+        public bool Contains(ref double x, ref double y)
         {
-            return double0 >= Left && double1 >= Top && double0 <= Right && double1 <= Bottom;
+            return x >= Left && y >= Top && x <= Right && y <= Bottom;
         }
 
         public bool Contains(ref RectangleLight rectangleLight0)
@@ -88,15 +88,15 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return Contains(ref rectangleLight0.Left, ref rectangleLight0.Top) && Contains(ref rectangleLight0.Right, ref rectangleLight0.Bottom);
         }
 
-        public bool ContainsIn4Precision(ref double double0, ref double double1)
+        public bool ContainsIn4Precision(ref double x, ref double y)
         {
-            double num = Math.Round(double0, 4);
+            double num = Math.Round(x, 4);
             if (num < Math.Round(Left, 4))
             {
                 return false;
             }
-            double num2 = Math.Round(double1, 4);
-            return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
+            double roundedY = Math.Round(y, 4);
+            return roundedY >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && roundedY <= Math.Round(Bottom, 4);
         }
 
         public bool ContainsIn4Precision(ref RectangleLight rectangleLight0)
@@ -127,11 +127,11 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             Bottom += yWhole;
         }
 
-        public void Offset(ref double double0, ref double top)
+        public void Offset(ref double offsetX, ref double top)
         {
-            Left += double0;
+            Left += offsetX;
             Top += top;
-            Right += double0;
+            Right += offsetX;
             Bottom += top;
         }
 
@@ -140,10 +140,10 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             ArgumentNullException.ThrowIfNull(rectangleLight0);
             ArgumentNullException.ThrowIfNull(rectangleLight1);
             double xWhole = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
-            double value7 = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
+            double right = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
             double top = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
             double bottom = Math.Max(rectangleLight0.Bottom, rectangleLight1.Bottom);
-            return FromLTRB(xWhole, top, value7, bottom);
+            return FromLTRB(xWhole, top, right, bottom);
         }
 
         public static RectangleLight UnionAll(IReadOnlyList<RectangleLight> rectangleLights)

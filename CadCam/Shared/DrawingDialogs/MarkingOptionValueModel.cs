@@ -10,55 +10,55 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
     {
         private readonly Configuration configuration = Configuration.GetConfiguration();
 
-        private string text2;
+        private string drillingPoint;
 
-        private string text3;
+        private string pierceDrillingPoint;
 
-        private string text4;
+        private string circlePoint;
 
-        private string text5;
+        private string centerCross;
 
         public string MarkDrillingPoint
         {
-            get => text2;
-            [MemberNotNull(nameof(text2))]
+            get => drillingPoint;
+            [MemberNotNull(nameof(drillingPoint))]
             set
             {
-                text2 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
-                OnPropertyChanged("MarkDrillingPoint");
+                drillingPoint = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                OnPropertyChanged(nameof(MarkDrillingPoint));
             }
         }
 
         public string PierceDrillingPoint
         {
-            get => text3;
-            [MemberNotNull(nameof(text3))]
+            get => pierceDrillingPoint;
+            [MemberNotNull(nameof(pierceDrillingPoint))]
             set
             {
-                text3 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
-                OnPropertyChanged("PierceDrillingPoint");
+                pierceDrillingPoint = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                OnPropertyChanged(nameof(PierceDrillingPoint));
             }
         }
 
         public string MarkCirclePoint
         {
-            get => text4;
-            [MemberNotNull(nameof(text4))]
+            get => circlePoint;
+            [MemberNotNull(nameof(circlePoint))]
             set
             {
-                text4 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
-                OnPropertyChanged("MarkCirclePoint");
+                circlePoint = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                OnPropertyChanged(nameof(MarkCirclePoint));
             }
         }
 
         public string MarkCenterCross
         {
-            get => text5;
-            [MemberNotNull(nameof(text5))]
+            get => centerCross;
+            [MemberNotNull(nameof(centerCross))]
             set
             {
-                text5 = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
-                OnPropertyChanged("MarkCenterCross");
+                centerCross = $"{GetValidValue(value)} {configuration.MeasurementUnit}";
+                OnPropertyChanged(nameof(MarkCenterCross));
             }
         }
 
@@ -88,9 +88,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
         [GeneratedRegex("[^0-9.]")]
         private static partial Regex NonNumericCharacters();
 
-        public static string GetValidValue(string string5)
+        public static string GetValidValue(string input)
         {
-            string text = NonNumericCharacters().Replace(string5, string.Empty);
+            string text = NonNumericCharacters().Replace(input, string.Empty);
             if (text.Length == 1 && !char.IsNumber(text[0]))
             {
                 text = "0" + text;
@@ -98,9 +98,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             return text;
         }
 
-        protected void OnPropertyChanged(string string5)
+        protected void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string5));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

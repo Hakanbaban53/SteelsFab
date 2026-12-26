@@ -13,12 +13,12 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public double Bulge { get; set; }
 
-        public Vertex(double double3, double double4, string string3)
-            : base(CommonEnums.EDXFSections.VERTEX.ToString(), string3)
+        public Vertex(double x, double y, string layerName)
+            : base(CommonEnums.EDXFSections.VERTEX.ToString(), layerName)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double3);
-            AddReplace(20, double4);
+            AddReplace(10, x);
+            AddReplace(20, y);
         }
 
         public Vertex(double positionX, double positionY, string layer, double bulge)
@@ -37,10 +37,10 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             Bulge = bulge;
         }
 
-        public Vertex(double double3, double double4)
+        public Vertex(double x, double y)
         {
-            X = double3;
-            Y = double4;
+            X = x;
+            Y = y;
         }
 
         internal static Vertex DxfVertexRead(Reader reader, bool wcsPolyline)

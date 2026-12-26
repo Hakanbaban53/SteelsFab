@@ -447,8 +447,8 @@ namespace SteelsFab.CadCam.CAM.Lead
                 return null;
             }
 
-            IDrawObject first = incoming is ArcTool incomingArc ? ArcHelper.ConvertArcToCurve(incomingArc, bool0: true) : incoming;
-            IDrawObject second = outgoing is ArcTool outgoingArc ? ArcHelper.ConvertArcToCurve(outgoingArc, bool0: true) : outgoing;
+            IDrawObject first = incoming is ArcTool incomingArc ? ArcHelper.ConvertArcToCurve(incomingArc, keepId: true) : incoming;
+            IDrawObject second = outgoing is ArcTool outgoingArc ? ArcHelper.ConvertArcToCurve(outgoingArc, keepId: true) : outgoing;
             List<IDrawObject>? loop = (first, second) switch
             {
                 (LineTool a, LineTool b) when IsSharpCorner(a, b) => CreateLineLineLoop(b, a, settings),
@@ -701,13 +701,13 @@ namespace SteelsFab.CadCam.CAM.Lead
                 LineTool line = LineTool.GetLine(new LineParameter(firstUnitPoint, secondUnitPoint));
                 LineTool line2 = LineTool.GetLine(new LineParameter(firstUnitPoint, thirdUnitPoint));
                 ArcTool cornerArc = CreateCornerArc(line, line2, loopSetting);
-                CurveTool item = ArcHelper.ConvertArcToCurve(cornerArc, bool0: true);
+                CurveTool item = ArcHelper.ConvertArcToCurve(cornerArc, keepId: true);
                 List<IDrawObject> drawObjects = [line2, item, line];
                 List<IDrawObject> drawObjects7 = drawObjects;
                 ShapeHelper.ArrangeShapesInStartEndFormat(ref drawObjects7);
                 if (drawObjects7.FirstOrDefault(edge => edge is CurveTool) is CurveTool arrangedCurve)
                 {
-                    _ = ArcHelper.ConvertCurveToArc(arrangedCurve, bool0: true);
+                    _ = ArcHelper.ConvertCurveToArc(arrangedCurve, keepId: true);
                 }
                 foreach (IDrawObject drawObject in drawObjects7)
                 {

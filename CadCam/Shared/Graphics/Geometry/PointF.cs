@@ -125,10 +125,10 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return empty;
         }
 
-        public PointF(double double0, double double1)
+        public PointF(double xValue, double yValue)
         {
-            x = double0;
-            y = double1;
+            x = xValue;
+            y = yValue;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;

@@ -26,11 +26,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public Document D { get; } = new();
 
-        private bool flag2;
+        private bool isFinished;
 
-        private readonly int number2 = 100000;
+        private readonly int linesPerBlock = 100000;
 
-        private int number3;
+        private int blockNumber;
 
         private Stream? stream2;
 
@@ -38,18 +38,18 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         private bool leaveOpen;
         private CancellationToken readCancellation;
 
-        private int number4;
+        private int currentLine;
 
 
-        public int FileLineNumber => ((number3 - 1) * number2) + CurrentLineNumber;
+        public int FileLineNumber => ((blockNumber - 1) * linesPerBlock) + CurrentLineNumber;
 
         public int CurrentLineNumber
         {
-            get => number4;
+            get => currentLine;
             set
             {
                 readCancellation.ThrowIfCancellationRequested();
-                number4 = value;
+                currentLine = value;
             }
         }
 
@@ -63,7 +63,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             if (CurrentLineNumber >= texts.Count)
             {
                 CurrentLineNumber -= texts.Count;
-                if (flag2 || !ReadLines())
+                if (isFinished || !ReadLines())
                 {
                     throw new InvalidDataException("The DXF file ended before its EOF marker.");
                 }
@@ -78,7 +78,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             {
                 CurrentLineNumber = texts.Count - CurrentLineNumber - 1;
                 string item = texts[^1];
-                if (flag2 || !ReadLines())
+                if (isFinished || !ReadLines())
                 {
                     throw new InvalidDataException("The DXF file ended before its EOF marker.");
                 }
@@ -118,7 +118,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
         public bool ReadLines()
         {
             readCancellation.ThrowIfCancellationRequested();
-            if (flag2)
+            if (isFinished)
             {
                 return false;
             }
@@ -126,7 +126,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             texts.Clear();
             entityAttributes.Clear();
             entityAttributeOffset = 0;
-            while (texts.Count < number2)
+            while (texts.Count < linesPerBlock)
             {
                 readCancellation.ThrowIfCancellationRequested();
                 string? code = textReader.ReadLine();
@@ -151,14 +151,14 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 texts.Add(code);
                 texts.Add(value);
             }
-            if (texts.Count < number2)
+            if (texts.Count < linesPerBlock)
             {
                 CloseFile();
             }
 
             if (texts.Count > 0)
             {
-                number3++;
+                blockNumber++;
             }
             return texts.Count > 0;
         }
@@ -346,7 +346,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public void CloseFile()
         {
-            flag2 = true;
+            isFinished = true;
             TextReader? groupReader = textReader;
             Stream? input = stream2;
             textReader = null;
@@ -533,48 +533,48 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             CurrentLineNumber++;
         }
 
-        internal static void GetPointsFromComment(string? string1, out PointF pointF0, out PointF pointF1, out PointF pointF2)
+        internal static void GetPointsFromComment(string? comment, out PointF pointF0, out PointF pointF1, out PointF pointF2)
         {
             pointF0 = pointF1 = pointF2 = PointF.Empty;
-            if (string.IsNullOrEmpty(string1))
+            if (string.IsNullOrEmpty(comment))
             {
                 return;
             }
             char[] symbols = [':', ','];
             try
             {
-                string[] array = string1.Split(['|'], StringSplitOptions.RemoveEmptyEntries);
+                string[] array = comment.Split(['|'], StringSplitOptions.RemoveEmptyEntries);
                 if (array.Length <= 0)
                 {
                     return;
                 }
                 if (array.Length > 0)
                 {
-                    string[]? array2 = SplitLine(array[0], symbols);
-                    if (array2?.Length >= 3)
+                    string[]? firstParts = SplitLine(array[0], symbols);
+                    if (firstParts?.Length >= 3)
                     {
-                        float x = ReadSingle(array2[1]);
-                        float y = ReadSingle(array2[2]);
+                        float x = ReadSingle(firstParts[1]);
+                        float y = ReadSingle(firstParts[2]);
                         pointF0 = new PointF(x, y);
                     }
                 }
                 if (array.Length > 1)
                 {
-                    string[]? array3 = SplitLine(array[1], symbols);
-                    if (array3?.Length >= 3)
+                    string[]? secondParts = SplitLine(array[1], symbols);
+                    if (secondParts?.Length >= 3)
                     {
-                        float x2 = ReadSingle(array3[1]);
-                        float y2 = ReadSingle(array3[2]);
+                        float x2 = ReadSingle(secondParts[1]);
+                        float y2 = ReadSingle(secondParts[2]);
                         pointF1 = new PointF(x2, y2);
                     }
                 }
                 if (array.Length > 2)
                 {
-                    string[]? array4 = SplitLine(array[2], symbols);
-                    if (array4?.Length >= 3)
+                    string[]? thirdParts = SplitLine(array[2], symbols);
+                    if (thirdParts?.Length >= 3)
                     {
-                        float x3 = ReadSingle(array4[1]);
-                        float y3 = ReadSingle(array4[2]);
+                        float x3 = ReadSingle(thirdParts[1]);
+                        float y3 = ReadSingle(thirdParts[2]);
                         pointF2 = new PointF(x3, y3);
                     }
                 }
@@ -585,9 +585,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             }
         }
 
-        private static string[]? SplitLine(string text6, char[] symbols)
+        private static string[]? SplitLine(string line, char[] symbols)
         {
-            return !string.IsNullOrEmpty(text6) ? text6.Split(symbols, StringSplitOptions.RemoveEmptyEntries) : null;
+            return !string.IsNullOrEmpty(line) ? line.Split(symbols, StringSplitOptions.RemoveEmptyEntries) : null;
         }
 
         public void Dispose()

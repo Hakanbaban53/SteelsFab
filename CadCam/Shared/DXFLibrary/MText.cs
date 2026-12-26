@@ -36,16 +36,16 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public double ExtrusionZ { get; set; }
 
-        public MText(string string4, double double7, double double8, double double9, short short2, double double10, string string5, short short3, double double11, double double12, double double13)
-            : this(string4, double7, double8, double9, short2, double10, string5, short3)
+        public MText(string content, double insertX, double insertY, double textHeight, short short2, double rotation, string layerName, short short3, double extrusionX, double extrusionY, double extrusionZ)
+            : this(content, insertX, insertY, textHeight, short2, rotation, layerName, short3)
         {
-            _ = AddGroup(new DxfGroup(210, double11));
-            _ = AddGroup(new DxfGroup(220, double12));
-            _ = AddGroup(new DxfGroup(230, double13));
+            _ = AddGroup(new DxfGroup(210, extrusionX));
+            _ = AddGroup(new DxfGroup(220, extrusionY));
+            _ = AddGroup(new DxfGroup(230, extrusionZ));
         }
 
-        public MText(string textString, double firstPointX, double firstPointY, double fontSize, short short2, double angle, string string5, short short3)
-            : base(CommonEnums.EDXFSections.MTEXT.ToString(), string5)
+        public MText(string textString, double firstPointX, double firstPointY, double fontSize, short short2, double angle, string layerName, short short3)
+            : base(CommonEnums.EDXFSections.MTEXT.ToString(), layerName)
         {
             TextString = textString;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
@@ -58,26 +58,26 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(71, short2);
         }
 
-        public MText(string textString, double double7, double double8, double double9, double double10, string string5, short short2)
-            : base(CommonEnums.EDXFSections.MTEXT.ToString(), string5)
+        public MText(string textString, double insertX, double insertY, double textHeight, double rotation, string layerName, short short2)
+            : base(CommonEnums.EDXFSections.MTEXT.ToString(), layerName)
         {
             TextString = textString;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double7);
-            AddReplace(20, double8);
+            AddReplace(10, insertX);
+            AddReplace(20, insertY);
             AddReplace(1, textString);
-            AddReplace(40, double9);
-            AddReplace(50, double10);
+            AddReplace(40, textHeight);
+            AddReplace(50, rotation);
             AddReplace(62, short2);
         }
 
-        public MText(string textString, double double7, double double8, double height, short short2, double angle, short short3, double extrusionX, double extrusionY, double extrusionZ)
+        public MText(string textString, double insertX, double insertY, double height, short short2, double angle, short short3, double extrusionX, double extrusionY, double extrusionZ)
         {
             Color = short3;
             AttachmentPoint = short2;
             TextString = textString;
-            X = double7;
-            Y = double8;
+            X = insertX;
+            Y = insertY;
             Height = height;
             Angle = angle;
             ExtrusionX = extrusionX;
@@ -147,10 +147,10 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             string finalText = string.Empty;
             double angle = 0.0;
             double height = 0.0;
-            double value8 = 0.0;
-            double value9 = 0.0;
-            short number7 = 0;
-            short number8 = 1;
+            double insertX = 0.0;
+            double insertY = 0.0;
+            short attachmentPoint = 0;
+            short drawingDirection = 1;
             double extrusionX = 0.0;
             double extrusionY = 0.0;
             double extrusionZ = 1.0;
@@ -178,7 +178,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                 {
                     case (int)CommonEnums.EDXFCodes.Y20:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value9 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        insertY = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.DEFAULTTEXT1:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -186,11 +186,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.X10:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        value8 = Reader.ReadSingle(reader0.ReadCurrentLine());
+                        insertX = Reader.ReadSingle(reader0.ReadCurrentLine());
                         break;
                     case (int)CommonEnums.EDXFCodes.COLOR62:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        number7 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        attachmentPoint = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.X11:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -213,7 +213,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                         break;
                     case (int)CommonEnums.EDXFCodes.TEXTFLAG71:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        number8 = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
+                        drawingDirection = Convert.ToInt16(reader0.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         break;
                     case (int)CommonEnums.EDXFCodes.STYLEFONTFILE:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -254,7 +254,7 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
                             angle = ConversionHelper.RadiansToDegrees(Math.Atan2(directionY, directionX));
                         }
 
-                        return new MText(content.Append(finalText).ToString(), value8, value9, height, number8, angle, number7, extrusionX, extrusionY, extrusionZ);
+                        return new MText(content.Append(finalText).ToString(), insertX, insertY, height, drawingDirection, angle, attachmentPoint, extrusionX, extrusionY, extrusionZ);
                 }
                 if (reader0.IsSectionByCurrentLine(CommonEnums.EDXFSections.ENDSEC))
                 {

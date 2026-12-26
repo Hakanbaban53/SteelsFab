@@ -61,8 +61,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             ExtrusionZ = normalZ;
         }
 
-        public SpLine(double degree, IReadOnlyList<float> knotVector, IReadOnlyList<PointF> controlPoints, string string3, IReadOnlyList<float>? weights = null)
-            : base(CommonEnums.EDXFSections.SPLINE.ToString(), string3)
+        public SpLine(double degree, IReadOnlyList<float> knotVector, IReadOnlyList<PointF> controlPoints, string layerName, IReadOnlyList<float>? weights = null)
+            : base(CommonEnums.EDXFSections.SPLINE.ToString(), layerName)
         {
             ArgumentNullException.ThrowIfNull(knotVector);
             ArgumentNullException.ThrowIfNull(controlPoints);

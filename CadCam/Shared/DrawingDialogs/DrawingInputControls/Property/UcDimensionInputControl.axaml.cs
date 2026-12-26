@@ -10,11 +10,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Property
 {
     internal partial class UcDimensionInputControl : UcDrawingPropertyInputControlBase
     {
-        public delegate void OnFirstPointButtonClick(object object0);
+        public delegate void OnFirstPointButtonClick(object sender);
 
-        public delegate void OnSecondPointButtonClick(object object0);
+        public delegate void OnSecondPointButtonClick(object sender);
 
-        public delegate void OnThirdPointButtonClick(object object0);
+        public delegate void OnThirdPointButtonClick(object sender);
 
         public CommonEnums.DimensionType DimensionType { get; set; }
 

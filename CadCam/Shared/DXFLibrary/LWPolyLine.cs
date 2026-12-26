@@ -24,12 +24,12 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public int PolyLineFlag { get; set; }
 
-        public LWPolyLine(string string3, short short1, double double4, double double5, double double6)
-            : this(string3, short1)
+        public LWPolyLine(string layerName, short short1, double extrusionX, double extrusionY, double extrusionZ)
+            : this(layerName, short1)
         {
-            _ = AddGroup(new DxfGroup(210, double4));
-            _ = AddGroup(new DxfGroup(220, double5));
-            _ = AddGroup(new DxfGroup(230, double6));
+            _ = AddGroup(new DxfGroup(210, extrusionX));
+            _ = AddGroup(new DxfGroup(220, extrusionY));
+            _ = AddGroup(new DxfGroup(230, extrusionZ));
         }
 
         public LWPolyLine(string layer, short short1)

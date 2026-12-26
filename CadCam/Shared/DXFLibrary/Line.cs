@@ -17,15 +17,15 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public short Color { get; set; }
 
-        public Line(string string3, double double4, double double5, double double6, double double7, short short1, double double8, double double9, double double10)
-            : this(string3, double4, double5, double6, double7, short1)
+        public Line(string layerName, double startX, double startY, double endX, double endY, short short1, double extrusionX, double extrusionY, double extrusionZ)
+            : this(layerName, startX, startY, endX, endY, short1)
         {
-            _ = AddGroup(new DxfGroup(210, double8));
-            _ = AddGroup(new DxfGroup(220, double9));
-            _ = AddGroup(new DxfGroup(230, double10));
+            _ = AddGroup(new DxfGroup(210, extrusionX));
+            _ = AddGroup(new DxfGroup(220, extrusionY));
+            _ = AddGroup(new DxfGroup(230, extrusionZ));
         }
 
-        public Line(string layer, double startPointX, double startPointY, double endPointX, double endPointY, short short1, string? string4 = "")
+        public Line(string layer, double startPointX, double startPointY, double endPointX, double endPointY, short short1, string? comment = "")
             : base(CommonEnums.EDXFSections.LINE.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
@@ -34,9 +34,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(11, endPointX);
             AddReplace(21, endPointY);
             AddReplace(62, short1);
-            if (!string.IsNullOrEmpty(string4))
+            if (!string.IsNullOrEmpty(comment))
             {
-                AddReplace(999, string4);
+                AddReplace(999, comment);
             }
         }
 

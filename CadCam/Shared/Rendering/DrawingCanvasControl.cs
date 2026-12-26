@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         protected bool _IsBitmapRefreshRequired;
 
-        private UnitPoint point2 = new(0.0, 0.0);
+        private UnitPoint mousePoint = new(0.0, 0.0);
 
         internal Action? OpenContextMenu { get; set; }
 
@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.Shared.Rendering
         public static readonly StyledProperty<UnitPoint> MousePointProperty =
             AvaloniaProperty.Register<DrawingCanvasControl, UnitPoint>(nameof(MousePoint));
 
-        private UnitPoint point3;
+        private UnitPoint basePoint;
         private Vector2 vector2;
 
         private Vector2 vector22;
@@ -54,13 +54,13 @@ namespace SteelsFab.CadCam.Shared.Rendering
 
         public UnitPoint LastMouseWheelPoint
         {
-            get => point3;
-            private set => point3 = value;
+            get => basePoint;
+            private set => basePoint = value;
         }
 
         public UnitPoint SheetOriginPointOffset
         {
-            get => point2; set => point2 = value;
+            get => mousePoint; set => mousePoint = value;
         }
 
         public DrawingCanvasSurface CanvasD2D { get; private set; }
@@ -430,27 +430,27 @@ namespace SteelsFab.CadCam.Shared.Rendering
             DrawFallbackFrame(target);
         }
 
-        public virtual System.Drawing.Point PointFromScreen(System.Drawing.Point point0)
+        public virtual System.Drawing.Point PointFromScreen(System.Drawing.Point screenPoint)
         {
-            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2(point0.X, point0.Y));
+            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2(screenPoint.X, screenPoint.Y));
             return new System.Drawing.Point((int)canvasPointFromScreenPoint.X, (int)canvasPointFromScreenPoint.Y);
         }
 
-        public virtual Point PointFromScreen(Point point0)
+        public virtual Point PointFromScreen(Point screenPoint)
         {
-            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2((float)point0.X, (float)point0.Y));
+            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2((float)screenPoint.X, (float)screenPoint.Y));
             return new Point(canvasPointFromScreenPoint.X, canvasPointFromScreenPoint.Y);
         }
 
-        public virtual System.Drawing.Point PointToScreen(System.Drawing.Point point0)
+        public virtual System.Drawing.Point PointToScreen(System.Drawing.Point canvasPoint)
         {
-            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(point0.X, point0.Y));
+            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(canvasPoint.X, canvasPoint.Y));
             return new System.Drawing.Point((int)screenPointFromCanvasPoint.X, (int)screenPointFromCanvasPoint.Y);
         }
 
-        public virtual Point PointToScreen(Point point0)
+        public virtual Point PointToScreen(Point canvasPoint)
         {
-            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)point0.X, (float)point0.Y));
+            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)canvasPoint.X, (float)canvasPoint.Y));
             return new Point(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y);
         }
 
@@ -570,15 +570,15 @@ namespace SteelsFab.CadCam.Shared.Rendering
             Vector2 vector = new((float)unitPoint.XWhole, (float)unitPoint.YWhole);
             float num = vector.X - viewPort.Width;
             float halfHeight = allowRotation ? viewPort.Width : viewPort.Height;
-            float num2 = vector.Y - halfHeight;
-            float num3 = vector.X + viewPort.Width;
-            float num4 = vector.Y + halfHeight;
-            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(num, num4));
-            Vector2 screenPointFromCanvasPoint2 = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(num3, num2));
+            float bottom = vector.Y - halfHeight;
+            float right = vector.X + viewPort.Width;
+            float top = vector.Y + halfHeight;
+            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(num, top));
+            Vector2 screenPointFromCanvasPoint2 = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(right, bottom));
             float width = Math.Abs(screenPointFromCanvasPoint.X - screenPointFromCanvasPoint2.X);
             float height = Math.Abs(screenPointFromCanvasPoint.Y - screenPointFromCanvasPoint2.Y);
             RectangleF result = new(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y, width, height);
-            previewRect = new RectangleF(num, 0f - num4, num3 - num, num4 - num2);
+            previewRect = new RectangleF(num, 0f - top, right - num, top - bottom);
             return result;
         }
 

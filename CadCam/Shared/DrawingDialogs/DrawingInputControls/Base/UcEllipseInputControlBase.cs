@@ -118,14 +118,14 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
-        protected static double GetRadius(double double0)
+        protected static double GetRadius(double diameter)
         {
-            return (double0 / 2.0).RoundToThreePrecision();
+            return (diameter / 2.0).RoundToThreePrecision();
         }
 
-        protected static double GetDiameter(double double0)
+        protected static double GetDiameter(double radius)
         {
-            return (double0 * 2.0).RoundToThreePrecision();
+            return (radius * 2.0).RoundToThreePrecision();
         }
     }
 }

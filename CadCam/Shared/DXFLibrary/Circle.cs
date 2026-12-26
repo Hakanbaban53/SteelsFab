@@ -21,20 +21,20 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public short Color { get; set; }
 
-        public Circle(double double6, double double7, double radius, string layer, short short1)
+        public Circle(double centerX, double centerY, double radius, string layer, short short1)
             : base(CommonEnums.EDXFSections.CIRCLE.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double6);
-            AddReplace(20, double7);
+            AddReplace(10, centerX);
+            AddReplace(20, centerY);
             AddReplace(40, radius);
             AddReplace(62, short1);
         }
 
-        public Circle(double double6, double double7, double radius, short short1)
+        public Circle(double centerX, double centerY, double radius, short short1)
         {
-            X = double6;
-            Y = double7;
+            X = centerX;
+            Y = centerY;
             Radius = radius;
             Color = short1;
         }

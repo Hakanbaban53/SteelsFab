@@ -25,8 +25,8 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             StartGroup = new DxfGroup(0, CommonEnums.EDXFSections.BLOCK.ToString());
         }
 
-        public Block(string string3)
-            : base(string3)
+        public Block(string name)
+            : base(name)
         {
         }
 
@@ -63,9 +63,9 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(2, blockName);
         }
 
-        public void SetHandle(string string3)
+        public void SetHandle(string handle)
         {
-            AddReplace(5, string3);
+            AddReplace(5, handle);
         }
 
         public static Block ReadBlock(Reader reader)

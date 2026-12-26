@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         private DoubleProperty? doubleProperty3;
 
-        private double value2;
+        private double currentRadius;
 
         public double MaxSides { get; set; } = double.MaxValue;
 
@@ -61,10 +61,10 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
 
         public double MinRadius
         {
-            get => value2;
+            get => currentRadius;
             protected set
             {
-                value2 = value;
+                currentRadius = value;
                 OnPropertyChanged(nameof(MinRadius));
             }
         }
@@ -170,9 +170,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
-        protected bool IsValidRadius(double double1)
+        protected bool IsValidRadius(double radius)
         {
-            return !double1.LessThanInP4(MinRadius) && !double1.GreaterThanInP4(MaxSides);
+            return !radius.LessThanInP4(MinRadius) && !radius.GreaterThanInP4(MaxSides);
         }
 
         protected void AdvanceArcFocus(CommandEnums.CommandStatusExtended commandStatus, Avalonia.Input.Key key, TextBox txtLength, TextBox txtAngle, TextBox txtRadius, TextBox txtStartPointX, TextBox txtStartPointY)

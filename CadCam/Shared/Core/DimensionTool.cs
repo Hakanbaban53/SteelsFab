@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.Shared.Core
             System.Drawing.PointF otherPointF = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
             System.Drawing.PointF thirdPointF = new(0f, 0f);
             string blockName = "*D" + blockID;
-            DXFLibrary.Dimension dimension = new("Dimensions", blockName, pointF10, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), bool1: false);
+            DXFLibrary.Dimension dimension = new("Dimensions", blockName, pointF10, pointF, otherPointF, thirdPointF, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText ?? throw new UnreachableException("DimensionText has no value."), suppressText: false);
             if (DimensionParam.DimensionType == CommonEnums.DimensionType.Angular)
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)

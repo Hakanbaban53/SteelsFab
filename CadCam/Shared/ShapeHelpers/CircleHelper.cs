@@ -11,12 +11,12 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static bool CircleHitPoint(UnitPoint firstUnitPoint, double pointRadius, UnitPoint secondUnitPoint)
         {
             double num = firstUnitPoint.X - pointRadius;
-            double num2 = firstUnitPoint.X + pointRadius;
-            if (!(secondUnitPoint.X < num) && secondUnitPoint.X <= num2)
+            double right = firstUnitPoint.X + pointRadius;
+            if (!(secondUnitPoint.X < num) && secondUnitPoint.X <= right)
             {
-                double num3 = firstUnitPoint.Y - pointRadius;
-                double num4 = firstUnitPoint.Y + pointRadius;
-                return secondUnitPoint.Y >= num3 && secondUnitPoint.Y <= num4;
+                double top = firstUnitPoint.Y - pointRadius;
+                double bottom = firstUnitPoint.Y + pointRadius;
+                return secondUnitPoint.Y >= top && secondUnitPoint.Y <= bottom;
             }
             return false;
         }
@@ -24,52 +24,52 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         public static bool CircleHitPointFloating(UnitPoint firstUnitPoint, double pointTolerance, UnitPoint secondUnitPoint)
         {
             double num = firstUnitPoint.XWhole - pointTolerance;
-            double num2 = firstUnitPoint.XWhole + pointTolerance;
-            if (!(secondUnitPoint.XWhole < num) && secondUnitPoint.XWhole <= num2)
+            double right = firstUnitPoint.XWhole + pointTolerance;
+            if (!(secondUnitPoint.XWhole < num) && secondUnitPoint.XWhole <= right)
             {
-                double num3 = firstUnitPoint.YWhole - pointTolerance;
-                double num4 = firstUnitPoint.YWhole + pointTolerance;
-                return secondUnitPoint.YWhole >= num3 && secondUnitPoint.YWhole <= num4;
+                double top = firstUnitPoint.YWhole - pointTolerance;
+                double bottom = firstUnitPoint.YWhole + pointTolerance;
+                return secondUnitPoint.YWhole >= top && secondUnitPoint.YWhole <= bottom;
             }
             return false;
         }
 
-        public static bool CircleHitPointFloating(ref double double0, ref double double1, double tolerance, ref UnitPoint unitPoint)
+        public static bool CircleHitPointFloating(ref double centerX, ref double centerY, double tolerance, ref UnitPoint unitPoint)
         {
-            double num = double0 - tolerance;
-            double num2 = double0 + tolerance;
-            if (!(unitPoint.XWhole < num) && unitPoint.XWhole <= num2)
+            double num = centerX - tolerance;
+            double right = centerX + tolerance;
+            if (!(unitPoint.XWhole < num) && unitPoint.XWhole <= right)
             {
-                double num3 = double1 - tolerance;
-                double num4 = double1 + tolerance;
-                return unitPoint.YWhole >= num3 && unitPoint.YWhole <= num4;
+                double top = centerY - tolerance;
+                double bottom = centerY + tolerance;
+                return unitPoint.YWhole >= top && unitPoint.YWhole <= bottom;
             }
             return false;
         }
 
-        public static bool CircleHitPointFloating(ref double double0, ref double double1, double tolerance, ref double secondX, ref double secondY)
+        public static bool CircleHitPointFloating(ref double centerX, ref double centerY, double tolerance, ref double secondX, ref double secondY)
         {
-            double num = double0 - tolerance;
-            double num2 = double0 + tolerance;
-            if (!(secondX < num) && secondX <= num2)
+            double num = centerX - tolerance;
+            double right = centerX + tolerance;
+            if (!(secondX < num) && secondX <= right)
             {
-                double num3 = double1 - tolerance;
-                double num4 = double1 + tolerance;
-                return secondY >= num3 && secondY <= num4;
+                double top = centerY - tolerance;
+                double bottom = centerY + tolerance;
+                return secondY >= top && secondY <= bottom;
             }
             return false;
         }
 
-        public static bool IsPointInCircle(ref double firstXWhole, ref double firstYWhole, ref double radius, ref UnitPoint unitPoint, double double3)
+        public static bool IsPointInCircle(ref double firstXWhole, ref double firstYWhole, ref double radius, ref UnitPoint unitPoint, double tolerance)
         {
             double num = PointHelper.Distance(ref firstXWhole, ref firstYWhole, ref unitPoint);
-            return num >= radius - double3 && num <= radius + double3;
+            return num >= radius - tolerance && num <= radius + tolerance;
         }
 
-        public static bool IsPointInCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, double double1)
+        public static bool IsPointInCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, double tolerance)
         {
             double num = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
-            return num >= radius - double1 && num <= radius + double1;
+            return num >= radius - tolerance && num <= radius + tolerance;
         }
 
         public static bool IsPointInsideCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint)
@@ -91,20 +91,20 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             return num < circle.Radius;
         }
 
-        public static bool PointInPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double double0)
+        public static bool PointInPoint(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, double tolerance)
         {
-            return !firstUnitPoint.IsEmpty && !secondUnitPoint.IsEmpty && firstUnitPoint.X >= secondUnitPoint.X - double0 && firstUnitPoint.X <= secondUnitPoint.X + double0 && firstUnitPoint.Y >= secondUnitPoint.Y - double0 && firstUnitPoint.Y <= secondUnitPoint.Y + double0;
+            return !firstUnitPoint.IsEmpty && !secondUnitPoint.IsEmpty && firstUnitPoint.X >= secondUnitPoint.X - tolerance && firstUnitPoint.X <= secondUnitPoint.X + tolerance && firstUnitPoint.Y >= secondUnitPoint.Y - tolerance && firstUnitPoint.Y <= secondUnitPoint.Y + tolerance;
         }
 
-        public static UnitPoint NearestPointOnCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, double double1)
+        public static UnitPoint NearestPointOnCircle(UnitPoint firstUnitPoint, double radius, UnitPoint secondUnitPoint, double angleOffset)
         {
-            double num = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, ConversionHelper.DegressToRadians(double1));
-            double num2 = Math.Cos(num) * radius;
-            double num3 = Math.Sin(num) * radius;
-            return new UnitPoint(firstUnitPoint.XWhole + num2, firstUnitPoint.YWhole + num3);
+            double num = LineHelper.LineAngleR(firstUnitPoint, secondUnitPoint, ConversionHelper.DegressToRadians(angleOffset));
+            double offsetX = Math.Cos(num) * radius;
+            double offsetY = Math.Sin(num) * radius;
+            return new UnitPoint(firstUnitPoint.XWhole + offsetX, firstUnitPoint.YWhole + offsetY);
         }
 
-        public static int CircleCirlceIntersects(double centerPointX, double centerPointY, double firstRadius, double xWhole, double yWhole, double secondRadius, ref double double6, ref double double7, ref double double8, ref double double9)
+        public static int CircleCirlceIntersects(double centerPointX, double centerPointY, double firstRadius, double xWhole, double yWhole, double secondRadius, ref double firstX, ref double firstY, ref double secondX, ref double secondY)
         {
             centerPointX = centerPointX.RoundToSmallPrecision();
             centerPointY = centerPointY.RoundToSmallPrecision();
@@ -113,30 +113,30 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             yWhole = yWhole.RoundToSmallPrecision();
             secondRadius = secondRadius.RoundToSmallPrecision();
             double num = xWhole - centerPointX;
-            double num2 = yWhole - centerPointY;
-            double num3 = Math.Sqrt(Math.Pow(num2, 2.0) + Math.Pow(num, 2.0));
-            if (num3 == 0.0)
+            double deltaY = yWhole - centerPointY;
+            double centerDistance = Math.Sqrt(Math.Pow(deltaY, 2.0) + Math.Pow(num, 2.0));
+            if (centerDistance == 0.0)
             {
-                return firstRadius == secondRadius ? 2 : num3.RoundToThreePrecision() < Math.Abs(firstRadius - secondRadius).RoundToThreePrecision() ? -1 : 0;
+                return firstRadius == secondRadius ? 2 : centerDistance.RoundToThreePrecision() < Math.Abs(firstRadius - secondRadius).RoundToThreePrecision() ? -1 : 0;
             }
-            if (num3 > firstRadius + secondRadius)
+            if (centerDistance > firstRadius + secondRadius)
             {
                 return 0;
             }
-            if (num3 < Math.Abs(firstRadius - secondRadius))
+            if (centerDistance < Math.Abs(firstRadius - secondRadius))
             {
                 return -1;
             }
-            double num4 = ((firstRadius * firstRadius) - (secondRadius * secondRadius) + (num3 * num3)) / (2.0 * num3);
-            double num5 = centerPointX + (num * num4 / num3);
-            double num6 = centerPointY + (num2 * num4 / num3);
-            double num7 = Math.Sqrt(Math.Pow(firstRadius, 2.0) - Math.Pow(num4, 2.0));
-            double num8 = (0.0 - num2) * (num7 / num3);
-            double num9 = num * (num7 / num3);
-            double6 = num5 + num8;
-            double8 = num5 - num8;
-            double7 = num6 + num9;
-            double9 = num6 - num9;
+            double alongDistance = ((firstRadius * firstRadius) - (secondRadius * secondRadius) + (centerDistance * centerDistance)) / (2.0 * centerDistance);
+            double middleX = centerPointX + (num * alongDistance / centerDistance);
+            double middleY = centerPointY + (deltaY * alongDistance / centerDistance);
+            double halfChord = Math.Sqrt(Math.Pow(firstRadius, 2.0) - Math.Pow(alongDistance, 2.0));
+            double offsetX = (0.0 - deltaY) * (halfChord / centerDistance);
+            double offsetY = num * (halfChord / centerDistance);
+            firstX = middleX + offsetX;
+            secondX = middleX - offsetX;
+            firstY = middleY + offsetY;
+            secondY = middleY - offsetY;
             return 1;
         }
 

@@ -21,16 +21,16 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public double ExtrusionZ { get; set; }
 
-        public Point(string string3, double double6, double double7, double double8, short short1, double double9, double double10, double double11)
-            : this(string3, double6, double7, double8, short1)
+        public Point(string layerName, double pointX, double pointY, double thickness, short short1, double extrusionX, double extrusionY, double extrusionZ)
+            : this(layerName, pointX, pointY, thickness, short1)
         {
-            _ = AddGroup(new DxfGroup(210, double9));
-            _ = AddGroup(new DxfGroup(220, double10));
-            _ = AddGroup(new DxfGroup(230, double11));
+            _ = AddGroup(new DxfGroup(210, extrusionX));
+            _ = AddGroup(new DxfGroup(220, extrusionY));
+            _ = AddGroup(new DxfGroup(230, extrusionZ));
         }
 
-        public Point(string string3, double pointParamX, double pointParamY, double thickness, short short1)
-            : base(CommonEnums.EDXFSections.POINT.ToString(), string3)
+        public Point(string layerName, double pointParamX, double pointParamY, double thickness, short short1)
+            : base(CommonEnums.EDXFSections.POINT.ToString(), layerName)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, pointParamX);
@@ -39,10 +39,10 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             AddReplace(62, short1);
         }
 
-        public Point(double double6, double double7, double thickness, short short1, double extrusionX, double extrusionY, double extrusionZ)
+        public Point(double pointX, double pointY, double thickness, short short1, double extrusionX, double extrusionY, double extrusionZ)
         {
-            X = double6;
-            Y = double7;
+            X = pointX;
+            Y = pointY;
             Thickness = thickness;
             Color = short1;
             ExtrusionX = extrusionX;

@@ -207,46 +207,46 @@ namespace SteelsFab.CadCam.Shared.Core
             return Math.Round(value, 6);
         }
 
-        public static double RoundToSmallPrecision(this double double1)
+        public static double RoundToSmallPrecision(this double value)
         {
-            return Math.Round(double1, 4);
+            return Math.Round(value, 4);
         }
 
-        public static double RoundToThreePrecision(this double double1)
+        public static double RoundToThreePrecision(this double value)
         {
-            return Math.Round(double1, 3);
+            return Math.Round(value, 3);
         }
 
-        public static double RoundUsingMidpointRounding(this double double1, MidpointRounding midpointRounding0)
+        public static double RoundUsingMidpointRounding(this double value, MidpointRounding midpointRounding0)
         {
-            return Math.Round(double1, midpointRounding0);
+            return Math.Round(value, midpointRounding0);
         }
 
-        public static double Round(this double double1)
+        public static double Round(this double value)
         {
-            return Math.Round(double1);
+            return Math.Round(value);
         }
 
-        public static double Round(this double double1, int num)
+        public static double Round(this double value, int num)
         {
-            return Math.Round(double1, num);
+            return Math.Round(value, num);
         }
 
-        public static bool GreaterThanInPrecision(this float float0, float float1, float float2)
+        public static bool GreaterThanInPrecision(this float value, float other, float tolerance)
         {
-            float num = Math.Abs(float0);
-            return float0 - float1 > ((num < float1) ? float1 : num) * float2;
+            float num = Math.Abs(value);
+            return value - other > ((num < other) ? other : num) * tolerance;
         }
 
-        public static bool LessThanInPrecision(this float float0, float float1, float float2)
+        public static bool LessThanInPrecision(this float value, float other, float tolerance)
         {
-            float num = Math.Abs(float0);
-            return float1 - float0 > ((num < float1) ? float1 : num) * float2;
+            float num = Math.Abs(value);
+            return other - value > ((num < other) ? other : num) * tolerance;
         }
 
-        public static string DecimalPlaceNoRounding(this double double1)
+        public static string DecimalPlaceNoRounding(this double value)
         {
-            return $"{double1:0.#####}";
+            return $"{value:0.#####}";
         }
     }
 }

@@ -62,21 +62,21 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
         private static void Reduce(List<UnitPoint> unitPoints, int index3, int index4, double simplifyTolerance, ref List<int> numbers)
         {
             double num = 0.0;
-            int num2 = 0;
+            int farthestIndex = 0;
             for (int i = index3; i < index4; i++)
             {
-                double num3 = PerpendicularDistance(unitPoints[index3], unitPoints[index4], unitPoints[i]);
-                if (num3 > num)
+                double deviation = PerpendicularDistance(unitPoints[index3], unitPoints[index4], unitPoints[i]);
+                if (deviation > num)
                 {
-                    num = num3;
-                    num2 = i;
+                    num = deviation;
+                    farthestIndex = i;
                 }
             }
-            if (num > simplifyTolerance && num2 != 0)
+            if (num > simplifyTolerance && farthestIndex != 0)
             {
-                numbers.Add(num2);
-                Reduce(unitPoints, index3, num2, simplifyTolerance, ref numbers);
-                Reduce(unitPoints, num2, index4, simplifyTolerance, ref numbers);
+                numbers.Add(farthestIndex);
+                Reduce(unitPoints, index3, farthestIndex, simplifyTolerance, ref numbers);
+                Reduce(unitPoints, farthestIndex, index4, simplifyTolerance, ref numbers);
             }
         }
 
@@ -88,20 +88,20 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
         private static double DistanceToSegment(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint, UnitPoint thirdUnitPoint)
         {
             double num = thirdUnitPoint.X - secondUnitPoint.X;
-            double num2 = thirdUnitPoint.Y - secondUnitPoint.Y;
-            if (num == 0.0 && num2 == 0.0)
+            double deltaY = thirdUnitPoint.Y - secondUnitPoint.Y;
+            if (num == 0.0 && deltaY == 0.0)
             {
                 num = firstUnitPoint.X - secondUnitPoint.X;
-                num2 = firstUnitPoint.Y - secondUnitPoint.Y;
-                return Math.Sqrt((num * num) + (num2 * num2));
+                deltaY = firstUnitPoint.Y - secondUnitPoint.Y;
+                return Math.Sqrt((num * num) + (deltaY * deltaY));
             }
-            double num3 = (((firstUnitPoint.X - secondUnitPoint.X) * num) + ((firstUnitPoint.Y - secondUnitPoint.Y) * num2)) / ((num * num) + (num2 * num2));
-            UnitPoint empty = num3 < 0.0
+            double projection = (((firstUnitPoint.X - secondUnitPoint.X) * num) + ((firstUnitPoint.Y - secondUnitPoint.Y) * deltaY)) / ((num * num) + (deltaY * deltaY));
+            UnitPoint empty = projection < 0.0
                 ? new UnitPoint(secondUnitPoint.X, secondUnitPoint.Y)
-                : (!(num3 > 1.0)) ? new UnitPoint(secondUnitPoint.X + (num3 * num), secondUnitPoint.Y + (num3 * num2)) : new UnitPoint(thirdUnitPoint.X, thirdUnitPoint.Y);
+                : (!(projection > 1.0)) ? new UnitPoint(secondUnitPoint.X + (projection * num), secondUnitPoint.Y + (projection * deltaY)) : new UnitPoint(thirdUnitPoint.X, thirdUnitPoint.Y);
             num = firstUnitPoint.X - empty.X;
-            num2 = firstUnitPoint.Y - empty.Y;
-            return Math.Sqrt((num * num) + (num2 * num2));
+            deltaY = firstUnitPoint.Y - empty.Y;
+            return Math.Sqrt((num * num) + (deltaY * deltaY));
         }
     }
 }

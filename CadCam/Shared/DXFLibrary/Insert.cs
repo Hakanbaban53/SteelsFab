@@ -33,20 +33,20 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public double RotationAngle { get; set; }
 
-        public Insert(string string4, double double9, double double10, string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
-            : this(string4, double9, double10, string5)
+        public Insert(string blockName, double insertX, double insertY, string layerName, double extrusionX, double extrusionY, double extrusionZ, double scaleX, double scaleY, double scaleZ, double rotation)
+            : this(blockName, insertX, insertY, layerName)
         {
-            _ = AddGroup(new DxfGroup(210, double11));
-            _ = AddGroup(new DxfGroup(220, double12));
-            _ = AddGroup(new DxfGroup(230, double13));
-            _ = AddGroup(new DxfGroup(41, double14));
-            _ = AddGroup(new DxfGroup(42, double15));
-            _ = AddGroup(new DxfGroup(43, double16));
-            _ = AddGroup(new DxfGroup(50, double17));
+            _ = AddGroup(new DxfGroup(210, extrusionX));
+            _ = AddGroup(new DxfGroup(220, extrusionY));
+            _ = AddGroup(new DxfGroup(230, extrusionZ));
+            _ = AddGroup(new DxfGroup(41, scaleX));
+            _ = AddGroup(new DxfGroup(42, scaleY));
+            _ = AddGroup(new DxfGroup(43, scaleZ));
+            _ = AddGroup(new DxfGroup(50, rotation));
         }
 
-        public Insert(string block, double startX, double startY, string string5)
-            : base(CommonEnums.EDXFSections.INSERT.ToString(), string5)
+        public Insert(string block, double startX, double startY, string layerName)
+            : base(CommonEnums.EDXFSections.INSERT.ToString(), layerName)
         {
             Block = block;
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
@@ -55,11 +55,11 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
             _ = AddGroup(new DxfGroup(20, startY));
         }
 
-        public Insert(string block, double double9, double double10, double extrusionX, double extrusionY, double extrusionZ, double xScale, double yScale, double zScale, double rotationAngle)
+        public Insert(string block, double insertX, double insertY, double extrusionX, double extrusionY, double extrusionZ, double xScale, double yScale, double zScale, double rotationAngle)
         {
             Block = block;
-            X = double9;
-            Y = double10;
+            X = insertX;
+            Y = insertY;
             ExtrusionX = extrusionX;
             ExtrusionY = extrusionY;
             ExtrusionZ = extrusionZ;

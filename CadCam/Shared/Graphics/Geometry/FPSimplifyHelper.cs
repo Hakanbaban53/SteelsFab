@@ -8,7 +8,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
 {
     internal static class FPSimplifyHelper
     {
-        public static List<PolyLineTool> Simplify(IReadOnlyList<PolyLineTool> polyLines, float float0)
+        public static List<PolyLineTool> Simplify(IReadOnlyList<PolyLineTool> polyLines, float tolerance)
         {
             List<PolyLineTool> list = [];
             System.ArgumentNullException.ThrowIfNull(polyLines);
@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 [
                     .. item.PolyLineParam.PolylinePoints.ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)),
                 ];
-                Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float0);
+                Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, tolerance);
                 list.Add(PolyLineTool.GetPolyLine([.. vertices2.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y))]));
             }
             return list;
@@ -35,7 +35,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             return vertices2.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y));
         }
 
-        public static PolyLineTool Simplify(List<IDrawObject> drawObjects, float float0)
+        public static PolyLineTool Simplify(List<IDrawObject> drawObjects, float tolerance)
         {
             Vertices otherVertices = [];
             System.ArgumentNullException.ThrowIfNull(drawObjects);
@@ -43,11 +43,11 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
             {
                 otherVertices.AddRange(drawObject.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint => new Vector2((float)unitPoint.XWhole, (float)unitPoint.YWhole)));
             });
-            Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(otherVertices, float0);
+            Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(otherVertices, tolerance);
             return PolyLineTool.GetPolyLine([.. vertices.ConvertAll(vector24 => new UnitPoint(vector24.X, vector24.Y))]);
         }
 
-        public static CloseShapeTool? Simplify(CloseShapeTool closeShape, float float0)
+        public static CloseShapeTool? Simplify(CloseShapeTool closeShape, float tolerance)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> drawObjects = [];
@@ -70,7 +70,7 @@ namespace SteelsFab.CadCam.Shared.Graphics.Geometry
                 {
                     if (drawObjects.Count > 0)
                     {
-                        list.Add(Simplify(drawObjects, float0));
+                        list.Add(Simplify(drawObjects, tolerance));
                     }
                     list.Add(drawingObject);
                     drawObjects.Clear();

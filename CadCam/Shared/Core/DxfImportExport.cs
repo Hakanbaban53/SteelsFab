@@ -1539,7 +1539,7 @@ namespace SteelsFab.CadCam.Shared.Core
                 }
 
                 List<IDrawObject> contourEdges = [.. chain.Select(edge => edge is CurveTool curve
-                    ? ArcHelper.ConvertCurveToArc(curve, bool0: true)
+                    ? ArcHelper.ConvertCurveToArc(curve, keepId: true)
                     : edge)];
                 contours.Add(CloseShapeTool.CreateCloseShapeFromShapes(contourEdges)
                     ?? throw new InvalidOperationException("A contour chain must contain edges."));
@@ -1557,7 +1557,7 @@ namespace SteelsFab.CadCam.Shared.Core
 
             if (shape is ArcTool arc)
             {
-                return [ArcHelper.ConvertArcToCurve(arc, bool0: true)];
+                return [ArcHelper.ConvertArcToCurve(arc, keepId: true)];
             }
 
             if (shape.ObjectType is CommonEnums.EShape.Rectangle or CommonEnums.EShape.PolyLine)
@@ -1577,7 +1577,7 @@ namespace SteelsFab.CadCam.Shared.Core
         private static void AddTextStyle(Document document)
         {
             Table table = new("STYLE");
-            table.AddTableEntry(new Style("SerifStyle", bool0: false, 0.0, 1.0, 0.0, bool1: false, bool2: false, "Microsoft Sans Serif"));
+            table.AddTableEntry(new Style("SerifStyle", isShapeFile: false, 0.0, 1.0, 0.0, isBackward: false, isUpsideDown: false, "Microsoft Sans Serif"));
             Tables tables = new();
             tables.AddTable(table);
             document.SetTables(tables);

@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             private set
             {
                 number = value;
-                OnPropertyChanged("Value");
+                OnPropertyChanged(nameof(Value));
             }
         }
 
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             private set
             {
                 inputPropertyStatus = value;
-                OnPropertyChanged("Status");
+                OnPropertyChanged(nameof(Status));
             }
         }
 
@@ -41,9 +41,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Status = CommandEnums.InputPropertyStatus.Unlocked;
         }
 
-        protected void OnPropertyChanged(string string0)
+        protected void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus1)
@@ -51,11 +51,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Status = inputPropertyStatus1;
         }
 
-        public virtual void SetValue(int int1)
+        public virtual void SetValue(int newValue)
         {
             if (Status == CommandEnums.InputPropertyStatus.Unlocked)
             {
-                Value = int1;
+                Value = newValue;
             }
         }
 

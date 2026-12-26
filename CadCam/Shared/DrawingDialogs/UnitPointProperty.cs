@@ -18,7 +18,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             private set
             {
                 unitPoint = value;
-                OnPropertyChanged("Point");
+                OnPropertyChanged(nameof(Point));
             }
         }
 
@@ -29,7 +29,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             private set
             {
                 pointStatus = value;
-                OnPropertyChanged("Status");
+                OnPropertyChanged(nameof(Status));
             }
         }
 
@@ -46,9 +46,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Status = new PointStatus();
         }
 
-        protected void OnPropertyChanged(string string0)
+        protected void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public virtual void SetPointXStatus(CommandEnums.InputPropertyStatus inputPropertyStatus0)
@@ -61,15 +61,15 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             Status.YStatus = inputPropertyStatus0;
         }
 
-        public virtual void SetPoint(double double0, double double1)
+        public virtual void SetPoint(double x, double y)
         {
             if (Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked)
             {
-                Point = new UnitPoint(double0, Point.YWhole);
+                Point = new UnitPoint(x, Point.YWhole);
             }
             if (Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked)
             {
-                Point = new UnitPoint(Point.XWhole, double1);
+                Point = new UnitPoint(Point.XWhole, y);
             }
         }
 

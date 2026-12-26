@@ -117,19 +117,19 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 return;
             }
-            string? text6 = comboBox.SelectedItem as string;
+            string? selectedStyle = comboBox.SelectedItem as string;
             if ((comboBox.Name ?? throw new UnreachableException("Name has no value.")).Equals("cbTextStyle2", StringComparison.Ordinal))
             {
-                bool flag = ListFontStyle.Any(text => text.Equals(text6, StringComparison.Ordinal));
-                if (string.IsNullOrEmpty(text6) || !flag)
+                bool flag = ListFontStyle.Any(text => text.Equals(selectedStyle, StringComparison.Ordinal));
+                if (string.IsNullOrEmpty(selectedStyle) || !flag)
                 {
                     comboBox.SelectedItem = FontStyleOldValue;
                 }
             }
             else if (comboBox.Name.Equals("cbFontFamily", StringComparison.Ordinal))
             {
-                bool flag2 = ListFonts.Any(text => text.Equals(text6, StringComparison.Ordinal));
-                if (string.IsNullOrEmpty(text6) || !flag2)
+                bool hasSelectedFont = ListFonts.Any(text => text.Equals(selectedStyle, StringComparison.Ordinal));
+                if (string.IsNullOrEmpty(selectedStyle) || !hasSelectedFont)
                 {
                     comboBox.SelectedItem = FontFamilyOldValue;
                 }

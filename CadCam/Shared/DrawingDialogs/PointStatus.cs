@@ -15,7 +15,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             set
             {
                 inputPropertyStatus = value;
-                OnPropertyChanged("XStatus");
+                OnPropertyChanged(nameof(XStatus));
             }
         }
 
@@ -25,7 +25,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             set
             {
                 inputPropertyStatus4 = value;
-                OnPropertyChanged("YStatus");
+                OnPropertyChanged(nameof(YStatus));
             }
         }
 
@@ -42,9 +42,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             YStatus = inputPropertyStatus3;
         }
 
-        protected void OnPropertyChanged(string string0)
+        protected void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public void Reset()

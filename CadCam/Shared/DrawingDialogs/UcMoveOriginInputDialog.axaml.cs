@@ -90,8 +90,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             if (originDetails != null && txtXShift?.Text is { } xShift && txtYShift?.Text is { } yShift)
             {
                 double num = xShift.Trim().ConvertToDoubleSafe();
-                double num2 = yShift.Trim().ConvertToDoubleSafe();
-                originDetails.NewOriginPoint = new UnitPoint(originDetails.CurrentOriginPoint.X + num, originDetails.CurrentOriginPoint.Y + num2);
+                double shiftY = yShift.Trim().ConvertToDoubleSafe();
+                originDetails.NewOriginPoint = new UnitPoint(originDetails.CurrentOriginPoint.X + num, originDetails.CurrentOriginPoint.Y + shiftY);
             }
         }
     }

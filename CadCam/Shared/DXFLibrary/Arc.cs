@@ -25,26 +25,26 @@ namespace SteelsFab.CadCam.Shared.DXFLibrary
 
         public short Color { get; set; }
 
-        public Arc(double double8, double double9, double radius, double double11, double double12, string layer, short short1, string? string4 = "")
+        public Arc(double centerX, double centerY, double radius, double startAngle, double endAngle, string layer, short short1, string? comment = "")
             : base(CommonEnums.EDXFSections.ARC.ToString(), layer)
         {
             AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
-            AddReplace(10, double8);
-            AddReplace(20, double9);
+            AddReplace(10, centerX);
+            AddReplace(20, centerY);
             AddReplace(40, radius);
-            AddReplace(50, double11);
-            AddReplace(51, double12);
+            AddReplace(50, startAngle);
+            AddReplace(51, endAngle);
             AddReplace(62, short1);
-            if (!string.IsNullOrEmpty(string4))
+            if (!string.IsNullOrEmpty(comment))
             {
-                AddReplace(999, string4);
+                AddReplace(999, comment);
             }
         }
 
-        public Arc(double double8, double double9, double radius, double startAngle, double endAngle, short short1, string comment = "")
+        public Arc(double centerX, double centerY, double radius, double startAngle, double endAngle, short short1, string comment = "")
         {
-            X = double8;
-            Y = double9;
+            X = centerX;
+            Y = centerY;
             Radius = radius;
             StartAngle = startAngle;
             EndAngle = endAngle;

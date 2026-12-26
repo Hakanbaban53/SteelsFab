@@ -3026,14 +3026,14 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                             Arc3Parameter arcParameter = sourceDrawingObject.ShapeParam as Arc3Parameter
                                 ?? throw new InvalidOperationException("An arc3 object must have an arc3 parameter.");
                             ArcTool arc = ArcTool.GetArc(arcParameter.GetArcParameter());
-                            IDrawObject iDrawForCAM = bool1 ? ArcHelper.ConvertArcToCurve(arc, bool0: true) : ArcHelper.ConvertArcToCurve(arc);
+                            IDrawObject iDrawForCAM = bool1 ? ArcHelper.ConvertArcToCurve(arc, keepId: true) : ArcHelper.ConvertArcToCurve(arc);
                             list.Add(iDrawForCAM);
                             continue;
                         }
                     case CommonEnums.EShape.Arc:
                         {
                             ArcTool arcTool = (ArcTool)sourceDrawingObject;
-                            IDrawObject iDrawForCAM = bool1 ? ArcHelper.ConvertArcToCurve(arcTool, bool0: true) : ArcHelper.ConvertArcToCurve(arcTool);
+                            IDrawObject iDrawForCAM = bool1 ? ArcHelper.ConvertArcToCurve(arcTool, keepId: true) : ArcHelper.ConvertArcToCurve(arcTool);
                             list.Add(iDrawForCAM);
                             continue;
                         }
@@ -5797,7 +5797,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                 drawObject.ShapeParam.ChangeParameterOrder();
                                 break;
                             case CommonEnums.EShape.Arc:
-                                drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, bool0: true);
+                                drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, keepId: true);
                                 break;
                             case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                                 CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or
@@ -6183,7 +6183,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                                 drawObject.ShapeParam.ChangeParameterOrder();
                                 break;
                             case CommonEnums.EShape.Arc:
-                                drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, bool0: true);
+                                drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, keepId: true);
                                 break;
                             case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or
                                 CommonEnums.EShape.Ellipse or CommonEnums.EShape.PolyLine or
@@ -6303,7 +6303,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                     if (thirdDrawObject.ObjectType == CommonEnums.EShape.Arc)
                     {
                         ArcTool arcTool3 = (ArcTool)thirdDrawObject;
-                        thirdDrawObject = ArcHelper.ConvertArcToCurve(arcTool3, bool0: true);
+                        thirdDrawObject = ArcHelper.ConvertArcToCurve(arcTool3, keepId: true);
                     }
                     thirdDrawObject.OperationMode.Mode = CommonEnums.EOperationMode.Loop;
                     list8[num6] = thirdDrawObject;
@@ -7084,7 +7084,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
                 switch (drawObject.ObjectType)
                 {
                     case CommonEnums.EShape.Arc:
-                        drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, bool0: true);
+                        drawObject = ArcHelper.ConvertArcToCurve((ArcTool)drawObject, keepId: true);
                         otherDrawObjects.Add(drawObject);
                         break;
                     case CommonEnums.EShape.Line or CommonEnums.EShape.Circle or CommonEnums.EShape.Ellipse or

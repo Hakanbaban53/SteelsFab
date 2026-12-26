@@ -99,9 +99,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private readonly double sheetWidth = 3000.0 * CommonConstants.MMScan;
 
-        private bool flag2;
+        private bool isExistingStock;
 
-        private bool flag3;
+        private bool isNewStock;
 
         private StockSheetInfo? stockSheetInfo;
 
@@ -113,7 +113,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private bool doNotShowUseManualLeadInLeadOutSettingsWarning;
 
-        private bool flag7;
+        private bool areWarningsEnabled;
 
         public CloseWindowDelegate? CloseWindowHandler { get; set; }
 
@@ -121,7 +121,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         private double value3;
 
-        private bool flag8 = true;
+        private bool isNewTorch = true;
 
         public bool IsShowBevelTopChanged { get; private set; }
 
@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             set
             {
                 value2 = value;
-                OnPropertyChanged("SheetWidth");
+                OnPropertyChanged(nameof(SheetWidth));
             }
         }
 
@@ -178,17 +178,17 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             set
             {
                 value3 = value;
-                OnPropertyChanged("SheetHeight");
+                OnPropertyChanged(nameof(SheetHeight));
             }
         }
 
         public bool IsNewTorch
         {
-            get => flag8;
+            get => isNewTorch;
             set
             {
-                flag8 = value;
-                OnPropertyChanged("IsNewTorch");
+                isNewTorch = value;
+                OnPropertyChanged(nameof(IsNewTorch));
             }
         }
 
@@ -455,7 +455,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
             initialized = true;
             SetLanguangeDictionary();
-            flag7 = false;
+            areWarningsEnabled = false;
             if (CamCanvas != null)
             {
                 CurrentApplicationMode = CamCanvas.CurrentApplicationMode;
@@ -473,7 +473,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             ShowInvalidFileNameChars();
             CanGenerate3DSheet = true;
             Show3DSheetPreview(null);
-            flag7 = true;
+            areWarningsEnabled = true;
             LoadAutosaveWorkspace();
         }
 
@@ -606,7 +606,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
 
         public bool IsJobPreparation { get; set; }
         internal Configuration? PreparedJob { get; private set; }
-        internal StockSheetInfo? PreparedStock => (flag2 || flag3) ? stockSheetInfo : null;
+        internal StockSheetInfo? PreparedStock => (isExistingStock || isNewStock) ? stockSheetInfo : null;
         internal Func<Task<StockSheetInfo?>>? SelectJobStock { get; set; }
         internal Func<Func<string, bool>, Task>? ImportJobSheet { get; set; }
 
@@ -640,7 +640,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 return false;
             }
 
-            if (!flag2 && !flag3)
+            if (!isExistingStock && !isNewStock)
             {
                 StockManager.RemoveSelection();
             }
@@ -957,8 +957,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             configuration.PipeMaxDAxis = (TxtDAxisMaxvalue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
             configuration.PipeSegmentLength = (TxtSegmentLength.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
             configuration.PipeZeroLeadInOut = ChkZeroLeadInOut.IsChecked ?? true;
-            double num2 = (TxtDAIBValue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
-            configuration.DAngleIncreaseByValue = (num2 <= 0.0) ? configuration.DAngleIncreaseByValue : num2;
+            double angleIncrease = (TxtDAIBValue.Text ?? throw new UnreachableException("Text has no value.")).Trim().ConvertToDoubleSafe();
+            configuration.DAngleIncreaseByValue = (angleIncrease <= 0.0) ? configuration.DAngleIncreaseByValue : angleIncrease;
             configuration.MergeLinesHavingSameDAngle = ChkMergeLinesHavingSameDangle.IsChecked ?? false;
             CommonEnums.EMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.EMeasurementUnit>((CmbMeasurementUnit.SelectedItem ?? throw new UnreachableException("SelectedItem has no value.")).ToString() ?? string.Empty);
             if (eMeasurementUnit != configuration.MeasurementUnit)
@@ -1207,9 +1207,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 List<double> incrementAngles = configuration.SnapPointSettings.IncrementAngles;
                 if (incrementAngles != null && incrementAngles.Count > 0)
                 {
-                    incrementAngles.Distinct().ToList().ForEach(value6 =>
+                    incrementAngles.Distinct().ToList().ForEach(trackAngle =>
                     {
-                        _ = LbIncrementTrackAngles.Items.Add(value6);
+                        _ = LbIncrementTrackAngles.Items.Add(trackAngle);
                     });
                 }
                 TxtPolarDistance.Text = configuration.SnapPointSettings.PolarDistance.RoundToSmallPrecision().ToString(CultureInfo.InvariantCulture);
@@ -1551,11 +1551,11 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             {
                 CmbThickness.ItemsSource = MaterialThicknessDataProvider.Instance.GetMaterialThicknessValues(CurrentMaterialId, CurrentMaterialTypeId);
             }
-            if (!flag2)
+            if (!isExistingStock)
             {
                 CmbThickness.SelectedIndex = 0;
             }
-            if (flag2 && CmbMaterilType.SelectedValue != null)
+            if (isExistingStock && CmbMaterilType.SelectedValue != null)
             {
                 LoadDefaultThickness();
                 CmbThickness.SelectedValue = (stockSheetInfo ?? throw new UnreachableException("stockSheetInfo has no value.")).MaterialThicknessId;
@@ -1656,7 +1656,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
             if (ChkUseOffsetFromDatabase.IsChecked == true)
             {
-                if (flag7)
+                if (areWarningsEnabled)
                 {
                     object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
                     MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, LocalizedText.GetRequired("Messages.Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
@@ -1717,8 +1717,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             if (selected != null)
             {
                 CanGenerate3DSheet = false;
-                flag2 = true;
-                flag3 = false;
+                isExistingStock = true;
+                isNewStock = false;
                 stockSheetInfo = selected;
                 TxtSheetHeight.Text = stockSheetInfo.Height.ToString(CultureInfo.CurrentCulture);
                 TxtSheetHeight.IsEnabled = false;
@@ -1864,8 +1864,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             TxtSheetHeight.IsEnabled = false;
             TxtSheetWidth.Text = stockSheetInfo.Width.ToString(CultureInfo.CurrentCulture);
             TxtSheetWidth.IsEnabled = false;
-            flag2 = false;
-            flag3 = true;
+            isExistingStock = false;
+            isNewStock = true;
             SheetCamShape = cAMShapeTool;
             CanGenerate3DSheet = true;
             Show3DSheetPreview(cAMShapeTool);
@@ -2096,7 +2096,7 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
 
             doNotShowUseManualLeadInLeadOutSettingsWarning = false;
-            if (flag7)
+            if (areWarningsEnabled)
             {
                 object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
                 MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString() ?? string.Empty, LocalizedText.GetRequired("Messages.Warning"), MessageBoxIcon.Warning).ConfigureAwait(true);
@@ -2181,8 +2181,8 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
                 }
                 if (!configuration.LastNestingShapes.IsNullOrEmpty())
                 {
-                    string? text6 = ((@class.Part as CAMShapeTool) ?? throw new UnreachableException("Part has no value.")).Data as string;
-                    NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(nestingShape2 => nestingShape2.ShapeFilePath == text6);
+                    string? partData = ((@class.Part as CAMShapeTool) ?? throw new UnreachableException("Part has no value.")).Data as string;
+                    NestingShape? nestingShape = configuration.LastNestingShapes.FirstOrDefault(nestingShape2 => nestingShape2.ShapeFilePath == partData);
                     if (nestingShape != null && nestingShape.Notes != null)
                     {
                         nestingShape.Notes.Note = singlePartInfo.ExtraInfo.Note;
@@ -2359,9 +2359,9 @@ namespace SteelsFab.CadCam.Shared.DrawingDialogs
             }
         }
 
-        public void OnPropertyChanged(string string3)
+        public void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string3));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public void Dispose()
