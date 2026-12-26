@@ -68,5 +68,7 @@
   </Target>
   <ItemGroup>
     <InternalsVisibleTo Include="SteelsFab.Tests" />
+    <InternalsVisibleTo Include="SteelsFab.Desktop.Android" />
+    <Compile Remove="Android/**" />
   </ItemGroup>
 </Project>

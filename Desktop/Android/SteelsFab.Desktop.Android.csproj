@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <RootNamespace>SteelsFab.Desktop.Mobile</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.steelsfab.app</ApplicationId>
+    <ApplicationTitle>$(ApplicationName)</ApplicationTitle>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <AndroidResource Include="../../Simulator/Android/Resources/drawable/steelsfab.png" Link="Resources/drawable/steelsfab.png" />
+    <Compile Include="../../Simulator/Android/AndroidAudioOutput.cs" Link="AndroidAudioOutput.cs" />
+    <PackageReference Include="Avalonia.Android" Version="12.2.2" />
+    <ProjectReference Include="../SteelsFab.Desktop.csproj" />
+    <InternalsVisibleTo Include="SteelsFab.Tests" />
+  </ItemGroup>
+</Project>
