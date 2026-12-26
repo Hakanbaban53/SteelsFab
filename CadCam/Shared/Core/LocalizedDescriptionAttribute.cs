@@ -6,20 +6,18 @@ using SteelsFab.CommonResources;
 
 namespace SteelsFab.CadCam.Shared.Core
 {
-    internal sealed class LocalizedDescriptionAttribute(string string1) : DescriptionAttribute
+    internal sealed class LocalizedDescriptionAttribute(string resourceKey) : DescriptionAttribute
     {
-        private readonly string text = string1;
+        public string ResourceKey { get; } = resourceKey;
 
         public override string Description
         {
             get
             {
                 ResourceManager resourceManager = DrawingPropertyText.ResourceManager;
-                return resourceManager.GetString(text, Thread.CurrentThread.CurrentUICulture)
-                    ?? throw new InvalidOperationException($"{text} has no property description.");
+                return resourceManager.GetString(ResourceKey, Thread.CurrentThread.CurrentUICulture)
+                    ?? throw new InvalidOperationException($"{ResourceKey} has no property description.");
             }
         }
-
-        public string? String1 { get; }
     }
 }

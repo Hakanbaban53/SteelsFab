@@ -3,10 +3,8 @@ using System;
 namespace SteelsFab.CadCam.Shared.Core
 {
     [AttributeUsage(AttributeTargets.All)]
-    internal sealed class IsUnsignedDoubleAttribute(bool bool0) : Attribute
+    internal sealed class IsUnsignedDoubleAttribute(bool isUnsignedDouble) : Attribute
     {
-        public bool IsUnsignedDouble { get; } = bool0;
-
-        public bool Bool0 { get; }
+        public bool IsUnsignedDouble { get; } = isUnsignedDouble;
     }
 }
