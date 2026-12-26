@@ -16,15 +16,15 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class FlyCutCommand(CommonEnums.FlyCutAxisOption flyCutAxisOption1) : BaseCommand
+    internal class FlyCutCommand(CommonEnums.FlyCutAxisOption axisOption) : BaseCommand
     {
-        private readonly CommonEnums.FlyCutAxisOption flyCutAxisOption_0 = flyCutAxisOption1;
+        private readonly CommonEnums.FlyCutAxisOption axis = axisOption;
 
         public override void Execute()
         {
             if (CanExecute())
             {
-                Method0();
+                ApplyFlyCut();
                 CurrentCanvas.SetCommand(new NoneCommand());
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -35,289 +35,289 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CurrentCanvas != null && CurrentCanvas.DataModel.ActiveDrawingObjects.Count > 0;
         }
 
-        private void Method0()
+        private void ApplyFlyCut()
         {
-            CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-            wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            bool flag = false;
-            List<IDrawObject> activeDrawingObjects = wPFCamCanvas.DataModel.ActiveDrawingObjects;
-            foreach (CAMShapeTool item in activeDrawingObjects.Cast<CAMShapeTool>())
+            CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
+            camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            bool hasEdges = false;
+            List<IDrawObject> activeDrawingObjects = camCanvas.DataModel.ActiveDrawingObjects;
+            foreach (CAMShapeTool camShape in activeDrawingObjects.Cast<CAMShapeTool>())
             {
-                List<List<IDrawObject>>? list = Method_1(item, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_);
-                if (!list.IsNullOrEmpty() && (!list[0].IsNullOrEmpty() || !list[1].IsNullOrEmpty()))
+                List<List<IDrawObject>>? splitEdges = CollectRectangleEdges(camShape, out Dictionary<CloseShapeTool, List<IDrawObject>> edgesByContour);
+                if (!splitEdges.IsNullOrEmpty() && (!splitEdges[0].IsNullOrEmpty() || !splitEdges[1].IsNullOrEmpty()))
                 {
-                    List<IDrawObject> list_ = list[0];
-                    Method2(list_);
-                    flag = true;
-                    List<CloseShapeTool> ienumerable_ = Method6(list_);
-                    if (ienumerable_.IsNullOrEmpty())
+                    List<IDrawObject> firstPass = splitEdges[0];
+                    SetCutEdgesAtMidPoints(firstPass);
+                    hasEdges = true;
+                    List<CloseShapeTool> firstContours = MergeCollinearLines(firstPass);
+                    if (firstContours.IsNullOrEmpty())
                     {
                         return;
                     }
-                    List<CloseShapeTool> closeShapes = [];
-                    closeShapes = (flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, ienumerable_) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, ienumerable_);
-                    List<IDrawObject> drawObjects = list[1];
-                    Method2(drawObjects);
-                    flag = true;
-                    List<CloseShapeTool> otherCloseShapes = Method6(drawObjects);
-                    if (otherCloseShapes.IsNullOrEmpty())
+                    List<CloseShapeTool> orderedContours = [];
+                    orderedContours = (axis != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, firstContours) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, firstContours);
+                    List<IDrawObject> secondPass = splitEdges[1];
+                    SetCutEdgesAtMidPoints(secondPass);
+                    hasEdges = true;
+                    List<CloseShapeTool> secondContours = MergeCollinearLines(secondPass);
+                    if (secondContours.IsNullOrEmpty())
                     {
                         return;
                     }
-                    if (flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection)
+                    if (axis != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection)
                     {
-                        List<CloseShapeTool> collection = CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Negetive, otherCloseShapes);
-                        closeShapes.AddRange(collection);
+                        List<CloseShapeTool> secondOrdered = CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Negetive, secondContours);
+                        orderedContours.AddRange(secondOrdered);
                     }
                     else
                     {
-                        List<CloseShapeTool> collection2 = CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, otherCloseShapes);
-                        closeShapes.AddRange(collection2);
+                        List<CloseShapeTool> secondOrdered = CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, secondContours);
+                        orderedContours.AddRange(secondOrdered);
                     }
-                    PerformManualCutOnEachElligibleShapes(closeShapes, dictionary_);
+                    PerformManualCutOnEachElligibleShapes(orderedContours, edgesByContour);
                 }
             }
-            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            wPFCamCanvas.DoInvalidate();
-            if (!flag)
+            camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            camCanvas.DoInvalidate();
+            if (!hasEdges)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("NO_SHAPE_FOUND_FLYCUT"), CommonFunction.GetUIMessage("NO_SHAPE_FOUND"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
             }
         }
 
-        private List<List<IDrawObject>>? Method_1(CAMShapeTool camShape, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
+        private List<List<IDrawObject>>? CollectRectangleEdges(CAMShapeTool camShape, out Dictionary<CloseShapeTool, List<IDrawObject>> edgesByContour)
         {
-            dictionary_0 = [];
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
+            edgesByContour = [];
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             if (camShape.CAMShapeParam.ClosedShapeInnerObjects.Count == 0)
             {
                 return null;
             }
-            List<IDrawObject> list = [];
-            List<IDrawObject> drawObjects = [];
-            List<List<IDrawObject>> otherDrawObjects = [list, drawObjects];
-            List<List<IDrawObject>> result = otherDrawObjects;
+            List<IDrawObject> firstPass = [];
+            List<IDrawObject> secondPass = [];
+            List<List<IDrawObject>> passes = [firstPass, secondPass];
+            List<List<IDrawObject>> passList = passes;
             List<CloseShapeTool> closedShapeInnerObjects = camShape.CAMShapeParam.ClosedShapeInnerObjects;
-            foreach (CloseShapeTool item in closedShapeInnerObjects)
+            foreach (CloseShapeTool contour in closedShapeInnerObjects)
             {
-                if (item.IsCircle)
+                if (contour.IsCircle)
                 {
                     continue;
                 }
-                LeadPoint? leadPoint = (wPFCamCanvas ?? throw new UnreachableException("wPFCamCanvas has no value.")).ToolPath.FindLeadPoint(item);
-                if (leadPoint != null || !item.CloseShapeParam.DrawingObjects.TrueForAll(drawObject => drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.None) || !ShapeHelper.IsRectangleOfLines(item.CloseShapeParam.DrawingObjects))
+                LeadPoint? leadPoint = (camCanvas ?? throw new UnreachableException("camCanvas has no value.")).ToolPath.FindLeadPoint(contour);
+                if (leadPoint != null || !contour.CloseShapeParam.DrawingObjects.TrueForAll(drawObject => drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.None) || !ShapeHelper.IsRectangleOfLines(contour.CloseShapeParam.DrawingObjects))
                 {
                     continue;
                 }
-                List<List<IDrawObject>>? thirdDrawObjects = Method3(flyCutAxisOption_0, item.CloseShapeParam.DrawingObjects);
-                if (!thirdDrawObjects.IsNullOrEmpty())
+                List<List<IDrawObject>>? contourPasses = SplitByDirection(axis, contour.CloseShapeParam.DrawingObjects);
+                if (!contourPasses.IsNullOrEmpty())
                 {
-                    List<IDrawObject>? fourthDrawObjects = thirdDrawObjects.FirstOrDefault();
-                    if (fourthDrawObjects != null)
+                    List<IDrawObject>? contourFirstPass = contourPasses.FirstOrDefault();
+                    if (contourFirstPass != null)
                     {
-                        list.AddRange(fourthDrawObjects);
+                        firstPass.AddRange(contourFirstPass);
                     }
-                    List<IDrawObject>? list6 = (thirdDrawObjects.Count > 1) ? thirdDrawObjects[1] : null;
-                    if (list6 != null)
+                    List<IDrawObject>? contourSecondPass = (contourPasses.Count > 1) ? contourPasses[1] : null;
+                    if (contourSecondPass != null)
                     {
-                        drawObjects.AddRange(list6);
+                        secondPass.AddRange(contourSecondPass);
                     }
-                    dictionary_0.Add(item, [.. (fourthDrawObjects ?? throw new UnreachableException("list5 has no value.")).Union(list6 ?? throw new UnreachableException("list6 has no value."))]);
+                    edgesByContour.Add(contour, [.. (contourFirstPass ?? throw new UnreachableException("list5 has no value.")).Union(contourSecondPass ?? throw new UnreachableException("contourSecondPass has no value."))]);
                 }
             }
-            return result;
+            return passList;
         }
 
-        private void Method2(List<IDrawObject> drawObjects)
+        private void SetCutEdgesAtMidPoints(List<IDrawObject> drawObjects)
         {
-            foreach (IDrawObject item in drawObjects.ToList())
+            foreach (IDrawObject edge in drawObjects.ToList())
             {
-                UnitPoint midPoint = ShapeHelper.GetMidPoint(item);
-                Method7(midPoint);
+                UnitPoint midPoint = ShapeHelper.GetMidPoint(edge);
+                SetCutEdgeAt(midPoint);
             }
         }
 
-        private static List<List<IDrawObject>>? Method3(CommonEnums.FlyCutAxisOption flyCutAxisOption, List<IDrawObject> drawingObjects)
+        private static List<List<IDrawObject>>? SplitByDirection(CommonEnums.FlyCutAxisOption axis, List<IDrawObject> drawingObjects)
         {
-            IEnumerable<LineTool> enumerable = drawingObjects.Where(drawObject => !drawObject.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
-            if (enumerable.IsNullOrEmpty())
+            IEnumerable<LineTool> lines = drawingObjects.Where(drawObject => !drawObject.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
+            if (lines.IsNullOrEmpty())
             {
                 return null;
             }
-            List<IDrawObject> list = [];
-            List<IDrawObject> drawObjects = [];
-            List<List<IDrawObject>> otherDrawObjects = [list, drawObjects];
-            List<List<IDrawObject>> result = otherDrawObjects;
-            switch (flyCutAxisOption)
+            List<IDrawObject> firstPass = [];
+            List<IDrawObject> secondPass = [];
+            List<List<IDrawObject>> passes = [firstPass, secondPass];
+            List<List<IDrawObject>> passList = passes;
+            switch (axis)
             {
                 case CommonEnums.FlyCutAxisOption.XAxisCuttingDirection:
                     {
-                        IOrderedEnumerable<LineTool> iorderedEnumerable_2 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 0.0)
-                                                                            orderby lineTool_1.LineParam.StartPoint.X
-                                                                            select lineTool_1;
-                        list.AddRange(iorderedEnumerable_2);
-                        IOrderedEnumerable<LineTool> collection3 = from lineTool_1 in enumerable
-                                                                   where !iorderedEnumerable_2.Contains(lineTool_1) && ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 180.0)
-                                                                   orderby lineTool_1.LineParam.StartPoint.X descending
-                                                                   select lineTool_1;
-                        list.AddRange(collection3);
-                        IOrderedEnumerable<LineTool> iorderedEnumerable_3 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 90.0)
-                                                                            orderby lineTool_1.LineParam.StartPoint.Y
-                                                                            select lineTool_1;
-                        drawObjects.AddRange(iorderedEnumerable_3);
-                        IOrderedEnumerable<LineTool> collection4 = from lineTool_1 in enumerable
-                                                                   where !iorderedEnumerable_3.Contains(lineTool_1) && ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 270.0)
-                                                                   orderby lineTool_1.LineParam.StartPoint.Y descending
-                                                                   select lineTool_1;
-                        drawObjects.AddRange(collection4);
+                        IOrderedEnumerable<LineTool> rightward = from line in lines
+                                                                 where ShapeHelper.IsSameAngle(line.LineParam.Angle, 0.0)
+                                                                 orderby line.LineParam.StartPoint.X
+                                                                 select line;
+                        firstPass.AddRange(rightward);
+                        IOrderedEnumerable<LineTool> leftward = from line in lines
+                                                                where !rightward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 180.0)
+                                                                orderby line.LineParam.StartPoint.X descending
+                                                                select line;
+                        firstPass.AddRange(leftward);
+                        IOrderedEnumerable<LineTool> upward = from line in lines
+                                                              where ShapeHelper.IsSameAngle(line.LineParam.Angle, 90.0)
+                                                              orderby line.LineParam.StartPoint.Y
+                                                              select line;
+                        secondPass.AddRange(upward);
+                        IOrderedEnumerable<LineTool> downward = from line in lines
+                                                                where !upward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 270.0)
+                                                                orderby line.LineParam.StartPoint.Y descending
+                                                                select line;
+                        secondPass.AddRange(downward);
                         break;
                     }
                 case CommonEnums.FlyCutAxisOption.YAxisCuttingDirection:
                     {
-                        IOrderedEnumerable<LineTool> iorderedEnumerable_0 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 90.0)
-                                                                            orderby lineTool_1.LineParam.StartPoint.Y
-                                                                            select lineTool_1;
-                        list.AddRange(iorderedEnumerable_0);
-                        IOrderedEnumerable<LineTool> collection = from lineTool_1 in enumerable
-                                                                  where !iorderedEnumerable_0.Contains(lineTool_1) && ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 270.0)
-                                                                  orderby lineTool_1.LineParam.StartPoint.Y descending
-                                                                  select lineTool_1;
-                        list.AddRange(collection);
-                        IOrderedEnumerable<LineTool> iorderedEnumerable_1 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 0.0)
-                                                                            orderby lineTool_1.LineParam.StartPoint.X
-                                                                            select lineTool_1;
-                        drawObjects.AddRange(iorderedEnumerable_1);
-                        IOrderedEnumerable<LineTool> collection2 = from lineTool_1 in enumerable
-                                                                   where !iorderedEnumerable_1.Contains(lineTool_1) && ShapeHelper.IsSameAngle(lineTool_1.LineParam.Angle, 180.0)
-                                                                   orderby lineTool_1.LineParam.StartPoint.X descending
-                                                                   select lineTool_1;
-                        drawObjects.AddRange(collection2);
+                        IOrderedEnumerable<LineTool> upward = from line in lines
+                                                              where ShapeHelper.IsSameAngle(line.LineParam.Angle, 90.0)
+                                                              orderby line.LineParam.StartPoint.Y
+                                                              select line;
+                        firstPass.AddRange(upward);
+                        IOrderedEnumerable<LineTool> downward = from line in lines
+                                                                where !upward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 270.0)
+                                                                orderby line.LineParam.StartPoint.Y descending
+                                                                select line;
+                        firstPass.AddRange(downward);
+                        IOrderedEnumerable<LineTool> rightward = from line in lines
+                                                                 where ShapeHelper.IsSameAngle(line.LineParam.Angle, 0.0)
+                                                                 orderby line.LineParam.StartPoint.X
+                                                                 select line;
+                        secondPass.AddRange(rightward);
+                        IOrderedEnumerable<LineTool> leftward = from line in lines
+                                                                where !rightward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 180.0)
+                                                                orderby line.LineParam.StartPoint.X descending
+                                                                select line;
+                        secondPass.AddRange(leftward);
                         break;
                     }
                 case CommonEnums.FlyCutAxisOption.Cancel:
                 default:
                     break;
             }
-            return result;
+            return passList;
         }
 
-        private static List<CloseShapeTool> Method6(List<IDrawObject> drawObjects)
+        private static List<CloseShapeTool> MergeCollinearLines(List<IDrawObject> edges)
         {
-            List<CloseShapeTool> list = [];
+            List<CloseShapeTool> contours = [];
             try
             {
-                for (int i = 0; i < drawObjects.Count; i++)
+                for (int i = 0; i < edges.Count; i++)
                 {
-                    int nextIndex = ShapeHelper.GetNextIndex(i, drawObjects.Count);
-                    LineTool lineTool = (LineTool)drawObjects[i];
-                    LineTool line = (LineTool)drawObjects[nextIndex];
-                    bool flag = ShapeHelper.IsObjectsConnected(lineTool, line, bool0: false, bool1: true);
-                    int num = i + 1;
-                    List<IDrawObject> otherDrawObjects = [];
-                    while (flag && lineTool.LineParam.Angle.EqualsInPrecision(line.LineParam.Angle, 0.1))
+                    int nextIndex = ShapeHelper.GetNextIndex(i, edges.Count);
+                    LineTool current = (LineTool)edges[i];
+                    LineTool next = (LineTool)edges[nextIndex];
+                    bool isConnected = ShapeHelper.IsObjectsConnected(current, next, bool0: false, bool1: true);
+                    int following = i + 1;
+                    List<IDrawObject> run = [];
+                    while (isConnected && current.LineParam.Angle.EqualsInPrecision(next.LineParam.Angle, 0.1))
                     {
-                        otherDrawObjects.Add(lineTool);
-                        lineTool = line;
-                        num++;
-                        if (num < drawObjects.Count)
+                        run.Add(current);
+                        current = next;
+                        following++;
+                        if (following < edges.Count)
                         {
-                            line = (LineTool)drawObjects[num];
-                            if (!(flag = ShapeHelper.IsObjectsConnected(lineTool, line, bool0: false, bool1: true)))
+                            next = (LineTool)edges[following];
+                            if (!(isConnected = ShapeHelper.IsObjectsConnected(current, next, bool0: false, bool1: true)))
                             {
-                                otherDrawObjects.Add(lineTool);
-                                i = num - 1;
+                                run.Add(current);
+                                i = following - 1;
                                 break;
                             }
                             continue;
                         }
-                        otherDrawObjects.Add(lineTool);
-                        i = num - 1;
+                        run.Add(current);
+                        i = following - 1;
                         break;
                     }
-                    if (!otherDrawObjects.IsNullOrEmpty())
+                    if (!run.IsNullOrEmpty())
                     {
-                        CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, otherDrawObjects)
+                        CloseShapeTool runContour = CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, run)
                             ?? throw new InvalidOperationException("A fly-cut contour must contain drawing objects.");
-                        closeShapeTool.UpdateLocation();
-                        closeShapeTool.UpdateMeasurementsAndLocation();
-                        list.Add(closeShapeTool);
+                        runContour.UpdateLocation();
+                        runContour.UpdateMeasurementsAndLocation();
+                        contours.Add(runContour);
                     }
                     else
                     {
-                        CloseShapeTool closeShapeFromDrawObject = CloseShapeTool.CreateCloseShapeFromDrawObject(lineTool);
-                        closeShapeFromDrawObject.UpdateLocation();
-                        closeShapeFromDrawObject.UpdateMeasurementsAndLocation();
-                        list.Add(closeShapeFromDrawObject);
+                        CloseShapeTool singleContour = CloseShapeTool.CreateCloseShapeFromDrawObject(current);
+                        singleContour.UpdateLocation();
+                        singleContour.UpdateMeasurementsAndLocation();
+                        contours.Add(singleContour);
                     }
                 }
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
-            return list;
+            return contours;
         }
 
-        private void Method7(UnitPoint unitPoint)
+        private void SetCutEdgeAt(UnitPoint point)
         {
-            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
+            if (CurrentCanvas is not CamCanvas camCanvas)
             {
                 return;
             }
 
             try
             {
-                ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint);
-                if (@class == null)
+                ShapeFinder.ShapeHit? borderHit = ShapeFinder.FindBorderHit(camCanvas, point);
+                if (borderHit == null)
                 {
                     return;
                 }
-                double num = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
-                if (num > 3.0)
+                double hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
+                if (hitWidth > 3.0)
                 {
-                    num = 3.0;
+                    hitWidth = 3.0;
                 }
-                ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, unitPoint, wPFCamCanvas, null, num, bool_0: false);
-                if (class2 == null || class2.Int32_0 < 0)
-                {
-                    return;
-                }
-                CloseShapeTool closeShapeTool_ = class2.CloseShapeTool_0;
-                if (closeShapeTool_ == null)
+                ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(borderHit, point, camCanvas, null, hitWidth, bool_0: false);
+                if (segmentHit == null || segmentHit.Int32_0 < 0)
                 {
                     return;
                 }
-                if (Method10(closeShapeTool_))
-                {
-                    wPFCamCanvas.DoInvalidate();
-                    return;
-                }
-                IDrawObject idrawObject_ = closeShapeTool_.CloseShapeParam.DrawingObjects[class2.Int32_0];
-                if (!CutEdgeNotCutEdgeHelper.CanSetMode(idrawObject_))
+                CloseShapeTool contour = segmentHit.CloseShapeTool_0;
+                if (contour == null)
                 {
                     return;
                 }
-                List<IDrawObject> list = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
-                if (!CutEdgeNotCutEdgeHelper.SetCutEdge(idrawObject_, closeShapeTool_))
+                if (HasTransition(contour))
                 {
-                    closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
-                    closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(list);
-                    closeShapeTool_.InvalidateContourRegion();
+                    camCanvas.DoInvalidate();
                     return;
                 }
-                @class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
-                CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
-                List<IUndoRedoBase> undoRedoBases = [new UndoRedoCutEdgeNotCutEdge(cAMShapeTool_.UniqueID, closeShapeTool_.Id, list)];
+                IDrawObject segment = contour.CloseShapeParam.DrawingObjects[segmentHit.Int32_0];
+                if (!CutEdgeNotCutEdgeHelper.CanSetMode(segment))
+                {
+                    return;
+                }
+                List<IDrawObject> originalSegments = contour.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
+                if (!CutEdgeNotCutEdgeHelper.SetCutEdge(segment, contour))
+                {
+                    contour.CloseShapeParam.DrawingObjects.Clear();
+                    contour.CloseShapeParam.DrawingObjects.AddRange(originalSegments);
+                    contour.InvalidateContourRegion();
+                    return;
+                }
+                borderHit.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
+                CAMShapeTool camShape = segmentHit.CAMShapeTool_0;
+                List<IUndoRedoBase> undoRedoBases = [new UndoRedoCutEdgeNotCutEdge(camShape.UniqueID, contour.Id, originalSegments)];
                 List<IUndoRedoBase> otherUndoRedoBases = undoRedoBases;
                 if (otherUndoRedoBases != null)
                 {
                     if (otherUndoRedoBases.Count == 1)
                     {
-                        wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCutEdgeNotCutEdge(cAMShapeTool_.UniqueID, closeShapeTool_.Id, list));
+                        camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCutEdgeNotCutEdge(camShape.UniqueID, contour.Id, originalSegments));
                     }
                     else if (otherUndoRedoBases.Count > 1)
                     {
@@ -327,95 +327,95 @@ namespace SteelsFab.CadCam.CAM.Commands
                             IUndoRedoBase undoRedoBase = otherUndoRedoBases[i];
                             if (undoRedoBase != null)
                             {
-                                wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBase);
+                                camCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBase);
                             }
                         }
                         CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                     }
                 }
-                cAMShapeTool_.InvalidateOverlayGeometry();
+                camShape.InvalidateOverlayGeometry();
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
-            wPFCamCanvas.DoInvalidate();
+            camCanvas.DoInvalidate();
         }
 
-        private static bool Method10(CloseShapeTool closeShape)
+        private static bool HasTransition(CloseShapeTool closeShape)
         {
             return LeadPoint.HasSideAndBevelTransition(closeShape);
         }
 
-        public void PerformManualCutOnEachElligibleShapes(IReadOnlyList<CloseShapeTool> closeShapes, Dictionary<CloseShapeTool, List<IDrawObject>> dictionary0)
+        public void PerformManualCutOnEachElligibleShapes(IReadOnlyList<CloseShapeTool> closeShapes, Dictionary<CloseShapeTool, List<IDrawObject>> edgesByContour)
         {
             if (closeShapes.IsNullOrEmpty())
             {
                 return;
             }
-            ArgumentNullException.ThrowIfNull(dictionary0);
+            ArgumentNullException.ThrowIfNull(edgesByContour);
             try
             {
-                CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
-                wPFCamCanvas.MCurrentShape = CommonEnums.EShape.LeadInLeadOut;
+                CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
+                camCanvas.MCurrentShape = CommonEnums.EShape.LeadInLeadOut;
                 Configuration configuration = Configuration.GetConfiguration();
                 bool pipeZeroLeadInOut = configuration.PipeZeroLeadInOut;
                 configuration.PipeZeroLeadInOut = true;
-                LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
-                bool flag = false;
-                HashSet<CloseShapeTool> hashSet = [];
-                foreach (CloseShapeTool item in closeShapes)
+                LeadHelper.InitializeLeadValidationParameters(camCanvas);
+                bool anyLeadAdded = false;
+                HashSet<CloseShapeTool> cutContours = [];
+                foreach (CloseShapeTool contour in closeShapes)
                 {
-                    if (item.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.EShape.Line } lineTool)
+                    if (contour.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.EShape.Line } line)
                     {
-                        UnitPoint midPoint = ShapeHelper.GetMidPoint(lineTool);
-                        ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, midPoint, bool_0: false, bool_1: true);
-                        if (@class == null)
+                        UnitPoint midPoint = ShapeHelper.GetMidPoint(line);
+                        ShapeFinder.ShapeHit? borderHit = ShapeFinder.FindBorderHit(camCanvas, midPoint, bool_0: false, bool_1: true);
+                        if (borderHit == null)
                         {
                             return;
                         }
-                        CloseShapeTool closeShapeTool = @class.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.");
-                        if (!hashSet.Contains(@class.IDrawObject_0))
+                        CloseShapeTool hitContour = borderHit.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.");
+                        if (!cutContours.Contains(borderHit.IDrawObject_0))
                         {
-                            _ = hashSet.Add(closeShapeTool);
+                            _ = cutContours.Add(hitContour);
                         }
-                        bool boolean_ = @class.Boolean_0;
-                        IDrawObject iDrawObject_ = @class.IDrawObject_0;
-                        CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
-                        Smethod0(closeShapeTool, dictionary0, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
-                        lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
-                        item.CloseShapeParam.DrawingObjects.ForEach(drawObject =>
+                        bool isInside = borderHit.Boolean_0;
+                        IDrawObject hitObject = borderHit.IDrawObject_0;
+                        CAMShapeTool camShape = borderHit.CAMShapeTool_0;
+                        SetEdgeModes(hitContour, edgesByContour, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                        line.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
+                        contour.CloseShapeParam.DrawingObjects.ForEach(drawObject =>
                         {
                             drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                         });
-                        _ = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, midPoint);
+                        _ = camCanvas.ToolPath.FindLeadPointIndex(hitObject, midPoint);
                         LeadHelper.SetLeadValidationParameters();
-                        flag = LeadHelper.TryAddLeadPointAt(iDrawObject_, cAMShapeTool_, midPoint, wPFCamCanvas, boolean_);
+                        anyLeadAdded = LeadHelper.TryAddLeadPointAt(hitObject, camShape, midPoint, camCanvas, isInside);
                     }
                 }
-                foreach (CloseShapeTool closeShape in hashSet)
+                foreach (CloseShapeTool closeShape in cutContours)
                 {
-                    Smethod0(closeShape, dictionary0, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
+                    SetEdgeModes(closeShape, edgesByContour, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                 }
-                if (!flag && !CAxisHelper.GetCAxisStatus())
+                if (!anyLeadAdded && !CAxisHelper.GetCAxisStatus())
                 {
-                    CAxisHelper.ShowInvalidCAxisWarningMessage(wPFCamCanvas);
+                    CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
                 }
                 configuration.PipeZeroLeadInOut = pipeZeroLeadInOut;
                 LeadHelper.ShowLeadDistortionWarning();
             }
-            catch (Exception exception_) when (ErrorPolicy.IsRecoverable(exception_))
+            catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
             {
-                ExceptionHelper.LogError(exception_);
+                ExceptionHelper.LogError(exception);
             }
         }
 
-        private static void Smethod0(CloseShapeTool closeShape, Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode)
+        private static void SetEdgeModes(CloseShapeTool closeShape, Dictionary<CloseShapeTool, List<IDrawObject>> edgesByContour, CommonEnums.CutEdgeNotCutEdgeMode mode)
         {
-            List<IDrawObject> list = dictionary_0[closeShape];
-            foreach (IDrawObject item in list)
+            List<IDrawObject> edges = edgesByContour[closeShape];
+            foreach (IDrawObject edge in edges)
             {
-                item.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, cutEdgeNotCutEdgeMode);
+                edge.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, mode);
             }
         }
 
