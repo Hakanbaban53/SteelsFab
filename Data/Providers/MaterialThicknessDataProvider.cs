@@ -46,26 +46,26 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Filters the editable thickness view to the given material and type.</summary>
-        public DataView GetMaterialThicknesses(int int2, int int3)
+        public DataView GetMaterialThicknesses(int filterMaterialId, int filterMaterialTypeId)
         {
-            materialId = int2;
-            materialTypeId = int3;
+            materialId = filterMaterialId;
+            materialTypeId = filterMaterialTypeId;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
-            defaultView.RowFilter = FormattableString.Invariant($"MaterialId={int2} AND MaterialTypeId={int3}");
+            defaultView.RowFilter = FormattableString.Invariant($"MaterialId={filterMaterialId} AND MaterialTypeId={filterMaterialTypeId}");
             return defaultView;
         }
 
         /// <summary>Filters the editable thickness view to the given material.</summary>
-        public DataView? GetMaterialThicknesses(int int2)
+        public DataView? GetMaterialThicknesses(int filterMaterialId)
         {
-            if (int2 < 0)
+            if (filterMaterialId < 0)
             {
                 return null;
             }
-            materialId = int2;
+            materialId = filterMaterialId;
             materialTypeId = -1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
-            defaultView.RowFilter = FormattableString.Invariant($"MaterialId={int2}");
+            defaultView.RowFilter = FormattableString.Invariant($"MaterialId={filterMaterialId}");
             defaultView.Sort = "Thickness Asc";
             return defaultView;
         }
@@ -91,9 +91,9 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Gets the distinct thickness values for the specified material.</summary>
-        public Dictionary<int, double> GetMaterialThicknessValues(int int2)
+        public Dictionary<int, double> GetMaterialThicknessValues(int filterMaterialId)
         {
-            return ReadThicknesses(GetMaterialThicknesses(int2), uniqueValues: true);
+            return ReadThicknesses(GetMaterialThicknesses(filterMaterialId), uniqueValues: true);
         }
 
         /// <summary>Gets the value of the selected thickness, if it exists.</summary>

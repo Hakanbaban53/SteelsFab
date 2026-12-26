@@ -2475,8 +2475,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return lines;
                     }
                     _ = double.TryParse(line[0], out double result);
-                    _ = double.TryParse(line[1], out double result2);
-                    if (result == 0.0 && result2 == 0.0)
+                    _ = double.TryParse(line[1], out double secondValue);
+                    if (result == 0.0 && secondValue == 0.0)
                     {
                         if (line.Count > 2)
                         {
@@ -2507,7 +2507,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return list;
             }
-            List<string> list2 = [];
+            List<string> programLines = [];
             for (int i = 0; i < list.Count; i++)
             {
                 string text = list[i];
@@ -2521,20 +2521,20 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (num == 0.0)
                         {
                             string item = $"{array[0]}#+0+0";
-                            list2.Add(item);
+                            programLines.Add(item);
                         }
                         else
                         {
-                            list2.Add(text);
+                            programLines.Add(text);
                         }
                     }
                 }
                 else
                 {
-                    list2.Add(text);
+                    programLines.Add(text);
                 }
             }
-            return list2;
+            return programLines;
         }
 
         private static List<string> RoundSmallMoves(List<string> lines)
@@ -2564,13 +2564,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     _ = double.TryParse(line[1], out double tilt);
                     string empty = (array.Length > 1) ? array[1] : string.Empty;
                     bool flag = Math.Abs(result) > 0.0 && Math.Abs(result) < essiCodeXYTolerance;
-                    bool flag2 = Math.Abs(tilt) > 0.0 && Math.Abs(tilt) < essiCodeXYTolerance;
-                    if (!flag && !flag2)
+                    bool tiltIsSmall = Math.Abs(tilt) > 0.0 && Math.Abs(tilt) < essiCodeXYTolerance;
+                    if (!flag && !tiltIsSmall)
                     {
                         list.Add(text);
                         continue;
                     }
-                    if (flag2)
+                    if (tiltIsSmall)
                     {
                         tilt = 0.0;
                     }
@@ -2592,32 +2592,32 @@ namespace SteelsFab.CadCam.CAM.Commands
                     list.Add(text);
                     continue;
                 }
-                List<string> list3 = ESSIImportExport.ReadLine(text);
-                if (list3.Count > 1)
+                List<string> moveValues = ESSIImportExport.ReadLine(text);
+                if (moveValues.Count > 1)
                 {
-                    _ = double.TryParse(list3[0], out double result);
-                    _ = double.TryParse(list3[1], out double result2);
-                    bool flag3 = Math.Abs(result) > 0.0 && Math.Abs(result) < essiCodeXYTolerance;
-                    bool flag4 = Math.Abs(result2) > 0.0 && Math.Abs(result2) < essiCodeXYTolerance;
-                    if (!flag3 && !flag4)
+                    _ = double.TryParse(moveValues[0], out double result);
+                    _ = double.TryParse(moveValues[1], out double secondMove);
+                    bool isFirstSmall = Math.Abs(result) > 0.0 && Math.Abs(result) < essiCodeXYTolerance;
+                    bool isSecondSmall = Math.Abs(secondMove) > 0.0 && Math.Abs(secondMove) < essiCodeXYTolerance;
+                    if (!isFirstSmall && !isSecondSmall)
                     {
                         list.Add(text);
                         continue;
                     }
-                    if (flag4)
+                    if (isSecondSmall)
                     {
-                        result2 = 0.0;
+                        secondMove = 0.0;
                     }
-                    if (flag3)
+                    if (isFirstSmall)
                     {
                         result = 0.0;
                     }
-                    if (list3.Count > 2)
+                    if (moveValues.Count > 2)
                     {
                         list.Add(text);
                         continue;
                     }
-                    string formattedStringV2 = ESSIImportExport.GetFormattedStringV1(result, result2, string.Empty);
+                    string formattedStringV2 = ESSIImportExport.GetFormattedStringV1(result, secondMove, string.Empty);
                     list.Add(formattedStringV2);
                 }
                 else
@@ -2670,8 +2670,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         };
                         CAngleData cAngleData4 = cAngleData3;
                         num = ESSIImportExport.ExtractCAngleFromEssiCode(array[1]);
-                        string[] array2 = array[0].Split(['+', '-'], StringSplitOptions.RemoveEmptyEntries);
-                        switch (array2.Length)
+                        string[] moveParts = array[0].Split(['+', '-'], StringSplitOptions.RemoveEmptyEntries);
+                        switch (moveParts.Length)
                         {
                             case 4:
                                 cAngleData4.StartAngle = cAngleData?.EndAngle ?? cAngleData2.EndAngle;
@@ -2722,7 +2722,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double endAngle = angle.EndAngle;
                 string text = lines[index];
                 string[] array = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
-                string text2 = (array.Length > 1) ? array[0] : string.Empty;
+                string prefix = (array.Length > 1) ? array[0] : string.Empty;
                 List<string> list = ESSIImportExport.ReadLine(array[0]);
                 bool flag = list.Count > 2;
                 double num = 999.0;
@@ -2732,11 +2732,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (flag)
                 {
-                    _ = string.Concat(text2.Skip(2));
+                    _ = string.Concat(prefix.Skip(2));
                 }
                 string arg = (endAngle >= 0.0) ? ("+" + endAngle) : endAngle.ToString(CultureInfo.CurrentCulture);
                 string arg2 = (num >= 0.0) ? ("+" + num) : num.ToString(CultureInfo.CurrentCulture);
-                text = $"{text2}#{arg}{arg2}";
+                text = $"{prefix}#{arg}{arg2}";
                 lines[index] = text;
             }
         }

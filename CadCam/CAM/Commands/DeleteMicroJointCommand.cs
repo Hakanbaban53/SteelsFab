@@ -86,40 +86,40 @@ namespace SteelsFab.CadCam.CAM.Commands
                     continue;
                 }
                 List<IDrawObject> otherDrawObjects = [];
-                int num2 = num;
+                int previousIndex = num;
                 IDrawObject drawObject = drawObjects[num];
                 if (MicroJointHelper.IsMicroJointUsedForBevel(drawObject))
                 {
                     return;
                 }
                 otherDrawObjects.Add(drawObject);
-                int num3 = -1;
+                int candidateIndex = -1;
                 bool flag = true;
                 while (flag)
                 {
-                    if (num3 != -1)
+                    if (candidateIndex != -1)
                     {
-                        num = num3;
-                        otherDrawObjects.Insert(0, drawObjects[num3]);
+                        num = candidateIndex;
+                        otherDrawObjects.Insert(0, drawObjects[candidateIndex]);
                     }
-                    num3 = ShapeHelper.GetPreviousIndex(num, drawObjects.Count);
-                    if (drawObjects[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
+                    candidateIndex = ShapeHelper.GetPreviousIndex(num, drawObjects.Count);
+                    if (drawObjects[candidateIndex].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         flag = false;
                     }
                 }
-                num3 = -1;
-                num = num2;
+                candidateIndex = -1;
+                num = previousIndex;
                 flag = true;
                 while (flag)
                 {
-                    if (num3 != -1)
+                    if (candidateIndex != -1)
                     {
-                        num = num3;
-                        otherDrawObjects.Add(drawObjects[num3]);
+                        num = candidateIndex;
+                        otherDrawObjects.Add(drawObjects[candidateIndex]);
                     }
-                    num3 = ShapeHelper.GetNextIndex(num, drawObjects.Count);
-                    if (drawObjects[num3].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
+                    candidateIndex = ShapeHelper.GetNextIndex(num, drawObjects.Count);
+                    if (drawObjects[candidateIndex].OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         flag = false;
                     }

@@ -50,8 +50,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     firstHit = hits[0].IntersectingPoint;
                     lastHit = hits[^1].IntersectingPoint;
                 }
-                List<IDrawObject> edges = ConnectPartCommandHelper.UpdateCloseShape(firstResult.OuterCloseShapeDrawObjects, connection.ShapeData1.RequireEffectiveObject1(), connection.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, firstHit, bool0: true, ref connection);
-                List<IDrawObject> secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, lastHit, bool0: false, ref connection);
+                List<IDrawObject> edges = ConnectPartCommandHelper.UpdateCloseShape(firstResult.OuterCloseShapeDrawObjects, connection.ShapeData1.RequireEffectiveObject1(), connection.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, firstHit, includeArcs: true, ref connection);
+                List<IDrawObject> secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, lastHit, includeArcs: false, ref connection);
                 edges.AddRange(secondEdges);
                 edges.Add(connectionLine);
                 edges.Add(connectionLine2);

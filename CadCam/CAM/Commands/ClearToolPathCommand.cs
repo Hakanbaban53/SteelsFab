@@ -37,10 +37,10 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
-            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, number7, flag9) =>
+            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, sheetNumber, isLastSheet) =>
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (flag9)
+                if (isLastSheet)
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 wPFCamCanvas.ToolPath.Clear();
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(reverse: true);
-            }, (wPFCamCanvas, sheetInfo2, number8) =>
+            }, (wPFCamCanvas, sheetInfo2, completedSheetNumber) =>
             {
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>

@@ -99,9 +99,9 @@ namespace SteelsFab.CadCam.CAD.Commands
         protected static bool IsLineBelongToCircle(LineTool line, CircleTool circle)
         {
             System.ArgumentNullException.ThrowIfNull(circle);
-            double value6 = circle.CircleParam.Radius * 2.0;
+            double diameter = circle.CircleParam.Radius * 2.0;
             System.ArgumentNullException.ThrowIfNull(line);
-            if (!IsMatching(line.LineParam.Length, value6))
+            if (!IsMatching(line.LineParam.Length, diameter))
             {
                 return false;
             }
@@ -109,14 +109,14 @@ namespace SteelsFab.CadCam.CAD.Commands
             return IsMatching(firstUnitPoint, circle.CircleParam.CenterPoint);
         }
 
-        protected static bool IsSmallerThan(double double0, double selectedMarkingValue)
+        protected static bool IsSmallerThan(double length, double selectedMarkingValue)
         {
-            return double0.LessThanInPrecision(selectedMarkingValue, 2);
+            return length.LessThanInPrecision(selectedMarkingValue, 2);
         }
 
-        protected static bool IsMatching(double lineParamLength, double double1)
+        protected static bool IsMatching(double lineParamLength, double expectedLength)
         {
-            return lineParamLength.EqualsInPrecision(double1, 2.0);
+            return lineParamLength.EqualsInPrecision(expectedLength, 2.0);
         }
 
         protected static bool IsMatching(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)

@@ -66,9 +66,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ObjectType == CommonEnums.EShape.Polygon)
                 {
                     PolygonParameter polygonParameter = (PolygonParameter)item.ShapeParam;
-                    double value6 = ParameterHelper.IsValidValue(Xs) ? Xs : polygonParameter.CenterPoint.XWhole;
-                    double value7 = ParameterHelper.IsValidValue(Ys) ? Ys : polygonParameter.CenterPoint.YWhole;
-                    polygonParameter.CenterPoint = new UnitPoint(value6, value7);
+                    double centerX = ParameterHelper.IsValidValue(Xs) ? Xs : polygonParameter.CenterPoint.XWhole;
+                    double centerY = ParameterHelper.IsValidValue(Ys) ? Ys : polygonParameter.CenterPoint.YWhole;
+                    polygonParameter.CenterPoint = new UnitPoint(centerX, centerY);
                     if (ParameterHelper.IsValidValue(Radius))
                     {
                         polygonParameter.Radius = Radius;
@@ -90,12 +90,12 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             UnitPoint[] array = new UnitPoint[polygonParameter.Sides];
             for (int i = 0; i < polygonParameter.Sides; i++)
             {
-                double value6 = polygonParameter.InclinedAngle + (i * num);
-                double num2 = ConversionHelper.DegressToRadians(value6);
-                double value7 = polygonParameter.CenterPoint.XWhole + (polygonParameter.Radius * Math.Cos(num2));
-                double value8 = polygonParameter.CenterPoint.YWhole + (polygonParameter.Radius * Math.Sin(num2));
+                double vertexAngle = polygonParameter.InclinedAngle + (i * num);
+                double vertexAngleRadians = ConversionHelper.DegressToRadians(vertexAngle);
+                double vertexX = polygonParameter.CenterPoint.XWhole + (polygonParameter.Radius * Math.Cos(vertexAngleRadians));
+                double vertexY = polygonParameter.CenterPoint.YWhole + (polygonParameter.Radius * Math.Sin(vertexAngleRadians));
                 ref UnitPoint reference = ref array[i];
-                reference = new UnitPoint(value7, value8);
+                reference = new UnitPoint(vertexX, vertexY);
             }
             polygonParameter.PolygonPoints = [.. array];
             polygonParameter.PolygonPoints.Add(polygonParameter.CenterPoint);

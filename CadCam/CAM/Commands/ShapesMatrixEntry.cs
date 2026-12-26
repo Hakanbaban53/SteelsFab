@@ -67,13 +67,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             CommonCutType = commonCutType1;
         }
 
-        public void AddCommonDrawObjId(string string1)
+        public void AddCommonDrawObjId(string drawObjectId)
         {
-            int num = AllEdges.FindIndex(edge => edge.DrawObject.Id.Equals(string1, StringComparison.Ordinal));
+            int num = AllEdges.FindIndex(edge => edge.DrawObject.Id.Equals(drawObjectId, StringComparison.Ordinal));
             if (num > -1)
             {
                 AllEdges.RemoveAt(num);
-                IDrawObject item = AssociatedCloseShape.CloseShapeParam.DrawingObjects.Single(drawObject => drawObject.Id.Equals(string1, StringComparison.Ordinal));
+                IDrawObject item = AssociatedCloseShape.CloseShapeParam.DrawingObjects.Single(drawObject => drawObject.Id.Equals(drawObjectId, StringComparison.Ordinal));
                 CommonDrawObjs.Add(item);
             }
         }

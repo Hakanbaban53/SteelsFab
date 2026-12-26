@@ -791,7 +791,7 @@ namespace SteelsFab.CadCam.CAM.Lead
 
         private static bool TryTrimLeadOut(LeadPoint leadPoint, double cuttingOffset)
         {
-            if (!CommonCutHelper.GetTrimmedShapes(bool0: true, cuttingOffset, leadPoint.DrawObjects))
+            if (!CommonCutHelper.GetTrimmedShapes(fromStart: true, cuttingOffset, leadPoint.DrawObjects))
             {
                 return false;
             }
@@ -843,7 +843,7 @@ namespace SteelsFab.CadCam.CAM.Lead
         private static bool TryTrimReversedLeadOut(LeadPoint leadPoint, double cuttingOffset)
         {
             if (leadPoint.CuttingDrawingObjects is not { Count: > 0 } cuttingObjects
-                || !CommonCutHelper.GetTrimmedShapes(bool0: true, cuttingOffset, cuttingObjects) || cuttingObjects.Count == 0)
+                || !CommonCutHelper.GetTrimmedShapes(fromStart: true, cuttingOffset, cuttingObjects) || cuttingObjects.Count == 0)
             {
                 return false;
             }

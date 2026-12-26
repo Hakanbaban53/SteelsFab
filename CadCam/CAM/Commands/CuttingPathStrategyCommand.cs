@@ -40,11 +40,11 @@ namespace SteelsFab.CadCam.CAM.Commands
 
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, flag9: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
-            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, number7, flag9) =>
+            SheetHelper.ExecuteOnSheets(camCanvas, (wPFCamCanvas, sheetInfo, sheetNumber, isLastSheet) =>
             {
                 LeadHelper.SetLeadValidationParameters();
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (flag9)
+                if (isLastSheet)
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
@@ -59,7 +59,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 wPFCamCanvas.ToolPath = sheetInfo.ToolPath;
                 wPFCamCanvas.ToolPath.RegenerateToolPath(cuttingPathStragtegyMode);
                 camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            }, (wPFCamCanvas, sheetInfo2, number8) =>
+            }, (wPFCamCanvas, sheetInfo2, completedSheetNumber) =>
             {
                 LeadHelper.SetLeadValidationParameters();
                 camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();

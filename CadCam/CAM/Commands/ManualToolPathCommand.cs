@@ -120,10 +120,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = new List<List<LeadPoint>>();
                 _ = new Dictionary<int, int>();
                 List<LeadPoint> list = [];
-                int num2 = 0;
+                int orderIndex = 0;
                 while (true)
                 {
-                    if (num2 >= shapesInCuttingOrder.Count)
+                    if (orderIndex >= shapesInCuttingOrder.Count)
                     {
                         if (list != null && list.Count > 0)
                         {
@@ -132,12 +132,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         return false;
                     }
-                    CAMShapeTool cAMShapeTool = newLeadPointInput.TargetCamShape = shapesInCuttingOrder[num2];
+                    CAMShapeTool cAMShapeTool = newLeadPointInput.TargetCamShape = shapesInCuttingOrder[orderIndex];
                     newLeadPointInput.NestedShapes = currentCamShapes;
                     CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer();
                     newLeadPointInput.TargetShape = closedShapeOuterLayer;
                     LeadPoint? otherLeadPoint = null;
-                    if (num2 == 0)
+                    if (orderIndex == 0)
                     {
                         otherLeadPoint = LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLeadAt(newLeadPointInput, unitPoint);
                         otherLeadPoint ??= LeadPointFactory.CreateAutoOrderedCommonCutCloseShapeLead(newLeadPointInput);
@@ -152,7 +152,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     otherLeadPoint.SetLeadObject();
                     list.Add(otherLeadPoint);
-                    num2++;
+                    orderIndex++;
                 }
                 return false;
             }

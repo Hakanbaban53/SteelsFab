@@ -95,10 +95,10 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return list;
         }
 
-        internal static List<UnitPoint> ReadMove(string text6, ref UnitPoint firstUnitPoint, out UnitPoint unitPoint)
+        internal static List<UnitPoint> ReadMove(string essiMove, ref UnitPoint firstUnitPoint, out UnitPoint unitPoint)
         {
             UnitPoint secondUnitPoint = new(firstUnitPoint.XWhole, firstUnitPoint.YWhole);
-            string[] array = text6.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
+            string[] array = essiMove.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
             unitPoint = UnitPoint.Empty;
             if (array.Length == 0)
             {
@@ -111,8 +111,8 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 if (list.Count == 2)
                 {
                     _ = TryReadNumber(list[0], out double result);
-                    _ = TryReadNumber(list[1], out double result2);
-                    unitPoint = new UnitPoint(result, result2);
+                    _ = TryReadNumber(list[1], out double parsedY);
+                    unitPoint = new UnitPoint(result, parsedY);
                 }
             }
             List<UnitPoint> unitPoints = ReadOffsets(ref firstUnitPoint, secondUnitPoint, array[0]);

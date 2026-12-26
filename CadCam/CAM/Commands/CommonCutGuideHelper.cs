@@ -273,14 +273,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             double result = -1.0;
             double length = 1.0 * CommonConstants.MMScan;
             UnitPoint unitPoint = LineHelper.LineMidpoint(line.LineParam.StartPoint, line.LineParam.EndPoint);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle + 90.0), length, roundToWhole: false);
-            if (camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint2))
+            UnitPoint offsetPoint = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle + 90.0), length, roundToWhole: false);
+            if (camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(offsetPoint))
             {
-                return LineHelper.LineAngle(unitPoint2, unitPoint);
+                return LineHelper.LineAngle(offsetPoint, unitPoint);
             }
-            unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle - 90.0), length, roundToWhole: false);
-            return camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint2)
-                ? LineHelper.LineAngle(unitPoint2, unitPoint)
+            offsetPoint = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(line.LineParam.Angle - 90.0), length, roundToWhole: false);
+            return camShape.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(offsetPoint)
+                ? LineHelper.LineAngle(offsetPoint, unitPoint)
                 : result;
         }
 

@@ -265,7 +265,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(markings, textInputParameter, location));
                     camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    camCanvas.AddTextMark(textmarkShape, bool12: true);
+                    camCanvas.AddTextMark(textmarkShape, captureUndo: true);
                     camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
                 CurrentCanvas.SetCommand(new SelectCommand());
@@ -317,7 +317,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (!markings.IsNullOrEmpty())
                         {
                             TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(markings, info.TextInputParameter, location));
-                            camCanvas.AddTextMark(textmarkShape, bool12: true);
+                            camCanvas.AddTextMark(textmarkShape, captureUndo: true);
                         }
                     }
                     catch (Exception caught) when (ErrorPolicy.IsRecoverable(caught))
@@ -735,7 +735,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             camCanvasView.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            camCanvasView.DeleteTextMarkShape(textMarkTool, bool12: true);
+            camCanvasView.DeleteTextMarkShape(textMarkTool, captureUndo: true);
             foreach (CloseShapeTool textMarkCloseShape in textMarkTool.TextMarkToolParam.TextMarkCloseShapes)
             {
                 LeadPoint? leadPoint = camCanvasView.ToolPath.FindLeadPoint(textMarkCloseShape);

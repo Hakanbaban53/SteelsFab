@@ -426,24 +426,24 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             {
                 bevelMode = ddlMode.SelectedIndex;
                 double num = txtTopAngle.Text.ConvertToDoubleSafe();
-                double num2 = txtBottomAngle.Text.ConvertToDoubleSafe();
+                double parsedBottomAngle = txtBottomAngle.Text.ConvertToDoubleSafe();
                 if (num is >= 0.0 and <= 45.0)
                 {
-                    if (num2 is >= 0.0 and <= 45.0)
+                    if (parsedBottomAngle is >= 0.0 and <= 45.0)
                     {
                         topAngle = num % 360.0;
-                        bottomAngle = num2 % 360.0;
-                        double num3 = txtTopHeight.Text.ConvertToDoubleSafe();
-                        double num4 = txtBottomHeight.Text.ConvertToDoubleSafe();
-                        double num5 = (sheetThickness - (num3 + num4)).RoundToSystemPrecision();
-                        if (num5 < 0.0)
+                        bottomAngle = parsedBottomAngle % 360.0;
+                        double parsedTopHeight = txtTopHeight.Text.ConvertToDoubleSafe();
+                        double parsedBottomHeight = txtBottomHeight.Text.ConvertToDoubleSafe();
+                        double rootHeight = (sheetThickness - (parsedTopHeight + parsedBottomHeight)).RoundToSystemPrecision();
+                        if (rootHeight < 0.0)
                         {
                             txtTopHeight.Text = topHeight.ToString(CultureInfo.CurrentCulture);
                             txtBottomHeight.Text = bottomHeight.ToString(CultureInfo.CurrentCulture);
                             return false;
                         }
-                        topHeight = num3;
-                        bottomHeight = num4;
+                        topHeight = parsedTopHeight;
+                        bottomHeight = parsedBottomHeight;
                         sideHeight = sheetThickness - (topHeight + bottomHeight);
                         txtSideHeight.Text = sideHeight.RoundToSmallPrecision().ToString(CultureInfo.CurrentCulture);
                         return true;

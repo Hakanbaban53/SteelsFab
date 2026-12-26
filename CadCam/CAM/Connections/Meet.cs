@@ -34,26 +34,26 @@ namespace SteelsFab.CadCam.CAM.Connections
             ShapeHelper.ConvertArcToCurve(drawObjects7, bool0: true);
             drawObjects7 = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects7, CommonEnums.EArc3PDirection.kCW);
             ArgumentNullException.ThrowIfNull(connectionLine1);
-            UnitPoint point4 = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
+            UnitPoint midpoint = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
             ArgumentNullException.ThrowIfNull(connectionLine2);
             UnitPoint point = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
             List<IDrawObject> list = [];
             int num = -1;
-            int num2 = -1;
+            int secondIndex = -1;
             for (int i = 0; i < drawObjects7.Count; i++)
             {
                 IDrawObject drawObject = drawObjects7[i];
-                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, point4, CommonConstants.MeetTolerance))
+                if (num.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, midpoint, CommonConstants.MeetTolerance))
                 {
                     num = i;
                     list.Add(drawObject);
                 }
-                else if (num2.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, point, CommonConstants.MeetTolerance))
+                else if (secondIndex.Equals(-1) && ShapeHelper.IsPointOnGeometry(drawObject, point, CommonConstants.MeetTolerance))
                 {
-                    num2 = i;
+                    secondIndex = i;
                     list.Add(drawObject);
                 }
-                if (!num.Equals(-1) && !num2.Equals(-1))
+                if (!num.Equals(-1) && !secondIndex.Equals(-1))
                 {
                     break;
                 }
@@ -62,10 +62,10 @@ namespace SteelsFab.CadCam.CAM.Connections
             {
                 return null;
             }
-            if (!num.Equals(-1) && !num2.Equals(-1))
+            if (!num.Equals(-1) && !secondIndex.Equals(-1))
             {
-                List<IDrawObject> drawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num, num2) ?? []];
-                List<IDrawObject> otherDrawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num2, num) ?? []];
+                List<IDrawObject> drawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, num, secondIndex) ?? []];
+                List<IDrawObject> otherDrawObjects = [.. ShapeHelper.GetObjectsBetweenIndexes(drawObjects7, secondIndex, num) ?? []];
                 if (!drawObjects.IsNullOrEmpty() && !otherDrawObjects.IsNullOrEmpty())
                 {
                     ArgumentNullException.ThrowIfNull(shapeData);

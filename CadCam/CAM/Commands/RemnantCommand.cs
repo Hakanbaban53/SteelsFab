@@ -19,7 +19,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class RemnantCommand : BaseCommand
     {
-        public delegate bool SaveSheetStockDelegate(StockUsedSheetInfo stockUsedSheetInfo0, bool bool0);
+        public delegate bool SaveSheetStockDelegate(StockUsedSheetInfo stockUsedSheetInfo0, bool isSaveAs);
 
         private CamCanvas camCanvas;
 
@@ -158,7 +158,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             sheet.DeleteAllRemnant();
             List<CAMShapeTool> camShapes = [.. sheet.ActiveLayer?.Objects.OfType<CAMShapeTool>() ?? []];
             List<RemnantTool>? remnants = CreateRemnants(camShapes, new RectangleF(0.0, 0.0, sheet.SheetSize.Width, sheet.SheetSize.Height));
-            sheetCanvas.AddRemnants(remnants, bool12: true);
+            sheetCanvas.AddRemnants(remnants, captureUndo: true);
             sheet.AddRemnants(remnants);
             bool regenerateToolPath = sheetCanvas.RemnantShapes is { Count: > 0 };
             if (regenerateToolPath)
@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (remnantTool != null)
             {
                 canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                canvas.DeleteRemnant(remnantTool, bool12: true);
+                canvas.DeleteRemnant(remnantTool, captureUndo: true);
                 LeadPoint? leadPoint = canvas.ToolPath.FindLeadPoint(remnantTool);
                 if (leadPoint != null)
                 {
@@ -244,7 +244,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             foreach (RemnantTool remnant in remnantShapes.ToList())
             {
                 LeadPoint? leadPoint = toolPath.FindLeadPoint(remnant);
-                camCanvas.DeleteRemnant(remnant, bool12: true);
+                camCanvas.DeleteRemnant(remnant, captureUndo: true);
                 if (leadPoint != null)
                 {
                     _ = toolPath.Remove(leadPoint);
@@ -492,7 +492,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             RemoveCanvasRemnants();
             remnants.ForEach(remnant =>
             {
-                camCanvas.AddRemnant(remnant, bool12: true);
+                camCanvas.AddRemnant(remnant, captureUndo: true);
             });
             camCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             camCanvas.RemnantShape = null;

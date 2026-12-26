@@ -45,9 +45,9 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private class LeadInOutEditInput
         {
-            private double value2;
+            private double leadInLength;
 
-            private double value3;
+            private double leadOutLength;
             private UnitPoint unitPoint;
 
             [LocalizedDisplayName("IsLeadIn")]
@@ -65,13 +65,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             [LocalizedDisplayName("Radius")]
             public double Radius
             {
-                get => value2; set => value2 = value.ConvertToDoubleSafe().RoundToThreePrecision();
+                get => leadInLength; set => leadInLength = value.ConvertToDoubleSafe().RoundToThreePrecision();
             }
 
             [LocalizedDisplayName("Length")]
             public double Length
             {
-                get => value3; set => value3 = value.ConvertToDoubleSafe().RoundToThreePrecision();
+                get => leadOutLength; set => leadOutLength = value.ConvertToDoubleSafe().RoundToThreePrecision();
             }
         }
 
@@ -81,7 +81,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private int index = -1;
 
-        private bool flag5 = true;
+        private bool isLeadOut = true;
 
         private IDrawObject? SelectedLead { get; set; }
 
@@ -137,7 +137,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             leadPoint2 = leadPoint;
                             SelectedLead = leadPoint.LeadInObject;
-                            flag5 = false;
+                            isLeadOut = false;
                             index = num;
                             RememberOriginalLeadPoint(leadPoint2);
                             return true;
@@ -154,7 +154,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             leadPoint2 = leadPoint;
             SelectedLead = leadPoint.LeadOutObject;
-            flag5 = true;
+            isLeadOut = true;
             index = num;
             RememberOriginalLeadPoint(leadPoint2);
             return true;
@@ -176,7 +176,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void ApplySelectedLead()
         {
             LeadPoint leadPoint = leadPoint2 ?? throw new UnreachableException("leadPoint2 has no value.");
-            if (flag5)
+            if (isLeadOut)
             {
                 leadPoint.LeadOutObject = SelectedLead;
             }
@@ -189,8 +189,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            bool flag9 = leadPoint is not OuterCloseShapeLeadPoint;
-            if (MatchesDefaultLead(closeShapeFromShapes, leadPoint, flag9))
+            bool isInner = leadPoint is not OuterCloseShapeLeadPoint;
+            if (MatchesDefaultLead(closeShapeFromShapes, leadPoint, isInner))
             {
                 List<CAMShapeTool> camShapes = [.. from CAMShapeTool camShape in CurrentCanvas.DataModel.DrawingObjects
                                                    where camShape.UniqueID != leadPoint.RequireCamShape().UniqueID
@@ -212,17 +212,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private static bool MatchesDefaultLead(CloseShapeTool closeShape, LeadPoint leadPoint, bool flag9)
+        private static bool MatchesDefaultLead(CloseShapeTool closeShape, LeadPoint leadPoint, bool isInner)
         {
             LeadSettings defaultLeadSettings = Configuration.GetConfiguration().DefaultLeadSettings;
             bool flag = (defaultLeadSettings.IsInnerLeadOutAsArcSelected ? defaultLeadSettings.InnerLeadOutArcLength : defaultLeadSettings.InnerLeadOutLength) > 0.0;
-            bool flag2 = (defaultLeadSettings.IsInnerLeadInAsArcSelected ? defaultLeadSettings.InnerLeadInArcLength : defaultLeadSettings.InnerLeadInLength) > 0.0;
-            bool flag3 = (defaultLeadSettings.IsOuterLeadOutAsArcSelected ? defaultLeadSettings.OuterLeadOutArcLength : defaultLeadSettings.OuterLeadOutLength) > 0.0;
+            bool leadInFits = (defaultLeadSettings.IsInnerLeadInAsArcSelected ? defaultLeadSettings.InnerLeadInArcLength : defaultLeadSettings.InnerLeadInLength) > 0.0;
+            bool leadOutFits = (defaultLeadSettings.IsOuterLeadOutAsArcSelected ? defaultLeadSettings.OuterLeadOutArcLength : defaultLeadSettings.OuterLeadOutLength) > 0.0;
             bool flag4 = (defaultLeadSettings.IsOuterLeadInAsArcSelected ? defaultLeadSettings.OuterLeadInArcLength : defaultLeadSettings.OuterLeadInLength) > 0.0;
             bool isLeadPointValid;
-            if (flag9)
+            if (isInner)
             {
-                isLeadPointValid = !flag2 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
+                isLeadPointValid = !leadInFits || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
                 if (isLeadPointValid && flag)
                 {
                     isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
@@ -231,7 +231,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             else
             {
                 isLeadPointValid = !flag4 || closeShape.IsLeadPointValid(leadPoint.LeadInPoint, leadPoint.IsOuterLead);
-                if (isLeadPointValid && flag3)
+                if (isLeadPointValid && leadOutFits)
                 {
                     isLeadPointValid = closeShape.IsLeadPointValid(leadPoint.LeadOutPoint, leadPoint.IsOuterLead);
                 }
@@ -247,7 +247,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             if (SelectedLead is LineTool)
             {
-                if (flag5)
+                if (isLeadOut)
                 {
                     LeadPointEditInput @class = new()
                     {
@@ -278,12 +278,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                     SelectedLead.ShapeParam = new LineParameter(dialogInput2.OtherLeadPoint, dialogInput2.LeadPointOnShape);
                 }
             }
-            else if (flag5)
+            else if (isLeadOut)
             {
                 ArcTool? arcTool = SelectedLead as ArcTool;
                 LeadInOutEditInput class3 = new()
                 {
-                    IsLeadIn = !flag5,
+                    IsLeadIn = !isLeadOut,
                     Length = ArcHelper.GetArcLenght((arcTool ?? throw new UnreachableException("arcTool has no value.")).ArcParam),
                     Radius = arcTool.ArcParam.Radius,
                     LeadPointOnShape = leadPoint2.LiloPointOnShape
@@ -296,8 +296,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double angle2 = ConversionHelper.DegressToRadians(arcTool.ArcParam.StartAngle + 180.0);
                 UnitPoint c = HitUtil.LineEndpointFloating(leadPoint2.LiloPointOnShape, angle2, dialogInput3.Radius, roundToWhole: false);
                 double arcSweepAngle = ArcHelper.GetArcSweepAngle(dialogInput3.Radius, dialogInput3.Length);
-                double value6 = (arcTool.ArcParam.StartAngle + arcSweepAngle) % 360.0;
-                UnitPoint a = CircleHelper.PointOnCircle(c, dialogInput3.Radius, value6, bool0: true);
+                double endAngle = (arcTool.ArcParam.StartAngle + arcSweepAngle) % 360.0;
+                UnitPoint a = CircleHelper.PointOnCircle(c, dialogInput3.Radius, endAngle, bool0: true);
                 SelectedLead.ShapeParam = new ArcParameter(c, dialogInput3.Radius, arcTool.ArcParam.StartPoint, a, arcTool.ArcParam.Direction);
             }
             else
@@ -305,7 +305,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ArcTool? arcTool2 = SelectedLead as ArcTool;
                 LeadInOutEditInput class4 = new()
                 {
-                    IsLeadIn = !flag5,
+                    IsLeadIn = !isLeadOut,
                     Length = ArcHelper.GetArcLenght((arcTool2 ?? throw new UnreachableException("arcTool2 has no value.")).ArcParam),
                     Radius = arcTool2.ArcParam.Radius,
                     LeadPointOnShape = leadPoint2.LiloPointOnShape
@@ -318,8 +318,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 double angle = ConversionHelper.DegressToRadians(arcTool2.ArcParam.EndAngle + 180.0);
                 UnitPoint c2 = HitUtil.LineEndpointFloating(leadPoint2.LiloPointOnShape, angle, dialogInput4.Radius, roundToWhole: false);
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dialogInput4.Radius, dialogInput4.Length);
-                double value7 = (360.0 + arcTool2.ArcParam.EndAngle - arcSweepAngle2) % 360.0;
-                UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, value7, bool0: true);
+                double startAngle = (360.0 + arcTool2.ArcParam.EndAngle - arcSweepAngle2) % 360.0;
+                UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, startAngle, bool0: true);
                 SelectedLead.ShapeParam = new ArcParameter(c2, dialogInput4.Radius, a2, arcTool2.ArcParam.EndPoint, arcTool2.ArcParam.Direction);
             }
             ApplyIfSelected();

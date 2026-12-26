@@ -54,9 +54,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             ApplicationMode = eApplicationMode1;
         }
 
-        public ExportCamReportCommand(CommonEnums.EApplicationMode eApplicationMode1, bool bool5)
+        public ExportCamReportCommand(CommonEnums.EApplicationMode eApplicationMode1, bool exportToExcel)
         {
-            ExportToExcel = bool5;
+            ExportToExcel = exportToExcel;
             ApplicationMode = eApplicationMode1;
         }
 

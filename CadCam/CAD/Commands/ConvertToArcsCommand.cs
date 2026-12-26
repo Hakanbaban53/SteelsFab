@@ -30,21 +30,21 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private int number;
 
-        private int number2;
+        private int polylineSegmentCount;
 
-        private int number3;
+        private int splineCount;
 
         private bool flag;
 
-        private readonly int number4 = 300;
+        private readonly int progressIntervalMs = 300;
 
-        private int number5;
+        private int convertedCount;
 
         private int number6;
 
         private static readonly object data = new();
 
-        private static readonly object data2 = new();
+        private static readonly object progressLock = new();
 
         private readonly IBusyIndicator busyIndicator;
 
@@ -64,9 +64,9 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private Dictionary<CommonEnums.EShape, int>? lookup2;
 
-        public ConvertToArcsCommand(double double2, IBusyIndicator ibusyIndicator1)
+        public ConvertToArcsCommand(double conversionTolerance, IBusyIndicator ibusyIndicator1)
         {
-            tolerance = double2;
+            tolerance = conversionTolerance;
             tolerance2 = 0.1 * CommonConstants.MMScan;
             busyIndicator = ibusyIndicator1;
             ResetTaskContext();
@@ -111,16 +111,16 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
         }
 
-        private void OnNestingTaskContextNestingProgressChanged(double value6, string? text6, string? text7)
+        private void OnNestingTaskContextNestingProgressChanged(double progress, string? progressMessage, string? progressTitle)
         {
-            busyIndicator.SetProgress((int)value6);
-            if (!string.IsNullOrEmpty(text6))
+            busyIndicator.SetProgress((int)progress);
+            if (!string.IsNullOrEmpty(progressMessage))
             {
-                busyIndicator.SetMessage(text6);
+                busyIndicator.SetMessage(progressMessage);
             }
-            if (!string.IsNullOrEmpty(text7))
+            if (!string.IsNullOrEmpty(progressTitle))
             {
-                busyIndicator.SetTitle(text7);
+                busyIndicator.SetTitle(progressTitle);
             }
         }
 
@@ -133,7 +133,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CurrentCanvas.EnableMouseMove();
                     CommonCanvas.Dispatcher.Post(() =>
                     {
-                        _ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(System.Globalization.CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO")), nodeCount, number), Environment.NewLine + Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), number3), Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), number2)), uiMessage, MessageBoxIcon.Information);
+                        _ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(System.Globalization.CultureInfo.CurrentCulture, System.Text.CompositeFormat.Parse(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO")), nodeCount, number), Environment.NewLine + Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), splineCount), Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), polylineSegmentCount)), uiMessage, MessageBoxIcon.Information);
                     });
                     break;
                 case CommandEnums.CommandStatusExtended.None or CommandEnums.CommandStatusExtended.Select or
@@ -350,9 +350,9 @@ namespace SteelsFab.CadCam.CAD.Commands
                 flag = true;
                 while (flag)
                 {
-                    if (HasElapsed(now, number4))
+                    if (HasElapsed(now, progressIntervalMs))
                     {
-                        nestingTaskContext.ReportProgressUsingDispatcher(number5 * 100 / number6, uiMessage3, uiMessage);
+                        nestingTaskContext.ReportProgressUsingDispatcher(convertedCount * 100 / number6, uiMessage3, uiMessage);
                         now = DateTime.Now;
                     }
                     Thread.Sleep(100);
@@ -373,13 +373,13 @@ namespace SteelsFab.CadCam.CAD.Commands
                 switch (item.ObjectType)
                 {
                     case CommonEnums.EShape.PolyLine:
-                        number2 += ((PolyLineParameter)item.ShapeParam).PolylinePoints.Count - 1;
+                        polylineSegmentCount += ((PolyLineParameter)item.ShapeParam).PolylinePoints.Count - 1;
                         break;
                     case CommonEnums.EShape.Line:
-                        number2++;
+                        polylineSegmentCount++;
                         break;
                     case CommonEnums.EShape.Arc:
-                        number3++;
+                        splineCount++;
                         break;
                     case CommonEnums.EShape.Circle or CommonEnums.EShape.Rectangle or CommonEnums.EShape.Ellipse or
                         CommonEnums.EShape.Polygon or CommonEnums.EShape.Text or CommonEnums.EShape.ClosedShape or
@@ -414,9 +414,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 IsCancellationRequested(nestingTaskContext);
                 ConvertToArcs(eOperationMode, drawObjects);
-                lock (data2)
+                lock (progressLock)
                 {
-                    number5++;
+                    convertedCount++;
                 }
             });
         }
@@ -792,9 +792,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             });
         }
 
-        private static bool HasElapsed(DateTime now, int number7)
+        private static bool HasElapsed(DateTime now, int intervalMs)
         {
-            return (DateTime.Now - now).TotalMilliseconds > number7;
+            return (DateTime.Now - now).TotalMilliseconds > intervalMs;
         }
 
         private void CountShapesByType(List<IDrawObject> drawObjects)
@@ -824,9 +824,9 @@ namespace SteelsFab.CadCam.CAD.Commands
         {
             Dictionary<CommonEnums.EShape, int> shapeCounts = lookup2 ?? throw new UnreachableException("lookup2 has no value.");
             convertToArcsInputParam.LinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.Line, out int value) ? value : 0;
-            convertToArcsInputParam.ArcCount = shapeCounts.TryGetValue(CommonEnums.EShape.Arc, out int value1) ? value1 : 0;
-            convertToArcsInputParam.PolyLinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.PolyLine, out int value2) ? value2 : 0;
-            convertToArcsInputParam.SplineCount = shapeCounts.TryGetValue(CommonEnums.EShape.Spline, out int value3) ? value3 : 0;
+            convertToArcsInputParam.ArcCount = shapeCounts.TryGetValue(CommonEnums.EShape.Arc, out int arcCount) ? arcCount : 0;
+            convertToArcsInputParam.PolyLinesCount = shapeCounts.TryGetValue(CommonEnums.EShape.PolyLine, out int polylineCount) ? polylineCount : 0;
+            convertToArcsInputParam.SplineCount = shapeCounts.TryGetValue(CommonEnums.EShape.Spline, out int splineCount) ? splineCount : 0;
             convertToArcsInputParam.TotalVectorNumber = convertToArcsInputParam.LinesCount + convertToArcsInputParam.ArcCount + convertToArcsInputParam.PolyLinesCount + convertToArcsInputParam.SplineCount;
         }
 

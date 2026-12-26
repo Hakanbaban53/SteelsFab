@@ -180,9 +180,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
                 }
                 Vector2 scale = new(renderTarget.Transform.M11, renderTarget.Transform.M22);
                 bool flag = AreDifferent(scale, BitmapScaling);
-                bool flag3 = CanvasLayerState.NeedsRedraw(CurrentCanvas.DataModel);
+                bool activeLayerNeedsRedraw = CanvasLayerState.NeedsRedraw(CurrentCanvas.DataModel);
                 Bitmap? activeLayerBitmap = bitmaps.ActiveLayerBitmap;
-                if (flag || flag3 || _IsBitmapRefreshRequired || activeLayerBitmap == null)
+                if (flag || activeLayerNeedsRedraw || _IsBitmapRefreshRequired || activeLayerBitmap == null)
                 {
                     Avalonia.Media.Imaging.RenderTargetBitmap snapshot = renderTarget.Capture(() =>
                     {
@@ -251,9 +251,9 @@ namespace SteelsFab.CadCam.CAD.Canvases
                         continue;
                     }
                     Collection<ISnapPoint> temporaryTrackPoints = temporaryTrackPointData.TemporaryTrackPoints;
-                    for (int num3 = 0; num3 < temporaryTrackPoints.Count; num3++)
+                    for (int trackIndex = 0; trackIndex < temporaryTrackPoints.Count; trackIndex++)
                     {
-                        ISnapPoint otherSnapPoint = temporaryTrackPoints[num3];
+                        ISnapPoint otherSnapPoint = temporaryTrackPoints[trackIndex];
                         if (otherSnapPoint != null && !list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(otherSnapPoint.SnapPoint)))
                         {
                             otherSnapPoint.IsAcquired = false;

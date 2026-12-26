@@ -61,9 +61,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ObjectType == CommonEnums.EShape.Ellipse)
                 {
                     EllipseParameter ellipseParameter = (EllipseParameter)item.ShapeParam;
-                    double value6 = ParameterHelper.IsValidValue(Xs) ? Xs : ellipseParameter.CenterPoint.XWhole;
-                    double value7 = ParameterHelper.IsValidValue(Ys) ? Ys : ellipseParameter.CenterPoint.YWhole;
-                    ellipseParameter.CenterPoint = new UnitPoint(value6, value7);
+                    double centerX = ParameterHelper.IsValidValue(Xs) ? Xs : ellipseParameter.CenterPoint.XWhole;
+                    double centerY = ParameterHelper.IsValidValue(Ys) ? Ys : ellipseParameter.CenterPoint.YWhole;
+                    ellipseParameter.CenterPoint = new UnitPoint(centerX, centerY);
                     if (ParameterHelper.IsValidValue(XRadius))
                     {
                         ellipseParameter.XRadius = XRadius;

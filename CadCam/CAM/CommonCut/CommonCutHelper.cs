@@ -18,33 +18,33 @@ namespace SteelsFab.CadCam.CAM.CommonCut
             return drawObjects != null && drawObjects.Count != 0 && drawObjects.Any(drawObject => drawObject.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore);
         }
 
-        public static bool GetTrimmedShapes(bool bool0, double length, IList<IDrawObject> drawObjects)
+        public static bool GetTrimmedShapes(bool fromStart, double length, IList<IDrawObject> drawObjects)
         {
             do
             {
                 ArgumentNullException.ThrowIfNull(drawObjects);
                 if (drawObjects.Count != 0)
                 {
-                    IDrawObject drawObject = bool0 ? drawObjects.First() : drawObjects.Last();
+                    IDrawObject drawObject = fromStart ? drawObjects.First() : drawObjects.Last();
                     switch (drawObject)
                     {
                         case CurveTool curve when curve.ObjectType == CommonEnums.EShape.Curve:
                             {
                                 CurveTool curveTool = curve;
                                 double absolutePerimeter = Math.Abs(Utils.CalculatePerimeter(curveTool));
-                                double num4 = absolutePerimeter - length;
-                                if (num4 < 0.0)
+                                double remainingLength = absolutePerimeter - length;
+                                if (remainingLength < 0.0)
                                 {
-                                    length = Math.Abs(num4);
+                                    length = Math.Abs(remainingLength);
                                     _ = drawObjects.Remove(curveTool);
                                     break;
                                 }
-                                double num5 = num4 * 360.0 / (Math.PI * 2.0 * curveTool.CurveParam.Radius);
-                                double num6 = Math.Abs(curveTool.CurveParam.SweepAngle) - num5;
-                                if (bool0)
+                                double trimAngle = remainingLength * 360.0 / (Math.PI * 2.0 * curveTool.CurveParam.Radius);
+                                double sweepAngle = Math.Abs(curveTool.CurveParam.SweepAngle) - trimAngle;
+                                if (fromStart)
                                 {
                                     double startAngle = curveTool.CurveParam.StartAngle;
-                                    startAngle = (!(curveTool.CurveParam.SweepAngle < 0.0)) ? (startAngle + num6) : (startAngle - num6);
+                                    startAngle = (!(curveTool.CurveParam.SweepAngle < 0.0)) ? (startAngle + sweepAngle) : (startAngle - sweepAngle);
                                     if (startAngle < 0.0)
                                     {
                                         startAngle += 360.0;
@@ -54,7 +54,7 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                                 else
                                 {
                                     double endAngle = curveTool.CurveParam.EndAngle;
-                                    endAngle = (!(curveTool.CurveParam.SweepAngle < 0.0)) ? (endAngle - num6) : (endAngle + num6);
+                                    endAngle = (!(curveTool.CurveParam.SweepAngle < 0.0)) ? (endAngle - sweepAngle) : (endAngle + sweepAngle);
                                     if (endAngle < 0.0)
                                     {
                                         endAngle += 360.0;
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.CommonCut
                                     break;
                                 }
                                 double angle = LineHelper.LineAngleR(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);
-                                if (bool0)
+                                if (fromStart)
                                 {
                                     lineTool.LineParam.StartPoint = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, angle, length, roundToWhole: false);
                                 }

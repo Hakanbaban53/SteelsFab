@@ -18,12 +18,12 @@ namespace SteelsFab.Data.CommonHelpers
             {
                 string text = ApplicationPaths.CreateLogsDirectory();
                 string path = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff", CultureInfo.InvariantCulture);
-                string text2 = Path.Combine(text, path);
-                if (File.Exists(text2))
+                string logFilePath = Path.Combine(text, path);
+                if (File.Exists(logFilePath))
                 {
-                    text2 += DateTime.Now.ToString("fffff", CultureInfo.InvariantCulture);
+                    logFilePath += DateTime.Now.ToString("fffff", CultureInfo.InvariantCulture);
                 }
-                using FileStream stream = new(text2, FileMode.Create, FileAccess.Write, FileShare.Read);
+                using FileStream stream = new(logFilePath, FileMode.Create, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
                 string value = FormatException(exception0);
                 streamWriter.Write(value);

@@ -34,14 +34,14 @@ namespace SteelsFab.CadCam.CAM.Commands
         public static bool IsParallelLines(LineTool firstLine, LineTool secondLine, double tolerance)
         {
             ArgumentNullException.ThrowIfNull(firstLine);
-            double value6 = LineHelper.LineAngle(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint);
+            double firstAngle = LineHelper.LineAngle(firstLine.LineParam.StartPoint, firstLine.LineParam.EndPoint);
             ArgumentNullException.ThrowIfNull(secondLine);
-            double value7 = LineHelper.LineAngle(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint);
+            double secondAngle = LineHelper.LineAngle(secondLine.LineParam.StartPoint, secondLine.LineParam.EndPoint);
             if (firstLine.LineParam.StartPoint.IsConnected(secondLine.LineParam.StartPoint, tolerance) || firstLine.LineParam.EndPoint.IsConnected(secondLine.LineParam.EndPoint, tolerance))
             {
-                value7 = LineHelper.LineAngle(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint);
+                secondAngle = LineHelper.LineAngle(secondLine.LineParam.EndPoint, secondLine.LineParam.StartPoint);
             }
-            return value6.EqualsInPrecision(value7, tolerance);
+            return firstAngle.EqualsInPrecision(secondAngle, tolerance);
         }
 
         public static bool IsSimilarArcs(ArcTool first, ArcTool second, double tolerance)

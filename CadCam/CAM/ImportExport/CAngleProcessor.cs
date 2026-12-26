@@ -13,12 +13,12 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             for (int i = 0; i < cAngleDatas.Count; i++)
             {
                 List<CAngleData> otherCAngleDatas = cAngleDatas[i];
-                List<CAngleData> value = ProcessForward(otherCAngleDatas, out bool flag9);
-                if (flag9)
+                List<CAngleData> value = ProcessForward(otherCAngleDatas, out bool succeeded);
+                if (succeeded)
                 {
-                    value = ProcessBackward(otherCAngleDatas, out flag9);
+                    value = ProcessBackward(otherCAngleDatas, out succeeded);
                 }
-                if (!flag9)
+                if (!succeeded)
                 {
                     result = true;
                     cAngleDatas[i] = value;
@@ -27,7 +27,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return result;
         }
 
-        public static List<CAngleData> ProcessForward(List<CAngleData> cAngleDatas, out bool bool0)
+        public static List<CAngleData> ProcessForward(List<CAngleData> cAngleDatas, out bool succeeded)
         {
             List<CAngleData> list = CAngleData.CloneCAngleDataList(cAngleDatas);
             int num = 0;
@@ -47,42 +47,42 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         startAngle = list[num + 1].StartAngle;
                         if (!(Math.Abs(startAngle - endAngle) <= 200.0))
                         {
-                            bool0 = true;
+                            succeeded = true;
                             return cAngleDatas;
                         }
                     }
                     num++;
                     continue;
                 }
-                int num2 = 0;
+                int startIndex = 0;
                 while (true)
                 {
-                    if (num2 < list.Count)
+                    if (startIndex < list.Count)
                     {
-                        if (!IsWithinTorchLimits(list[num2].StartAngle) || !IsWithinTorchLimits(list[num2].EndAngle))
+                        if (!IsWithinTorchLimits(list[startIndex].StartAngle) || !IsWithinTorchLimits(list[startIndex].EndAngle))
                         {
                             break;
                         }
-                        num2++;
+                        startIndex++;
                         continue;
                     }
-                    bool0 = false;
+                    succeeded = false;
                     return list;
                 }
-                bool0 = true;
+                succeeded = true;
                 return cAngleDatas;
             }
-            bool0 = true;
+            succeeded = true;
             return cAngleDatas;
         }
 
-        private static bool IsWithinTorchLimits(double value6)
+        private static bool IsWithinTorchLimits(double angle)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            return configuration.IsNewTorch || (value6 >= -90.0 && value6 <= 450.0);
+            return configuration.IsNewTorch || (angle >= -90.0 && angle <= 450.0);
         }
 
-        public static List<CAngleData> ProcessBackward(List<CAngleData> cAngleDatas, out bool bool0)
+        public static List<CAngleData> ProcessBackward(List<CAngleData> cAngleDatas, out bool succeeded)
         {
             List<CAngleData> list = CAngleData.CloneCAngleDataList(cAngleDatas);
             int num = list.Count - 1;
@@ -102,103 +102,103 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         endAngle = list[num - 1].EndAngle;
                         if (!(Math.Abs(endAngle - startAngle) <= 200.0))
                         {
-                            bool0 = true;
+                            succeeded = true;
                             return cAngleDatas;
                         }
                     }
                     num--;
                     continue;
                 }
-                int num2 = 0;
+                int startIndex = 0;
                 while (true)
                 {
-                    if (num2 < list.Count)
+                    if (startIndex < list.Count)
                     {
-                        if (!IsWithinTorchLimits(list[num2].StartAngle) || !IsWithinTorchLimits(list[num2].EndAngle))
+                        if (!IsWithinTorchLimits(list[startIndex].StartAngle) || !IsWithinTorchLimits(list[startIndex].EndAngle))
                         {
                             break;
                         }
-                        num2++;
+                        startIndex++;
                         continue;
                     }
-                    bool0 = false;
+                    succeeded = false;
                     return list;
                 }
-                bool0 = true;
+                succeeded = true;
                 return cAngleDatas;
             }
-            bool0 = true;
+            succeeded = true;
             return cAngleDatas;
         }
 
-        public static void UpdateNext(IReadOnlyList<CAngleData> cAngleDatas, int int0)
+        public static void UpdateNext(IReadOnlyList<CAngleData> cAngleDatas, int index)
         {
             ArgumentNullException.ThrowIfNull(cAngleDatas);
-            double startAngle = cAngleDatas[int0].StartAngle;
-            double endAngle = cAngleDatas[int0 - 1].EndAngle;
+            double startAngle = cAngleDatas[index].StartAngle;
+            double endAngle = cAngleDatas[index - 1].EndAngle;
             double num = Math.Abs(startAngle + 360.0 - endAngle);
-            double num2 = Math.Abs(startAngle - 360.0 - endAngle);
-            if (num < num2)
+            double wrapDifference = Math.Abs(startAngle - 360.0 - endAngle);
+            if (num < wrapDifference)
             {
-                if (cAngleDatas[int0].IsArc)
+                if (cAngleDatas[index].IsArc)
                 {
-                    double num3 = cAngleDatas[int0].EndAngle - cAngleDatas[int0].StartAngle;
-                    cAngleDatas[int0].StartAngle = startAngle + 360.0;
-                    cAngleDatas[int0].EndAngle = startAngle + 360.0 + num3;
+                    double sweep = cAngleDatas[index].EndAngle - cAngleDatas[index].StartAngle;
+                    cAngleDatas[index].StartAngle = startAngle + 360.0;
+                    cAngleDatas[index].EndAngle = startAngle + 360.0 + sweep;
                 }
                 else
                 {
-                    cAngleDatas[int0].StartAngle = startAngle + 360.0;
-                    cAngleDatas[int0].EndAngle = startAngle + 360.0;
+                    cAngleDatas[index].StartAngle = startAngle + 360.0;
+                    cAngleDatas[index].EndAngle = startAngle + 360.0;
                 }
             }
-            else if (cAngleDatas[int0].IsArc)
+            else if (cAngleDatas[index].IsArc)
             {
-                double num4 = cAngleDatas[int0].EndAngle - cAngleDatas[int0].StartAngle;
-                cAngleDatas[int0].StartAngle = startAngle - 360.0;
-                cAngleDatas[int0].EndAngle = startAngle - 360.0 + num4;
+                double num4 = cAngleDatas[index].EndAngle - cAngleDatas[index].StartAngle;
+                cAngleDatas[index].StartAngle = startAngle - 360.0;
+                cAngleDatas[index].EndAngle = startAngle - 360.0 + num4;
             }
             else
             {
-                cAngleDatas[int0].StartAngle = startAngle - 360.0;
-                cAngleDatas[int0].EndAngle = startAngle - 360.0;
+                cAngleDatas[index].StartAngle = startAngle - 360.0;
+                cAngleDatas[index].EndAngle = startAngle - 360.0;
             }
-            cAngleDatas[int0].IsChanged = true;
+            cAngleDatas[index].IsChanged = true;
         }
 
-        public static void UpdatePrev(IReadOnlyList<CAngleData> cAngleDatas, int int0)
+        public static void UpdatePrev(IReadOnlyList<CAngleData> cAngleDatas, int index)
         {
             ArgumentNullException.ThrowIfNull(cAngleDatas);
-            double startAngle = cAngleDatas[int0 + 1].StartAngle;
-            double endAngle = cAngleDatas[int0].EndAngle;
+            double startAngle = cAngleDatas[index + 1].StartAngle;
+            double endAngle = cAngleDatas[index].EndAngle;
             double num = Math.Abs(endAngle + 360.0 - startAngle);
-            double num2 = Math.Abs(endAngle - 360.0 - startAngle);
-            if (num < num2)
+            double wrapDifference = Math.Abs(endAngle - 360.0 - startAngle);
+            if (num < wrapDifference)
             {
-                if (cAngleDatas[int0].IsArc)
+                if (cAngleDatas[index].IsArc)
                 {
-                    double num3 = cAngleDatas[int0].StartAngle - cAngleDatas[int0].EndAngle;
-                    cAngleDatas[int0].EndAngle = endAngle + 360.0;
-                    cAngleDatas[int0].StartAngle = endAngle + 360.0 + num3;
+                    double sweep = cAngleDatas[index].StartAngle - cAngleDatas[index].EndAngle;
+                    cAngleDatas[index].EndAngle = endAngle + 360.0;
+                    cAngleDatas[index].StartAngle = endAngle + 360.0 + sweep;
                 }
                 else
                 {
-                    cAngleDatas[int0].StartAngle = endAngle + 360.0;
-                    cAngleDatas[int0].EndAngle = endAngle + 360.0;
+                    cAngleDatas[index].StartAngle = endAngle + 360.0;
+                    cAngleDatas[index].EndAngle = endAngle + 360.0;
                 }
             }
-            else if (cAngleDatas[int0].IsArc)
+            else if (cAngleDatas[index].IsArc)
             {
-                double num4 = cAngleDatas[int0].StartAngle - cAngleDatas[int0].EndAngle;
-                cAngleDatas[int0].EndAngle = endAngle - 360.0;
-                cAngleDatas[int0].StartAngle = endAngle - 360.0 + num4;
+                double num4 = cAngleDatas[index].StartAngle - cAngleDatas[index].EndAngle;
+                cAngleDatas[index].EndAngle = endAngle - 360.0;
+                cAngleDatas[index].StartAngle = endAngle - 360.0 + num4;
             }
             else
             {
-                cAngleDatas[int0].StartAngle = endAngle - 360.0;
-                cAngleDatas[int0].EndAngle = endAngle - 360.0;
+                cAngleDatas[index].StartAngle = endAngle - 360.0;
+                cAngleDatas[index].EndAngle = endAngle - 360.0;
             }
-            cAngleDatas[int0].IsChanged = true;
+            cAngleDatas[index].IsChanged = true;
         }
     }
 }

@@ -191,7 +191,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 IDrawObject firstUpdate = keepFirstEdge ? cornerData.EffectiveObject2 : cornerData.EffectiveObject1;
                 IDrawObject secondUpdate = keepFirstEdge ? cornerData.EffectiveObject1 : cornerData.EffectiveObject2;
                 firstEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(firstEdges, firstUpdate, secondUpdate,
-                    leading, trailing, 0.01, keepFirstEdge, bool1: true, forward,
+                    leading, trailing, 0.01, keepFirstEdge, isCorner: true, forward,
                     backward, firstHit, ref connection);
                 if (cornerData.RevertConnectionType is not Meet meeting)
                 {
@@ -199,7 +199,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 UpdateMeetingPoints(cornerData, meeting, originalPrevious, originalNext);
                 RemoveDegenerateEdges(firstEdges);
-                List<IDrawObject> secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, leading, trailing, 0.01, secondHit, bool0: false, ref connection);
+                List<IDrawObject> secondEdges = ConnectPartCommandHelper.UpdateCloseShape(secondResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, leading, trailing, 0.01, secondHit, includeArcs: false, ref connection);
                 firstEdges.AddRange(secondEdges);
                 firstEdges.Add(leading);
                 firstEdges.Add(trailing);

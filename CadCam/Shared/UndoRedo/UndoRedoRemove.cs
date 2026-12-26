@@ -65,7 +65,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                             }
                         }
                     }
-                    wPFCamCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool12: true);
+                    wPFCamCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), isUndo: true);
                 }
                 return true;
             }
@@ -83,7 +83,7 @@ namespace SteelsFab.CadCam.Shared.UndoRedo
                     {
                         _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint.LeadPoint ?? throw new UnreachableException("LeadPoint has no value."));
                     });
-                    camCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool12: false);
+                    camCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), isUndo: false);
                 }
                 return true;
             }

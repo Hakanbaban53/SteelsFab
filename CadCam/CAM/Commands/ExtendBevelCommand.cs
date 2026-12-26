@@ -178,8 +178,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         CurveTool curveTool = curve;
                         double num = PointHelper.Distance(curveTool.CurveParam.StartPoint, unitPoint);
-                        double num2 = PointHelper.Distance(curveTool.CurveParam.EndPoint, unitPoint);
-                        if (num < num2)
+                        double endDistance = PointHelper.Distance(curveTool.CurveParam.EndPoint, unitPoint);
+                        if (num < endDistance)
                         {
                             fixedPoint = curveTool.CurveParam.EndPoint;
                             movingPoint = curveTool.CurveParam.StartPoint;
@@ -197,8 +197,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         LineTool lineTool = (LineTool)drawObject;
                         double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint);
-                        double num2 = PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint);
-                        if (num < num2)
+                        double endDistance = PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint);
+                        if (num < endDistance)
                         {
                             fixedPoint = lineTool.LineParam.EndPoint;
                             movingPoint = lineTool.LineParam.StartPoint;
@@ -216,8 +216,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         ArcTool arcTool = arc;
                         double num = PointHelper.Distance(arcTool.ArcParam.StartPoint, unitPoint);
-                        double num2 = PointHelper.Distance(arcTool.ArcParam.EndPoint, unitPoint);
-                        if (num < num2)
+                        double endDistance = PointHelper.Distance(arcTool.ArcParam.EndPoint, unitPoint);
+                        if (num < endDistance)
                         {
                             fixedPoint = arcTool.ArcParam.EndPoint;
                             movingPoint = arcTool.ArcParam.StartPoint;

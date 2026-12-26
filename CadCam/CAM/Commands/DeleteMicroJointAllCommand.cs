@@ -47,10 +47,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<CloseShapeTool> closedShapeInnerObjects = item.CAMShapeParam.ClosedShapeInnerObjects;
                 foreach (CloseShapeTool closeShape in closedShapeInnerObjects)
                 {
-                    bool flag2 = TryDeleteMicroJoint(wPFCamCanvas, item, closeShape);
+                    bool deleted = TryDeleteMicroJoint(wPFCamCanvas, item, closeShape);
                     if (!flag)
                     {
-                        flag = flag2;
+                        flag = deleted;
                     }
                 }
                 if (flag)
@@ -73,15 +73,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> list = closeShape.CloseShapeParam.DrawingObjects;
             List<IDrawObject> drawObjects7 = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
             int num = list.IndexOf(list.First(LeadHelper.HasMicroJoint));
-            int num2 = num;
-            bool flag2 = false;
+            int stopIndex = num;
+            bool foundNeighbour = false;
             while (flag)
             {
                 IDrawObject drawObject = list[num];
                 while (MicroJointHelper.IsMicroJointUsedForBevel(drawObject))
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(num, list.Count);
-                    if (nextIndex == num2)
+                    if (nextIndex == stopIndex)
                     {
                         break;
                     }
@@ -89,7 +89,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     while (drawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint)
                     {
                         nextIndex = ShapeHelper.GetNextIndex(nextIndex, list.Count);
-                        if (nextIndex == num2)
+                        if (nextIndex == stopIndex)
                         {
                             break;
                         }
@@ -97,32 +97,32 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     num = nextIndex;
                 }
-                int num3 = num;
+                int previousIndex = num;
                 List<IDrawObject> drawObjects = [drawObject];
-                int num4 = -1;
-                bool flag3 = true;
-                while (flag3)
+                int candidateIndex = -1;
+                bool isSearching = true;
+                while (isSearching)
                 {
-                    if (num4 != -1)
+                    if (candidateIndex != -1)
                     {
-                        num = num4;
-                        drawObjects.Insert(0, list[num4]);
+                        num = candidateIndex;
+                        drawObjects.Insert(0, list[candidateIndex]);
                     }
-                    num4 = ShapeHelper.GetPreviousIndex(num, list.Count);
-                    flag3 = !MicroJointHelper.IsValidObjectToGenerateMicroJoint(list[num4]);
+                    candidateIndex = ShapeHelper.GetPreviousIndex(num, list.Count);
+                    isSearching = !MicroJointHelper.IsValidObjectToGenerateMicroJoint(list[candidateIndex]);
                 }
-                num4 = -1;
-                num = num3;
-                flag3 = true;
-                while (flag3)
+                candidateIndex = -1;
+                num = previousIndex;
+                isSearching = true;
+                while (isSearching)
                 {
-                    if (num4 != -1)
+                    if (candidateIndex != -1)
                     {
-                        num = num4;
-                        drawObjects.Add(list[num4]);
+                        num = candidateIndex;
+                        drawObjects.Add(list[candidateIndex]);
                     }
-                    num4 = ShapeHelper.GetNextIndex(num, list.Count);
-                    flag3 = !MicroJointHelper.IsValidObjectToGenerateMicroJoint(list[num4]);
+                    candidateIndex = ShapeHelper.GetNextIndex(num, list.Count);
+                    isSearching = !MicroJointHelper.IsValidObjectToGenerateMicroJoint(list[candidateIndex]);
                 }
                 if (drawObjects != null && drawObjects.Count > 0)
                 {
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (list.Count >= 3 || !list.All(drawObject2 => drawObject2.ObjectType == CommonEnums.EShape.Arc) || LeadHelper.HasMicroJoint(item))
                     {
                         list = MicroJointHelper.DeleteMicroJoints(list, closeShape.IsOuterShape, index3);
-                        flag2 = true;
+                        foundNeighbour = true;
                         continue;
                     }
                     break;
@@ -175,14 +175,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     num = list.IndexOf(list.First(LeadHelper.HasMicroJoint));
                 }
             }
-            if (!flag2)
+            if (!foundNeighbour)
             {
-                return flag2;
+                return foundNeighbour;
             }
             MicroJointHelper.RemoveLeadPoints(closeShape, camCanvas.ToolPath);
             UndoRedoMicroJoint undoRedoMicroJoint = new(camShape.UniqueID, closeShape.Id, list, drawObjects7);
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoMicroJoint);
-            return flag2;
+            return foundNeighbour;
         }
 
     }

@@ -176,7 +176,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             decimal d2 = InputParam.PartsQty;
             decimal num = decimal.Divide(d, d2);
             _ = 360 / InputParam.PartsQty;
-            double num2 = num.ConvertToDoubleSafe();
+            double stepAngle = num.ConvertToDoubleSafe();
             UnitPoint unitPoint = new(InputParam.CenterPointX, InputParam.CenterPointY);
             if (InputParam.IsOrientElementsAboutAxis)
             {
@@ -192,7 +192,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         IDrawObject drawObject = drawObjects[j];
                         IDrawObject otherDrawObject = drawObject.Clone();
                         otherDrawObject.IsSelected = false;
-                        otherDrawObject.RotateShape(i * num2, unitPoint);
+                        otherDrawObject.RotateShape(i * stepAngle, unitPoint);
                         list.Add(otherDrawObject);
                     }
                     drawObjects2.AddRange(list);
@@ -209,7 +209,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 }
                 List<IDrawObject> otherDrawObjects = [];
                 UnitPoint firstUnitPoint = new(otherUnitPoint.X, otherUnitPoint.Y);
-                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, unitPoint, l * num2);
+                UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(firstUnitPoint, unitPoint, l * stepAngle);
                 UnitPoint offSet = rotatedPoint - otherUnitPoint;
                 for (int m = 0; m < drawObjects.Count; m++)
                 {

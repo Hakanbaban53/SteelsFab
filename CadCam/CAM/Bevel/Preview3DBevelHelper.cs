@@ -674,7 +674,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     UnitPoint otherUnitPoint = thirdPreviewEdges[index4].Points.Last();
                     PreviewEdge class2 = new();
                     PreviewEdge class3 = new();
-                    for (int num2 = 0; num2 < list.Count; num2++)
+                    for (int edgeIndex = 0; edgeIndex < list.Count; edgeIndex++)
                     {
                         class2.Points.Add(unitPoint);
                         class3.Points.Add(otherUnitPoint);
@@ -976,8 +976,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     drawObject.ShapeParam.Bevel = null;
                     drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                     bool containsPointOnEdge = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
-                    bool flag4 = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
-                    if (containsPointOnEdge && flag4)
+                    bool secondContainsPoint = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
+                    if (containsPointOnEdge && secondContainsPoint)
                     {
                         firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
                         list.Add(firstLine);
@@ -995,9 +995,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                     shape.ShapeParam.Bevel = null;
                     shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    bool flag5 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
-                    bool flag6 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
-                    if (flag5 && flag6)
+                    bool containsFirstPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
+                    bool containsLastPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
+                    if (containsFirstPoint && containsLastPoint)
                     {
                         secondLine.LineParam.StartPoint = firstLine.LineParam.EndPoint;
                         list.Add(firstLine);
@@ -1377,11 +1377,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 list.Add(secondCurve);
                 return list;
             }
-            double value6 = 0.0;
-            double value7 = 0.0;
+            double firstX = 0.0;
+            double firstY = 0.0;
             double secondX = 0.0;
             double secondY = 0.0;
-            if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref value6, ref value7, ref secondX, ref secondY) == 0)
+            if (CircleHelper.CircleCirlceIntersection(firstCurve.CurveParam.CenterPoint.X, firstCurve.CurveParam.CenterPoint.Y, firstCurve.CurveParam.Radius, secondCurve.CurveParam.CenterPoint.X, secondCurve.CurveParam.CenterPoint.Y, secondCurve.CurveParam.Radius, ref firstX, ref firstY, ref secondX, ref secondY) == 0)
             {
                 LineTool lineTool = EndSegmentOfCurve(firstCurve, atStart: false);
                 LineTool secondLine = EndSegmentOfCurve(secondCurve, atStart: true);
@@ -1435,7 +1435,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             else
             {
-                UnitPoint otherUnitPoint = new(value6, value7);
+                UnitPoint otherUnitPoint = new(firstX, firstY);
                 UnitPoint secondUnitPoint = new(secondX, secondY);
                 otherUnitPoint = ChooseJoinPoint(firstCurve, secondCurve, otherUnitPoint, secondUnitPoint);
                 if (firstCurve.CurveParam.EndPoint.IsConnected(otherUnitPoint, CommonConstants.MeetTolerance))
@@ -1530,13 +1530,13 @@ namespace SteelsFab.CadCam.CAM.Bevel
         {
             bool flag = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
             bool isPointOnCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, firstUnitPoint, CommonConstants.PointTolerance);
-            bool flag3 = flag && isPointOnCurve;
-            bool flag4 = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
-            bool flag5 = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
-            bool flag6 = flag4 && flag5;
-            return flag3 && flag6
+            bool useFirstPoint = flag && isPointOnCurve;
+            bool secondOnFirstCurve = ArcHelper.IsPointOnCurve(firstCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
+            bool secondOnSecondCurve = ArcHelper.IsPointOnCurve(secondCurve.CurveParam, secondUnitPoint, CommonConstants.PointTolerance);
+            bool useSecondPoint = secondOnFirstCurve && secondOnSecondCurve;
+            return useFirstPoint && useSecondPoint
                 ? (PointHelper.Distance(firstCurve.CurveParam.EndPoint, firstUnitPoint) < PointHelper.Distance(firstCurve.CurveParam.EndPoint, secondUnitPoint)) ? firstUnitPoint : secondUnitPoint
-                : flag3 ? firstUnitPoint : flag6 ? secondUnitPoint : !flag && !isPointOnCurve ? !flag4 && !flag5 ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
+                : useFirstPoint ? firstUnitPoint : useSecondPoint ? secondUnitPoint : !flag && !isPointOnCurve ? !secondOnFirstCurve && !secondOnSecondCurve ? firstUnitPoint : secondUnitPoint : firstUnitPoint;
         }
 
         private static List<IDrawObject> MeetLinesInternal(LineTool firstLine, LineTool secondLine, double offset, bool useInternalJoin, UnitPoint joint, CommonEnums.EArc3PDirection eArc3PDirection0)
@@ -1564,8 +1564,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         drawObject.ShapeParam.Bevel = null;
                         drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
                         bool containsPointOnEdge = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.First());
-                        bool flag4 = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
-                        if (containsPointOnEdge && flag4)
+                        bool secondContainsPoint = IntersectionHelper.ContainsPointOnEdge(firstLine, drawObject.ShapeParam.Points.Last());
+                        if (containsPointOnEdge && secondContainsPoint)
                         {
                             firstLine.LineParam.EndPoint = secondLine.LineParam.StartPoint;
                             list.Add(firstLine);
@@ -1583,9 +1583,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(firstLine.LineParam.EndPoint, secondLine.LineParam.StartPoint));
                         shape.ShapeParam.Bevel = null;
                         shape.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        bool flag5 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
-                        bool flag6 = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
-                        if (flag5 && flag6)
+                        bool containsFirstPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.First());
+                        bool containsLastPoint = IntersectionHelper.ContainsPointOnEdge(secondLine, shape.ShapeParam.Points.Last());
+                        if (containsFirstPoint && containsLastPoint)
                         {
                             secondLine.LineParam.StartPoint = firstLine.LineParam.EndPoint;
                             list.Add(firstLine);
@@ -2244,34 +2244,34 @@ namespace SteelsFab.CadCam.CAM.Bevel
         private static void AlignStartEdges(ref CloseShapeTool firstCloseShape, ref CloseShapeTool secondCloseShape, ref CloseShapeTool thirdCloseShape)
         {
             int num = -1;
-            int num2 = 0;
-            int num3;
-            int num4;
+            int firstIndex = 0;
+            int secondIndex;
+            int thirdIndex;
             while (true)
             {
-                if (num2 >= firstCloseShape.CloseShapeParam.DrawingObjects.Count)
+                if (firstIndex >= firstCloseShape.CloseShapeParam.DrawingObjects.Count)
                 {
                     return;
                 }
-                IDrawObject otherDrawObject = firstCloseShape.CloseShapeParam.DrawingObjects[num2];
+                IDrawObject otherDrawObject = firstCloseShape.CloseShapeParam.DrawingObjects[firstIndex];
                 if (otherDrawObject != null)
                 {
                     num++;
-                    num3 = secondCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == otherDrawObject.Id);
-                    if (num3 != -1)
+                    secondIndex = secondCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == otherDrawObject.Id);
+                    if (secondIndex != -1)
                     {
-                        num4 = thirdCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == otherDrawObject.Id);
-                        if (num4 != -1)
+                        thirdIndex = thirdCloseShape.CloseShapeParam.DrawingObjects.FindIndex(drawObject => drawObject.Id == otherDrawObject.Id);
+                        if (thirdIndex != -1)
                         {
                             break;
                         }
                     }
                 }
-                num2++;
+                firstIndex++;
             }
             firstCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ReOrderShapes(num, firstCloseShape.CloseShapeParam.DrawingObjects);
-            secondCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ReOrderShapes(num3, secondCloseShape.CloseShapeParam.DrawingObjects);
-            thirdCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ReOrderShapes(num4, thirdCloseShape.CloseShapeParam.DrawingObjects);
+            secondCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ReOrderShapes(secondIndex, secondCloseShape.CloseShapeParam.DrawingObjects);
+            thirdCloseShape.CloseShapeParam.DrawingObjects = ShapeHelper.ReOrderShapes(thirdIndex, thirdCloseShape.CloseShapeParam.DrawingObjects);
         }
 
         private static bool ValidateBevel(IBevel? bevel)
@@ -2330,7 +2330,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 }
                 if (face.Inner.Count > 1 && !intersects && !notContained)
                 {
-                    bool flag3 = false;
+                    bool hasCollision = false;
                     for (int j = 0; j < face.Inner.Count; j++)
                     {
                         CloseShapeTool contour = face.Inner[j];
@@ -2339,11 +2339,11 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             CloseShapeTool closeShape = face.Inner[k];
                             if (intersects = ContoursIntersect(contour, closeShape))
                             {
-                                flag3 = true;
+                                hasCollision = true;
                                 break;
                             }
                         }
-                        if (flag3)
+                        if (hasCollision)
                         {
                             break;
                         }
@@ -2625,9 +2625,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
         {
             List<ExtrusionPoint> list = [];
             int num = FirstBevelledEdgeIndex(contour.SideEdges);
-            int num2 = 0;
+            int sideIndex = 0;
             ExtrusionHeights? extrusionHeights = null;
-            while (num2 < contour.SideEdges.Count)
+            while (sideIndex < contour.SideEdges.Count)
             {
                 PreviewEdge @class = contour.SideEdges[num];
                 List<Point> pointCollection = ToPoints(@class.Points);
@@ -2669,8 +2669,8 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 else
                 {
                     bool flag = pointCollection.Count != pointCollection2.Count;
-                    bool flag2 = pointCollection.Count != pointCollection3.Count;
-                    if (flag && flag2)
+                    bool pointCountsDiffer = pointCollection.Count != pointCollection3.Count;
+                    if (flag && pointCountsDiffer)
                     {
                         for (int j = 0; j < pointCollection.Count; j++)
                         {
@@ -2696,7 +2696,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                             });
                         }
                     }
-                    else if (flag2)
+                    else if (pointCountsDiffer)
                     {
                         for (int l = 0; l < pointCollection.Count; l++)
                         {
@@ -2710,7 +2710,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                         }
                     }
                 }
-                num2++;
+                sideIndex++;
                 num++;
                 if (num == contour.SideEdges.Count)
                 {

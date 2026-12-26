@@ -457,11 +457,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            foreach (KeyValuePair<IDrawObject, int> item3 in dictionary)
+            foreach (KeyValuePair<IDrawObject, int> cornerCount in dictionary)
             {
-                if (item3.Value >= 2)
+                if (cornerCount.Value >= 2)
                 {
-                    BevelAssignment.Assign(item3.Key, bevel, ref changed);
+                    BevelAssignment.Assign(cornerCount.Key, bevel, ref changed);
                 }
             }
         }
@@ -518,19 +518,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             foreach (IGrouping<string, LeadPoint> partLeads in leadsByPart)
             {
-                int num2 = lookup3[partLeads.Key];
+                int leadIndex = lookup3[partLeads.Key];
                 List<LeadPoint> otherLeadPoints = [.. partLeads];
                 for (int index = 0; index < otherLeadPoints.Count; index++)
                 {
-                    if (num2 >= toolPath.Count)
+                    if (leadIndex >= toolPath.Count)
                     {
                         toolPath.Add(otherLeadPoints[index]);
                     }
                     else
                     {
-                        toolPath.Insert(num2, otherLeadPoints[index]);
+                        toolPath.Insert(leadIndex, otherLeadPoints[index]);
                     }
-                    num2++;
+                    leadIndex++;
                 }
             }
             toolPath.UpdateToolPathDrawing();
@@ -668,16 +668,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<string> collection = [.. value.Select(entry => entry.Value.Id)];
                 edgeIds.AddRange(collection);
             }
-            foreach (KeyValuePair<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> item2 in innerCloseShapeBevelShapeIndexMapping)
+            foreach (KeyValuePair<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> innerEdges in innerCloseShapeBevelShapeIndexMapping)
             {
-                closeShapeTool = item2.Key;
-                Dictionary<IDrawObject, UnitPoint> value2 = item2.Value;
-                _ = value2.Select(entry2 => entry2.Key.Id).ToList();
+                closeShapeTool = innerEdges.Key;
+                Dictionary<IDrawObject, UnitPoint> edgePoints = innerEdges.Value;
+                _ = edgePoints.Select(entry2 => entry2.Key.Id).ToList();
                 if (closeShapeTool.IsOuterShape)
                 {
                     continue;
                 }
-                List<UnitPoint> unitPoints = MapPointsBetweenParts(value2, camShape, camShape);
+                List<UnitPoint> unitPoints = MapPointsBetweenParts(edgePoints, camShape, camShape);
                 List<string> list = EdgeIdsAtPoints(closeShapeTool, unitPoints, closeShapeTool);
                 if (!list.IsNullOrEmpty())
                 {
@@ -687,11 +687,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 List<CloseShapeTool>? closeShapes = otherInnerContours == null ? null : ShapeHelper.ApplyRotationToInnerContours(camShape, otherInnerContours, BevelCuttingType.Side);
                 if (!closeShapes.IsNullOrEmpty())
                 {
-                    unitPoints = MapPointsBetweenParts(value2, camShape, camShape);
-                    List<string>? list3 = MatchEdgesByMidpoint(closeShapes, unitPoints, closeShapeTool);
-                    if (!list3.IsNullOrEmpty())
+                    unitPoints = MapPointsBetweenParts(edgePoints, camShape, camShape);
+                    List<string>? midpointMatches = MatchEdgesByMidpoint(closeShapes, unitPoints, closeShapeTool);
+                    if (!midpointMatches.IsNullOrEmpty())
                     {
-                        List<string> collection2 = [.. list3.Where(text6 => !edgeIds.Contains(text6))];
+                        List<string> collection2 = [.. midpointMatches.Where(id => !edgeIds.Contains(id))];
                         edgeIds.AddRange(collection2);
                     }
                 }
@@ -709,19 +709,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<string> list = [];
             for (int i = 0; i < closeShapes.Count; i++)
             {
-                List<string> list2 = [];
+                List<string> matchedIds = [];
                 CloseShapeTool firstCloseShape = closeShapes[i];
-                List<string> list3 = EdgeIdsAtIndexes(firstCloseShape, lookup3, secondCloseShape);
-                if (!list3.IsNullOrEmpty())
+                List<string> indexMatches = EdgeIdsAtIndexes(firstCloseShape, lookup3, secondCloseShape);
+                if (!indexMatches.IsNullOrEmpty())
                 {
-                    list2.AddRange(list3);
+                    matchedIds.AddRange(indexMatches);
                 }
-                if (!list2.IsNullOrEmpty())
+                if (!matchedIds.IsNullOrEmpty())
                 {
-                    List<string> list4 = list2;
-                    if (!list4.IsNullOrEmpty())
+                    List<string> result = matchedIds;
+                    if (!result.IsNullOrEmpty())
                     {
-                        list.AddRange(list4);
+                        list.AddRange(result);
                     }
                 }
             }
@@ -737,19 +737,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<string> list = [];
             for (int i = 0; i < closeShapes.Count; i++)
             {
-                List<string> list2 = [];
+                List<string> matchedIds = [];
                 CloseShapeTool firstCloseShape = closeShapes[i];
-                List<string> list3 = EdgeIdsAtPoints(firstCloseShape, unitPoints, closeShapeTool);
-                if (!list3.IsNullOrEmpty())
+                List<string> pointMatches = EdgeIdsAtPoints(firstCloseShape, unitPoints, closeShapeTool);
+                if (!pointMatches.IsNullOrEmpty())
                 {
-                    list2.AddRange(list3);
+                    matchedIds.AddRange(pointMatches);
                 }
-                if (!list2.IsNullOrEmpty())
+                if (!matchedIds.IsNullOrEmpty())
                 {
-                    List<string> list4 = list2;
-                    if (!list4.IsNullOrEmpty())
+                    List<string> result = matchedIds;
+                    if (!result.IsNullOrEmpty())
                     {
-                        list.AddRange(list4);
+                        list.AddRange(result);
                     }
                 }
             }
@@ -777,7 +777,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             else
             {
                 Dictionary<int, IDrawObject>.ValueCollection values = lookup3.Values;
-                List<int> list2 = [];
+                List<int> edgeIndexes = [];
                 using (Dictionary<int, string>.Enumerator enumerator = (secondCloseShape.CloseShapeParam.OriginalDrawingObjectMapping ?? throw new UnreachableException("OriginalDrawingObjectMapping has no value.")).GetEnumerator())
                 {
                     while (enumerator.MoveNext())
@@ -793,14 +793,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                         if (values.Any(func))
                         {
                             KeyValuePair<int, string> keyValuePair = current;
-                            list2.Add(keyValuePair.Key);
+                            edgeIndexes.Add(keyValuePair.Key);
                         }
                     }
                 }
                 for (int num = 0; num < drawingObjects.Count; num++)
                 {
                     IDrawObject thirdDrawObject = drawingObjects[num];
-                    if (list2.Contains(num))
+                    if (edgeIndexes.Contains(num))
                     {
                         list.Add(thirdDrawObject.Id);
                     }
@@ -861,17 +861,17 @@ namespace SteelsFab.CadCam.CAM.Commands
                         Dictionary<int, IDrawObject> value = item.Value;
                         List<CloseShapeTool> closeShapes = [cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer()];
                         List<CloseShapeTool> otherCloseShapes = closeShapes;
-                        List<string>? list3 = MatchEdgesByIndex(otherCloseShapes, value, closeShape);
-                        if (!list3.IsNullOrEmpty())
+                        List<string>? indexMatches = MatchEdgesByIndex(otherCloseShapes, value, closeShape);
+                        if (!indexMatches.IsNullOrEmpty())
                         {
-                            edgeIds.AddRange(list3);
+                            edgeIds.AddRange(indexMatches);
                         }
                     }
-                    foreach (KeyValuePair<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> item2 in innerCloseShapeBevelShapeIndexMapping)
+                    foreach (KeyValuePair<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> innerEdges in innerCloseShapeBevelShapeIndexMapping)
                     {
-                        closeShape = item2.Key;
-                        Dictionary<IDrawObject, UnitPoint> value2 = item2.Value;
-                        _ = value2.Select(entry => entry.Key.Id).ToList();
+                        closeShape = innerEdges.Key;
+                        Dictionary<IDrawObject, UnitPoint> edgePoints = innerEdges.Value;
+                        _ = edgePoints.Select(entry => entry.Key.Id).ToList();
                         if (closeShape.IsOuterShape)
                         {
                             continue;
@@ -881,21 +881,21 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             continue;
                         }
-                        List<UnitPoint> unitPoints = MapPointsBetweenParts(value2, camShape, cAMShapeTool);
-                        List<string> list4 = EdgeIdsAtPoints(closeShapeTool, unitPoints, closeShapeTool);
-                        if (!list4.IsNullOrEmpty())
+                        List<UnitPoint> unitPoints = MapPointsBetweenParts(edgePoints, camShape, cAMShapeTool);
+                        List<string> pointMatches = EdgeIdsAtPoints(closeShapeTool, unitPoints, closeShapeTool);
+                        if (!pointMatches.IsNullOrEmpty())
                         {
-                            edgeIds.AddRange(list4);
+                            edgeIds.AddRange(pointMatches);
                         }
                         List<CloseShapeTool>? otherInnerContours = ShapeHelper.GetOtherInnerContours(camShape, closeShape, BevelCuttingType.Side);
                         List<CloseShapeTool>? thirdCloseShapes = otherInnerContours == null ? null : ShapeHelper.ApplyRotationToInnerContours(cAMShapeTool, otherInnerContours, BevelCuttingType.Side);
                         if (!thirdCloseShapes.IsNullOrEmpty())
                         {
-                            unitPoints = MapPointsBetweenParts(value2, camShape, cAMShapeTool);
-                            List<string>? list6 = MatchEdgesByMidpoint(thirdCloseShapes, unitPoints, closeShapeTool);
-                            if (!list6.IsNullOrEmpty())
+                            unitPoints = MapPointsBetweenParts(edgePoints, camShape, cAMShapeTool);
+                            List<string>? midpointMatches = MatchEdgesByMidpoint(thirdCloseShapes, unitPoints, closeShapeTool);
+                            if (!midpointMatches.IsNullOrEmpty())
                             {
-                                List<string> collection = [.. list6.Where(text6 => !edgeIds.Contains(text6))];
+                                List<string> collection = [.. midpointMatches.Where(id => !edgeIds.Contains(id))];
                                 edgeIds.AddRange(collection);
                             }
                         }
@@ -926,9 +926,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint thirdUnitPoint = UnitPoint.Empty;
             UnitPoint fourthUnitPoint = UnitPoint.Empty;
             double num = 0.0;
-            foreach (KeyValuePair<IDrawObject, UnitPoint> item2 in lookup3)
+            foreach (KeyValuePair<IDrawObject, UnitPoint> edgePoint in lookup3)
             {
-                UnitPoint value = item2.Value;
+                UnitPoint value = edgePoint.Value;
                 if (firstCamShape.RotationAngle != 0.0)
                 {
                     num = firstCamShape.RotationAngle;

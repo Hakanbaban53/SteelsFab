@@ -303,10 +303,10 @@ namespace SteelsFab.CadCam.CAM.DrawingDialogs
             ToolTip.SetTip(this, "[ " + SheetSize.Width + " X " + SheetSize.Height + " ] X " + SheetRepeatCount);
         }
 
-        public void UpdateSheetSize(double double0, double double1, bool bool1 = true)
+        public void UpdateSheetSize(double width, double height, bool updateText = true)
         {
-            sizeF = new SizeF(double0.Round(2), double1.Round(2));
-            if (bool1)
+            sizeF = new SizeF(width.Round(2), height.Round(2));
+            if (updateText)
             {
                 txtSheetWidth.Text = sizeF.Width.ToString(System.Globalization.CultureInfo.CurrentCulture);
                 txtSheetHeight.Text = sizeF.Height.ToString(System.Globalization.CultureInfo.CurrentCulture);

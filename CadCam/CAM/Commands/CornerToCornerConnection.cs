@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             IDrawObject firstUpdate1 = keepFirstEdge ? connection.ShapeData1.EffectiveObject2 : connection.ShapeData1.EffectiveObject1;
             IDrawObject secondUpdate1 = keepFirstEdge ? connection.ShapeData1.EffectiveObject1 : connection.ShapeData1.EffectiveObject2;
-            firstEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(firstEdges, firstUpdate1, secondUpdate1, firstLine, secondLine, 0.01, keepFirstEdge, bool1: true, forward, backward, firstHit, ref connection);
+            firstEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(firstEdges, firstUpdate1, secondUpdate1, firstLine, secondLine, 0.01, keepFirstEdge, isCorner: true, forward, backward, firstHit, ref connection);
             if (connection.ShapeData1.RevertConnectionType is not Meet meeting1)
             {
                 return null;
@@ -207,7 +207,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             secondEdges.Insert(previousIndex2, secondPrevious);
             IDrawObject firstUpdate2 = keepFirstEdge ? connection.ShapeData2.RequireEffectiveObject1() : connection.ShapeData2.RequireEffectiveObject2();
             IDrawObject secondUpdate2 = keepFirstEdge ? connection.ShapeData2.RequireEffectiveObject2() : connection.ShapeData2.RequireEffectiveObject1();
-            secondEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(secondEdges, firstUpdate2, secondUpdate2, firstLine, secondLine, 0.01, !keepFirstEdge, bool1: false, forward, backward, secondHit, ref connection);
+            secondEdges = ConnectPartCommandHelper.UpdateCloseShapeForCorner(secondEdges, firstUpdate2, secondUpdate2, firstLine, secondLine, 0.01, !keepFirstEdge, isCorner: false, forward, backward, secondHit, ref connection);
             if (connection.ShapeData2.RevertConnectionType is not Meet meeting2)
             {
                 return null;

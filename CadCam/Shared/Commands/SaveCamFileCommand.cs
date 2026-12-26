@@ -170,7 +170,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                         }
                     case ".XLSX":
                         {
-                            ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool5: true)
+                            ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, exportToExcel: true)
                             {
                                 IsQuickExport = true,
                                 ExportDirectory = exportDirectory,

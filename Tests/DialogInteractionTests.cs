@@ -3644,7 +3644,7 @@ namespace SteelsFab.Tests
                     Assert.Equal(CommonEnums.EShape.CommonCutLeadDirectionGuide, direction.ObjectType);
 
                     canvas.DataModel.AddObjectToSelectedList(part);
-                    CommonCutLeadPatternRemoveCommand removal = new(bool4: false);
+                    CommonCutLeadPatternRemoveCommand removal = new(removePattern: false);
                     canvas.SetCommand(removal);
                     removal.Execute();
                     removal.Execute(nearEdge, [part], click);

@@ -317,11 +317,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            foreach (KeyValuePair<IDrawObject, int> item3 in dictionary)
+            foreach (KeyValuePair<IDrawObject, int> corner in dictionary)
             {
-                if (item3.Value >= 2)
+                if (corner.Value >= 2)
                 {
-                    BevelAssignment.Assign(item3.Key, bevel, ref needsContourUndo);
+                    BevelAssignment.Assign(corner.Key, bevel, ref needsContourUndo);
                 }
             }
         }

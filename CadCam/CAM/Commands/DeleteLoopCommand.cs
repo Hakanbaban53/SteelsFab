@@ -16,7 +16,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 {
     internal class DeleteLoopCommand : BaseCommand
     {
-        private readonly bool flag6 = true;
+        private readonly bool confirmDelete = true;
 
         private List<IDrawObject>? CurrentLoop { get; set; }
 
@@ -43,7 +43,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             MousePoint = mousePoint;
             if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
             {
-                if (flag6)
+                if (confirmDelete)
                 {
                     DeleteLoopAtClick();
                 }
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            if (!flag6)
+            if (!confirmDelete)
             {
                 List<CAMShapeTool> list = [@class.CamShape];
                 if (LoopHelper.IsToolPathExist(list, wPFCamCanvas.ToolPath))
@@ -198,15 +198,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (flag && canDeleteLoopsFromCloseShape)
                 {
-                    bool flag3;
-                    if (!(flag3 = TryDeleteLeadLoop(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint)))
+                    bool leadLoopDeleted;
+                    if (!(leadLoopDeleted = TryDeleteLeadLoop(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint)))
                     {
                         return;
                     }
                     if (!(_ = CanDeleteLoop(leadPointBasedOnLeadDrawingObjects.LeadPoint)))
                     {
                         wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                        if (flag3)
+                        if (leadLoopDeleted)
                         {
                             LeadHelper.ReplaceSelectedLeadPoint(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
                             LoopHelper.DeleteLoopCollectionFromParentLeadPoint(leadPointBasedOnLeadDrawingObjects.LeadPoint);
@@ -215,7 +215,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         wPFCamCanvas.DoInvalidate();
                         return;
                     }
-                    bool flag4 = false;
+                    bool contourLoopDeleted = false;
                     CloseShapeTool? closeShape = (@class.BevelType != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.ParentContour as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
                     List<IDrawObject> drawingObjects = (closeShape ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = closeShape.TopBevelCloseShape;
@@ -229,7 +229,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(wPFCamCanvas, loops, MousePoint);
                         if (clickedLoop != null)
                         {
-                            if ((flag4 = (@class.BevelType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(@class.BevelType, closeShapeTool, clickedLoop, @class.ParentContour as CloseShapeTool) : LoopHelper.DeleteLoopsManually(@class.BevelType, closeShapeTool, clickedLoop)) && BevelShapeHelper.HasBevelParameters(closeShapeTool))
+                            if ((contourLoopDeleted = (@class.BevelType == BevelCuttingType.Bottom) ? LoopHelper.DeleteLoopsManually(@class.BevelType, closeShapeTool, clickedLoop, @class.ParentContour as CloseShapeTool) : LoopHelper.DeleteLoopsManually(@class.BevelType, closeShapeTool, clickedLoop)) && BevelShapeHelper.HasBevelParameters(closeShapeTool))
                             {
                                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool);
                                 BevelShapeHelper.ConvertToNormal(closeShapeTool);
@@ -239,7 +239,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     ShapeHelper.ConvertCurveToArc(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    if (flag4)
+                    if (contourLoopDeleted)
                     {
                         if (@class.BevelType == BevelCuttingType.Side)
                         {
@@ -251,7 +251,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         camShape5.InvalidateOverlayGeometry();
                     }
-                    if (flag3)
+                    if (leadLoopDeleted)
                     {
                         LeadHelper.ReplaceSelectedLeadPoint(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
                         LoopHelper.DeleteLoopCollectionFromParentLeadPoint(leadPointBasedOnLeadDrawingObjects.LeadPoint);
@@ -260,8 +260,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else if (flag)
                 {
-                    bool flag5;
-                    if (!(flag5 = TryDeleteLeadLoop(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject>? drawObjects)))
+                    bool removedLeadLoop;
+                    if (!(removedLeadLoop = TryDeleteLeadLoop(wPFCamCanvas, leadPointBasedOnLeadDrawingObjects, MousePoint, out List<IDrawObject>? drawObjects)))
                     {
                         return;
                     }
@@ -280,7 +280,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         }
                         wPFCamCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(uniqueID, id, drawingObjects2));
                     }
-                    if (flag5)
+                    if (removedLeadLoop)
                     {
                         LeadHelper.ReplaceSelectedLeadPoint(wPFCamCanvas, toolPath, leadPointBasedOnLeadDrawingObjects);
                     }
@@ -332,8 +332,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(clickedLoop[0], closeShapeTool.CloseShapeParam.DrawingObjects, flag9: false);
                         IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(clickedLoop.Last(), closeShapeTool.CloseShapeParam.DrawingObjects, flag9: false);
                         bool flag = (previousNonLoopShape ?? throw new UnreachableException("previousNonLoopShape has no value.")).ShapeParam.HasBevel() || (previousNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
-                        bool flag2 = (nextNonLoopShape ?? throw new UnreachableException("nextNonLoopShape has no value.")).ShapeParam.HasBevel() || (nextNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
-                        if (flag || flag2)
+                        bool nextIsLoop = (nextNonLoopShape ?? throw new UnreachableException("nextNonLoopShape has no value.")).ShapeParam.HasBevel() || (nextNonLoopShape.ShapeParam.Bevel ?? throw new UnreachableException("Bevel has no value.")).SideHeight == 0.0;
+                        if (flag || nextIsLoop)
                         {
                             CloseShapeTool closedShapeOuterLayer = selectedLeadPoint.LeadPoint.RequireCamShape().CAMShapeParam.RequireClosedShapeOuterLayer();
                             _ = selectedLeadPoint.LeadPoint.RequireCamShape().UniqueID;

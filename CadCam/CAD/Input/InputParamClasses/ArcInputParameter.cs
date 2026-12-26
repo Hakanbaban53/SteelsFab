@@ -248,8 +248,8 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             if (ParameterHelper.IsValidUnitPoint(unitPoint) && ParameterHelper.IsValidUnitPoint(otherUnitPoint) && ParameterHelper.IsValidUnitPoint(thirdUnitPoint))
             {
                 double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, otherUnitPoint, ConversionHelper.DegressToRadians(0.0)));
-                double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, thirdUnitPoint, ConversionHelper.DegressToRadians(0.0)));
-                return Direction == CommonEnums.EArc3PDirection.kCW && num2 <= num ? num2 : num;
+                double midAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, thirdUnitPoint, ConversionHelper.DegressToRadians(0.0)));
+                return Direction == CommonEnums.EArc3PDirection.kCW && midAngle <= num ? midAngle : num;
             }
             return mStartAngle;
         }
@@ -262,19 +262,19 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
             if (ParameterHelper.IsValidUnitPoint(unitPoint) && ParameterHelper.IsValidUnitPoint(otherUnitPoint) && ParameterHelper.IsValidUnitPoint(thirdUnitPoint))
             {
                 double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, otherUnitPoint, ConversionHelper.DegressToRadians(0.0)));
-                double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, thirdUnitPoint, ConversionHelper.DegressToRadians(0.0)));
+                double midAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, thirdUnitPoint, ConversionHelper.DegressToRadians(0.0)));
                 if (Direction == CommonEnums.EArc3PDirection.kCCW)
                 {
-                    if (num2 < num)
+                    if (midAngle < num)
                     {
-                        return num - num2 > 0.1 ? num2 + 360.0 : num2;
+                        return num - midAngle > 0.1 ? midAngle + 360.0 : midAngle;
                     }
                 }
-                else if (num2 <= num)
+                else if (midAngle <= num)
                 {
                     return num;
                 }
-                return num2;
+                return midAngle;
             }
             return mEndAngle;
         }
@@ -308,9 +308,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ShapeParam is ArcParameter arcParameter)
                 {
                     UnitPoint centerPoint = arcParameter.CenterPoint;
-                    double value6 = ParameterHelper.IsValidValue(Xc) ? Xc : arcParameter.CenterPoint.XWhole;
-                    double value7 = ParameterHelper.IsValidValue(Yc) ? Yc : arcParameter.CenterPoint.YWhole;
-                    arcParameter.CenterPoint = new UnitPoint(value6, value7);
+                    double centerX = ParameterHelper.IsValidValue(Xc) ? Xc : arcParameter.CenterPoint.XWhole;
+                    double centerY = ParameterHelper.IsValidValue(Yc) ? Yc : arcParameter.CenterPoint.YWhole;
+                    arcParameter.CenterPoint = new UnitPoint(centerX, centerY);
                     UnitPoint newstartPoint = arcParameter.StartPoint;
                     UnitPoint newendPoint = arcParameter.EndPoint;
                     UpdateStartAndEndPointsV2(arcParameter.StartPoint, arcParameter.EndPoint, arcParameter.CenterPoint - centerPoint, ref newstartPoint, ref newendPoint);
@@ -332,9 +332,9 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 }
                 else if (item.ShapeParam is Arc3Parameter arc3Parameter)
                 {
-                    double value8 = ParameterHelper.IsValidValue(Xc) ? Xc : arc3Parameter.CenterPoint.XWhole;
-                    double value9 = ParameterHelper.IsValidValue(Yc) ? Yc : arc3Parameter.CenterPoint.YWhole;
-                    arc3Parameter.CenterPoint = new UnitPoint(value8, value9);
+                    double arc3CenterX = ParameterHelper.IsValidValue(Xc) ? Xc : arc3Parameter.CenterPoint.XWhole;
+                    double arc3CenterY = ParameterHelper.IsValidValue(Yc) ? Yc : arc3Parameter.CenterPoint.YWhole;
+                    arc3Parameter.CenterPoint = new UnitPoint(arc3CenterX, arc3CenterY);
                     if (ParameterHelper.IsValidValue(StartAngle))
                     {
                         arc3Parameter.StartAngle = StartAngle;

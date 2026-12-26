@@ -17,7 +17,7 @@ namespace SteelsFab.CadCam.CAD.Commands
 
         private bool flag = true;
 
-        private bool flag2;
+        private bool previewPending;
         private bool radiusSlotInputOpen;
         internal Task RadiusSlotCompletion { get; private set; } = Task.CompletedTask;
 
@@ -404,8 +404,8 @@ namespace SteelsFab.CadCam.CAD.Commands
             }
             else
             {
-                string text2 = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_STATUS"), CurrentCanvas.GetStatusBarMessage("OFF"));
-                text = string.IsNullOrEmpty(text) ? text2 : $"{text} | {text2}";
+                string commandText = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_STATUS"), CurrentCanvas.GetStatusBarMessage("OFF"));
+                text = string.IsNullOrEmpty(text) ? commandText : $"{text} | {commandText}";
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, text);
         }
@@ -512,7 +512,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 return;
             }
-            UnitPoint unitPoint2 = UnitPoint.Empty;
+            UnitPoint guidePoint = UnitPoint.Empty;
             UnitPoint unitPoint = UnitPoint.Empty;
             switch (CurrentCanvas.CurrentShape)
             {
@@ -524,7 +524,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                         if (!arc3Parameter2.CenterPoint.IsNaN && !arc3Parameter2.P2.IsNaN)
                         {
-                            unitPoint2 = arc3Parameter2.CenterPoint;
+                            guidePoint = arc3Parameter2.CenterPoint;
                             unitPoint = arc3Parameter2.P2;
                         }
                         else
@@ -545,7 +545,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         }
                         else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
                         {
-                            unitPoint2 = arc3Parameter.P2;
+                            guidePoint = arc3Parameter.P2;
                             unitPoint = MousePoint;
                         }
                         break;
@@ -590,16 +590,16 @@ namespace SteelsFab.CadCam.CAD.Commands
                 default:
                     break;
             }
-            if (!unitPoint2.IsEmpty)
+            if (!guidePoint.IsEmpty)
             {
                 if (!unitPoint.IsEmpty)
                 {
-                    UpdateGuideLine(bool3: true, unitPoint2);
+                    UpdateGuideLine(bool3: true, guidePoint);
                     UpdateGuideLine(bool3: false, unitPoint);
                 }
                 else
                 {
-                    UpdateGuideLine(bool3: true, unitPoint2);
+                    UpdateGuideLine(bool3: true, guidePoint);
                 }
             }
             else if (!unitPoint.IsEmpty)
@@ -659,7 +659,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                 return;
             }
 
-            flag2 = false;
+            previewPending = false;
             SnapToTrackedPoint();
             if (CurrentCanvas.NewDrawingObject == null)
             {
@@ -773,9 +773,9 @@ namespace SteelsFab.CadCam.CAD.Commands
             {
                 CurrentCanvas.NewDrawingObject.OnMouseUp(CurrentCanvas, MousePoint);
             }
-            else if (flag2)
+            else if (previewPending)
             {
-                flag2 = false;
+                previewPending = false;
                 CurrentCanvas.SetCommand(new DrawCommand(ucDrawingInputControlBase));
                 CurrentCanvas.CurrentCommand.Execute();
             }
@@ -891,7 +891,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CurrentCanvas.DoInvalidate();
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         CurrentCanvas.NewDrawingObject = null;
-                        flag2 = true;
+                        previewPending = true;
                         ucDrawingInputControlBase.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     }
                     else
@@ -901,7 +901,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                         CurrentCanvas.DoInvalidate();
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         CurrentCanvas.NewDrawingObject = null;
-                        flag2 = true;
+                        previewPending = true;
                     }
                     break;
                 case CommonEnums.EShape.Line:
@@ -1318,7 +1318,7 @@ namespace SteelsFab.CadCam.CAD.Commands
                     CompleteShape();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     ucDrawingInputControlBase?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
-                    flag2 = true;
+                    previewPending = true;
                     break;
                 default:
                     break;
@@ -1477,11 +1477,11 @@ namespace SteelsFab.CadCam.CAD.Commands
                 UnitPoint[] array = new UnitPoint[dialogInput.Sides];
                 for (int i = 0; i < dialogInput.Sides; i++)
                 {
-                    double value6 = dialogInput.InclinedAngle + (i * num);
-                    double value7 = dialogInput.CenterPoint.XWhole + (dialogInput.Radius * Math.Cos(ConversionHelper.DegressToRadians(value6)));
-                    double value8 = dialogInput.CenterPoint.YWhole + (dialogInput.Radius * Math.Sin(ConversionHelper.DegressToRadians(value6)));
+                    double vertexAngle = dialogInput.InclinedAngle + (i * num);
+                    double vertexX = dialogInput.CenterPoint.XWhole + (dialogInput.Radius * Math.Cos(ConversionHelper.DegressToRadians(vertexAngle)));
+                    double vertexY = dialogInput.CenterPoint.YWhole + (dialogInput.Radius * Math.Sin(ConversionHelper.DegressToRadians(vertexAngle)));
                     ref UnitPoint reference = ref array[i];
-                    reference = new UnitPoint(value7, value8);
+                    reference = new UnitPoint(vertexX, vertexY);
                 }
                 dialogInput.PolygonPoints = [.. array];
                 dialogInput.PolygonPoints.Add(dialogInput.CenterPoint);
@@ -1564,7 +1564,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             ResetForNextShape();
             if (present != null)
             {
-                flag2 = false;
+                previewPending = false;
             }
         }
 
@@ -1574,7 +1574,7 @@ namespace SteelsFab.CadCam.CAD.Commands
             CurrentCanvas.ClearSnapPoint();
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             ucDrawingInputControlBase?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
-            flag2 = true;
+            previewPending = true;
         }
 
         private void CompleteShape()

@@ -148,9 +148,9 @@ namespace SteelsFab.CadCam.CAM.Connections
             double naN2 = double.NaN;
             bool isConnected = endPoint.IsConnected(endPoint2, arrangeTolerance, ref naN2);
             double naN3 = double.NaN;
-            bool flag3 = startPoint.IsConnected(endPoint2, arrangeTolerance, ref naN3);
+            bool meetsEnd = startPoint.IsConnected(endPoint2, arrangeTolerance, ref naN3);
             double naN4 = double.NaN;
-            bool flag4 = startPoint.IsConnected(startPoint2, arrangeTolerance, ref naN4);
+            bool meetsStart = startPoint.IsConnected(startPoint2, arrangeTolerance, ref naN4);
             double num = double.MaxValue;
             Enum13 enum13 = 0;
             UnitPoint point = UnitPoint.Null;
@@ -168,7 +168,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                 }
                 point = endPoint;
             }
-            if (flag3)
+            if (meetsEnd)
             {
                 if (num > naN3)
                 {
@@ -177,7 +177,7 @@ namespace SteelsFab.CadCam.CAM.Connections
                 }
                 point = startPoint;
             }
-            if (flag4)
+            if (meetsStart)
             {
                 if (num > naN4)
                 {

@@ -683,30 +683,30 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 if (firstDrawObject.ShapeParam.HasBevel(bevelCuttingType) && secondDrawObject.ShapeParam.HasBevel(bevelCuttingType))
                 {
                     double num = 0.0;
-                    double num2 = 0.0;
+                    double firstBevelHeight = 0.0;
                     double topAngle = 0.0;
-                    double num4 = 0.0;
+                    double secondBevelHeight = 0.0;
                     switch (bevelCuttingType)
                     {
                         case BevelCuttingType.Top:
                             num = firstDrawObject.ShapeParam.Bevel.TopAngle;
-                            num2 = firstDrawObject.ShapeParam.Bevel.TopHeight;
+                            firstBevelHeight = firstDrawObject.ShapeParam.Bevel.TopHeight;
                             topAngle = secondDrawObject.ShapeParam.Bevel.TopAngle;
-                            num4 = secondDrawObject.ShapeParam.Bevel.TopHeight;
+                            secondBevelHeight = secondDrawObject.ShapeParam.Bevel.TopHeight;
                             break;
                         case BevelCuttingType.Bottom:
                             num = firstDrawObject.ShapeParam.Bevel.BottomAngle;
-                            num2 = firstDrawObject.ShapeParam.Bevel.BottomHeight;
+                            firstBevelHeight = firstDrawObject.ShapeParam.Bevel.BottomHeight;
                             topAngle = secondDrawObject.ShapeParam.Bevel.BottomAngle;
-                            num4 = secondDrawObject.ShapeParam.Bevel.BottomHeight;
+                            secondBevelHeight = secondDrawObject.ShapeParam.Bevel.BottomHeight;
                             break;
                         case BevelCuttingType.Side:
                         default:
                             break;
                     }
                     bool flag = num == topAngle;
-                    bool flag2 = num2 == num4;
-                    return flag && flag2;
+                    bool sameHeight = firstBevelHeight == secondBevelHeight;
+                    return flag && sameHeight;
                 }
                 return false;
             }
@@ -762,7 +762,7 @@ namespace SteelsFab.CadCam.CAM.Bevel
                 return;
             }
             double num = 0.0;
-            double num2 = 0.0;
+            double verticalOffset = 0.0;
             if (rectangleLight2.Left < rectangleLight.Left && !(rectangleLight2.Right > rectangleLight.Right))
             {
                 num = rectangleLight.Left - rectangleLight2.Left;
@@ -773,19 +773,19 @@ namespace SteelsFab.CadCam.CAM.Bevel
             }
             if (rectangleLight2.Top < rectangleLight.Top && !(rectangleLight2.Bottom > rectangleLight.Bottom))
             {
-                num2 = rectangleLight.Top - rectangleLight2.Top;
+                verticalOffset = rectangleLight.Top - rectangleLight2.Top;
             }
             else if (rectangleLight2.Bottom > rectangleLight.Bottom && !(rectangleLight2.Top < rectangleLight.Top))
             {
-                num2 = rectangleLight.Bottom - rectangleLight2.Bottom;
+                verticalOffset = rectangleLight.Bottom - rectangleLight2.Bottom;
             }
-            if (num == 0.0 && num2 == 0.0)
+            if (num == 0.0 && verticalOffset == 0.0)
             {
                 return;
             }
             UnitPoint move = default;
             ref UnitPoint reference = ref move;
-            reference = new UnitPoint(num, num2);
+            reference = new UnitPoint(num, verticalOffset);
             camShape.UpdateMeasurementsAndLocation();
             camShape.Move(move);
             camShape.UpdateMeasurementsAndLocation();
@@ -969,9 +969,9 @@ namespace SteelsFab.CadCam.CAM.Bevel
                     }
                 }
                 {
-                    foreach (List<IDrawObject> item3 in drawObjects)
+                    foreach (List<IDrawObject> shapeGroup in drawObjects)
                     {
-                        CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. item3])
+                        CloseShapeTool closeShape = CloseShapeTool.CreateCloseShapeFromShapes([.. shapeGroup])
                             ?? throw new InvalidOperationException("A connected shape group must not be empty.");
                         closeShapes.Add(closeShape);
                     }

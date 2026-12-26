@@ -479,13 +479,13 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
-            public MaterialAlternativeLeadSettingsRow AddMaterialAlternativeLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool flag, double value, double value2, double value3, double value4, double value5, double value6, double value7, double value8, double value9, double value10, double value11, double value12, double value13, double value14, double value15, double value16)
+            public MaterialAlternativeLeadSettingsRow AddMaterialAlternativeLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool flag, double value, double outerLeadInLineLength, double outerLeadInArcRadius, double outerLeadInArcLength, double outerLeadOutLineAngle, double outerLeadOutLineLength, double outerLeadOutArcRadius, double outerLeadOutArcLength, double innerLeadInLineAngle, double innerLeadInLineLength, double innerLeadInArcRadius, double innerLeadInArcLength, double innerLeadOutLineAngle, double innerLeadOutLineLength, double innerLeadOutArcRadius, double innerLeadOutArcLength)
             {
                 MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow = (MaterialAlternativeLeadSettingsRow)NewRow();
                 object?[] array = new object?[19]
                 {
-                    null, null, flag, value, value2, value3, value4, value5, value6, value7,
-                    value8, value9, value10, value11, value12, value13, value14, value15, value16
+                    null, null, flag, value, outerLeadInLineLength, outerLeadInArcRadius, outerLeadInArcLength, outerLeadOutLineAngle, outerLeadOutLineLength, outerLeadOutArcRadius,
+                    outerLeadOutArcLength, innerLeadInLineAngle, innerLeadInLineLength, innerLeadInArcRadius, innerLeadInArcLength, innerLeadOutLineAngle, innerLeadOutLineLength, innerLeadOutArcRadius, innerLeadOutArcLength
                 };
                 if (materialThicknessRow != null)
                 {
@@ -778,13 +778,13 @@ namespace SteelsFab.Data.Model
             /// <summary>Adds the supplied row to the lead settings table.</summary>
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
-            public MaterialLeadSettingsRow AddMaterialLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool flag, double value, double value2, double value3, double value4, double value5, double value6, double value7, double value8, double value9, double value10, double value11, double value12, double value13, double value14, double value15, double value16)
+            public MaterialLeadSettingsRow AddMaterialLeadSettingsRow(MaterialThicknessRow materialThicknessRow, bool flag, double value, double outerLeadInLineLength, double outerLeadInArcRadius, double outerLeadInArcLength, double outerLeadOutLineAngle, double outerLeadOutLineLength, double outerLeadOutArcRadius, double outerLeadOutArcLength, double innerLeadInLineAngle, double innerLeadInLineLength, double innerLeadInArcRadius, double innerLeadInArcLength, double innerLeadOutLineAngle, double innerLeadOutLineLength, double innerLeadOutArcRadius, double innerLeadOutArcLength)
             {
                 MaterialLeadSettingsRow materialLeadSettingsRow = (MaterialLeadSettingsRow)NewRow();
                 object?[] array = new object?[19]
                 {
-                    null, null, flag, value, value2, value3, value4, value5, value6, value7,
-                    value8, value9, value10, value11, value12, value13, value14, value15, value16
+                    null, null, flag, value, outerLeadInLineLength, outerLeadInArcRadius, outerLeadInArcLength, outerLeadOutLineAngle, outerLeadOutLineLength, outerLeadOutArcRadius,
+                    outerLeadOutArcLength, innerLeadInLineAngle, innerLeadInLineLength, innerLeadInArcRadius, innerLeadInArcLength, innerLeadOutLineAngle, innerLeadOutLineLength, innerLeadOutArcRadius, innerLeadOutArcLength
                 };
                 if (materialThicknessRow != null)
                 {

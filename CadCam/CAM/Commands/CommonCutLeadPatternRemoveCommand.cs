@@ -8,7 +8,7 @@ using SteelsFab.CadCam.Shared.Commands;
 
 namespace SteelsFab.CadCam.CAM.Commands
 {
-    internal class CommonCutLeadPatternRemoveCommand(bool bool4) : BaseCommand
+    internal class CommonCutLeadPatternRemoveCommand(bool removePattern) : BaseCommand
     {
         private readonly List<CloseShapeTool> contours = [];
         private CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail? pattern;
@@ -20,7 +20,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
 
-            if (bool4)
+            if (removePattern)
             {
                 CommonCutLeadPatternSelectionHelper.ClearSelectionGuides(CurrentCanvas);
                 CommonCutLeadPatternSelectionHelper.DeleteCommonCutPattern(CurrentCanvas,

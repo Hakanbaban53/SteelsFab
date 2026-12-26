@@ -71,9 +71,9 @@ namespace SteelsFab.Data.Providers
         }
 
         /// <summary>Gets the identifier of a material's machine in the current culture.</summary>
-        public static string GetMachineId(int int1)
+        public static string GetMachineId(int materialId)
         {
-            return MaterialDataProvider.MaterialDataSet.MaterialMaster.FindByMaterialId(int1)?.MachineId
+            return MaterialDataProvider.MaterialDataSet.MaterialMaster.FindByMaterialId(materialId)?.MachineId
                 .ToString(CultureInfo.CurrentCulture) ?? string.Empty;
         }
 

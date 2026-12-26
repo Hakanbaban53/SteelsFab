@@ -100,12 +100,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             bool flag = IsLineStart(lineTool2, LineHelper.LineMidpoint(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint));
-            bool flag2;
-            if (!(flag2 = ApplyCommonCut(CurrentCanvas, camShape2, lineTool2, camShape3, lineTool3, flag, flag10: false)))
+            bool applied;
+            if (!(applied = ApplyCommonCut(CurrentCanvas, camShape2, lineTool2, camShape3, lineTool3, flag, flipSecond: false)))
             {
-                flag2 = ApplyCommonCut(CurrentCanvas, camShape2, lineTool2, camShape3, lineTool3, !flag, flag10: true);
+                applied = ApplyCommonCut(CurrentCanvas, camShape2, lineTool2, camShape3, lineTool3, !flag, flipSecond: true);
             }
-            if (!flag2)
+            if (!applied)
             {
                 double cuttingOffset = CurrentCanvas.ConfigurationSettings.CuttingOffset;
                 if (camShape2.CommoncutGroupId <= 0)
@@ -181,7 +181,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             return CommonCutGuideHelper.IsMousePointInArrowRange(guideTool, unitPoint);
         }
 
-        private bool ApplyCommonCut(CommonCanvas commonCanvas, CAMShapeTool firstCamShape, LineTool firstLine, CAMShapeTool secondCamShape, LineTool secondLine, bool flag9, bool flag10)
+        private bool ApplyCommonCut(CommonCanvas commonCanvas, CAMShapeTool firstCamShape, LineTool firstLine, CAMShapeTool secondCamShape, LineTool secondLine, bool flipFirst, bool flipSecond)
         {
             if (!CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(secondLine, firstLine))
             {
@@ -206,7 +206,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             _ = secondCamShape.Clone();
             _ = firstLine.LineParam.Length;
             _ = secondLine.LineParam.Length;
-            UnitPoint offSet = ComputeAlignmentOffset(firstCamShape, firstLine, secondCamShape, secondLine, flag9);
+            UnitPoint offSet = ComputeAlignmentOffset(firstCamShape, firstLine, secondCamShape, secondLine, flipFirst);
             secondCamShape.Move(offSet);
             otherUnitPoint += offSet;
             secondLine.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
@@ -236,7 +236,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (!AlignPartGroups(camShapes, firstLine, otherCamShapes, secondLine, ref firstUnitPoint))
             {
                 AlignToLine(otherCamShapes, firstLine, secondLine, mode, mode2, firstUnitPoint, otherUnitPoint);
-                if (flag10)
+                if (flipSecond)
                 {
                     ShowCommonCutFailure("COMMONCUT_FAIL_ON_SELECTED_EDGES");
                 }
@@ -245,7 +245,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (AnyPartsShared(firstCamShapes, otherCamShapes))
             {
                 AlignToLine(otherCamShapes, firstLine, secondLine, mode, mode2, firstUnitPoint, otherUnitPoint);
-                if (flag10)
+                if (flipSecond)
                 {
                     ShowCommonCutFailure("COMMONCUT_FAIL_INTERSECTION_WITH_OTHERS");
                 }
@@ -262,7 +262,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             if (AnyPartsShared(otherFirstCamShapes, otherCamShapes))
             {
                 AlignToLine(otherCamShapes, firstLine, secondLine, mode, mode2, firstUnitPoint, otherUnitPoint);
-                if (flag10)
+                if (flipSecond)
                 {
                     ShowCommonCutFailure("SHAPE_OUT_OF_SHEET_OR_INTERSECT_WITH");
                 }
@@ -398,12 +398,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return true;
             }
-            double value6 = 0.5;
+            double microJointTolerance = 0.5;
             IDrawObject? drawObject = ShapeHelper.GetPreviousNonLoopShape(firstLine, firstCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             IDrawObject? nextNonLoopShape = ShapeHelper.GetNextNonLoopShape(firstLine, firstCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             IDrawObject? previousNonLoopShape = ShapeHelper.GetPreviousNonLoopShape(secondLine, secondCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
             IDrawObject? otherNextNonLoopShape = ShapeHelper.GetNextNonLoopShape(secondLine, secondCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects);
-            return (drawObject is not LineTool || drawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)drawObject).LineParam.Angle.EqualsInPrecision(firstLine.LineParam.Angle, value6)) && (nextNonLoopShape is not LineTool || nextNonLoopShape.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)nextNonLoopShape).LineParam.Angle.EqualsInPrecision(firstLine.LineParam.Angle, value6)) && (previousNonLoopShape is not LineTool || previousNonLoopShape.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)previousNonLoopShape).LineParam.Angle.EqualsInPrecision(secondLine.LineParam.Angle, value6)) && (otherNextNonLoopShape is not LineTool || otherNextNonLoopShape.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)otherNextNonLoopShape).LineParam.Angle.EqualsInPrecision(secondLine.LineParam.Angle, value6));
+            return (drawObject is not LineTool || drawObject.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)drawObject).LineParam.Angle.EqualsInPrecision(firstLine.LineParam.Angle, microJointTolerance)) && (nextNonLoopShape is not LineTool || nextNonLoopShape.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)nextNonLoopShape).LineParam.Angle.EqualsInPrecision(firstLine.LineParam.Angle, microJointTolerance)) && (previousNonLoopShape is not LineTool || previousNonLoopShape.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)previousNonLoopShape).LineParam.Angle.EqualsInPrecision(secondLine.LineParam.Angle, microJointTolerance)) && (otherNextNonLoopShape is not LineTool || otherNextNonLoopShape.OperationMode.Mode != CommonEnums.EOperationMode.MicroJoint || !((LineTool)otherNextNonLoopShape).LineParam.Angle.EqualsInPrecision(secondLine.LineParam.Angle, microJointTolerance));
         }
 
         private bool AlignPartGroups(List<CAMShapeTool> firstCamShapes, LineTool firstLine, List<CAMShapeTool> secondCamShapes, LineTool secondLine, ref UnitPoint firstUnitPoint)
@@ -435,9 +435,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                for (int num2 = 0; num2 < otherDrawingObjects.Count; num2++)
+                for (int lineIndex = 0; lineIndex < otherDrawingObjects.Count; lineIndex++)
                 {
-                    if (otherDrawingObjects[num2] is not LineTool line || !IsCommonCutMode(line) || !CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(line, lineTool))
+                    if (otherDrawingObjects[lineIndex] is not LineTool line || !IsCommonCutMode(line) || !CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(line, lineTool))
                     {
                         continue;
                     }
@@ -463,16 +463,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             List<IDrawObject> fourthDrawObjects = [.. drawingObjects];
-            for (int num3 = 0; num3 < list.Count; num3++)
+            for (int topIndex = 0; topIndex < list.Count; topIndex++)
             {
-                int num4 = fourthDrawObjects.IndexOf(list[num3]);
-                if (num4 != -1)
+                int topContourIndex = fourthDrawObjects.IndexOf(list[topIndex]);
+                if (topContourIndex != -1)
                 {
-                    int index = (num4 == 0) ? (fourthDrawObjects.Count - 1) : (num4 - 1);
-                    int index2 = (num4 != fourthDrawObjects.Count - 1) ? (num4 + 1) : 0;
+                    int index = (topContourIndex == 0) ? (fourthDrawObjects.Count - 1) : (topContourIndex - 1);
+                    int index2 = (topContourIndex != fourthDrawObjects.Count - 1) ? (topContourIndex + 1) : 0;
                     IDrawObject drawObject = fourthDrawObjects[index];
                     IDrawObject otherDrawObject = fourthDrawObjects[index2];
-                    fourthDrawObjects.RemoveAt(num4);
+                    fourthDrawObjects.RemoveAt(topContourIndex);
                     if (drawObject.ShapeParam.IsGenerated)
                     {
                         _ = fourthDrawObjects.Remove(drawObject);
@@ -483,16 +483,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            for (int num5 = 0; num5 < drawObjects.Count; num5++)
+            for (int bottomIndex = 0; bottomIndex < drawObjects.Count; bottomIndex++)
             {
-                int num6 = fourthDrawObjects.IndexOf(drawObjects[num5]);
-                if (num6 != -1)
+                int bottomContourIndex = fourthDrawObjects.IndexOf(drawObjects[bottomIndex]);
+                if (bottomContourIndex != -1)
                 {
-                    int index3 = (num6 == 0) ? (fourthDrawObjects.Count - 1) : (num6 - 1);
-                    int index4 = (num6 != fourthDrawObjects.Count - 1) ? (num6 + 1) : 0;
+                    int index3 = (bottomContourIndex == 0) ? (fourthDrawObjects.Count - 1) : (bottomContourIndex - 1);
+                    int index4 = (bottomContourIndex != fourthDrawObjects.Count - 1) ? (bottomContourIndex + 1) : 0;
                     IDrawObject thirdDrawObject = fourthDrawObjects[index3];
                     IDrawObject fourthDrawObject = fourthDrawObjects[index4];
-                    fourthDrawObjects.RemoveAt(num6);
+                    fourthDrawObjects.RemoveAt(bottomContourIndex);
                     if (thirdDrawObject.ShapeParam.IsGenerated)
                     {
                         _ = fourthDrawObjects.Remove(thirdDrawObject);
@@ -504,16 +504,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
             }
             List<IDrawObject> thirdDrawingObjects = [.. otherDrawingObjects];
-            for (int num7 = 0; num7 < otherDrawObjects.Count; num7++)
+            for (int leftIndex = 0; leftIndex < otherDrawObjects.Count; leftIndex++)
             {
-                int num8 = thirdDrawingObjects.IndexOf(otherDrawObjects[num7]);
-                if (num8 != -1)
+                int leftContourIndex = thirdDrawingObjects.IndexOf(otherDrawObjects[leftIndex]);
+                if (leftContourIndex != -1)
                 {
-                    int index5 = (num8 == 0) ? (thirdDrawingObjects.Count - 1) : (num8 - 1);
-                    int index6 = (num8 != thirdDrawingObjects.Count - 1) ? (num8 + 1) : 0;
+                    int index5 = (leftContourIndex == 0) ? (thirdDrawingObjects.Count - 1) : (leftContourIndex - 1);
+                    int index6 = (leftContourIndex != thirdDrawingObjects.Count - 1) ? (leftContourIndex + 1) : 0;
                     IDrawObject drawObject5 = thirdDrawingObjects[index5];
                     IDrawObject drawObject6 = thirdDrawingObjects[index6];
-                    thirdDrawingObjects.RemoveAt(num8);
+                    thirdDrawingObjects.RemoveAt(leftContourIndex);
                     if (drawObject5.ShapeParam.IsGenerated)
                     {
                         _ = thirdDrawingObjects.Remove(drawObject5);
@@ -524,16 +524,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 }
             }
-            for (int num9 = 0; num9 < thirdDrawObjects.Count; num9++)
+            for (int rightIndex = 0; rightIndex < thirdDrawObjects.Count; rightIndex++)
             {
-                int num10 = thirdDrawingObjects.IndexOf(thirdDrawObjects[num9]);
-                if (num10 != -1)
+                int rightContourIndex = thirdDrawingObjects.IndexOf(thirdDrawObjects[rightIndex]);
+                if (rightContourIndex != -1)
                 {
-                    int index7 = (num10 == 0) ? (thirdDrawingObjects.Count - 1) : (num10 - 1);
-                    int index8 = (num10 != thirdDrawingObjects.Count - 1) ? (num10 + 1) : 0;
+                    int index7 = (rightContourIndex == 0) ? (thirdDrawingObjects.Count - 1) : (rightContourIndex - 1);
+                    int index8 = (rightContourIndex != thirdDrawingObjects.Count - 1) ? (rightContourIndex + 1) : 0;
                     IDrawObject drawObject7 = thirdDrawingObjects[index7];
                     IDrawObject drawObject8 = thirdDrawingObjects[index8];
-                    thirdDrawingObjects.RemoveAt(num10);
+                    thirdDrawingObjects.RemoveAt(rightContourIndex);
                     if (drawObject7.ShapeParam.IsGenerated)
                     {
                         _ = thirdDrawingObjects.Remove(drawObject7);
@@ -552,10 +552,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 UnitPoint[] polylinePoints = item.GetPolylinePoints(isAllPoints: false);
                 UnitPoint[] array = polylinePoints;
-                for (int num11 = 0; num11 < array.Length; num11++)
+                for (int pointIndex = 0; pointIndex < array.Length; pointIndex++)
                 {
                     Func<CAMShapeTool, bool>? func = null;
-                    UnitPoint unitPoint = array[num11];
+                    UnitPoint unitPoint = array[pointIndex];
                     func = camShape7 => camShape7.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(unitPoint) && !camShape7.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOn(unitPoint, isAllPoints: true);
                     if (secondCamShapes.Any(func))
                     {
@@ -571,10 +571,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 UnitPoint[] polylinePoints2 = thirdDrawingObject.GetPolylinePoints(isAllPoints: false);
                 UnitPoint[] unitPoints = polylinePoints2;
-                for (int num12 = 0; num12 < unitPoints.Length; num12++)
+                for (int cornerIndex = 0; cornerIndex < unitPoints.Length; cornerIndex++)
                 {
                     Func<CAMShapeTool, bool>? func2 = null;
-                    UnitPoint otherUnitPoint = unitPoints[num12];
+                    UnitPoint otherUnitPoint = unitPoints[cornerIndex];
                     func2 = camShape8 => camShape8.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointInside(otherUnitPoint) && !camShape8.CAMShapeParam.RequireClosedShapeOuterLayer().IsPointOn(otherUnitPoint, isAllPoints: true);
                     if (firstCamShapes.Any(func2))
                     {
@@ -598,12 +598,12 @@ namespace SteelsFab.CadCam.CAM.Commands
                 secondCloseShapes.AddRange(camShape10.CAMShapeParam.ClosedShapeInnerObjects);
             });
             List<List<IDrawObject>> source = [.. firstCloseShapes.Select(contour => contour.CloseShapeParam.DrawingObjects)];
-            if (source.Any(list7 => IntersectionHelper.CheckIntersection(list7, otherDrawingObjects).Intersection == CollisionStatus.IntersectionStatus.Intersection))
+            if (source.Any(group => IntersectionHelper.CheckIntersection(group, otherDrawingObjects).Intersection == CollisionStatus.IntersectionStatus.Intersection))
             {
                 return false;
             }
             List<List<IDrawObject>> source2 = [.. secondCloseShapes.Select(contour2 => contour2.CloseShapeParam.DrawingObjects)];
-            if (source2.Any(list7 => IntersectionHelper.CheckIntersection(list7, drawingObjects).Intersection == CollisionStatus.IntersectionStatus.Intersection))
+            if (source2.Any(group => IntersectionHelper.CheckIntersection(group, drawingObjects).Intersection == CollisionStatus.IntersectionStatus.Intersection))
             {
                 return false;
             }
@@ -653,17 +653,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             return mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore or CommonEnums.EOperationMode.Cutting;
         }
 
-        private UnitPoint ComputeAlignmentOffset(CAMShapeTool firstCamShape, LineTool firstLine, CAMShapeTool secondCamShape, LineTool secondLine, bool flag9)
+        private UnitPoint ComputeAlignmentOffset(CAMShapeTool firstCamShape, LineTool firstLine, CAMShapeTool secondCamShape, LineTool secondLine, bool isHorizontal)
         {
             double toleranceValue = CurrentCanvas.ConfigurationSettings.ToleranceValue;
-            if (flag9)
+            if (isHorizontal)
             {
-                UnitPoint otherUnitPoint = (from unitPoint13 in firstLine.LineParam.Points
-                                            orderby unitPoint13.XWhole.RoundToThreePrecision(), unitPoint13.YWhole.RoundToThreePrecision()
-                                            select unitPoint13).First();
-                UnitPoint thirdUnitPoint = (from unitPoint13 in secondLine.LineParam.Points
-                                            orderby unitPoint13.XWhole.RoundToThreePrecision(), unitPoint13.YWhole.RoundToThreePrecision()
-                                            select unitPoint13).First();
+                UnitPoint otherUnitPoint = (from point in firstLine.LineParam.Points
+                                            orderby point.XWhole.RoundToThreePrecision(), point.YWhole.RoundToThreePrecision()
+                                            select point).First();
+                UnitPoint thirdUnitPoint = (from point in secondLine.LineParam.Points
+                                            orderby point.XWhole.RoundToThreePrecision(), point.YWhole.RoundToThreePrecision()
+                                            select point).First();
                 List<IDrawObject> list = [.. firstCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
                 _ = list.Remove(firstLine);
                 IDrawObject? drawObject = list.FirstOrDefault(drawObject2 => drawObject2.ShapeParam.Points.First().IsConnected(otherUnitPoint, toleranceValue) || drawObject2.ShapeParam.Points.Last().IsConnected(otherUnitPoint, toleranceValue));
@@ -673,9 +673,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (!(drawObject ?? throw new UnreachableException("drawObject has no value.")).ShapeParam.IsGenerated && (otherDrawObject ?? throw new UnreachableException("drawObject2 has no value.")).ShapeParam.IsGenerated && (otherDrawObject is ArcTool || otherDrawObject is CurveTool))
                 {
                     ArcParameter? arcParameter = (otherDrawObject is CurveTool curveTool) ? ArcHelper.ConvertCurveToArc(curveTool).ArcParam : (otherDrawObject.ShapeParam as ArcParameter);
-                    UnitPoint unitPoint = secondLine.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(thirdUnitPoint));
-                    double value6 = LineHelper.LineAngle(unitPoint, thirdUnitPoint);
-                    double angle = ConversionHelper.DegressToRadians(value6);
+                    UnitPoint unitPoint = secondLine.LineParam.Points.First(point => !point.IsEqual(thirdUnitPoint));
+                    double secondAngle = LineHelper.LineAngle(unitPoint, thirdUnitPoint);
+                    double angle = ConversionHelper.DegressToRadians(secondAngle);
                     UnitPoint endPoint = HitUtil.LineEndpointFloating(thirdUnitPoint, angle, (arcParameter ?? throw new UnreachableException("arcParameter has no value.")).Radius, roundToWhole: false);
                     UnitPoint fourthUnitPoint = LineHelper.LinesIntersectPoint(thirdUnitPoint, endPoint, arcParameter.CenterPoint, arcParameter.ArcCenter, bool0: true, bool1: true);
                     if (((ArcTool)otherDrawObject).GetBoundingRect().ContainsIn4Precision(fourthUnitPoint.XWhole, fourthUnitPoint.YWhole))
@@ -687,60 +687,60 @@ namespace SteelsFab.CadCam.CAM.Commands
                 if (drawObject.ShapeParam.IsGenerated && !(otherDrawObject ?? throw new UnreachableException("drawObject2 has no value.")).ShapeParam.IsGenerated && (drawObject is ArcTool || drawObject is CurveTool))
                 {
                     ArcParameter? arcParameter2 = (drawObject is CurveTool curve) ? ArcHelper.ConvertCurveToArc(curve).ArcParam : (drawObject.ShapeParam as ArcParameter);
-                    UnitPoint firstUnitPoint = firstLine.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(otherUnitPoint));
-                    double value7 = LineHelper.LineAngle(firstUnitPoint, otherUnitPoint);
-                    double angle2 = ConversionHelper.DegressToRadians(value7);
+                    UnitPoint firstUnitPoint = firstLine.LineParam.Points.First(point => !point.IsEqual(otherUnitPoint));
+                    double firstAngle = LineHelper.LineAngle(firstUnitPoint, otherUnitPoint);
+                    double angle2 = ConversionHelper.DegressToRadians(firstAngle);
                     UnitPoint otherEndPoint = HitUtil.LineEndpointFloating(otherUnitPoint, angle2, (arcParameter2 ?? throw new UnreachableException("arcParameter2 has no value.")).Radius, roundToWhole: false);
-                    UnitPoint unitPoint6 = LineHelper.LinesIntersectPoint(otherUnitPoint, otherEndPoint, arcParameter2.CenterPoint, arcParameter2.ArcCenter, bool0: true, bool1: true);
-                    if (((ArcTool)drawObject).GetBoundingRect().ContainsIn4Precision(unitPoint6.XWhole, unitPoint6.YWhole))
+                    UnitPoint intersection = LineHelper.LinesIntersectPoint(otherUnitPoint, otherEndPoint, arcParameter2.CenterPoint, arcParameter2.ArcCenter, bool0: true, bool1: true);
+                    if (((ArcTool)drawObject).GetBoundingRect().ContainsIn4Precision(intersection.XWhole, intersection.YWhole))
                     {
-                        otherEndPoint = unitPoint6;
+                        otherEndPoint = intersection;
                     }
                     return otherEndPoint - thirdUnitPoint;
                 }
                 return otherUnitPoint - thirdUnitPoint;
             }
-            UnitPoint unitPoint2 = (from unitPoint13 in firstLine.LineParam.Points
-                                    orderby unitPoint13.XWhole.RoundToThreePrecision() descending, unitPoint13.YWhole.RoundToThreePrecision() descending
-                                    select unitPoint13).First();
-            UnitPoint unitPoint3 = (from unitPoint13 in secondLine.LineParam.Points
-                                    orderby unitPoint13.XWhole.RoundToThreePrecision() descending, unitPoint13.YWhole.RoundToThreePrecision() descending
-                                    select unitPoint13).First();
+            UnitPoint firstHighPoint = (from point in firstLine.LineParam.Points
+                                        orderby point.XWhole.RoundToThreePrecision() descending, point.YWhole.RoundToThreePrecision() descending
+                                        select point).First();
+            UnitPoint secondHighPoint = (from point in secondLine.LineParam.Points
+                                         orderby point.XWhole.RoundToThreePrecision() descending, point.YWhole.RoundToThreePrecision() descending
+                                         select point).First();
             List<IDrawObject> otherDrawObjects = [.. firstCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             _ = otherDrawObjects.Remove(firstLine);
-            IDrawObject? thirdDrawObject = otherDrawObjects.FirstOrDefault(drawObject4 => drawObject4.ShapeParam.Points.First().IsConnected(unitPoint2, toleranceValue) || drawObject4.ShapeParam.Points.Last().IsConnected(unitPoint2, toleranceValue));
+            IDrawObject? thirdDrawObject = otherDrawObjects.FirstOrDefault(drawObject4 => drawObject4.ShapeParam.Points.First().IsConnected(firstHighPoint, toleranceValue) || drawObject4.ShapeParam.Points.Last().IsConnected(firstHighPoint, toleranceValue));
             List<IDrawObject> thirdDrawObjects = [.. secondCamShape.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects];
             _ = thirdDrawObjects.Remove(secondLine);
-            IDrawObject? fourthDrawObject = thirdDrawObjects.FirstOrDefault(drawObject5 => drawObject5.ShapeParam.Points.First().IsConnected(unitPoint3, toleranceValue) || drawObject5.ShapeParam.Points.Last().IsConnected(unitPoint3, toleranceValue));
+            IDrawObject? fourthDrawObject = thirdDrawObjects.FirstOrDefault(drawObject5 => drawObject5.ShapeParam.Points.First().IsConnected(secondHighPoint, toleranceValue) || drawObject5.ShapeParam.Points.Last().IsConnected(secondHighPoint, toleranceValue));
             if (!(thirdDrawObject ?? throw new UnreachableException("drawObject3 has no value.")).ShapeParam.IsGenerated && (fourthDrawObject ?? throw new UnreachableException("drawObject4 has no value.")).ShapeParam.IsGenerated && (fourthDrawObject is ArcTool || fourthDrawObject is CurveTool))
             {
                 ArcParameter? arcParameter3 = (fourthDrawObject is CurveTool otherCurve) ? ArcHelper.ConvertCurveToArc(otherCurve).ArcParam : (fourthDrawObject.ShapeParam as ArcParameter);
-                UnitPoint otherFirstUnitPoint = secondLine.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint3));
-                double value8 = LineHelper.LineAngle(otherFirstUnitPoint, unitPoint3);
-                double angle3 = ConversionHelper.DegressToRadians(value8);
-                UnitPoint thirdEndPoint = HitUtil.LineEndpointFloating(unitPoint3, angle3, (arcParameter3 ?? throw new UnreachableException("arcParameter3 has no value.")).Radius, roundToWhole: false);
-                UnitPoint unitPoint9 = LineHelper.LinesIntersectPoint(unitPoint3, thirdEndPoint, arcParameter3.CenterPoint, arcParameter3.ArcCenter, bool0: true, bool1: true);
-                if (((fourthDrawObject is CurveTool thirdCurve) ? thirdCurve.GetBoundingRect() : ((ArcTool)fourthDrawObject).GetBoundingRect()).ContainsIn4Precision(unitPoint9.XWhole, unitPoint9.YWhole))
+                UnitPoint otherFirstUnitPoint = secondLine.LineParam.Points.First(point => !point.IsEqual(secondHighPoint));
+                double secondHighAngle = LineHelper.LineAngle(otherFirstUnitPoint, secondHighPoint);
+                double angle3 = ConversionHelper.DegressToRadians(secondHighAngle);
+                UnitPoint thirdEndPoint = HitUtil.LineEndpointFloating(secondHighPoint, angle3, (arcParameter3 ?? throw new UnreachableException("arcParameter3 has no value.")).Radius, roundToWhole: false);
+                UnitPoint secondIntersection = LineHelper.LinesIntersectPoint(secondHighPoint, thirdEndPoint, arcParameter3.CenterPoint, arcParameter3.ArcCenter, bool0: true, bool1: true);
+                if (((fourthDrawObject is CurveTool thirdCurve) ? thirdCurve.GetBoundingRect() : ((ArcTool)fourthDrawObject).GetBoundingRect()).ContainsIn4Precision(secondIntersection.XWhole, secondIntersection.YWhole))
                 {
-                    thirdEndPoint = unitPoint9;
+                    thirdEndPoint = secondIntersection;
                 }
-                return unitPoint2 - thirdEndPoint;
+                return firstHighPoint - thirdEndPoint;
             }
             if (thirdDrawObject.ShapeParam.IsGenerated && !(fourthDrawObject ?? throw new UnreachableException("drawObject4 has no value.")).ShapeParam.IsGenerated && (thirdDrawObject is ArcTool || thirdDrawObject is CurveTool))
             {
                 ArcParameter? arcParameter4 = (thirdDrawObject is CurveTool fourthCurve) ? ArcHelper.ConvertCurveToArc(fourthCurve).ArcParam : (thirdDrawObject.ShapeParam as ArcParameter);
-                UnitPoint thirdFirstUnitPoint = firstLine.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint2));
-                double value9 = LineHelper.LineAngle(thirdFirstUnitPoint, unitPoint2);
-                double angle4 = ConversionHelper.DegressToRadians(value9);
-                UnitPoint fourthEndPoint = HitUtil.LineEndpointFloating(unitPoint2, angle4, (arcParameter4 ?? throw new UnreachableException("arcParameter4 has no value.")).Radius, roundToWhole: false);
-                UnitPoint unitPoint12 = LineHelper.LinesIntersectPoint(unitPoint2, fourthEndPoint, arcParameter4.CenterPoint, arcParameter4.ArcCenter, bool0: true, bool1: true);
-                if (((thirdDrawObject is CurveTool curveTool6) ? curveTool6.GetBoundingRect() : ((ArcTool)thirdDrawObject).GetBoundingRect()).ContainsIn4Precision(unitPoint12.XWhole, unitPoint12.YWhole))
+                UnitPoint thirdFirstUnitPoint = firstLine.LineParam.Points.First(point => !point.IsEqual(firstHighPoint));
+                double firstHighAngle = LineHelper.LineAngle(thirdFirstUnitPoint, firstHighPoint);
+                double angle4 = ConversionHelper.DegressToRadians(firstHighAngle);
+                UnitPoint fourthEndPoint = HitUtil.LineEndpointFloating(firstHighPoint, angle4, (arcParameter4 ?? throw new UnreachableException("arcParameter4 has no value.")).Radius, roundToWhole: false);
+                UnitPoint firstIntersection = LineHelper.LinesIntersectPoint(firstHighPoint, fourthEndPoint, arcParameter4.CenterPoint, arcParameter4.ArcCenter, bool0: true, bool1: true);
+                if (((thirdDrawObject is CurveTool curveTool6) ? curveTool6.GetBoundingRect() : ((ArcTool)thirdDrawObject).GetBoundingRect()).ContainsIn4Precision(firstIntersection.XWhole, firstIntersection.YWhole))
                 {
-                    fourthEndPoint = unitPoint12;
+                    fourthEndPoint = firstIntersection;
                 }
-                return fourthEndPoint - unitPoint3;
+                return fourthEndPoint - secondHighPoint;
             }
-            return unitPoint2 - unitPoint3;
+            return firstHighPoint - secondHighPoint;
         }
 
         private static bool IsLineStart(LineTool line, UnitPoint secondUnitPoint)
@@ -849,9 +849,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
                         List<IDrawObject> drawingObjects2 = cAMShapeTool2.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                        for (int num3 = 0; num3 < drawingObjects2.Count; num3++)
+                        for (int objectIndex = 0; objectIndex < drawingObjects2.Count; objectIndex++)
                         {
-                            IDrawObject drawObject = drawingObjects2[num3];
+                            IDrawObject drawObject = drawingObjects2[objectIndex];
                             if (!drawObject.ShapeParam.IsGenerated)
                             {
                                 UnitPoint[] points = drawObject.ShapeParam.Points;
@@ -958,23 +958,23 @@ namespace SteelsFab.CadCam.CAM.Commands
                     });
                     List<LineTool> fourthLines = [.. thirdLines];
                     List<LineTool> lineTools = [lineTool];
-                    List<LineTool> list5 = lineTools;
+                    List<LineTool> combinedLines = lineTools;
                     while (true)
                     {
                         bool flag = false;
-                        bool flag2 = false;
-                        List<LineTool> list6 = [];
-                        List<LineTool> list7 = [];
-                        for (int num2 = 0; num2 < thirdLines.Count; num2++)
+                        bool hasOverlap = false;
+                        List<LineTool> remainingSecondLines = [];
+                        List<LineTool> remainingFirstLines = [];
+                        for (int secondIndex = 0; secondIndex < thirdLines.Count; secondIndex++)
                         {
-                            LineTool line = thirdLines[num2];
+                            LineTool line = thirdLines[secondIndex];
                             _ = otherLines.Remove(line);
                             List<LineTool> overlappingLines = FindOverlappingLines(line, otherLines);
-                            if (!flag2)
+                            if (!hasOverlap)
                             {
-                                flag2 = overlappingLines.Count > 0;
+                                hasOverlap = overlappingLines.Count > 0;
                             }
-                            if (!flag2)
+                            if (!hasOverlap)
                             {
                                 continue;
                             }
@@ -982,11 +982,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                             {
                                 _ = otherLines.Remove(lineTool7);
                             });
-                            list5.AddRange(overlappingLines);
-                            list7.AddRange(overlappingLines);
-                            for (int num3 = 0; num3 < overlappingLines.Count; num3++)
+                            combinedLines.AddRange(overlappingLines);
+                            remainingFirstLines.AddRange(overlappingLines);
+                            for (int firstIndex = 0; firstIndex < overlappingLines.Count; firstIndex++)
                             {
-                                LineTool otherLine = overlappingLines[num3];
+                                LineTool otherLine = overlappingLines[firstIndex];
                                 _ = otherLines.Remove(otherLine);
                                 List<LineTool> otherOverlappingLines = FindOverlappingLines(otherLine, otherLines);
                                 if (!flag)
@@ -994,38 +994,38 @@ namespace SteelsFab.CadCam.CAM.Commands
                                     flag = otherOverlappingLines.Count > 0;
                                 }
                                 fourthLines.AddRange(otherOverlappingLines);
-                                list6.AddRange(otherOverlappingLines);
+                                remainingSecondLines.AddRange(otherOverlappingLines);
                             }
                         }
                         if (!flag)
                         {
                             break;
                         }
-                        thirdLines = list6;
+                        thirdLines = remainingSecondLines;
                     }
-                    double num4 = list5.Sum(lineTool8 => lineTool8.LineParam.Length);
-                    double num5 = fourthLines.Sum(lineTool9 => lineTool9.LineParam.Length);
-                    List<LineTool> list10;
-                    List<LineTool> list11;
-                    if (num5 > num4)
+                    double firstTotalLength = combinedLines.Sum(lineTool8 => lineTool8.LineParam.Length);
+                    double secondTotalLength = fourthLines.Sum(lineTool9 => lineTool9.LineParam.Length);
+                    List<LineTool> longerLines;
+                    List<LineTool> shorterLines;
+                    if (secondTotalLength > firstTotalLength)
                     {
-                        list10 = fourthLines;
-                        list11 = list5;
+                        longerLines = fourthLines;
+                        shorterLines = combinedLines;
                     }
                     else
                     {
-                        list10 = list5;
-                        list11 = fourthLines;
+                        longerLines = combinedLines;
+                        shorterLines = fourthLines;
                     }
-                    list10.ForEach(lineTool10 =>
+                    longerLines.ForEach(lineTool10 =>
                     {
                         _ = lines.Remove(lineTool10);
                         lineTool10.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
                         CAMShapeTool cAMShapeTool = camShapes.First(camShape5 => camShape5.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject3 => drawObject3 == lineTool10));
                         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                        int num6 = drawingObjects.IndexOf(lineTool10);
-                        int index = (num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1);
-                        int index2 = (num6 != drawingObjects.Count - 1) ? (num6 + 1) : 0;
+                        int objectIndex = drawingObjects.IndexOf(lineTool10);
+                        int index = (objectIndex == 0) ? (drawingObjects.Count - 1) : (objectIndex - 1);
+                        int index2 = (objectIndex != drawingObjects.Count - 1) ? (objectIndex + 1) : 0;
                         IDrawObject drawObject = drawingObjects[index];
                         if (drawObject.ShapeParam.IsGenerated && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                         {
@@ -1037,15 +1037,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                             otherDrawObject.OperationMode.Mode = CommonEnums.EOperationMode.CommonCutConsider;
                         }
                     });
-                    list11.ForEach(lineTool11 =>
+                    shorterLines.ForEach(lineTool11 =>
                     {
                         _ = lines.Remove(lineTool11);
                         lineTool11.OperationMode.Mode = CommonEnums.EOperationMode.CommoncutIgnore;
                         CAMShapeTool cAMShapeTool = camShapes.First(camShape6 => camShape6.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects.Any(drawObject4 => drawObject4 == lineTool11));
                         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.RequireClosedShapeOuterLayer().CloseShapeParam.DrawingObjects;
-                        int num6 = drawingObjects.IndexOf(lineTool11);
-                        int index = (num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1);
-                        int index2 = (num6 != drawingObjects.Count - 1) ? (num6 + 1) : 0;
+                        int objectIndex = drawingObjects.IndexOf(lineTool11);
+                        int index = (objectIndex == 0) ? (drawingObjects.Count - 1) : (objectIndex - 1);
+                        int index2 = (objectIndex != drawingObjects.Count - 1) ? (objectIndex + 1) : 0;
                         IDrawObject drawObject = drawingObjects[index];
                         if (drawObject.ShapeParam.IsGenerated && drawObject.OperationMode.Mode != CommonEnums.EOperationMode.Loop)
                         {

@@ -227,8 +227,8 @@ namespace SteelsFab.CadCam.CAD.Commands
 
                 RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(drawObjects);
                 double num = MousePoint.Y - boundingRectangle.Bottom;
-                double value6 = boundingRectangle.Height + (num * 2.0);
-                UnitPoint unitPoint = new(0.0, value6);
+                double axisHeight = boundingRectangle.Height + (num * 2.0);
+                UnitPoint unitPoint = new(0.0, axisHeight);
                 foreach (IDrawObject item in drawObjects2)
                 {
                     item.Move(unitPoint);

@@ -302,7 +302,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 case 0:
                     {
                         drawObject.ShapeParam.Bevel.SideHeight += drawObject.ShapeParam.Bevel.TopHeight;
-                        bool flag2 = drawObject.ShapeParam.Bevel.TopAngle > 0.0 && drawObject.ShapeParam.Bevel.TopHeight > 0.0;
+                        bool hasTopBevel = drawObject.ShapeParam.Bevel.TopAngle > 0.0 && drawObject.ShapeParam.Bevel.TopHeight > 0.0;
                         drawObject.ShapeParam.Bevel.OffsetTopBevel = true;
                         drawObject.ShapeParam.Bevel.TopAngle = 0.0;
                         drawObject.ShapeParam.Bevel.TopHeight = 0.0;
@@ -310,7 +310,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         drawObject.BevelObjects.TopBevelAttachedObjects = [];
                         if (drawObject.ShapeParam.Bevel.BottomAngle != 0.0 && drawObject.ShapeParam.Bevel.BottomHeight != 0.0)
                         {
-                            if (flag2)
+                            if (hasTopBevel)
                             {
                                 drawObject.ShapeParam.Bevel.OffsetBottomBevel = true;
                             }
@@ -542,7 +542,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                     if (drawingObject2.BevelObjects.BottomBevelObject == null || !(drawingObject2.BevelObjects.BottomBevelObject.Id == otherDrawObject.Id))
                     {
-                        bool flag2 = false;
+                        bool removedReference = false;
                         if (drawingObject2.BevelObjects.BottomBevelAttachedObjects == null)
                         {
                             continue;
@@ -553,11 +553,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                             if (!(otherDrawObject.Id != thirdDrawObject.Id))
                             {
                                 _ = drawingObject2.BevelObjects.BottomBevelAttachedObjects.Remove(thirdDrawObject);
-                                flag2 = true;
+                                removedReference = true;
                                 break;
                             }
                         }
-                        if (flag2)
+                        if (removedReference)
                         {
                             break;
                         }
@@ -855,7 +855,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         DeleteBevelFromEdge(drawObject, closeShapeTool, removalType, camShape.UniqueID, useCopy: true);
                     }
                     bool flag = true;
-                    bool flag2 = true;
+                    bool allRemoved = true;
                     if (removalType is 0 or 2)
                     {
                         BevelCuttingType bevelCuttingType = BevelCuttingType.Top;
@@ -873,7 +873,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 }
                                 else
                                 {
-                                    flag2 = false;
+                                    allRemoved = false;
                                 }
                                 break;
                             case BevelCuttingType.Bottom:
@@ -904,7 +904,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         closeShapeTool.SetTopBevelCloseShape();
                     }
                     closeShapeTool.IsBottomBevelDirty = false;
-                    if (flag2)
+                    if (allRemoved)
                     {
                         closeShapeTool.SetBottomBevelCloseShape();
                     }
@@ -934,30 +934,30 @@ namespace SteelsFab.CadCam.CAM.Commands
                         continue;
                     }
                     List<UnitPoint> list = BevelCommand.MapPointsBetweenParts(value, camShape, camShape);
-                    List<string> list2 = EdgeIdsAtPoints(closeShapeTool, list, closeShapeTool);
-                    if (!list2.IsNullOrEmpty() && !dictionary.ContainsKey(closeShapeTool))
+                    List<string> pointMatches = EdgeIdsAtPoints(closeShapeTool, list, closeShapeTool);
+                    if (!pointMatches.IsNullOrEmpty() && !dictionary.ContainsKey(closeShapeTool))
                     {
-                        dictionary[closeShapeTool] = list2;
+                        dictionary[closeShapeTool] = pointMatches;
                     }
                     List<CloseShapeTool>? ids = ShapeHelper.GetOtherInnerContours(camShape, closeShapeTool, BevelCuttingType.Side);
                     List<CloseShapeTool>? closeShapes = ShapeHelper.ApplyRotationToInnerContours(camShape, ids, BevelCuttingType.Side);
                     if (!closeShapes.IsNullOrEmpty())
                     {
-                        Dictionary<CloseShapeTool, List<string>>? dictionary2 = MatchEdgesByMidpoint(closeShapes, list, closeShapeTool);
-                        if (!dictionary2.IsNullOrEmpty())
+                        Dictionary<CloseShapeTool, List<string>>? midpointMatches = MatchEdgesByMidpoint(closeShapes, list, closeShapeTool);
+                        if (!midpointMatches.IsNullOrEmpty())
                         {
-                            foreach (KeyValuePair<CloseShapeTool, List<string>> item2 in dictionary2)
+                            foreach (KeyValuePair<CloseShapeTool, List<string>> match in midpointMatches)
                             {
-                                CloseShapeTool key = item2.Key;
-                                if (!dictionary.TryGetValue(key, out List<string>? list4))
+                                CloseShapeTool key = match.Key;
+                                if (!dictionary.TryGetValue(key, out List<string>? existingIds))
                                 {
-                                    list4 = item2.Value;
-                                    dictionary[key] = list4;
+                                    existingIds = match.Value;
+                                    dictionary[key] = existingIds;
                                     continue;
                                 }
 
-                                list4.AddRange(item2.Value);
-                                dictionary[key] = list4;
+                                existingIds.AddRange(match.Value);
+                                dictionary[key] = existingIds;
                             }
                         }
                     }
@@ -1003,41 +1003,41 @@ namespace SteelsFab.CadCam.CAM.Commands
                             RefreshPartAfterDelete(cAMShapeTool);
                         }
                     }
-                    foreach (KeyValuePair<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> item2 in InnerCloseShapeBevelShapeIndexMapping)
+                    foreach (KeyValuePair<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>> innerEdges in InnerCloseShapeBevelShapeIndexMapping)
                     {
-                        closeShape = item2.Key;
-                        Dictionary<IDrawObject, UnitPoint> value2 = item2.Value;
+                        closeShape = innerEdges.Key;
+                        Dictionary<IDrawObject, UnitPoint> edgePoints = innerEdges.Value;
                         Dictionary<CloseShapeTool, List<string>> otherDictionary = [];
-                        _ = value2.Select(entry2 => entry2.Key.Id).ToList();
+                        _ = edgePoints.Select(entry2 => entry2.Key.Id).ToList();
                         if (!closeShape.IsOuterShape)
                         {
                             CloseShapeTool? closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.FamilyId == closeShape.FamilyId);
-                            List<UnitPoint> unitPoints = BevelCommand.MapPointsBetweenParts(value2, camShape, cAMShapeTool);
-                            List<string> list3 = EdgeIdsAtPoints(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."), unitPoints, closeShapeTool);
-                            if (!list3.IsNullOrEmpty() && !otherDictionary.ContainsKey(closeShapeTool))
+                            List<UnitPoint> unitPoints = BevelCommand.MapPointsBetweenParts(edgePoints, camShape, cAMShapeTool);
+                            List<string> pointMatches = EdgeIdsAtPoints(closeShapeTool ?? throw new UnreachableException("closeShapeTool has no value."), unitPoints, closeShapeTool);
+                            if (!pointMatches.IsNullOrEmpty() && !otherDictionary.ContainsKey(closeShapeTool))
                             {
-                                otherDictionary[closeShapeTool] = list3;
+                                otherDictionary[closeShapeTool] = pointMatches;
                             }
                             List<CloseShapeTool>? otherInnerContours = ShapeHelper.GetOtherInnerContours(camShape, closeShape, BevelCuttingType.Side);
                             List<CloseShapeTool>? thirdCloseShapes = ShapeHelper.ApplyRotationToInnerContours(cAMShapeTool, otherInnerContours, BevelCuttingType.Side);
                             if (!thirdCloseShapes.IsNullOrEmpty())
                             {
-                                unitPoints = BevelCommand.MapPointsBetweenParts(value2, camShape, cAMShapeTool);
-                                Dictionary<CloseShapeTool, List<string>>? dictionary3 = MatchEdgesByMidpoint(thirdCloseShapes, unitPoints, closeShapeTool);
-                                if (!dictionary3.IsNullOrEmpty())
+                                unitPoints = BevelCommand.MapPointsBetweenParts(edgePoints, camShape, cAMShapeTool);
+                                Dictionary<CloseShapeTool, List<string>>? midpointMatches = MatchEdgesByMidpoint(thirdCloseShapes, unitPoints, closeShapeTool);
+                                if (!midpointMatches.IsNullOrEmpty())
                                 {
-                                    foreach (KeyValuePair<CloseShapeTool, List<string>> item3 in dictionary3)
+                                    foreach (KeyValuePair<CloseShapeTool, List<string>> match in midpointMatches)
                                     {
-                                        CloseShapeTool key = item3.Key;
-                                        if (!otherDictionary.TryGetValue(key, out List<string>? list5))
+                                        CloseShapeTool key = match.Key;
+                                        if (!otherDictionary.TryGetValue(key, out List<string>? existingIds))
                                         {
-                                            list5 = item3.Value;
-                                            otherDictionary[key] = list5;
+                                            existingIds = match.Value;
+                                            otherDictionary[key] = existingIds;
                                             continue;
                                         }
 
-                                        list5.AddRange(item3.Value);
-                                        otherDictionary[key] = list5;
+                                        existingIds.AddRange(match.Value);
+                                        otherDictionary[key] = existingIds;
                                     }
                                 }
                             }
@@ -1085,7 +1085,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         DeleteBevelFromEdge(drawObject, key, removalType, uniqueID, useCopy: true);
                     }
                     bool flag = true;
-                    bool flag2 = true;
+                    bool allRemoved = true;
                     if (removalType is 0 or 2)
                     {
                         BevelCuttingType bevelCuttingType = BevelCuttingType.Top;
@@ -1103,7 +1103,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                                 }
                                 else
                                 {
-                                    flag2 = false;
+                                    allRemoved = false;
                                 }
                                 break;
                             case BevelCuttingType.Bottom:
@@ -1134,7 +1134,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         key.SetTopBevelCloseShape();
                     }
                     key.IsBottomBevelDirty = false;
-                    if (flag2)
+                    if (allRemoved)
                     {
                         key.SetBottomBevelCloseShape();
                     }
@@ -1219,19 +1219,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<string> list = [];
             for (int i = 0; i < closeShapes.Count; i++)
             {
-                List<string> list2 = [];
+                List<string> matchedIds = [];
                 CloseShapeTool closeShapeTool = closeShapes[i];
-                List<string> list3 = EdgeIdsAtIndexes(closeShapeTool, edgesByIndex);
-                if (!list3.IsNullOrEmpty())
+                List<string> indexMatches = EdgeIdsAtIndexes(closeShapeTool, edgesByIndex);
+                if (!indexMatches.IsNullOrEmpty())
                 {
-                    list2.AddRange(list3);
+                    matchedIds.AddRange(indexMatches);
                 }
-                if (!list2.IsNullOrEmpty())
+                if (!matchedIds.IsNullOrEmpty())
                 {
-                    List<string> list4 = [.. list2.Except(list)];
-                    if (!list4.IsNullOrEmpty())
+                    List<string> newIds = [.. matchedIds.Except(list)];
+                    if (!newIds.IsNullOrEmpty())
                     {
-                        list.AddRange(list4);
+                        list.AddRange(newIds);
                     }
                     if (!dictionary.ContainsKey(closeShapeTool))
                     {
@@ -1252,19 +1252,19 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<string> list = [];
             for (int i = 0; i < closeShapes.Count; i++)
             {
-                List<string> list2 = [];
+                List<string> matchedIds = [];
                 CloseShapeTool closeShapeTool = closeShapes[i];
-                List<string> list3 = EdgeIdsAtPoints(closeShapeTool, unitPoints, closeShape);
-                if (!list3.IsNullOrEmpty())
+                List<string> pointMatches = EdgeIdsAtPoints(closeShapeTool, unitPoints, closeShape);
+                if (!pointMatches.IsNullOrEmpty())
                 {
-                    list2.AddRange(list3);
+                    matchedIds.AddRange(pointMatches);
                 }
-                if (!list2.IsNullOrEmpty())
+                if (!matchedIds.IsNullOrEmpty())
                 {
-                    List<string> list4 = [.. list2.Except(list)];
-                    if (!list4.IsNullOrEmpty())
+                    List<string> newIds = [.. matchedIds.Except(list)];
+                    if (!newIds.IsNullOrEmpty())
                     {
-                        list.AddRange(list4);
+                        list.AddRange(newIds);
                     }
                     if (!dictionary.ContainsKey(closeShapeTool))
                     {

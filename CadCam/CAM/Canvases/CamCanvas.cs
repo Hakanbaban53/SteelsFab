@@ -162,7 +162,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
         [NonSerialized]
         private long toolPathGeometryRevision;
 
-        private bool flag2;
+        private bool isRunning;
 
         internal bool CrossSheetDragInProgress { get; set; }
 
@@ -195,7 +195,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             get => !HasSheetAt(CurrentSheetIndex) ? string.Empty : MultiSheetFileNames[CurrentSheetIndex];
             set
             {
-                int num = MultiSheetFileNames.FindIndex(text6 => text6.Equals(value, StringComparison.OrdinalIgnoreCase));
+                int num = MultiSheetFileNames.FindIndex(sheetName => sheetName.Equals(value, StringComparison.OrdinalIgnoreCase));
                 if (num > -1)
                 {
                     CurrentSheetIndex = num;
@@ -244,10 +244,10 @@ namespace SteelsFab.CadCam.CAM.Canvases
 
         public bool IsBevelEdgeSelectionModeOn
         {
-            get => flag2;
+            get => isRunning;
             set
             {
-                flag2 = value;
+                isRunning = value;
                 ClearBevelSelection();
             }
         }
@@ -662,14 +662,14 @@ namespace SteelsFab.CadCam.CAM.Canvases
             DoInvalidate();
         }
 
-        public void UpdateSheetName(string currentSheetName, string string6)
+        public void UpdateSheetName(string currentSheetName, string newSheetName)
         {
-            if (!string.IsNullOrEmpty(currentSheetName) && !string.IsNullOrEmpty(string6))
+            if (!string.IsNullOrEmpty(currentSheetName) && !string.IsNullOrEmpty(newSheetName))
             {
                 int num = MultiSheetFileNames.FindIndex(text => text.Equals(currentSheetName, StringComparison.OrdinalIgnoreCase));
                 if (num >= 0)
                 {
-                    MultiSheetFileNames[num] = string6;
+                    MultiSheetFileNames[num] = newSheetName;
                 }
             }
         }
@@ -805,7 +805,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             RotationHelper.RotateParts(this, camShapes, rotationAngle);
         }
 
-        public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0, bool bool12)
+        public void RaiseUndoRedoPartsQuantityChanged(IEnumerable<CAMShapeTool>? ienumerable0, bool isUndo)
         {
             if (ienumerable0 == null)
             {
@@ -819,13 +819,13 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 }
                 if (item.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    PartPanelHelper.GetPartInfoFromData(item.Data.ToString(), this)?.UpdateNestedPartQuantity(bool12 ? 1 : (-1), CurrentSheetReplicateCount);
+                    PartPanelHelper.GetPartInfoFromData(item.Data.ToString(), this)?.UpdateNestedPartQuantity(isUndo ? 1 : (-1), CurrentSheetReplicateCount);
                     continue;
                 }
                 foreach (CAMShapeTool participantCamShape in item.CAMShapeParam.ConnectionDataContainer.RequireParticipantCamShapes())
                 {
                     string? text = Convert.ToString(participantCamShape.Data, System.Globalization.CultureInfo.CurrentCulture);
-                    PartPanelHelper.GetPartInfoFromData(text, this)?.UpdateNestedPartQuantity(bool12 ? 1 : (-1), CurrentSheetReplicateCount);
+                    PartPanelHelper.GetPartInfoFromData(text, this)?.UpdateNestedPartQuantity(isUndo ? 1 : (-1), CurrentSheetReplicateCount);
                 }
             }
             UpdateShapesToMultiSheetDirectory();
@@ -902,10 +902,10 @@ namespace SteelsFab.CadCam.CAM.Canvases
                 currentShape.UpdateMeasurementsAndLocation();
                 currentShapeOffsetted.UpdateMeasurementsAndLocation();
                 currentShapeShadow.UpdateMeasurementsAndLocation();
-                RotatePartsWith(list, num, flag9: false);
+                RotatePartsWith(list, num, rotateLeads: false);
                 list.Clear();
                 list.Add(currentShape);
-                RotatePartsWith(list, num, flag9: false);
+                RotatePartsWith(list, num, rotateLeads: false);
                 UnitPoint shapeLastPosition = new(currentShapeShadow.CurrentLocation.Location);
                 ManualNesting.ShapeLastPosition = shapeLastPosition;
                 OnManualNestingPartRotated?.Invoke(null, EventArgs.Empty);
@@ -955,26 +955,26 @@ namespace SteelsFab.CadCam.CAM.Canvases
             List<CAMShapeTool> list = [.. DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             if (list != null && list.Count != 0)
             {
-                RotatePartsWith(list, num, flag9: true, flag10: true);
+                RotatePartsWith(list, num, rotateLeads: true, rotateToolPath: true);
             }
         }
 
         private void RotateCopyParts(double num)
         {
-            RotatePartsWith([.. MCommandHelper.CopyOfCAMShapes], num, flag9: false, flag10: true);
-            RotatePartsWith([.. MCommandHelper.ShadowCopyOfCAMShapes], num, flag9: false, flag10: true);
+            RotatePartsWith([.. MCommandHelper.CopyOfCAMShapes], num, rotateLeads: false, rotateToolPath: true);
+            RotatePartsWith([.. MCommandHelper.ShadowCopyOfCAMShapes], num, rotateLeads: false, rotateToolPath: true);
         }
 
         private void RotateCopyPartsAndSelection(double num)
         {
-            RotatePartsWith([.. MCommandHelper.CopyOfCAMShapes], num, flag9: false, flag10: true);
-            RotatePartsWith([.. MCommandHelper.ShadowCopyOfCAMShapes], num, flag9: false);
+            RotatePartsWith([.. MCommandHelper.CopyOfCAMShapes], num, rotateLeads: false, rotateToolPath: true);
+            RotatePartsWith([.. MCommandHelper.ShadowCopyOfCAMShapes], num, rotateLeads: false);
             RotateSelectedParts(num);
         }
 
-        private void RotatePartsWith(List<CAMShapeTool> camShapes, double num, bool flag9, bool flag10 = false)
+        private void RotatePartsWith(List<CAMShapeTool> camShapes, double num, bool rotateLeads, bool rotateToolPath = false)
         {
-            RotationHelper.RotateParts(this, camShapes, num, flag9, flag10);
+            RotationHelper.RotateParts(this, camShapes, num, rotateLeads, rotateToolPath);
         }
 
         private void ClearBevelSelection()
@@ -983,7 +983,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             DataModel?.RemoveSelectedObjects();
         }
 
-        public void AddRemnant(RemnantTool? remnantTool0, bool bool12 = false)
+        public void AddRemnant(RemnantTool? remnantTool0, bool captureUndo = false)
         {
             if (remnantTool0 == null)
             {
@@ -994,7 +994,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             {
                 remnantShapes.Add(remnantTool0);
                 DataModel.ActiveLayer.IsDirty = true;
-                if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
+                if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
                     UndoRedoRemnantAdd undoRedoRemnantAdd = new(remnantTool0, remnantShapes.IndexOf(remnantTool0));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoRemnantAdd);
@@ -1002,7 +1002,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void AddRemnants(IReadOnlyList<RemnantTool>? remnants, bool bool12 = false)
+        public void AddRemnants(IReadOnlyList<RemnantTool>? remnants, bool captureUndo = false)
         {
             if (remnants == null)
             {
@@ -1011,7 +1011,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             List<RemnantTool> remnantShapes = RemnantShapes ??= [];
             remnantShapes.AddRange(remnants);
             DataModel.ActiveLayer.IsDirty = true;
-            if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
+            if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
             {
                 for (int i = 0; i < remnants.Count; i++)
                 {
@@ -1021,11 +1021,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void DeleteRemnant(RemnantTool remnantTool0, bool bool12 = false)
+        public void DeleteRemnant(RemnantTool remnantTool0, bool captureUndo = false)
         {
             if (remnantTool0 != null && RemnantShapes is { Count: > 0 } remnantShapes)
             {
-                if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
+                if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
                     UndoRedoRemnantRemove undoRedoRemnantRemove = new(remnantTool0, remnantShapes.IndexOf(remnantTool0));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoRemnantRemove);
@@ -1036,7 +1036,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void DeleteAllRemnant(bool bool12 = false)
+        public void DeleteAllRemnant(bool captureUndo = false)
         {
             if (RemnantShape != null)
             {
@@ -1046,7 +1046,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             {
                 return;
             }
-            if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
+            if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
             {
                 for (int i = 0; i < remnantShapes.Count; i++)
                 {
@@ -1101,22 +1101,22 @@ namespace SteelsFab.CadCam.CAM.Canvases
                     closeShapes.Add(@class.Contour);
                 }
             }
-            double num2 = closeShapes.Sum(closeShape => closeShape.GetNetArea());
+            double closedShapesArea = closeShapes.Sum(closeShape => closeShape.GetNetArea());
             double netArea = stockContours[0].GetNetArea();
             if (netArea > 0.0)
             {
-                RemnantSheetArea = Math.Round(num2 * 100.0 / netArea);
+                RemnantSheetArea = Math.Round(closedShapesArea * 100.0 / netArea);
             }
         }
 
-        public void AddTextMark(TextMarkTool? textMarkTool0, bool bool12 = false)
+        public void AddTextMark(TextMarkTool? textMarkTool0, bool captureUndo = false)
         {
             if (textMarkTool0 != null)
             {
                 List<TextMarkTool> remanantMarkingTexts = RemanantMarkingTexts ??= [];
                 remanantMarkingTexts.Add(textMarkTool0);
                 DataModel.ActiveLayer.IsDirty = true;
-                if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
+                if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
                     UndoRedoTextMarkAdd undoRedoTextMarkAdd = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoTextMarkAdd);
@@ -1145,11 +1145,11 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void DeleteTextMarkShape(TextMarkTool textMarkTool0, bool bool12 = false)
+        public void DeleteTextMarkShape(TextMarkTool textMarkTool0, bool captureUndo = false)
         {
             if (textMarkTool0 != null && RemanantMarkingTexts is { Count: > 0 } remanantMarkingTexts)
             {
-                if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
+                if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
                 {
                     UndoRedoTextMarkRemove undoRedoTextMarkRemove = new(textMarkTool0, remanantMarkingTexts.IndexOf(textMarkTool0));
                     DataModel.UndoRedoBuffer.AddCommand(undoRedoTextMarkRemove);
@@ -1159,7 +1159,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             }
         }
 
-        public void DeleteAllTextMarkShapes(bool bool12 = false)
+        public void DeleteAllTextMarkShapes(bool captureUndo = false)
         {
             if (RemanantMarkingTexts != null)
             {
@@ -1169,7 +1169,7 @@ namespace SteelsFab.CadCam.CAM.Canvases
             {
                 return;
             }
-            if (bool12 && DataModel.UndoRedoBuffer.CanCapture)
+            if (captureUndo && DataModel.UndoRedoBuffer.CanCapture)
             {
                 for (int i = 0; i < RemanantMarkingTexts.Count; i++)
                 {

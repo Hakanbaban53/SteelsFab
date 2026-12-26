@@ -169,8 +169,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 unitPoint = firstContact.Point;
                 point = secondContact.Point;
             }
-            List<IDrawObject> drawObjects = ConnectPartCommandHelper.UpdateCloseShape(firstConnectingResult.OuterCloseShapeDrawObjects, connection.ShapeData1.RequireEffectiveObject1(), connection.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint, bool0: true, ref connection);
-            List<IDrawObject> collection = ConnectPartCommandHelper.UpdateCloseShape(secondConnectingResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, point, bool0: false, ref connection);
+            List<IDrawObject> drawObjects = ConnectPartCommandHelper.UpdateCloseShape(firstConnectingResult.OuterCloseShapeDrawObjects, connection.ShapeData1.RequireEffectiveObject1(), connection.ShapeData1.EffectiveObject2, connectionLine, connectionLine2, 0.01, unitPoint, includeArcs: true, ref connection);
+            List<IDrawObject> collection = ConnectPartCommandHelper.UpdateCloseShape(secondConnectingResult.OuterCloseShapeDrawObjects, connection.ShapeData2.RequireEffectiveObject1(), connection.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, point, includeArcs: false, ref connection);
             if (!ConnectPartCommandHelper.IsvalidConnectionToConnection(wPFCamCanvas, firstCamShape, secondCamShape, connectionLine, connectionLine2))
             {
                 return;
@@ -351,9 +351,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             double angle = ConversionHelper.DegressToRadians(num + 90.0);
             UnitPoint p = HitUtil.LineEndpointFloating(firstUnitPoint, angle, lineOffset, roundToWhole: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(secondUnitPoint, angle, lineOffset, roundToWhole: false);
-            double num3 = ConversionHelper.DegressToRadians(num - 90.0);
-            UnitPoint p3 = HitUtil.LineEndpointFloating(secondUnitPoint, num3, lineOffset, roundToWhole: false);
-            UnitPoint p4 = HitUtil.LineEndpointFloating(firstUnitPoint, num3, lineOffset, roundToWhole: false);
+            double offsetAngle = ConversionHelper.DegressToRadians(num - 90.0);
+            UnitPoint p3 = HitUtil.LineEndpointFloating(secondUnitPoint, offsetAngle, lineOffset, roundToWhole: false);
+            UnitPoint p4 = HitUtil.LineEndpointFloating(firstUnitPoint, offsetAngle, lineOffset, roundToWhole: false);
             LineTool item = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p, p2));
             LineTool shape = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(p3, p4));
             return [item, shape];
@@ -362,13 +362,13 @@ namespace SteelsFab.CadCam.CAM.Commands
         public IReadOnlyList<LineTool>? GetConnectingLinesFromPointsV3(UnitPoint from, UnitPoint unitPoint, double lineOffset,
             UnitPoint firstStartPoint, UnitPoint firstEndPoint, UnitPoint secondEndPoint, UnitPoint secondStartPoint, double firstAngle, double secondAngle,
             IList<IDrawObject> firstCorner, IList<IDrawObject> secondCorner, IReadOnlyList<IDrawObject> firstOuterCloseShapeDrawObjects, IReadOnlyList<IDrawObject> secondOuterCloseShapeDrawObjects,
-            out bool bool4)
+            out bool isReversed)
         {
             ArgumentNullException.ThrowIfNull(firstCorner);
             ArgumentNullException.ThrowIfNull(secondCorner);
             ArgumentNullException.ThrowIfNull(firstOuterCloseShapeDrawObjects);
             ArgumentNullException.ThrowIfNull(secondOuterCloseShapeDrawObjects);
-            bool4 = true;
+            isReversed = true;
             if (firstCorner.Count < 2 || secondCorner.Count < 2 ||
                 CreateCornerGuides(from, unitPoint, lineOffset, firstStartPoint, firstEndPoint, secondEndPoint, secondStartPoint, firstAngle, secondAngle)
                     is not { } guides)
@@ -388,7 +388,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return null;
             }
 
-            bool4 = !guides.Reversed;
+            isReversed = !guides.Reversed;
             firstCorner[guides.Reversed ? 0 : 1] = firstContact.Edge;
             secondCorner[guides.Reversed ? 1 : 0] = secondContact.Edge;
             return [guides.First, second];
@@ -516,13 +516,13 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
-        private void UpdateCornerProjection(UnitPoint secondUnitPoint, double lineOffset, UnitPoint firstEndPoint, UnitPoint firstStartPoint, UnitPoint secondEndPoint, UnitPoint secondStartPoint, double value6, double value7)
+        private void UpdateCornerProjection(UnitPoint secondUnitPoint, double lineOffset, UnitPoint firstEndPoint, UnitPoint firstStartPoint, UnitPoint secondEndPoint, UnitPoint secondStartPoint, double lineAngle, double rayAngle)
         {
             double angle = LineHelper.LineAngle(CornerConnectingPoint, secondUnitPoint);
             LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(CornerConnectingPoint, secondUnitPoint));
             lineTool.LineParam.Angle = angle;
             double num = LineHelper.AngleBetweenTwoLines(firstEndPoint, firstStartPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-            double num2 = LineHelper.AngleBetweenTwoLines(secondEndPoint, secondStartPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
+            double cornerAngle = LineHelper.AngleBetweenTwoLines(secondEndPoint, secondStartPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
             _ = ConversionHelper.DegressToRadians(-90.0);
             _ = ConversionHelper.DegressToRadians(90.0);
             UnitPoint unitPoint = UnitPoint.Empty;
@@ -531,34 +531,34 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint fourth = UnitPoint.Empty;
             double length = PointHelper.Distance(CornerConnectingPoint, secondUnitPoint);
             UnitPoint start = HitUtil.LineEndpointFloating(CornerConnectingPoint, ConversionHelper.DegressToRadians(0.0), length, roundToWhole: false);
-            double num3;
-            double num4;
-            if (num > num2)
+            double rayAngleRadians;
+            double rightAngleRadians;
+            if (num > cornerAngle)
             {
-                num3 = ConversionHelper.DegressToRadians(value7);
-                num4 = ConversionHelper.DegressToRadians(90.0);
-                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, roundToWhole: false);
-                second = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, lineOffset, roundToWhole: false);
-                third = HitUtil.LineEndpointFloating(start, num4, lineOffset, roundToWhole: false);
-                fourth = HitUtil.LineEndpointFloating(start, num3, 0.0, roundToWhole: false);
+                rayAngleRadians = ConversionHelper.DegressToRadians(rayAngle);
+                rightAngleRadians = ConversionHelper.DegressToRadians(90.0);
+                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, rayAngleRadians, 0.0, roundToWhole: false);
+                second = HitUtil.LineEndpointFloating(CornerConnectingPoint, rightAngleRadians, lineOffset, roundToWhole: false);
+                third = HitUtil.LineEndpointFloating(start, rightAngleRadians, lineOffset, roundToWhole: false);
+                fourth = HitUtil.LineEndpointFloating(start, rayAngleRadians, 0.0, roundToWhole: false);
             }
-            else if (num < num2)
+            else if (num < cornerAngle)
             {
-                num3 = ConversionHelper.DegressToRadians(value6);
-                num4 = ConversionHelper.DegressToRadians(-90.0);
-                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, roundToWhole: false);
-                second = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, lineOffset, roundToWhole: false);
-                third = HitUtil.LineEndpointFloating(start, num4, lineOffset, roundToWhole: false);
-                fourth = HitUtil.LineEndpointFloating(start, num3, 0.0, roundToWhole: false);
+                rayAngleRadians = ConversionHelper.DegressToRadians(lineAngle);
+                rightAngleRadians = ConversionHelper.DegressToRadians(-90.0);
+                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, rayAngleRadians, 0.0, roundToWhole: false);
+                second = HitUtil.LineEndpointFloating(CornerConnectingPoint, rightAngleRadians, lineOffset, roundToWhole: false);
+                third = HitUtil.LineEndpointFloating(start, rightAngleRadians, lineOffset, roundToWhole: false);
+                fourth = HitUtil.LineEndpointFloating(start, rayAngleRadians, 0.0, roundToWhole: false);
             }
-            else if (num.EqualsInPrecision4(num2))
+            else if (num.EqualsInPrecision4(cornerAngle))
             {
-                num3 = ConversionHelper.DegressToRadians(value6);
-                num4 = ConversionHelper.DegressToRadians(-90.0);
-                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, num3, 0.0, roundToWhole: false);
-                second = HitUtil.LineEndpointFloating(CornerConnectingPoint, num4, lineOffset, roundToWhole: false);
-                third = HitUtil.LineEndpointFloating(start, num4, lineOffset, roundToWhole: false);
-                fourth = HitUtil.LineEndpointFloating(start, num3, 0.0, roundToWhole: false);
+                rayAngleRadians = ConversionHelper.DegressToRadians(lineAngle);
+                rightAngleRadians = ConversionHelper.DegressToRadians(-90.0);
+                unitPoint = HitUtil.LineEndpointFloating(CornerConnectingPoint, rayAngleRadians, 0.0, roundToWhole: false);
+                second = HitUtil.LineEndpointFloating(CornerConnectingPoint, rightAngleRadians, lineOffset, roundToWhole: false);
+                third = HitUtil.LineEndpointFloating(start, rightAngleRadians, lineOffset, roundToWhole: false);
+                fourth = HitUtil.LineEndpointFloating(start, rayAngleRadians, 0.0, roundToWhole: false);
             }
             SetProjectionPoints(unitPoint, second, third, fourth);
         }
@@ -714,7 +714,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             CreateProjectionLines(unitPoint, end);
         }
 
-        private static int ResolveGeneratedCornerIndex(CloseShapeTool closeShape, int index3, UnitPoint unitPoint, double value6)
+        private static int ResolveGeneratedCornerIndex(CloseShapeTool closeShape, int index3, UnitPoint unitPoint, double tolerance)
         {
             List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
             if (index3 < 0 || index3 >= drawingObjects.Count)
@@ -729,14 +729,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             int num = (index3 == 0) ? (drawingObjects.Count - 1) : (index3 - 1);
             UnitPoint startPoint = ShapeHelper.GetStartPoint(drawObject2);
             UnitPoint endPoint = ShapeHelper.GetEndPoint(drawObject2);
-            double num2 = PointHelper.Distance(startPoint, unitPoint);
-            double num3 = PointHelper.Distance(endPoint, unitPoint);
+            double startDistance = PointHelper.Distance(startPoint, unitPoint);
+            double endDistance = PointHelper.Distance(endPoint, unitPoint);
             bool flag = false;
-            if (startPoint.IsConnected(unitPoint, value6))
+            if (startPoint.IsConnected(unitPoint, tolerance))
             {
                 flag = true;
             }
-            else if (!flag && endPoint.IsConnected(unitPoint, value6))
+            else if (!flag && endPoint.IsConnected(unitPoint, tolerance))
             {
                 flag = true;
             }
@@ -744,7 +744,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return index3;
             }
-            if (num2 < num3)
+            if (startDistance < endDistance)
             {
                 return IsGeneratedArc(drawingObjects[num]) ? num : index3;
             }
@@ -806,8 +806,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                         drawObjects = connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                         closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                         closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(drawObjects);
-                        int num2 = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, num);
-                        segmentIndex = num2;
+                        int foundIndex = ShapeFinder.FindSegmentIndex(closeShapeTool, unitPoint, num);
+                        segmentIndex = foundIndex;
                     }
                 }
                 else
@@ -1064,7 +1064,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             IReadOnlyList<LineTool>? lines = BuildCornerToEdgeLines(cornerConnectingPoint, unitPoint, LineOffset,
                 nextStart, nextEnd, edges.Previous.EndPoint, edges.Previous.StartPoint,
                 edges.Next.Angle, edges.Previous.Angle, cornerNeighbors, out List<IDrawObject> drawObjects7,
-                connectingResult2.OuterCloseShapeDrawObjects, connectingResult3.OuterCloseShapeDrawObjects, out bool flag9);
+                connectingResult2.OuterCloseShapeDrawObjects, connectingResult3.OuterCloseShapeDrawObjects, out bool isReversed);
             if (lines is not [var lineTool, var otherLine])
             {
                 return;
@@ -1157,13 +1157,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                 point = secondContact.Point;
             }
             drawObjects = ConnectPartCommandHelper.UpdateCloseShapeForCorner(drawObjects,
-                flag9 ? otherConnectionData.ShapeData1.EffectiveObject2 ?? thirdDrawObject : otherConnectionData.ShapeData1.EffectiveObject1,
-                flag9 ? otherConnectionData.ShapeData1.EffectiveObject1 : otherConnectionData.ShapeData1.EffectiveObject2,
-                connectionLine, connectionLine2, 0.01, flag9, bool1: true, objectsBetweenIndexes, objectsBetweenIndexes2, otherUnitPoint, ref otherConnectionData);
+                isReversed ? otherConnectionData.ShapeData1.EffectiveObject2 ?? thirdDrawObject : otherConnectionData.ShapeData1.EffectiveObject1,
+                isReversed ? otherConnectionData.ShapeData1.EffectiveObject1 : otherConnectionData.ShapeData1.EffectiveObject2,
+                connectionLine, connectionLine2, 0.01, isReversed, isCorner: true, objectsBetweenIndexes, objectsBetweenIndexes2, otherUnitPoint, ref otherConnectionData);
             RecordCornerMeetingPoints(otherConnectionData.ShapeData1, otherPrevious, drawObject);
             _ = drawObjects.RemoveAll(drawObject3 => drawObjects.FirstOrDefault(drawObject4 => drawObject4 is LineTool line && line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject3.Id, StringComparison.Ordinal) ?? false);
             _ = drawObjects.RemoveAll(drawObject3 => drawObjects.FirstOrDefault(drawObject4 => drawObject4 is CurveTool curve && NormalizedSweep(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject3.Id, StringComparison.Ordinal) ?? false);
-            List<IDrawObject> otherDrawObjects = ConnectPartCommandHelper.UpdateCloseShape(connectingResult3.OuterCloseShapeDrawObjects, otherConnectionData.ShapeData2.RequireEffectiveObject1(), otherConnectionData.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, point, bool0: false, ref otherConnectionData);
+            List<IDrawObject> otherDrawObjects = ConnectPartCommandHelper.UpdateCloseShape(connectingResult3.OuterCloseShapeDrawObjects, otherConnectionData.ShapeData2.RequireEffectiveObject1(), otherConnectionData.ShapeData2.EffectiveObject2, connectionLine, connectionLine2, 0.01, point, includeArcs: false, ref otherConnectionData);
             if (!ConnectPartCommandHelper.IsvalidConnectionToConnection(wPFCamCanvas, camshapeTool2, camshapeTool3, connectionLine, connectionLine2))
             {
                 return;
@@ -1355,7 +1355,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             IReadOnlyList<LineTool>? lines = GetConnectingLinesFromPointsV3(unitPoint, otherUnitPoint, LineOffset,
                 nextStart, nextEnd, edges.Previous.EndPoint, edges.Previous.StartPoint,
                 edges.Next.Angle, edges.Previous.Angle, cornerNeighbors, cornerNeighbors2, firstConnectingResult.OuterCloseShapeDrawObjects,
-                secondConnectingResult.OuterCloseShapeDrawObjects, out bool flag9);
+                secondConnectingResult.OuterCloseShapeDrawObjects, out bool isReversed);
             if (lines is not [var lineTool, var second])
             {
                 return;
@@ -1430,9 +1430,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 fourthUnitPoint = secondContact.Point;
             }
             drawObjects = ConnectPartCommandHelper.UpdateCloseShapeForCorner(drawObjects,
-                flag9 ? otherConnectionData.ShapeData1.EffectiveObject2 : otherConnectionData.ShapeData1.EffectiveObject1,
-                flag9 ? otherConnectionData.ShapeData1.EffectiveObject1 : otherConnectionData.ShapeData1.EffectiveObject2,
-                connectionLine, connectionLine2, 0.01, flag9, bool1: true, objectsBetweenIndexes, objectsBetweenIndexes2, thirdUnitPoint, ref otherConnectionData);
+                isReversed ? otherConnectionData.ShapeData1.EffectiveObject2 : otherConnectionData.ShapeData1.EffectiveObject1,
+                isReversed ? otherConnectionData.ShapeData1.EffectiveObject1 : otherConnectionData.ShapeData1.EffectiveObject2,
+                connectionLine, connectionLine2, 0.01, isReversed, isCorner: true, objectsBetweenIndexes, objectsBetweenIndexes2, thirdUnitPoint, ref otherConnectionData);
             RecordCornerMeetingPoints(otherConnectionData.ShapeData1, otherPrevious, drawObject);
             _ = drawObjects.RemoveAll(drawObject5 => drawObjects.FirstOrDefault(drawObject6 => drawObject6 is LineTool line && line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
             _ = drawObjects.RemoveAll(drawObject5 => drawObjects.FirstOrDefault(drawObject6 => drawObject6 is CurveTool curve && NormalizedSweep(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
@@ -1465,9 +1465,9 @@ namespace SteelsFab.CadCam.CAM.Commands
             IDrawObject thirdPrevious = otherDrawObjects[index4];
             otherDrawObjects[index4] = fourthDrawObject;
             otherDrawObjects = ConnectPartCommandHelper.UpdateCloseShapeForCorner(otherDrawObjects,
-                flag9 ? otherConnectionData.ShapeData2.RequireEffectiveObject1() : otherConnectionData.ShapeData2.RequireEffectiveObject2(),
-                flag9 ? otherConnectionData.ShapeData2.EffectiveObject2 : otherConnectionData.ShapeData2.EffectiveObject1,
-                connectionLine, connectionLine2, 0.01, !flag9, bool1: false, objectsBetweenIndexes, objectsBetweenIndexes2, fourthUnitPoint, ref otherConnectionData);
+                isReversed ? otherConnectionData.ShapeData2.RequireEffectiveObject1() : otherConnectionData.ShapeData2.RequireEffectiveObject2(),
+                isReversed ? otherConnectionData.ShapeData2.EffectiveObject2 : otherConnectionData.ShapeData2.EffectiveObject1,
+                connectionLine, connectionLine2, 0.01, !isReversed, isCorner: false, objectsBetweenIndexes, objectsBetweenIndexes2, fourthUnitPoint, ref otherConnectionData);
             RecordCornerMeetingPoints(otherConnectionData.ShapeData2, thirdPrevious, otherNext);
             _ = otherDrawObjects.RemoveAll(drawObject5 => otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6 is LineTool line && line.LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
             _ = otherDrawObjects.RemoveAll(drawObject5 => otherDrawObjects.FirstOrDefault(drawObject6 => drawObject6 is CurveTool curve && NormalizedSweep(curve.CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, StringComparison.Ordinal) ?? false);
@@ -1778,14 +1778,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     }
                 case { ObjectType: CommonEnums.EShape.Circle, ShapeParam: CircleParameter circleParameter }:
                     {
-                        double value6 = 0.0;
-                        double value7 = 0.0;
+                        double intersectionX = 0.0;
+                        double intersectionY = 0.0;
                         double secondX = 0.0;
                         double secondY = 0.0;
-                        int num3 = CircleHelper.CircleLineIntersects(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole, circleParameter.Radius, lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, ref value6, ref value7, ref secondX, ref secondY);
-                        if (num3 > 0)
+                        int hitCount = CircleHelper.CircleLineIntersects(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole, circleParameter.Radius, lightLineParameter.X1, lightLineParameter.Y1, lightLineParameter.X2, lightLineParameter.Y2, ref intersectionX, ref intersectionY, ref secondX, ref secondY);
+                        if (hitCount > 0)
                         {
-                            points.Add(new UnitPoint(value6, value7));
+                            points.Add(new UnitPoint(intersectionX, intersectionY));
                             points.Add(new UnitPoint(secondX, secondY));
                         }
                         break;

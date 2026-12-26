@@ -4034,14 +4034,14 @@ namespace SteelsFab.Desktop.Windows
 
         private void CommonCutByPatternPathRemoveButton_Click(object? sender, RoutedEventArgs e)
         {
-            CommonCutLeadPatternRemoveCommand commonCutLeadPatternRemoveCommand = new(bool4: false);
+            CommonCutLeadPatternRemoveCommand commonCutLeadPatternRemoveCommand = new(removePattern: false);
             RunCommand(commonCutLeadPatternRemoveCommand);
             commonCutLeadPatternRemoveCommand.Execute();
         }
 
         private void CommonCutByPatternRemoveButton_Click(object? sender, RoutedEventArgs e)
         {
-            CommonCutLeadPatternRemoveCommand commonCutLeadPatternRemoveCommand = new(bool4: true);
+            CommonCutLeadPatternRemoveCommand commonCutLeadPatternRemoveCommand = new(removePattern: true);
             RunCommand(commonCutLeadPatternRemoveCommand);
             commonCutLeadPatternRemoveCommand.Execute();
             RunCommand(new NoneCommand());

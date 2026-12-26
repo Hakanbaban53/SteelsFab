@@ -222,7 +222,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private List<IDrawObject>? SplitForMicroJoint(ICanvas canvas, List<IDrawObject> drawingObjects, UnitPoint point, double microJointLength)
         {
             double num = microJointLength / 2.0;
-            int num2 = -1;
+            int splitIndex = -1;
             for (int i = 0; i < drawingObjects.Count; i++)
             {
                 IDrawObject drawObject = drawingObjects[i];
@@ -247,105 +247,105 @@ namespace SteelsFab.CadCam.CAM.Commands
                 IDrawObject otherDrawObject = drawingObjects[j];
                 if (CanTakeMicroJoint(otherDrawObject) && otherDrawObject.PointInObject(canvas, point))
                 {
-                    num2 = j;
+                    splitIndex = j;
                     break;
                 }
             }
-            int num3;
-            switch (num2)
+            int previousIndex;
+            switch (splitIndex)
             {
                 case -1:
                     return null;
                 default:
-                    num3 = num2 - 1;
+                    previousIndex = splitIndex - 1;
                     break;
                 case 0:
-                    num3 = drawingObjects.Count - 1;
+                    previousIndex = drawingObjects.Count - 1;
                     break;
             }
-            int num4 = num3;
-            IDrawObject drawObject2 = drawingObjects[num2];
+            int backIndex = previousIndex;
+            IDrawObject drawObject2 = drawingObjects[splitIndex];
             point = MicroJointEndPoint(drawObject2, point);
             List<IDrawObject> drawObjects = SplitAtPoint(drawObject2, ref point);
             if (drawObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            KeepContourDirection(drawingObjects[num4], ref drawObjects);
-            drawingObjects.RemoveAt(num2);
-            drawingObjects.InsertRange(num2, drawObjects);
-            double num5 = num;
-            int num6 = num2 + 1;
+            KeepContourDirection(drawingObjects[backIndex], ref drawObjects);
+            drawingObjects.RemoveAt(splitIndex);
+            drawingObjects.InsertRange(splitIndex, drawObjects);
+            double remainingLength = num;
+            int nextIndex = splitIndex + 1;
             if (drawObjects.Count == 1)
             {
-                UnitPoint[] polylinePoints = drawingObjects[num4].GetPolylinePoints(isAllPoints: false);
+                UnitPoint[] polylinePoints = drawingObjects[backIndex].GetPolylinePoints(isAllPoints: false);
                 if (IsAtHit(polylinePoints.First(), point) || IsAtHit(polylinePoints.Last(), point))
                 {
-                    num6 = num2;
-                    num2 = num4;
-                    num4 = (num2 == 0) ? (drawingObjects.Count - 1) : (num2 - 1);
+                    nextIndex = splitIndex;
+                    splitIndex = backIndex;
+                    backIndex = (splitIndex == 0) ? (drawingObjects.Count - 1) : (splitIndex - 1);
                 }
             }
-            double length = num5;
-            int num8 = 0;
+            double length = remainingLength;
+            int stopIndex = 0;
             List<IDrawObject> list = [];
-            for (int k = num6; k < drawingObjects.Count; k++)
+            for (int k = nextIndex; k < drawingObjects.Count; k++)
             {
-                num8 = k;
+                stopIndex = k;
                 IDrawObject thirdDrawObject = drawingObjects[k];
                 if (CanTakeMicroJoint(thirdDrawObject))
                 {
-                    double num9 = LengthOf(thirdDrawObject);
-                    num5 -= num9;
-                    if (num5 <= 0.0)
+                    double previousLength = LengthOf(thirdDrawObject);
+                    remainingLength -= previousLength;
+                    if (remainingLength <= 0.0)
                     {
                         break;
                     }
-                    length -= num9;
-                    num6 = k;
+                    length -= previousLength;
+                    nextIndex = k;
                     list.Add(thirdDrawObject);
                     continue;
                 }
                 return null;
             }
-            if (num5 > 0.0)
+            if (remainingLength > 0.0)
             {
-                num6 = 0;
+                nextIndex = 0;
                 for (int l = 0; l < drawingObjects.Count; l++)
                 {
-                    num8 = l;
+                    stopIndex = l;
                     IDrawObject fourthDrawObject = drawingObjects[l];
                     if (CanTakeMicroJoint(fourthDrawObject))
                     {
-                        double num10 = LengthOf(fourthDrawObject);
-                        num5 -= num10;
-                        if (num5 <= 0.0)
+                        double nextLength = LengthOf(fourthDrawObject);
+                        remainingLength -= nextLength;
+                        if (remainingLength <= 0.0)
                         {
                             break;
                         }
-                        length -= num10;
-                        num6 = l;
+                        length -= nextLength;
+                        nextIndex = l;
                         list.Add(fourthDrawObject);
                         continue;
                     }
                     return null;
                 }
             }
-            IDrawObject drawObject5 = drawingObjects[num8];
+            IDrawObject drawObject5 = drawingObjects[stopIndex];
             UnitPoint unitPoint = point;
-            if (num8 != num2 + 1)
+            if (stopIndex != splitIndex + 1)
             {
                 UnitPoint empty = UnitPoint.Empty;
-                empty = (num8 != 0) ? SharedPoint(drawingObjects[num8], drawingObjects[num8 - 1]) : SharedPoint(drawingObjects[num8], drawingObjects.Last());
+                empty = (stopIndex != 0) ? SharedPoint(drawingObjects[stopIndex], drawingObjects[stopIndex - 1]) : SharedPoint(drawingObjects[stopIndex], drawingObjects.Last());
                 if (!empty.IsEmpty && !empty.IsNaN && !empty.IsNull)
                 {
                     unitPoint = empty;
                 }
             }
-            UnitPoint otherUnitPoint = FindMicroJointStart(drawingObjects[num8], length, unitPoint);
-            List<IDrawObject> otherDrawObjects = SplitAtPoint(drawingObjects[num8], ref otherUnitPoint);
-            num4 = (num8 == 0) ? (drawingObjects.Count - 1) : (num8 - 1);
-            KeepContourDirection(drawingObjects[num4], ref otherDrawObjects);
+            UnitPoint otherUnitPoint = FindMicroJointStart(drawingObjects[stopIndex], length, unitPoint);
+            List<IDrawObject> otherDrawObjects = SplitAtPoint(drawingObjects[stopIndex], ref otherUnitPoint);
+            backIndex = (stopIndex == 0) ? (drawingObjects.Count - 1) : (stopIndex - 1);
+            KeepContourDirection(drawingObjects[backIndex], ref otherDrawObjects);
             if (otherDrawObjects.Count > 1)
             {
                 UnitPoint[] polylinePoints2 = otherDrawObjects[0].GetPolylinePoints(isAllPoints: false);
@@ -358,77 +358,77 @@ namespace SteelsFab.CadCam.CAM.Commands
                     otherDrawObjects[0].OperationMode = AsMicroJoint(otherDrawObjects[0].OperationMode);
                 }
             }
-            drawingObjects.RemoveAt(num8);
-            drawingObjects.InsertRange(num8, otherDrawObjects);
-            if (num8 < num2)
+            drawingObjects.RemoveAt(stopIndex);
+            drawingObjects.InsertRange(stopIndex, otherDrawObjects);
+            if (stopIndex < splitIndex)
             {
-                num2++;
+                splitIndex++;
             }
-            num5 = num;
-            num6 = num2;
-            double num11 = num5;
-            int num12 = 0;
-            int num13 = num2;
-            while (num13 > -1)
+            remainingLength = num;
+            nextIndex = splitIndex;
+            double backRemaining = remainingLength;
+            int lastVisitedIndex = 0;
+            int walkBackIndex = splitIndex;
+            while (walkBackIndex > -1)
             {
-                num12 = num13;
-                IDrawObject drawObject6 = drawingObjects[num13];
+                lastVisitedIndex = walkBackIndex;
+                IDrawObject drawObject6 = drawingObjects[walkBackIndex];
                 if (CanTakeMicroJoint(drawObject6))
                 {
-                    double num14 = LengthOf(drawObject6);
-                    num5 -= num14;
-                    if (num5 <= 0.0)
+                    double walkBackLength = LengthOf(drawObject6);
+                    remainingLength -= walkBackLength;
+                    if (remainingLength <= 0.0)
                     {
                         break;
                     }
-                    num11 -= num14;
-                    num6 = num13;
+                    backRemaining -= walkBackLength;
+                    nextIndex = walkBackIndex;
                     list.Add(drawObject6);
-                    num13--;
+                    walkBackIndex--;
                     continue;
                 }
                 return null;
             }
-            if (num5 > 0.0)
+            if (remainingLength > 0.0)
             {
-                num6 = drawingObjects.Count - 1;
-                int num15 = num6;
-                while (num15 > -1)
+                nextIndex = drawingObjects.Count - 1;
+                int walkForwardIndex = nextIndex;
+                while (walkForwardIndex > -1)
                 {
-                    num12 = num15;
-                    IDrawObject drawObject7 = drawingObjects[num15];
+                    lastVisitedIndex = walkForwardIndex;
+                    IDrawObject drawObject7 = drawingObjects[walkForwardIndex];
                     if (CanTakeMicroJoint(drawObject7))
                     {
-                        double num16 = LengthOf(drawObject7);
-                        num5 -= num16;
-                        if (num5 <= 0.0)
+                        double walkForwardLength = LengthOf(drawObject7);
+                        remainingLength -= walkForwardLength;
+                        if (remainingLength <= 0.0)
                         {
                             break;
                         }
-                        num11 -= num16;
-                        num6 = num15;
+                        backRemaining -= walkForwardLength;
+                        nextIndex = walkForwardIndex;
                         list.Add(drawObject7);
-                        num15--;
+                        walkForwardIndex--;
                         continue;
                     }
                     return null;
                 }
             }
-            drawObject5 = drawingObjects[num12];
+            drawObject5 = drawingObjects[lastVisitedIndex];
             unitPoint = MicroJointEndPoint(drawObject5, point);
-            if (num12 != num2)
+            if (lastVisitedIndex != splitIndex)
             {
                 UnitPoint empty2 = UnitPoint.Empty;
-                empty2 = (num12 != drawingObjects.Count - 1) ? SharedPoint(drawingObjects[num12], drawingObjects[num12 + 1]) : SharedPoint(drawingObjects[num12], drawingObjects[0]);
+                empty2 = (lastVisitedIndex != drawingObjects.Count - 1) ? SharedPoint(drawingObjects[lastVisitedIndex], drawingObjects[lastVisitedIndex + 1]) : SharedPoint(drawingObjects[lastVisitedIndex], drawingObjects[0]);
                 if (!empty2.IsEmpty && !empty2.IsNaN && !empty2.IsNull)
                 {
                     unitPoint = empty2;
                 }
             }
-            otherUnitPoint = FindMicroJointStart(drawingObjects[num12], num11, unitPoint);
-            otherDrawObjects = SplitAtPoint(drawingObjects[num12], ref otherUnitPoint);
-            num4 = (num12 == 0) ? (drawingObjects.Count - 1) : (num12 - 1);
-            KeepContourDirection(drawingObjects[num4], ref otherDrawObjects);
+            otherUnitPoint = FindMicroJointStart(drawingObjects[lastVisitedIndex], backRemaining, unitPoint);
+            otherDrawObjects = SplitAtPoint(drawingObjects[lastVisitedIndex], ref otherUnitPoint);
+            backIndex = (lastVisitedIndex == 0) ? (drawingObjects.Count - 1) : (lastVisitedIndex - 1);
+            KeepContourDirection(drawingObjects[backIndex], ref otherDrawObjects);
             if (otherDrawObjects.Count > 1)
             {
                 UnitPoint[] polylinePoints3 = otherDrawObjects[0].GetPolylinePoints(isAllPoints: false);
@@ -441,8 +441,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     otherDrawObjects[0].OperationMode = AsMicroJoint(otherDrawObjects[0].OperationMode);
                 }
             }
-            drawingObjects.RemoveAt(num12);
-            drawingObjects.InsertRange(num12, otherDrawObjects);
+            drawingObjects.RemoveAt(lastVisitedIndex);
+            drawingObjects.InsertRange(lastVisitedIndex, otherDrawObjects);
             list.ForEach(drawObject8 =>
             {
                 drawObject8.OperationMode = AsMicroJoint(drawObject8.OperationMode);
@@ -653,23 +653,23 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             num = 3.0;
                         }
-                        int num2 = -1;
+                        int splitIndex = -1;
                         for (int i = 0; i < polylinePoints.Count - 1; i++)
                         {
                             if (LineHelper.IsPointInLine(polylinePoints[i], polylinePoints[i + 1], unitPoint, num))
                             {
-                                num2 = i + 1;
+                                splitIndex = i + 1;
                                 break;
                             }
                         }
-                        if (num2 != -1)
+                        if (splitIndex != -1)
                         {
                             if (!IsAtHit(unitPoint, polylinePoints.First()) && !IsAtHit(unitPoint, polylinePoints.Last()))
                             {
-                                List<UnitPoint> points = [.. polylinePoints.Take(num2)];
+                                List<UnitPoint> points = [.. polylinePoints.Take(splitIndex)];
                                 points.Add(unitPoint);
                                 drawObject = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(points));
-                                List<UnitPoint> unitPoints = [.. polylinePoints.Skip(num2)];
+                                List<UnitPoint> unitPoints = [.. polylinePoints.Skip(splitIndex)];
                                 unitPoints.Insert(0, unitPoint);
                                 shape = ShapeFactory.CreateShape(CommonEnums.EShape.PolyLine, new PolyLineParameter(unitPoints));
                             }
@@ -734,9 +734,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                         secondUnitPoint = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(num), curveParameter.Radius, roundToWhole: false);
                         if (!ArcHelper.IsPointOnCurve(curveParameter, secondUnitPoint, 0.0))
                         {
-                            double value6 = Math.Abs(LineHelper.LineAngle(curveParameter.CenterPoint, curveParameter.StartPoint) - num);
-                            double value7 = Math.Abs(LineHelper.LineAngle(curveParameter.CenterPoint, curveParameter.EndPoint) - num);
-                            secondUnitPoint = (!value6.LessThanInP4(value7)) ? curveParameter.EndPoint : curveParameter.StartPoint;
+                            double startAngleDifference = Math.Abs(LineHelper.LineAngle(curveParameter.CenterPoint, curveParameter.StartPoint) - num);
+                            double endAngleDifference = Math.Abs(LineHelper.LineAngle(curveParameter.CenterPoint, curveParameter.EndPoint) - num);
+                            secondUnitPoint = (!startAngleDifference.LessThanInP4(endAngleDifference)) ? curveParameter.EndPoint : curveParameter.StartPoint;
                         }
                         break;
                     }
@@ -860,18 +860,18 @@ namespace SteelsFab.CadCam.CAM.Commands
             UnitPoint secondUnitPoint = polylinePoints2.First();
             UnitPoint unitPoint = polylinePoints2.Last();
             double num = PointHelper.Distance(result, secondUnitPoint);
-            double num2 = PointHelper.Distance(result, unitPoint);
-            if (num > num2)
+            double distance = PointHelper.Distance(result, unitPoint);
+            if (num > distance)
             {
-                num = num2;
+                num = distance;
             }
-            double num3 = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
-            num2 = PointHelper.Distance(firstUnitPoint, unitPoint);
-            if (num3 > num2)
+            double pointDistance = PointHelper.Distance(firstUnitPoint, secondUnitPoint);
+            distance = PointHelper.Distance(firstUnitPoint, unitPoint);
+            if (pointDistance > distance)
             {
-                num3 = num2;
+                pointDistance = distance;
             }
-            return !(num < num3) ? firstUnitPoint : result;
+            return !(num < pointDistance) ? firstUnitPoint : result;
         }
 
         private bool IsAtHit(UnitPoint firstUnitPoint, UnitPoint secondUnitPoint)

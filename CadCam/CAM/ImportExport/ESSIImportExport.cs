@@ -45,11 +45,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                 ToolPath toolPath = new(wpfcamCanvas0);
                 List<EssiCloseShape> contours = ReadShapes(fileName, ref leadPoints, out EssiHeaderDetail? essiHeaderDetail);
                 List<CAMShapeTool> camShapes = [];
-                bool flag9 = false;
+                bool allowAddParts = false;
                 bool grouped = contours.Count > 0 && contours[0].CamShapeId.Contains('|', StringComparison.Ordinal);
                 foreach (IGrouping<string, EssiCloseShape> group in contours.GroupBy(contour => contour.CamShapeId))
                 {
-                    camShapes.AddRange(ProcessEssiCloseShapeToCreateCamShapes([.. group], grouped, out flag9));
+                    camShapes.AddRange(ProcessEssiCloseShapeToCreateCamShapes([.. group], grouped, out allowAddParts));
                 }
                 if (camShapes.Count == 0)
                 {
@@ -76,7 +76,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     _ = new CCAImportExport().Save([item], partFile.Path);
                     wpfcamCanvas0.DataModel.AddObject(item);
                 }
-                isAllowAddPartsToPanel = flag9;
+                isAllowAddPartsToPanel = allowAddParts;
                 toolPath.AddRange(leadPoints);
                 foreach (LeadPoint leadPoint in toolPath)
                 {
@@ -164,11 +164,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return true;
         }
 
-        internal static IReadOnlyList<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(IReadOnlyList<EssiCloseShape> essiCloseShapes, bool grouped, out bool bool1)
+        internal static IReadOnlyList<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(IReadOnlyList<EssiCloseShape> essiCloseShapes, bool grouped, out bool isGrouped)
         {
             ArgumentNullException.ThrowIfNull(essiCloseShapes);
             List<CAMShapeTool> list = [];
-            bool1 = false;
+            isGrouped = false;
             List<CloseShapeTool> closeShapes = [];
             List<CloseShapeTool> otherCloseShapes = [];
             List<CloseShapeTool> thirdCloseShapes = [];
@@ -217,7 +217,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     if (!string.IsNullOrEmpty(item.CamShapeId))
                     {
                         camShape.Id = grouped ? empty : item.CamShapeId;
-                        bool1 = true;
+                        isGrouped = true;
                     }
                     otherEssiCloseShapes.ForEach(essiCloseShape =>
                     {
@@ -280,85 +280,85 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             index = i;
                         }
                         string[] array = current.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
-                        string[] array2 = next.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
+                        string[] angleParts = next.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
                         double num = 999.0;
-                        double num2 = 999.0;
-                        double num3 = 999.0;
+                        double previousDAngle = 999.0;
+                        double cAngle = 999.0;
                         if (array.Length > 1)
                         {
                             num = ExtractDAngleFromEssiCode(array[1]);
-                            num3 = ExtractCAngleFromEssiCode(array[1]);
+                            cAngle = ExtractCAngleFromEssiCode(array[1]);
                         }
-                        if (array2.Length > 1)
+                        if (angleParts.Length > 1)
                         {
-                            num2 = ExtractDAngleFromEssiCode(array2[1]);
+                            previousDAngle = ExtractDAngleFromEssiCode(angleParts[1]);
                         }
-                        List<double> list2 = [];
-                        double num4 = num;
-                        while (RoundedDifference(num4, num2) > dAngleIncreaseByValue)
+                        List<double> intermediateAngles = [];
+                        double currentAngle = num;
+                        while (RoundedDifference(currentAngle, previousDAngle) > dAngleIncreaseByValue)
                         {
-                            if (num4 > num2)
+                            if (currentAngle > previousDAngle)
                             {
-                                num4 = (num4 - dAngleIncreaseByValue).RoundToThreePrecision();
+                                currentAngle = (currentAngle - dAngleIncreaseByValue).RoundToThreePrecision();
                             }
-                            else if (num4 < num2)
+                            else if (currentAngle < previousDAngle)
                             {
-                                num4 = (num4 + dAngleIncreaseByValue).RoundToThreePrecision();
+                                currentAngle = (currentAngle + dAngleIncreaseByValue).RoundToThreePrecision();
                             }
-                            if (num4 == num2)
+                            if (currentAngle == previousDAngle)
                             {
                                 break;
                             }
-                            list2.Add(num4);
+                            intermediateAngles.Add(currentAngle);
                         }
-                        if (list2.Count == 0)
+                        if (intermediateAngles.Count == 0)
                         {
                             flag = false;
                             continue;
                         }
-                        list2.Add(num2);
+                        intermediateAngles.Add(previousDAngle);
                         List<string> offsets = array.Length == 0 ? [] : ReadLine(array[0]);
-                        List<string> list4 = array2.Length == 0 ? [] : ReadLine(array2[0]);
-                        if (offsets.Count < 2 || list4.Count < 2)
+                        List<string> moveValues = angleParts.Length == 0 ? [] : ReadLine(angleParts[0]);
+                        if (offsets.Count < 2 || moveValues.Count < 2)
                         {
                             return [];
                         }
-                        bool flag2 = list4.Count > 2;
-                        _ = double.TryParse(list4[0], out double result3);
-                        _ = double.TryParse(list4[1], out double result4);
+                        bool hasArcCenter = moveValues.Count > 2;
+                        _ = double.TryParse(moveValues[0], out double totalX);
+                        _ = double.TryParse(moveValues[1], out double totalY);
                         string empty = string.Empty;
-                        if (flag2)
+                        if (hasArcCenter)
                         {
-                            empty = string.Concat(list4.Skip(2));
+                            empty = string.Concat(moveValues.Skip(2));
                         }
-                        double num5 = (result3 / list2.Count).Round(5);
-                        double num6 = (result4 / list2.Count).Round(5);
-                        List<string> list5 = [];
-                        for (int j = 0; j < list2.Count; j++)
+                        double stepX = (totalX / intermediateAngles.Count).Round(5);
+                        double stepY = (totalY / intermediateAngles.Count).Round(5);
+                        List<string> splitMoves = [];
+                        for (int j = 0; j < intermediateAngles.Count; j++)
                         {
-                            double num7 = list2[j];
-                            if (j == list2.Count - 1)
+                            double stepAngle = intermediateAngles[j];
+                            if (j == intermediateAngles.Count - 1)
                             {
-                                int num8 = list2.Count - 1;
-                                num5 = (result3 - (num5 * num8)).Round(5);
-                                num6 = (result4 - (num6 * num8)).Round(5);
+                                int lastStepIndex = intermediateAngles.Count - 1;
+                                stepX = (totalX - (stepX * lastStepIndex)).Round(5);
+                                stepY = (totalY - (stepY * lastStepIndex)).Round(5);
                             }
-                            string text3 = (num5 >= 0.0) ? ("+" + num5) : num5.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                            string text4 = (num6 >= 0.0) ? ("+" + num6) : num6.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                            string text5 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                            string text6 = (num7 >= 0.0) ? ("+" + num7) : num7.ToString(System.Globalization.CultureInfo.CurrentCulture);
-                            string move = (!flag2) ? $"{text3}{text4}#{text5}{text6}" : $"{text3}{text4}{empty}#{text5}{text6}";
-                            list5.Add(move);
+                            string xText = (stepX >= 0.0) ? ("+" + stepX) : stepX.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                            string yText = (stepY >= 0.0) ? ("+" + stepY) : stepY.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                            string cAngleText = (cAngle >= 0.0) ? ("+" + cAngle) : cAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                            string dAngleText = (stepAngle >= 0.0) ? ("+" + stepAngle) : stepAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                            string move = (!hasArcCenter) ? $"{xText}{yText}#{cAngleText}{dAngleText}" : $"{xText}{yText}{empty}#{cAngleText}{dAngleText}";
+                            splitMoves.Add(move);
                         }
                         list.RemoveAt(index);
                         if (flag)
                         {
-                            list.InsertRange(i, list5);
+                            list.InsertRange(i, splitMoves);
                             i--;
                         }
                         else
                         {
-                            list.InsertRange(i + 1, list5);
+                            list.InsertRange(i + 1, splitMoves);
                         }
                         flag = false;
                     }
@@ -412,11 +412,11 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     }
                     continue;
                 }
-                Dictionary<int, string> dictionary2 = [];
+                Dictionary<int, string> zeroedLines = [];
                 if (text.Trim() == "7")
                 {
                     list.Add(text);
-                    dictionary2[i] = text;
+                    zeroedLines[i] = text;
                     bool flag = false;
                     while (text.Trim() != "8")
                     {
@@ -427,7 +427,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                         }
                         text = cAngleForSideVerticalLines[i];
                         list.Add(text);
-                        dictionary2[i] = text;
+                        zeroedLines[i] = text;
                         if (!flag)
                         {
                             flag = HasDAngle(text);
@@ -437,13 +437,13 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     {
                         continue;
                     }
-                    foreach (KeyValuePair<int, string> item in dictionary2)
+                    foreach (KeyValuePair<int, string> item in zeroedLines)
                     {
                         list[item.Key] = ZeroCAngle(item.Value);
                     }
-                    foreach (KeyValuePair<int, string> item2 in dictionary)
+                    foreach (KeyValuePair<int, string> entry in dictionary)
                     {
-                        list[item2.Key] = ZeroCAngle(item2.Value);
+                        list[entry.Key] = ZeroCAngle(entry.Value);
                     }
                 }
                 else
@@ -678,28 +678,28 @@ namespace SteelsFab.CadCam.CAM.ImportExport
             return Math.Abs(first - second).RoundToThreePrecision();
         }
 
-        public static double ExtractDAngleFromEssiCode(string string3)
+        public static double ExtractDAngleFromEssiCode(string essiLine)
         {
             double result = 999.0;
-            ArgumentNullException.ThrowIfNull(string3);
-            int num = string3.LastIndexOfAny(['+', '-']);
+            ArgumentNullException.ThrowIfNull(essiLine);
+            int num = essiLine.LastIndexOfAny(['+', '-']);
             if (num > -1)
             {
-                _ = double.TryParse(string3[num..], out result);
+                _ = double.TryParse(essiLine[num..], out result);
             }
             return result;
         }
 
-        public static double ExtractCAngleFromEssiCode(string string3)
+        public static double ExtractCAngleFromEssiCode(string essiLine)
         {
             double result = 999.0;
-            ArgumentNullException.ThrowIfNull(string3);
-            int num = string3.IndexOfAny(['+', '-']);
-            int num2 = string3.LastIndexOfAny(['+', '-']);
-            if (num > -1 && num2 > -1)
+            ArgumentNullException.ThrowIfNull(essiLine);
+            int num = essiLine.IndexOfAny(['+', '-']);
+            int lastSignIndex = essiLine.LastIndexOfAny(['+', '-']);
+            if (num > -1 && lastSignIndex > -1)
             {
-                int length = num2 - num;
-                _ = double.TryParse(string3.AsSpan(num, length), out result);
+                int length = lastSignIndex - num;
+                _ = double.TryParse(essiLine.AsSpan(num, length), out result);
             }
             return result;
         }
@@ -871,7 +871,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             {
                                 leadPoint.LiloPointOnShape = otherUnitPoints[0];
                                 leadPoint.LeadInArcCenterPoint = otherUnitPoints[1];
-                                UnitPoint unitPoint2 = otherUnitPoints[0];
+                                UnitPoint firstPoint = otherUnitPoints[0];
                                 UnitPoint centerPoint = otherUnitPoints[1];
                                 UnitPoint startPoint = otherUnitPoints[0];
                                 UnitPoint endPoint = unitPoint;
@@ -884,8 +884,8 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 string[] array = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
                                 if (array.Length == 2)
                                 {
-                                    string text2 = array[0];
-                                    index = text2.Length - 1;
+                                    string firstPart = array[0];
+                                    index = firstPart.Length - 1;
                                 }
                                 CommonEnums.EArc3PDirection eArc3PDirection2 = (text[index] == '+') ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 if (eArc3PDirection2 == CommonEnums.EArc3PDirection.kCCW)
@@ -894,7 +894,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                     startPoint = unitPoint;
                                     endPoint = otherUnitPoints[0];
                                 }
-                                if (unitPoint.IsEqual(unitPoint2))
+                                if (unitPoint.IsEqual(firstPoint))
                                 {
                                     CircleParameter shapeParam = new(centerPoint, num);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam));
@@ -929,27 +929,27 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 UnitPoint unitPoint8 = thirdUnitPoints[0];
                                 UnitPoint unitPoint9 = thirdUnitPoints[1];
                                 UnitPoint otherStartPoint = thirdUnitPoints[0];
-                                UnitPoint unitPoint11 = unitPoint;
+                                UnitPoint nextStartPoint = unitPoint;
                                 double radius = PointHelper.Distance(thirdUnitPoints[0], thirdUnitPoints[1], bool0: true);
                                 unitPoint9 = thirdUnitPoints[1];
                                 otherStartPoint = unitPoint;
-                                unitPoint11 = thirdUnitPoints[0];
-                                firstUnitPoint = unitPoint11;
+                                nextStartPoint = thirdUnitPoints[0];
+                                firstUnitPoint = nextStartPoint;
                                 int index2 = text.Length - 1;
-                                string[] array2 = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
-                                if (array2.Length == 2)
+                                string[] moveParts = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
+                                if (moveParts.Length == 2)
                                 {
-                                    string text3 = array2[0];
-                                    index2 = text3.Length - 1;
+                                    string xyPart = moveParts[0];
+                                    index2 = xyPart.Length - 1;
                                 }
                                 CommonEnums.EArc3PDirection eArc3PDirection3 = (text[index2] == '+') ? CommonEnums.EArc3PDirection.kCCW : CommonEnums.EArc3PDirection.kCW;
                                 if (eArc3PDirection3 == CommonEnums.EArc3PDirection.kCCW)
                                 {
                                     unitPoint9 = thirdUnitPoints[1];
                                     otherStartPoint = unitPoint;
-                                    unitPoint11 = thirdUnitPoints[0];
+                                    nextStartPoint = thirdUnitPoints[0];
                                 }
-                                if (otherStartPoint.IsEqual(unitPoint11))
+                                if (otherStartPoint.IsEqual(nextStartPoint))
                                 {
                                     CircleParameter shapeParam3 = new(unitPoint9, radius);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam3));
@@ -957,7 +957,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 }
                                 else
                                 {
-                                    CurveParameter shapeParam4 = new(unitPoint9, radius, otherStartPoint, unitPoint11, eArc3PDirection3);
+                                    CurveParameter shapeParam4 = new(unitPoint9, radius, otherStartPoint, nextStartPoint, eArc3PDirection3);
                                     drawObjects.Add(ShapeFactory.CreateShape(CommonEnums.EShape.Curve, shapeParam4));
                                 }
                                 otherSecondUnitPoint = unitPoint8;
@@ -1098,7 +1098,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                     else if (text.Trim().Equals(9.ToString(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal))
                     {
                         leadPoint.OperationMode = CommonEnums.EOperationMode.Marking;
-                        for (int num3 = 0; num3 < 2; num3++)
+                        for (int moveIndex = 0; moveIndex < 2; moveIndex++)
                         {
                             if (drawObjects.Count != 0)
                             {
@@ -1117,10 +1117,10 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             if (fourthUnitPoints.Count == 1)
                             {
                                 leadPoint.LiloPointOnShape = fourthUnitPoints[0];
-                                UnitPoint unitPoint13 = fourthUnitPoints[0];
-                                if (!unitPoint.EqualsInPrecision(unitPoint13, 0.001))
+                                UnitPoint moveEnd = fourthUnitPoints[0];
+                                if (!unitPoint.EqualsInPrecision(moveEnd, 0.001))
                                 {
-                                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, unitPoint13));
+                                    IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.EShape.Line, new LineParameter(unitPoint, moveEnd));
                                     shape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                     drawObjects.Add(shape);
                                 }
@@ -1133,7 +1133,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             UnitPoint unitPoint14 = fourthUnitPoints[1];
                             UnitPoint thirdStartPoint = fourthUnitPoints[0];
                             UnitPoint otherEndPoint = unitPoint;
-                            double num4 = PointHelper.Distance(fourthUnitPoints[0], fourthUnitPoints[1], bool0: true);
+                            double circleRadius = PointHelper.Distance(fourthUnitPoints[0], fourthUnitPoints[1], bool0: true);
                             unitPoint14 = fourthUnitPoints[1];
                             thirdStartPoint = unitPoint;
                             otherEndPoint = fourthUnitPoints[0];
@@ -1154,7 +1154,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             }
                             if (unitPoint.IsEqual(unitPoint3))
                             {
-                                CircleParameter shapeParam5 = new(unitPoint14, num4);
+                                CircleParameter shapeParam5 = new(unitPoint14, circleRadius);
                                 IDrawObject otherShape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam5);
                                 otherShape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                 drawObjects.Add(otherShape);
@@ -1162,7 +1162,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                             }
                             else
                             {
-                                CurveParameter thirdCurveParameter = new(unitPoint14, num4, thirdStartPoint, otherEndPoint, eArc3PDirection4);
+                                CurveParameter thirdCurveParameter = new(unitPoint14, circleRadius, thirdStartPoint, otherEndPoint, eArc3PDirection4);
                                 IDrawObject thirdShape = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, CurveParameter.GetArcParameter(thirdCurveParameter.CenterPoint, thirdCurveParameter.Radius, thirdCurveParameter.StartAngle, thirdCurveParameter.EndAngle, thirdCurveParameter.Direction));
                                 thirdShape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                 drawObjects.Add(thirdShape);
@@ -1189,7 +1189,7 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 UnitPoint unitPoint18 = move[1];
                                 UnitPoint fourthStartPoint = move[0];
                                 UnitPoint unitPoint20 = unitPoint;
-                                double num5 = PointHelper.Distance(move[0], move[1], bool0: true);
+                                double arcRadius = PointHelper.Distance(move[0], move[1], bool0: true);
                                 unitPoint18 = move[1];
                                 fourthStartPoint = unitPoint;
                                 unitPoint20 = move[0];
@@ -1210,14 +1210,14 @@ namespace SteelsFab.CadCam.CAM.ImportExport
                                 }
                                 if (fourthStartPoint.IsEqual(unitPoint20))
                                 {
-                                    CircleParameter shapeParam6 = new(unitPoint18, num5);
+                                    CircleParameter shapeParam6 = new(unitPoint18, arcRadius);
                                     IDrawObject fourthShape = ShapeFactory.CreateShape(CommonEnums.EShape.Circle, shapeParam6);
                                     fourthShape.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                     drawObjects.Add(fourthShape);
                                 }
                                 else
                                 {
-                                    CurveParameter fourthCurveParameter = new(unitPoint18, num5, fourthStartPoint, unitPoint20, eArc3PDirection5);
+                                    CurveParameter fourthCurveParameter = new(unitPoint18, arcRadius, fourthStartPoint, unitPoint20, eArc3PDirection5);
                                     IDrawObject drawObject7 = ShapeFactory.CreateShape(CommonEnums.EShape.Arc, CurveParameter.GetArcParameter(fourthCurveParameter.CenterPoint, fourthCurveParameter.Radius, fourthCurveParameter.StartAngle, fourthCurveParameter.EndAngle, fourthCurveParameter.Direction));
                                     drawObject7.OperationMode.Mode = CommonEnums.EOperationMode.Marking;
                                     drawObjects.Add(drawObject7);

@@ -327,12 +327,12 @@ namespace SteelsFab.CadCam.CAD.Input.InputParamClasses
                 if (item.ObjectType == CommonEnums.EShape.Rectangle)
                 {
                     RectangleParameter rectangleParameter = (RectangleParameter)item.ShapeParam;
-                    double value6 = ParameterHelper.IsValidValue(Xs) ? Xs : rectangleParameter.StartPoint.XWhole;
-                    double value7 = ParameterHelper.IsValidValue(Ys) ? Ys : rectangleParameter.StartPoint.YWhole;
-                    rectangleParameter.StartPoint = new UnitPoint(value6, value7);
-                    double value8 = ParameterHelper.IsValidValue(Xe) ? Xe : rectangleParameter.EndPoint.XWhole;
-                    double value9 = ParameterHelper.IsValidValue(Ye) ? Ye : rectangleParameter.EndPoint.YWhole;
-                    rectangleParameter.EndPoint = new UnitPoint(value8, value9);
+                    double startX = ParameterHelper.IsValidValue(Xs) ? Xs : rectangleParameter.StartPoint.XWhole;
+                    double startY = ParameterHelper.IsValidValue(Ys) ? Ys : rectangleParameter.StartPoint.YWhole;
+                    rectangleParameter.StartPoint = new UnitPoint(startX, startY);
+                    double endX = ParameterHelper.IsValidValue(Xe) ? Xe : rectangleParameter.EndPoint.XWhole;
+                    double endY = ParameterHelper.IsValidValue(Ye) ? Ye : rectangleParameter.EndPoint.YWhole;
+                    rectangleParameter.EndPoint = new UnitPoint(endX, endY);
                     if (ParameterHelper.IsValidValue(BrowsableHeight))
                     {
                         rectangleParameter.BrowsableHeight = BrowsableHeight;
