@@ -62,12 +62,12 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool isInner = hit.IsInnerContour;
             LeadPoint? leadPoint = camCanvas.ToolPath.FindLeadPoint(contour);
             leadPoint ??= camCanvas.ToolPath.FindSlicingLeadPoint(part);
-            if (leadPoint == null && hit.BevelType != BevelCuttingType.Side && hit.BevelContour != null)
+            if (leadPoint == null && hit.BevelType != BevelCuttingType.Side && hit.ParentContour != null)
             {
-                leadPoint = camCanvas.ToolPath.FindLeadPoint(hit.BevelContour);
+                leadPoint = camCanvas.ToolPath.FindLeadPoint(hit.ParentContour);
                 if (leadPoint != null)
                 {
-                    contour = hit.BevelContour;
+                    contour = hit.ParentContour;
                 }
             }
             if (!CanMoveLead(leadPoint))

@@ -62,7 +62,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         private void HandleClick(CamCanvas wPFCamCanvas, UnitPoint unitPoint)
         {
             double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
-            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint, bool_0: false);
+            ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint, includeBevels: false);
             if (@class?.HitObject is not CloseShapeTool closeShapeTool)
             {
                 return;
@@ -77,7 +77,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
                 return;
             }
-            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, unitPoint, wPFCamCanvas, null, hitWidth, bool_0: false);
+            ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, unitPoint, wPFCamCanvas, null, hitWidth, skipLoops: false);
             if (class2 == null || class2.SegmentIndex < 0)
             {
                 return;

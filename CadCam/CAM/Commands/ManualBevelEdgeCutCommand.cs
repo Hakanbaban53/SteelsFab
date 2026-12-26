@@ -114,7 +114,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            if (hit.BevelContour is not CloseShapeTool closeShapeTool)
+            if (hit.ParentContour is not CloseShapeTool closeShapeTool)
             {
                 return false;
             }
@@ -419,7 +419,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             ShapeFinder.ShapeHit? hit = ShapeFinder.FindBorderHit(camCanvas, point);
-            return hit != null && hit.BevelType != BevelCuttingType.Side && hit.BevelContour is CloseShapeTool;
+            return hit != null && hit.BevelType != BevelCuttingType.Side && hit.ParentContour is CloseShapeTool;
         }
     }
 }

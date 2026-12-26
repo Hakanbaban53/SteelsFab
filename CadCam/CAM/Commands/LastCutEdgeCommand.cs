@@ -145,7 +145,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return true;
                 }
             }
-            else if (hit.BevelType != BevelCuttingType.Side && hit.BevelContour is CloseShapeTool outerContour && MicroJointHelper.HasMicroJoint(outerContour) && !HasOnlyBevelMicroJoints(outerContour))
+            else if (hit.BevelType != BevelCuttingType.Side && hit.ParentContour is CloseShapeTool outerContour && MicroJointHelper.HasMicroJoint(outerContour) && !HasOnlyBevelMicroJoints(outerContour))
             {
                 _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
                 return true;
@@ -208,7 +208,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return true;
             }
-            if (hit.BevelContour is not CloseShapeTool sideContour)
+            if (hit.ParentContour is not CloseShapeTool sideContour)
             {
                 return false;
             }

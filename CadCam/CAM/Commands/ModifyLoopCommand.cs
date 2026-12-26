@@ -196,7 +196,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 CloseShapeTool? closeShape = hit.BevelType == BevelCuttingType.Side
                     ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true)
-                    : ShapeHelper.CloneCloseShapeWithSameId(hit.BevelContour as CloseShapeTool, bool0: true);
+                    : ShapeHelper.CloneCloseShapeWithSameId(hit.ParentContour as CloseShapeTool, bool0: true);
                 OldSideDrawingObjects = (closeShape ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                 OldTopBevelCloseShape = closeShape.TopBevelCloseShape;
                 OldBottomBevelCloseShape = closeShape.BottomBevelCloseShape;

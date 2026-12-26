@@ -146,7 +146,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             double hitWidth = Math.Min(canvas.CoOrdinateSys.GetHitWidth(), 3.0);
-            ShapeFinder.CloseShapeHit? hit = ShapeFinder.GetSegmentHit(border, MousePoint, canvas, null, hitWidth, bool_0: false);
+            ShapeFinder.CloseShapeHit? hit = ShapeFinder.GetSegmentHit(border, MousePoint, canvas, null, hitWidth, skipLoops: false);
             if (hit == null || hit.SegmentIndex < 0 || hit.Contour is not { } contour)
             {
                 return;

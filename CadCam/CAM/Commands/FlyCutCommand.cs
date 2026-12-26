@@ -242,7 +242,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     hitWidth = 3.0;
                 }
-                ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(borderHit, point, camCanvas, null, hitWidth, bool_0: false);
+                ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(borderHit, point, camCanvas, null, hitWidth, skipLoops: false);
                 if (segmentHit == null || segmentHit.SegmentIndex < 0)
                 {
                     return;
@@ -304,7 +304,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (contour.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.EShape.Line } line)
                     {
                         UnitPoint midPoint = ShapeHelper.GetMidPoint(line);
-                        ShapeFinder.ShapeHit? borderHit = ShapeFinder.FindBorderHit(camCanvas, midPoint, bool_0: false, bool_1: true);
+                        ShapeFinder.ShapeHit? borderHit = ShapeFinder.FindBorderHit(camCanvas, midPoint, includeBevels: false, cuttingShapesOnly: true);
                         if (borderHit == null)
                         {
                             return;

@@ -912,21 +912,21 @@ namespace SteelsFab.CadCam.CAM.Parts
             return UnitPoint.Empty;
         }
 
-        public UnitPoint GetPointOnShapeBorder(ICanvas icanvas0, UnitPoint unitPoint, ref IDrawObject? drawObject, ref double lineAngle, ref int int0, bool bool0 = true)
+        public UnitPoint GetPointOnShapeBorder(ICanvas canvas, UnitPoint unitPoint, ref IDrawObject? drawObject, ref double lineAngle, ref int innerShapeIndex, bool includeBevels = true)
         {
-            ArgumentNullException.ThrowIfNull(icanvas0);
+            ArgumentNullException.ThrowIfNull(canvas);
             CloseShapeTool outerLayer = CAMShapeParam.RequireClosedShapeOuterLayer();
-            UnitPoint result = FindPointOnPolyline(outerLayer.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+            UnitPoint result = FindPointOnPolyline(outerLayer.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
             if (!result.IsEmpty)
             {
                 drawObject = outerLayer;
                 return result;
             }
-            if (bool0)
+            if (includeBevels)
             {
                 if (outerLayer.TopBevelCloseShape is { } topBevel)
                 {
-                    result = FindPointOnPolyline(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                    result = FindPointOnPolyline(topBevel.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = topBevel;
@@ -935,7 +935,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 if (outerLayer.BottomBevelCloseShape is { } bottomBevel)
                 {
-                    result = FindPointOnPolyline(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                    result = FindPointOnPolyline(bottomBevel.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = bottomBevel;
@@ -943,47 +943,47 @@ namespace SteelsFab.CadCam.CAM.Parts
                     }
                 }
             }
-            int num = 0;
+            int i = 0;
             CloseShapeTool closeShapeTool;
             while (true)
             {
-                if (num < CAMShapeParam.ClosedShapeInnerObjects.Count)
+                if (i < CAMShapeParam.ClosedShapeInnerObjects.Count)
                 {
-                    closeShapeTool = CAMShapeParam.ClosedShapeInnerObjects[num];
-                    result = FindPointOnPolyline(closeShapeTool.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                    closeShapeTool = CAMShapeParam.ClosedShapeInnerObjects[i];
+                    result = FindPointOnPolyline(closeShapeTool.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                     if (result.IsEmpty)
                     {
-                        if (bool0)
+                        if (includeBevels)
                         {
                             if (closeShapeTool.TopBevelCloseShape != null)
                             {
-                                result = FindPointOnPolyline(closeShapeTool.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                                result = FindPointOnPolyline(closeShapeTool.TopBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                                 if (!result.IsEmpty)
                                 {
-                                    int0 = num;
+                                    innerShapeIndex = i;
                                     drawObject = closeShapeTool.TopBevelCloseShape;
                                     return result;
                                 }
                             }
                             if (closeShapeTool.BottomBevelCloseShape != null)
                             {
-                                result = FindPointOnPolyline(closeShapeTool.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                                result = FindPointOnPolyline(closeShapeTool.BottomBevelCloseShape.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                                 if (!result.IsEmpty)
                                 {
                                     break;
                                 }
                             }
                         }
-                        num++;
+                        i++;
                         continue;
                     }
                     drawObject = closeShapeTool;
-                    int0 = num;
+                    innerShapeIndex = i;
                     return result;
                 }
                 foreach (CloseShapeTool markingShape in CAMShapeParam.MarkingShapes)
                 {
-                    result = FindPointOnPolyline(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                    result = FindPointOnPolyline(markingShape.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = markingShape;
@@ -992,7 +992,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (CloseShapeTool openShape in CAMShapeParam.OpenShapes)
                 {
-                    result = FindPointOnPolyline(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                    result = FindPointOnPolyline(openShape.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = openShape;
@@ -1001,7 +1001,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 foreach (IDrawObject commonCutObject in CAMShapeParam.CommonCutObjects)
                 {
-                    result = FindPointOnPolyline(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, icanvas0, ref lineAngle);
+                    result = FindPointOnPolyline(commonCutObject.GetPolylinePoints(isAllPoints: true), unitPoint, canvas, ref lineAngle);
                     if (!result.IsEmpty)
                     {
                         drawObject = commonCutObject;
@@ -1010,7 +1010,7 @@ namespace SteelsFab.CadCam.CAM.Parts
                 }
                 return UnitPoint.Empty;
             }
-            int0 = num;
+            innerShapeIndex = i;
             drawObject = closeShapeTool.BottomBevelCloseShape;
             return result;
         }

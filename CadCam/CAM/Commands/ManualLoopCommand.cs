@@ -100,7 +100,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             CloseShapeTool contour = segmentHit.Contour;
             CloseShapeTool? original = null;
-            original = (contourHit.BevelType != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.BevelContour as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+            original = (contourHit.BevelType != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.ParentContour as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
             List<IDrawObject> drawingObjects = (original ?? throw new UnreachableException("original has no value.")).CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = original.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = original.BottomBevelCloseShape;
@@ -193,7 +193,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
                     CloseShapeTool? original = null;
-                    original = (contourHit.BevelType != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.BevelContour as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+                    original = (contourHit.BevelType != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.ParentContour as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
                     List<IDrawObject> drawingObjects = (original ?? throw new UnreachableException("original has no value.")).CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = original.TopBevelCloseShape;
                     CloseShapeTool? bottomBevelCloseShape = original.BottomBevelCloseShape;
