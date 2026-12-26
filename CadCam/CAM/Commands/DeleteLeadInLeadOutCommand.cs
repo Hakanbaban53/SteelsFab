@@ -53,56 +53,28 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
             CommonEnums.ApplyOperationMode applyOperationMode = await canvas.SelectPartScope(MApplyOperationMode).ConfigureAwait(true);
+            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             if (applyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
             {
-                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 return;
             }
-            ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             MApplyOperationMode = applyOperationMode;
             canvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            switch (MApplyOperationMode)
+            if (MApplyOperationMode == CommonEnums.ApplyOperationMode.OnlyCurrentPart)
             {
-                case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                    DeleteLead(canvas, leadPoint);
-                    break;
-                case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    {
-                        bool isSliceCut = false;
-                        if (leadPoint.OriginalLeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint sliceLead)
-                        {
-                            isSliceCut = sliceLead.IsSliceCut;
-                        }
-                        if (!isSliceCut)
-                        {
-                            DeleteOnMatchingParts(canvas, leadPoint, samePositionOnly: true);
-                        }
-                        else
-                        {
-                            DeleteOnMatchingSliceCuts(canvas, leadPoint, samePositionOnly: true);
-                        }
-                        break;
-                    }
-                case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    {
-                        bool isSliceCut = false;
-                        if (leadPoint.OriginalLeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint sliceLead)
-                        {
-                            isSliceCut = sliceLead.IsSliceCut;
-                        }
-                        if (!isSliceCut)
-                        {
-                            DeleteOnMatchingParts(canvas, leadPoint, samePositionOnly: false);
-                        }
-                        else
-                        {
-                            DeleteOnMatchingSliceCuts(canvas, leadPoint, samePositionOnly: false);
-                        }
-                        break;
-                    }
-                case CommonEnums.ApplyOperationMode.Cancel:
-                default:
-                    break;
+                DeleteLead(canvas, leadPoint);
+            }
+            else if (MApplyOperationMode is CommonEnums.ApplyOperationMode.SamePositionParts or CommonEnums.ApplyOperationMode.AllIdenticalParts)
+            {
+                bool samePositionOnly = MApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts;
+                if (leadPoint.OriginalLeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint { IsSliceCut: true })
+                {
+                    DeleteOnMatchingSliceCuts(canvas, leadPoint, samePositionOnly);
+                }
+                else
+                {
+                    DeleteOnMatchingParts(canvas, leadPoint, samePositionOnly);
+                }
             }
             canvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
@@ -254,7 +226,6 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            _ = parent.AutoOrderedCommonCutLeadPoints.Count;
             AutoOrderedCommonCutLeadPoint child = parent.AutoOrderedCommonCutLeadPoints[childIndex];
             bool isDeleted = false;
             if (isLeadIn)
