@@ -14,16 +14,16 @@ using MessageBoxIcon = SteelsFab.CadCam.Shared.Core.CommonEnums.MessageBoxIcon;
 
 namespace SteelsFab.CadCam.Shared.Commands
 {
-    internal class MirrorCommand(CommonEnums.EFlipType eFlipType1) : BaseCommand
+    internal class MirrorCommand(CommonEnums.EFlipType flipDirection) : BaseCommand
     {
 
-        private readonly CommonEnums.EFlipType eFlipType_0 = eFlipType1;
+        private readonly CommonEnums.EFlipType _flipDirection = flipDirection;
 
         public override void Execute()
         {
             if (CanExecute())
             {
-                Method0(eFlipType_0);
+                Mirror(_flipDirection);
                 CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
             }
         }
@@ -43,56 +43,56 @@ namespace SteelsFab.CadCam.Shared.Commands
             return true;
         }
 
-        private void Method0(CommonEnums.EFlipType eFlipType)
+        private void Mirror(CommonEnums.EFlipType eFlipType)
         {
             if (CurrentCanvas is CamCanvas)
             {
                 if (CurrentCanvas.CurrentCommand is ManualNestingCommand)
                 {
-                    Method2(eFlipType);
+                    MirrorNesting(eFlipType);
                 }
                 else if (CurrentCanvas.CurrentCommand is MoveCommand moveCommand)
                 {
                     CommonEnums.ECommandType command = moveCommand.ParentCommandType;
                     if (command == CommonEnums.ECommandType.ManualNesting)
                     {
-                        Method2(eFlipType);
+                        MirrorNesting(eFlipType);
                     }
                     else if (command == CommonEnums.ECommandType.Move)
                     {
-                        Method4(eFlipType);
-                        Method6(eFlipType);
+                        MirrorCopies(eFlipType);
+                        MirrorSelection(eFlipType);
                     }
                     else if (command == CommonEnums.ECommandType.Copy)
                     {
-                        Method4(eFlipType);
+                        MirrorCopies(eFlipType);
                     }
                     else if (command is CommonEnums.ECommandType.GroupObjects or CommonEnums.ECommandType.ConnectObjects)
                     {
-                        Method5(eFlipType);
+                        MirrorGroupCopies(eFlipType);
                     }
                     else
                     {
-                        Method6(eFlipType);
+                        MirrorSelection(eFlipType);
                     }
                 }
                 else if (CurrentCanvas.CurrentCommand is CopyAsArrayCommand)
                 {
-                    Method6(eFlipType);
-                    List<CAMShapeTool> ienumerable_ = [.. CurrentCanvas.DataModel.TemporaryLayer.Objects.OfType<CAMShapeTool>()];
-                    Method7(ienumerable_, eFlipType);
+                    MirrorSelection(eFlipType);
+                    List<CAMShapeTool> temporaryShapes = [.. CurrentCanvas.DataModel.TemporaryLayer.Objects.OfType<CAMShapeTool>()];
+                    Flip(temporaryShapes, eFlipType);
                 }
                 else
                 {
-                    Method6(eFlipType);
+                    MirrorSelection(eFlipType);
                 }
                 (CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry ?? throw new UnreachableException("LayerGeometry has no value.")).ForceUpdateGeometry();
                 CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Reset();
             }
             else
             {
-                List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.SelectedObjects];
-                CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType);
+                List<IDrawObject> selected = [.. CurrentCanvas.DataModel.SelectedObjects];
+                CanvasCommandHelper.HandleFlipForCAD(selected, eFlipType);
                 CurrentCanvas.DataModel.SetUndoRedoMirrorShapes(CurrentCanvas.DataModel.SelectedObjects.Select(drawObject => drawObject.Id), eFlipType);
             }
             CurrentCanvas.DoInvalidate();
@@ -102,104 +102,104 @@ namespace SteelsFab.CadCam.Shared.Commands
             }
         }
 
-        private void Method2(CommonEnums.EFlipType eFlipType)
+        private void MirrorNesting(CommonEnums.EFlipType eFlipType)
         {
-            Method3(eFlipType);
+            MirrorNestedShape(eFlipType);
         }
 
-        private void Method3(CommonEnums.EFlipType eFlipType)
+        private void MirrorNestedShape(CommonEnums.EFlipType eFlipType)
         {
             if (ManualNesting.CurrentShape is not { } currentShape)
             {
-                Method6(eFlipType);
+                MirrorSelection(eFlipType);
                 return;
             }
             CAMShapeTool currentShapeShadow = ManualNesting.RequireCurrentShapeShadow();
             CloseShapeTool currentShapeOffsetted = ManualNesting.RequireCurrentShapeOffsetted();
             CanvasCommandHelper.MoveExceptOuter(currentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             CanvasCommandHelper.MoveExceptOuter(currentShape, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-            Method7([currentShape], eFlipType);
-            Method7([currentShapeShadow], eFlipType);
+            Flip([currentShape], eFlipType);
+            Flip([currentShapeShadow], eFlipType);
             UnitPoint offSet = currentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(currentShapeOffsetted.BoundingBox);
             currentShapeOffsetted.Move(offSet);
             currentShapeOffsetted.UpdateMeasurementsAndLocation();
         }
 
-        private void Method4(CommonEnums.EFlipType eFlipType)
+        private void MirrorCopies(CommonEnums.EFlipType eFlipType)
         {
-            CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
+            CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(copy =>
             {
-                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+                CanvasCommandHelper.MoveExceptOuter(copy, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
             });
-            CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
+            CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach(copy =>
             {
-                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+                CanvasCommandHelper.MoveExceptOuter(copy, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             });
-            Method7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType);
-            Method7(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType);
+            Flip(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType);
+            Flip(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType);
         }
 
-        private void Method5(CommonEnums.EFlipType eFlipType)
+        private void MirrorGroupCopies(CommonEnums.EFlipType eFlipType)
         {
-            CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
+            CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(copy =>
             {
-                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
+                CanvasCommandHelper.MoveExceptOuter(copy, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
             });
-            CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
+            CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach(copy =>
             {
-                CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
+                CanvasCommandHelper.MoveExceptOuter(copy, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             });
-            Method7(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType);
-            Method7(CurrentCanvas.MCommandHelper.OriginalCAMShapes, eFlipType);
-            Method7(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType);
+            Flip(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, eFlipType);
+            Flip(CurrentCanvas.MCommandHelper.OriginalCAMShapes, eFlipType);
+            Flip(CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes, eFlipType);
         }
 
-        private void Method6(CommonEnums.EFlipType flipType)
+        private void MirrorSelection(CommonEnums.EFlipType flipType)
         {
             CamCanvas camCanvas = (CamCanvas)CurrentCanvas;
-            List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-            Method7(list, flipType);
+            List<CAMShapeTool> selectedShapes = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+            Flip(selectedShapes, flipType);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            List<int> list_0 = [];
+            List<int> handledGroups = [];
 
             LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
-            list.ForEach(camShape =>
+            selectedShapes.ForEach(camShape =>
             {
-                bool flag;
-                if ((flag = !list_0.Contains(camShape.CommoncutGroupId)) && camShape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.HasCutEdge(camShape.CAMShapeParam.RequireClosedShapeOuterLayer()))
+                bool isFirstOfGroup;
+                if ((isFirstOfGroup = !handledGroups.Contains(camShape.CommoncutGroupId)) && camShape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !CutEdgeNotCutEdgeHelper.HasCutEdge(camShape.CAMShapeParam.RequireClosedShapeOuterLayer()))
                 {
-                    list_0.Add(camShape.CommoncutGroupId);
+                    handledGroups.Add(camShape.CommoncutGroupId);
                 }
-                if (!camCanvas.ToolPath.MirrorLeadPoints(camShape, flipType, camCanvas, DimensionUpdateHelper.AxisForFlip, flag))
+                if (!camCanvas.ToolPath.MirrorLeadPoints(camShape, flipType, camCanvas, DimensionUpdateHelper.AxisForFlip, isFirstOfGroup))
                 {
                     camCanvas.ToolPath.DeleteAllLeadsOfCamShape(camShape);
                 }
             });
             DimensionUpdateHelper.FlipType = flipType;
-            LoopHelper.RemoveIntersectingLoops(camCanvas, list);
-            CurrentCanvas.DataModel.SetUndoRedoMirrorShapes(from camshapeTool_0 in CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()
-                                                            select camshapeTool_0.UniqueID, flipType);
+            LoopHelper.RemoveIntersectingLoops(camCanvas, selectedShapes);
+            CurrentCanvas.DataModel.SetUndoRedoMirrorShapes(from shape in CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()
+                                                            select shape.UniqueID, flipType);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void Method7(IEnumerable<CAMShapeTool> camShapes, CommonEnums.EFlipType eFlipType)
+        private void Flip(IEnumerable<CAMShapeTool> camShapes, CommonEnums.EFlipType eFlipType)
         {
-            List<IDrawObject> list = [];
+            List<IDrawObject> objects = [];
             foreach (CAMShapeTool item in camShapes)
             {
-                list.Add(item);
+                objects.Add(item);
                 item.UpdateMeasurementsAndLocation();
                 if (item.OffsettedPart != null)
                 {
-                    list.Add(item.OffsettedPart);
+                    objects.Add(item.OffsettedPart);
                     item.OffsettedPart.UpdateMeasurementsAndLocation();
                 }
             }
-            CanvasCommandHelper.HandleFlipForCAMWithoutIntersection(list, eFlipType);
-            for (int i = 0; i < list.Count; i++)
+            CanvasCommandHelper.HandleFlipForCAMWithoutIntersection(objects, eFlipType);
+            for (int i = 0; i < objects.Count; i++)
             {
-                IDrawObject drawObject = list[i];
+                IDrawObject drawObject = objects[i];
                 switch (drawObject)
                 {
                     case CloseShapeTool closeShape when closeShape.ObjectType == CommonEnums.EShape.ClosedShape:
