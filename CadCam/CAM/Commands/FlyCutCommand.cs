@@ -95,10 +95,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             List<IDrawObject> firstPass = [];
             List<IDrawObject> secondPass = [];
-            List<List<IDrawObject>> passes = [firstPass, secondPass];
-            List<List<IDrawObject>> passList = passes;
-            List<CloseShapeTool> closedShapeInnerObjects = camShape.CAMShapeParam.ClosedShapeInnerObjects;
-            foreach (CloseShapeTool contour in closedShapeInnerObjects)
+            foreach (CloseShapeTool contour in camShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 if (contour.IsCircle)
                 {
@@ -110,22 +107,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                     continue;
                 }
                 List<List<IDrawObject>>? contourPasses = SplitByDirection(axis, contour.CloseShapeParam.DrawingObjects);
-                if (!contourPasses.IsNullOrEmpty())
+                if (contourPasses != null)
                 {
-                    List<IDrawObject>? contourFirstPass = contourPasses.FirstOrDefault();
-                    if (contourFirstPass != null)
-                    {
-                        firstPass.AddRange(contourFirstPass);
-                    }
-                    List<IDrawObject>? contourSecondPass = (contourPasses.Count > 1) ? contourPasses[1] : null;
-                    if (contourSecondPass != null)
-                    {
-                        secondPass.AddRange(contourSecondPass);
-                    }
-                    edgesByContour.Add(contour, [.. (contourFirstPass ?? throw new UnreachableException("list5 has no value.")).Union(contourSecondPass ?? throw new UnreachableException("contourSecondPass has no value."))]);
+                    firstPass.AddRange(contourPasses[0]);
+                    secondPass.AddRange(contourPasses[1]);
+                    edgesByContour.Add(contour, [.. contourPasses[0].Union(contourPasses[1])]);
                 }
             }
-            return passList;
+            return [firstPass, secondPass];
         }
 
         private void SetCutEdgesAtMidPoints(List<IDrawObject> drawObjects)
@@ -137,72 +126,44 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
         }
 
+        /// <summary>Returns the edges of the first and of the second cutting pass, or null if there are no lines.</summary>
         private static List<List<IDrawObject>>? SplitByDirection(CommonEnums.FlyCutAxisOption axis, List<IDrawObject> drawingObjects)
         {
-            IEnumerable<LineTool> lines = drawingObjects.Where(drawObject => !drawObject.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
-            if (lines.IsNullOrEmpty())
-            {
-                return null;
-            }
-            List<IDrawObject> firstPass = [];
-            List<IDrawObject> secondPass = [];
-            List<List<IDrawObject>> passes = [firstPass, secondPass];
-            List<List<IDrawObject>> passList = passes;
-            switch (axis)
-            {
-                case CommonEnums.FlyCutAxisOption.XAxisCuttingDirection:
-                    {
-                        IOrderedEnumerable<LineTool> rightward = from line in lines
-                                                                 where ShapeHelper.IsSameAngle(line.LineParam.Angle, 0.0)
-                                                                 orderby line.LineParam.StartPoint.X
-                                                                 select line;
-                        firstPass.AddRange(rightward);
-                        IOrderedEnumerable<LineTool> leftward = from line in lines
-                                                                where !rightward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 180.0)
-                                                                orderby line.LineParam.StartPoint.X descending
-                                                                select line;
-                        firstPass.AddRange(leftward);
-                        IOrderedEnumerable<LineTool> upward = from line in lines
-                                                              where ShapeHelper.IsSameAngle(line.LineParam.Angle, 90.0)
-                                                              orderby line.LineParam.StartPoint.Y
-                                                              select line;
-                        secondPass.AddRange(upward);
-                        IOrderedEnumerable<LineTool> downward = from line in lines
-                                                                where !upward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 270.0)
-                                                                orderby line.LineParam.StartPoint.Y descending
-                                                                select line;
-                        secondPass.AddRange(downward);
-                        break;
-                    }
-                case CommonEnums.FlyCutAxisOption.YAxisCuttingDirection:
-                    {
-                        IOrderedEnumerable<LineTool> upward = from line in lines
-                                                              where ShapeHelper.IsSameAngle(line.LineParam.Angle, 90.0)
-                                                              orderby line.LineParam.StartPoint.Y
-                                                              select line;
-                        firstPass.AddRange(upward);
-                        IOrderedEnumerable<LineTool> downward = from line in lines
-                                                                where !upward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 270.0)
-                                                                orderby line.LineParam.StartPoint.Y descending
-                                                                select line;
-                        firstPass.AddRange(downward);
-                        IOrderedEnumerable<LineTool> rightward = from line in lines
-                                                                 where ShapeHelper.IsSameAngle(line.LineParam.Angle, 0.0)
-                                                                 orderby line.LineParam.StartPoint.X
-                                                                 select line;
-                        secondPass.AddRange(rightward);
-                        IOrderedEnumerable<LineTool> leftward = from line in lines
-                                                                where !rightward.Contains(line) && ShapeHelper.IsSameAngle(line.LineParam.Angle, 180.0)
-                                                                orderby line.LineParam.StartPoint.X descending
-                                                                select line;
-                        secondPass.AddRange(leftward);
-                        break;
-                    }
-                case CommonEnums.FlyCutAxisOption.Cancel:
-                default:
-                    break;
-            }
-            return passList;
+            List<LineTool> lines = [.. drawingObjects.Where(drawObject => !drawObject.ShapeParam.IsGeneratedObject()).OfType<LineTool>()];
+            return lines.Count == 0
+                ? null
+                : axis switch
+                {
+                    CommonEnums.FlyCutAxisOption.XAxisCuttingDirection => [[.. Rightward(lines), .. Leftward(lines)], [.. Upward(lines), .. Downward(lines)]],
+                    CommonEnums.FlyCutAxisOption.YAxisCuttingDirection => [[.. Upward(lines), .. Downward(lines)], [.. Rightward(lines), .. Leftward(lines)]],
+                    CommonEnums.FlyCutAxisOption.Cancel => [[], []],
+                    _ => [[], []],
+                };
+        }
+
+        private static IEnumerable<LineTool> Rightward(IEnumerable<LineTool> lines)
+        {
+            return AtAngle(lines, 0.0).OrderBy(line => line.LineParam.StartPoint.X);
+        }
+
+        private static IEnumerable<LineTool> Leftward(IEnumerable<LineTool> lines)
+        {
+            return AtAngle(lines, 180.0).OrderByDescending(line => line.LineParam.StartPoint.X);
+        }
+
+        private static IEnumerable<LineTool> Upward(IEnumerable<LineTool> lines)
+        {
+            return AtAngle(lines, 90.0).OrderBy(line => line.LineParam.StartPoint.Y);
+        }
+
+        private static IEnumerable<LineTool> Downward(IEnumerable<LineTool> lines)
+        {
+            return AtAngle(lines, 270.0).OrderByDescending(line => line.LineParam.StartPoint.Y);
+        }
+
+        private static IEnumerable<LineTool> AtAngle(IEnumerable<LineTool> lines, double angle)
+        {
+            return lines.Where(line => ShapeHelper.IsSameAngle(line.LineParam.Angle, angle));
         }
 
         private static List<CloseShapeTool> MergeCollinearLines(List<IDrawObject> edges)
@@ -291,7 +252,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return;
                 }
-                if (HasTransition(contour))
+                if (LeadPoint.HasSideAndBevelTransition(contour))
                 {
                     camCanvas.DoInvalidate();
                     return;
@@ -311,28 +272,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 borderHit.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
                 CAMShapeTool camShape = segmentHit.CAMShapeTool_0;
-                List<IUndoRedoBase> undoRedoBases = [new UndoRedoCutEdgeNotCutEdge(camShape.UniqueID, contour.Id, originalSegments)];
-                List<IUndoRedoBase> otherUndoRedoBases = undoRedoBases;
-                if (otherUndoRedoBases != null)
-                {
-                    if (otherUndoRedoBases.Count == 1)
-                    {
-                        camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCutEdgeNotCutEdge(camShape.UniqueID, contour.Id, originalSegments));
-                    }
-                    else if (otherUndoRedoBases.Count > 1)
-                    {
-                        CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                        for (int i = 0; i < otherUndoRedoBases.Count; i++)
-                        {
-                            IUndoRedoBase undoRedoBase = otherUndoRedoBases[i];
-                            if (undoRedoBase != null)
-                            {
-                                camCanvas.DataModel.UndoRedoBuffer.AddCommand(undoRedoBase);
-                            }
-                        }
-                        CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                    }
-                }
+                camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCutEdgeNotCutEdge(camShape.UniqueID, contour.Id, originalSegments));
                 camShape.InvalidateOverlayGeometry();
             }
             catch (Exception exception) when (ErrorPolicy.IsRecoverable(exception))
@@ -340,11 +280,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                 ExceptionHelper.LogError(exception);
             }
             camCanvas.DoInvalidate();
-        }
-
-        private static bool HasTransition(CloseShapeTool closeShape)
-        {
-            return LeadPoint.HasSideAndBevelTransition(closeShape);
         }
 
         public void PerformManualCutOnEachElligibleShapes(IReadOnlyList<CloseShapeTool> closeShapes, Dictionary<CloseShapeTool, List<IDrawObject>> edgesByContour)
@@ -388,7 +323,6 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                         });
-                        _ = camCanvas.ToolPath.FindLeadPointIndex(hitObject, midPoint);
                         LeadHelper.SetLeadValidationParameters();
                         anyLeadAdded = LeadHelper.TryAddLeadPointAt(hitObject, camShape, midPoint, camCanvas, isInside);
                     }
