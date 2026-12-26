@@ -16,33 +16,33 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             private UnitPoint unitPoint;
 
-            public CAMShapeTool CAMShapeTool_0 { get; set; }
+            public CAMShapeTool CamShape { get; set; }
 
-            public IDrawObject IDrawObject_0 { get; set; }
+            public IDrawObject HitObject { get; set; }
 
-            public IDrawObject? IDrawObject_1 { get; set; }
+            public IDrawObject? BevelContour { get; set; }
 
-            public UnitPoint UnitPoint_0
+            public UnitPoint Point
             {
                 get => unitPoint;
                 set => unitPoint = value;
             }
 
-            public double Double_0 { get; set; }
+            public double LineAngle { get; set; }
 
-            public bool Boolean_0 { get; set; }
+            public bool IsInnerContour { get; set; }
 
-            public BevelCuttingType BevelCuttingType_0 { get; set; }
+            public BevelCuttingType BevelType { get; set; }
 
-            public ShapeHit(IDrawObject idrawObject_2, UnitPoint unitPoint_1, CAMShapeTool camshapeTool_1, double double_1, bool bool_1, BevelCuttingType bevelCuttingType_1 = BevelCuttingType.Side, IDrawObject? idrawObject_3 = null)
+            public ShapeHit(IDrawObject hitObject, UnitPoint point, CAMShapeTool camShape, double lineAngle, bool isInnerContour, BevelCuttingType bevelType = BevelCuttingType.Side, IDrawObject? bevelContour = null)
             {
-                CAMShapeTool_0 = camshapeTool_1;
-                UnitPoint_0 = unitPoint_1;
-                IDrawObject_0 = idrawObject_2;
-                IDrawObject_1 = idrawObject_3;
-                Double_0 = double_1;
-                Boolean_0 = bool_1;
-                BevelCuttingType_0 = bevelCuttingType_1;
+                CamShape = camShape;
+                Point = point;
+                HitObject = hitObject;
+                BevelContour = bevelContour;
+                LineAngle = lineAngle;
+                IsInnerContour = isInnerContour;
+                BevelType = bevelType;
             }
         }
 
@@ -50,30 +50,30 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         {
             private UnitPoint unitPoint;
 
-            public CAMShapeTool CAMShapeTool_0 { get; set; }
+            public CAMShapeTool CamShape { get; set; }
 
-            public CloseShapeTool CloseShapeTool_0 { get; set; }
+            public CloseShapeTool Contour { get; set; }
 
-            public int Int32_0 { get; set; }
+            public int SegmentIndex { get; set; }
 
-            public UnitPoint UnitPoint_0
+            public UnitPoint Point
             {
                 get => unitPoint;
                 set => unitPoint = value;
             }
 
-            public double Double_0 { get; set; }
+            public double LineAngle { get; set; }
 
-            public bool Boolean_0 { get; set; }
+            public bool IsInnerContour { get; set; }
 
-            public CloseShapeHit(int int_1, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_1, CAMShapeTool camshapeTool_1, double double_1, bool bool_1)
+            public CloseShapeHit(int segmentIndex, CloseShapeTool contour, UnitPoint point, CAMShapeTool camShape, double lineAngle, bool isInnerContour)
             {
-                CAMShapeTool_0 = camshapeTool_1;
-                UnitPoint_0 = unitPoint_1;
-                CloseShapeTool_0 = closeShapeTool_1;
-                Int32_0 = int_1;
-                Double_0 = double_1;
-                Boolean_0 = bool_1;
+                CamShape = camShape;
+                Point = point;
+                Contour = contour;
+                SegmentIndex = segmentIndex;
+                LineAngle = lineAngle;
+                IsInnerContour = isInnerContour;
             }
         }
 
@@ -112,7 +112,7 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
         internal static CloseShapeHit? FindSegmentHit(UnitPoint unitPoint, CamCanvas camCanvas, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
             ShapeHit? hit = FindOutlineHit(unitPoint, camCanvas, func_0);
-            return hit?.IDrawObject_0 is CloseShapeTool ? GetSegmentHit(hit, unitPoint, camCanvas, func_1) : null;
+            return hit?.HitObject is CloseShapeTool ? GetSegmentHit(hit, unitPoint, camCanvas, func_1) : null;
         }
 
         internal static CloseShapeHit? HitSegment(UnitPoint unitPoint, CAMShapeTool camShape, CamCanvas camCanvas, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
@@ -127,11 +127,11 @@ namespace SteelsFab.CadCam.Shared.ShapeHelpers
             {
                 hitWidth = camCanvas.CoOrdinateSys.GetHitWidth();
             }
-            CloseShapeTool closeShapeTool = (CloseShapeTool)class2133_0.IDrawObject_0;
+            CloseShapeTool closeShapeTool = (CloseShapeTool)class2133_0.HitObject;
             int num = FindSegmentIndex(closeShapeTool, unitPoint, hitWidth, func_0, bool_0);
             return num == -1
                 ? null
-                : new CloseShapeHit(num, closeShapeTool, unitPoint, class2133_0.CAMShapeTool_0, class2133_0.Double_0, class2133_0.Boolean_0);
+                : new CloseShapeHit(num, closeShapeTool, unitPoint, class2133_0.CamShape, class2133_0.LineAngle, class2133_0.IsInnerContour);
         }
 
         internal static int FindSegmentIndex(CloseShapeTool closeShape, UnitPoint unitPoint, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)

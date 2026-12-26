@@ -71,8 +71,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     if (ApplyBevelAtPoint(mousePoint))
                     {
                         warnOnExistingLead = false;
-                        CAMShapeTool referenceShape = ReferenceCamShapeDetail.CAMShapeTool_0;
-                        ApplyToInnerContours(referenceShape, ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelCuttingType_0);
+                        CAMShapeTool referenceShape = ReferenceCamShapeDetail.CamShape;
+                        ApplyToInnerContours(referenceShape, ReferenceCamShapeDetail.HitObject as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value."), ReferenceCamShapeDetail.BevelType);
                         List<CAMShapeTool> otherShapes = [.. CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().Where(shape => shape.UniqueID != referenceShape.UniqueID)];
                         ApplyToOtherParts(otherShapes, referenceShape, samePositionOnly: ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts);
                     }
@@ -110,11 +110,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            if (hit.BevelCuttingType_0 == BevelCuttingType.Side)
+            if (hit.BevelType == BevelCuttingType.Side)
             {
                 return false;
             }
-            if (hit.IDrawObject_1 is not CloseShapeTool closeShapeTool)
+            if (hit.BevelContour is not CloseShapeTool closeShapeTool)
             {
                 return false;
             }
@@ -128,7 +128,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            if (segment.Int32_0 < 0)
+            if (segment.SegmentIndex < 0)
             {
                 return false;
             }
@@ -136,15 +136,15 @@ namespace SteelsFab.CadCam.CAM.Commands
             bool onEdges;
             if (!(onEdges = BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool)))
             {
-                onEdges = BevelShapeHelper.IsBevelExistOnEdgesOnly(closeShapeTool, hit.BevelCuttingType_0);
+                onEdges = BevelShapeHelper.IsBevelExistOnEdgesOnly(closeShapeTool, hit.BevelType);
             }
             if (onEdges)
             {
-                AddBevelLeadToEdge(camCanvas, hit.CAMShapeTool_0, segment.CloseShapeTool_0, closeShapeTool, segment.Int32_0, hit.BevelCuttingType_0);
+                AddBevelLeadToEdge(camCanvas, hit.CamShape, segment.Contour, closeShapeTool, segment.SegmentIndex, hit.BevelType);
             }
             else
             {
-                AddBevelLead(camCanvas, hit.CAMShapeTool_0, segment.CloseShapeTool_0, closeShapeTool, hit.BevelCuttingType_0);
+                AddBevelLead(camCanvas, hit.CamShape, segment.Contour, closeShapeTool, hit.BevelType);
             }
             CAxisHelper.ShowInvalidCAxisWarningMessage(camCanvas);
             camCanvas.DoInvalidate();
@@ -361,18 +361,18 @@ namespace SteelsFab.CadCam.CAM.Commands
                     {
                         continue;
                     }
-                    CloseShapeTool? referenceContour = ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool;
+                    CloseShapeTool? referenceContour = ReferenceCamShapeDetail.HitObject as CloseShapeTool;
                     if (!(referenceContour ?? throw new UnreachableException("referenceContour has no value.")).IsOuterShape)
                     {
-                        ApplyToInnerContours(part, referenceContour, ReferenceCamShapeDetail.BevelCuttingType_0);
+                        ApplyToInnerContours(part, referenceContour, ReferenceCamShapeDetail.BevelType);
                         continue;
                     }
                     CloseShapeTool? contour = null;
-                    if (ReferenceCamShapeDetail.BevelCuttingType_0 == BevelCuttingType.Bottom)
+                    if (ReferenceCamShapeDetail.BevelType == BevelCuttingType.Bottom)
                     {
                         contour = part.CAMShapeParam.RequireClosedShapeOuterLayer().BottomBevelCloseShape;
                     }
-                    if (ReferenceCamShapeDetail.BevelCuttingType_0 == BevelCuttingType.Top)
+                    if (ReferenceCamShapeDetail.BevelType == BevelCuttingType.Top)
                     {
                         contour = part.CAMShapeParam.RequireClosedShapeOuterLayer().TopBevelCloseShape;
                     }
@@ -419,7 +419,7 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             ShapeFinder.ShapeHit? hit = ShapeFinder.FindBorderHit(camCanvas, point);
-            return hit != null && hit.BevelCuttingType_0 != BevelCuttingType.Side && hit.IDrawObject_1 is CloseShapeTool;
+            return hit != null && hit.BevelType != BevelCuttingType.Side && hit.BevelContour is CloseShapeTool;
         }
     }
 }

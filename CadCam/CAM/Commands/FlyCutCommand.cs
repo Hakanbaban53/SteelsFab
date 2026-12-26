@@ -243,11 +243,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                     hitWidth = 3.0;
                 }
                 ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(borderHit, point, camCanvas, null, hitWidth, bool_0: false);
-                if (segmentHit == null || segmentHit.Int32_0 < 0)
+                if (segmentHit == null || segmentHit.SegmentIndex < 0)
                 {
                     return;
                 }
-                CloseShapeTool contour = segmentHit.CloseShapeTool_0;
+                CloseShapeTool contour = segmentHit.Contour;
                 if (contour == null)
                 {
                     return;
@@ -257,7 +257,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     camCanvas.DoInvalidate();
                     return;
                 }
-                IDrawObject segment = contour.CloseShapeParam.DrawingObjects[segmentHit.Int32_0];
+                IDrawObject segment = contour.CloseShapeParam.DrawingObjects[segmentHit.SegmentIndex];
                 if (!CutEdgeNotCutEdgeHelper.CanSetMode(segment))
                 {
                     return;
@@ -270,8 +270,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                     contour.InvalidateContourRegion();
                     return;
                 }
-                borderHit.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
-                CAMShapeTool camShape = segmentHit.CAMShapeTool_0;
+                borderHit.CamShape.ShapeParam.SetDirty(isDirty: true);
+                CAMShapeTool camShape = segmentHit.CamShape;
                 camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCutEdgeNotCutEdge(camShape.UniqueID, contour.Id, originalSegments));
                 camShape.InvalidateOverlayGeometry();
             }
@@ -309,14 +309,14 @@ namespace SteelsFab.CadCam.CAM.Commands
                         {
                             return;
                         }
-                        CloseShapeTool hitContour = borderHit.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.");
-                        if (!cutContours.Contains(borderHit.IDrawObject_0))
+                        CloseShapeTool hitContour = borderHit.HitObject as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.");
+                        if (!cutContours.Contains(borderHit.HitObject))
                         {
                             _ = cutContours.Add(hitContour);
                         }
-                        bool isInside = borderHit.Boolean_0;
-                        IDrawObject hitObject = borderHit.IDrawObject_0;
-                        CAMShapeTool camShape = borderHit.CAMShapeTool_0;
+                        bool isInside = borderHit.IsInnerContour;
+                        IDrawObject hitObject = borderHit.HitObject;
+                        CAMShapeTool camShape = borderHit.CamShape;
                         SetEdgeModes(hitContour, edgesByContour, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                         line.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(isAppliedAutomatically: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                         contour.CloseShapeParam.DrawingObjects.ForEach(drawObject =>

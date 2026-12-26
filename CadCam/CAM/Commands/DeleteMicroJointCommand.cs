@@ -58,15 +58,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             List<CAMShapeTool>? list = null;
-            if (class2134_0.CAMShapeTool_0.CommoncutGroupId > 0)
+            if (class2134_0.CamShape.CommoncutGroupId > 0)
             {
                 list = [.. from CAMShapeTool camshapeTool_0 in camCanvas.DataModel.DrawingObjects
-                        where camshapeTool_0.CommoncutGroupId == class2134_0.CAMShapeTool_0.CommoncutGroupId
+                        where camshapeTool_0.CommoncutGroupId == class2134_0.CamShape.CommoncutGroupId
                         select camshapeTool_0];
             }
             else
             {
-                List<CAMShapeTool> camShapes = [class2134_0.CAMShapeTool_0];
+                List<CAMShapeTool> camShapes = [class2134_0.CamShape];
                 list = camShapes;
             }
             List<MicroJointDeletion> microJointDeletions = [];
@@ -77,8 +77,8 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     continue;
                 }
-                CloseShapeTool closeShape = class2134_0.CloseShapeTool_0;
-                int num = class2134_0.Int32_0;
+                CloseShapeTool closeShape = class2134_0.Contour;
+                int num = class2134_0.SegmentIndex;
                 List<IDrawObject> list_ = closeShape.CloseShapeParam.DrawingObjects.CloneWithSameId();
                 List<IDrawObject> drawObjects = closeShape.CloseShapeParam.DrawingObjects;
                 if (!MicroJointHelper.HasMicroJoint(drawObjects))

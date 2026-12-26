@@ -95,7 +95,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             else
             {
                 ShapeFinder.ShapeHit? hit = ShapeFinder.FindBorderHit(camCanvas, point);
-                if (hit != null && hit.BevelCuttingType_0 == BevelCuttingType.Side)
+                if (hit != null && hit.BevelType == BevelCuttingType.Side)
                 {
                     SetLeadOnIdenticalParts(camCanvas, hit, point);
                 }
@@ -342,8 +342,8 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private void SetLeadOnIdenticalParts(CamCanvas camCanvas, ShapeFinder.ShapeHit hit, UnitPoint point)
         {
-            IDrawObject hitObject = hit.IDrawObject_0;
-            CAMShapeTool camShape = hit.CAMShapeTool_0;
+            IDrawObject hitObject = hit.HitObject;
+            CAMShapeTool camShape = hit.CamShape;
             LeadHelper.SetLeadValidationParameters();
             camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             LeadHelper.SetManualCuttingOrderWithIdenticalParts(hitObject, camShape, point, camCanvas, ApplyOnSamePositionParts);

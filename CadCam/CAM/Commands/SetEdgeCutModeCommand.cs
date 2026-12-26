@@ -129,7 +129,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            if (LoopHelper.IsToolPathExist([border.CAMShapeTool_0], canvas.ToolPath))
+            if (LoopHelper.IsToolPathExist([border.CamShape], canvas.ToolPath))
             {
                 if (!warnedAboutLead)
                 {
@@ -139,7 +139,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 canvas.DoInvalidate();
                 return;
             }
-            if (border.BevelCuttingType_0 != BevelCuttingType.Side)
+            if (border.BevelType != BevelCuttingType.Side)
             {
                 Warn("THIS_COMMAND_IS_FOR_STRAIGHT_CUT_ONLY");
                 canvas.DoInvalidate();
@@ -147,7 +147,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             }
             double hitWidth = Math.Min(canvas.CoOrdinateSys.GetHitWidth(), 3.0);
             ShapeFinder.CloseShapeHit? hit = ShapeFinder.GetSegmentHit(border, MousePoint, canvas, null, hitWidth, bool_0: false);
-            if (hit == null || hit.Int32_0 < 0 || hit.CloseShapeTool_0 is not { } contour)
+            if (hit == null || hit.SegmentIndex < 0 || hit.Contour is not { } contour)
             {
                 return;
             }
@@ -161,10 +161,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                 canvas.DoInvalidate();
                 return;
             }
-            IDrawObject edge = contour.CloseShapeParam.DrawingObjects[hit.Int32_0];
+            IDrawObject edge = contour.CloseShapeParam.DrawingObjects[hit.SegmentIndex];
             if (CutEdgeNotCutEdgeHelper.CanSetMode(edge))
             {
-                Mark(canvas, hit.CAMShapeTool_0, border.CAMShapeTool_0, contour, edge);
+                Mark(canvas, hit.CamShape, border.CamShape, contour, edge);
             }
         }
 

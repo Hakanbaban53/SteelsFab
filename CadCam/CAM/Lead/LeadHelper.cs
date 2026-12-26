@@ -1261,7 +1261,7 @@ namespace SteelsFab.CadCam.CAM.Lead
                 ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(otherUnitPoint, camCanvas);
                 if (@class != null)
                 {
-                    IDrawObject iDrawObject_ = @class.IDrawObject_0;
+                    IDrawObject iDrawObject_ = @class.HitObject;
                     LeadPoint? leadPoint = null;
                     if (iDrawObject_ is CloseShapeTool closeShapeTool)
                     {

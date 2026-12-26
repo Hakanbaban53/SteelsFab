@@ -84,7 +84,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
             ShapeFinder.ShapeHit? contourHit = ShapeFinder.FindBorderHit(camCanvas, MousePoint);
-            if (contourHit == null || contourHit.Boolean_0)
+            if (contourHit == null || contourHit.IsInnerContour)
             {
                 return;
             }
@@ -94,31 +94,31 @@ namespace SteelsFab.CadCam.CAM.Commands
                 hitWidth = 3.0;
             }
             ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(contourHit, MousePoint, camCanvas, null, hitWidth);
-            if (segmentHit == null || segmentHit.Boolean_0)
+            if (segmentHit == null || segmentHit.IsInnerContour)
             {
                 return;
             }
-            CloseShapeTool contour = segmentHit.CloseShapeTool_0;
+            CloseShapeTool contour = segmentHit.Contour;
             CloseShapeTool? original = null;
-            original = (contourHit.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+            original = (contourHit.BevelType != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.BevelContour as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
             List<IDrawObject> drawingObjects = (original ?? throw new UnreachableException("original has no value.")).CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = original.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = original.BottomBevelCloseShape;
             List<IDrawObject> arranged = ShapeHelper.ArrangeShapesInContinuousOrder(contour.CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
             contour.CloseShapeParam.DrawingObjects.Clear();
             contour.CloseShapeParam.DrawingObjects.AddRange(arranged);
-            int segment = segmentHit.Int32_0;
-            CAMShapeTool camShape = segmentHit.CAMShapeTool_0;
+            int segment = segmentHit.SegmentIndex;
+            CAMShapeTool camShape = segmentHit.CamShape;
             List<CAMShapeTool> otherShapes = [.. from cAMShapeTool in camCanvas.GetCamShapes()
                                         where cAMShapeTool.UniqueID != camShape.UniqueID
                                         select cAMShapeTool];
             segment = SnapToGeneratedSegment(contour, segment, MousePoint);
-            bool isLooped = LoopHelper.CreateLoopsManually(contourHit.BevelCuttingType_0, contour, loopSetting, segment, otherShapes);
+            bool isLooped = LoopHelper.CreateLoopsManually(contourHit.BevelType, contour, loopSetting, segment, otherShapes);
             ShapeHelper.ConvertCurveToArc(contour.CloseShapeParam.DrawingObjects, bool0: true);
             camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             if (isLooped)
             {
-                if (contourHit.BevelCuttingType_0 == BevelCuttingType.Side)
+                if (contourHit.BevelType == BevelCuttingType.Side)
                 {
                     camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(camShape.UniqueID, contour.Id, drawingObjects));
                 }
@@ -156,7 +156,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 CAMShapeTool? camShape = leadPoint.LeadPoint.CamShape;
                 ShapeFinder.ShapeHit? contourHit = LeadSelectionHelper.GetSelectedContour(leadPoint, MousePoint);
-                if (contourHit == null || contourHit.Boolean_0)
+                if (contourHit == null || contourHit.IsInnerContour)
                 {
                     return;
                 }
@@ -176,11 +176,11 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 else
                 {
-                    if (segmentHit.Boolean_0)
+                    if (segmentHit.IsInnerContour)
                     {
                         return;
                     }
-                    contour = segmentHit.CloseShapeTool_0;
+                    contour = segmentHit.Contour;
                     isSegmentHit = true;
                 }
                 List<CAMShapeTool> otherShapes = [.. from cAMShapeTool in camCanvas.GetCamShapes()
@@ -193,22 +193,22 @@ namespace SteelsFab.CadCam.CAM.Commands
                         return;
                     }
                     CloseShapeTool? original = null;
-                    original = (contourHit.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
+                    original = (contourHit.BevelType != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(contourHit.BevelContour as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
                     List<IDrawObject> drawingObjects = (original ?? throw new UnreachableException("original has no value.")).CloseShapeParam.DrawingObjects;
                     CloseShapeTool? topBevelCloseShape = original.TopBevelCloseShape;
                     CloseShapeTool? bottomBevelCloseShape = original.BottomBevelCloseShape;
                     List<IDrawObject> arranged = ShapeHelper.ArrangeShapesInContinuousOrder((contour ?? throw new UnreachableException("contour has no value.")).CloseShapeParam.DrawingObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     contour.CloseShapeParam.DrawingObjects.Clear();
                     contour.CloseShapeParam.DrawingObjects.AddRange(arranged);
-                    int segment = (segmentHit ?? throw new UnreachableException("segmentHit has no value.")).Int32_0;
+                    int segment = (segmentHit ?? throw new UnreachableException("segmentHit has no value.")).SegmentIndex;
                     segment = SnapToGeneratedSegment(contour, segment, MousePoint);
-                    bool isContourLooped = LoopHelper.CreateLoopsManually(contourHit.BevelCuttingType_0, contour, loopSetting, segment, otherShapes);
+                    bool isContourLooped = LoopHelper.CreateLoopsManually(contourHit.BevelType, contour, loopSetting, segment, otherShapes);
                     ShapeHelper.ConvertCurveToArc(contour.CloseShapeParam.DrawingObjects, bool0: true);
                     camCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                     LeadHelper.ReplaceSelectedLeadPoint(camCanvas, toolPath, leadPoint);
                     if (isContourLooped)
                     {
-                        if (contourHit.BevelCuttingType_0 == BevelCuttingType.Side)
+                        if (contourHit.BevelType == BevelCuttingType.Side)
                         {
                             camCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify((camShape ?? throw new UnreachableException("camShape has no value.")).UniqueID, contour.Id, drawingObjects));
                         }

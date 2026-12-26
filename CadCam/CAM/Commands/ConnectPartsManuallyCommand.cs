@@ -780,7 +780,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                     return connectingResult2;
                 }
                 ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, MousePoint);
-                if (@class == null || @class.Boolean_0)
+                if (@class == null || @class.IsInnerContour)
                 {
                     connectingResult2.OuterCloseShapeDrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(connectingResult2.OuterCloseShapeDrawObjects, CommonEnums.EArc3PDirection.kCW, bool0: true);
                     return connectingResult2;
@@ -791,13 +791,13 @@ namespace SteelsFab.CadCam.CAM.Commands
                     num = 3.0;
                 }
                 ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, MousePoint, wPFCamCanvas, null, num);
-                if (class2 == null || class2.Boolean_0)
+                if (class2 == null || class2.IsInnerContour)
                 {
                     return connectingResult2;
                 }
-                CloseShapeTool closeShapeTool = class2.CloseShapeTool_0.CloneWithSameId();
+                CloseShapeTool closeShapeTool = class2.Contour.CloneWithSameId();
                 List<IDrawObject> drawObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                int int_ = class2.Int32_0;
+                int int_ = class2.SegmentIndex;
                 if (drawObjects is [EllipseTool selectedEllipse])
                 {
                     drawObjects = [.. EllipseHelper.ConvertEllipseToLines(selectedEllipse)];

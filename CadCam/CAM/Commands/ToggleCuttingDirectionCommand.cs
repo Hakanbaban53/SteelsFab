@@ -85,9 +85,9 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (hit != null)
                 {
-                    IDrawObject drawObject = hit.IDrawObject_0;
-                    CAMShapeTool camShape = hit.CAMShapeTool_0;
-                    bool isInner = hit.Boolean_0;
+                    IDrawObject drawObject = hit.HitObject;
+                    CAMShapeTool camShape = hit.CamShape;
+                    bool isInner = hit.IsInnerContour;
                     SelectedLeadPoint? selectedLeadPoint = LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(camCanvas, unitPoint);
                     selectedLeadPoint ??= LeadSelectionHelper.FindLeadPointBasedOnLeadPointOnly(camCanvas, camCanvas.ToolPath, unitPoint);
                     if (selectedLeadPoint == null || selectedLeadPoint.OriginalLeadPoint == null)
@@ -99,7 +99,7 @@ namespace SteelsFab.CadCam.CAM.Commands
 
                     LeadHelper.SetLeadDistortionWarning(mLeadWillDistortShapes: false, bool_3: true);
                     LeadHelper.InitializeLeadValidationParameters(camCanvas);
-                    await ChangeCuttingDirection(selectedLeadPoint, drawObject, camShape, camCanvas, isInner, unitPoint, hit.BevelCuttingType_0).ConfigureAwait(true);
+                    await ChangeCuttingDirection(selectedLeadPoint, drawObject, camShape, camCanvas, isInner, unitPoint, hit.BevelType).ConfigureAwait(true);
                 }
                 else if (remnantTool != null)
                 {

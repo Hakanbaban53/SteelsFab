@@ -176,16 +176,16 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return null;
             }
-            if (hit.Boolean_0)
+            if (hit.IsInnerContour)
             {
                 return null;
             }
-            BevelType = hit.BevelCuttingType_0;
+            BevelType = hit.BevelType;
             CloseShapeTool? closeShapeTool = null;
             ShapeFinder.CloseShapeHit? segmentHit = ShapeFinder.GetSegmentHit(hit, MousePoint, camCanvas, null, hitWidth);
-            if (segmentHit != null && !segmentHit.Boolean_0)
+            if (segmentHit != null && !segmentHit.IsInnerContour)
             {
-                closeShapeTool = segmentHit.CloseShapeTool_0;
+                closeShapeTool = segmentHit.Contour;
                 if (closeShapeTool == null)
                 {
                     return null;
@@ -194,15 +194,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                 {
                     return null;
                 }
-                CloseShapeTool? closeShape = hit.BevelCuttingType_0 == BevelCuttingType.Side
+                CloseShapeTool? closeShape = hit.BevelType == BevelCuttingType.Side
                     ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true)
-                    : ShapeHelper.CloneCloseShapeWithSameId(hit.IDrawObject_1 as CloseShapeTool, bool0: true);
+                    : ShapeHelper.CloneCloseShapeWithSameId(hit.BevelContour as CloseShapeTool, bool0: true);
                 OldSideDrawingObjects = (closeShape ?? throw new UnreachableException("closeShapeTool2 has no value.")).CloseShapeParam.DrawingObjects;
                 OldTopBevelCloseShape = closeShape.TopBevelCloseShape;
                 OldBottomBevelCloseShape = closeShape.BottomBevelCloseShape;
                 TargetCloseShape = closeShapeTool;
-                TargetCamShape = segmentHit.CAMShapeTool_0;
-                MousePoint = segmentHit.UnitPoint_0;
+                TargetCamShape = segmentHit.CamShape;
+                MousePoint = segmentHit.Point;
                 List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
                 List<IDrawObject>? clickedLoop = LoopHelper.GetClickedLoop(camCanvas, loops, MousePoint);
                 return clickedLoop != null && clickedLoop.Count != 0 && clickedLoop.Count >= 3 ? clickedLoop : null;

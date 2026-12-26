@@ -136,16 +136,16 @@ namespace SteelsFab.CadCam.CAM.Commands
 
         private bool IsBlockedByMicroJoint(ShapeFinder.ShapeHit hit)
         {
-            if (MicroJointHelper.HasMicroJoint(hit.IDrawObject_0 as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.")))
+            if (MicroJointHelper.HasMicroJoint(hit.HitObject as CloseShapeTool ?? throw new UnreachableException("IDrawObject_0 has no value.")))
             {
-                CloseShapeTool? contour = hit.IDrawObject_0 as CloseShapeTool;
+                CloseShapeTool? contour = hit.HitObject as CloseShapeTool;
                 if (!HasOnlyBevelMicroJoints(contour))
                 {
                     _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
                     return true;
                 }
             }
-            else if (hit.BevelCuttingType_0 != BevelCuttingType.Side && hit.IDrawObject_1 is CloseShapeTool outerContour && MicroJointHelper.HasMicroJoint(outerContour) && !HasOnlyBevelMicroJoints(outerContour))
+            else if (hit.BevelType != BevelCuttingType.Side && hit.BevelContour is CloseShapeTool outerContour && MicroJointHelper.HasMicroJoint(outerContour) && !HasOnlyBevelMicroJoints(outerContour))
             {
                 _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LAST_CUT_EDGE_CAN_NOT_PERFORM_ON_MICROJOIN_SHAPE"), CurrentCanvas.GetUIMessage("LAST_CUT_EDGE"), MessageBoxIcon.Information);
                 return true;
@@ -160,7 +160,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            if (!HasLead(@hit.CAMShapeTool_0, camCanvas.ToolPath))
+            if (!HasLead(@hit.CamShape, camCanvas.ToolPath))
             {
                 camCanvas.DoInvalidate();
                 return false;
@@ -174,7 +174,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            CloseShapeTool contour = segmentHit.CloseShapeTool_0;
+            CloseShapeTool contour = segmentHit.Contour;
             if (contour == null)
             {
                 return false;
@@ -200,19 +200,19 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             double hitWidth = Math.Min(camCanvas.CoOrdinateSys.GetHitWidth(), 3.0);
             segmentHit = ShapeFinder.GetSegmentHit(hit, point, camCanvas, null, hitWidth);
-            if (segmentHit == null || segmentHit.Int32_0 < 0)
+            if (segmentHit == null || segmentHit.SegmentIndex < 0)
             {
                 return false;
             }
-            if (hit.BevelCuttingType_0 == BevelCuttingType.Side)
+            if (hit.BevelType == BevelCuttingType.Side)
             {
                 return true;
             }
-            if (hit.IDrawObject_1 is not CloseShapeTool sideContour)
+            if (hit.BevelContour is not CloseShapeTool sideContour)
             {
                 return false;
             }
-            IDrawObject pickedEdge = segmentHit.CloseShapeTool_0.CloseShapeParam.DrawingObjects[segmentHit.Int32_0];
+            IDrawObject pickedEdge = segmentHit.Contour.CloseShapeParam.DrawingObjects[segmentHit.SegmentIndex];
             if (pickedEdge == null)
             {
                 return false;
@@ -222,14 +222,14 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            segmentHit.Int32_0 = sideContour.CloseShapeParam.DrawingObjects.IndexOf(sideEdge);
-            if (segmentHit.Int32_0 < 0)
+            segmentHit.SegmentIndex = sideContour.CloseShapeParam.DrawingObjects.IndexOf(sideEdge);
+            if (segmentHit.SegmentIndex < 0)
             {
                 return false;
             }
-            hit.IDrawObject_0 = sideContour;
-            segmentHit.CloseShapeTool_0 = sideContour;
-            hit.BevelCuttingType_0 = BevelCuttingType.Side;
+            hit.HitObject = sideContour;
+            segmentHit.Contour = sideContour;
+            hit.BevelType = BevelCuttingType.Side;
             return true;
         }
 
@@ -250,7 +250,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return false;
             }
-            CloseShapeTool contour = segmentHit.CloseShapeTool_0;
+            CloseShapeTool contour = segmentHit.Contour;
             bool cutSide;
             if (!(cutSide = LastCutEdgeHelper.IsCloseShapeEligible(contour, BevelCuttingType.Side)))
             {
@@ -283,15 +283,15 @@ namespace SteelsFab.CadCam.CAM.Commands
                     useBevelContours = true;
                 }
             }
-            IDrawObject lastCutEdge = contour.CloseShapeParam.DrawingObjects[segmentHit.Int32_0];
+            IDrawObject lastCutEdge = contour.CloseShapeParam.DrawingObjects[segmentHit.SegmentIndex];
             if (!LastCutEdgeHelper.IsDrawingObjectEligible(lastCutEdge))
             {
                 return false;
             }
-            int edgeIndex = segmentHit.Int32_0;
+            int edgeIndex = segmentHit.SegmentIndex;
             selection = new LastCutEdgeSelection
             {
-                CamShapeId = segmentHit.CAMShapeTool_0.UniqueID,
+                CamShapeId = segmentHit.CamShape.UniqueID,
                 EdgeIndex = edgeIndex,
                 Contour = contour
             };
@@ -386,7 +386,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<IDrawObject> drawingObjects = originalContour.CloseShapeParam.DrawingObjects;
             CloseShapeTool? topBevelCloseShape = originalContour.TopBevelCloseShape;
             CloseShapeTool? bottomBevelCloseShape = originalContour.BottomBevelCloseShape;
-            CAMShapeTool camShape = segmentHit.CAMShapeTool_0;
+            CAMShapeTool camShape = segmentHit.CamShape;
             CloseShapeTool editedContour = ShapeHelper.CloneCloseShapeWithSameId(contour, bool0: true);
             bool topApplied = false;
             bool bottomApplied = false;
@@ -445,7 +445,7 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 if (cutSide && LeadHelper.HasVaryingBevelSideHeight(editedContour))
                 {
-                    sideBevelLead = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, editedContour, BevelCuttingType.Side, segmentHit.Boolean_0);
+                    sideBevelLead = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, editedContour, BevelCuttingType.Side, segmentHit.IsInnerContour);
                     if (sideBevelLead == null)
                     {
                         ShowLeadCreationFailure();
@@ -459,7 +459,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (cutTop)
                 {
-                    topBevelLead = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, editedContour, BevelCuttingType.Top, segmentHit.Boolean_0);
+                    topBevelLead = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, editedContour, BevelCuttingType.Top, segmentHit.IsInnerContour);
                     if (topBevelLead == null)
                     {
                         ShowLeadCreationFailure();
@@ -472,7 +472,7 @@ namespace SteelsFab.CadCam.CAM.Commands
                 }
                 if (cutBottom)
                 {
-                    bottomBevelLead = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, editedContour, BevelCuttingType.Bottom, segmentHit.Boolean_0);
+                    bottomBevelLead = LeadHelper.CreateBevelLeadPoint(newLeadPointInput, editedContour, BevelCuttingType.Bottom, segmentHit.IsInnerContour);
                     if (bottomBevelLead == null)
                     {
                         ShowLeadCreationFailure();

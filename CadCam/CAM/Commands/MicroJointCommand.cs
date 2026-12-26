@@ -63,14 +63,14 @@ namespace SteelsFab.CadCam.CAM.Commands
         {
             double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
             ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(wPFCamCanvas, unitPoint, bool_0: false);
-            if (@class?.IDrawObject_0 is not CloseShapeTool closeShapeTool)
+            if (@class?.HitObject is not CloseShapeTool closeShapeTool)
             {
                 return;
             }
             LeadPoint? leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(closeShapeTool);
             if (leadPoint == null && closeShapeTool.IsOuterShape)
             {
-                leadPoint = wPFCamCanvas.ToolPath.FindSlicingLeadPoint(@class.CAMShapeTool_0);
+                leadPoint = wPFCamCanvas.ToolPath.FindSlicingLeadPoint(@class.CamShape);
             }
             if (leadPoint != null)
             {
@@ -78,16 +78,16 @@ namespace SteelsFab.CadCam.CAM.Commands
                 return;
             }
             ShapeFinder.CloseShapeHit? class2 = ShapeFinder.GetSegmentHit(@class, unitPoint, wPFCamCanvas, null, hitWidth, bool_0: false);
-            if (class2 == null || class2.Int32_0 < 0)
+            if (class2 == null || class2.SegmentIndex < 0)
             {
                 return;
             }
-            CloseShapeTool closeShapeTool_ = class2.CloseShapeTool_0;
+            CloseShapeTool closeShapeTool_ = class2.Contour;
             if (closeShapeTool_ == null)
             {
                 return;
             }
-            IDrawObject drawObject = closeShapeTool.CloseShapeParam.DrawingObjects[class2.Int32_0];
+            IDrawObject drawObject = closeShapeTool.CloseShapeParam.DrawingObjects[class2.SegmentIndex];
             if (drawObject.ShapeParam.HasBevel())
             {
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MICROJOINT_CAN_NOT_PERFORM_ON_BEVEL"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Information);
@@ -96,11 +96,11 @@ namespace SteelsFab.CadCam.CAM.Commands
             List<CAMShapeTool> list_ = [];
             if (closeShapeTool.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.EOperationMode.CommonCutConsider or CommonEnums.EOperationMode.CommoncutIgnore))
             {
-                if (!AddMicroJointToSimilarShapes(wPFCamCanvas, @class.CAMShapeTool_0, unitPoint, wPFCamCanvas.ConfigurationSettings.MicroJointLength, out list_))
+                if (!AddMicroJointToSimilarShapes(wPFCamCanvas, @class.CamShape, unitPoint, wPFCamCanvas.ConfigurationSettings.MicroJointLength, out list_))
                 {
                     return;
                 }
-                @class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
+                @class.CamShape.ShapeParam.SetDirty(isDirty: true);
                 if (!list_.IsNullOrEmpty())
                 {
                     foreach (CAMShapeTool item in list_)
@@ -113,10 +113,10 @@ namespace SteelsFab.CadCam.CAM.Commands
             else
             {
                 double microJointLength = wPFCamCanvas.ConfigurationSettings.MicroJointLength;
-                if (AddMicroJointToShape(wPFCamCanvas, @class.CAMShapeTool_0, closeShapeTool, unitPoint, microJointLength))
+                if (AddMicroJointToShape(wPFCamCanvas, @class.CamShape, closeShapeTool, unitPoint, microJointLength))
                 {
                     closeShapeTool.InvalidateContourRegion();
-                    @class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
+                    @class.CamShape.ShapeParam.SetDirty(isDirty: true);
                     CurrentCanvas.DoInvalidate();
                 }
             }

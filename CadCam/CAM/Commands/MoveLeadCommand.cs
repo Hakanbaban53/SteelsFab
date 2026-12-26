@@ -57,17 +57,17 @@ namespace SteelsFab.CadCam.CAM.Commands
             {
                 return;
             }
-            IDrawObject contour = hit.IDrawObject_0;
-            CAMShapeTool part = hit.CAMShapeTool_0;
-            bool isInner = hit.Boolean_0;
+            IDrawObject contour = hit.HitObject;
+            CAMShapeTool part = hit.CamShape;
+            bool isInner = hit.IsInnerContour;
             LeadPoint? leadPoint = camCanvas.ToolPath.FindLeadPoint(contour);
             leadPoint ??= camCanvas.ToolPath.FindSlicingLeadPoint(part);
-            if (leadPoint == null && hit.BevelCuttingType_0 != BevelCuttingType.Side && hit.IDrawObject_1 != null)
+            if (leadPoint == null && hit.BevelType != BevelCuttingType.Side && hit.BevelContour != null)
             {
-                leadPoint = camCanvas.ToolPath.FindLeadPoint(hit.IDrawObject_1);
+                leadPoint = camCanvas.ToolPath.FindLeadPoint(hit.BevelContour);
                 if (leadPoint != null)
                 {
-                    contour = hit.IDrawObject_1;
+                    contour = hit.BevelContour;
                 }
             }
             if (!CanMoveLead(leadPoint))
@@ -96,10 +96,10 @@ namespace SteelsFab.CadCam.CAM.Commands
                     _ = MoveLead(camCanvas, part, contour, point, isInner, ref checkIntersections);
                     break;
                 case CommonEnums.ApplyOperationMode.SamePositionParts:
-                    MoveLeadInParts(camCanvas, part, contour, point, hit.Boolean_0, samePositionOnly: true);
+                    MoveLeadInParts(camCanvas, part, contour, point, hit.IsInnerContour, samePositionOnly: true);
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                    MoveLeadInParts(camCanvas, part, contour, point, hit.Boolean_0, samePositionOnly: false);
+                    MoveLeadInParts(camCanvas, part, contour, point, hit.IsInnerContour, samePositionOnly: false);
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
                 default:

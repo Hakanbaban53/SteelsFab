@@ -353,7 +353,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
                             if (@class != null)
                             {
-                                wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;
+                                wPFCamCanvas.CurrentBevelCamShapeId = @class.CamShape.UniqueID;
                             }
                         }
                     }
@@ -377,7 +377,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                     {
                         return;
                     }
-                    HitList = [class2.CAMShapeTool_0];
+                    HitList = [class2.CamShape];
                 }
                 CAMShapeTool? camshapeTool_ = HitList.First() as CAMShapeTool;
                 ToggleEdgeSelection(camshapeTool_);
@@ -468,7 +468,7 @@ namespace SteelsFab.CadCam.Shared.Commands
                             ShapeFinder.ShapeHit? @class = ShapeFinder.FindBorderHit(CurrentCanvas as CamCanvas, midPoint, bool_0: false);
                             if (@class != null)
                             {
-                                wPFCamCanvas.CurrentBevelCamShapeId = @class.CAMShapeTool_0.UniqueID;
+                                wPFCamCanvas.CurrentBevelCamShapeId = @class.CamShape.UniqueID;
                             }
                         }
                     }

@@ -44,8 +44,8 @@ namespace SteelsFab.CadCam.CAM.Commands
             ShapeFinder.ShapeHit? @class = ShapeFinder.FindOutlineHit(unitPoint, wPFCamCanvas, (camShape, drawObject) => camShape.CAMShapeParam.CommonCutObjects != null && camShape.CAMShapeParam.CommonCutObjects.Count != 0);
             if (@class != null)
             {
-                IDrawObject iDrawObject_ = @class.IDrawObject_0;
-                CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
+                IDrawObject iDrawObject_ = @class.HitObject;
+                CAMShapeTool cAMShapeTool_ = @class.CamShape;
                 wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 LeadHelper.SetManualCommonCutCuttingOrder(cAMShapeTool_, unitPoint, wPFCamCanvas);
                 wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
